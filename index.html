@@ -718,12 +718,21 @@
       onDelete: (id, type) => type === 'card' ? desktopTodos.removeArea(id) : removeApp(id),
       saveLayout: (mode, map) => {
         if (!user || !db) return;
-        try { localStorage.setItem(layoutKey(mode), JSON.stringify(map)); } catch (_) {}
-        return db.collection('users').doc(user.uid).collection('desktop').doc(mode).set({ layout: map, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+        const t = String(Date.now());
+        try { localStorage.setItem(layoutKey(mode), JSON.stringify(map)); localStorage.setItem(dirtyKey(mode), t); } catch (_) {}
+        return pushLayout(mode, map, t);
       },
       error: err => toast('排列儲存失敗：' + errText(err))
     });
     const layoutKey = mode => 'linfamily_layout_' + mode + '_' + (user ? user.uid : '');
+    // 排完馬上點 App 換頁時，雲端寫入常被中斷；先在這台裝置標記「還沒上傳」，雲端確認後才清掉。
+    // 回到 LF 時有標記＝這台裝置的排列比雲端新：以本機為準、補傳，不讓雲端舊排列蓋回來。
+    const dirtyKey = mode => 'linfamily_layout_dirty_' + mode + '_' + (user ? user.uid : '');
+    function pushLayout(mode, map, t) {
+      const k = dirtyKey(mode);
+      return db.collection('users').doc(user.uid).collection('desktop').doc(mode).set({ layout: map, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
+        .then(() => { try { if (localStorage.getItem(k) === t) localStorage.removeItem(k); } catch (_) {} });
+    }
     // 開頁面時（還沒登入完成）先用上次登入者存在這台裝置的排列，loading 畫面就是最新排列，不會進去再跳一下
     try { const u = localStorage.getItem('linfamily_last_uid'); if (u) ['desktop', 'phone'].forEach(m => { const c = JSON.parse(localStorage.getItem('linfamily_layout_' + m + '_' + u) || 'null'); if (c) desk.setLayout(m, c); }); } catch (_) {}
     let layoutUnsubs = [];
@@ -734,8 +743,12 @@
       ['desktop', 'phone'].forEach(mode => {
         let cached = null; try { cached = JSON.parse(localStorage.getItem(layoutKey(mode)) || 'null'); } catch (_) {}
         if (cached) desk.setLayout(mode, cached);
+        let dirty = null; try { dirty = localStorage.getItem(dirtyKey(mode)); } catch (_) {}
+        if (cached && dirty) pushLayout(mode, cached, dirty).catch(err => console.warn('桌面排列補傳失敗', err));
         layoutUnsubs.push(db.collection('users').doc(user.uid).collection('desktop').doc(mode).onSnapshot(snap => {
           if (snap.metadata.hasPendingWrites) return;
+          let pending = null; try { pending = localStorage.getItem(dirtyKey(mode)); } catch (_) {}
+          if (pending && cached) return; // 本機還有沒上傳完的新排列：不拿雲端舊的蓋掉
           const map = snap.exists ? snap.data().layout || null : null;
           try { if (map) localStorage.setItem(layoutKey(mode), JSON.stringify(map)); } catch (_) {}
           desk.setLayout(mode, map);
