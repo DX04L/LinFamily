@@ -49,7 +49,7 @@ html.lfa-lock, html.lfa-lock body { overflow:hidden; }
 .lfa-title { font-size:16px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
 /* 版面 */
-.lfa-wrap { max-width:1200px; margin:0 auto; padding:24px 20px 64px; }
+.lfa-wrap { padding:24px 28px 64px; }
 .lfa-layout { display:flex; gap:28px; align-items:flex-start; }
 .lfa-side { width:250px; flex-shrink:0; position:sticky; top:82px; }
 .lfa-side-title { font-size:12px; font-weight:700; letter-spacing:.6px; color:var(--lfa-muted); padding:0 12px 8px; }
