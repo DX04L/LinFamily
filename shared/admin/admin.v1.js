@@ -4,6 +4,9 @@
  *   brand: 'LF' | 'DX', title: '全站設定', backHref: './', themeKey: 'linfamily_theme'（深淺模式存哪個 localStorage key）,
  *   categories: [ { id, icon, title, desc, badge, type: 'users' | 'form' | 'list', comingSoon, ...見下方 } ]
  * });
+ * 其他選項：underHeader: true（上面有站台 Header）、themeToggle: false（不顯示深淺切換）。
+ * users 另可加 extraChecks:[{key,label,hint,options:[{value,label}] 或 function,showIf(role),empty}]，extraSwitches 也可加 showIf(role)。
+ * ui.setAccess(true, '', { readOnly: true }) ＝唯讀（Viewer）。
  * ui.setAccent('#4E8B7E') 換主色（不給值＝用 CSS 預設）。ui.setAccess(true) 顯示內容；ui.setAccess(false, '只有 Superuser 可以使用') 顯示提示。
  *
  * type 'users'：roles:[{value,label}], superusers:[email], extraSwitches:[{key,label,hint}],
@@ -23,8 +26,9 @@
 
   function mount(root, opts) {
     var cats = opts.categories || [];
-    var st = { cat: null, view: 'menu', search: {}, access: null, drawerOpen: false };
+    var st = { cat: null, view: 'menu', search: {}, access: null, drawerOpen: false, ro: false };
     root.classList.add('lfa');
+    if (opts.underHeader) root.classList.add('lfa-under-header'); // 上面有站台 Header（DX、YA、SR）
     root.setAttribute('data-brand', opts.brand || 'LF');
     root.innerHTML =
       '<header class="lfa-top"><a class="lfa-back" href="' + esc(opts.backHref || './') + '">‹ <span data-r="backText">返回</span></a><div class="lfa-title" data-r="title"></div><button type="button" class="lfa-theme" data-r="theme" aria-label="切換深淺模式"></button></header>' +
@@ -63,6 +67,7 @@
       paintTheme(); opts.onTheme && opts.onTheme(d);
     });
     paintTheme();
+    if (opts.themeToggle === false) R.theme.hidden = true;
 
     // ---------- 頂列、分類 ----------
     var catById = function (id) { return cats.filter(function (c) { return c.id === id; })[0]; };
@@ -133,7 +138,7 @@
       var all = sups.map(function (e) { return Object.assign({ role: 'superuser', active: true }, byEmail[e] || {}, { email: e, sup: true }); })
         .concat((data || []).filter(function (u) { return sups.indexOf(u.email) < 0; }).sort(function (a, b) { return a.email.localeCompare(b.email); }));
       var roleLabel = function (r) { var x = (c.roles || []).filter(function (o) { return o.value === r; })[0]; return x ? x.short || x.label : r; };
-      R.main.innerHTML = head(c) + '<div class="lfa-toolbar">' + searchBox(c, '搜尋姓名、Email…') + '<button type="button" class="lfa-btn lfa-btn-primary" data-add>＋ 新增成員</button></div><div class="lfa-card"><div class="lfa-card-head"><div class="lfa-card-title" data-count></div><div class="lfa-card-sub">點任一位成員可以編輯</div></div><div data-list></div></div>';
+      R.main.innerHTML = head(c) + '<div class="lfa-toolbar">' + searchBox(c, '搜尋姓名、Email…') + (st.ro ? '' : '<button type="button" class="lfa-btn lfa-btn-primary" data-add>＋ 新增成員</button>') + '</div><div class="lfa-card"><div class="lfa-card-head"><div class="lfa-card-title" data-count></div><div class="lfa-card-sub">點任一位成員可以編輯</div></div><div data-list></div></div>';
       var list = R.main.querySelector('[data-list]');
       function draw() {
         var s = (st.search[c.id] || '').trim().toLowerCase();
@@ -145,7 +150,7 @@
         }).join('') : '<div class="lfa-empty-row">找不到符合的成員</div>';
       }
       draw(); bindSearch(c, draw);
-      R.main.querySelector('[data-add]').addEventListener('click', function () { memberDrawer(c, null, sups); });
+      if (!st.ro) R.main.querySelector('[data-add]').addEventListener('click', function () { memberDrawer(c, null, sups); });
       list.addEventListener('click', function (e) { var r = e.target.closest('[data-email]'); if (r) memberDrawer(c, all.filter(function (u) { return u.email === r.getAttribute('data-email'); })[0], sups); });
       list.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var r = e.target.closest('[data-email]'); if (r) r.click(); } });
     }
@@ -158,10 +163,20 @@
         '<div class="lfa-field"><label class="lfa-field-label">權限</label><select class="lfa-select" data-f="role"' + (sup ? ' disabled' : '') + '>' +
           (sup ? '<option>Superuser</option>' : roles.map(function (r) { return '<option value="' + esc(r.value) + '"' + (r.value === role ? ' selected' : '') + '>' + esc(r.label) + '</option>'; }).join('')) + '</select></div>' +
         '<div class="lfa-switch-row"><div><div class="lfa-label">啟用帳號</div><div class="lfa-hint">停用後這個帳號不能登入</div></div>' + sw('data-f="active"', !edit || u.active !== false, sup) + '</div>' +
-        (c.extraSwitches || []).map(function (x) { return '<div class="lfa-switch-row"><div><div class="lfa-label">' + esc(x.label) + '</div>' + (x.hint ? '<div class="lfa-hint">' + esc(x.hint) + '</div>' : '') + '</div>' + sw('data-x="' + esc(x.key) + '"', edit && u[x.key]) + '</div>'; }).join('') +
+        (c.extraSwitches || []).map(function (x) { return '<div class="lfa-switch-row" data-show="' + esc(x.key) + '"><div><div class="lfa-label">' + esc(x.label) + '</div>' + (x.hint ? '<div class="lfa-hint">' + esc(x.hint) + '</div>' : '') + '</div>' + sw('data-x="' + esc(x.key) + '"', edit && u[x.key]) + '</div>'; }).join('') +
+        (c.extraChecks || []).map(function (x) { var cur = (edit && u[x.key]) || [], opt = typeof x.options === 'function' ? x.options() : (x.options || []);
+          return '<div class="lfa-field" data-show="' + esc(x.key) + '"><label class="lfa-field-label">' + esc(x.label) + '</label>' + (x.hint ? '<div class="lfa-hint">' + esc(x.hint) + '</div>' : '') + '<div class="lfa-checks">' +
+            (opt.length ? opt.map(function (o) { return '<label class="lfa-check"><input type="checkbox" data-c="' + esc(x.key) + '" value="' + esc(o.value) + '"' + (cur.indexOf(o.value) >= 0 ? ' checked' : '') + '>' + esc(o.label) + '</label>'; }).join('') : '<span class="lfa-hint">' + esc(x.empty || '沒有選項') + '</span>') + '</div></div>'; }).join('') +
         (sup ? '<div class="lfa-note">👑 Superuser 是固定名單（寫在程式裡），不能刪除、不能改權限或停用；姓名可以改。</div>' : '');
-      var foot = '<div class="lfa-foot-left">' + (edit && !sup ? (c.forceLogout ? '<button type="button" class="lfa-btn lfa-btn-secondary" data-act="force">強制登出</button>' : '') + (c.remove ? '<button type="button" class="lfa-btn lfa-btn-danger" data-act="del">刪除</button>' : '') : '') + '</div><div class="lfa-foot-right"><button type="button" class="lfa-btn lfa-btn-primary" data-act="save">' + (edit ? '儲存姓名' : '新增') + '</button></div>';
-      openDrawer(edit ? '編輯成員' : '新增成員', body, foot);
+      var foot = '<div class="lfa-foot-left">' + (edit && !sup ? (c.forceLogout ? '<button type="button" class="lfa-btn lfa-btn-secondary" data-act="force">強制登出</button>' : '') + (c.remove ? '<button type="button" class="lfa-btn lfa-btn-danger" data-act="del">刪除</button>' : '') : '') + '</div><div class="lfa-foot-right">' + '<button type="button" class="lfa-btn lfa-btn-primary" data-act="save">' + (edit ? ((c.extraChecks || []).length ? '儲存' : '儲存姓名') : '新增') + '</button></div>';
+      if (st.ro) foot = '';
+      openDrawer(edit ? '編輯成員' : (st.ro ? '成員' : '新增成員'), body, foot);
+      var extras = (c.extraSwitches || []).concat(c.extraChecks || []);
+      var curRole = function () { return sup ? 'superuser' : q('[data-f="role"]').value; };
+      var showExtras = function () { extras.forEach(function (x) { var el = R.dBody.querySelector('[data-show="' + x.key + '"]'); if (el) el.hidden = !!(x.showIf && !x.showIf(curRole())); }); };
+      showExtras(); if (!sup) q('[data-f="role"]').addEventListener('change', showExtras);
+      var checks = function (data) { (c.extraChecks || []).forEach(function (x) { data[x.key] = [].map.call(R.dBody.querySelectorAll('[data-c="' + x.key + '"]:checked'), function (i) { return i.value; }); }); return data; };
+      if (st.ro) { R.dBody.querySelectorAll('input,select').forEach(function (el) { el.disabled = true; }); return; }
       if (edit) { // 開關、下拉：改了就存
         var patch = function (p) { return run(function () { return c.update(u.email, p); }).then(function () { Object.assign(u, p); reload(); }, function () {}); };
         if (!sup) {
@@ -176,12 +191,12 @@
       if (d) d.addEventListener('click', function () { confirmBox({ title: '刪除成員', message: '確定要刪除「' + (u.name || u.email) + '」嗎？刪除後就不能登入。', ok: '刪除', onOk: function () { run(function () { return c.remove(u.email); }, '已刪除').then(function () { closeDrawer(); reload(); }, function () {}); } }); });
       q('[data-act="save"]').addEventListener('click', async function (e) {
         var btn = e.currentTarget, name = q('[data-f="name"]').value.trim();
-        if (edit) { btn.disabled = true; try { await run(function () { return c.update(u.email, { name: name }); }); closeDrawer(); reload(); } catch (_) {} btn.disabled = false; return; }
+        if (edit) { btn.disabled = true; try { await run(function () { return c.update(u.email, checks({ name: name })); }); closeDrawer(); reload(); } catch (_) {} btn.disabled = false; return; }
         var email = q('[data-f="email"]').value.trim().toLowerCase();
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast('Email 格式不正確', true);
         if (sups.indexOf(email) >= 0) return toast('這個帳號已經是 Superuser', true);
         if ((c._data || []).some(function (x) { return x.email === email; })) return toast('這個帳號已在名單中', true);
-        var data = { email: email, name: name, role: q('[data-f="role"]').value, active: q('[data-f="active"]').checked };
+        var data = checks({ email: email, name: name, role: q('[data-f="role"]').value, active: q('[data-f="active"]').checked });
         R.dBody.querySelectorAll('[data-x]').forEach(function (el) { data[el.getAttribute('data-x')] = el.checked; });
         btn.disabled = true;
         try { await run(function () { return c.add(data); }, '已新增'); closeDrawer(); reload(); } catch (_) {}
@@ -204,6 +219,7 @@
             return '<div class="lfa-row"><div class="lfa-row-info"><div class="lfa-label">' + esc(f.label) + '</div>' + (f.hint ? '<div class="lfa-hint">' + esc(f.hint) + '</div>' : '') + '</div><div class="lfa-ctrl">' + ctrl + '</div></div>';
           }).join('') + '</div>';
       }).join('');
+      if (st.ro) { R.main.querySelectorAll('select,input,[data-save]').forEach(function (el) { el.disabled = true; }); return; }
       var fields = {}; (c.sections || []).forEach(function (s) { s.fields.forEach(function (f) { fields[f.key] = f; }); });
       var save = function (key, value) { var p = {}; p[key] = value; return run(function () { return c.save(p); }).then(function () { data[key] = value; }); };
       R.main.querySelectorAll('select[data-k], input[type="checkbox"][data-k]').forEach(function (el) {
@@ -227,19 +243,19 @@
     // ---------- 清單型 ----------
     function renderList(c, data) {
       var items = data || [], name = c.itemName || '項目', drag = null;
-      R.main.innerHTML = head(c) + '<div class="lfa-toolbar">' + searchBox(c, '搜尋…') + (c.save ? '<button type="button" class="lfa-btn lfa-btn-primary" data-add>＋ 新增' + esc(name) + '</button>' : '') + '</div><div class="lfa-card"><div class="lfa-card-head"><div class="lfa-card-title" data-count></div><div class="lfa-card-sub" data-sub></div></div><div data-list></div></div>';
+      R.main.innerHTML = head(c) + '<div class="lfa-toolbar">' + searchBox(c, '搜尋…') + (c.save && !st.ro ? '<button type="button" class="lfa-btn lfa-btn-primary" data-add>＋ 新增' + esc(name) + '</button>' : '') + '</div><div class="lfa-card"><div class="lfa-card-head"><div class="lfa-card-title" data-count></div><div class="lfa-card-sub" data-sub></div></div><div data-list></div></div>';
       var list = R.main.querySelector('[data-list]');
       var title = c.rowTitle || function (it) { return it.title || it.name || it.id; };
       function draw() {
         var s = (st.search[c.id] || '').trim().toLowerCase();
         var keys = c.searchKeys || (c.schema || []).map(function (f) { return f.key; });
         var rows = items.filter(function (it) { return !s || keys.some(function (k) { return String(it[k] == null ? '' : it[k]).toLowerCase().indexOf(s) >= 0; }); });
-        var canDrag = !s && !!c.reorder;
+        var canDrag = !s && !!c.reorder && !st.ro;
         R.main.querySelector('[data-count]').textContent = name + '（' + rows.length + '）';
         R.main.querySelector('[data-sub]').textContent = canDrag ? '拖曳左邊 ⋮⋮ 調整順序；點一列可以編輯' : '點一列可以編輯';
         list.innerHTML = rows.length ? rows.map(function (it, i) {
           var off = c.toggleKey && it[c.toggleKey] === false;
-          return '<div class="lfa-item' + (off ? ' lfa-off' : '') + '" data-id="' + esc(it.id) + '" tabindex="0"' + (canDrag ? ' draggable="true"' : '') + '><div class="lfa-item-left">' + (canDrag ? '<span class="lfa-grip">⋮⋮</span>' : '') + '<div class="lfa-avatar lfa-sq">' + (i + 1) + '</div><div class="lfa-item-info"><div class="lfa-item-title"><span>' + esc(title(it)) + '</span>' + (c.rowBadge && c.rowBadge(it) ? '<span class="lfa-badge">' + esc(c.rowBadge(it)) + '</span>' : '') + '</div>' + (c.rowSub ? '<div class="lfa-item-sub">' + esc(c.rowSub(it) || '') + '</div>' : '') + '</div></div><div class="lfa-item-right">' + (c.toggleKey ? sw('data-toggle="' + esc(it.id) + '"', it[c.toggleKey] !== false) : '') + '<span>›</span></div></div>';
+          return '<div class="lfa-item' + (off ? ' lfa-off' : '') + '" data-id="' + esc(it.id) + '" tabindex="0"' + (canDrag ? ' draggable="true"' : '') + '><div class="lfa-item-left">' + (canDrag ? '<span class="lfa-grip">⋮⋮</span>' : '') + '<div class="lfa-avatar lfa-sq">' + (i + 1) + '</div><div class="lfa-item-info"><div class="lfa-item-title"><span>' + esc(title(it)) + '</span>' + (c.rowBadge && c.rowBadge(it) ? '<span class="lfa-badge">' + esc(c.rowBadge(it)) + '</span>' : '') + '</div>' + (c.rowSub ? '<div class="lfa-item-sub">' + esc(c.rowSub(it) || '') + '</div>' : '') + '</div></div><div class="lfa-item-right">' + (c.toggleKey ? sw('data-toggle="' + esc(it.id) + '"', it[c.toggleKey] !== false, st.ro) : '') + '<span>›</span></div></div>';
         }).join('') : '<div class="lfa-empty-row">沒有符合的' + esc(name) + '</div>';
       }
       draw(); bindSearch(c, draw);
@@ -278,7 +294,9 @@
         return '<div class="lfa-field">' + lab + '<input type="' + t + '" class="lfa-input" data-k="' + esc(f.key) + '" value="' + esc(v) + '" placeholder="' + esc(f.placeholder || '') + '">' + (f.type === 'image' ? '<img class="lfa-img" data-img="' + esc(f.key) + '" alt=""' + (v ? ' src="' + esc(v) + '"' : ' hidden') + '>' : '') + '</div>';
       }).join('');
       var foot = '<div class="lfa-foot-left">' + (edit && c.remove ? '<button type="button" class="lfa-btn lfa-btn-danger" data-act="del">刪除</button>' : '') + '</div><div class="lfa-foot-right"><button type="button" class="lfa-btn lfa-btn-primary" data-act="save">' + (edit ? '儲存' : '新增') + '</button></div>';
-      openDrawer((edit ? '編輯' : '新增') + name, body, foot);
+      if (st.ro) foot = '';
+      openDrawer((st.ro ? '' : edit ? '編輯' : '新增') + name, body, foot);
+      if (st.ro) { R.dBody.querySelectorAll('input,select,textarea').forEach(function (el) { el.disabled = true; }); return; }
       R.dBody.querySelectorAll('[data-img]').forEach(function (img) {
         var inp = R.dBody.querySelector('[data-k="' + img.getAttribute('data-img') + '"]');
         img.onerror = function () { img.hidden = true; };
@@ -317,8 +335,8 @@
     }
 
     // ---------- 對外 ----------
-    function setAccess(ok, msg) {
-      st.access = !!ok;
+    function setAccess(ok, msg, o) {
+      st.access = !!ok; st.ro = !!(o && o.readOnly);
       R.gate.hidden = !!ok; R.layout.hidden = !ok;
       R.gateMsg.textContent = msg || (ok ? '' : '只有 Superuser 可以使用這一頁');
       if (!ok) { closeDrawer(); renderTop(); return; }

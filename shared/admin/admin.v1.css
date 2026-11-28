@@ -52,6 +52,15 @@ html.lfa-lock, html.lfa-lock body { overflow:hidden; }
 .lfa-theme:hover { background:var(--lfa-surface-hover); }
 .lfa-title { font-size:16px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
+/* 上面有站台 Header（DX、YA、SR：手機 46px、≥640px 48px） */
+.lfa-under-header .lfa-top { top:46px; padding-top:0; height:56px; }
+.lfa-under-header .lfa-side { top:126px; }
+@media (min-width:640px) { .lfa-under-header .lfa-top { top:48px; } .lfa-under-header .lfa-side { top:128px; } }
+.lfa-under-header { min-height:calc(100dvh - 46px); }
+.lfa-checks { display:flex; flex-wrap:wrap; gap:6px 14px; }
+.lfa-check { display:inline-flex; align-items:center; gap:6px; font-size:14px; white-space:nowrap; cursor:pointer; }
+.lfa-check input { accent-color:var(--lfa-primary); width:16px; height:16px; }
+
 /* 版面 */
 .lfa-wrap { padding:24px 28px 64px; }
 .lfa-layout { display:flex; gap:28px; align-items:flex-start; }
