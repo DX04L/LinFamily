@@ -1,8 +1,8 @@
-/* LF 共用後台 v1（畫面）— 只作用在 .lfa 裡面。網址：https://clc-dx04.pages.dev/lf/shared/admin/admin.v1.css */
+/* LF 共用後台 v1（畫面）— 只作用在 .lfa 裡面。網址：https://clc-dx04.pages.dev/lf/shared/admin/admin.v1.css */ 引用版本 ?v=7（11-29：DX 深色主色修正、.lfa-vars、表格元件）
 @font-face { font-family:"CLC Arial"; src:local("Arial"),local("ArialMT"); font-weight:100 549; }
 @font-face { font-family:"CLC Arial"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:550 1000; }
 
-.lfa {
+.lfa, .lfa-vars {
   --lfa-font:"CLC Arial", Arial, "Microsoft JhengHei", "PingFang TC", sans-serif;
   --lfa-r-sm:6px; --lfa-r-md:10px; --lfa-r-lg:14px; --lfa-t:.2s cubic-bezier(.25,.8,.25,1);
   /* LF：中性灰＋沉穩藍（不是死黑死白） */
@@ -12,11 +12,13 @@
   --lfa-border:#DDE0E5; --lfa-text:#1F2328; --lfa-muted:#5F6670;
   --lfa-danger:#D13B3B; --lfa-danger-soft:rgba(209,59,59,.1); --lfa-warning:#B7791F;
   --lfa-shadow:0 6px 20px rgba(31,35,40,.08);
+}
+.lfa {
   font-family:var(--lfa-font); color:var(--lfa-text); background:var(--lfa-bg);
   line-height:1.5; min-height:100vh; min-height:100dvh; box-sizing:border-box;
   -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
 }
-html.dark .lfa {
+html.dark .lfa, html.dark .lfa-vars {
   --lfa-primary:#5B8DEF; --lfa-primary-hover:#4C7DDD; --lfa-primary-soft:rgba(91,141,239,.16);
   --lfa-accent:#7F9BD4; --lfa-warm:#C9D3E6;
   --lfa-bg:#191B1F; --lfa-surface:#202328; --lfa-surface-hover:#272A30; --lfa-surface-alt:#1C1E22;
@@ -24,14 +26,14 @@ html.dark .lfa {
   --lfa-danger:#E26060; --lfa-danger-soft:rgba(226,96,96,.15); --lfa-warning:#E0A43C;
   --lfa-shadow:0 8px 24px rgba(0,0,0,.4); color-scheme:dark;
 }
-.lfa[data-brand="DX"] {
+.lfa[data-brand="DX"], .lfa-vars[data-brand="DX"] {
   --lfa-primary:#007E8A; --lfa-primary-hover:#00646E; --lfa-primary-soft:rgba(0,126,138,.12);
   --lfa-accent:#269BA6; --lfa-warm:#E0F4F6;
   --lfa-bg:#EEF1F5; --lfa-surface-hover:#F5F8FA; --lfa-surface-alt:#F4F6F9; --lfa-border:#D4DBE3;
   --lfa-text:#11131B; --lfa-muted:#5A6478; --lfa-shadow:0 6px 20px rgba(17,19,27,.08);
 }
-html.dark .lfa[data-brand="DX"] {
-  --lfa-primary-hover:#006670; --lfa-primary-soft:rgba(0,126,138,.18); --lfa-accent:#38B2BE; --lfa-warm:#D0ECEF;
+html.dark .lfa[data-brand="DX"], html.dark .lfa-vars[data-brand="DX"] {
+  --lfa-primary:#007E8A; --lfa-primary-hover:#006670; --lfa-primary-soft:rgba(0,126,138,.18); --lfa-accent:#38B2BE; --lfa-warm:#D0ECEF;
   --lfa-bg:#11131B; --lfa-surface:#161924; --lfa-surface-hover:#1E2230; --lfa-surface-alt:#12151E;
   --lfa-border:#272C3D; --lfa-text:#F0F3F8; --lfa-muted:#8A92A6; --lfa-shadow:0 8px 24px rgba(0,0,0,.5);
 }
@@ -65,6 +67,7 @@ html.lfa-lock, html.lfa-lock body { overflow:hidden; }
 .lfa-wrap { padding:24px 28px 64px; }
 .lfa-layout { display:flex; gap:28px; align-items:flex-start; }
 .lfa-side { width:250px; flex-shrink:0; position:sticky; top:82px; }
+.lfa-nav + .lfa-side-title { margin-top:18px; }
 .lfa-side-title { font-size:12px; font-weight:700; letter-spacing:.6px; color:var(--lfa-muted); padding:0 12px 8px; }
 .lfa-nav { list-style:none; display:flex; flex-direction:column; gap:4px; }
 .lfa-nav-item { position:relative; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px;
@@ -184,6 +187,30 @@ html.lfa-lock, html.lfa-lock body { overflow:hidden; }
 .lfa-gate-icon { font-size:40px; margin-bottom:12px; }
 .lfa-gate-msg { font-size:15px; color:var(--lfa-muted); }
 
+/* 表格與所見即所得欄位（給還沒改成設定檔的舊頁面用，例如 YA 場地後台；外層加 class="lfa-vars" data-brand="DX" 借用顏色） */
+.lfa-table-wrap { overflow-x:auto; padding:0 !important; }
+.lfa-table { width:100%; border-collapse:separate; border-spacing:0; text-align:left; font-size:14px; color:var(--lfa-text); }
+.lfa-table th { position:sticky; top:0; z-index:5; background:var(--lfa-surface-alt); color:var(--lfa-muted); font-size:12px; font-weight:700;
+  padding:10px 12px; border-bottom:1px solid var(--lfa-border); white-space:nowrap; }
+.lfa-table td { background:var(--lfa-surface); padding:10px 12px; border-bottom:1px solid var(--lfa-border); vertical-align:top; transition:background-color var(--lfa-t); }
+.lfa-table tbody tr:last-child td { border-bottom:none; }
+.lfa-table tbody tr:hover td { background:var(--lfa-surface-hover); }
+.lfa-edit { outline:none; border-radius:var(--lfa-r-sm); padding:3px 6px; margin:-3px -6px; cursor:text; transition:background-color var(--lfa-t), box-shadow var(--lfa-t); }
+.lfa-edit:hover { background:var(--lfa-surface-alt); box-shadow:inset 0 0 0 1px var(--lfa-border); }
+.lfa-edit:focus { background:var(--lfa-surface); box-shadow:inset 0 0 0 2px var(--lfa-primary); }
+.lfa-edit[contenteditable="false"] { cursor:default; background:none; box-shadow:none; }
+.lfa-btn-sm { padding:5px 10px; font-size:12px; }
+.lfa-icon-btn { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:var(--lfa-r-sm); border:1px solid var(--lfa-border);
+  background:var(--lfa-surface-alt); color:var(--lfa-muted); font-size:12px; cursor:pointer; transition:all var(--lfa-t); }
+.lfa-icon-btn:hover:not(:disabled) { border-color:var(--lfa-primary); color:var(--lfa-primary); }
+.lfa-icon-btn:disabled { opacity:.3; cursor:not-allowed; }
+.lfa-icon-btn.lfa-icon-danger:hover:not(:disabled) { border-color:var(--lfa-danger); color:var(--lfa-danger); background:var(--lfa-danger-soft); }
+.lfa-seg { display:inline-flex; padding:3px; gap:2px; background:var(--lfa-surface-alt); border:1px solid var(--lfa-border); border-radius:var(--lfa-r-md); }
+.lfa-seg > button { padding:5px 12px; border:none; background:none; border-radius:var(--lfa-r-sm); font-size:13px; font-weight:600; color:var(--lfa-muted); cursor:pointer; }
+.lfa-seg > button.lfa-on { background:var(--lfa-surface); color:var(--lfa-primary); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.lfa-tools { display:flex; align-items:center; justify-content:space-between; gap:10px 16px; flex-wrap:wrap; padding:12px 18px; border-bottom:1px solid var(--lfa-border); }
+.lfa-tools-label { font-size:12px; font-weight:700; color:var(--lfa-muted); margin-right:6px; }
+
 /* 手機（< 768px）：iPhone 設定式 */
 @media (max-width:767px) {
   .lfa-wrap { padding:16px 14px 48px; }
@@ -192,6 +219,7 @@ html.lfa-lock, html.lfa-lock body { overflow:hidden; }
   .lfa-nav { background:var(--lfa-surface); border:1px solid var(--lfa-border); border-radius:var(--lfa-r-lg); gap:0; overflow:hidden; }
   .lfa-nav-item { padding:14px 16px; border-radius:0; border-bottom:1px solid var(--lfa-border); }
   .lfa-nav-item:last-child { border-bottom:none; }
+  .lfa-side-title { padding:0 16px 6px; }
   .lfa-nav-item.lfa-on { background:var(--lfa-surface); color:var(--lfa-text); }
   .lfa-nav-item.lfa-on::before { display:none; }
   .lfa-chev { display:inline-block; }
