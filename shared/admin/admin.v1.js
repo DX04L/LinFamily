@@ -123,6 +123,13 @@
     }
     R.dClose.addEventListener('click', closeDrawer); R.backdrop.addEventListener('click', closeDrawer);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.drawerOpen && !root.querySelector('.lfa-modal')) closeDrawer(); });
+    // 電腦版：單行欄位按 Enter＝按「儲存」；中文輸入法選字中（isComposing）不觸發；多行欄位照常換行；Esc 關閉面板（上一行）
+    R.dBody.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.shiftKey) return;
+      var t = e.target; if (!t.matches('input') || /^(checkbox|radio|file|button|submit)$/.test(t.type)) return;
+      var b = R.dFoot.querySelector('[data-act="save"]'); if (!b || b.disabled) return;
+      e.preventDefault(); b.click();
+    });
     var q = function (sel) { return R.dBody.querySelector(sel) || R.dFoot.querySelector(sel); };
     var sw = function (attrs, on, dis) { return '<label class="lfa-switch"><input type="checkbox" ' + attrs + (on ? ' checked' : '') + (dis ? ' disabled' : '') + '><span class="lfa-slider"></span></label>'; };
     var searchBox = function (c, ph) { return '<div class="lfa-search"><input type="search" class="lfa-input" data-search placeholder="' + esc(ph) + '" value="' + esc(st.search[c.id] || '') + '"></div>'; };
