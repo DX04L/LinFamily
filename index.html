@@ -724,6 +724,10 @@
       },
       error: err => toast('排列儲存失敗：' + errText(err))
     });
+    // 電腦版排列是「每個欄數各存一份」，欄數＝#lfApps 寬度能放幾格。共用引擎只在視窗 resize 時重算欄數，
+    // 但載入時 #lfApps 寬度常還沒定（Welcome／載入中、捲軸出現前後），算出的欄數跟平常不同 → 套到另一份舊排列，
+    // 之後拖的也存進那份，看起來就是「回來又跑回舊的」。#lfApps 寬度一變就通知引擎重算欄數。
+    if (window.ResizeObserver) { let lastW = 0; new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); if (w && w !== lastW) { lastW = w; dispatchEvent(new Event('resize')); } }).observe($('lfApps')); }
     const layoutKey = mode => 'linfamily_layout_' + mode + '_' + (user ? user.uid : '');
     // 排完馬上點 App 換頁時，雲端寫入常被中斷；先在這台裝置標記「還沒上傳」，雲端確認後才清掉。
     // 回到 LF 時有標記＝這台裝置的排列比雲端新：以本機為準、補傳，不讓雲端舊排列蓋回來。
