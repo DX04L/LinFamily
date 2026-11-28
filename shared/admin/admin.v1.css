@@ -1,4 +1,4 @@
-/* LF 共用後台 v1（畫面）— 只作用在 .lfa 裡面。網址：https://clc-dx04.pages.dev/lf/shared/admin/admin.v1.css */ 引用版本 ?v=7（11-29：DX 深色主色修正、.lfa-vars、表格元件）
+/* LF 共用後台 v1（畫面）— 只作用在 .lfa 裡面。網址：https://clc-dx04.pages.dev/lf/shared/admin/admin.v1.css  引用版本 ?v=7（11-29：DX 深色主色修正、.lfa-vars、表格元件） */
 @font-face { font-family:"CLC Arial"; src:local("Arial"),local("ArialMT"); font-weight:100 549; }
 @font-face { font-family:"CLC Arial"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:550 1000; }
 
