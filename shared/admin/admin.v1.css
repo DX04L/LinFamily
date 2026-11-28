@@ -5,22 +5,24 @@
 .lfa {
   --lfa-font:"CLC Arial", Arial, "Microsoft JhengHei", "PingFang TC", sans-serif;
   --lfa-r-sm:6px; --lfa-r-md:10px; --lfa-r-lg:14px; --lfa-t:.2s cubic-bezier(.25,.8,.25,1);
-  --lfa-primary:#4E8B7E; --lfa-primary-hover:#3E7368; --lfa-primary-soft:rgba(78,139,126,.12);
-  --lfa-accent:#8FBFB0; --lfa-warm:#EADFC8;
-  --lfa-bg:#E6E7E9; --lfa-surface:#FFFFFF; --lfa-surface-hover:#F7F8F8; --lfa-surface-alt:#F3F4F5;
-  --lfa-border:#D5D8DC; --lfa-text:#1C1C1C; --lfa-muted:#5F6865;
-  --lfa-danger:#D33838; --lfa-danger-soft:rgba(211,56,56,.1); --lfa-warning:#C98A1E;
-  --lfa-shadow:0 6px 20px rgba(28,28,28,.08);
+  /* LF：中性灰＋沉穩藍（不是死黑死白） */
+  --lfa-primary:#3D6BC4; --lfa-primary-hover:#335CAB; --lfa-primary-soft:rgba(61,107,196,.10);
+  --lfa-accent:#8FA6D0; --lfa-warm:#E3E6EC;
+  --lfa-bg:#F1F2F4; --lfa-surface:#FBFBFC; --lfa-surface-hover:#F3F4F6; --lfa-surface-alt:#F5F6F8;
+  --lfa-border:#DDE0E5; --lfa-text:#1F2328; --lfa-muted:#5F6670;
+  --lfa-danger:#D13B3B; --lfa-danger-soft:rgba(209,59,59,.1); --lfa-warning:#B7791F;
+  --lfa-shadow:0 6px 20px rgba(31,35,40,.08);
   font-family:var(--lfa-font); color:var(--lfa-text); background:var(--lfa-bg);
   line-height:1.5; min-height:100vh; min-height:100dvh; box-sizing:border-box;
   -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
 }
 html.dark .lfa {
-  --lfa-primary-hover:#3D7267; --lfa-primary-soft:rgba(78,139,126,.16);
-  --lfa-bg:#141615; --lfa-surface:#1C1F1E; --lfa-surface-hover:#242826; --lfa-surface-alt:#181A19;
-  --lfa-border:#2E3432; --lfa-text:#F2F4F3; --lfa-muted:#9AA5A1;
-  --lfa-danger:#E05252; --lfa-danger-soft:rgba(224,82,82,.15); --lfa-warning:#E5A93C;
-  --lfa-shadow:0 8px 24px rgba(0,0,0,.45); color-scheme:dark;
+  --lfa-primary:#5B8DEF; --lfa-primary-hover:#4C7DDD; --lfa-primary-soft:rgba(91,141,239,.16);
+  --lfa-accent:#7F9BD4; --lfa-warm:#C9D3E6;
+  --lfa-bg:#191B1F; --lfa-surface:#202328; --lfa-surface-hover:#272A30; --lfa-surface-alt:#1C1E22;
+  --lfa-border:#30343B; --lfa-text:#E8EAED; --lfa-muted:#9BA1AA;
+  --lfa-danger:#E26060; --lfa-danger-soft:rgba(226,96,96,.15); --lfa-warning:#E0A43C;
+  --lfa-shadow:0 8px 24px rgba(0,0,0,.4); color-scheme:dark;
 }
 .lfa[data-brand="DX"] {
   --lfa-primary:#007E8A; --lfa-primary-hover:#00646E; --lfa-primary-soft:rgba(0,126,138,.12);
@@ -46,6 +48,8 @@ html.lfa-lock, html.lfa-lock body { overflow:hidden; }
 .lfa-back { display:inline-flex; align-items:center; gap:4px; padding:6px 12px; border:1px solid var(--lfa-border);
   border-radius:var(--lfa-r-sm); font-size:14px; font-weight:600; color:var(--lfa-text); text-decoration:none; white-space:nowrap; cursor:pointer; background:none; }
 .lfa-back:hover { background:var(--lfa-surface-hover); border-color:var(--lfa-primary); }
+.lfa-theme { margin-left:auto; flex-shrink:0; width:36px; height:36px; border-radius:var(--lfa-r-sm); border:1px solid var(--lfa-border); background:none; cursor:pointer; font-size:16px; }
+.lfa-theme:hover { background:var(--lfa-surface-hover); }
 .lfa-title { font-size:16px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
 /* 版面 */

@@ -1,7 +1,7 @@
 /* LF 共用後台 v1（只管畫面，不碰資料庫）
  * 網址：https://clc-dx04.pages.dev/lf/shared/admin/admin.v1.js（＋ admin.v1.css）
  * 用法：const ui = LFAdmin.mount(document.getElementById('app'), {
- *   brand: 'LF' | 'DX', title: '全站設定', backHref: './',
+ *   brand: 'LF' | 'DX', title: '全站設定', backHref: './', themeKey: 'linfamily_theme'（深淺模式存哪個 localStorage key）,
  *   categories: [ { id, icon, title, desc, badge, type: 'users' | 'form' | 'list', comingSoon, ...見下方 } ]
  * });
  * ui.setAccess(true) 顯示內容；ui.setAccess(false, '只有 Superuser 可以使用') 顯示提示。
@@ -27,7 +27,7 @@
     root.classList.add('lfa');
     root.setAttribute('data-brand', opts.brand || 'LF');
     root.innerHTML =
-      '<header class="lfa-top"><a class="lfa-back" href="' + esc(opts.backHref || './') + '">‹ <span data-r="backText">返回</span></a><div class="lfa-title" data-r="title"></div></header>' +
+      '<header class="lfa-top"><a class="lfa-back" href="' + esc(opts.backHref || './') + '">‹ <span data-r="backText">返回</span></a><div class="lfa-title" data-r="title"></div><button type="button" class="lfa-theme" data-r="theme" aria-label="切換深淺模式"></button></header>' +
       '<div class="lfa-wrap"><div class="lfa-gate" data-r="gate"><div class="lfa-gate-icon">🔒</div><div class="lfa-gate-msg" data-r="gateMsg">確認登入中…</div></div>' +
       '<div class="lfa-layout" data-r="layout" data-view="menu" hidden><nav class="lfa-side"><div class="lfa-side-title">' + esc(opts.sideTitle || '分類') + '</div><ul class="lfa-nav" data-r="nav"></ul></nav><section class="lfa-main" data-r="main"></section></div></div>' +
       '<div class="lfa-backdrop" data-r="backdrop"></div><aside class="lfa-drawer" data-r="drawer" aria-hidden="true"><div class="lfa-drawer-head"><h2 class="lfa-drawer-title" data-r="dTitle"></h2><button type="button" class="lfa-x" data-r="dClose" aria-label="關閉">×</button></div><div class="lfa-drawer-body" data-r="dBody"></div><div class="lfa-drawer-foot" data-r="dFoot"></div></aside>' +
@@ -53,6 +53,16 @@
       root.appendChild(ov);
     }
     async function run(fn, okMsg) { try { var r = await fn(); if (okMsg !== null) toast(okMsg || '已儲存'); return r; } catch (e) { fail(e); throw e; } }
+
+    // ---------- 深淺模式（opts.themeKey：存在 localStorage 的 key） ----------
+    function paintTheme() { var d = document.documentElement.classList.contains('dark'); R.theme.textContent = d ? '☀️' : '🌙'; R.theme.title = d ? '切換成淺色' : '切換成深色';
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', getComputedStyle(root).getPropertyValue('--lfa-surface').trim() || (d ? '#202328' : '#FBFBFC')); }
+    R.theme.addEventListener('click', function () {
+      var d = !document.documentElement.classList.contains('dark'); document.documentElement.classList.toggle('dark', d);
+      if (opts.themeKey) try { localStorage.setItem(opts.themeKey, d ? 'dark' : 'light'); } catch (_) {}
+      paintTheme(); opts.onTheme && opts.onTheme(d);
+    });
+    paintTheme();
 
     // ---------- 頂列、分類 ----------
     var catById = function (id) { return cats.filter(function (c) { return c.id === id; })[0]; };
