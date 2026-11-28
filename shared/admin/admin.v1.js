@@ -4,7 +4,7 @@
  *   brand: 'LF' | 'DX', title: '全站設定', backHref: './', themeKey: 'linfamily_theme'（深淺模式存哪個 localStorage key）,
  *   categories: [ { id, icon, title, desc, badge, type: 'users' | 'form' | 'list', comingSoon, ...見下方 } ]
  * });
- * ui.setAccess(true) 顯示內容；ui.setAccess(false, '只有 Superuser 可以使用') 顯示提示。
+ * ui.setAccent('#4E8B7E') 換主色（不給值＝用 CSS 預設）。ui.setAccess(true) 顯示內容；ui.setAccess(false, '只有 Superuser 可以使用') 顯示提示。
  *
  * type 'users'：roles:[{value,label}], superusers:[email], extraSwitches:[{key,label,hint}],
  *   load()→[{email,name,role,active,...}], add({email,name,role,active,...}), update(email, patch), remove(email), forceLogout(email)
@@ -307,6 +307,15 @@
       });
     }
 
+    // ---------- 主色（例如跟著 LF 每個人的背景主題） ----------
+    function setAccent(hex) {
+      var st = root.style;
+      if (!hex) { ['--lfa-primary', '--lfa-primary-hover', '--lfa-primary-soft'].forEach(function (k) { st.removeProperty(k); }); return; }
+      st.setProperty('--lfa-primary', hex);
+      st.setProperty('--lfa-primary-hover', 'color-mix(in srgb, ' + hex + ' 85%, #000)');
+      st.setProperty('--lfa-primary-soft', 'color-mix(in srgb, ' + hex + ' 14%, transparent)');
+    }
+
     // ---------- 對外 ----------
     function setAccess(ok, msg) {
       st.access = !!ok;
@@ -318,7 +327,7 @@
       if (catById(h) || !mq.matches) go(first, true); else { st.view = 'menu'; renderNav(); renderTop(); renderMain(); }
     }
     renderTop();
-    return { setAccess: setAccess, toast: toast, confirm: confirmBox, reload: reload, closeDrawer: closeDrawer };
+    return { setAccess: setAccess, setAccent: setAccent, toast: toast, confirm: confirmBox, reload: reload, closeDrawer: closeDrawer };
   }
   window.LFAdmin = { mount: mount, version: 1 };
 })();
