@@ -7,135 +7,25 @@
   <title>全站設定 · LinFamily</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="favicon.png?v=3">
-  <meta name="theme-color" content="#161716" id="metaThemeColor">
+  <meta name="theme-color" content="#141615" id="metaThemeColor">
   <script>
     (function () {
       var v = null; try { v = localStorage.getItem('linfamily_theme') || localStorage.getItem('linfamily_pixel_theme'); } catch (_) {}
       var dark = v ? v === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.classList.toggle('dark', dark);
-      document.getElementById('metaThemeColor').setAttribute('content', dark ? '#161716' : '#E6E7E9');
+      document.getElementById('metaThemeColor').setAttribute('content', dark ? '#1C1F1E' : '#FFFFFF');
     })();
   </script>
+  <link rel="stylesheet" href="shared/admin/admin.v1.css?v=1">
+  <style>html, body { margin:0; }</style>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-  <style>
-    /* 字型與 DX 相同：英文 Arial（粗體用 Arial Bold）、中文微軟正黑體 */
-    @font-face { font-family:"CLC Arial"; src:local("Arial"),local("ArialMT"); font-weight:100 549; }
-    @font-face { font-family:"CLC Arial"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:550 1000; }
-
-    /* 色系：墨黑 #1C1C1C、松綠 #4E8B7E、鼠尾草綠 #8FBFB0、奶油米 #EADFC8、淺灰 #E6E7E9（底色） */
-    :root {
-      --ink:#1C1C1C; --pine:#4E8B7E; --sage:#8FBFB0; --cream:#EADFC8; --cloud:#E6E7E9;
-      --teal:var(--pine);
-      --bg:var(--cloud); --surface:#FFFFFF; --text:var(--ink); --muted:#5E6B67;
-      --border:rgba(28,28,28,.12); --btn:rgba(28,28,28,.06); --btn-h:rgba(28,28,28,.11);
-      --shadow:0 18px 40px rgba(28,28,28,.16);
-    }
-    html.dark {
-      --teal:var(--sage);
-      --bg:#161716; --surface:#161924; --text:#F1F1EF; --muted:#A8B5B0;
-      --border:rgba(255,255,255,.1); --btn:rgba(255,255,255,.05); --btn-h:rgba(255,255,255,.1);
-      --shadow:0 20px 45px rgba(0,0,0,.55);
-      color-scheme:dark;
-    }
-    * { box-sizing:border-box; }
-    html, body { margin:0; }
-    body {
-      min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
-      background:var(--bg); color:var(--text);
-      font-family:"CLC Arial", Arial, "Microsoft JhengHei", "微軟正黑體", "PingFang TC", "Noto Sans TC", sans-serif;
-      -webkit-font-smoothing:antialiased; transition:background-color .3s, color .3s;
-    }
-    button, input, select { font:inherit; color:inherit; }
-    /* 版面與字體大小照 DX 的 admin-users.html（基準 15px） */
-    html { font-size:15px; }
-    main { width:100%; max-width:48rem; margin:0 auto; padding:calc(1.75rem + env(safe-area-inset-top)) 1rem 1.75rem; display:flex; flex-direction:column; gap:1.25rem; }
-    .lf-back { align-self:flex-start; text-decoration:none; font-weight:700; font-size:.875rem; color:var(--teal); margin-bottom:-.5rem; }
-    h1 { margin:0; font-size:1.25rem; line-height:1.75rem; font-weight:800; }
-    .lf-note { color:var(--muted); font-size:.875rem; line-height:1.25rem; margin:0; }
-    .lf-box { border:1px solid var(--border); border-radius:.75rem; padding:1rem; font-size:.875rem; }
-    #lfBody { display:flex; flex-direction:column; gap:1.25rem; }
-    .lf-tabs { display:inline-flex; gap:4px; padding:4px; margin:0 0 1rem; border-radius:9999px; background:var(--btn, rgba(0,0,0,.05)); border:1px solid var(--border); }
-    .lf-tabs button { border:0; background:none; padding:.5rem 1rem; border-radius:9999px; font:inherit; font-size:.875rem; font-weight:700; color:var(--muted, #64748b); cursor:pointer; }
-    .lf-tabs button[aria-selected="true"] { background:var(--teal); color:#fff; }
-    #tabSecurity label { display:block; margin:.75rem 0; font-size:.875rem; font-weight:600; }
-    .lf-card { background:var(--surface); border:1px solid var(--border); border-radius:.75rem; padding:1rem; }
-    .lf-card h2 { margin:0; font-size:1rem; font-weight:700; }
-    form.lf-card > * + * { margin-top:.75rem; }
-    label { display:block; font-size:.875rem; }
-    .field { display:block; width:100%; margin-top:.25rem; padding:11px; border-radius:10px; background:var(--surface); border:1px solid var(--border); outline:none; font-size:1rem; }
-    html.dark .field { background:#161924; border-color:#334155; }
-    .field:focus { border-color:var(--teal); }
-    .lf-primary { padding:10px 17px; border-radius:10px; font-weight:700; border:0; cursor:pointer; background:var(--pine); color:#fff; font-size:1rem; }
-    .lf-head { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.75rem; }
-    .lf-count { font-size:.75rem; color:var(--muted); }
-    .lf-users { display:flex; flex-direction:column; gap:.5rem; font-size:.875rem; }
-    .lf-row { border:1px solid var(--border); border-radius:.75rem; padding:.75rem; display:flex; flex-direction:column; gap:.75rem; }
-    @media (min-width:640px) { .lf-row { flex-direction:row; align-items:center; justify-content:space-between; } .lf-btns { justify-content:flex-end; } }
-    .lf-row .lf-email { font-weight:600; word-break:break-all; }
-    .lf-row .lf-sub { font-size:.75rem; color:var(--muted); margin-top:.25rem; }
-    .lf-btns { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
-    .lf-btns button { border:1px solid var(--border); background:none; border-radius:.375rem; padding:.375rem .625rem; font-size:.75rem; cursor:pointer; color:var(--teal); }
-    .lf-btns button.lf-del, .lf-btns button.lf-off { color:#E0525E; }
-    .lf-btns button.lf-del { border-color:rgba(224,82,94,.5); }
-    .lf-btns button.lf-on { color:#34A37A; }
-    .lf-err { color:#E0525E; font-size:.875rem; margin:0; }
-    [hidden] { display:none !important; }
-  </style>
+  <script src="shared/admin/admin.v1.js?v=1"></script>
   <script defer src="js/lf-menu.js?v=7"></script>
 </head>
 <body>
-  <main>
-    <a class="lf-back" id="lfBack" href="./">‹ 返回</a>
-    <script>(function(){var b=new URLSearchParams(location.search).get('back');if(b&&/^[\w\/.-]+$/.test(b)&&b.indexOf('..')<0)document.getElementById('lfBack').href=b;})();</script>
-    <h1>⚙️ 全站設定</h1>
-    <p class="lf-note">Superuser 為固定名單（寫在程式裡）。Admin 可登入；Viewer 唯讀；User 可登入 LinFamily，但不能開 DX（含 YA、SR），登入也不會帶過去。編輯 App 只限 Superuser。新增者需使用相同 Google Email 登入。</p>
-    <div class="lf-box" id="lfGate">確認登入中…</div>
-    <div id="lfBody" hidden>
-      <div class="lf-tabs" role="tablist" aria-label="全站設定分頁">
-        <button type="button" role="tab" aria-selected="true" data-tab="users">👤 權限管理</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="security">🔒 休眠與登出</button>
-      </div>
-      <div id="tabUsers">
-      <form class="lf-card" id="lfUserAdd">
-        <h2>新增成員</h2>
-        <label>Google 帳號 Email<input class="field" id="lfUserEmail" type="email" placeholder="name@example.com" autocomplete="off"></label>
-        <label class="text-sm block">姓名（選填）<input class="field" id="lfUserName" type="text" maxlength="100" autocomplete="off" placeholder="可於登入後帶入 Google 姓名"></label>
-        <label>權限等級<select class="field" id="lfUserRole"><option value="admin">Admin（可登入）</option><option value="viewer">Viewer（唯讀）</option><option value="user">User（不含 DX、YA、SR）</option></select></label>
-        <button type="submit" class="lf-primary">新增成員</button>
-      </form>
-      <section class="lf-card">
-        <div class="lf-head"><h2>成員名單</h2><span class="lf-count" id="lfUsersCount"></span></div>
-        <div class="lf-users" id="lfUsersList"><div class="lf-note">讀取中…</div></div>
-      </section>
-      <p class="lf-err" id="lfUsersErr" hidden></p>
-      </div>
-      <div id="tabSecurity" hidden>
-        <form class="lf-card" id="lfSecForm">
-          <h2>休眠與自動登出（全站、所有使用者）</h2>
-          <p class="lf-note">以「最後一次操作」起算；App 關著的時間也算。<b>從 LinFamily 進來時</b>套用，包含從 LF 點進去的 DX、YA、SR；從 DX 直接進來時照 DX 的設定；YA、SR 用自己的連結開不受管制。休眠回 LF 的 Welcome，登出回 LF。</p>
-          <p><b>💻 電腦</b></p>
-          <label>休眠：多久沒操作就回到動態首頁
-            <select class="field" id="lfSecSleep"><option value="0">關閉</option><option value="5">5 分鐘</option><option value="10">10 分鐘</option><option value="15">15 分鐘</option><option value="30">30 分鐘</option><option value="60">60 分鐘</option></select></label>
-          <label>自動登出：多久沒操作就全站登出
-            <select class="field" id="lfSecLogout"><option value="0">關閉</option><option value="30">30 分鐘</option><option value="60">1 小時</option><option value="240">4 小時</option><option value="480">8 小時</option><option value="1440">1 天</option></select></label>
-          <p style="margin-top:8px"><b>📱 手機／平板</b></p>
-          <label>休眠：多久沒操作就回到動態首頁
-            <select class="field" id="lfSecMSleep"><option value="0">關閉</option><option value="5">5 分鐘</option><option value="10">10 分鐘</option><option value="15">15 分鐘</option><option value="30">30 分鐘</option><option value="60">60 分鐘</option></select></label>
-          <label>自動登出：多久沒操作就全站登出
-            <select class="field" id="lfSecMLogout"><option value="0">關閉</option><option value="30">30 分鐘</option><option value="60">1 小時</option><option value="240">4 小時</option><option value="480">8 小時</option><option value="1440">1 天</option></select></label>
-          <p style="margin-top:8px"><b>🔒 App 櫃密碼鎖（Superuser 帳號，防小朋友亂改）</b></p>
-          <label>密碼（數字，預設 0404）
-            <input class="field" id="lfSecPin" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="0404"></label>
-          <label>解鎖後幾分鐘內不用再輸入
-            <select class="field" id="lfSecPinMin"><option value="5">5 分鐘</option><option value="10">10 分鐘</option><option value="15">15 分鐘</option><option value="30">30 分鐘</option><option value="60">60 分鐘</option></select></label>
-          <button type="submit" class="lf-primary">儲存</button>
-          <p class="lf-note" id="lfSecMsg"></p>
-        </form>
-      </div>
-    </div>
-  </main>
+  <div id="lfAdmin"></div>
   <script>
   (function () {
     const firebaseConfig = {
@@ -153,145 +43,101 @@
       auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
     } catch (err) { console.warn('Firebase 無法啟動', err); }
 
-    // Superuser 固定名單（沿用舊版）
     const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
-    const ROLE_NAME = { admin: 'Admin', viewer: 'Viewer（唯讀）', user: 'User（不含 DX、YA、SR）' };
-    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const $ = id => document.getElementById(id);
-    const errText = err => err && err.code === 'permission-denied' ? '權限不足（請確認已用 Superuser 登入，以及 Firestore 規則）。' : '請稍後再試。';
-    if (!auth) { $('lfGate').textContent = '登入服務尚未載入，請重新整理。'; return; }
+    const now = () => firebase.firestore.FieldValue.serverTimestamp();
+    const users = () => db.collection('admin_users'), names = () => db.collection('admin_user_names');
+    const secRef = () => db.collection('linfamily_settings').doc('security');
+
+    // 返回：預設回 LF 首頁；?back= 可指定（例如從 HannahProjects 進來）
+    let back = './';
+    const b = new URLSearchParams(location.search).get('back');
+    if (b && /^[\w\/.-]+$/.test(b) && b.indexOf('..') < 0) back = b;
+    if (location.hash === '#security') history.replaceState(null, '', '#sleep'); // 舊連結
+
+    const SLEEP = [0, 5, 10, 15, 30, 60].map(v => ({ value: v, label: v ? v + ' 分鐘' : '關閉' }));
+    const LOGOUT = [[0, '關閉'], [30, '30 分鐘'], [60, '1 小時'], [240, '4 小時'], [480, '8 小時'], [1440, '1 天']].map(([value, label]) => ({ value, label }));
+    let sec = {};
+
+    const ui = LFAdmin.mount(document.getElementById('lfAdmin'), {
+      brand: 'LF', title: '全站設定', backHref: back,
+      categories: [
+        {
+          id: 'users', icon: '👤', title: '權限管理', type: 'users',
+          desc: 'Admin 可登入；Viewer 唯讀；User 可登入 LinFamily，但不能開 DX（含 YA、SR），登入也不會帶過去。新增者要用同一個 Google Email 登入。',
+          superusers: SUPERUSERS,
+          roles: [
+            { value: 'admin', label: 'Admin（可登入、可編輯）', short: 'Admin' },
+            { value: 'viewer', label: 'Viewer（唯讀）', short: 'Viewer' },
+            { value: 'user', label: 'User（不含 DX、YA、SR）', short: 'User' }
+          ],
+          async load() {
+            const [u, n] = await Promise.all([users().get(), names().get().catch(() => null)]);
+            const nm = new Map(n ? n.docs.map(d => [d.id, d.data().name]) : []);
+            const list = u.docs.map(d => Object.assign({ email: d.id }, d.data(), { name: nm.get(d.id) || '' }));
+            list.forEach(x => { if (!['admin', 'viewer', 'user'].includes(x.role)) x.role = 'admin'; });
+            SUPERUSERS.forEach(e => { if (!list.some(x => x.email === e)) list.push({ email: e, name: nm.get(e) || '' }); });
+            return list;
+          },
+          async add(d) {
+            const ref = users().doc(d.email);
+            if ((await ref.get()).exists) throw new Error('這個帳號已在名單中');
+            const batch = db.batch();
+            batch.set(ref, { role: d.role, active: d.active, updatedAt: now() });
+            if (d.name) batch.set(names().doc(d.email), { name: d.name });
+            await batch.commit();
+          },
+          async update(email, p) {
+            if ('name' in p) await names().doc(email).set({ name: p.name });
+            const rest = Object.assign({}, p); delete rest.name;
+            if (Object.keys(rest).length && !SUPERUSERS.includes(email)) await users().doc(email).update(Object.assign(rest, { updatedAt: now() }));
+          },
+          async remove(email) {
+            const batch = db.batch();
+            batch.delete(users().doc(email)); batch.delete(names().doc(email));
+            await batch.commit();
+          },
+          forceLogout: email => users().doc(email).update({ forceLogoutAt: now(), updatedAt: now() })
+        },
+        {
+          id: 'sleep', icon: '🔒', title: '休眠與登出', type: 'form',
+          desc: '套用所有使用者，以「最後一次操作」起算（App 關著的時間也算）。從 LinFamily 進來時套用，包含從 LF 點進去的 DX、YA、SR。休眠回 LF 的 Welcome，登出回 LF。改了約 1 分鐘內生效。',
+          sections: [
+            { title: '💻 電腦', fields: [
+              { key: 'sleepMin', label: '休眠', hint: '多久沒操作就回到動態首頁', type: 'select', options: SLEEP, def: 0 },
+              { key: 'logoutMin', label: '自動登出', hint: '多久沒操作就全站登出', type: 'select', options: LOGOUT, def: 0 }
+            ] },
+            { title: '📱 手機／平板', fields: [
+              { key: 'mSleepMin', label: '休眠', hint: '多久沒操作就回到動態首頁', type: 'select', options: SLEEP, def: 0 },
+              { key: 'mLogoutMin', label: '自動登出', hint: '選「關閉」就是永不登出', type: 'select', options: LOGOUT, def: 0 }
+            ] },
+            { title: '🔐 App 櫃密碼鎖', subtitle: 'Superuser 帳號用，防小朋友亂改', fields: [
+              { key: 'cabinetPin', label: '密碼', hint: '數字，至少 4 位，預設 0404', type: 'pin', maxlength: 12, def: '0404' },
+              { key: 'cabinetUnlockMin', label: '解鎖後幾分鐘內不用再輸入', type: 'select', options: [5, 10, 15, 30, 60].map(v => ({ value: v, label: v + ' 分鐘' })), def: 10 }
+            ] }
+          ],
+          async load() {
+            const d = (await secRef().get()).data() || {};
+            sec = Object.assign({}, d, { mSleepMin: d.mSleepMin ?? d.sleepMin ?? 0, mLogoutMin: d.mLogoutMin ?? d.logoutMin ?? 0 });
+            return sec;
+          },
+          async save(p) {
+            await secRef().set(Object.assign({}, p, { updatedAt: now() }), { merge: true });
+            Object.assign(sec, p);
+            try { // 本機快取，clc-sso.js 會先讀
+              localStorage.setItem('clc_security_lf', JSON.stringify({ sleepMin: sec.sleepMin || 0, logoutMin: sec.logoutMin || 0 }));
+              localStorage.setItem('clc_security_lf_m', JSON.stringify({ sleepMin: sec.mSleepMin || 0, logoutMin: sec.mLogoutMin || 0 }));
+            } catch (_) {}
+          }
+        },
+        { id: 'cabinet', icon: '🗂️', title: 'App 櫃', comingSoon: true },
+        { id: 'ai', icon: '✨', title: 'AI 助理', comingSoon: true }
+      ]
+    });
+
+    if (!auth) return ui.setAccess(false, '登入服務尚未載入，請重新整理。');
     auth.onAuthStateChanged(u => {
       const ok = !!(u && u.email && u.emailVerified && SUPERUSERS.includes(u.email.toLowerCase()));
-      $('lfGate').textContent = ok ? '' : '只有 Superuser 可以使用這一頁，請先回 LinFamily 登入。';
-      $('lfGate').hidden = ok; $('lfBody').hidden = !ok;
-      if (ok) loadUsers();
-    });
-    function usersErr(msg) { $('lfUsersErr').textContent = msg; $('lfUsersErr').hidden = !msg; }
-    function alertOk(t) { $('lfUsersErr').textContent = '✅ ' + t; $('lfUsersErr').hidden = false; }
-    // 分頁
-    document.querySelectorAll('.lf-tabs [data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-    function showTab(t) {
-      document.querySelectorAll('.lf-tabs [data-tab]').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === t ? 'true' : 'false'));
-      $('tabUsers').hidden = t !== 'users'; $('tabSecurity').hidden = t !== 'security';
-      if (t === 'security') loadSec();
-    }
-    if (location.hash === '#security') showTab('security');
-    // 休眠與自動登出：存在 linfamily_settings/security，四站的 clc-sso.js 都會讀
-    async function loadSec() {
-      try { const d = (await db.collection('linfamily_settings').doc('security').get()).data() || {};
-        $('lfSecSleep').value = String(d.sleepMin || 0); $('lfSecLogout').value = String(d.logoutMin || 0);
-        $('lfSecMSleep').value = String(d.mSleepMin ?? d.sleepMin ?? 0); $('lfSecMLogout').value = String(d.mLogoutMin ?? d.logoutMin ?? 0); $('lfSecPin').value = String(d.cabinetPin || '0404'); $('lfSecPinMin').value = String(d.cabinetUnlockMin || 10); } catch (err) { $('lfSecMsg').textContent = '讀取失敗：' + errText(err); }
-    }
-    $('lfSecForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      try {
-        const N = id => Number($(id).value);
-        await db.collection('linfamily_settings').doc('security').set({ sleepMin: N('lfSecSleep'), logoutMin: N('lfSecLogout'), mSleepMin: N('lfSecMSleep'), mLogoutMin: N('lfSecMLogout'), cabinetPin: ($('lfSecPin').value.trim() || '0404'), cabinetUnlockMin: N('lfSecPinMin'), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
-        try { localStorage.setItem('clc_security_lf', JSON.stringify({ sleepMin: N('lfSecSleep'), logoutMin: N('lfSecLogout') })); localStorage.setItem('clc_security_lf_m', JSON.stringify({ sleepMin: N('lfSecMSleep'), logoutMin: N('lfSecMLogout') })); } catch (_) {}
-        $('lfSecMsg').textContent = '✅ 已儲存，下次打開或 1 分鐘內生效。';
-      } catch (err) { $('lfSecMsg').textContent = '儲存失敗：' + errText(err); }
-    });
-    async function createWithName(ref, data) {
-      const name = $('lfUserName').value.trim();
-      if (!name) return ref.set(data);
-      const batch = db.batch();
-      batch.set(ref, data);
-      batch.set(db.collection('admin_user_names').doc(ref.id), { name });
-      await batch.commit();
-    }
-
-    async function deleteWithName(ref) {
-      if (!accountNames) return ref.delete();
-      const batch = db.batch();
-      batch.delete(ref);
-      batch.delete(db.collection('admin_user_names').doc(ref.id));
-      await batch.commit();
-    }
-
-    let accountNames = null;
-    async function loadAccountNames() {
-      try {
-        const snap = await db.collection('admin_user_names').get();
-        accountNames = new Map(snap.docs.map(doc => [doc.id, doc.data().name]));
-      } catch (err) {
-        accountNames = null;
-        console.warn('無法讀取姓名備註', err);
-      }
-    }
-
-    function nameMarkup(email, editable) {
-      if (!accountNames) return '';
-      const name = accountNames.get(email) || '';
-      return `<div class="text-sm break-words">姓名：${esc(name || '未填寫')}
-        ${editable ? `<button type="button" class="rounded-md border px-2 py-1 text-xs" data-edit-name="${esc(email)}">編輯姓名</button>` : ''}</div>`;
-    }
-
-    async function loadUsers() {
-      const list = $('lfUsersList');
-      try {
-        const snap = await db.collection('admin_users').get();
-        await loadAccountNames();
-        const rows = snap.docs.map(d => Object.assign({ email: d.id }, d.data())).sort((a, b) => a.email.localeCompare(b.email));
-        const all = SUPERUSERS.map(email => ({ email, sup: true })).concat(rows.filter(u => !SUPERUSERS.includes(u.email)));
-        $('lfUsersCount').textContent = all.length + ' 位成員';
-        list.innerHTML = all.map(u => u.sup
-          ? `<div class="lf-row"><div><div class="lf-email">${esc(u.email)}</div>${nameMarkup(u.email, true)}<div class="lf-sub">🔒 Superuser · 永久保留（不可刪除、不可降權）</div></div></div>`
-          : `<div class="lf-row" data-email="${esc(u.email)}"><div><div class="lf-email">${esc(u.email)}</div>${nameMarkup(u.email, true)}
-          <div class="lf-sub">${ROLE_NAME[u.role] || 'Admin'} · ${u.active === false ? '已停用' : '已啟用'}</div></div>
-          <div class="lf-btns"><select data-u="role" class="field" style="width:auto;margin:0" aria-label="權限等級">${Object.keys(ROLE_NAME).map(r => `<option value="${r}"${(ROLE_NAME[u.role] ? u.role : 'admin') === r ? ' selected' : ''}>${r === 'admin' ? 'Admin' : r === 'viewer' ? 'Viewer' : 'User'}</option>`).join('')}</select>
-          <button type="button" data-u="active" data-active="${u.active === false ? '0' : '1'}" class="${u.active === false ? 'lf-on' : 'lf-off'}">${u.active === false ? '啟用' : '停用'}</button>
-          <button type="button" data-u="force" class="lf-off" title="這個帳號在所有裝置上登出">強制登出</button>
-          <button type="button" data-u="del" class="lf-del">刪除</button></div></div>`).join('');
-        usersErr('');
-      } catch (err) { list.innerHTML = ''; usersErr('讀取失敗：' + errText(err)); }
-    }
-    $('lfUsersList').addEventListener('click', async event => {
-      const button = event.target.closest('[data-edit-name]');
-      if (!button || !accountNames) return;
-      const email = button.dataset.editName;
-      const name = prompt('姓名', accountNames.get(email) || '');
-      if (name === null) return;
-      const value = name.trim();
-      if (value.length > 100) { alert('姓名最多 100 個字元。'); return; }
-      button.disabled = true;
-      try {
-        await db.collection('admin_user_names').doc(email).set({ name: value });
-        await loadUsers();
-      } catch (err) {
-        alert('姓名儲存失敗：' + err.message);
-        button.disabled = false;
-      }
-    });
-    $('lfUsersList').addEventListener('click', async e => {
-      const b = e.target.closest('button[data-u]'); if (!b) return;
-      const email = b.closest('[data-email]').dataset.email, ref = db.collection('admin_users').doc(email);
-      try {
-        if (b.dataset.u === 'del') { if (!confirm('刪除 ' + email + '？')) return; await deleteWithName(ref); }
-        else if (b.dataset.u === 'force') { // 對方 App 開著會立刻登出；沒開著的話下次打開時登出
-          if (!confirm('讓 ' + email + ' 在所有裝置上登出？')) return;
-          await ref.update({ forceLogoutAt: firebase.firestore.FieldValue.serverTimestamp(), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-          usersErr(''); alertOk(email + ' 已設定強制登出'); return;
-        }
-        else await ref.update({ active: b.dataset.active !== '1', updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-        loadUsers();
-      } catch (err) { usersErr('更新失敗：' + errText(err)); }
-    });
-    $('lfUsersList').addEventListener('change', async e => {
-      const s = e.target.closest('select[data-u="role"]'); if (!s) return;
-      try { await db.collection('admin_users').doc(s.closest('[data-email]').dataset.email).update({ role: s.value, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); loadUsers(); }
-      catch (err) { usersErr('更新失敗：' + errText(err)); loadUsers(); }
-    });
-    $('lfUserAdd').addEventListener('submit', async e => {
-      e.preventDefault();
-      const email = $('lfUserEmail').value.trim().toLowerCase();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || SUPERUSERS.includes(email)) return usersErr('Email 格式不正確，或已是 Superuser。');
-      try {
-        const ref = db.collection('admin_users').doc(email);
-        if ((await ref.get()).exists) return usersErr('帳號已在名單中，請在下方編輯。');
-        const data = { role: $('lfUserRole').value, active: true, updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
-        await createWithName(ref, data);
-        $('lfUserEmail').value = ''; $('lfUserName').value = ''; loadUsers();
-      } catch (err) { usersErr('加入失敗：' + errText(err)); }
+      ui.setAccess(ok, ok ? '' : (u ? '只有 Superuser 可以使用全站設定。' : '請先回 LinFamily 登入（只有 Superuser 可以使用全站設定）。'));
     });
   })();
   </script>
