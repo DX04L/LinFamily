@@ -10,7 +10,7 @@
     'opacity:0;transform:translateY(-50px);transition:opacity .15s;pointer-events:none;';
   document.body.appendChild(ind);
   let startY = null, dy = 0;
-  const busy = () => document.querySelector('dialog[open]') || document.querySelector('.slot-grid.is-editing') || !document.getElementById('lfWelcome')?.hidden;
+  const busy = () => document.documentElement.classList.contains('lf-music-playing') || document.querySelector('dialog[open]') || document.querySelector('.slot-grid.is-editing') || !document.getElementById('lfWelcome')?.hidden;
   document.addEventListener('touchstart', e => {
     const target = e.target;
     const header = target.closest?.('.lf-top') &&
