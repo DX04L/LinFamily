@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130e', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130f', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null;
 
@@ -29,6 +29,13 @@
     });
   }
 
+  // 右邊要讓開多少：聊天圓圈（.lfc-bubble）有顯示時停在它上方 8px；沒顯示時可以放到離底 16px
+  function chatGap() {
+    var b = document.querySelector('.lfc-bubble'), r = b && b.getBoundingClientRect();
+    if (r && r.height && r.top < innerHeight && !(shell && !shell.hidden)) return Math.round(innerHeight - r.top + 8);
+    return 16;
+  }
+
   function mount(user) {
     var doc = firebase.firestore().collection('users').doc(user.uid).collection('music').doc('playlists');
     var lists = CLCMusicLists.create({
@@ -36,7 +43,7 @@
       save: function (d) { return doc.set({ lists: d.lists, current: d.current, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
     });
     return CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').then(function (fuzzy) {
-      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock', avoid: { right: 82, left: 140 },
+      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock2', avoid: { right: chatGap, left: 140 },
         onPlayingChange: function (on) { if (on) mp.hideTab(false); } });
       var p = new URLSearchParams(location.search);
       if (p.get('music') === '1') mp.open();
@@ -64,6 +71,8 @@
       if (history.state && history.state.lfShell && !history.state.root) history.back(); else closeApp();
     });
     // 框裡換頁時，網址列跟著更新（同網域才讀得到），重新整理會回到同一頁
+    // 點框裡的頁面時（焦點跑進框裡）播放器也要縮回去
+    addEventListener('blur', function () { setTimeout(function () { if (mp && document.activeElement === frame) mp.close(); }, 0); });
     frame.addEventListener('load', function () {
       try {
         var href = frame.contentWindow.location.href; if (!/^https?:/.test(href)) return;
@@ -80,11 +89,13 @@
     frame.src = href; shell.hidden = false; document.documentElement.style.overflow = 'hidden';
     // replace＝一進來就開在框裡（前面沒有桌面那一頁），🏠 不能用「返回」，要直接關框
     history[replace ? 'replaceState' : 'pushState']({ lfShell: 1, root: !!replace }, '', appUrl(href));
+    align();
   }
   function closeApp() {
     if (!shell) return;
     shell.hidden = true; frame.src = 'about:blank'; document.documentElement.style.overflow = '';
     if (mp) mp.hideTab(false);
+    align();
     var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
     history.replaceState(null, '', u.href);
   }
@@ -92,6 +103,16 @@
     return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(url.pathname);
   }
 
+  // 框的 🏠 和右邊播放器把手同高
+  function align() {
+    if (mp) mp.refresh();
+    var h = document.getElementById('lfShellHome'), t = document.querySelector('.mp-tab');
+    if (!h || !t) return;
+    var r = t.getBoundingClientRect(); if (!r.height) return;
+    h.style.bottom = Math.round(innerHeight - r.bottom + (r.height - 44) / 2) + 'px';
+  }
+  addEventListener('resize', align);
+  document.addEventListener('click', function () { setTimeout(align, 350); });
   document.addEventListener('click', function (e) {
     if (!SHELL_OK || !mp || !mp.playing() || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href]');
