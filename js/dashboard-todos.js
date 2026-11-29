@@ -42,12 +42,12 @@ window.clcBuildTodoFields = function (area) {
   }
   return template.content;
 };
-// 卡片標題可改名：電腦點兩下、手機點一下 → 直接在標題上修改；Enter 或離開＝儲存，Esc＝取消。
+// 卡片標題可改名（所見即所得）：電腦點兩下、手機長按標題文字 → 直接在標題上修改；Enter 或離開＝儲存，Esc＝取消。
 window.clcTodoTitleEdit = function (h, { canEdit, save, fallback = '代辦事項' }) {
   const touch = matchMedia('(pointer:coarse)').matches;
-  h.addEventListener(touch ? 'click' : 'dblclick', e => {
+  const begin = e => {
     if (h.isContentEditable || !canEdit()) return;
-    e.preventDefault(); e.stopPropagation();
+    e?.preventDefault?.(); e?.stopPropagation?.();
     const before = h.textContent, handle = h.classList.contains('dk-handle');
     h.classList.remove('dk-handle'); // 修改時不要被當成拖曳把手
     h.contentEditable = 'true';
@@ -70,19 +70,36 @@ window.clcTodoTitleEdit = function (h, { canEdit, save, fallback = '代辦事項
       else if (ev.key === 'Escape') { ev.preventDefault(); h.removeEventListener('keydown', key); finish(false); h.blur(); }
     });
     h.addEventListener('blur', () => finish(true), { once: true });
-  });
-  if (!h.title) h.title = touch ? '點一下修改名稱' : '點兩下修改名稱';
+  };
+  if (touch) {
+    // 按滿 0.5 秒震一下，放開手指才進入修改（放開＝使用者手勢，iPhone 才會跳出鍵盤）
+    let timer = 0, ready = false, sx = 0, sy = 0;
+    const cancel = () => { clearTimeout(timer); timer = 0; ready = false; };
+    h.addEventListener('touchstart', e => {
+      if (h.isContentEditable || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      cancel();
+      timer = setTimeout(() => { timer = 0; ready = true; navigator.vibrate?.(12); }, 500);
+    }, { passive: true });
+    h.addEventListener('touchmove', e => { const t = e.touches[0]; if (t && Math.abs(t.clientX - sx) + Math.abs(t.clientY - sy) > 10) cancel(); }, { passive: true });
+    h.addEventListener('touchend', e => { const go = ready; cancel(); if (go) begin(e); });
+    h.addEventListener('touchcancel', cancel);
+    h.addEventListener('contextmenu', e => { if (!h.isContentEditable) e.preventDefault(); });
+  } else h.addEventListener('dblclick', begin);
+  if (!h.title) h.title = touch ? '長按修改名稱' : '點兩下修改名稱';
 };
 window.clcMountTodos = function (dashboard, {
   store, access = () => !!window.isSuperuser && !!window.db,
   account = () => window.currentAdminEmail, orderNamespace = 'clc_dx04_todo_order',
-  transcribeUrl = '/api/transcribe'
+  transcribeUrl = '/api/transcribe',
+  // 資料位置（每筆待辦一份文件；區域 id 放在文件 id 前面 ~area-…~）：DX＝dx04_todos；LF＝users/{uid}/todos
+  collection = () => window.db.collection('dx04_todos'), db = () => window.db
 } = {}) {
     // 今日待辦：Firestore dx04_todos（僅 Superuser）。文字或語音輸入，會自動辨識日期、時間與 #標籤。
     const todoAreas = new Map();
     const sharedTodoDocs = new Map();
     let stopTodoDiscovery;
-    const todoCollection = () => window.db.collection('dx04_todos');
+    const todoCollection = () => collection();
     const todosById = () => todoCollection().orderBy(firebase.firestore.FieldPath.documentId());
     function areaFromDoc(id) {
       return /^~(area-[a-f0-9-]+)~[^~]+$/.exec(id)?.[1];
@@ -106,7 +123,7 @@ window.clcMountTodos = function (dashboard, {
           const id = areaFromDoc(doc.id);
           if (affected.has(id)) sharedTodoDocs.get(id).push(doc);
         }
-        dashboard.discoverTodoAreas([...affected].filter(id => sharedTodoDocs.get(id).length));
+        dashboard.discoverTodoAreas?.([...affected].filter(id => sharedTodoDocs.get(id).length));
         for (const [widget, entry] of todoAreas) {
           const id = widget.dataset.widgetId;
           if (affected.has(id)) entry.receive(sharedTodoDocs.get(id));
@@ -325,7 +342,7 @@ window.clcMountTodos = function (dashboard, {
         const ids = Array.from(destination.body.querySelectorAll('.todo-row'), row => row.dataset.sortId);
         const index = ids.indexOf(drop.target);
         ids.splice(index < 0 ? 0 : index + Number(drop.after), 0, toId);
-        const moved = store ? await store.move(area, destination.area, id) : await window.db.runTransaction(async tx => {
+        const moved = store ? await store.move(area, destination.area, id) : await db().runTransaction(async tx => {
           const from = todoCollection().doc(id);
           const doc = await tx.get(from);
           if (!doc.exists) return false;
@@ -866,4 +883,5 @@ window.clcMountTodos = function (dashboard, {
       window.addEventListener('clc-admin-changed', syncTodoAreas);
       syncTodoAreas();
     }
+    return { refresh: syncTodoAreas }; // 登入者變了就呼叫（共用桌面 desk-cards 會自動呼叫）
 };

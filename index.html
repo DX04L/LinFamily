@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="https://clc-dx04.pages.dev/js/dashboard-widgets.css?v=11">
-  <link rel="stylesheet" href="css/lf-todos.css?v=13">
+  <link rel="stylesheet" href="css/lf-todos.css?v=14">
   <link rel="stylesheet" href="css/dashboard-todos.v1.css?v=20261128b">
   <link rel="stylesheet" href="css/lf-chat.css?v=31">
   <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desktop.v1.css?v=20">
+  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.css?v=1">
   <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/toolbar/toolbar.v1.css?v=1">
   <script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script>
   <script>
@@ -477,9 +478,8 @@
   <script src="js/lf-menu.js?v=7"></script>
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
-  <script src="js/dashboard-todos.js?v=20261128b"></script>
-  <script src="https://clc-dx04.pages.dev/js/dashboard-widgets.js?v=11"></script>
-  <script src="js/lf-todos.js?v=8"></script>
+  <script src="js/dashboard-todos.js?v=20261129a"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=1"></script>
   <script src="js/lf-chat.js?v=41"></script>
   <script>
   window.addEventListener('DOMContentLoaded', function () {
@@ -701,29 +701,38 @@
     const DESK_COL = 'linfamily_desktops';
     // ---------- 桌面（共用格子引擎） ----------
     // 電腦版格子固定 104px（圖示約 80＋間距 22），視窗變窄就少幾欄、放不下的暫時往下補（不存）；手機 4 欄平分（間距 16）；格高＝寬 × 1.3
-    const desk = window.clcDesktop($('lfApps'), {
-      cols: { desktop: 16, phone: 4 }, cell: { desktop: 104, phone: 88 }, ratio: 1.3, margin: { desktop: 11, phone: 8 },
-      waitLayout: true,
+    // 卡片（待辦區域、時鐘與天氣）的選單、刪除、改名、存檔都在共用 shared/desktop/desk-cards.v1.js（同 DX）。
+    // LF 每個家人各自一個使用者：卡片清單 users/{uid}/desktop/home、待辦 users/{uid}/todos（每筆一份文件）、排列 users/{uid}/desktop/{desktop|phone}。
+    const myDeskCol = () => db.collection('users').doc(user.uid);
+    const deskKit = window.clcDeskCards($('lfApps'), {
+      desk: { cols: { desktop: 16, phone: 4 }, cell: { desktop: 104, phone: 88 }, ratio: 1.3, margin: { desktop: 11, phone: 8 }, waitLayout: true },
       canEdit: () => !!role,
-      label: id => (apps.find(a => a.id === id) || {}).name || $('todoTitle-' + id)?.textContent || '這個待辦區域',
-      appMenu: id => apps.find(a => a.id === id)?.name,
-      menu: ({ id, type }) => {
-        if (!role) return [];
-        if (type === 'app') return [
-          { label: '編輯 App', run: () => openApp(id) },
-          { label: '新增選項', run: () => openAppEntries(id) }
-        ];
-        return [];
+      home: () => myDeskCol().collection('desktop').doc('home'),
+      todos: {
+        collection: () => myDeskCol().collection('todos'), db: () => db,
+        access: () => !!(role && user && db), account: () => user ? user.email : '',
+        orderNamespace: 'linfamily_todo_order', transcribeUrl: 'https://clc-dx04.pages.dev/api/transcribe'
       },
-      onDelete: (id, type) => type === 'card' ? desktopTodos.removeArea(id) : removeApp(id),
+      defaultCards: [],
+      todoClass: 'lf-todo-card',
       saveLayout: (mode, map) => {
         if (!user || !db) return;
         const t = String(Date.now());
         try { localStorage.setItem(layoutKey(mode), JSON.stringify(map)); localStorage.setItem(dirtyKey(mode), t); } catch (_) {}
         return pushLayout(mode, map, t);
       },
-      error: err => toast('排列儲存失敗：' + errText(err))
+      apps: {
+        add: cell => { if (cell) desk.placeNext(cell); addPos = null; cabinetOnly = false; openApp(null); },
+        menu: id => [
+          { label: '編輯 App', run: () => openApp(id) },
+          { label: '新增選項', run: () => openAppEntries(id) }
+        ],
+        label: id => apps.find(a => a.id === id)?.name,
+        remove: id => removeApp(id)
+      },
+      onChange: () => { try { if (tb.value()) applySearch(); } catch (_) {} } // tb 在下面才建立
     });
+    const desk = deskKit.desk;
     // 電腦版排列是「每個欄數各存一份」，欄數＝#lfApps 寬度能放幾格。共用引擎只在視窗 resize 時重算欄數，
     // 但載入時 #lfApps 寬度常還沒定（Welcome／載入中、捲軸出現前後），算出的欄數跟平常不同 → 套到另一份舊排列，
     // 之後拖的也存進那份，看起來就是「回來又跑回舊的」。#lfApps 寬度一變就通知引擎重算欄數。
@@ -762,14 +771,10 @@
     // 把目前 App 放上桌面（舊資料沒有座標時依 pos 順序自動排）
     function syncDesk() {
       const list = window.clcSlotGridNormalize(apps).slice().sort((a, b) => a.pos - b.pos), keep = new Set(list.map(a => a.id));
-      desk.ids().forEach(id => { if (!/^area-/.test(id) && !keep.has(id)) desk.drop(id); });
+      desk.ids().forEach(id => { if (!deskKit.isCard(id) && !keep.has(id)) desk.drop(id); });
       list.forEach(a => desk.put(a.id, renderTile(a, false), { type: 'app', searchText: () => a.name + ' ' + (a.url || '') }));
       if (tb.value()) applySearch();
     }
-    const desktopTodos = window.lfDesktopTodos($('lfApps'), { db, toast, layout: {
-      attach: (el, id) => desk.put(id, el, { type: 'card', w: 5, h: 3, minW: 3, minH: 2, searchText: () => el.textContent + ' ' + Array.from(el.querySelectorAll('textarea,input')).map(x => x.value).join(' ') }),
-      detach: id => desk.drop(id)
-    } });
     let globalApps = apps, myDesk = null, mySeen = [], deskUnsub = null, deskEmail = '', finishDeskWait;
     const deskKey = () => 'linfamily_desk_' + deskEmail;
     function withHannahBank(items, app = HANNAH_BANK) {
@@ -803,7 +808,7 @@
       if (deskUnsub) { deskUnsub(); deskUnsub = null; }
       deskEmail = email; myDesk = null;
       watchLayouts();
-      desktopTodos.sync(email);
+      deskKit.start(email && db ? user.uid : '');
       if (email) try { const c = JSON.parse(localStorage.getItem('linfamily_look_' + email) || 'null'); if (c) applyLook(c); } catch (_) {} // 先用上次的主題，不閃預設色
       if (email) {
         try { const c = JSON.parse(localStorage.getItem(deskKey()) || 'null'); if (Array.isArray(c)) myDesk = c; } catch (_) {}
@@ -813,7 +818,6 @@
             finish?.();
             const d = snap.exists ? snap.data() : null;
             myDesk = d && Array.isArray(d.items) ? d.items.filter(a => a && a.id && a.name) : null;
-            desktopTodos.sync(email, d?.todoAreas);
             mySeen = d && Array.isArray(d.seen) ? d.seen : [];
             applyLook(d || {}, true);
             try { if (myDesk) localStorage.setItem(deskKey(), JSON.stringify(myDesk)); else localStorage.removeItem(deskKey()); } catch (_) {}
@@ -1001,9 +1005,7 @@
     function addMenu(tab) {
       if (!role) return [];
       if (tab === 'apps') return [
-        { label: '新增 APP', run: () => { addPos = null; cabinetOnly = false; openApp(null); } },
-        { label: '新增待辦事項區域', run: () => desktopTodos.add() },
-        { label: '向上整理', run: () => desk.compact() }
+      ...deskKit.addItems(null)
       ];
       if (tab === 'all' && isSuper()) return [{ label: '新增 APP', run: () => { addPos = null; cabinetOnly = true; openApp(null); $('lfAppTitle').textContent = '新增 App 到 App 櫃'; } }];
       return [];

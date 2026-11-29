@@ -62,12 +62,8 @@ html :is(.lf-todo-card, .lf-todo-drawer) .todo-done-bar { border-top: 1px solid 
 
 .lf-todo-menu.is-card-popup > button:only-of-type { grid-column: 1 / -1; }
 
-/* 共用桌面：電腦版上方小橫槓可拖（手機隱藏，用長按）、標題也可拖 */
-#lfApps .lf-todo-card .drag-handle { z-index:2; cursor:grab; }
-#lfApps .lf-todo-card .drag-handle::before { content:''; width:36px; height:4px; border-radius:2px; background:currentColor; opacity:.35; }
-#lfApps .lf-todo-card .drag-handle:hover::before { opacity:.7; }
-@media (hover:none), (pointer:coarse) { #lfApps .lf-todo-card .drag-handle { display:none; } }
-#lfApps .lf-todo-card h2.dk-handle { cursor:grab; }
+/* 共用桌面卡片（shared/desktop/desk-cards.v1.css）：顏色跟每個人的背景主題 */
+#lfApps { --dkc-bg: var(--surface); --dkc-border: var(--border); --dkc-text: var(--text); --dkc-muted: var(--muted); --dkc-accent: var(--teal); }
 
 #lfApps .lf-todo-card { gap: 12px; }
 :is(.lf-todo-card, .lf-todo-drawer) form:focus-within { border-color: var(--teal); }

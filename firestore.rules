@@ -58,10 +58,20 @@ service cloud.firestore {
       allow read, write: if isSuper() || (isMember() && myEmail() == email);
     }
 
-    // 共用桌面排列（shared/desktop）：users/{uid}/desktop/{desktop|phone}，只有本人可讀寫
+    // 共用桌面（shared/desktop）：users/{uid}/desktop/{home|desktop|phone}（home＝卡片清單，另兩個＝排列），只有本人可讀寫
     match /users/{uid}/desktop/{device} {
-      allow read, write: if signedIn() && request.auth.uid == uid && device in ['desktop', 'phone']
+      allow read, write: if signedIn() && request.auth.uid == uid && device in ['home', 'desktop', 'phone']
         && (isSuper() || isMember());
+    }
+    // 桌面待辦（同 DX 格式，每筆一份文件；文件 id 前面 ~area-…~ ＝屬於哪個待辦區域），只有本人可讀寫
+    match /users/{uid}/todos/{todoId} {
+      allow read, delete: if signedIn() && request.auth.uid == uid && (isSuper() || isMember());
+      allow create, update: if signedIn() && request.auth.uid == uid && (isSuper() || isMember())
+        && request.resource.data.keys().hasOnly(['title', 'due', 'time', 'tag', 'done', 'doneAt', 'createdAt', 'updatedAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.done is bool;
     }
 
     // 家庭留言板（Family 分頁）：名單內的人都能看、能發言
