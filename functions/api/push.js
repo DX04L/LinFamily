@@ -74,5 +74,7 @@ export async function onRequestPost({ request, env }) {
     else if (r.status === 404 || r.status === 410) await fetch(`${base.split('/documents')[0]}/documents/${s._path}`, { method: 'DELETE', headers: auth }); // 裝置已取消訂閱
     else { const t = await r.text().catch(() => ''); fails.push(r.status + ' ' + t.slice(0, 80)); console.warn('push', r.status, t); }
   }));
-  return json({ ok: true, sent, total: targets.length, subs: subs.length, mine: subs.filter(s => s.email === me).length, fails });
+  const why = test ? {} : { self: subs.filter(s => s.email === me).length, oldKey: subs.filter(s => s.email !== me && s.key !== c.vapidPublicKey).length,
+    notInList: e.audience === 'all' ? 0 : subs.filter(s => s.email !== me && !list.includes(s.email)).length, off: subs.filter(s => (s.off || []).includes(ev)).length };
+  return json({ ok: true, sent, total: targets.length, subs: subs.length, mine: subs.filter(s => s.email === me).length, fails, why });
 }
