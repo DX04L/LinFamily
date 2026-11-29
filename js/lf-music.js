@@ -35,7 +35,7 @@
       save: function (d) { return doc.set({ lists: d.lists, current: d.current, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
     });
     return CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').then(function (fuzzy) {
-      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock', avoid: { right: 100, left: 74 } });
+      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock', avoid: { right: 92, left: 74 } });
       var p = new URLSearchParams(location.search);
       if (p.get('music') === '1') mp.open();
     });
