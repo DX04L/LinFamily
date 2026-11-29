@@ -1,0 +1,77 @@
+/*
+  /api/push：各站共用的推播發送（Cloudflare Pages Function；LF/DX/SR/YA 都打這支）
+  前端：shared/push/push.v1.js 的 CLCPush.notify(事件代號, { name, text })
+  流程：驗證登入者 → 讀事件登錄表 push_events/{站}.{事件}（沒登錄或關閉就不發）→ 讀 push_subs（該站的訂閱）→ 依「發給誰」篩選 → Web Push
+  Firestore 一律用「呼叫者自己的登入憑證」讀，照各站 Firestore 規則把關，不需要服務帳號。
+  需在 Cloudflare Pages（linfamily）→ 設定 → 變數和機密 加入 VAPID_PRIVATE_KEY（類型：機密；在 全站設定 → 推播通知 → 金鑰 產生）
+  新站：在 SITES 加一行（該站 Firebase 專案 ID 與網頁 API key，這兩個本來就公開在網頁上）。
+*/
+import { sendPush } from '../_lib/webpush.js';
+
+const SITES = {
+  lf: { project: 'linfamily-31cb6', apiKey: 'AIzaSyBPcURIjgwtEVi_nTaZT569e_nwJb4IsUs' }
+};
+const ORIGINS = ['https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'];
+const SUBJECT = 'https://linfamily.pages.dev/';
+
+const fv = v => !v ? undefined : 'stringValue' in v ? v.stringValue : 'booleanValue' in v ? v.booleanValue
+  : 'integerValue' in v ? Number(v.integerValue) : 'arrayValue' in v ? (v.arrayValue.values || []).map(fv)
+  : 'mapValue' in v ? doc(v.mapValue) : 'timestampValue' in v ? v.timestampValue : null;
+const doc = d => Object.fromEntries(Object.entries((d && d.fields) || {}).map(([k, v]) => [k, fv(v)]));
+const fill = (t, d) => String(t || '').replace(/\{(name|text)\}/g, (_, k) => d[k] || '').trim();
+
+export async function onRequestOptions({ request }) { return new Response(null, { status: 204, headers: cors(request) }); }
+function cors(request) {
+  const o = request.headers.get('Origin');
+  return ORIGINS.includes(o) ? { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'authorization, content-type', Vary: 'Origin' } : {};
+}
+
+export async function onRequestPost({ request, env }) {
+  const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, cors(request)) });
+  const token = request.headers.get('Authorization')?.match(/^Bearer (\S+)$/i)?.[1];
+  let p; try { p = await request.json(); } catch (_) { return json({ ok: false, error: '格式錯誤' }, 400); }
+  const site = SITES[p.site], ev = String(p.event || '');
+  if (!token || !site || !/^[a-z0-9_]{1,40}$/.test(ev)) return json({ ok: false, error: '參數錯誤' }, 400);
+  if (!env.VAPID_PRIVATE_KEY) return json({ ok: false, error: '尚未在 Cloudflare 設定 VAPID_PRIVATE_KEY' }, 500);
+
+  // 1. 誰在發（Google 驗證過的 email）
+  const who = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${site.apiKey}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: token }) }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const u = who && who.users && who.users[0];
+  if (!u || !u.email || !u.emailVerified) return json({ ok: false, error: '沒有權限' }, 403);
+  const me = u.email.toLowerCase();
+
+  const base = `https://firestore.googleapis.com/v1/projects/${site.project}/databases/(default)/documents`;
+  const auth = { Authorization: 'Bearer ' + token };
+  const get = path => fetch(`${base}/${path}`, { headers: auth });
+
+  // 2. 事件登錄表＋金鑰（讀不到＝規則不允許＝不是成員）
+  const [er, cr] = await Promise.all([get(`push_events/${p.site}.${ev}`), get(`push_config/${p.site}`)]);
+  if (er.status === 403 || cr.status === 403) return json({ ok: false, error: '沒有權限' }, 403);
+  const e = er.ok ? doc(await er.json()) : null, c = cr.ok ? doc(await cr.json()) : {};
+  if (!e || !e.enabled) return json({ ok: true, sent: 0, skip: '事件未登錄或已關閉' });
+  if (!c.vapidPublicKey) return json({ ok: false, error: '還沒產生推播金鑰' }, 500);
+
+  // 3. 該站的訂閱
+  const q = await fetch(`${base}:runQuery`, { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, auth), body: JSON.stringify({ structuredQuery: {
+    from: [{ collectionId: 'push_subs' }], where: { fieldFilter: { field: { fieldPath: 'site' }, op: 'EQUAL', value: { stringValue: p.site } } }, limit: 500 } }) });
+  if (!q.ok) return json({ ok: false, error: '讀取訂閱失敗' }, 502);
+  const subs = (await q.json()).filter(r => r.document).map(r => Object.assign(doc(r.document), { _path: r.document.name.split('/documents/')[1] }));
+
+  // 4. 發給誰：後台「測試名單／所有人」＋每人自己的開關（off／on）；不發給自己
+  const test = (e.testEmails || []).map(x => String(x).toLowerCase());
+  const targets = subs.filter(s => s.endpoint && s.keys && s.email !== me && s.key === c.vapidPublicKey
+    && (e.audience === 'all' || test.includes(s.email))
+    && !(s.off || []).includes(ev) && (e.defaultOn !== false || (s.on || []).includes(ev)));
+
+  const d = { name: String(p.data?.name || '').slice(0, 30), text: String(p.data?.text || '').slice(0, 140) };
+  const payload = { site: p.site, event: ev, title: fill(e.title, d) || e.name || '新通知', body: fill(e.body, d), url: String(e.url || './'), tag: `${p.site}-${ev}` };
+  const vapid = { publicKey: c.vapidPublicKey, privateKey: env.VAPID_PRIVATE_KEY, subject: SUBJECT };
+  let sent = 0;
+  await Promise.allSettled(targets.map(async s => {
+    const r = await sendPush(s, payload, vapid);
+    if (r.ok) sent++;
+    else if (r.status === 404 || r.status === 410) await fetch(`${base.split('/documents')[0]}/documents/${s._path}`, { method: 'DELETE', headers: auth }); // 裝置已取消訂閱
+    else console.warn('push', r.status, await r.text().catch(() => ''));
+  }));
+  return json({ ok: true, sent, total: targets.length });
+}

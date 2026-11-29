@@ -1,4 +1,5 @@
 importScripts('./offline-navigation.v1.js');
+importScripts('./shared/push/push-sw.v1.js?v=1'); // 推播通知＋圖示紅點（各站共用）
 
 installOfflineNavigation({
   title: 'LinFamily',

@@ -107,6 +107,23 @@ service cloud.firestore {
       allow read, write: if chatMember();
     }
 
+    // 推播通知（shared/push/，各站共用）：金鑰公鑰、事件登錄表＝名單內的人可讀、Superuser 可改
+    // push_subs＝各裝置的訂閱：本人建立／修改自己的；發送程式（/api/push）用發訊者的憑證讀取，並刪除已失效的訂閱
+    match /push_config/{site} {
+      allow read: if chatMember();
+      allow write: if isSuper();
+    }
+    match /push_events/{id} {
+      allow read: if chatMember();
+      allow write: if isSuper();
+    }
+    match /push_subs/{id} {
+      allow read, delete: if chatMember();
+      allow create: if chatMember() && request.resource.data.uid == request.auth.uid && request.resource.data.email == myEmail();
+      allow update: if chatMember() && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid && request.resource.data.email == myEmail();
+    }
+
     // Hannah's Studio 作品：大家可看；Superuser、Admin 可新增、修改、刪除
     match /hannah_artworks/{id} {
       allow read: if true;

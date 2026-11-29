@@ -384,6 +384,7 @@
         <button type="button" role="menuitem" data-act="switch">🔄 切換 Google 帳號</button>
         <button type="button" role="menuitem" data-act="account"><svg viewBox="-4 -4 72 72" width="1.25em" height="1.25em" aria-hidden="true" style="vertical-align:-0.3em"><path d="M14 22 L18 8 L26 18Z M50 22 L46 8 L38 18Z" fill="#e58aa8"/><ellipse cx="32" cy="35" rx="23" ry="21" fill="#f8c8d8" stroke="#e58aa8" stroke-opacity=".35" stroke-width="1.5"/><circle cx="25" cy="32" r="2.6" fill="#333"/><circle cx="39" cy="32" r="2.6" fill="#333"/><ellipse cx="32" cy="39" rx="2.4" ry="1.8" fill="#555"/><circle cx="19" cy="41" r="3" fill="#f39cb0" opacity=".6"/><circle cx="45" cy="41" r="3" fill="#f39cb0" opacity=".6"/></svg> 我的帳號</button>
         <button type="button" role="menuitem" data-act="theme">🎨 背景主題</button>
+        <button type="button" role="menuitem" data-act="push">🔔 通知與紅點</button>
         <button type="button" role="menuitem" data-act="users" id="lfUsersItem" hidden>⚙️ 全站設定</button>
         <div class="lf-sep"></div>
         <button type="button" role="menuitem" data-act="logout" class="lf-danger" id="lfLogoutBtn">🚪 登出帳號</button>
@@ -480,7 +481,8 @@
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
   <script src="js/dashboard-todos.js?v=20261129b"></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=4"></script>
-  <script src="js/lf-chat.js?v=45"></script>
+  <script src="js/lf-chat.js?v=46"></script>
+  <script src="shared/push/push.v1.js?v=1"></script>
   <script>
   window.addEventListener('DOMContentLoaded', function () {
     'use strict';
@@ -648,15 +650,16 @@
       const b = e.target.closest('button[data-act]'); if (!b) return;
       const act = b.dataset.act;
       setMenu(false);
-      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { await auth.signOut(); toast('已登出'); } }
+      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); } }
       else if (act === 'theme') {
         renderLook();
         renderColorMode();
         $('lfLookMsg').textContent = '';
         $('lfThemeDialog').showModal();
       }
+      else if (act === 'push') { if (window.CLCPush) window.CLCPush.openSettings(); }
       else if (act === 'users') location.href = 'admin-users.html';
-      else if (act === 'switch') login(); // 直接登入另一個帳號（一律跳出帳號選單），會取代目前的登入
+      else if (act === 'switch') { if (window.CLCPush) window.CLCPush.forget(); login(); } // 直接登入另一個帳號（一律跳出帳號選單），會取代目前的登入
       else if (act === 'account') { if (window.lfChatApi) window.lfChatApi.account(); }
     });
     function setColorMode(dark) {
@@ -992,12 +995,13 @@
       prepareTab: tab => tab === 'family' ? window.lfChatApi?.prepareSwipe?.() : desk.relayout()
     });
     // 家庭留言板（Family 分頁）：有新訊息時 Family 分頁標籤亮紅點
-    window.lfChatApi = db && window.lfChatInit ? window.lfChatInit($('lfChat'), { db, desktop: $('lfFamilyDesk'), toast, tabDot: on => {
+    window.lfChatApi = db && window.lfChatInit ? window.lfChatInit($('lfChat'), { db, desktop: $('lfFamilyDesk'), toast, badgeExtra: () => { try { return newApps().length; } catch (_) { return 0; } }, tabDot: on => {
       const b = $('lfToolbar').querySelector('.lfc-tabdot')?.parentElement || Array.from($('lfToolbar').querySelectorAll('button, [role="tab"]')).find(x => x.textContent.trim() === 'Family'); // 已有紅點時文字會變成「Family1」，先找紅點
       if (!b) return; let d = b.querySelector('.lfc-tabdot'); // on＝未讀數（0＝不顯示），像 LINE 的紅色數字徽章
       if (on && !d) { b.style.position = 'relative'; d = b.appendChild(Object.assign(document.createElement('span'), { className: 'lfc-tabdot' })); }
       if (on) d.textContent = on > 99 ? '99+' : on; else if (d) d.remove();
     } }) : null;
+    if (window.CLCPush && db) window.CLCPush.init({ site: 'lf', db, auth, toast, store: 'linfamily_' }); // 推播通知（shared/push/）
     if (window.lfChatApi && role) window.lfChatApi.auth(user, role);
     { const t0 = { '#family': 'family', '#apps': 'all' }[location.hash]; if (t0) { tb.setTab(t0, true); if (curTab !== t0) onTab(t0); } }
  // cabinetOnly：Superuser 在 Apps 分頁按 ＋，只加到 App 櫃（不放自己的主畫面）
@@ -1337,7 +1341,7 @@
       });
       d.showModal(); input.focus();
     }
-    function renderNews() { tb.setDot('all', newApps().length > 0); } // 有新 App → Apps 分頁紅點
+    function renderNews() { tb.setDot('all', newApps().length > 0); if (window.lfChatApi && window.lfChatApi.refreshBadge) window.lfChatApi.refreshBadge(); } // 有新 App → Apps 分頁紅點
     function clearNews() { const n = newApps(); if (n.length) persist(withPos(), n.map(a => a.id)).catch(() => {}); } // 打開 Apps 就算看過
 
 
