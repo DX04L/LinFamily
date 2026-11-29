@@ -89,6 +89,8 @@
   window.lfChatInit = function (root, opt) {
     const db = opt.db, FV = firebase.firestore.FieldValue;
     let me = null, role = '', unsubs = [], visible = false, needPick = false, denied = false;
+    // 省讀取量：即時監聽只抓最新 PAGE 則；往上捲到頂才再讀更早的（一次性讀取，不監聽）
+    const PAGE = 50; let older = [], noMore = false, loadingOlder = false;
     let msgs = [], members = {}, phones = {}, reads = {}, pin = null, myRead = 0, seenTs = 0, firstOpen = true, reply = null, menuOpen = false;
     const hidden = new Set(JSON.parse(localStorage.getItem('linfamily_chat_hidden') || '[]'));
     const isSuper = () => role === 'superuser';
@@ -492,8 +494,13 @@
         render(); dot();
       }, err));
       unsubs.push(col('lf_chat_meta').doc('pin').onSnapshot(d => { pin = d.exists && d.data().id ? d.data() : null; $('lfcPin').hidden = !pin; if (pin) $('lfcPinText').textContent = pin.name + '：' + pin.text; fit(); }, err));
-      unsubs.push(col('lf_chat_messages').orderBy('ts', 'desc').limit(300).onSnapshot(s => {
-        msgs = s.docs.map(d => Object.assign({ id: d.id }, d.data({ serverTimestamps: 'estimate' }))).map(m => (m.t = ms(m.ts), m)).reverse();
+      unsubs.push(col('lf_chat_messages').orderBy('ts', 'desc').limit(PAGE).onSnapshot(s => {
+        const latest = s.docs.map(d => Object.assign({ id: d.id }, d.data({ serverTimestamps: 'estimate' }))).map(m => (m.t = ms(m.ts), m)).reverse();
+        if (!latest.length) older = []; // 全部清空
+        else { const ids = new Set(latest.map(m => m.id)), first = latest[0].t; // 新訊息把舊的擠出監聽範圍：留在 older，不會從畫面消失
+          older = older.concat(msgs.filter(m => !ids.has(m.id) && m.t < first)).filter((m, i, a) => a.findIndex(x => x.id === m.id) === i).sort((a, b) => a.t - b.t); }
+        if (s.docs.length < PAGE) noMore = true;
+        msgs = older.concat(latest);
         render(); dot(); markRead();
       }, err));
     }
@@ -589,7 +596,19 @@
       list.querySelectorAll('.lfc-row:not(.me)').forEach(r => { if (r.offsetTop + r.offsetHeight > edge && +r.dataset.ts > seenTs) k++; });
       downBtn.hidden = !k; const b = downBtn.querySelector('b'); b.hidden = !k; b.textContent = k > 99 ? '99+' : k;
     }
-    list.addEventListener('scroll', () => requestAnimationFrame(downUpd), { passive: true });
+    list.addEventListener('scroll', () => requestAnimationFrame(() => { downUpd(); if (list.scrollTop < 60) loadOlder(); }), { passive: true });
+    async function loadOlder() { // 捲到最上面：再讀更早的 PAGE 則
+      if (noMore || loadingOlder || !me || !msgs.length || !msgs[0].ts) return;
+      loadingOlder = true;
+      try {
+        const s = await db.collection('lf_chat_messages').orderBy('ts', 'desc').startAfter(msgs[0].ts).limit(PAGE).get();
+        if (s.docs.length < PAGE) noMore = true;
+        const ids = new Set(msgs.map(m => m.id));
+        const add = s.docs.map(d => Object.assign({ id: d.id }, d.data())).map(m => (m.t = ms(m.ts), m)).filter(m => !ids.has(m.id)).reverse();
+        if (add.length) { const h = list.scrollHeight; older = add.concat(older); msgs = add.concat(msgs); render(); list.scrollTop += list.scrollHeight - h; }
+      } catch (e) { console.warn('留言板', e); }
+      finally { loadingOlder = false; }
+    }
 
     // ---------- 傳送 ----------
     async function send(data) {
@@ -1460,7 +1479,7 @@
           if (feature.open) feature.close();
           setOptions(false);
           members = {};
-          msgs = [];
+          msgs = []; older = []; noMore = false;
           updatePhotoPreview();
           let cachedCollapsed = false;
           try { cachedCollapsed = !!me && localStorage.getItem(collapsedKey(me.uid)) === '1'; } catch (_) {}

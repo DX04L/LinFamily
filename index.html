@@ -481,7 +481,7 @@
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/dashboard-todos.v1.js?v=1"></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=4"></script>
-  <script src="js/lf-chat.js?v=48"></script>
+  <script src="js/lf-chat.js?v=49"></script>
   <script src="shared/push/push.v1.js?v=3"></script>
   <script>
   window.addEventListener('DOMContentLoaded', function () {
@@ -491,6 +491,7 @@
     try {
       if (!firebase.apps.length) firebase.initializeApp(lfFirebaseConfig);
       auth = firebase.auth(); db = firebase.firestore();
+      db.enablePersistence({ synchronizeTabs: true }).catch(() => {}); // 本機快取：短時間內重開 App 只計算有變動的資料，省 Firestore 讀取量
       auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
     } catch (err) { console.warn('Firebase 無法啟動', err); }
 
