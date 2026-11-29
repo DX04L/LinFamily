@@ -4,15 +4,17 @@
   <script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E6E7E9">
+<meta name="theme-color" content="#1C1C1C">
 <title>LinFamily</title>
 <link rel="icon" href="favicon.png?v=3">
 <style>
   :root { --bg:#E6E7E9; --text:#1d1d1f; --line:rgba(0,0,0,.08); }
   .dark { --bg:#161716; --text:#f2f2f2; --line:rgba(255,255,255,.1); }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:15px -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif; }
-  body { display:flex; flex-direction:column; }
-  header { display:flex; align-items:center; gap:8px; padding:calc(env(safe-area-inset-top) + 6px) 10px 6px; border-bottom:1px solid var(--line); }
+  body { display:flex; flex-direction:column; box-sizing:border-box; padding-top:env(safe-area-inset-top); }
+  /* LF 頂部狀態列固定墨黑（不跟深淺模式、子頁或外站變色） */
+  html::before { content:''; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top); background:#1C1C1C; z-index:2147483647; pointer-events:none; }
+  header { display:flex; align-items:center; gap:8px; padding:6px 10px; border-bottom:1px solid var(--line); }
   header[hidden] { display:none; }
   header a, header button { color:inherit; text-decoration:none; padding:6px 10px; border-radius:10px; white-space:nowrap; }
   header button { border:0; background:none; font:inherit; cursor:pointer; }

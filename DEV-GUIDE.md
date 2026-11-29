@@ -50,6 +50,7 @@
 - **背景主題**（LF 右邊 ⚙ →「背景主題」）：主題色 6 組、內建桌布 5 張＋上傳自己的照片（自動縮成約 200～600KB 的 JPEG），每個人自己的，存在 `linfamily_desktops/{email}` 的 `theme`、`wall`、`wallImg`。存桌面要用 `set(..., { merge:true })`，才不會蓋掉主題。
 - 字型：英文 Arial（粗體用 Arial Bold）、中文微軟正黑體（`"CLC Arial", Arial, "Microsoft JhengHei", "PingFang TC", sans-serif`）。
 - LF 色系：墨黑 #1C1C1C、松綠 #4E8B7E、鼠尾草綠 #8FBFB0、奶油米 #EADFC8、淺灰 #E6E7E9；深淺模式存在 `localStorage linfamily_theme`。
+- 頂部狀態列（theme-color／iPhone 狀態列）一律固定墨黑 #1C1C1C，不跟深淺模式、子頁或外站變色；由 index.html 與 open.html 外框負責，子頁不用各自設。
 - localStorage key 加站名前綴（`linfamily_`、`clc_`…），同網域各站共用儲存空間，避免互蓋。
 
 ## 6. 工作方式
