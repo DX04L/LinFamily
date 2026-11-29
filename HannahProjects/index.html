@@ -3,7 +3,7 @@
 <head>
   <script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#161716" id="metaThemeColor">
 <script>
   // 頂部 App bar 顏色跟 LinFamily 主站一致（不要變白）
@@ -11,6 +11,7 @@
     var v = null; try { v = localStorage.getItem('linfamily_theme') || localStorage.getItem('linfamily_pixel_theme'); } catch (_) {}
     var dark = v ? v === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.getElementById('metaThemeColor').setAttribute('content', dark ? '#161716' : '#E6E7E9');
+    document.documentElement.style.setProperty('--lf-bar', dark ? '#161716' : '#E6E7E9');
   })();
 </script>
 <title>Hannah's Studio — Art, Crafts & LEGO</title>
@@ -38,6 +39,9 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
+  /* iPhone 加到主畫面時狀態列是透明的，會透出底下的粉白色 nav：固定一條主站色的條，nav 往下讓開 */
+  body { padding-top: env(safe-area-inset-top); }
+  body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: var(--lf-bar, #161716); z-index: 1000; }
   body {
     font-family: "Nunito", system-ui, sans-serif;
     color: var(--ink);
@@ -50,7 +54,7 @@
 
   /* ---------- Nav ---------- */
   nav {
-    position: sticky; top: 0; z-index: 20;
+    position: sticky; top: env(safe-area-inset-top); z-index: 20;
     background: rgba(255, 245, 248, .85);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--pink-100);
