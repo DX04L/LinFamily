@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130g', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130i', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null;
 
@@ -29,12 +29,13 @@
     });
   }
 
-  // 右邊要讓開多少：聊天圓圈（.lfc-bubble）有顯示時停在它上方 8px；沒顯示時可以放到離底 16px
-  function chatGap() {
-    var b = document.querySelector('.lfc-bubble'), r = b && b.getBoundingClientRect();
-    if (r && r.height && r.top < innerHeight && !(shell && !shell.hidden)) return Math.round(innerHeight - r.top + 8);
-    return 16;
+  // 右邊要讓開多少：所有頁面都固定停在「有 Messenger 那頁」的位置＝聊天圓圈（離底 16px、高 54px）上方 8px，換頁不跳動；使用者拖過就照他放的
+  var probe = null;
+  function safeBottom() {
+    if (!probe) { probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none'; document.body.appendChild(probe); }
+    return probe.offsetHeight || 0;
   }
+  function chatGap() { return 78 + safeBottom(); }
 
   function mount(user) {
     var doc = firebase.firestore().collection('users').doc(user.uid).collection('music').doc('playlists');
