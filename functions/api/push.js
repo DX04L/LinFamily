@@ -46,17 +46,22 @@ export async function onRequestPost({ request, env }) {
   const get = path => fetch(`${base}/${path}`, { headers: auth });
 
   // 2. 事件登錄表＋金鑰（讀不到＝規則不允許＝不是成員）
-  const [er, cr] = await Promise.all([test ? null : get(`push_events/${p.site}.${ev}`), get(`push_config/${p.site}`)]);
+  const query = (collectionId, field, value) => fetch(`${base}:runQuery`, { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, auth), body: JSON.stringify({ structuredQuery: {
+    from: [{ collectionId }], where: { fieldFilter: { field: { fieldPath: field }, op: 'EQUAL', value: { stringValue: value } } }, limit: 500 } }) });
+  const rows = async r => (await r.json()).filter(x => x.document).map(x => Object.assign(doc(x.document), { _path: x.document.name.split('/documents/')[1] }));
+  // 事件用「site＝本站」查詢再找 key（不依賴文件 ID 的寫法）
+  const [er, cr] = await Promise.all([test ? null : query('push_events', 'site', p.site), get(`push_config/${p.site}`)]);
   if ((er && er.status === 403) || cr.status === 403) return json({ ok: false, error: '沒有權限（Firestore 規則）' }, 403);
-  const e = test ? { enabled: true, name: '測試通知', title: '測試通知', body: '收到這則就代表推播正常 👍', url: './' } : er.ok ? doc(await er.json()) : null, c = cr.ok ? doc(await cr.json()) : {};
-  if (!e || !e.enabled) return json({ ok: true, sent: 0, skip: '事件未登錄或已關閉' });
+  if (er && !er.ok) return json({ ok: false, error: '讀取事件失敗 ' + er.status + ' ' + (await er.text()).slice(0, 120) }, 502);
+  const evs = er ? await rows(er) : [];
+  const e = test ? { enabled: true, name: '測試通知', title: '測試通知', body: '收到這則就代表推播正常 👍', url: './' } : evs.find(x => x.key === ev), c = cr.ok ? doc(await cr.json()) : {};
+  if (!e || e.enabled === false || e.enabled === 'false') return json({ ok: true, sent: 0, skip: !e ? `事件未登錄（本站 ${evs.length} 個事件：${evs.map(x => x.key).join(',')}）` : '事件已關閉' });
   if (!c.vapidPublicKey) return json({ ok: false, error: '還沒產生推播金鑰' }, 500);
 
   // 3. 該站的訂閱
-  const q = await fetch(`${base}:runQuery`, { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, auth), body: JSON.stringify({ structuredQuery: {
-    from: [{ collectionId: 'push_subs' }], where: { fieldFilter: { field: { fieldPath: 'site' }, op: 'EQUAL', value: { stringValue: p.site } } }, limit: 500 } }) });
+  const q = await query('push_subs', 'site', p.site);
   if (!q.ok) return json({ ok: false, error: '讀取訂閱失敗 ' + q.status }, 502);
-  const subs = (await q.json()).filter(r => r.document).map(r => Object.assign(doc(r.document), { _path: r.document.name.split('/documents/')[1] }));
+  const subs = await rows(q);
 
   // 4. 發給誰：後台「測試名單／所有人」＋每人自己的開關（off／on）；不發給自己
   const list = (e.testEmails || []).map(x => String(x).toLowerCase());
