@@ -4,6 +4,15 @@
   <script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#161716" id="metaThemeColor">
+<script>
+  // 頂部 App bar 顏色跟 LinFamily 主站一致（不要變白）
+  (function () {
+    var v = null; try { v = localStorage.getItem('linfamily_theme') || localStorage.getItem('linfamily_pixel_theme'); } catch (_) {}
+    var dark = v ? v === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.getElementById('metaThemeColor').setAttribute('content', dark ? '#161716' : '#E6E7E9');
+  })();
+</script>
 <title>Hannah's Studio — Art, Crafts & LEGO</title>
 <meta name="description" content="A little portfolio of Hannah's drawings, crafts and LEGO builds.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
