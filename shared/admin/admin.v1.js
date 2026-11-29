@@ -5,6 +5,8 @@
  *   categories: [ { id, icon, title, desc, badge, type: 'users' | 'form' | 'list', comingSoon, ...見下方 } ]
  * });
  * 其他選項：underHeader: true（上面有站台 Header）、themeToggle: false（不顯示深淺切換）。
+ * App 設定頁用（app-settings.v1.js）：onBack()（第一層按「‹ 返回」改呼叫這個，不換頁）、noHash: true（不讀寫網址 #分類）。
+ * type 'custom'：render(el, ui) 自己畫右邊內容（el＝標題下方的區塊；ui.openDrawer(title, bodyHtml, footHtml)→drawer 元素、ui.closeDrawer、ui.confirm、ui.toast），load() 可省略、回傳值給 render 第三個參數。
  * users 另可加 extraChecks:[{key,label,hint,options:[{value,label}] 或 function,showIf(role),empty}]，extraSwitches 也可加 showIf(role)。
  * ui.setAccess(true, '', { readOnly: true }) ＝唯讀（Viewer）。
  * ui.setAccent('#4E8B7E') 換主色（不給值＝用 CSS 預設）。ui.setAccess(true) 顯示內容；ui.setAccess(false, '只有 Superuser 可以使用') 顯示提示。
@@ -25,7 +27,7 @@
   var initials = function (name, email) { var s = String(name || email || '?').trim(); return /[㐀-鿿]/.test(s.charAt(0)) ? s.charAt(0) : s.slice(0, 2).toUpperCase(); };
 
   function mount(root, opts) {
-    var cats = opts.categories || [];
+    var cats = opts.categories || [], api = {};
     var st = { cat: null, view: 'menu', search: {}, access: null, drawerOpen: false, ro: false };
     root.classList.add('lfa');
     if (opts.underHeader) root.classList.add('lfa-under-header'); // 上面有站台 Header（DX、YA、SR）
@@ -80,6 +82,7 @@
     }
     R.backText.parentNode.addEventListener('click', function (e) {
       if (mq.matches && st.view === 'detail' && st.access) { e.preventDefault(); st.view = 'menu'; renderTop(); window.scrollTo(0, 0); }
+      else if (opts.onBack) { e.preventDefault(); opts.onBack(); }
     });
     function renderNav() {
       R.nav.innerHTML = cats.map(function (c) {
@@ -90,7 +93,7 @@
     R.nav.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var li = e.target.closest('[data-cat]'); if (li) go(li.getAttribute('data-cat')); } });
     function go(id, noHash) {
       st.cat = id; st.view = 'detail';
-      if (!noHash) try { history.replaceState(null, '', '#' + id); } catch (_) {}
+      if (!noHash && !opts.noHash) try { history.replaceState(null, '', '#' + id); } catch (_) {}
       renderNav(); renderTop(); renderMain(); if (mq.matches) window.scrollTo(0, 0);
     }
     mq.addEventListener ? mq.addEventListener('change', renderTop) : mq.addListener(renderTop);
@@ -105,16 +108,18 @@
         var data = await (c.load ? c.load() : null);
         if (token !== R.main._t) return; // 已切到別的分類
         c._data = data;
-        ({ users: renderUsers, form: renderForm, list: renderList })[c.type](c, data);
+        if (c.type === 'custom') { R.main.innerHTML = head(c) + '<div data-r="custom"></div>'; c.render(R.main.lastChild, api, data); }
+        else ({ users: renderUsers, form: renderForm, list: renderList })[c.type](c, data);
       } catch (e) { if (token === R.main._t) R.main.innerHTML = head(c) + '<div class="lfa-empty-row">讀取失敗：' + esc(errMsg(e)) + '</div>'; }
     }
     function reload() { return renderMain(); }
 
     // ---------- 編輯面板 ----------
     function openDrawer(title, body, foot) {
-      R.dTitle.textContent = title; R.dBody.innerHTML = body; R.dFoot.innerHTML = foot; R.dBody.scrollTop = 0;
+      R.dTitle.textContent = title; R.dBody.innerHTML = body; R.dFoot.innerHTML = foot || ''; R.dBody.scrollTop = 0;
       R.backdrop.classList.add('lfa-open'); R.drawer.classList.add('lfa-open'); R.drawer.setAttribute('aria-hidden', 'false');
       document.documentElement.classList.add('lfa-lock'); st.drawerOpen = true;
+      return R.drawer;
     }
     function closeDrawer() {
       R.backdrop.classList.remove('lfa-open'); R.drawer.classList.remove('lfa-open'); R.drawer.setAttribute('aria-hidden', 'true');
@@ -347,12 +352,13 @@
       R.gate.hidden = !!ok; R.layout.hidden = !ok;
       R.gateMsg.textContent = msg || (ok ? '' : '只有 Superuser 可以使用這一頁');
       if (!ok) { closeDrawer(); renderTop(); return; }
-      var h = decodeURIComponent((location.hash || '').slice(1)), first = catById(h) ? h : (cats[0] && cats[0].id);
+      var h = opts.noHash ? '' : decodeURIComponent((location.hash || '').slice(1)), first = catById(h) ? h : (cats[0] && cats[0].id);
       st.cat = first;
       if (catById(h) || !mq.matches) go(first, true); else { st.view = 'menu'; renderNav(); renderTop(); renderMain(); }
     }
     renderTop();
-    return { setAccess: setAccess, setAccent: setAccent, toast: toast, confirm: confirmBox, reload: reload, closeDrawer: closeDrawer };
+    Object.assign(api, { setAccess: setAccess, setAccent: setAccent, toast: toast, confirm: confirmBox, reload: reload, openDrawer: openDrawer, closeDrawer: closeDrawer, go: go, isDrawerOpen: function () { return st.drawerOpen; } });
+    return api;
   }
   window.LFAdmin = { mount: mount, version: 1 };
 })();
