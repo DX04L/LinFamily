@@ -92,6 +92,8 @@ service cloud.firestore {
     match /lf_chat_profiles/{uid} {
       allow read: if chatMember();
       allow write: if chatMember() && request.auth.uid == uid;
+      // 兩個 Superuser 共用「我的帳號」：Superuser 可改另一個 Superuser 帳號的名稱、頭像（email 不能改）
+      allow update: if isSuper() && resource.data.email in supers() && request.resource.data.email == resource.data.email;
     }
     match /lf_chat_reads/{uid} {
       allow read: if chatMember();

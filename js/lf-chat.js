@@ -92,6 +92,8 @@
     let msgs = [], members = {}, phones = {}, reads = {}, pin = null, myRead = 0, seenTs = 0, firstOpen = true, reply = null, menuOpen = false;
     const hidden = new Set(JSON.parse(localStorage.getItem('linfamily_chat_hidden') || '[]'));
     const isSuper = () => role === 'superuser';
+    const SUP_EMAILS = ['darren710404@gmail.com', 'darren.lin@twclc.org']; // 兩個 Superuser 共用「我的帳號」（名稱、頭像）
+    const supIds = () => Object.keys(members).filter(id => SUP_EMAILS.includes(String(members[id].email || '').toLowerCase()));
     const PINKY = { name: 'Pinky', av: 'pinky' }; // AI 小幫手（訊息存成發問者的 uid + bot:'pinky'）
     const prof = uid => members[uid] || { name: '家人', av: 'cat' };
 
@@ -466,7 +468,9 @@
         members = {}; s.forEach(d => members[d.id] = d.data());
         updateName();
         if (!layLoaded && members[me.uid]) { layLoaded = true; const L = members[me.uid].layout; if (L && L.w) { lay = { x: L.x, w: L.w }; keepLay(); place(); } }
-        if (!members[me.uid]) col('lf_chat_profiles').doc(me.uid).set({ name: me.displayName || me.email.split('@')[0], av: 'cat', email: me.email.toLowerCase(), at: FV.serverTimestamp() }).then(() => { needPick = true; if (visible) { needPick = false; avatarPicker(true); } });
+        const twin = !members[me.uid] && isSuper() ? members[supIds()[0]] : null; // 另一個 Superuser 帳號已設定過：直接沿用同一份名稱、頭像
+        if (twin) col('lf_chat_profiles').doc(me.uid).set({ name: twin.name, av: twin.av, email: me.email.toLowerCase(), at: FV.serverTimestamp() }).catch(() => {});
+        else if (!members[me.uid]) col('lf_chat_profiles').doc(me.uid).set({ name: me.displayName || me.email.split('@')[0], av: 'cat', email: me.email.toLowerCase(), at: FV.serverTimestamp() }).then(() => { needPick = true; if (visible) { needPick = false; avatarPicker(true); } });
         render();
       }, err));
       unsubs.push(col('lf_chat_phones').onSnapshot(s => { phones = {}; s.forEach(d => phones[d.id] = d.data().phone || ''); }, err));
@@ -1399,8 +1403,10 @@
       o.q('#lfcName').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); o.q('#lfcAvSave').click(); } }); // Enter 儲存（注音選字中不算）
       o.q('#lfcAvSave').onclick = () => {
         const name = o.q('#lfcName').value.trim() || p.name;
-        db.collection('lf_chat_profiles').doc(me.uid).set({ name, av: pick, email: me.email.toLowerCase(), at: FV.serverTimestamp() }, { merge: true })
-          .then(() => o.close(), () => toast('無法儲存頭像'));
+        const batch = db.batch(), col = db.collection('lf_chat_profiles');
+        batch.set(col.doc(me.uid), { name, av: pick, email: me.email.toLowerCase(), at: FV.serverTimestamp() }, { merge: true });
+        if (isSuper()) supIds().filter(id => id !== me.uid).forEach(id => batch.set(col.doc(id), { name, av: pick, at: FV.serverTimestamp() }, { merge: true })); // 另一個 Superuser 帳號一起改
+        batch.commit().then(() => o.close(), () => toast('無法儲存頭像'));
       };
     }
     function viewer(id, pinnedPhoto) {
