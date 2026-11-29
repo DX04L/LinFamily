@@ -5,11 +5,12 @@
  *   2. 外殼模式：只在 clc-dx04.pages.dev/lf/（同網域）而且音樂正在播的時候，點 App 不換頁，
  *      改開在全螢幕框裡，桌面和播放器留著，音樂不斷。左下 🏠 關掉框回桌面；瀏覽器返回鍵也可以。
  *      從 linfamily.pages.dev 打開時不用外殼，照舊換頁（音樂會停）。
- *   3. 網址帶 ?app=<網址>：直接開在框裡（App 頁上的播放器把手會帶這個參數回來）；再加 &music=1 會展開播放器。
+ *   3. 網址帶 ?app=<網址>：直接開在框裡；再加 &music=1 會展開播放器。
+ *   4. 播放器把手：在桌面一直顯示；框裡換頁時，正在播才留著，沒在播就藏起來。
  */
 (function () {
   'use strict';
-  var V = '20261130b', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130c', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null;
 
@@ -35,7 +36,8 @@
       save: function (d) { return doc.set({ lists: d.lists, current: d.current, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
     });
     return CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').then(function (fuzzy) {
-      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock', avoid: { right: 92, left: 74 } });
+      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock', avoid: { right: 90, left: 74 },
+        onPlayingChange: function (on) { if (on) mp.hideTab(false); } });
       var p = new URLSearchParams(location.search);
       if (p.get('music') === '1') mp.open();
     });
@@ -47,7 +49,7 @@
     var st = document.createElement('style');
     st.textContent = '#lfShell{position:fixed;inset:0;z-index:2147482000;background:var(--bg,#fff)}#lfShell[hidden]{display:none}' +
       '#lfShell iframe{width:100%;height:100%;border:0;display:block}' +
-      '#lfShellHome{position:fixed;z-index:2147482001;left:0;bottom:calc(74px + env(safe-area-inset-bottom,0px));width:34px;height:44px;border-radius:0 22px 22px 0;' +
+      '#lfShellHome{position:fixed;z-index:2147482001;left:0;top:calc(86dvh - 22px);width:34px;height:44px;border-radius:0 22px 22px 0;' +
       'display:grid;place-items:center;background:rgba(28,28,28,.45);color:#fff;opacity:.28;border:0;padding:0;cursor:pointer;' +
       '-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .2s}#lfShellHome:hover,#lfShellHome:active,#lfShellHome:focus-visible{opacity:.9}' +
       '#lfShellHome svg{width:22px;height:22px}';
@@ -68,6 +70,8 @@
         document.title = frame.contentDocument.title || document.title;
         history.replaceState(history.state, '', appUrl(href));
       } catch (_) {}
+      // 換到別的頁面時：正在播才留著播放器把手，沒在播就藏起來（回桌面會再出現）
+      if (mp) mp.hideTab(!mp.playing());
     });
   }
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
@@ -80,6 +84,7 @@
   function closeApp() {
     if (!shell) return;
     shell.hidden = true; frame.src = 'about:blank'; document.documentElement.style.overflow = '';
+    if (mp) mp.hideTab(false);
     var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
     history.replaceState(null, '', u.href);
   }
