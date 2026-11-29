@@ -22,7 +22,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="shared/admin/admin.v1.js?v=6"></script>
-  <script src="shared/push/push-admin.v1.js?v=2"></script>
+  <script src="shared/push/push-admin.v1.js?v=3"></script>
   <script defer src="js/lf-menu.js?v=7"></script>
 </head>
 <body>
@@ -131,7 +131,7 @@
           }
         },
         ...CLCPushAdmin.categories({ site: 'lf', db, superusers: SUPERUSERS, seed: [ // 推播（shared/push/）：新事件在這裡加種子，或直接在後台新增
-          { key: 'chat_new', name: '留言板新訊息', title: '{name}', body: '{text}', url: './' }
+          { key: 'chat_new', name: '留言板新訊息', title: '{name}', body: '{text}', url: './', audience: 'all' }
         ] }),
         { id: 'cabinet', icon: '🗂️', title: 'App 櫃', comingSoon: true },
         { id: 'ai', icon: '✨', title: 'AI 助理', comingSoon: true }

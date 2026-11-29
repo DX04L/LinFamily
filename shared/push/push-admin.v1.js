@@ -15,7 +15,7 @@
     async function seed() { // 預設事件：還沒有就建立（打開「推播事件」或「推播金鑰」任一個都會做）
       var s = await col().where('site', '==', o.site).get(), have = s.docs.map(function (d) { return d.data().key; });
       var add = (o.seed || []).filter(function (e) { return have.indexOf(e.key) < 0; });
-      for (var i = 0; i < add.length; i++) await col().doc(o.site + '.' + add[i].key).set(Object.assign({ site: o.site, enabled: true, audience: 'test', testEmails: o.superusers || [], defaultOn: true, url: './' }, add[i], { updatedAt: now() }));
+      for (var i = 0; i < add.length; i++) await col().doc(o.site + '.' + add[i].key).set(Object.assign({ site: o.site, enabled: true, audience: 'all', testEmails: o.superusers || [], defaultOn: true, url: './' }, add[i], { updatedAt: now() }));
       return add.length ? col().where('site', '==', o.site).get() : s;
     }
     return [{
