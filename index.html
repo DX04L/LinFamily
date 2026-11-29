@@ -1153,7 +1153,7 @@
       const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
       const link = doc.querySelector('link[rel~="apple-touch-icon"][href], link[rel="apple-touch-icon-precomposed"][href]');
       const icon = new URL(link ? link.getAttribute('href') : 'apple-touch-icon.png', page).href;
-      const name = (doc.querySelector('meta[name="apple-mobile-web-app-title"]')?.content || doc.title || '').trim();
+      const name = (doc.querySelector('meta[name="application-name"]')?.content || doc.querySelector('meta[name="apple-mobile-web-app-title"]')?.content || doc.title || '').trim(); // 和 /api/site-info 相同順序：各 App 的 index.html 設好這兩個 meta，新增時名稱就會自動帶入
       return { ok: true, name, icon: rel(icon) };
     }
     async function fetchInfo() {
