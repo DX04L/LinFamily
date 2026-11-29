@@ -12,6 +12,12 @@
     var col = function () { return o.db.collection('push_events'); }, cfg = function () { return o.db.collection('push_config').doc(o.site); };
     var now = function () { return firebase.firestore.FieldValue.serverTimestamp(); };
     var emails = function (s) { return String(s || '').split(/[\s,，、]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean); };
+    async function seed() { // 預設事件：還沒有就建立（打開「推播事件」或「推播金鑰」任一個都會做）
+      var s = await col().where('site', '==', o.site).get(), have = s.docs.map(function (d) { return d.data().key; });
+      var add = (o.seed || []).filter(function (e) { return have.indexOf(e.key) < 0; });
+      for (var i = 0; i < add.length; i++) await col().doc(o.site + '.' + add[i].key).set(Object.assign({ site: o.site, enabled: true, audience: 'test', testEmails: o.superusers || [], defaultOn: true, url: './' }, add[i], { updatedAt: now() }));
+      return add.length ? col().where('site', '==', o.site).get() : s;
+    }
     return [{
       id: 'push', icon: '🔔', title: '推播事件', type: 'list', itemName: '推播事件',
       desc: '一列＝一種會發通知的事件。關掉就不發；「發給誰」選測試名單時只發給名單裡的人。每個人也可以在「🔔 通知與紅點」關掉自己不想收的項目。',
@@ -30,10 +36,7 @@
       rowTitle: function (it) { return it.name || it.key; },
       rowSub: function (it) { return it.key + '｜' + (it.audience === 'all' ? '所有人' : '測試名單 ' + emails(it.testEmails).length + ' 人'); },
       async load() {
-        var s = await col().where('site', '==', o.site).get(), have = s.docs.map(function (d) { return d.data().key; });
-        var add = (o.seed || []).filter(function (e) { return have.indexOf(e.key) < 0; });
-        for (var i = 0; i < add.length; i++) await col().doc(o.site + '.' + add[i].key).set(Object.assign({ site: o.site, enabled: true, audience: 'test', testEmails: o.superusers || [], defaultOn: true, url: './' }, add[i], { updatedAt: now() }));
-        if (add.length) s = await col().where('site', '==', o.site).get();
+        var s = await seed();
         return s.docs.map(function (d) { var x = d.data(); return Object.assign({}, x, { id: d.id, testEmails: (x.testEmails || []).join('\n') }); });
       },
       async save(it) {
@@ -47,7 +50,7 @@
     }, {
       id: 'pushkey', icon: '🔑', title: '推播金鑰', type: 'custom',
       desc: '推播要一組 VAPID 金鑰。重新產生後，所有裝置要在下次打開 App 時自動重新訂閱，舊的會失效。',
-      async load() { var d = await cfg().get(); return d.exists ? d.data() : {}; },
+      async load() { await seed(); var d = await cfg().get(); return d.exists ? d.data() : {}; },
       render: function (el, ui, data) {
         var pub = (data && data.vapidPublicKey) || '';
         el.innerHTML = '<p>' + (pub ? '已設定公鑰：<code style="word-break:break-all">' + esc(pub.slice(0, 24)) + '…</code>' : '還沒有金鑰。') + '</p>' +
