@@ -479,7 +479,7 @@
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
   <script src="js/dashboard-todos.js?v=20261129a"></script>
-  <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=2"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=3"></script>
   <script src="js/lf-chat.js?v=41"></script>
   <script>
   window.addEventListener('DOMContentLoaded', function () {
@@ -703,17 +703,24 @@
     // 電腦版格子固定 104px（圖示約 80＋間距 22），視窗變窄就少幾欄、放不下的暫時往下補（不存）；手機 4 欄平分（間距 16）；格高＝寬 × 1.3
     // 卡片（待辦區域、時鐘與天氣）的選單、刪除、改名、存檔都在共用 shared/desktop/desk-cards.v1.js（同 DX）。
     // LF 每個家人各自一個使用者：卡片清單 users/{uid}/desktop/home、待辦 users/{uid}/todos（每筆一份文件）、排列 users/{uid}/desktop/{desktop|phone}。
-    const myDeskCol = () => db.collection('users').doc(user.uid);
+    // Darren 的兩個 Superuser 帳號在 LF 算同一個人（同 DX）：App、主題、卡片、待辦、排列都同一份，以個人帳號為主。
+    // App／主題：linfamily_desktops/darren710404@gmail.com；卡片、待辦、排列：users/darren/…（一般家人仍是 users/{uid}）
+    const ME_EMAIL = 'darren710404@gmail.com';
+    const deskId = () => isSuper() ? ME_EMAIL : (user ? user.email.toLowerCase() : '');
+    const ownerId = () => isSuper() ? 'darren' : (user ? user.uid : '');
+    const myDeskCol = () => db.collection('users').doc(ownerId());
     const deskKit = window.clcDeskCards($('lfApps'), {
       desk: { cols: { desktop: 16, phone: 4 }, cell: { desktop: 104, phone: 88 }, ratio: 1.3, margin: { desktop: 11, phone: 8 }, waitLayout: true },
       canEdit: () => !!role,
       home: () => myDeskCol().collection('desktop').doc('home'),
       todos: {
         collection: () => myDeskCol().collection('todos'), db: () => db,
-        access: () => !!(role && user && db), account: () => user ? user.email : '',
+        access: () => !!(role && user && db), account: () => user ? deskId() : '',
         orderNamespace: 'linfamily_todo_order', transcribeUrl: 'https://clc-dx04.pages.dev/api/transcribe'
       },
       defaultCards: [],
+      // Darren 個人帳號：卡片清單由 mergeMyAccounts 建立（合併舊資料），這裡不要先寫空的
+      seed: async () => isSuper() && user && user.email.toLowerCase() === ME_EMAIL ? (await mergeMyAccounts(), false) : null,
       todoClass: 'lf-todo-card',
       saveLayout: (mode, map) => {
         if (!user || !db) return;
@@ -737,13 +744,13 @@
     // 但載入時 #lfApps 寬度常還沒定（Welcome／載入中、捲軸出現前後），算出的欄數跟平常不同 → 套到另一份舊排列，
     // 之後拖的也存進那份，看起來就是「回來又跑回舊的」。#lfApps 寬度一變就通知引擎重算欄數。
     if (window.ResizeObserver) { let lastW = 0; new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); if (w && w !== lastW) { lastW = w; dispatchEvent(new Event('resize')); } }).observe($('lfApps')); }
-    const layoutKey = mode => 'linfamily_layout_' + mode + '_' + (user ? user.uid : '');
+    const layoutKey = mode => 'linfamily_layout_' + mode + '_' + (user ? ownerId() : '');
     // 排完馬上點 App 換頁時，雲端寫入常被中斷；先在這台裝置標記「還沒上傳」，雲端確認後才清掉。
     // 回到 LF 時有標記＝這台裝置的排列比雲端新：以本機為準、補傳，不讓雲端舊排列蓋回來。
-    const dirtyKey = mode => 'linfamily_layout_dirty_' + mode + '_' + (user ? user.uid : '');
+    const dirtyKey = mode => 'linfamily_layout_dirty_' + mode + '_' + (user ? ownerId() : '');
     function pushLayout(mode, map, t) {
       const k = dirtyKey(mode);
-      return db.collection('users').doc(user.uid).collection('desktop').doc(mode).set({ layout: map, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
+      return myDeskCol().collection('desktop').doc(mode).set({ layout: map, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
         .then(() => { try { if (localStorage.getItem(k) === t) localStorage.removeItem(k); } catch (_) {} });
     }
     // 開頁面時（還沒登入完成）先用上次登入者存在這台裝置的排列，loading 畫面就是最新排列，不會進去再跳一下
@@ -752,13 +759,13 @@
     function watchLayouts() {
       layoutUnsubs.forEach(f => f()); layoutUnsubs = [];
       if (!user || !db || !role) return;
-      try { localStorage.setItem('linfamily_last_uid', user.uid); } catch (_) {}
+      try { localStorage.setItem('linfamily_last_uid', ownerId()); } catch (_) {}
       ['desktop', 'phone'].forEach(mode => {
         let cached = null; try { cached = JSON.parse(localStorage.getItem(layoutKey(mode)) || 'null'); } catch (_) {}
         if (cached) desk.setLayout(mode, cached);
         let dirty = null; try { dirty = localStorage.getItem(dirtyKey(mode)); } catch (_) {}
         if (cached && dirty) pushLayout(mode, cached, dirty).catch(err => console.warn('桌面排列補傳失敗', err));
-        layoutUnsubs.push(db.collection('users').doc(user.uid).collection('desktop').doc(mode).onSnapshot(snap => {
+        layoutUnsubs.push(myDeskCol().collection('desktop').doc(mode).onSnapshot(snap => {
           if (snap.metadata.hasPendingWrites) return;
           let pending = null; try { pending = localStorage.getItem(dirtyKey(mode)); } catch (_) {}
           if (pending && cached) return; // 本機還有沒上傳完的新排列：不拿雲端舊的蓋掉
@@ -801,14 +808,47 @@
       }
       if (slots) { slots.render(); renderNews(); if (!$('panelAll').hidden) renderAll(); }
     }
+    // 一次性：把個人帳號原本的卡片、待辦、排列搬到兩個帳號共用的 users/darren（做過會在 home 記 mergedFrom，不再做）
+    let merging = false;
+    async function mergeMyAccounts() {
+      if (merging) return; merging = true;
+      try {
+        const shared = myDeskCol(), mine = db.collection('users').doc(user.uid), ts = firebase.firestore.FieldValue.serverTimestamp();
+        const home = await shared.collection('desktop').doc('home').get({ source: 'server' });
+        if (home.exists && home.data().mergedFrom) return;
+        const [oh, od, op, ot, old] = await Promise.all([
+          mine.collection('desktop').doc('home').get(), mine.collection('desktop').doc('desktop').get(), mine.collection('desktop').doc('phone').get(),
+          mine.collection('todos').get(), db.collection(DESK_COL).doc(ME_EMAIL).get()]);
+        const cards = home.exists && Array.isArray(home.data().cards) ? home.data().cards.slice() : [];
+        const add = c => { if (c && c.id && !cards.some(x => x.id === c.id)) cards.push({ id: c.id, type: c.type, title: String(c.title || '').slice(0, 30) }); };
+        (oh.exists && Array.isArray(oh.data().cards) ? oh.data().cards : []).forEach(add);
+        const batch = db.batch();
+        ot.docs.forEach(d => batch.set(shared.collection('todos').doc(d.id), d.data()));
+        // 舊版 LF 待辦（linfamily_desktops 的 todoAreas）
+        const areas = old.exists && old.data().todoAreas && typeof old.data().todoAreas === 'object' ? old.data().todoAreas : {};
+        Object.entries(areas).sort((a, b) => (a[1].position || 0) - (b[1].position || 0)).forEach(([aid, a]) => {
+          if (!/^area-[\w-]+$/.test(aid)) return;
+          add({ id: aid, type: 'todo', title: a.title || '' });
+          Object.entries(a.items || {}).forEach(([iid, t]) => {
+            if (!t || !t.title) return;
+            batch.set(shared.collection('todos').doc('~' + aid + '~' + iid), { title: String(t.title).slice(0, 200), due: t.due || '', time: t.time || '', tag: t.tag || '', done: !!t.done, doneAt: t.doneAt || null, createdAt: t.createdAt || ts, updatedAt: t.updatedAt || ts });
+          });
+        });
+        [['desktop', od], ['phone', op]].forEach(([m, snap]) => { if (snap.exists && snap.data().layout) batch.set(shared.collection('desktop').doc(m), { layout: snap.data().layout, updatedAt: ts }); });
+        batch.set(shared.collection('desktop').doc('home'), { cards, mergedFrom: user.uid, updatedAt: ts }, { merge: true });
+        await batch.commit();
+      } catch (err) { console.warn('合併兩個帳號的桌面失敗', err); deskKit.notice('合併兩個帳號的桌面失敗：' + deskKit.errText(err)); }
+      finally { merging = false; }
+    }
     function watchDesk() {
-      const email = role && user ? user.email.toLowerCase() : ''; // Superuser 也有自己的主畫面
+      const email = role && user ? deskId() : ''; // 每人自己的主畫面（Darren 兩個帳號同一份）
       if (email === deskEmail) return showApps();
       finishDeskWait?.();
       if (deskUnsub) { deskUnsub(); deskUnsub = null; }
       deskEmail = email; myDesk = null;
       watchLayouts();
-      deskKit.start(email && db ? user.uid : '');
+      deskKit.start(email && db ? ownerId() : '');
+      if (email && db && isSuper() && user.email.toLowerCase() === ME_EMAIL) mergeMyAccounts();
       if (email) try { const c = JSON.parse(localStorage.getItem('linfamily_look_' + email) || 'null'); if (c) applyLook(c); } catch (_) {} // 先用上次的主題，不閃預設色
       if (email) {
         try { const c = JSON.parse(localStorage.getItem(deskKey()) || 'null'); if (Array.isArray(c)) myDesk = c; } catch (_) {}
@@ -1028,7 +1068,7 @@
       if (!db) throw new Error('資料庫尚未載入');
       if (role) { // 個人桌面（seen：已通知過的 App，第一次建立時＝當時全部 App）
         const seen = Array.from(new Set((myDesk ? mySeen : globalApps.map(a => a.id)).concat(seenAdd || [])));
-        await db.collection(DESK_COL).doc(user.email.toLowerCase()).set({ items: next, seen, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); // merge：不蓋掉背景主題
+        await db.collection(DESK_COL).doc(deskId()).set({ items: next, seen, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); // merge：不蓋掉背景主題
         myDesk = next; mySeen = seen; try { localStorage.setItem(deskKey(), JSON.stringify(next)); } catch (_) {}
         return showApps();
       }
@@ -1359,7 +1399,7 @@
       night:  { name:'夜空', css:'radial-gradient(ellipse at 30% 20%,#2A3A5E,#0B1020 70%)' }
     };
     let look = { theme:'pine', wall:'none', wallImg:'' };
-    const lookKey = () => 'linfamily_look_' + (user ? user.email.toLowerCase() : '');
+    const lookKey = () => 'linfamily_look_' + (user ? deskId() : '');
     function paintLook() {
       const t = THEMES[look.theme] || THEMES.pine, st = document.documentElement.style;
       st.setProperty('--pine', t.pine); st.setProperty('--sage', t.sage); st.setProperty('--cloud', t.cloud);
@@ -1377,7 +1417,7 @@
       Object.assign(look, patch); paintLook();
       try { localStorage.setItem(lookKey(), JSON.stringify(look)); } catch (_) {}
       if (!db || !user) return;
-      try { await db.collection(DESK_COL).doc(user.email.toLowerCase()).set(Object.assign({}, patch, { updatedAt: firebase.firestore.FieldValue.serverTimestamp() }), { merge: true }); $('lfLookMsg').textContent = ''; }
+      try { await db.collection(DESK_COL).doc(deskId()).set(Object.assign({}, patch, { updatedAt: firebase.firestore.FieldValue.serverTimestamp() }), { merge: true }); $('lfLookMsg').textContent = ''; }
       catch (err) { $('lfLookMsg').textContent = '儲存失敗：' + errText(err); }
     }
     function renderLook() {

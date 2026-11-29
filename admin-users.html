@@ -137,6 +137,7 @@
     // 主色跟著 LF 主頁「背景主題」（每個人自己的，linfamily_desktops/{email}.theme）
     const THEME_PINE = { pine:'#4E8B7E', ocean:'#0F8A92', sun:'#C07A3E', lavender:'#7A6BB0', rose:'#B5596B', graphite:'#4B5563' };
     function followLook(email) {
+      if (email === 'darren.lin@twclc.org') email = 'darren710404@gmail.com'; // Darren 兩個帳號共用同一份主題
       const apply = t => ui.setAccent(THEME_PINE[t] || THEME_PINE.pine);
       try { apply((JSON.parse(localStorage.getItem('linfamily_look_' + email)) || {}).theme); } catch (_) { apply(); }
       db.collection('linfamily_desktops').doc(email).get().then(d => { if (d.exists && d.data().theme) apply(d.data().theme); }).catch(() => {});
