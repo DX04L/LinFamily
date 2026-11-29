@@ -1256,11 +1256,11 @@
     }
 
     // ---------- 彈出層 ----------
-    function overlay(html) {
+    function overlay(html, global) { // global：掛在 body（任何分頁都看得到）
       if (closeOverlay) closeOverlay(false);
       document.querySelectorAll('dialog.lf-dialog[open]').forEach(d => d.close()); // 一次只有一個彈窗
       const previousFocus = document.activeElement;
-      const ov = h(`<div class="lfc-ov"><div class="lfc-card" role="dialog" aria-modal="true" tabindex="-1">${html}</div></div>`);
+      const ov = h(`<div class="lfc-ov${global ? ' lfc-ov-g' : ''}"><div class="lfc-card" role="dialog" aria-modal="true" tabindex="-1">${html}</div></div>`);
       const card = ov.firstElementChild;
       const close = (restoreFocus = true) => {
         if (closeOverlay !== close) return;
@@ -1284,7 +1284,7 @@
           e.preventDefault(); first?.focus();
         }
       });
-      box.append(ov);
+      (global ? document.body : box).append(ov);
       menuOpen = true;
       closeOverlay = close;
       card.focus({ preventScroll: true });
@@ -1379,14 +1379,14 @@
     }
     function avatarPicker(first) {
       const p = prof(me.uid); let pick = p.av;
-      const o = overlay(`${first ? '<p style="margin-bottom:8px">歡迎來到 Lin Family！先選一個頭像吧</p>' : '<h3 style="margin:0 0 12px">帳號設定</h3>'}<div class="lfc-big" id="lfcCur">${face(pick)}</div>
+      const o = overlay(`${first ? '<p style="margin-bottom:8px">歡迎來到 Lin Family！先選一個頭像吧</p>' : '<h3 style="margin:0 0 12px">😊 我的帳號</h3>'}<div class="lfc-big" id="lfcCur">${face(pick)}</div>
         <div class="lfc-field"><input id="lfcName" maxlength="12" placeholder="顯示名稱" value="${esc(p.name)}"></div>
         <div class="lfc-src">${(() => { const S = window.clcImageSources ? window.clcImageSources() : { camera: true };
           return (S.camera ? '<button data-src="cam">📷 拍照</button>' : '') + '<button data-src="file">🖼️ 上傳圖片</button>'
             + (S.shot ? '<button data-src="shot">🖥️ 螢幕截圖</button>' : '') + (S.paste ? '<button data-src="paste">📋 貼上</button>' : ''); })()}
           <input type="file" accept="image/*" capture="user" hidden data-in="cam"><input type="file" accept="image/*" hidden data-in="file"></div>
         <div class="lfc-avs">${AV.map(a => `<button data-k="${a[0]}" class="${a[0] === pick ? 'on' : ''}"><span>${face(a[0])}</span>${a[1]}</button>`).join('')}</div>
-        <button class="lfc-pbtn" id="lfcAvSave">儲存</button><button class="lfc-gbtn" data-close>取消</button>`);
+        <button class="lfc-pbtn" id="lfcAvSave">儲存</button><button class="lfc-gbtn" data-close>取消</button>`, true);
       const crop = async src => { // 共用裁切（js/clc-icon-upload.js）：圓形、可拖曳縮放
         try { const d = await window.clcCropImage(src, { round: true, title: '調整頭像', tip: '拖曳移動、縮放調整<br>圓框內就是頭像' });
           if (d) { pick = d; o.q('#lfcCur').innerHTML = face(pick); o.ov.querySelectorAll('[data-k]').forEach(x => x.classList.remove('on')); } }
