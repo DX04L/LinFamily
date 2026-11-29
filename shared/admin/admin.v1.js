@@ -9,6 +9,7 @@
  * type 'custom'：render(el, ui) 自己畫右邊內容（el＝標題下方的區塊；ui.openDrawer(title, bodyHtml, footHtml)→drawer 元素、ui.closeDrawer、ui.confirm、ui.toast），load() 可省略、回傳值給 render 第三個參數。
  * users 另可加 extraChecks:[{key,label,hint,options:[{value,label}] 或 function,showIf(role),empty}]，extraSwitches 也可加 showIf(role)。
  * ui.setAccess(true, '', { readOnly: true }) ＝唯讀（Viewer）。
+ * ui.setBadge(分類id, '3') 改左側分類的小標籤（空字串＝拿掉），例如待審核數量。
  * ui.setAccent('#4E8B7E') 換主色（不給值＝用 CSS 預設）。ui.setAccess(true) 顯示內容；ui.setAccess(false, '只有 Superuser 可以使用') 顯示提示。
  *
  * type 'users'：roles:[{value,label}], superusers:[email], extraSwitches:[{key,label,hint}],
@@ -357,7 +358,7 @@
       if (catById(h) || !mq.matches) go(first, true); else { st.view = 'menu'; renderNav(); renderTop(); renderMain(); }
     }
     renderTop();
-    Object.assign(api, { setAccess: setAccess, setAccent: setAccent, toast: toast, confirm: confirmBox, reload: reload, openDrawer: openDrawer, closeDrawer: closeDrawer, go: go, isDrawerOpen: function () { return st.drawerOpen; } });
+    Object.assign(api, { setBadge: function (id, t) { var c = catById(id); if (c) { c.badge = t || ''; renderNav(); } }, setAccess: setAccess, setAccent: setAccent, toast: toast, confirm: confirmBox, reload: reload, openDrawer: openDrawer, closeDrawer: closeDrawer, go: go, isDrawerOpen: function () { return st.drawerOpen; } });
     return api;
   }
   window.LFAdmin = { mount: mount, version: 1 };
