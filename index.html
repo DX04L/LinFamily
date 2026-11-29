@@ -33,7 +33,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="LinFamily">
-  <meta name="theme-color" content="#161716" id="metaThemeColor">
+  <meta name="theme-color" content="#1C1C1C" id="metaThemeColor">
   <script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__lfBIP=e;});</script><!-- 安裝事件可能很早就來，先接住 -->
   <link rel="stylesheet" href="css/entrance.css?v=19">
 
@@ -43,7 +43,7 @@
       var v = null; try { v = localStorage.getItem('linfamily_theme') || localStorage.getItem('linfamily_pixel_theme'); } catch (_) {}
       var dark = v ? v === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.classList.toggle('dark', dark);
-      document.getElementById('metaThemeColor').setAttribute('content', dark ? '#161716' : '#E6E7E9');
+      document.getElementById('metaThemeColor').setAttribute('content', '#1C1C1C');
     })();
   </script>
 
@@ -54,6 +54,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js" defer></script>
 
   <style>
+  /* LF 頂部狀態列固定墨黑（不跟深淺模式、子頁或外站變色） */
+  html::before { content:''; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top); background:#1C1C1C; z-index:2147483647; pointer-events:none; }
     /* 字型與 DX 相同：英文 Arial（粗體用 Arial Bold）、中文微軟正黑體 */
     @font-face { font-family:"CLC Arial"; src:local("Arial"),local("ArialMT"); font-weight:100 549; }
     @font-face { font-family:"CLC Arial"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:550 1000; }
@@ -661,7 +663,7 @@
     });
     function setColorMode(dark) {
       document.documentElement.classList.toggle('dark', dark);
-      $('metaThemeColor').setAttribute('content', dark ? '#161716' : '#E6E7E9');
+      $('metaThemeColor').setAttribute('content', '#1C1C1C');
       try { localStorage.setItem('linfamily_theme', dark ? 'dark' : 'light'); } catch (_) {}
       renderColorMode();
     }
