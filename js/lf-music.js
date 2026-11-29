@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130f', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130g', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null;
 
@@ -44,7 +44,12 @@
     });
     return CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').then(function (fuzzy) {
       mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock2', avoid: { right: chatGap, left: 140 },
-        onPlayingChange: function (on) { if (on) mp.hideTab(false); } });
+        onPlayingChange: function (on) {
+          if (on) mp.hideTab(false);
+          // 播放中不能下拉重新整理（LF 自己的下拉 lf-pull-refresh.js 會看這個 class；瀏覽器內建的用 overscroll-behavior 擋），避免誤觸把音樂關掉
+          document.documentElement.classList.toggle('lf-music-playing', on);
+          document.documentElement.style.overscrollBehaviorY = document.body.style.overscrollBehaviorY = on ? 'none' : '';
+        } });
       var p = new URLSearchParams(location.search);
       if (p.get('music') === '1') mp.open();
     });
