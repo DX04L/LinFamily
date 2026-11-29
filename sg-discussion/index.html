@@ -34,7 +34,7 @@
 
       /* 淺色模式中性色階 */
       --bg-page: #F5F5F7;
-      --page-gutter: clamp(16px, 3.2vw, 60px);
+      --page-gutter: 16px; /* 同四站 --clc-pad：手機 16、≥640 起 24 */
       --bg-card: #FFFFFF;
       --bg-segmented: rgba(118, 118, 128, 0.12);
       --bg-seg-active: #FFFFFF;
@@ -53,6 +53,7 @@
       --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Hiragino Sans GB", "Heiti TC", "Microsoft JhengHei", sans-serif;
       --font-apple-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Microsoft JhengHei", sans-serif;
     }
+    @media (min-width: 640px) { :root { --page-gutter: 24px; } }
 
     /* 深色模式變數覆寫 */
     [data-theme="dark"] {

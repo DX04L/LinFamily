@@ -45,7 +45,7 @@ html.lfa-lock, html.lfa-lock body { overflow:hidden; }
 
 /* 頂列 */
 .lfa-top { position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:12px; height:56px;
-  padding:env(safe-area-inset-top) 16px 0; height:calc(56px + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) var(--clc-pad) 0; height:calc(56px + env(safe-area-inset-top));
   background:var(--lfa-surface); border-bottom:1px solid var(--lfa-border); }
 .lfa-back { display:inline-flex; align-items:center; gap:4px; padding:6px 12px; border:1px solid var(--lfa-border);
   border-radius:var(--lfa-r-sm); font-size:14px; font-weight:600; color:var(--lfa-text); text-decoration:none; white-space:nowrap; cursor:pointer; background:none; }
@@ -64,7 +64,10 @@ html.lfa-lock, html.lfa-lock body { overflow:hidden; }
 .lfa-check input { accent-color:var(--lfa-primary); width:16px; height:16px; }
 
 /* 版面 */
-.lfa-wrap { padding:24px 28px 64px; }
+/* 左右邊距同四站 --clc-pad（手機 16、≥640 起 24；有站台 header 時由 header.js 定義） */
+:root { --clc-pad:16px; }
+@media (min-width:640px) { :root { --clc-pad:24px; } }
+.lfa-wrap { padding:24px var(--clc-pad) 64px; }
 .lfa-layout { display:flex; gap:28px; align-items:flex-start; }
 .lfa-side { width:250px; flex-shrink:0; position:sticky; top:82px; }
 .lfa-nav + .lfa-side-title { margin-top:18px; }
@@ -213,7 +216,7 @@ html.lfa-lock, html.lfa-lock body { overflow:hidden; }
 
 /* 手機（< 768px）：iPhone 設定式 */
 @media (max-width:767px) {
-  .lfa-wrap { padding:16px 14px 48px; }
+  .lfa-wrap { padding:16px var(--clc-pad) 48px; }
   .lfa-layout { display:block; }
   .lfa-side { width:100%; position:static; }
   .lfa-nav { background:var(--lfa-surface); border:1px solid var(--lfa-border); border-radius:var(--lfa-r-lg); gap:0; overflow:hidden; }

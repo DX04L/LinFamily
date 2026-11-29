@@ -40,7 +40,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 a{color:var(--accent)}
 
 /* 左右滿版配置（保留舒適邊距） */
-.shell{width:100%;padding-inline:clamp(16px,3.2vw,48px)}
+.shell{width:100%;padding-inline:16px}@media(min-width:640px){.shell{padding-inline:24px}} /* 同四站 --clc-pad */
 
 header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
 .bar,.brand,.date-nav,.modes{display:flex;align-items:center}

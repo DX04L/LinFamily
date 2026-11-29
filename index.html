@@ -139,10 +139,9 @@
     /* ---------- 主畫面 ---------- */
     main { flex:1; width:100%; margin:0 auto; padding:18px max(var(--lf-pad), env(safe-area-inset-left)) 40px; }
     /* 左右邊距跟 DX 主畫面一樣：手機 14px、≥640 20px、≥1024 24px、≥1440 32px */
-    :root { --lf-pad:14px; }
-    @media (min-width:640px) { :root { --lf-pad:20px; } }
+    :root { --lf-pad:16px; } /* 同四站 --clc-pad：手機 16、≥640 起 24，大螢幕不再加大（02 準則 §4-3） */
+    @media (min-width:640px) { :root { --lf-pad:24px; } }
     @media (min-width:1024px) { :root { --lf-pad:24px; } .lf-top, main { padding-left:var(--lf-pad); padding-right:var(--lf-pad); } }
-    @media (min-width:1440px) { :root { --lf-pad:32px; } }
     .lf-tabs { display:inline-flex; gap:4px; padding:4px; margin:22px 0 24px; border-radius:9999px; background:var(--btn); border:1px solid var(--border); }
     .lf-tabs > button { border:0; background:none; padding:8px 16px; border-radius:9999px; font-size:14px; font-weight:700; color:var(--muted); cursor:pointer; }
     .lf-tabs > button[aria-selected="true"] { background:var(--pine); color:#fff; }
