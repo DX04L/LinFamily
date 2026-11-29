@@ -156,10 +156,13 @@ html.dark .lfc-menu button:hover { background:rgba(255,255,255,.05); }
 .lfc-bubble[hidden], .lfc-bnum[hidden], .lfc-x[hidden] { display:none; }
 .lfc-bnum { position:absolute; top:-4px; right:-4px; min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:#ef4444; color:#fff; font:700 11.5px/20px Arial, sans-serif; text-align:center; box-shadow:0 0 0 2px var(--surface); }
 /* 浮在訊息上方，保留清單的捲動高度。 */
-.lfc-top { position:absolute; inset:0 0 auto; z-index:4; height:48px; display:flex; align-items:center; gap:2px; padding:0 6px; }
+.lfc-top { position:absolute; inset:0 0 auto; z-index:4; height:48px; display:flex; align-items:center; gap:2px; padding:0 6px;
+  background:rgba(0,0,0,.06); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,0,0,.06); } /* 淡淡的半透明 header，訊息從底下捲過 */
+html.dark .lfc-top { background:rgba(0,0,0,.22); border-bottom-color:rgba(255,255,255,.06); }
 .lfc-top .lfc-ibtn { width:44px; height:44px; }
 .lfc-top .lfc-ibtn:hover { background:transparent; color:var(--pine); }
 .lfc-top strong { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:16px; }
+.lfc-top .lfc-options [hidden] { display:none !important; }
 .lfc-top .lfc-options { position:absolute; top:100%; left:auto; right:8px; transform-origin:top right; background:var(--surface); }
 .lfc-options[hidden] { display:none; }
 .lfc-findbar:not([hidden]), .lfc-findbar[hidden] + .lfc-pin:not([hidden]) { margin-top:48px; }

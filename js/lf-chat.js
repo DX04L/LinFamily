@@ -114,6 +114,7 @@
           <div class="dk-menu lfc-options" id="lfcOptionsList" hidden>
             <button type="button" data-feature="photo">Photo</button>
             <button type="button" data-feature="note">Note</button>
+            <button type="button" id="lfcClearAll" hidden>清空所有對話</button>
           </div>
         </div>
         <div class="lfc-findbar" id="lfcFindBar" hidden><span id="lfcFindN"></span><button id="lfcFindUp" title="上一則（較舊）">˄</button><button id="lfcFindDn" title="下一則（較新）">˅</button></div>
@@ -438,6 +439,17 @@
     options.querySelectorAll('[data-feature]').forEach(b => {
       b.onclick = () => { optionsButton.focus(); openFeature(b.dataset.feature); };
     });
+    $('lfcClearAll').onclick = () => { setOptions(false); if (isSuper()) confirmInChat('要刪除所有人的全部對話嗎？刪除後無法復原。', '全部清空', clearAll); };
+    async function clearAll() { // 只有 Superuser（Firestore 規則也只允許 Superuser 刪除）
+      try {
+        const c = db.collection('lf_chat_messages');
+        for (let s = await c.limit(400).get(); !s.empty; s = await c.limit(400).get()) {
+          const b = db.batch(); s.docs.forEach(d => b.delete(d.ref)); await b.commit();
+        }
+        db.collection('lf_chat_meta').doc('pin').set({ id: '' }).catch(() => {});
+        toast('已清空所有對話');
+      } catch (e) { toast('清空失敗：' + ((e && e.code) || e)); }
+    }
     function updateName() {
       $('lfcMyName').textContent = me ? members[me.uid]?.name || me.displayName || me.email.split('@')[0] : '';
     }
@@ -1435,6 +1447,7 @@
     return {
       auth(u, r) {
         const was = me && me.uid; me = r ? u : null; role = r || '';
+        $('lfcClearAll').hidden = !isSuper();
         if (was !== (me && me.uid)) {
           if (feature.open) feature.close();
           setOptions(false);
