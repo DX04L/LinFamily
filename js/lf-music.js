@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130d', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130e', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null;
 
