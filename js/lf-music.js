@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130c', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130d', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null;
 
@@ -36,7 +36,7 @@
       save: function (d) { return doc.set({ lists: d.lists, current: d.current, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
     });
     return CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').then(function (fuzzy) {
-      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock', avoid: { right: 90, left: 74 },
+      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock', avoid: { right: 82, left: 140 },
         onPlayingChange: function (on) { if (on) mp.hideTab(false); } });
       var p = new URLSearchParams(location.search);
       if (p.get('music') === '1') mp.open();
@@ -49,7 +49,7 @@
     var st = document.createElement('style');
     st.textContent = '#lfShell{position:fixed;inset:0;z-index:2147482000;background:var(--bg,#fff)}#lfShell[hidden]{display:none}' +
       '#lfShell iframe{width:100%;height:100%;border:0;display:block}' +
-      '#lfShellHome{position:fixed;z-index:2147482001;left:0;top:calc(86dvh - 22px);width:34px;height:44px;border-radius:0 22px 22px 0;' +
+      '#lfShellHome{position:fixed;z-index:2147482001;left:0;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:34px;height:44px;border-radius:0 22px 22px 0;' +
       'display:grid;place-items:center;background:rgba(28,28,28,.45);color:#fff;opacity:.28;border:0;padding:0;cursor:pointer;' +
       '-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .2s}#lfShellHome:hover,#lfShellHome:active,#lfShellHome:focus-visible{opacity:.9}' +
       '#lfShellHome svg{width:22px;height:22px}';
