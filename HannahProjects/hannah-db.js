@@ -27,6 +27,7 @@
       appId: "1:299667187224:web:8df32264698caad761c56d"
     });
     auth = firebase.auth(); db = firebase.firestore();
+    db.enablePersistence({ synchronizeTabs: true }).catch(() => {}); // 本機快取：省 Firestore 讀取量（開發準則）
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
   } catch (err) { console.warn('Firebase 無法啟動', err); return; }
 

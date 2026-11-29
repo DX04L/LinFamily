@@ -846,7 +846,7 @@ function getFirebaseApp() {
 
 function getDatabase() {
   return firestore ||= Promise.all([getFirebaseApp(), import(firebaseSDK + 'firebase-firestore.js')])
-    .then(([app, sdk]) => ({...sdk, instance:sdk.getFirestore(app)}))
+    .then(([app, sdk]) => ({...sdk, instance:(() => { try { return sdk.initializeFirestore(app, { localCache: sdk.persistentLocalCache({ tabManager: sdk.persistentMultipleTabManager() }) }); } catch (_) { return sdk.getFirestore(app); } })() /* 本機快取：省 Firestore 讀取量（開發準則） */}))
     .catch(error => { firestore = null; throw error; });
 }
 
