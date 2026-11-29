@@ -1,0 +1,115 @@
+/*!
+ * LF 音樂播放器接線 — js/lf-music.js
+ * 播放器本體是共用的 clc-dx04/shared/widgets/music/；這裡只管 LF 自己的事：
+ *   1. 清單存在 Firestore users/{uid}/music/playlists（每人一份，規則見 firestore.rules）。
+ *   2. 外殼模式：只在 clc-dx04.pages.dev/lf/（同網域）而且音樂正在播的時候，點 App 不換頁，
+ *      改開在全螢幕框裡，桌面和播放器留著，音樂不斷。左下 🏠 關掉框回桌面；瀏覽器返回鍵也可以。
+ *      從 linfamily.pages.dev 打開時不用外殼，照舊換頁（音樂會停）。
+ *   3. 網址帶 ?app=<網址>：直接開在框裡（App 頁上的播放器把手會帶這個參數回來）；再加 &music=1 會展開播放器。
+ */
+(function () {
+  'use strict';
+  var V = '20261130b', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
+  var mp = null, shell = null, frame = null;
+
+  function css(href) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); }
+  function js(src) {
+    return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+  function libs() {
+    css(BASE + 'widgets/music/music-player.v1.css?v=' + V);
+    return Promise.all([js(BASE + 'search/fuzzy-search.v1.js?v=' + V), js(BASE + 'widgets/music/music-lists.v1.js?v=' + V),
+      js(BASE + 'widgets/music/music-dock.v1.js?v=' + V)]).then(function () { return js(BASE + 'widgets/music/music-player.v1.js?v=' + V); });
+  }
+  function whenFirebase() {
+    return new Promise(function (res) {
+      (function wait() { if (window.firebase && firebase.apps && firebase.apps.length) res(); else setTimeout(wait, 200); })();
+    });
+  }
+
+  function mount(user) {
+    var doc = firebase.firestore().collection('users').doc(user.uid).collection('music').doc('playlists');
+    var lists = CLCMusicLists.create({
+      load: function () { return doc.get().then(function (s) { return s.exists ? s.data() : null; }); },
+      save: function (d) { return doc.set({ lists: d.lists, current: d.current, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
+    });
+    return CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').then(function (fuzzy) {
+      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock', avoid: { right: 100, left: 74 } });
+      var p = new URLSearchParams(location.search);
+      if (p.get('music') === '1') mp.open();
+    });
+  }
+
+  // ---------- 外殼模式 ----------
+  function buildShell() {
+    if (shell) return;
+    var st = document.createElement('style');
+    st.textContent = '#lfShell{position:fixed;inset:0;z-index:2147482000;background:var(--bg,#fff)}#lfShell[hidden]{display:none}' +
+      '#lfShell iframe{width:100%;height:100%;border:0;display:block}' +
+      '#lfShellHome{position:fixed;z-index:2147482001;left:0;bottom:calc(74px + env(safe-area-inset-bottom,0px));width:34px;height:44px;border-radius:0 22px 22px 0;' +
+      'display:grid;place-items:center;background:rgba(28,28,28,.45);color:#fff;opacity:.28;border:0;padding:0;cursor:pointer;' +
+      '-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .2s}#lfShellHome:hover,#lfShellHome:active,#lfShellHome:focus-visible{opacity:.9}' +
+      '#lfShellHome svg{width:22px;height:22px}';
+    document.head.appendChild(st);
+    shell = document.createElement('div'); shell.id = 'lfShell'; shell.hidden = true;
+    shell.innerHTML = '<iframe title="App" allow="fullscreen; clipboard-write; geolocation; camera; microphone"></iframe>' +
+      '<button id="lfShellHome" type="button" aria-label="回 LinFamily 主畫面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>';
+    document.body.appendChild(shell);
+    frame = shell.querySelector('iframe');
+    shell.querySelector('#lfShellHome').addEventListener('click', function () {
+      if (history.state && history.state.lfShell && !history.state.root) history.back(); else closeApp();
+    });
+    // 框裡換頁時，網址列跟著更新（同網域才讀得到），重新整理會回到同一頁
+    frame.addEventListener('load', function () {
+      try {
+        var href = frame.contentWindow.location.href; if (!/^https?:/.test(href)) return;
+        document.title = frame.contentDocument.title || document.title;
+        history.replaceState(history.state, '', appUrl(href));
+      } catch (_) {}
+    });
+  }
+  function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
+  function openApp(href, replace) {
+    buildShell();
+    frame.src = href; shell.hidden = false; document.documentElement.style.overflow = 'hidden';
+    // replace＝一進來就開在框裡（前面沒有桌面那一頁），🏠 不能用「返回」，要直接關框
+    history[replace ? 'replaceState' : 'pushState']({ lfShell: 1, root: !!replace }, '', appUrl(href));
+  }
+  function closeApp() {
+    if (!shell) return;
+    shell.hidden = true; frame.src = 'about:blank'; document.documentElement.style.overflow = '';
+    var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
+    history.replaceState(null, '', u.href);
+  }
+  function allowed(url) {
+    return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(url.pathname);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!SHELL_OK || !mp || !mp.playing() || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var url; try { url = new URL(a.href, location.href); } catch (_) { return; }
+    if (!allowed(url)) return;
+    e.preventDefault(); e.stopPropagation();
+    openApp(url.href);
+  }, true);
+  addEventListener('popstate', function (e) {
+    if (e.state && e.state.lfShell) { var app = new URLSearchParams(location.search).get('app'); if (app && shell && shell.hidden) openApp(app, true); }
+    else closeApp();
+  });
+
+  // 帶 ?app= 進來（例如 App 頁上的播放器把手）：直接開在框裡
+  (function () {
+    var app = new URLSearchParams(location.search).get('app');
+    if (!app) return;
+    var url; try { url = new URL(app, location.href); } catch (_) { return; }
+    if (allowed(url)) openApp(url.href, true);
+  })();
+
+  libs().then(whenFirebase).then(function () {
+    firebase.auth().onAuthStateChanged(function (user) { if (user && !mp) mount(user).catch(function () {}); });
+  }).catch(function () {});
+})();

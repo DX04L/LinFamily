@@ -64,6 +64,10 @@ service cloud.firestore {
       allow read, write: if signedIn() && device in ['home', 'desktop', 'phone']
         && ((request.auth.uid == uid && (isSuper() || isMember())) || (isSuper() && uid == 'darren'));
     }
+    // 音樂播放器清單：users/{uid}/music/playlists 一份文件（lists、current、updatedAt），只有本人可讀寫
+    match /users/{uid}/music/{docId} {
+      allow read, write: if signedIn() && docId == 'playlists' && request.auth.uid == uid && (isSuper() || isMember());
+    }
     // 桌面待辦（同 DX 格式，每筆一份文件；文件 id 前面 ~area-…~ ＝屬於哪個待辦區域），只有本人可讀寫
     match /users/{uid}/todos/{todoId} {
       allow read, delete: if signedIn() && ((request.auth.uid == uid && (isSuper() || isMember())) || (isSuper() && uid == 'darren'));
