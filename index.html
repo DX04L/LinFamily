@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="css/dashboard-todos.v1.css?v=20261128b">
   <link rel="stylesheet" href="css/lf-chat.css?v=31">
   <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desktop.v1.css?v=20">
-  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.css?v=1">
+  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.css?v=2">
   <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/toolbar/toolbar.v1.css?v=1">
   <script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script>
   <script>
@@ -457,7 +457,7 @@
   </dialog>
 
   <script src="js/clc-slot-grid.js?v=confirm-drag-1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
-  <script src="https://clc-dx04.pages.dev/shared/desktop/desktop.v1.js?v=34"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/desktop.v1.js?v=35"></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/app-entries.v1.js?v=7"></script>
   <script>
     // 開發準則：確認／操作用的彈出視窗一次只能有一個。開新的對話框時，自動關掉其他對話框和留言板的彈窗。
@@ -478,8 +478,8 @@
   <script src="js/lf-menu.js?v=7"></script>
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
-  <script src="js/dashboard-todos.js?v=20261129a"></script>
-  <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=3"></script>
+  <script src="js/dashboard-todos.js?v=20261129b"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=4"></script>
   <script src="js/lf-chat.js?v=41"></script>
   <script>
   window.addEventListener('DOMContentLoaded', function () {
@@ -722,12 +722,7 @@
       // Darren 個人帳號：卡片清單由 mergeMyAccounts 建立（合併舊資料），這裡不要先寫空的
       seed: async () => isSuper() && user && user.email.toLowerCase() === ME_EMAIL ? (await mergeMyAccounts(), false) : null,
       todoClass: 'lf-todo-card',
-      saveLayout: (mode, map) => {
-        if (!user || !db) return;
-        const t = String(Date.now());
-        try { localStorage.setItem(layoutKey(mode), JSON.stringify(map)); localStorage.setItem(dirtyKey(mode), t); } catch (_) {}
-        return pushLayout(mode, map, t);
-      },
+      layout: { ref: mode => myDeskCol().collection('desktop').doc(mode), cacheKey: (mode, k) => 'linfamily_layout_' + mode + '_' + k },
       apps: {
         add: cell => { if (cell) desk.placeNext(cell); addPos = null; cabinetOnly = false; openApp(null); },
         menu: id => [
@@ -740,41 +735,7 @@
       onChange: () => { try { if (tb.value()) applySearch(); } catch (_) {} } // tb 在下面才建立
     });
     const desk = deskKit.desk;
-    // 電腦版排列是「每個欄數各存一份」，欄數＝#lfApps 寬度能放幾格。共用引擎只在視窗 resize 時重算欄數，
-    // 但載入時 #lfApps 寬度常還沒定（Welcome／載入中、捲軸出現前後），算出的欄數跟平常不同 → 套到另一份舊排列，
-    // 之後拖的也存進那份，看起來就是「回來又跑回舊的」。#lfApps 寬度一變就通知引擎重算欄數。
-    if (window.ResizeObserver) { let lastW = 0; new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); if (w && w !== lastW) { lastW = w; dispatchEvent(new Event('resize')); } }).observe($('lfApps')); }
-    const layoutKey = mode => 'linfamily_layout_' + mode + '_' + (user ? ownerId() : '');
-    // 排完馬上點 App 換頁時，雲端寫入常被中斷；先在這台裝置標記「還沒上傳」，雲端確認後才清掉。
-    // 回到 LF 時有標記＝這台裝置的排列比雲端新：以本機為準、補傳，不讓雲端舊排列蓋回來。
-    const dirtyKey = mode => 'linfamily_layout_dirty_' + mode + '_' + (user ? ownerId() : '');
-    function pushLayout(mode, map, t) {
-      const k = dirtyKey(mode);
-      return myDeskCol().collection('desktop').doc(mode).set({ layout: map, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
-        .then(() => { try { if (localStorage.getItem(k) === t) localStorage.removeItem(k); } catch (_) {} });
-    }
-    // 開頁面時（還沒登入完成）先用上次登入者存在這台裝置的排列，loading 畫面就是最新排列，不會進去再跳一下
-    try { const u = localStorage.getItem('linfamily_last_uid'); if (u) ['desktop', 'phone'].forEach(m => { const c = JSON.parse(localStorage.getItem('linfamily_layout_' + m + '_' + u) || 'null'); if (c) desk.setLayout(m, c); }); } catch (_) {}
-    let layoutUnsubs = [];
-    function watchLayouts() {
-      layoutUnsubs.forEach(f => f()); layoutUnsubs = [];
-      if (!user || !db || !role) return;
-      try { localStorage.setItem('linfamily_last_uid', ownerId()); } catch (_) {}
-      ['desktop', 'phone'].forEach(mode => {
-        let cached = null; try { cached = JSON.parse(localStorage.getItem(layoutKey(mode)) || 'null'); } catch (_) {}
-        if (cached) desk.setLayout(mode, cached);
-        let dirty = null; try { dirty = localStorage.getItem(dirtyKey(mode)); } catch (_) {}
-        if (cached && dirty) pushLayout(mode, cached, dirty).catch(err => console.warn('桌面排列補傳失敗', err));
-        layoutUnsubs.push(myDeskCol().collection('desktop').doc(mode).onSnapshot(snap => {
-          if (snap.metadata.hasPendingWrites) return;
-          let pending = null; try { pending = localStorage.getItem(dirtyKey(mode)); } catch (_) {}
-          if (pending && cached) return; // 本機還有沒上傳完的新排列：不拿雲端舊的蓋掉
-          const map = snap.exists ? snap.data().layout || null : null;
-          try { if (map) localStorage.setItem(layoutKey(mode), JSON.stringify(map)); } catch (_) {}
-          desk.setLayout(mode, map);
-        }, err => { console.warn('桌面排列讀取失敗（沿用這台裝置的排列）', err); if (!cached) desk.setLayout(mode, null); }));
-      });
-    }
+    // 排列存檔、本機快取、補傳、雲端同步、#lfApps 寬度變化重算欄數：都在共用 desk-cards／desktop 引擎（同 DX）。
     // 把目前 App 放上桌面（舊資料沒有座標時依 pos 順序自動排）
     function syncDesk() {
       const list = window.clcSlotGridNormalize(apps).slice().sort((a, b) => a.pos - b.pos), keep = new Set(list.map(a => a.id));
@@ -846,7 +807,6 @@
       finishDeskWait?.();
       if (deskUnsub) { deskUnsub(); deskUnsub = null; }
       deskEmail = email; myDesk = null;
-      watchLayouts();
       deskKit.start(email && db ? ownerId() : '');
       if (email && db && isSuper() && user.email.toLowerCase() === ME_EMAIL) mergeMyAccounts();
       if (email) try { const c = JSON.parse(localStorage.getItem('linfamily_look_' + email) || 'null'); if (c) applyLook(c); } catch (_) {} // 先用上次的主題，不閃預設色

@@ -42,7 +42,7 @@ window.clcBuildTodoFields = function (area) {
   }
   return template.content;
 };
-// 卡片標題可改名（所見即所得）：電腦點兩下、手機長按標題文字 → 直接在標題上修改；Enter 或離開＝儲存，Esc＝取消。
+// 卡片標題可改名（所見即所得）：電腦點兩下、手機點一下標題文字 → 直接在標題上修改；Enter 或離開＝儲存，Esc＝取消。
 window.clcTodoTitleEdit = function (h, { canEdit, save, fallback = '代辦事項' }) {
   const touch = matchMedia('(pointer:coarse)').matches;
   const begin = e => {
@@ -71,22 +71,16 @@ window.clcTodoTitleEdit = function (h, { canEdit, save, fallback = '代辦事項
     });
     h.addEventListener('blur', () => finish(true), { once: true });
   };
-  if (touch) {
-    // 按滿 0.5 秒震一下，放開手指才進入修改（放開＝使用者手勢，iPhone 才會跳出鍵盤）
-    let timer = 0, ready = false, sx = 0, sy = 0;
-    const cancel = () => { clearTimeout(timer); timer = 0; ready = false; };
-    h.addEventListener('touchstart', e => {
-      if (h.isContentEditable || e.touches.length !== 1) return;
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-      cancel();
-      timer = setTimeout(() => { timer = 0; ready = true; navigator.vibrate?.(12); }, 500);
-    }, { passive: true });
-    h.addEventListener('touchmove', e => { const t = e.touches[0]; if (t && Math.abs(t.clientX - sx) + Math.abs(t.clientY - sy) > 10) cancel(); }, { passive: true });
-    h.addEventListener('touchend', e => { const go = ready; cancel(); if (go) begin(e); });
-    h.addEventListener('touchcancel', cancel);
-    h.addEventListener('contextmenu', e => { if (!h.isContentEditable) e.preventDefault(); });
-  } else h.addEventListener('dblclick', begin);
-  if (!h.title) h.title = touch ? '長按修改名稱' : '點兩下修改名稱';
+  // 手機單擊＝改名（長按＝卡片選單／拖曳，由桌面判斷表處理；長按放開不算單擊）；滑鼠點兩下＝改名
+  let downAt = 0, downType = '';
+  h.addEventListener('pointerdown', e => { downType = e.pointerType; downAt = performance.now(); });
+  h.addEventListener('click', e => {
+    if ((e.pointerType || downType) !== 'touch' || h.isContentEditable) return;
+    if (performance.now() - downAt >= 350) return;
+    begin(e);
+  });
+  h.addEventListener('dblclick', e => { if (downType !== 'touch') begin(e); });
+  if (!h.title) h.title = touch ? '點一下修改名稱' : '點兩下修改名稱';
 };
 window.clcMountTodos = function (dashboard, {
   store, access = () => !!window.isSuperuser && !!window.db,
