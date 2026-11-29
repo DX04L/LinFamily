@@ -88,8 +88,8 @@
   function notify(event, data) {
     var u = user(); if (!u || !o) return Promise.resolve();
     return u.getIdToken().then(function (t) {
-      return fetch(o.api, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify({ site: o.site, event: event, data: data || {} }) });
-    }).catch(function (e) { console.warn('推播', e); });
+      return fetch(o.api, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify({ site: o.site, event: event, data: data || {}, idToken: t }) });
+    }).then(function (r) { return r.json().catch(function () { return { ok: false, error: 'HTTP ' + r.status }; }); }).catch(function (e) { console.warn('推播', e); return { ok: false, error: String(e.message || e) }; });
   }
   function badge(n) {
     n = Math.max(0, n | 0);
@@ -158,11 +158,18 @@
         html += '<label class="clcp-row"><span>' + String(e.name || e.key).replace(/[<>&]/g, '') + '</span><input type="checkbox" data-ev="' + e.key + '"' + (on ? ' checked' : '') + '></label>';
       });
     }
+    if (s === 'on') html += '<p><button type="button" data-a="test">傳送測試通知</button></p>';
     html += '</div><div class="clcp-f">' + (s === 'on' ? '<button type="button" data-a="off">關閉這台的通知</button>' : '') + (s === 'off' ? '<button type="button" class="p" data-a="on">開啟通知</button>' : '') + '<button type="button" data-a="close">完成</button></div></div>';
     dlg.innerHTML = html;
     dlg.onclick = async function (e) {
       var a = e.target.getAttribute && e.target.getAttribute('data-a'); if (!a || busy) return;
       if (a === 'close') return dlg.close();
+      if (a === 'test') { // 診斷：只發給自己這個帳號的裝置，結果直接顯示
+        e.target.disabled = true; e.target.textContent = '傳送中…';
+        var r = await notify('_test');
+        e.target.textContent = r && r.ok ? (r.sent ? '已送出 ' + r.sent + ' 則，請看通知列' : '沒有送出（這個帳號 ' + (r.mine || 0) + ' 台裝置' + (r.fails && r.fails.length ? '，錯誤 ' + r.fails[0] : '') + '）') : '失敗：' + ((r && r.error) || '不明');
+        return;
+      }
       busy = true;
       try { if (a === 'on') await enable(); else { await forget(); toast('已關閉這台裝置的通知'); } } catch (err) { console.warn(err); toast('設定失敗：' + (err.code || err.message || err)); }
       busy = false; render(dlg);

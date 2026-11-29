@@ -28,10 +28,11 @@ function cors(request) {
 
 export async function onRequestPost({ request, env }) {
   const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, cors(request)) });
-  const token = request.headers.get('Authorization')?.match(/^Bearer (\S+)$/i)?.[1];
   let p; try { p = await request.json(); } catch (_) { return json({ ok: false, error: '格式錯誤' }, 400); }
+  const token = request.headers.get('Authorization')?.match(/^Bearer (\S+)$/i)?.[1] || String(p.idToken || ''); // 經 DX /lf/ 轉送時標頭可能被拿掉，body 也帶一份
   const site = SITES[p.site], ev = String(p.event || '');
-  if (!token || !site || !/^[a-z0-9_]{1,40}$/.test(ev)) return json({ ok: false, error: '參數錯誤' }, 400);
+  const test = ev === '_test'; // 「傳送測試通知」：只發給自己的裝置，不查事件登錄表
+  if (!token || !site || !(test || /^[a-z0-9_]{1,40}$/.test(ev))) return json({ ok: false, error: '參數錯誤' }, 400);
   if (!env.VAPID_PRIVATE_KEY) return json({ ok: false, error: '尚未在 Cloudflare 設定 VAPID_PRIVATE_KEY' }, 500);
 
   // 1. 誰在發（Google 驗證過的 email）
@@ -45,33 +46,33 @@ export async function onRequestPost({ request, env }) {
   const get = path => fetch(`${base}/${path}`, { headers: auth });
 
   // 2. 事件登錄表＋金鑰（讀不到＝規則不允許＝不是成員）
-  const [er, cr] = await Promise.all([get(`push_events/${p.site}.${ev}`), get(`push_config/${p.site}`)]);
-  if (er.status === 403 || cr.status === 403) return json({ ok: false, error: '沒有權限' }, 403);
-  const e = er.ok ? doc(await er.json()) : null, c = cr.ok ? doc(await cr.json()) : {};
+  const [er, cr] = await Promise.all([test ? null : get(`push_events/${p.site}.${ev}`), get(`push_config/${p.site}`)]);
+  if ((er && er.status === 403) || cr.status === 403) return json({ ok: false, error: '沒有權限（Firestore 規則）' }, 403);
+  const e = test ? { enabled: true, name: '測試通知', title: '測試通知', body: '收到這則就代表推播正常 👍', url: './' } : er.ok ? doc(await er.json()) : null, c = cr.ok ? doc(await cr.json()) : {};
   if (!e || !e.enabled) return json({ ok: true, sent: 0, skip: '事件未登錄或已關閉' });
   if (!c.vapidPublicKey) return json({ ok: false, error: '還沒產生推播金鑰' }, 500);
 
   // 3. 該站的訂閱
   const q = await fetch(`${base}:runQuery`, { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, auth), body: JSON.stringify({ structuredQuery: {
     from: [{ collectionId: 'push_subs' }], where: { fieldFilter: { field: { fieldPath: 'site' }, op: 'EQUAL', value: { stringValue: p.site } } }, limit: 500 } }) });
-  if (!q.ok) return json({ ok: false, error: '讀取訂閱失敗' }, 502);
+  if (!q.ok) return json({ ok: false, error: '讀取訂閱失敗 ' + q.status }, 502);
   const subs = (await q.json()).filter(r => r.document).map(r => Object.assign(doc(r.document), { _path: r.document.name.split('/documents/')[1] }));
 
   // 4. 發給誰：後台「測試名單／所有人」＋每人自己的開關（off／on）；不發給自己
-  const test = (e.testEmails || []).map(x => String(x).toLowerCase());
-  const targets = subs.filter(s => s.endpoint && s.keys && s.email !== me && s.key === c.vapidPublicKey
-    && (e.audience === 'all' || test.includes(s.email))
+  const list = (e.testEmails || []).map(x => String(x).toLowerCase());
+  const targets = test ? subs.filter(s => s.endpoint && s.keys && s.email === me) : subs.filter(s => s.endpoint && s.keys && s.email !== me && s.key === c.vapidPublicKey
+    && (e.audience === 'all' || list.includes(s.email))
     && !(s.off || []).includes(ev) && (e.defaultOn !== false || (s.on || []).includes(ev)));
 
   const d = { name: String(p.data?.name || '').slice(0, 30), text: String(p.data?.text || '').slice(0, 140) };
   const payload = { site: p.site, event: ev, title: fill(e.title, d) || e.name || '新通知', body: fill(e.body, d), url: String(e.url || './'), tag: `${p.site}-${ev}` };
   const vapid = { publicKey: c.vapidPublicKey, privateKey: env.VAPID_PRIVATE_KEY, subject: SUBJECT };
-  let sent = 0;
+  let sent = 0; const fails = [];
   await Promise.allSettled(targets.map(async s => {
     const r = await sendPush(s, payload, vapid);
     if (r.ok) sent++;
     else if (r.status === 404 || r.status === 410) await fetch(`${base.split('/documents')[0]}/documents/${s._path}`, { method: 'DELETE', headers: auth }); // 裝置已取消訂閱
-    else console.warn('push', r.status, await r.text().catch(() => ''));
+    else { const t = await r.text().catch(() => ''); fails.push(r.status + ' ' + t.slice(0, 80)); console.warn('push', r.status, t); }
   }));
-  return json({ ok: true, sent, total: targets.length });
+  return json({ ok: true, sent, total: targets.length, subs: subs.length, mine: subs.filter(s => s.email === me).length, fails });
 }
