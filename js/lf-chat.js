@@ -1379,7 +1379,7 @@
     }
     function avatarPicker(first) {
       const p = prof(me.uid); let pick = p.av;
-      const o = overlay(`${first ? '<p style="margin-bottom:8px">歡迎來到 Lin Family！先選一個頭像吧</p>' : '<h3 style="margin:0 0 12px">😊 我的帳號</h3>'}<div class="lfc-big" id="lfcCur">${face(pick)}</div>
+      const o = overlay(`${first ? '<p style="margin-bottom:8px">歡迎來到 Lin Family！先選一個頭像吧</p>' : `<h3 style="margin:0 0 12px"><span style="display:inline-block;width:1.3em;height:1.3em;vertical-align:-0.3em">${face('cat', '', true)}</span> 我的帳號</h3>`}<div class="lfc-big" id="lfcCur">${face(pick)}</div>
         <div class="lfc-field"><input id="lfcName" maxlength="12" placeholder="顯示名稱" value="${esc(p.name)}"></div>
         <div class="lfc-src">${(() => { const S = window.clcImageSources ? window.clcImageSources() : { camera: true };
           return (S.camera ? '<button data-src="cam">📷 拍照</button>' : '') + '<button data-src="file">🖼️ 上傳圖片</button>'
