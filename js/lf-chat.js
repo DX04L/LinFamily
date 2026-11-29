@@ -520,7 +520,8 @@
       if (n === lastBadge) return; lastBadge = n;
       if (!baseTitle) baseTitle = document.title.replace(/^\(\d+\+?\)\s*/, '');
       document.title = n ? `(${n > 99 ? '99+' : n}) ${baseTitle}` : baseTitle;
-      try { if (navigator.setAppBadge) n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } catch (_) {}
+      const t = n + (opt.badgeExtra ? opt.badgeExtra() : 0); // 圖示紅點＝留言板未讀＋App 櫃新 App
+      if (window.CLCPush) window.CLCPush.badge(t); else try { if (navigator.setAppBadge) t ? navigator.setAppBadge(t) : navigator.clearAppBadge(); } catch (_) {}
       const link = document.querySelector('link[rel="icon"]'); if (!link) return;
       if (!favOrig) favOrig = link.href;
       if (!n) { link.href = favOrig; return; }
@@ -595,7 +596,11 @@
       if (!me) return false;
       const d = Object.assign({ uid: me.uid, ts: FV.serverTimestamp() }, data);
       if (reply) { d.replyTo = reply; setReply(null); }
-      try { await db.collection('lf_chat_messages').add(d); setTimeout(toBottom, 50); return true; }
+      try {
+        await db.collection('lf_chat_messages').add(d); setTimeout(toBottom, 50);
+        if (window.CLCPush) window.CLCPush.notify('chat_new', { name: prof(me.uid).name, text: d.text || (d.img ? '傳送了照片' : d.stk ? '傳送了貼圖' : '傳送了訊息') }); // 推播（shared/push/）
+        return true;
+      }
       catch (e) { toast('傳送失敗：' + ((e && e.code) || e)); console.warn(e); return false; }
     }
     function sendText() {
@@ -1468,6 +1473,7 @@
         if (was !== me.uid) start();
       },
       account() { if (me) avatarPicker(false); },
+      refreshBadge() { lastBadge = -1; dot(); },
       _camera: () => camera(), _editor: (f, o) => photoEditor(f, o),
       closePopups() { if (closeOverlay) closeOverlay(false); },
       search, findNext: () => findStep(1),
