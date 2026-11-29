@@ -2,7 +2,9 @@
    用法：CLCPush.init({ site: 'lf', db, auth, toast, store: 'linfamily_', api: 'api/push' })
      site：站名（Firestore 的 push_config/{site}、push_events/{site}.{事件}、push_subs 的 site 欄位）
      store：localStorage key 前綴；api：/api/push 的網址（預設相對路徑，別站填 https://linfamily.pages.dev/api/push）
-   CLCPush.openSettings()：「通知與紅點」設定視窗（一定要在使用者點擊時呼叫，iPhone 才能跳出允許視窗）
+   預設開啟（autoOn: false 可關）：已允許通知就自動訂閱；還沒問過就在第一次點畫面時跳出允許視窗。
+   CLCPush.mountToggle(el)：在「我的帳號」放「開啟通知與推播」開關（使用者關掉後記在這台裝置）
+   CLCPush.openSettings()：選擇通知項目的視窗（一定要在使用者點擊時呼叫，iPhone 才能跳出允許視窗）
    CLCPush.notify('chat_new', { name, text })：請伺服器發推播；事件要先在後台登錄並開啟才會發
    CLCPush.badge(n)：更新圖示紅點（App 開著時以 App 算的數字為準）
    CLCPush.forget()：登出前呼叫，這台裝置不再收這個帳號的通知
@@ -16,6 +18,9 @@
   var user = function () { return o && o.auth && o.auth.currentUser; };
   var subs = function () { return o.db.collection('push_subs'); };
   var lsKey = function () { return o.store + 'push_' + (user() ? user().uid : ''); };
+  var offKey = function () { return o.store + 'push_off_' + (user() ? user().uid : ''); }; // 使用者自己關掉＝'1'；沒設定＝預設開啟
+  function userOff() { try { return localStorage.getItem(offKey()) === '1'; } catch (_) { return false; } }
+  function setUserOff(v) { try { v ? localStorage.setItem(offKey(), '1') : localStorage.removeItem(offKey()); } catch (_) {} }
   var toast = function (m) { (o && o.toast ? o.toast : console.log)(m); };
   var b64 = function (s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); var b = atob(s + '='.repeat((4 - s.length % 4) % 4)); return Uint8Array.from(b, function (c) { return c.charCodeAt(0); }); };
   function local() { try { return JSON.parse(localStorage.getItem(lsKey())) || null; } catch (_) { return null; } }
@@ -60,8 +65,18 @@
     setLocal(null);
     try { var reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (_) {}
   }
+  var armed = false;
+  function arm() { // 預設開啟：還沒問過權限時，使用者第一次點畫面就跳出允許視窗（瀏覽器規定要手按）
+    if (armed) return; armed = true;
+    var go = function () { document.removeEventListener('pointerup', go, true); armed = false;
+      if (user() && !userOff() && state() === 'off' && Notification.permission === 'default') enable().catch(function () {}); };
+    document.addEventListener('pointerup', go, true);
+  }
   async function sync() { // 開 App 時：已開啟就更新這台裝置的訂閱（金鑰換過會自動重訂）
-    if (!user() || state() !== 'on') return;
+    if (!user()) return;
+    var s = state();
+    if (s === 'off' && !userOff() && o.autoOn !== false) { if (Notification.permission === 'granted') return enable().catch(function () {}); return arm(); }
+    if (s !== 'on') return;
     try {
       var key = await pubKey(), reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
       if (!key) return;
@@ -82,16 +97,40 @@
     try { var c = navigator.serviceWorker && navigator.serviceWorker.controller; if (c) c.postMessage({ type: 'clc-badge', n: n }); } catch (_) {}
   }
 
+  // ---------- 「我的帳號」裡的開關：CLCPush.mountToggle(容器) ----------
+  function mountToggle(el) {
+    if (!el || !o) return;
+    css();
+    var draw = function () {
+      var s = state(), on = s === 'on' || (s === 'off' && !userOff()), dis = s === 'install' || s === 'unsupported' || s === 'denied';
+      var hint = { install: 'iPhone 要先「加入主畫面」，從主畫面圖示打開才能開啟', unsupported: '這個瀏覽器不支援通知', denied: '通知被封鎖了，請到手機或瀏覽器設定裡允許' }[s] || '';
+      el.innerHTML = '<label class="clcp-tg"><span>🔔 開啟通知與推播</span><input type="checkbox" role="switch"' + (on && !dis ? ' checked' : '') + (dis ? ' disabled' : '') + '></label>' +
+        (hint ? '<div class="clcp-hint">' + hint + '</div>' : '') + (s === 'on' ? '<button type="button" class="clcp-more">選擇通知項目 ›</button>' : '');
+      el.querySelector('input').onchange = async function (e) {
+        var want = e.target.checked; e.target.disabled = true;
+        try { if (want) { setUserOff(false); await enable(); } else { setUserOff(true); await forget(); toast('已關閉這台裝置的通知'); } }
+        catch (err) { toast('設定失敗：' + (err.code || err.message || err)); }
+        draw();
+      };
+      var m = el.querySelector('.clcp-more'); if (m) m.onclick = openSettings;
+    };
+    draw();
+  }
+  function css() { if (!document.getElementById('clcpCss')) document.head.appendChild(Object.assign(document.createElement('style'), { id: 'clcpCss', textContent: CSS })); }
+
   // ---------- 設定視窗 ----------
   var CSS = '.clcp{border:0;border-radius:16px;padding:0;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:#1f2328;font-family:"CLC Arial",Arial,"Microsoft JhengHei","PingFang TC",sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.25)}' +
     '.clcp::backdrop{background:rgba(0,0,0,.35)}html.dark .clcp{background:#1f2124;color:#e8eaed}.clcp-in{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}' +
     '.clcp h2{margin:0;padding:16px 18px 8px;font-size:17px}.clcp-b{overflow:auto;padding:0 18px}.clcp p{margin:6px 0 12px;font-size:14px;line-height:1.5;opacity:.8}' +
     '.clcp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-top:1px solid rgba(128,128,128,.2);font-size:15px}.clcp-row input{width:22px;height:22px}' +
+    '.clcp-tg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:700;cursor:pointer}.clcp-tg input{appearance:none;width:46px;height:28px;border-radius:14px;background:rgba(128,128,128,.35);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}' +
+    '.clcp-tg input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.clcp-tg input:checked{background:#34c759}.clcp-tg input:checked::after{transform:translateX(18px)}.clcp-tg input:disabled{opacity:.5}' +
+    '.clcp-hint{font-size:13px;opacity:.7;margin:-4px 0 6px;text-align:left}.clcp-more{border:0;background:none;color:inherit;opacity:.75;font:inherit;font-size:13px;padding:4px 0 8px;cursor:pointer;min-height:32px}' +
     '.clcp-f{position:sticky;bottom:0;display:flex;gap:8px;justify-content:flex-end;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}.clcp button{min-height:44px;padding:0 18px;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;background:rgba(128,128,128,.15);color:inherit}.clcp button.p{background:#02969B;color:#fff}';
   async function openSettings() {
     if (!o || !user()) return toast('請先登入');
     document.querySelectorAll('dialog[open]').forEach(function (d) { if (!d.hasAttribute('data-stack')) d.close(); }); // 彈窗一次一個
-    if (!document.getElementById('clcpCss')) document.head.appendChild(Object.assign(document.createElement('style'), { id: 'clcpCss', textContent: CSS }));
+    css();
     var dlg = document.getElementById('clcpDlg');
     if (!dlg) { dlg = Object.assign(document.createElement('dialog'), { id: 'clcpDlg', className: 'clcp' }); document.body.appendChild(dlg); dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); }
     await render(dlg); if (!dlg.open) dlg.showModal();
@@ -141,6 +180,6 @@
       o = Object.assign({ store: opts.site + '_' }, opts); if (!o.api) o.api = new URL('api/push', document.baseURI).href;
       if (o.auth) o.auth.onAuthStateChanged(function () { sync(); });
     },
-    state: state, enable: enable, forget: forget, notify: notify, badge: badge, openSettings: openSettings
+    state: state, enable: enable, forget: forget, notify: notify, badge: badge, openSettings: openSettings, mountToggle: mountToggle
   };
 })();

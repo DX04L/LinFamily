@@ -1407,7 +1407,8 @@
             + (S.shot ? '<button data-src="shot">🖥️ 螢幕截圖</button>' : '') + (S.paste ? '<button data-src="paste">📋 貼上</button>' : ''); })()}
           <input type="file" accept="image/*" capture="user" hidden data-in="cam"><input type="file" accept="image/*" hidden data-in="file"></div>
         <div class="lfc-avs">${AV.map(a => `<button data-k="${a[0]}" class="${a[0] === pick ? 'on' : ''}"><span>${face(a[0])}</span>${a[1]}</button>`).join('')}</div>
-        <button class="lfc-pbtn" id="lfcAvSave">儲存</button><button class="lfc-gbtn" data-close>取消</button>`, true);
+        ${first ? '' : '<div id="lfcPushRow" style="margin:6px 0 4px"></div>'}<button class="lfc-pbtn" id="lfcAvSave">儲存</button><button class="lfc-gbtn" data-close>取消</button>`, true);
+      if (!first && window.CLCPush) window.CLCPush.mountToggle(o.q('#lfcPushRow')); // 通知與推播開關（shared/push/，改了立即生效）
       const crop = async src => { // 共用裁切（js/clc-icon-upload.js）：圓形、可拖曳縮放
         try { const d = await window.clcCropImage(src, { round: true, title: '調整頭像', tip: '拖曳移動、縮放調整<br>圓框內就是頭像' });
           if (d) { pick = d; o.q('#lfcCur').innerHTML = face(pick); o.ov.querySelectorAll('[data-k]').forEach(x => x.classList.remove('on')); } }

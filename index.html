@@ -383,7 +383,6 @@
         <button type="button" role="menuitem" data-act="switch">🔄 切換 Google 帳號</button>
         <button type="button" role="menuitem" data-act="account"><svg viewBox="-4 -4 72 72" width="1.25em" height="1.25em" aria-hidden="true" style="vertical-align:-0.3em"><path d="M14 22 L18 8 L26 18Z M50 22 L46 8 L38 18Z" fill="#e58aa8"/><ellipse cx="32" cy="35" rx="23" ry="21" fill="#f8c8d8" stroke="#e58aa8" stroke-opacity=".35" stroke-width="1.5"/><circle cx="25" cy="32" r="2.6" fill="#333"/><circle cx="39" cy="32" r="2.6" fill="#333"/><ellipse cx="32" cy="39" rx="2.4" ry="1.8" fill="#555"/><circle cx="19" cy="41" r="3" fill="#f39cb0" opacity=".6"/><circle cx="45" cy="41" r="3" fill="#f39cb0" opacity=".6"/></svg> 我的帳號</button>
         <button type="button" role="menuitem" data-act="theme">🎨 背景主題</button>
-        <button type="button" role="menuitem" data-act="push">🔔 通知與紅點</button>
         <button type="button" role="menuitem" data-act="users" id="lfUsersItem" hidden>⚙️ 全站設定</button>
         <div class="lf-sep"></div>
         <button type="button" role="menuitem" data-act="logout" class="lf-danger" id="lfLogoutBtn">🚪 登出帳號</button>
@@ -480,8 +479,8 @@
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/dashboard-todos.v1.js?v=1"></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=4"></script>
-  <script src="js/lf-chat.js?v=46"></script>
-  <script src="shared/push/push.v1.js?v=1"></script>
+  <script src="js/lf-chat.js?v=47"></script>
+  <script src="shared/push/push.v1.js?v=2"></script>
   <script>
   window.addEventListener('DOMContentLoaded', function () {
     'use strict';
@@ -656,7 +655,6 @@
         $('lfLookMsg').textContent = '';
         $('lfThemeDialog').showModal();
       }
-      else if (act === 'push') { if (window.CLCPush) window.CLCPush.openSettings(); }
       else if (act === 'users') location.href = 'admin-users.html';
       else if (act === 'switch') { if (window.CLCPush) window.CLCPush.forget(); login(); } // 直接登入另一個帳號（一律跳出帳號選單），會取代目前的登入
       else if (act === 'account') { if (window.lfChatApi) window.lfChatApi.account(); }
