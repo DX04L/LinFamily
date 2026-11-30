@@ -11,6 +11,11 @@
   const GATHER_MS = 2500;
   const HEARTBEAT_MS = 25000;
   let pc = null, channel = null, unsub = null, heartbeat = null, mode = null, role = null, token = 0;
+  // Rooms live 1 h (firestore.rules fresh()); the TTL policy on expireAt deletes them after 2 h.
+  const expireAt = () => new Date(Date.now() + 2 * 3600 * 1000);
+  // Write a signaling doc with expireAt; retry without it if the published rules don't allow it yet.
+  const signal = (fs, ref, data) => fs.setDoc(ref, { ...data, expireAt: expireAt() })
+    .catch(err => { if (err?.code !== 'permission-denied') throw err; return fs.setDoc(ref, data); });
 
   const zh = () => document.documentElement.lang !== 'en';
   function label(m) {
@@ -101,7 +106,7 @@
         await conn.setLocalDescription(await conn.createAnswer());
         await gathered(conn);
         if (my !== token || pc !== conn) return;
-        await fs.setDoc(answerRef, { sdp: conn.localDescription.sdp, by: data.by || '', nonce: data.nonce || '', at: fs.serverTimestamp() });
+        await signal(fs, answerRef, { sdp: conn.localDescription.sdp, by: data.by || '', nonce: data.nonce || '', at: fs.serverTimestamp() });
       } catch (_) { /* stay on cloud */ }
     }, () => {});
     // While the direct link is up, keep the room "active" so another phone can't take it over.
@@ -137,7 +142,7 @@
         if (my !== token || !data?.sdp || data.by !== uid || data.nonce !== nonce || conn.remoteDescription) return;
         conn.setRemoteDescription({ type: 'answer', sdp: data.sdp }).catch(() => {});
       }, () => {});
-      await fs.setDoc(fs.doc(db, 'pinky_jump_rooms', code, 'rtc', 'offer'), { sdp, by: uid, nonce, at: fs.serverTimestamp() });
+      await signal(fs, fs.doc(db, 'pinky_jump_rooms', code, 'rtc', 'offer'), { sdp, by: uid, nonce, at: fs.serverTimestamp() });
     } catch (_) { /* stay on cloud */ }
   }
   /** Phone side: returns true when the command went over the direct link. */
@@ -146,5 +151,5 @@
     try { channel.send(JSON.stringify(payload)); return true; } catch (_) { return false; }
   }
 
-  window.PinkyRTC = { host, hostPeer, phone, send, stop, mode: () => mode };
+  window.PinkyRTC = { host, hostPeer, phone, send, stop, expireAt, mode: () => mode };
 })();
