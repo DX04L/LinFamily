@@ -103,9 +103,15 @@
     css();
     var draw = function () {
       var s = state(), on = s === 'on' || (s === 'off' && !userOff()), dis = s === 'install' || s === 'unsupported' || s === 'denied';
-      var hint = { install: 'iPhone 要先「加入主畫面」，從主畫面圖示打開才能開啟', unsupported: '這個瀏覽器不支援通知', denied: '通知被封鎖了，請到手機或瀏覽器設定裡允許' }[s] || '';
-      el.innerHTML = '<label class="clcp-tg"><span>🔔 開啟通知與推播</span><input type="checkbox" role="switch"' + (on && !dis ? ' checked' : '') + (dis ? ' disabled' : '') + '></label>' +
+      var brave = !!navigator.brave;
+      var hint = { install: 'iPhone 要先「加入主畫面」，從主畫面圖示打開才能開啟', unsupported: brave ? 'Brave 要先在 brave://settings/privacy 打開「Use Google services for push messaging」，再重新啟動 Brave' : '這個瀏覽器不支援通知',
+        denied: '通知被封鎖了：點網址列左邊的圖示 → Site settings → Notifications 改成 Allow，再重新整理' + (brave ? '（Brave 另外要在 brave://settings/privacy 打開「Use Google services for push messaging」）' : '') }[s] || '';
+      el.innerHTML = '<label class="clcp-tg"><span>🔔 開啟通知與推播</span><input type="checkbox" role="switch"' + (on && !dis ? ' checked' : '') + (dis ? ' aria-disabled="true" class="clcp-dis"' : '') + '></label>' +
         (hint ? '<div class="clcp-hint">' + hint + '</div>' : '') + (s === 'on' ? '<button type="button" class="clcp-more">選擇通知項目 ›</button>' : '');
+      el.querySelector('input').onclick = function (e) { // 不能開時：按了要有反應（抖一下＋提示怎麼解決）
+        if (!dis) return; e.preventDefault(); var lb = el.querySelector('.clcp-tg');
+        lb.classList.remove('clcp-shake'); void lb.offsetWidth; lb.classList.add('clcp-shake'); toast(hint);
+      };
       el.querySelector('input').onchange = async function (e) {
         var want = e.target.checked; e.target.disabled = true;
         try { if (want) { setUserOff(false); await enable(); } else { setUserOff(true); await forget(); toast('已關閉這台裝置的通知'); } }
@@ -124,7 +130,8 @@
     '.clcp h2{margin:0;padding:16px 18px 8px;font-size:17px}.clcp-b{overflow:auto;padding:0 18px}.clcp p{margin:6px 0 12px;font-size:14px;line-height:1.5;opacity:.8}' +
     '.clcp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-top:1px solid rgba(128,128,128,.2);font-size:15px}.clcp-row input{width:22px;height:22px}' +
     '.clcp-tg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:700;cursor:pointer}.clcp-tg input{appearance:none;width:46px;height:28px;border-radius:14px;background:rgba(128,128,128,.35);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}' +
-    '.clcp-tg input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.clcp-tg input:checked{background:#34c759}.clcp-tg input:checked::after{transform:translateX(18px)}.clcp-tg input:disabled{opacity:.5}' +
+    '.clcp-tg input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.clcp-tg input:checked{background:#34c759}.clcp-tg input:checked::after{transform:translateX(18px)}.clcp-tg input:disabled,.clcp-tg input.clcp-dis{opacity:.5}' +
+    '@keyframes clcpShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}.clcp-shake{animation:clcpShake .4s}' +
     '.clcp-hint{font-size:13px;opacity:.7;margin:-4px 0 6px;text-align:left}.clcp-more{border:0;background:none;color:inherit;opacity:.75;font:inherit;font-size:13px;padding:4px 0 8px;cursor:pointer;min-height:32px}' +
     '.clcp-f{position:sticky;bottom:0;display:flex;gap:8px;justify-content:flex-end;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}.clcp button{min-height:44px;padding:0 18px;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;background:rgba(128,128,128,.15);color:inherit}.clcp button.p{background:#02969B;color:#fff}';
   async function openSettings() {
