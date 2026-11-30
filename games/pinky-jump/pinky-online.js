@@ -13,7 +13,6 @@
   const roomPattern = /^[A-HJ-NP-Z2-9]{6}$/;
   let cloudPromise = null;
   let roomUnsub = null;
-  let scoreUnsub = null;
   let roomRef = null;
   let messageSeq = 0;
   let remoteBoard = [];      // all players, best score per name
@@ -21,7 +20,9 @@
   let remoteOnline = false;
   let rankTab = 'motion';
   let pendingMotion = false;
-  let superDb = null;        // set when an LF super user is signed in on this browser
+  // Leaderboards live in Cloudflare D1 behind a Pages Function (relative path also works under the DX /lf/ proxy).
+  const SCORE_API = new URL('../../api/pinky-jump/scores', location.href).href;
+  let scoresLoadedAt = 0, scoresLoading = null;
   const SUPERS = ['darren710404@gmail.com','darren.lin@twclc.org'];
   // Plain line icons for the super user's edit/delete buttons.
   const ICON_PEN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
@@ -30,7 +31,6 @@
     // Show the raw Firebase code so problems can be reported exactly.
     return String((err && (err.code || err.name)) || 'error') + ': ' + String((err && err.message) || err);
   }
-  const BOARD = 'pinky_jump_board', MOTION_BOARD = 'pinky_jump_motion_board';
   let globalError = '正在連接全球排行榜…';
   let phoneRoomUnsub = null;
   let pairedRoom = null;
@@ -99,6 +99,12 @@
       li.className='pinky-empty';
       li.textContent=PinkyLocale.translate(motionTab ?
         '還沒有人上榜，成為第一位體感高手！' : '排行榜還沒有任何紀錄，歡迎成為第一位！');
+      if (superAuth && !motionTab) {
+        const imp=document.createElement('button');
+        imp.type='button';imp.textContent='從 Firebase 匯入舊排行榜';
+        imp.addEventListener('click',importOldBoards);
+        li.append(' ',imp);
+      }
       rows.appendChild(li);
     }
     board.forEach((entry,index)=>{
@@ -114,11 +120,11 @@
       }
       const points=document.createElement('strong');points.textContent=String(entry.score).padStart(6,'0');
       li.append(rank,name,points);
-      if (superDb) {
+      if (superAuth) {
         const del=document.createElement('button');
         del.type='button';del.className='pinky-rank-delete';del.innerHTML=ICON_TRASH;
         del.title=PinkyLocale.translate('刪除這筆紀錄');
-        del.addEventListener('click',()=>deleteEntry(motionTab?MOTION_BOARD:BOARD,entry));
+        del.addEventListener('click',()=>deleteEntry(motionTab?'motion':'all',entry));
         const edit=document.createElement('button');
         edit.type='button';edit.className='pinky-rank-delete';edit.innerHTML=ICON_PEN;
         edit.title=PinkyLocale.translate('更改名字');
@@ -221,8 +227,7 @@
     scoreSubmitting=true;
     setText('pinky-record-message','正在登記…');
     try {
-      const {fs,db,auth}=await cloud();
-      await writeBest(fs,db,auth.currentUser.uid,{name,key,score,motion});
+      await writeBest({name,score,motion});
       pendingScore=0;
       hideRecord();
       pinkyUI.screen('gameover');
@@ -238,72 +243,67 @@
       scoreSubmitting=false;
     }
   }
-  // One entry per name (doc id = lowercased name). Keep the best score; the
-  // name's spelling follows the latest entry.
-  async function writeBest(fs,db,uid,{name,key,score,motion}) {
-    const refs=[fs.doc(db,BOARD,key)];
-    if (motion) refs.push(fs.doc(db,MOTION_BOARD,key));
-    await fs.runTransaction(db,async tx=>{
-      const snaps=[];
-      for (const ref of refs) snaps.push(await tx.get(ref));
-      snaps.forEach((snap,i)=>{
-        const old=snap.exists()?snap.data():null;
-        const better=!old || score>old.score;
-        tx.set(refs[i],{
-          name,key,owner:uid,updatedAt:fs.serverTimestamp(),
-          score:better?score:old.score,
-          motion:i===1 ? true : (better?motion:old.motion===true)
-        });
-      });
-    });
-  }
-  async function deleteEntry(collection,entry) {
-    if (!superDb || !confirm(PinkyLocale.message('確定要刪除「{0}」這筆紀錄嗎？',entry.name))) return;
+  // Random per-browser id stored with the score (replaces the anonymous Firebase uid).
+  function ownerId() {
     try {
-      const {fs}=await cloud();
-      await fs.deleteDoc(fs.doc(superDb,collection,entry.key));
-    } catch(err) { alert(adminError(err)); }
+      let id=localStorage.getItem('pinky-owner');
+      if (!id) {
+        id=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+        localStorage.setItem('pinky-owner',id);
+      }
+      return id;
+    } catch(_) { return ''; }
+  }
+  async function scoreApi(body,token) {
+    const headers={'content-type':'application/json'};
+    if (token) headers.Authorization='Bearer '+token;
+    const res=await fetch(SCORE_API,body?{method:'POST',headers,body:JSON.stringify(body)}:{});
+    const data=await res.json().catch(()=>null);
+    if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || ('HTTP '+res.status));
+    remoteBoard=normalizeScores(data.all,100);
+    motionBoard=normalizeScores(data.motion,10);
+    remoteOnline=true;
+    globalError='';
+    scoresLoadedAt=Date.now();
+    refreshScores();
+    return data;
+  }
+  // One entry per name (key = lowercased name); the server keeps the best score
+  // and the name's spelling follows the latest entry.
+  function writeBest({name,score,motion}) {
+    return scoreApi({name,score,motion,owner:ownerId()});
+  }
+  async function adminCall(body) {
+    try { return await scoreApi(body,await superAuth.currentUser.getIdToken()); }
+    catch(err) { alert(adminError(err)); return null; }
+  }
+  async function deleteEntry(board,entry) {
+    if (!superAuth || !confirm(PinkyLocale.message('確定要刪除「{0}」這筆紀錄嗎？',entry.name))) return;
+    await adminCall({action:'delete',board,key:entry.key});
   }
   // Super user only: rename an entry in both boards (keeps the best score if the new name exists).
   async function renameEntry(entry) {
-    if (!superDb) return;
+    if (!superAuth) return;
     const input=prompt(PinkyLocale.translate('輸入新的名字'),entry.name);
     if (input===null) return;
     if (PinkyNameFilter.check(input)) { alert(PinkyLocale.translate('這個名字不能使用，請換一個。')); return; }
-    const {name,key}=PinkyNameFilter.clean(input);
-    try {
-      const {fs}=await cloud();
-      const uid=superAuth.currentUser.uid;
-      await fs.runTransaction(superDb,async tx=>{
-        const plan=[];
-        for (const col of [BOARD,MOTION_BOARD]) {
-          const oldRef=fs.doc(superDb,col,entry.key), newRef=fs.doc(superDb,col,key);
-          const oldSnap=await tx.get(oldRef);
-          const newSnap=key===entry.key?oldSnap:await tx.get(newRef);
-          plan.push({oldRef,newRef,old:oldSnap.exists()?oldSnap.data():null,target:newSnap.exists()?newSnap.data():null});
-        }
-        for (const {oldRef,newRef,old,target} of plan) {
-          if (!old) continue;
-          const keepTarget=target && key!==entry.key && target.score>=old.score;
-          tx.set(newRef,{name,key,owner:uid,updatedAt:fs.serverTimestamp(),
-            score:keepTarget?target.score:old.score,
-            motion:keepTarget?target.motion===true:old.motion===true});
-          if (key!==entry.key) tx.delete(oldRef);
-        }
-      });
-    } catch(err) { alert(adminError(err)); }
+    await adminCall({action:'rename',key:entry.key,name:input});
+  }
+  // Super user only, one time: copy the old Firestore boards into D1.
+  async function importOldBoards() {
+    const data=await adminCall({action:'import'});
+    if (data) alert('已匯入 '+data.imported+' 筆');
   }
   let superAuth=null;
   async function detectSuper() {
     try {
-      const {appMod,authMod,fs}=await cloud();
+      const {appMod,authMod}=await cloud();
       const main=appMod.getApps().find(a=>a.name==='[DEFAULT]') || appMod.initializeApp(firebaseConfig);
       const mainAuth=authMod.getAuth(main);
       await mainAuth.authStateReady();
       const email=String(mainAuth.currentUser?.email||'').toLowerCase();
       if (!SUPERS.includes(email)) return;
       superAuth=mainAuth;
-      superDb=fs.getFirestore(main);
       refreshScores();
     } catch(err) {}
   }
@@ -321,44 +321,23 @@
   async function saveFromPhone(name) {
     await saveGlobalScore(name);
   }
+  // No live listener: fetch on load, after each submit (the POST returns fresh
+  // boards) and when the page comes back into view after 30 s.
+  function loadScores() {
+    if (scoresLoading) return scoresLoading;
+    scoresLoading=scoreApi().catch(err=>{
+      if (scoresLoadedAt) return;
+      remoteOnline=false;
+      globalError=PinkyLocale.message('無法連線排行榜（{0}）',String((err && err.message) || err).slice(0,75));
+      refreshScores();
+    }).finally(()=>{ scoresLoading=null; });
+    return scoresLoading;
+  }
   function initSharedScores() {
     refreshScores();
-    cloud().then(({db,fs})=>{
-      if(scoreUnsub)scoreUnsub();
-      const motionUnsub=fs.onSnapshot(
-        fs.query(fs.collection(db,MOTION_BOARD),fs.orderBy('score','desc'),fs.limit(10)),
-        snap=>{
-          if(snap.metadata?.fromCache)return;
-          motionBoard=normalizeScores(snap.docs.map(d=>d.data()),10);
-          refreshScores();
-        },
-        ()=>{}
-      );
-      const allUnsub=fs.onSnapshot(
-        fs.query(fs.collection(db,BOARD),fs.orderBy('score','desc'),fs.limit(100)),
-        snap=>{
-          // A cached snapshot may not reflect scores from other devices.
-          if(snap.metadata?.fromCache){
-            remoteOnline=false;
-            globalError='正在等待 Firebase 伺服器確認全球名次';
-          }else{
-            remoteBoard=normalizeScores(snap.docs.map(d=>d.data()),100);
-            remoteOnline=true;
-            globalError='';
-          }
-          refreshScores();
-        },
-        err=>{
-          remoteOnline=false;
-          globalError=errorText(err);
-          refreshScores();
-        }
-      );
-      scoreUnsub=()=>{motionUnsub();allUnsub();};
-    }).catch(err=>{
-      remoteOnline=false;
-      globalError=errorText(err);
-      refreshScores();
+    loadScores();
+    document.addEventListener('visibilitychange',()=>{
+      if (document.visibilityState==='visible' && Date.now()-scoresLoadedAt>30000) loadScores();
     });
   }
   function renderRoomStatus(text) { setText('pinky-pair-status',text); }

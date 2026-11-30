@@ -35,5 +35,5 @@
     if (EXACT.includes(k) || WORDS.some(w => k.includes(w))) return 'blocked';
     return '';
   }
-  window.PinkyNameFilter = {clean, check, WORDS, EXACT};
+  globalThis.PinkyNameFilter = {clean, check, WORDS, EXACT}; // also imported by functions/api/pinky-jump/scores.js
 })();
