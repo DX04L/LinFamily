@@ -168,7 +168,13 @@
   }
   // 骨架什麼時候收：框裡頁面載完（load）、而且頁面自己的等待（verse-wait.js 在框裡改呼叫這裡）都結束
   var holds = 0, loaded = false;
-  function settle() { if (shell && loaded && !holds) shell.classList.remove('lf-loading'); }
+  // 載完後多等 0.15 秒再拿掉骨架：框裡頁面一載完就開始的讀取（verse-wait.js 會改呼叫 lfShellHold）也一起等，只出現一次等待畫面
+  var settleT;
+  function settle() {
+    if (!shell || !loaded || holds) return;
+    clearTimeout(settleT);
+    settleT = setTimeout(function () { if (loaded && !holds) shell.classList.remove('lf-loading'); }, 150);
+  }
   window.lfShellHold = function (timeout) {
     if (!shell || shell.hidden) return function () {};
     holds++; shell.classList.add('lf-loading');
