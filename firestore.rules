@@ -207,6 +207,12 @@ service cloud.firestore {
     // One-hour rooms, non-listable; controller can send commands, host can publish phase.
     match /pinky_jump_rooms/{room} {
       function validCode() { return room.matches('[A-HJ-NP-Z2-9]{6}'); }
+      // Optional expireAt for the Firestore TTL policy (deletes old rooms / signaling docs).
+      function pinkyExpireOk() {
+        return !('expireAt' in request.resource.data)
+          || (request.resource.data.expireAt is timestamp
+            && request.resource.data.expireAt < request.time + duration.value(3, 'h'));
+      }
       function fresh() {
         return resource.data.createdAt is timestamp
           && resource.data.createdAt > request.time - duration.value(1, 'h');
@@ -216,8 +222,9 @@ service cloud.firestore {
       allow create: if request.auth != null && validCode()
         && request.resource.data.keys().hasOnly([
           'host','controller','action','seq','power','playerName',
-          'phase','runScore','createdAt','updatedAt'
+          'phase','runScore','createdAt','updatedAt','expireAt'
         ])
+        && pinkyExpireOk()
         && request.resource.data.keys().hasAll([
           'host','controller','action','seq','power','playerName',
           'phase','runScore','createdAt','updatedAt'
@@ -282,7 +289,8 @@ service cloud.firestore {
         allow create, update: if request.auth != null && validCode()
           && ((side == 'offer' && roomDoc().controller == request.auth.uid && request.resource.data.by == request.auth.uid)
             || (side == 'answer' && roomDoc().host == request.auth.uid))
-          && request.resource.data.keys().hasOnly(['sdp','by','nonce','at'])
+          && request.resource.data.keys().hasOnly(['sdp','by','nonce','at','expireAt'])
+          && pinkyExpireOk()
           && request.resource.data.sdp is string && request.resource.data.sdp.size() <= 20000
           && request.resource.data.by is string && request.resource.data.by.size() <= 128
           && request.resource.data.nonce is string && request.resource.data.nonce.size() <= 32

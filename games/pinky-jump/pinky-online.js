@@ -470,11 +470,15 @@
     try {
       const {db,fs,auth}=await cloud();
       const ref=fs.doc(db,'pinky_jump_rooms',code);
-      await fs.setDoc(ref,{
+      const room={
         host:auth.currentUser.uid,controller:'',action:'waiting',seq:0,power:0,playerName:'',
         phase:'ready',runScore:0,
         createdAt:fs.serverTimestamp(),updatedAt:fs.serverTimestamp()
-      });
+      };
+      // expireAt drives the Firestore TTL policy that deletes old rooms. Retry without it
+      // in case the published rules don't allow the field yet.
+      await fs.setDoc(ref,{...room,expireAt:PinkyRTC.expireAt()})
+        .catch(err=>{ if(err?.code!=='permission-denied')throw err; return fs.setDoc(ref,room); });
       roomRef=ref;
       PinkyRTC.host({fs,db,code,roomRef:ref,onCommand:receiveCommand});
       roomUnsub=fs.onSnapshot(ref,snap=>{
@@ -508,7 +512,7 @@
       setMotionEnabled(false);
     }
   }
-  let phoneViewMode='motion', phoneCommandBusy=false, phoneBusySince=0, pairedRunScore=0;
+  let phoneViewMode='motion', phoneCommandBusy=false, phoneBusySince=0, pairedRunScore=0, lastCloudMotion=0;
   // The phone may change character before a run and after game over (not while playing, paused or entering a name).
   function phoneCanPick() {
     return ['ready','gameover','submitted'].includes(pairedPhase);
@@ -666,6 +670,14 @@
     // Direct WebRTC link first; Firebase only when it isn't open.
     if (action==='jump' && pairedPhase!=='playing') return;
     if (PinkyRTC.send({action,power,playerName})) return;
+    // Firebase fallback: one write per jump. Skip the press edge ('d…'); the release ('u…')
+    // carries the hold time and the host jumps on it. Motion jumps closer than the host's
+    // 340 ms gate would be dropped there anyway, so don't write them.
+    if (jumpEdge && playerName[0]==='d') return;
+    if (action==='jump' && !jumpEdge) {
+      if (performance.now()-lastCloudMotion<340) return;
+      lastCloudMotion=performance.now();
+    }
     if (!jumpEdge) { phoneCommandBusy=true; phoneBusySince=performance.now(); }
     try {
       const {fs,auth}=await cloud();
