@@ -12,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v27', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v28', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null, ab = null;
   // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
@@ -183,13 +183,11 @@
     if (slide) shell.classList.add('lf-in');
     frame.src = href; shell.hidden = false; document.documentElement.style.overflow = 'hidden';
     if (slide) { void shell.offsetWidth; shell.classList.remove('lf-in'); }
-    // replace＝一進來就開在框裡（前面沒有桌面那一頁），🏠 不能用「返回」，要直接關框
     history[replace ? 'replaceState' : 'pushState']({ lfShell: 1, root: !!replace }, '', appUrl(href));
     // 小助理鈕多一顆 🏠：關框回桌面
     assistLib().then(function () {
-      assist().add({ id: 'home', order: 0, label: '回 LinFamily 主畫面', icon: HOME, onSelect: function () {
-        if (history.state && history.state.lfShell && !history.state.root) history.back(); else closeApp();
-      } });
+      // 直接關框，不用「返回」：框裡換過頁的話，返回只會在框裡退一頁（2026-11-30 Henry 回報 🏠 沒反應）
+      assist().add({ id: 'home', order: 0, label: '回 LinFamily 主畫面', icon: HOME, onSelect: closeApp });
     });
   }
   function closeApp() {
