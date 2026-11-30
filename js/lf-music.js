@@ -3,7 +3,7 @@
  * 播放器本體是共用的 clc-dx04/shared/widgets/music/；這裡只管 LF 自己的事：
  *   1. 清單存在 Firestore users/{uid}/music/playlists（每人一份）；「家人共用」清單存 music_shared/{清單id}（可多份，所有會員共用；刪除限建立者或 Superuser）。規則見 firestore.rules。
  *   2. 外殼模式：在 clc-dx04.pages.dev/lf/（同網域）點 App 一律不換頁（2026-11-30 起不再只限音樂播放中），
- *      改開在全螢幕框裡，桌面、播放器、小助理鈕都留著（🎵、🎙️ 不用再載入），音樂不斷。載入時顯示經文等待畫面（verse-wait.js）。
+ *      改開在全螢幕框裡，桌面、播放器、小助理鈕都留著（🎵、🎙️ 不用再載入），音樂不斷。框從右邊滑進來，還沒載好時顯示淡灰骨架（不再用經文畫面）。
  *      左下 🏠 關掉框回桌面；瀏覽器返回鍵也可以。外部網站能內嵌的經 open.html 也在框裡；不能內嵌的（Google 等）照舊直接開。
  *      從 linfamily.pages.dev 打開時不用外殼，照舊換頁（音樂會停）。
  *   3. 網址帶 ?app=<網址>：直接開在框裡；再加 &music=1 會展開播放器。
@@ -12,9 +12,9 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v25', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v26', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
-  var mp = null, shell = null, frame = null, ab = null, waitDone = null;
+  var mp = null, shell = null, frame = null, ab = null;
   // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
   var START = window.lfStartSearch = location.search;
   var SV = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
@@ -130,11 +130,21 @@
   function buildShell() {
     if (shell) return;
     var st = document.createElement('style');
-    st.textContent = '#lfShell{position:fixed;inset:0;z-index:2147482000;background:var(--bg,#fff)}#lfShell[hidden]{display:none}' +
-      '#lfShell iframe{width:100%;height:100%;border:0;display:block}';
+    // 大廠做法：框直接從右邊滑進來；頁面還沒好時先放淡灰骨架（0.2 秒內載好就不出現），載好淡入內容
+    st.textContent = '#lfShell{position:fixed;inset:0;z-index:2147482000;background:var(--bg,#fff);transition:transform .28s cubic-bezier(.2,.8,.2,1)}#lfShell[hidden]{display:none}' +
+      '#lfShell.lf-in{transform:translateX(100%)}' +
+      '#lfShell iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;transition:opacity .2s}' +
+      '#lfShell.lf-loading iframe{opacity:0}' +
+      '.lf-skel{position:absolute;inset:0;padding:0 16px;opacity:0;pointer-events:none;transition:opacity .2s}' +
+      '#lfShell.lf-loading .lf-skel{opacity:1;transition-delay:.2s}' +
+      '.lf-skel i{display:block;border-radius:10px;background:rgba(128,128,128,.14);animation:lfSk 1.4s ease-in-out infinite}' +
+      '.lf-skel .h{height:56px;margin:0 -16px 20px;border-radius:0}.lf-skel .t{height:24px;width:55%;margin-bottom:16px}' +
+      '.lf-skel .l{height:14px;margin-bottom:12px}.lf-skel .s{width:70%}.lf-skel .b{height:120px;margin:20px 0}' +
+      '@keyframes lfSk{50%{opacity:.5}}' +
+      '@media (prefers-reduced-motion:reduce){#lfShell{transition:none}.lf-skel i{animation:none}}';
     document.head.appendChild(st);
     shell = document.createElement('div'); shell.id = 'lfShell'; shell.hidden = true;
-    shell.innerHTML = '<iframe title="App" allow="fullscreen; clipboard-write; geolocation; camera; microphone"></iframe>';
+    shell.innerHTML = '<div class="lf-skel" aria-hidden="true"><i class="h"></i><i class="t"></i><i class="l"></i><i class="l"></i><i class="l s"></i><i class="b"></i><i class="l"></i><i class="l s"></i></div><iframe title="App" allow="fullscreen; clipboard-write; geolocation; camera; microphone"></iframe>';
     document.body.appendChild(shell);
     frame = shell.querySelector('iframe');
     // 框裡換頁時，網址列跟著更新（同網域才讀得到），重新整理會回到同一頁
@@ -142,7 +152,7 @@
     addEventListener('blur', function () { setTimeout(function () { if (document.activeElement === frame) collapse(); }, 0); });
     function collapse() { if (mp) mp.close(); if (window.CLCDump) CLCDump.close(); }
     frame.addEventListener('load', function () {
-      if (waitDone) { waitDone(); waitDone = null; }
+      if (frame.src !== 'about:blank') { loaded = true; settle(); }
       // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump；手機點空白處焦點不會跑進框，光靠 blur 收不到
       try { frame.contentDocument.addEventListener('pointerdown', collapse, true); } catch (_) {}
       try {
@@ -154,13 +164,25 @@
       if (mp) mp.close();
     });
   }
+  // 骨架什麼時候收：框裡頁面載完（load）、而且頁面自己的等待（verse-wait.js 在框裡改呼叫這裡）都結束
+  var holds = 0, loaded = false;
+  function settle() { if (shell && loaded && !holds) shell.classList.remove('lf-loading'); }
+  window.lfShellHold = function (timeout) {
+    if (!shell || shell.hidden) return function () {};
+    holds++; shell.classList.add('lf-loading');
+    var done = false, t = setTimeout(fin, timeout || 8000);
+    function fin() { if (done) return; done = true; clearTimeout(t); holds = Math.max(0, holds - 1); settle(); }
+    return fin;
+  };
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
   function openApp(href, replace) {
     buildShell();
-    // 經文等待畫面：框裡的頁面載完才收（很快就好的話不會出現）
-    if (waitDone) waitDone();
-    waitDone = window.clcVerseWait ? window.clcVerseWait() : null;
+    // 框直接滑進來（一進來就開框的不滑）；載完才拿掉骨架
+    var slide = shell.hidden && !replace;
+    holds = 0; loaded = false; shell.classList.add('lf-loading');
+    if (slide) shell.classList.add('lf-in');
     frame.src = href; shell.hidden = false; document.documentElement.style.overflow = 'hidden';
+    if (slide) { void shell.offsetWidth; shell.classList.remove('lf-in'); }
     // replace＝一進來就開在框裡（前面沒有桌面那一頁），🏠 不能用「返回」，要直接關框
     history[replace ? 'replaceState' : 'pushState']({ lfShell: 1, root: !!replace }, '', appUrl(href));
     // 小助理鈕多一顆 🏠：關框回桌面
@@ -172,7 +194,7 @@
   }
   function closeApp() {
     if (!shell) return;
-    if (waitDone) { waitDone(); waitDone = null; }
+    shell.classList.remove('lf-loading');
     shell.hidden = true; frame.src = 'about:blank'; document.documentElement.style.overflow = '';
     if (ab) ab.remove('home');
     var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
