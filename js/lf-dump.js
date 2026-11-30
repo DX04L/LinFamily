@@ -3,11 +3,11 @@
  * 小助理鈕加一顆 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump）：錄音或打字，存進 ideas-incubator 收件匣。
  * 誰看得到：登入後問 DX Worker /api/dump（probe），有權限（Cloudflare 變數 DUMP_EMAILS）才加；結果記在本機一天，
  *   同網域（clc-dx04）各站的 lf-back.js 看 clc_dump_ok 決定要不要顯示 🎙️（點了回 LF 帶 ?dump=1 打開）。
- * 網址帶 ?dump=1：登入後自動打開滑出卡。
+ * 網址帶 ?dump=1：登入後自動打開滑出卡（沒權限也打開，存檔時會顯示原因，方便查設定）。沒權限的原因寫在 console。
  */
 (function () {
   'use strict';
-  var V = '20261130a', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
+  var V = '20261130b', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
   var API = location.origin === 'https://clc-dx04.pages.dev' ? '/api/dump' : 'https://clc-dx04.pages.dev/api/dump';
   var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>';
@@ -29,28 +29,39 @@
     if (m && m.uid === user.uid && m.t > Date.now() - 864e5) return Promise.resolve(true);
     return user.getIdToken().then(function (t) {
       return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: t, probe: true }) });
-    }).then(function (r) { return r.ok; }).catch(function () { return false; })
+    }).then(function (r) {
+      if (!r.ok) r.json().then(function (d) { console.warn('[Brain Dump] 沒有權限：', r.status, d && d.why); }).catch(function () {});
+      return r.ok;
+    }).catch(function (e) { console.warn('[Brain Dump] 問權限失敗：', e); return false; })
       .then(function (ok) { mem(ok ? { uid: user.uid, t: Date.now() } : null); return ok; });
   }
 
+  // 小助理鈕由 lf-music.js 載入；等它出現再加，等不到（5 秒）才自己載，避免同一頁載兩份
   function assist() {
-    return window.CLCAssist ? Promise.resolve() : js(BASE + 'widgets/assist/assist-bubble.v1.js?v=1');
+    return new Promise(function (res) {
+      var n = 0;
+      (function wait() {
+        if (window.CLCAssist) return res();
+        if (++n > 25) return js(BASE + 'widgets/assist/assist-bubble.v1.js?v=2').then(res, res);
+        setTimeout(wait, 200);
+      })();
+    });
   }
 
   (function wait() {
     if (!(window.firebase && firebase.apps && firebase.apps.length)) return setTimeout(wait, 200);
     firebase.auth().onAuthStateChanged(function (user) {
       if (!user) { mem(null); if (window.CLCAssist) CLCAssist.get({ key: 'clc_assist' }).remove('dump'); return; }
+      var u = new URL(location.href);
+      if (u.searchParams.get('dump') === '1') {
+        u.searchParams.delete('dump'); history.replaceState(history.state, '', u.href);
+        open();
+      }
       allowed(user).then(function (ok) {
         if (!ok) return;
         assist().then(function () {
           CLCAssist.get({ key: 'clc_assist' }).add({ id: 'dump', order: 2, label: 'Brain Dump', icon: MIC, onSelect: open });
         });
-        var u = new URL(location.href);
-        if (u.searchParams.get('dump') === '1') {
-          u.searchParams.delete('dump'); history.replaceState(history.state, '', u.href);
-          open();
-        }
       });
     });
   })();
