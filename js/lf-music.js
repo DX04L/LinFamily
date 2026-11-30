@@ -1,7 +1,7 @@
 /*!
  * LF 音樂播放器接線 — js/lf-music.js
  * 播放器本體是共用的 clc-dx04/shared/widgets/music/；這裡只管 LF 自己的事：
- *   1. 清單存在 Firestore users/{uid}/music/playlists（每人一份，規則見 firestore.rules）。
+ *   1. 清單存在 Firestore users/{uid}/music/playlists（每人一份）；「家人共用」清單存 music_shared/family（所有會員共用）。規則見 firestore.rules。
  *   2. 外殼模式：只在 clc-dx04.pages.dev/lf/（同網域）而且音樂正在播的時候，點 App 不換頁，
  *      改開在全螢幕框裡，桌面和播放器留著，音樂不斷。左下 🏠 關掉框回桌面；瀏覽器返回鍵也可以。
  *      從 linfamily.pages.dev 打開時不用外殼，照舊換頁（音樂會停）。
@@ -38,10 +38,27 @@
   function chatGap() { return 78 + safeBottom(); }
 
   function mount(user) {
-    var doc = firebase.firestore().collection('users').doc(user.uid).collection('music').doc('playlists');
+    var db = firebase.firestore(), TS = firebase.firestore.FieldValue.serverTimestamp;
+    var doc = db.collection('users').doc(user.uid).collection('music').doc('playlists');
+    // 家人共用清單：music_shared/family 一份文件，所有 LF 登入的會員都能看、能改（id 固定 'family'）
+    var fam = db.collection('music_shared').doc('family'), famJson = '';
     var lists = CLCMusicLists.create({
-      load: function () { return doc.get().then(function (s) { return s.exists ? s.data() : null; }); },
-      save: function (d) { return doc.set({ lists: d.lists, current: d.current, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
+      load: function () {
+        return Promise.all([doc.get(), fam.get().catch(function () { return null; })]).then(function (r) {
+          var d = r[0].exists ? r[0].data() : { lists: [], current: '' }, f = r[1] && r[1].exists ? r[1].data() : {};
+          var family = { id: 'family', name: f.name || '家人共用', items: f.items || [] };
+          famJson = JSON.stringify(family);
+          var own = (d.lists || []).filter(function (l) { return l.id !== 'family'; });
+          if (!own.length) own.push({ id: 'my' + Date.now().toString(36), name: '我的清單', items: [] });
+          return { lists: own.concat(family), current: d.current || '' };
+        });
+      },
+      save: function (d) {
+        var family = d.lists.filter(function (l) { return l.id === 'family'; })[0], j = family && JSON.stringify(family), jobs = [];
+        if (family && j !== famJson) { famJson = j; jobs.push(fam.set({ name: family.name, items: family.items, updatedAt: TS(), updatedBy: user.uid })); }
+        jobs.push(doc.set({ lists: d.lists.filter(function (l) { return l.id !== 'family'; }), current: d.current, updatedAt: TS() }));
+        return Promise.all(jobs);
+      }
     });
     return CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').then(function (fuzzy) {
       mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock2', avoid: { right: chatGap, left: 140 },
