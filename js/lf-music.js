@@ -6,13 +6,17 @@
  *      改開在全螢幕框裡，桌面和播放器留著，音樂不斷。左下 🏠 關掉框回桌面；瀏覽器返回鍵也可以。
  *      從 linfamily.pages.dev 打開時不用外殼，照舊換頁（音樂會停）。
  *   3. 網址帶 ?app=<網址>：直接開在框裡；再加 &music=1 會展開播放器。
- *   4. 播放器把手：在桌面一直顯示；框裡換頁時，正在播才留著，沒在播就藏起來。
+ *   4. 小助理鈕（共用 clc-dx04/shared/widgets/assist）：🎵 打開播放器；開在框裡時多一顆 🏠 回桌面。🎵 在桌面一直有；框裡換頁時，正在播才留著。
+ *      播放中小助理鈕顯示跳動音波。只剩一項時點一下直接執行。
  */
 (function () {
   'use strict';
-  var V = '20261130v16', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v17', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
-  var mp = null, shell = null, frame = null;
+  var mp = null, shell = null, frame = null, ab = null;
+  var SV = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var HOME = SV('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>');
+  var NOTE = SV('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>');
 
   function css(href) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); }
   function js(src) {
@@ -21,21 +25,20 @@
   function libs() {
     css(BASE + 'widgets/music/music-player.v1.css?v=' + V);
     return Promise.all([js(BASE + 'search/fuzzy-search.v1.js?v=' + V), js(BASE + 'widgets/music/music-lists.v1.js?v=' + V),
-      js(BASE + 'widgets/music/music-dock.v1.js?v=' + V)]).then(function () { return js(BASE + 'widgets/music/music-player.v1.js?v=' + V); });
+      js(BASE + 'widgets/music/music-dock.v1.js?v=' + V), assistLib()]).then(function () { return js(BASE + 'widgets/music/music-player.v1.js?v=' + V); });
+  }
+  var assistP = null;
+  function assistLib() { return assistP || (assistP = window.CLCAssist ? Promise.resolve() : js(BASE + 'widgets/assist/assist-bubble.v1.js?v=1')); }
+  // 小助理鈕：預設貼左邊、和以前 🏠 同高；位置跟 clc-dx04 各站共用（同網域同一份）
+  function assist() {
+    if (!ab) ab = CLCAssist.get({ key: 'clc_assist' });
+    return ab;
   }
   function whenFirebase() {
     return new Promise(function (res) {
       (function wait() { if (window.firebase && firebase.apps && firebase.apps.length) res(); else setTimeout(wait, 200); })();
     });
   }
-
-  // 右邊要讓開多少：所有頁面都固定停在「有 Messenger 那頁」的位置＝聊天圓圈（離底 16px、高 54px）上方 8px，換頁不跳動；使用者拖過就照他放的
-  var probe = null;
-  function safeBottom() {
-    if (!probe) { probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none'; document.body.appendChild(probe); }
-    return probe.offsetHeight || 0;
-  }
-  function chatGap() { return 78 + safeBottom(); }
 
   function mount(user) {
     var db = firebase.firestore(), TS = firebase.firestore.FieldValue.serverTimestamp;
@@ -72,7 +75,10 @@
       }
     });
     return CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').then(function (fuzzy) {
-      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock2', avoid: { right: chatGap, left: 140 },
+      var a = assist();
+      mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy,
+        anchor: { rect: a.rect, pos: a.pos, focus: function () { a.el.focus(); } },
+        onOpenChange: function (v) { a.hide(v); },
         // 打字搜歌：按 Enter 才搜（DX Worker /api/yt-search，金鑰 YT_API_KEY_LF 只在 Worker）
         searchYouTube: function (q) {
           return fetch('https://clc-dx04.pages.dev/api/yt-search?site=lf&q=' + encodeURIComponent(q))
@@ -89,11 +95,12 @@
             .then(function (j) { return (j.items || []).map(function (it) { return it.title; }).filter(function (t, i, a) { return t && a.indexOf(t) === i; }); });
         },
         onPlayingChange: function (on) {
-          if (on) mp.hideTab(false);
+          a.setActive(on); if (on) a.update('music', { hidden: false });
           // 播放中不能下拉重新整理（LF 自己的下拉 lf-pull-refresh.js 會看這個 class；瀏覽器內建的用 overscroll-behavior 擋），避免誤觸把音樂關掉
           document.documentElement.classList.toggle('lf-music-playing', on);
           document.documentElement.style.overscrollBehaviorY = document.body.style.overscrollBehaviorY = on ? 'none' : '';
         } });
+      a.add({ id: 'music', order: 1, label: '音樂', icon: NOTE, onSelect: function () { mp.open(); }, hidden: !!(shell && !shell.hidden) });
       var p = new URLSearchParams(location.search);
       if (p.get('music') === '1') mp.open();
     });
@@ -122,21 +129,12 @@
     if (shell) return;
     var st = document.createElement('style');
     st.textContent = '#lfShell{position:fixed;inset:0;z-index:2147482000;background:var(--bg,#fff)}#lfShell[hidden]{display:none}' +
-      '#lfShell iframe{width:100%;height:100%;border:0;display:block}' +
-      '#lfShellHome{position:fixed;z-index:2147482001;left:0;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:34px;height:44px;border-radius:0 22px 22px 0;' +
-      'display:grid;place-items:center;background:rgba(28,28,28,.45);color:#fff;opacity:.28;border:0;padding:0;cursor:pointer;' +
-      '-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .2s}#lfShellHome:hover,#lfShellHome:active,#lfShellHome:focus-visible{opacity:.9}' +
-      '#lfShellHome svg{width:22px;height:22px}';
+      '#lfShell iframe{width:100%;height:100%;border:0;display:block}';
     document.head.appendChild(st);
     shell = document.createElement('div'); shell.id = 'lfShell'; shell.hidden = true;
-    shell.innerHTML = '<iframe title="App" allow="fullscreen; clipboard-write; geolocation; camera; microphone"></iframe>' +
-      '<button id="lfShellHome" type="button" aria-label="回 LinFamily 主畫面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
-      'stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>';
+    shell.innerHTML = '<iframe title="App" allow="fullscreen; clipboard-write; geolocation; camera; microphone"></iframe>';
     document.body.appendChild(shell);
     frame = shell.querySelector('iframe');
-    shell.querySelector('#lfShellHome').addEventListener('click', function () {
-      if (history.state && history.state.lfShell && !history.state.root) history.back(); else closeApp();
-    });
     // 框裡換頁時，網址列跟著更新（同網域才讀得到），重新整理會回到同一頁
     // 點框裡的頁面時（焦點跑進框裡）播放器也要縮回去
     addEventListener('blur', function () { setTimeout(function () { if (mp && document.activeElement === frame) mp.close(); }, 0); });
@@ -147,7 +145,7 @@
         history.replaceState(history.state, '', appUrl(href));
       } catch (_) {}
       // 換到別的頁面時：正在播才留著播放器把手，沒在播就藏起來（回桌面會再出現）
-      if (mp) mp.hideTab(!mp.playing());
+      if (ab && mp) ab.update('music', { hidden: !mp.playing() }); if (mp && !mp.playing()) mp.close();
     });
   }
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
@@ -156,13 +154,17 @@
     frame.src = href; shell.hidden = false; document.documentElement.style.overflow = 'hidden';
     // replace＝一進來就開在框裡（前面沒有桌面那一頁），🏠 不能用「返回」，要直接關框
     history[replace ? 'replaceState' : 'pushState']({ lfShell: 1, root: !!replace }, '', appUrl(href));
-    align();
+    // 小助理鈕多一顆 🏠：關框回桌面
+    assistLib().then(function () {
+      assist().add({ id: 'home', order: 0, label: '回 LinFamily 主畫面', icon: HOME, onSelect: function () {
+        if (history.state && history.state.lfShell && !history.state.root) history.back(); else closeApp();
+      } });
+    });
   }
   function closeApp() {
     if (!shell) return;
     shell.hidden = true; frame.src = 'about:blank'; document.documentElement.style.overflow = '';
-    if (mp) mp.hideTab(false);
-    align();
+    if (ab) { ab.remove('home'); ab.update('music', { hidden: false }); }
     var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
     history.replaceState(null, '', u.href);
   }
@@ -170,16 +172,6 @@
     return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(url.pathname);
   }
 
-  // 框的 🏠 和右邊播放器把手同高
-  function align() {
-    if (mp) mp.refresh();
-    var h = document.getElementById('lfShellHome'), t = document.querySelector('.mp-tab');
-    if (!h || !t) return;
-    var r = t.getBoundingClientRect(); if (!r.height) return;
-    h.style.bottom = Math.round(innerHeight - r.bottom + (r.height - 44) / 2) + 'px';
-  }
-  addEventListener('resize', align);
-  document.addEventListener('click', function () { setTimeout(align, 350); });
   document.addEventListener('click', function (e) {
     if (!SHELL_OK || !mp || !mp.playing() || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href]');
