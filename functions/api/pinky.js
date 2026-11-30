@@ -1,5 +1,5 @@
 /*
-  /api/pinky：LF 留言板 AI 小幫手 @Pinky（Cloudflare Pages Function；Gemini 免費額度，模型滿載自動換下一個）
+  /api/pinky：LF 留言板 AI 小幫手 @PINKY-L（Cloudflare Pages Function；Gemini 免費額度，模型滿載自動換下一個）
   需在 Cloudflare Pages（linfamily）→ 設定 → 變數和機密 加入 GEMINI_API_KEY（類型：機密）
 */
 const FB_PROJECT = 'linfamily-31cb6';
@@ -18,7 +18,7 @@ async function handlePinky(request, env) {
   const hist = (Array.isArray(p.history) ? p.history : []).slice(-20).map(m => `${String(m.name || '').slice(0, 20)}：${String(m.text || '').slice(0, 400)}`).join('\n');
   const now = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
   const sys = [
-    '你是 Pinky，林家家庭群組聊天室裡的 AI 小幫手，個性親切、簡潔、有一點可愛。',
+    '你是 PINKY-L（大家也會叫你 Pinky），林家家庭群組聊天室裡的 AI 小幫手，個性親切、簡潔、有一點可愛。',
     '一律用台灣繁體中文回答（對方用英文就用英文）。回答要短，適合在手機聊天室閱讀，不用 Markdown 標題或表格，可用簡單條列。',
     '你只能在聊天室裡回覆文字，不能新增待辦、改行事曆或操作網站其他功能；被要求時就直接把內容整理好給大家（例如列出清單），並說明目前只能在聊天室幫忙。',
     '家裡有小孩也會使用，內容要適合全家。現在時間（台灣）：' + now

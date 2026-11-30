@@ -11,7 +11,7 @@
   // 貼圖：不畫方框，只有動物的臉；4 種表情各有不同的歪頭角度（臉部五官往轉的方向偏，看起來不是正面）
   const TILT = { '': [-10, -3], happy: [8, 3], love: [-5, 2.5], wow: [12, -2.5] };
   function face(key, mood, stk) {
-    if (key === 'pinky') return '<img class="lfc-face" src="assets/pinky-avatar.webp" alt="Pinky">';
+    if (key === 'pinky') return '<img class="lfc-face" src="assets/pinky-avatar.webp" alt="PINKY-L">';
     if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(String(key || ''))) return `<img class="lfc-face" src="${key}" alt="">`; // 自訂照片頭像
     const a = AV.find(x => x[0] === key) || AV[0], t = a[0], b = a[2], c = a[3];
     let e = '';
@@ -96,7 +96,7 @@
     const isSuper = () => role === 'superuser';
     const SUP_EMAILS = ['darren710404@gmail.com', 'darren.lin@twclc.org']; // 兩個 Superuser 共用「我的帳號」（名稱、頭像）
     const supIds = () => Object.keys(members).filter(id => SUP_EMAILS.includes(String(members[id].email || '').toLowerCase()));
-    const PINKY = { name: 'Pinky', av: 'pinky' }; // AI 小幫手（訊息存成發問者的 uid + bot:'pinky'）
+    const PINKY = { name: 'PINKY-L', av: 'pinky' }; // AI 小幫手 PINKY-L（訊息存成發問者的 uid + bot:'pinky'）
     const prof = uid => members[uid] || { name: '家人', av: 'cat' };
 
     const I = d => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -578,7 +578,7 @@
         const meta = `<div class="lfc-meta">${mine && n ? '已讀 ' + n + '<br>' : ''}${hm(m.t)}</div>`;
         const hit = !mine && (m.mentions || []).includes(me.uid);
         frag.append(h(`<div class="lfc-row${mine ? ' me' : ''}${hit ? ' hit' : ''}" data-id="${m.id}" data-ts="${ms(m.ts)}">
-          ${mine ? '' : bot ? `<span class="lfc-av lfc-bot" data-at="Pinky" aria-label="Pinky">${face(p.av)}</span>` : `<button class="lfc-av" data-uid="${esc(m.uid)}" aria-label="${esc(p.name)}">${face(p.av)}</button>`}
+          ${mine ? '' : bot ? `<span class="lfc-av lfc-bot" data-at="PINKY-L" aria-label="PINKY-L">${face(p.av)}</span>` : `<button class="lfc-av" data-uid="${esc(m.uid)}" aria-label="${esc(p.name)}">${face(p.av)}</button>`}
           <div class="lfc-col">${mine ? '' : `<button class="lfc-name" data-at="${esc(p.name)}" title="@${esc(p.name)}">${esc(p.name)}</button>`}<div class="lfc-line">${body}${meta}</div>${reacts}</div></div>`));
       });
       list.replaceChildren(frag); if (findQ) findMark();
@@ -630,13 +630,13 @@
       input.value = ''; grow(); $('lfcSugg').hidden = true;
       send(mentions.length ? { text, mentions } : { text }).then(ok => { if (ok && /@pinky/i.test(text)) askPinky(text); });
     }
-    // ---------- @Pinky AI 小幫手（只在聊天室裡回覆文字） ----------
+    // ---------- @PINKY-L AI 小幫手（打 @Pinky 舊寫法也會叫到）（只在聊天室裡回覆文字） ----------
     let pinkyBusy = false;
     async function askPinky(text) {
-      if (pinkyBusy) return toast('Pinky 還在想上一題，請稍等');
-      pinkyBusy = true; toast('Pinky 思考中…');
+      if (pinkyBusy) return toast('PINKY-L 還在想上一題，請稍等');
+      pinkyBusy = true; toast('PINKY-L 思考中…');
       try {
-        const history = msgs.filter(m => !m.unsent && m.text).slice(-20).map(m => ({ name: m.bot === 'pinky' ? 'Pinky' : prof(m.uid).name, text: m.text }));
+        const history = msgs.filter(m => !m.unsent && m.text).slice(-20).map(m => ({ name: m.bot === 'pinky' ? 'PINKY-L' : prof(m.uid).name, text: m.text }));
         const url = (/^\/lf(\/|$)/.test(location.pathname) ? '/lf' : '') + '/api/pinky';
         const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ idToken: await me.getIdToken(), name: prof(me.uid).name, prompt: text, history }) });
@@ -644,7 +644,7 @@
         if (!d.ok) throw new Error(d.error || ('HTTP ' + res.status));
         await db.collection('lf_chat_messages').add({ uid: me.uid, bot: 'pinky', ts: FV.serverTimestamp(), text: d.text });
         clearTimeout(noticeTimer); notice.textContent = '';
-      } catch (e) { toast('Pinky 暫時沒辦法回答：' + String(e.message || e).slice(0, 80)); console.warn(e); }
+      } catch (e) { toast('PINKY-L 暫時沒辦法回答：' + String(e.message || e).slice(0, 80)); console.warn(e); }
       finally { pinkyBusy = false; }
     }
     async function sendFiles(files) {
@@ -1233,11 +1233,11 @@
       const box = $('lfcSugg'), m = input.value.slice(0, input.selectionStart).match(/@([^\s@]*)$/);
       if (!m) { box.hidden = true; return; }
       const q = m[1].toLowerCase(), hits = Object.keys(members).filter(uid => uid !== me.uid && members[uid].name.toLowerCase().includes(q));
-      const pk = 'pinky'.includes(q);
+      const pk = 'pinky-l'.includes(q);
       if (!hits.length && !pk) { box.hidden = true; return; }
       const pick = name => { const pos = input.selectionStart, before = input.value.slice(0, pos).replace(/@[^\s@]*$/, '@' + name + ' ');
         input.value = before + input.value.slice(pos); input.focus(); input.selectionStart = input.selectionEnd = before.length; box.hidden = true; };
-      const pb = h(`<button><span class="lfc-av">${face('pinky')}</span>Pinky（AI）</button>`); pb.onclick = () => pick('Pinky');
+      const pb = h(`<button><span class="lfc-av">${face('pinky')}</span>PINKY-L（AI）</button>`); pb.onclick = () => pick('PINKY-L');
       box.replaceChildren(...(pk ? [pb] : []), ...hits.map(uid => { const b = h(`<button><span class="lfc-av">${face(members[uid].av)}</span>${esc(members[uid].name)}</button>`);
         b.onclick = () => { const pos = input.selectionStart, before = input.value.slice(0, pos).replace(/@[^\s@]*$/, '@' + members[uid].name + ' ');
           input.value = before + input.value.slice(pos); input.focus(); input.selectionStart = input.selectionEnd = before.length; box.hidden = true; }; return b; }));
@@ -1248,7 +1248,7 @@
       input.value = pre + add + input.value.slice(pos); grow(); sendIcon(); input.focus(); input.selectionStart = input.selectionEnd = pos + add.length;
     }
     function setReply(m) {
-      reply = m ? { id: m.id, name: m.bot === 'pinky' ? 'Pinky' : prof(m.uid).name, text: m.text ? m.text.slice(0, 60) : m.img ? '照片' : '貼圖' } : null;
+      reply = m ? { id: m.id, name: m.bot === 'pinky' ? 'PINKY-L' : prof(m.uid).name, text: m.text ? m.text.slice(0, 60) : m.img ? '照片' : '貼圖' } : null;
       $('lfcReply').hidden = !reply; if (reply) { $('lfcReplyText').textContent = '回覆 ' + reply.name + '：' + reply.text; input.focus(); }
       fit();
     }
