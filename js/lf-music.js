@@ -1,7 +1,7 @@
 /*!
  * LF 音樂播放器接線 — js/lf-music.js
  * 播放器本體是共用的 clc-dx04/shared/widgets/music/；這裡只管 LF 自己的事：
- *   1. 清單存在 Firestore users/{uid}/music/playlists（每人一份）；「家人共用」清單存 music_shared/family（所有會員共用）。規則見 firestore.rules。
+ *   1. 清單存在 Firestore users/{uid}/music/playlists（每人一份）；「家人共用」清單存 music_shared/{清單id}（可多份，所有會員共用；刪除限建立者或 Superuser）。規則見 firestore.rules。
  *   2. 外殼模式：只在 clc-dx04.pages.dev/lf/（同網域）而且音樂正在播的時候，點 App 不換頁，
  *      改開在全螢幕框裡，桌面和播放器留著，音樂不斷。左下 🏠 關掉框回桌面；瀏覽器返回鍵也可以。
  *      從 linfamily.pages.dev 打開時不用外殼，照舊換頁（音樂會停）。
@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v10', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v11', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null;
 
@@ -40,23 +40,32 @@
   function mount(user) {
     var db = firebase.firestore(), TS = firebase.firestore.FieldValue.serverTimestamp;
     var doc = db.collection('users').doc(user.uid).collection('music').doc('playlists');
-    // 家人共用清單：music_shared/family 一份文件，所有 LF 登入的會員都能看、能改（id 固定 'family'）
-    var fam = db.collection('music_shared').doc('family'), famJson = '';
+    // 家人共用清單：music_shared/{清單id}，每份一個文件，所有 LF 會員都能看、能新增、能改內容；
+    // 刪除只限建立者（createdBy）或 Superuser。舊的 music_shared/family 直接當其中一份（沒有建立者，只有 Superuser 能刪）。
+    var shared = db.collection('music_shared'), famJson = {};
+    var pack = function (l) { return JSON.stringify({ name: l.name, items: l.items }); };
     var lists = CLCMusicLists.create({
       load: function () {
-        return Promise.all([doc.get(), fam.get().catch(function () { return null; })]).then(function (r) {
-          var d = r[0].exists ? r[0].data() : { lists: [], current: '' }, f = r[1] && r[1].exists ? r[1].data() : {};
-          var family = { id: 'family', name: f.name || '家人共用', items: f.items || [] };
-          famJson = JSON.stringify(family);
-          var own = (d.lists || []).filter(function (l) { return l.id !== 'family'; });
+        return Promise.all([doc.get(), shared.get().catch(function () { return null; })]).then(function (r) {
+          var d = r[0].exists ? r[0].data() : { lists: [], current: '' }, fam = [];
+          if (r[1]) r[1].forEach(function (s) { var f = s.data(); fam.push({ id: s.id, name: f.name || '家人共用', items: f.items || [], shared: true, createdBy: f.createdBy || '' }); });
+          famJson = {}; fam.forEach(function (l) { famJson[l.id] = pack(l); });
+          var own = (d.lists || []).filter(function (l) { return l.id !== 'family' && !l.shared; });
           if (!own.length) own.push({ id: 'my' + Date.now().toString(36), name: '我的清單', items: [] });
-          return { lists: own.concat(family), current: d.current || '' };
+          return { lists: own.concat(fam), current: d.current || '' };
         });
       },
       save: function (d) {
-        var family = d.lists.filter(function (l) { return l.id === 'family'; })[0], j = family && JSON.stringify(family), jobs = [];
-        if (family && j !== famJson) { famJson = j; jobs.push(fam.set({ name: family.name, items: family.items, updatedAt: TS(), updatedBy: user.uid })); }
-        jobs.push(doc.set({ lists: d.lists.filter(function (l) { return l.id !== 'family'; }), current: d.current, updatedAt: TS() }));
+        var jobs = [], seen = {};
+        d.lists.forEach(function (l) {
+          if (!l.shared) return; seen[l.id] = 1; var j = pack(l);
+          if (famJson[l.id] === j) return;
+          var v = { name: l.name, items: l.items, updatedAt: TS(), updatedBy: user.uid };
+          if (famJson[l.id] == null) { v.createdBy = l.createdBy = user.uid; v.createdAt = TS(); }
+          famJson[l.id] = j; jobs.push(shared.doc(l.id).set(v, { merge: true }));
+        });
+        Object.keys(famJson).forEach(function (id) { if (!seen[id]) { delete famJson[id]; jobs.push(shared.doc(id).delete()); } });
+        jobs.push(doc.set({ lists: d.lists.filter(function (l) { return !l.shared; }), current: d.current, updatedAt: TS() }));
         return Promise.all(jobs);
       }
     });
@@ -69,6 +78,8 @@
         },
         // 歌詞：用 YA 歌詞庫比對（clc-dx04/lf 走同網域 /ya/api；linfamily.pages.dev 直接跨網域讀 YA，YA 已開白名單）
         findLyrics: findLyrics,
+        sharedLists: true,
+        canDeleteList: function (l) { return !l.shared || l.createdBy === user.uid || !!window.isSuperuser; },
         // 打字時的下拉建議：YA 歌詞庫歌名（不花 YouTube 額度），點了才搜 YouTube
         suggest: function (q) {
           var API = SHELL_OK ? '/ya/api/' : 'https://clc-ya-portal.pages.dev/api/';
