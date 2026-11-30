@@ -152,7 +152,8 @@
     addEventListener('blur', function () { setTimeout(function () { if (document.activeElement === frame) collapse(); }, 0); });
     function collapse() { if (mp) mp.close(); if (window.CLCDump) CLCDump.close(); if (ab) ab.close(); }
     frame.addEventListener('load', function () {
-      if (frame.src !== 'about:blank') { loaded = true; settle(); }
+      var cur = 'x'; try { cur = frame.contentWindow.location.href; } catch (_) {}
+      if (cur !== 'about:blank') { loaded = true; settle(); }
       // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump、小助理鈕的選單；手機點空白處焦點不會跑進框，光靠 blur 收不到
       try { frame.contentDocument.addEventListener('pointerdown', collapse, true); } catch (_) {}
       try {
@@ -174,6 +175,9 @@
     function fin() { if (done) return; done = true; clearTimeout(t); holds = Math.max(0, holds - 1); settle(); }
     return fin;
   };
+  // 框換網址一律用 location.replace：直接改 frame.src 會在瀏覽紀錄多塞一筆（關框塞 about:blank、開下一個又一筆），
+  // 按返回會先退到白頁、要按第二次才回去（2026-11-30 Henry 回報）
+  function navFrame(href) { try { frame.contentWindow.location.replace(href); } catch (_) { frame.src = href; } }
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
   function openApp(href, replace) {
     buildShell();
@@ -181,7 +185,7 @@
     var slide = shell.hidden && !replace;
     holds = 0; loaded = false; shell.classList.add('lf-loading');
     if (slide) shell.classList.add('lf-in');
-    frame.src = href; shell.hidden = false; document.documentElement.style.overflow = 'hidden';
+    navFrame(href); shell.hidden = false; document.documentElement.style.overflow = 'hidden';
     if (slide) { void shell.offsetWidth; shell.classList.remove('lf-in'); }
     history[replace ? 'replaceState' : 'pushState']({ lfShell: 1, root: !!replace }, '', appUrl(href));
     // 小助理鈕多一顆 🏠：關框回桌面
@@ -193,7 +197,7 @@
   function closeApp() {
     if (!shell) return;
     shell.classList.remove('lf-loading');
-    shell.hidden = true; frame.src = 'about:blank'; document.documentElement.style.overflow = '';
+    shell.hidden = true; navFrame('about:blank'); document.documentElement.style.overflow = '';
     if (ab) ab.remove('home');
     var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
     history.replaceState(null, '', u.href);
