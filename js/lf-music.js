@@ -12,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v26', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v27', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null, ab = null;
   // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
@@ -31,7 +31,7 @@
       js(BASE + 'widgets/music/music-dock.v1.js?v=' + V), assistLib()]).then(function () { return js(BASE + 'widgets/music/music-player.v1.js?v=' + V); });
   }
   var assistP = null;
-  function assistLib() { return assistP || (assistP = window.CLCAssist ? Promise.resolve() : js(BASE + 'widgets/assist/assist-bubble.v1.js?v=2')); }
+  function assistLib() { return assistP || (assistP = window.CLCAssist ? Promise.resolve() : js(BASE + 'widgets/assist/assist-bubble.v1.js?v=3')); }
   // 小助理鈕：預設貼左邊、和以前 🏠 同高；位置跟 clc-dx04 各站共用（同網域同一份）
   function assist() {
     if (!ab) ab = CLCAssist.get({ key: 'clc_assist' });
@@ -150,10 +150,10 @@
     // 框裡換頁時，網址列跟著更新（同網域才讀得到），重新整理會回到同一頁
     // 點框裡的頁面時（焦點跑進框裡）播放器也要縮回去
     addEventListener('blur', function () { setTimeout(function () { if (document.activeElement === frame) collapse(); }, 0); });
-    function collapse() { if (mp) mp.close(); if (window.CLCDump) CLCDump.close(); }
+    function collapse() { if (mp) mp.close(); if (window.CLCDump) CLCDump.close(); if (ab) ab.close(); }
     frame.addEventListener('load', function () {
       if (frame.src !== 'about:blank') { loaded = true; settle(); }
-      // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump；手機點空白處焦點不會跑進框，光靠 blur 收不到
+      // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump、小助理鈕的選單；手機點空白處焦點不會跑進框，光靠 blur 收不到
       try { frame.contentDocument.addEventListener('pointerdown', collapse, true); } catch (_) {}
       try {
         var href = frame.contentWindow.location.href; if (!/^https?:/.test(href)) return;
