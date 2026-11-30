@@ -155,6 +155,7 @@
       var cur = 'x'; try { cur = frame.contentWindow.location.href; } catch (_) {}
       if (cur !== 'about:blank') { loaded = true; settle(); }
       rememberBg();
+      try { pullToRefresh(frame.contentDocument); } catch (_) {}
       // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump、小助理鈕的選單；手機點空白處焦點不會跑進框，光靠 blur 收不到
       try { frame.contentDocument.addEventListener('pointerdown', collapse, true); } catch (_) {}
       try {
@@ -185,6 +186,44 @@
   // 框換網址一律用 location.replace：直接改 frame.src 會在瀏覽紀錄多塞一筆（關框塞 about:blank、開下一個又一筆），
   // 按返回會先退到白頁、要按第二次才回去（2026-11-30 Henry 回報）
   function navFrame(href) { try { frame.contentWindow.location.replace(href); } catch (_) { frame.src = href; } }
+  // 框裡的下拉重新整理：瀏覽器內建的在 iframe 裡不會動（2026-12-01 Henry 回報 YA 不能下拉），所以自己接。
+  // 頁面捲到頂、手指往下拉夠遠放開 → 只重新載入框裡這一頁（音樂在外面，不會斷）
+  var ptrInd;
+  function pullToRefresh(doc) {
+    if (!doc || doc.__lfPull) return; doc.__lfPull = 1;
+    if (!ptrInd) {
+      ptrInd = document.createElement('div'); ptrInd.setAttribute('aria-hidden', 'true'); ptrInd.textContent = '↻';
+      ptrInd.style.cssText = 'position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:3;width:36px;height:36px;margin-left:-18px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:700;background:#E6E7E9;color:#4E8B7E;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:0;transform:translateY(-50px);pointer-events:none';
+      shell.appendChild(ptrInd);
+    }
+    var TRIGGER = 70, MAX = 110, startY = null, startX = 0, dy = 0, win = doc.defaultView;
+    function atTop(el) {
+      if ((win.scrollY || doc.scrollingElement && doc.scrollingElement.scrollTop || 0) > 0) return false;
+      for (; el && el !== doc.body && el.nodeType === 1; el = el.parentElement) {
+        if (el.scrollTop > 0) return false;
+        if (/^(input|textarea|select|dialog)$/i.test(el.tagName) || el.isContentEditable) return false;
+      }
+      return !doc.querySelector('dialog[open]');
+    }
+    function reset() { startY = null; dy = 0; ptrInd.style.transition = 'opacity .15s, transform .2s'; ptrInd.style.opacity = 0; ptrInd.style.transform = 'translateY(-50px)'; }
+    doc.addEventListener('touchstart', function (e) { startY = e.touches.length === 1 && atTop(e.target) ? e.touches[0].clientY : null; startX = startY === null ? 0 : e.touches[0].clientX; dy = 0; }, { passive: true });
+    doc.addEventListener('touchmove', function (e) {
+      if (startY === null) return;
+      if (e.defaultPrevented || e.touches.length !== 1) return reset();
+      if (Math.abs(e.touches[0].clientX - startX) > Math.abs(e.touches[0].clientY - startY)) return reset(); // 左右滑（換站）不算
+      dy = Math.min(MAX, Math.max(0, (e.touches[0].clientY - startY) * 0.6));
+      ptrInd.style.transition = 'opacity .15s'; ptrInd.style.opacity = dy > 10 ? Math.min(1, dy / TRIGGER) : 0;
+      ptrInd.style.transform = 'translateY(' + (dy - 40) + 'px) rotate(' + (dy * 4) + 'deg)';
+    }, { passive: true });
+    doc.addEventListener('touchend', function () {
+      if (startY === null) return;
+      if (dy < TRIGGER) return reset();
+      startY = null; ptrInd.style.opacity = 0;
+      try { win.location.reload(); } catch (_) {}
+      setTimeout(reset, 300);
+    });
+    doc.addEventListener('touchcancel', reset);
+  }
   // 框的底色跟著裡面的頁面（DX 是深色）：換頁時新頁還沒畫出來的那一下，露出的是同色而不是白色，才不會閃
   function siteKey(href) { try { return (new URL(href, location.href).pathname.split('/')[1] || 'dx'); } catch (_) { return ''; } }
   function rememberBg() {
