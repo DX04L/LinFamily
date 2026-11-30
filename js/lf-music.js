@@ -154,6 +154,7 @@
     frame.addEventListener('load', function () {
       var cur = 'x'; try { cur = frame.contentWindow.location.href; } catch (_) {}
       if (cur !== 'about:blank') { loaded = true; settle(); }
+      rememberBg();
       // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump、小助理鈕的選單；手機點空白處焦點不會跑進框，光靠 blur 收不到
       try { frame.contentDocument.addEventListener('pointerdown', collapse, true); } catch (_) {}
       try {
@@ -178,6 +179,21 @@
   // 框換網址一律用 location.replace：直接改 frame.src 會在瀏覽紀錄多塞一筆（關框塞 about:blank、開下一個又一筆），
   // 按返回會先退到白頁、要按第二次才回去（2026-11-30 Henry 回報）
   function navFrame(href) { try { frame.contentWindow.location.replace(href); } catch (_) { frame.src = href; } }
+  // 框的底色跟著裡面的頁面（DX 是深色）：換頁時新頁還沒畫出來的那一下，露出的是同色而不是白色，才不會閃
+  function siteKey(href) { try { return (new URL(href, location.href).pathname.split('/')[1] || 'dx'); } catch (_) { return ''; } }
+  function rememberBg() {
+    try {
+      var d = frame.contentDocument, c = getComputedStyle(d.body).backgroundColor;
+      if (/rgba\(0, 0, 0, 0\)|transparent/.test(c)) c = getComputedStyle(d.documentElement).backgroundColor;
+      if (/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return;
+      shell.style.background = frame.style.background = c;
+      localStorage.setItem('lf_shell_bg_' + siteKey(frame.contentWindow.location.href), c);
+    } catch (_) {}
+  }
+  function presetBg(href) {
+    var c = ''; try { c = localStorage.getItem('lf_shell_bg_' + siteKey(href)) || ''; } catch (_) {}
+    shell.style.background = frame.style.background = c;
+  }
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
   function openApp(href, replace) {
     buildShell();
@@ -185,7 +201,7 @@
     var slide = shell.hidden && !replace;
     holds = 0; loaded = false; shell.classList.add('lf-loading');
     if (slide) shell.classList.add('lf-in');
-    navFrame(href); shell.hidden = false; document.documentElement.style.overflow = 'hidden';
+    presetBg(href); navFrame(href); shell.hidden = false; document.documentElement.style.overflow = 'hidden';
     if (slide) { void shell.offsetWidth; shell.classList.remove('lf-in'); }
     history[replace ? 'replaceState' : 'pushState']({ lfShell: 1, root: !!replace }, '', appUrl(href));
     // 小助理鈕多一顆 🏠：關框回桌面

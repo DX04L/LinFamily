@@ -846,7 +846,7 @@ function getFirebaseApp() {
 
 function getDatabase() {
   return firestore ||= Promise.all([getFirebaseApp(), import(firebaseSDK + 'firebase-firestore.js')])
-    .then(([app, sdk]) => ({...sdk, instance:(() => { try { return sdk.initializeFirestore(app, { localCache: sdk.persistentLocalCache({ tabManager: sdk.persistentMultipleTabManager() }) }); } catch (_) { return sdk.getFirestore(app); } })() /* 本機快取：省 Firestore 讀取量（開發準則） */}))
+    .then(([app, sdk]) => ({...sdk, instance: sdk.getFirestore(app) /* 不開 IndexedDB 本機快取：LF 首頁用 10.8 版 SDK 也開了同一個專案的快取，兩個版本共用會卡住讀取（2026-12-01 QT 卡在「正在讀取」）。QT 自己另存 localStorage */}))
     .catch(error => { firestore = null; throw error; });
 }
 
