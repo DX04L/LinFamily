@@ -35,11 +35,10 @@ export async function onRequestPost({ request, env }) {
   if (!token || !site || !(test || /^[a-z0-9_]{1,40}$/.test(ev))) return json({ ok: false, error: '參數錯誤' }, 400);
   if (!env.VAPID_PRIVATE_KEY) return json({ ok: false, error: '尚未在 Cloudflare 設定 VAPID_PRIVATE_KEY' }, 500);
 
-  // 1. 誰在發（Google 驗證過的 email）
-  const who = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${site.apiKey}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: token }) }).then(r => r.ok ? r.json() : null).catch(() => null);
-  const u = who && who.users && who.users[0];
-  if (!u || !u.email || !u.emailVerified) return json({ ok: false, error: '沒有權限' }, 403);
-  const me = u.email.toLowerCase();
+  // 1. 誰在發：Firebase 登入憑證（JWT）裡的 email。憑證是否有效由下面的 Firestore 讀取把關（無效就 401/403）
+  let u = null; try { u = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (_) {}
+  if (!u || u.aud !== site.project || !u.email || !u.email_verified) return json({ ok: false, error: '沒有權限（登入憑證無效）' }, 403);
+  const me = String(u.email).toLowerCase();
 
   const base = `https://firestore.googleapis.com/v1/projects/${site.project}/databases/(default)/documents`;
   const auth = { Authorization: 'Bearer ' + token };
@@ -51,7 +50,7 @@ export async function onRequestPost({ request, env }) {
   const rows = async r => (await r.json()).filter(x => x.document).map(x => Object.assign(doc(x.document), { _path: x.document.name.split('/documents/')[1] }));
   // 事件用「site＝本站」查詢再找 key（不依賴文件 ID 的寫法）
   const [er, cr] = await Promise.all([test ? null : query('push_events', 'site', p.site), get(`push_config/${p.site}`)]);
-  if ((er && er.status === 403) || cr.status === 403) return json({ ok: false, error: '沒有權限（Firestore 規則）' }, 403);
+  if ((er && (er.status === 401 || er.status === 403)) || cr.status === 401 || cr.status === 403) return json({ ok: false, error: '沒有權限（' + (cr.status === 401 ? '登入過期，請重新整理' : 'Firestore 規則') + '）' }, 403);
   if (er && !er.ok) return json({ ok: false, error: '讀取事件失敗 ' + er.status + ' ' + (await er.text()).slice(0, 120) }, 502);
   const evs = er ? await rows(er) : [];
   const e = test ? { enabled: true, name: '測試通知', title: '測試通知', body: '收到這則就代表推播正常 👍', url: './' } : evs.find(x => x.key === ev), c = cr.ok ? doc(await cr.json()) : {};
