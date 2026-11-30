@@ -150,22 +150,7 @@
     // 框裡換頁時，網址列跟著更新（同網域才讀得到），重新整理會回到同一頁
     // 點框裡的頁面時（焦點跑進框裡）播放器也要縮回去
     addEventListener('blur', function () { setTimeout(function () { if (document.activeElement === frame) collapse(); }, 0); });
-    function collapse() { if (mp) mp.close(); if (window.CLCDump) CLCDump.close(); if (ab) ab.close(); }
-    frame.addEventListener('load', function () {
-      var cur = 'x'; try { cur = frame.contentWindow.location.href; } catch (_) {}
-      if (cur !== 'about:blank') { loaded = true; settle(); }
-      rememberBg();
-      try { pullToRefresh(frame.contentDocument); } catch (_) {}
-      // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump、小助理鈕的選單；手機點空白處焦點不會跑進框，光靠 blur 收不到
-      try { frame.contentDocument.addEventListener('pointerdown', collapse, true); } catch (_) {}
-      try {
-        var href = frame.contentWindow.location.href; if (!/^https?:/.test(href)) return;
-        document.title = frame.contentDocument.title || document.title;
-        history.replaceState(history.state, '', appUrl(href));
-      } catch (_) {}
-      // 換到別的頁面時：正在播才留著播放器把手，沒在播就藏起來（回桌面會再出現）
-      if (mp) mp.close();
-    });
+    bindFrame(frame);
   }
   // 骨架什麼時候收：框裡頁面載完（load）、而且頁面自己的等待（verse-wait.js 在框裡改呼叫這裡）都結束
   var holds = 0, loaded = false;
@@ -226,19 +211,69 @@
   }
   // 框的底色跟著裡面的頁面（DX 是深色）：換頁時新頁還沒畫出來的那一下，露出的是同色而不是白色，才不會閃
   function siteKey(href) { try { return (new URL(href, location.href).pathname.split('/')[1] || 'dx'); } catch (_) { return ''; } }
-  function rememberBg() {
+  function rememberBg(f) {
+    f = f || frame;
     try {
-      var d = frame.contentDocument, c = getComputedStyle(d.body).backgroundColor;
+      var d = f.contentDocument, c = getComputedStyle(d.body).backgroundColor;
       if (/rgba\(0, 0, 0, 0\)|transparent/.test(c)) c = getComputedStyle(d.documentElement).backgroundColor;
       if (/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return;
-      shell.style.background = frame.style.background = c;
-      localStorage.setItem('lf_shell_bg_' + siteKey(frame.contentWindow.location.href), c);
+      f.style.background = c; if (f === frame) shell.style.background = c;
+      localStorage.setItem('lf_shell_bg_' + siteKey(f.contentWindow.location.href), c);
     } catch (_) {}
   }
   function presetBg(href) {
     var c = ''; try { c = localStorage.getItem('lf_shell_bg_' + siteKey(href)) || ''; } catch (_) {}
     shell.style.background = frame.style.background = c;
   }
+  function collapse() { if (mp) mp.close(); if (window.CLCDump) CLCDump.close(); if (ab) ab.close(); }
+  function bindFrame(f) {
+    f.addEventListener('load', function () {
+      var cur = 'x'; try { cur = f.contentWindow.location.href; } catch (_) {}
+      if (f === frame && cur !== 'about:blank') { loaded = true; settle(); }
+      if (cur === 'about:blank') return;
+      rememberBg(f);
+      try { pullToRefresh(f.contentDocument); } catch (_) {}
+      // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump、小助理鈕的選單；手機點空白處焦點不會跑進框，光靠 blur 收不到
+      try { f.contentDocument.addEventListener('pointerdown', collapse, true); } catch (_) {}
+      if (f !== frame) return; // 背後還在載的新框：換到前面時才更新網址
+      syncUrl();
+      // 換到別的頁面時：正在播才留著播放器把手，沒在播就藏起來（回桌面會再出現）
+      if (mp) mp.close();
+    });
+  }
+  // 框裡換頁時，網址列跟著更新（同網域才讀得到），重新整理會回到同一頁
+  function syncUrl() {
+    try {
+      var href = frame.contentWindow.location.href; if (!/^https?:/.test(href)) return;
+      document.title = frame.contentDocument.title || document.title;
+      history.replaceState(history.state, '', appUrl(href));
+    } catch (_) {}
+  }
+  // 左右滑換站（clc-sso.js 在框裡呼叫）：不換頁。新站放在背後另一個框先載，舊框（霧化快照＋經文）一直蓋在上面，
+  // 新站全部好了（clc-site-enter.js 呼叫 lfShellSwapReady，含背景影片開始播）才把舊框淡出、拿掉。音樂在外層不受影響。
+  var swapping = null;
+  window.lfShellSwap = function (href) {
+    if (!shell || shell.hidden || swapping) return false;
+    var old = frame, nf = document.createElement('iframe');
+    nf.title = old.title; nf.setAttribute('allow', old.getAttribute('allow') || '');
+    nf.src = href; // 新框第一次載入不會多一筆瀏覽紀錄
+    nf.style.background = old.style.background;
+    old.parentNode.insertBefore(nf, old); // 放在舊框後面（被蓋住，但在畫面上，影片才會照常開始播）
+    bindFrame(nf);
+    var done = false, t = setTimeout(reveal, 10000); // 最多等 10 秒：卡住也要讓人看到實際狀況
+    function reveal() {
+      if (done) return; done = true; clearTimeout(t);
+      frame = nf; swapping = null;
+      history.pushState({ lfShell: 1 }, '', appUrl(href)); // 返回鍵回上一站
+      syncUrl();
+      old.style.transition = 'opacity .3s ease-out'; old.style.opacity = '0'; old.style.pointerEvents = 'none';
+      setTimeout(function () { old.remove(); }, 340);
+      if (mp) mp.close();
+    }
+    swapping = { frame: nf, reveal: reveal, cancel: function () { done = true; clearTimeout(t); nf.remove(); swapping = null; } };
+    return true;
+  };
+  window.lfShellSwapReady = function (win) { if (swapping && swapping.frame.contentWindow === win) swapping.reveal(); };
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
   function openApp(href, replace) {
     buildShell();
@@ -257,6 +292,7 @@
   }
   function closeApp() {
     if (!shell) return;
+    if (swapping) swapping.cancel();
     shell.classList.remove('lf-loading');
     shell.hidden = true; navFrame('about:blank'); document.documentElement.style.overflow = '';
     if (ab) ab.remove('home');
@@ -277,7 +313,14 @@
     openApp(url.href);
   }, true);
   addEventListener('popstate', function (e) {
-    if (e.state && e.state.lfShell) { var app = new URLSearchParams(location.search).get('app'); if (app && shell && shell.hidden) openApp(app, true); }
+    if (e.state && e.state.lfShell) {
+      var app = new URLSearchParams(location.search).get('app');
+      if (!app || !shell) return;
+      if (shell.hidden) return openApp(app, true);
+      // 滑過站之後按返回：回上一站（重新載入，骨架蓋著）
+      var cur = ''; try { cur = frame.contentWindow.location.href; } catch (_) {}
+      if (cur && siteKey(cur) !== siteKey(app)) { holds = 0; loaded = false; shell.classList.add('lf-loading'); presetBg(app); navFrame(app); }
+    }
     else closeApp();
   });
 
