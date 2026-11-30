@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130e', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
+  var V = '20261130f', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
   var API = location.origin === 'https://clc-dx04.pages.dev' ? '/api/dump' : 'https://clc-dx04.pages.dev/api/dump';
   var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>';
@@ -24,7 +24,13 @@
     return (libP = js(BASE + 'widgets/dump/brain-dump.v1.js?v=' + V));
   }
   function token() { var u = firebase.auth().currentUser; return u ? u.getIdToken() : Promise.resolve(''); }
-  function open() { lib().then(function () { CLCDump.open({ getToken: token, api: API, anchor: window.CLCAssist ? CLCAssist.get({ key: 'clc_assist' }) : null }); }); }
+  // 和音樂一樣：面板打開時藏小助理鈕，收起再出現
+  function open() {
+    lib().then(function () {
+      var a = window.CLCAssist ? CLCAssist.get({ key: 'clc_assist' }) : null;
+      CLCDump.open({ getToken: token, api: API, anchor: a, onOpenChange: function (v) { if (a) a.hide(v); } });
+    });
+  }
   function mem(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(OK) || 'null'); if (v) localStorage.setItem(OK, JSON.stringify(v)); else localStorage.removeItem(OK); } catch (_) { return null; } }
 
   // 有沒有權限：同一個人一天內不重問
