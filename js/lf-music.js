@@ -2,8 +2,9 @@
  * LF 音樂播放器接線 — js/lf-music.js
  * 播放器本體是共用的 clc-dx04/shared/widgets/music/；這裡只管 LF 自己的事：
  *   1. 清單存在 Firestore users/{uid}/music/playlists（每人一份）；「家人共用」清單存 music_shared/{清單id}（可多份，所有會員共用；刪除限建立者或 Superuser）。規則見 firestore.rules。
- *   2. 外殼模式：只在 clc-dx04.pages.dev/lf/（同網域）而且音樂正在播的時候，點 App 不換頁，
- *      改開在全螢幕框裡，桌面和播放器留著，音樂不斷。左下 🏠 關掉框回桌面；瀏覽器返回鍵也可以。
+ *   2. 外殼模式：在 clc-dx04.pages.dev/lf/（同網域）點 App 一律不換頁（2026-11-30 起不再只限音樂播放中），
+ *      改開在全螢幕框裡，桌面、播放器、小助理鈕都留著（🎵、🎙️ 不用再載入），音樂不斷。載入時顯示經文等待畫面（verse-wait.js）。
+ *      左下 🏠 關掉框回桌面；瀏覽器返回鍵也可以。外部網站能內嵌的經 open.html 也在框裡；不能內嵌的（Google 等）照舊直接開。
  *      從 linfamily.pages.dev 打開時不用外殼，照舊換頁（音樂會停）。
  *   3. 網址帶 ?app=<網址>：直接開在框裡；再加 &music=1 會展開播放器。
  *   4. 小助理鈕（共用 clc-dx04/shared/widgets/assist）：🎵 打開播放器（一直都有，不看有沒有在播）；開在框裡時多一顆 🏠 回桌面。
@@ -11,9 +12,9 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v20', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v21', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
-  var mp = null, shell = null, frame = null, ab = null;
+  var mp = null, shell = null, frame = null, ab = null, waitDone = null;
   // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
   var START = window.lfStartSearch = location.search;
   var SV = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
@@ -140,6 +141,7 @@
     // 點框裡的頁面時（焦點跑進框裡）播放器也要縮回去
     addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== frame) return; if (mp) mp.close(); if (window.CLCDump) CLCDump.close(); }, 0); });
     frame.addEventListener('load', function () {
+      if (waitDone) { waitDone(); waitDone = null; }
       try {
         var href = frame.contentWindow.location.href; if (!/^https?:/.test(href)) return;
         document.title = frame.contentDocument.title || document.title;
@@ -152,6 +154,9 @@
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
   function openApp(href, replace) {
     buildShell();
+    // 經文等待畫面：框裡的頁面載完才收（很快就好的話不會出現）
+    if (waitDone) waitDone();
+    waitDone = window.clcVerseWait ? window.clcVerseWait() : null;
     frame.src = href; shell.hidden = false; document.documentElement.style.overflow = 'hidden';
     // replace＝一進來就開在框裡（前面沒有桌面那一頁），🏠 不能用「返回」，要直接關框
     history[replace ? 'replaceState' : 'pushState']({ lfShell: 1, root: !!replace }, '', appUrl(href));
@@ -164,6 +169,7 @@
   }
   function closeApp() {
     if (!shell) return;
+    if (waitDone) { waitDone(); waitDone = null; }
     shell.hidden = true; frame.src = 'about:blank'; document.documentElement.style.overflow = '';
     if (ab) ab.remove('home');
     var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
@@ -174,7 +180,7 @@
   }
 
   document.addEventListener('click', function (e) {
-    if (!SHELL_OK || !mp || !mp.playing() || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!SHELL_OK || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
     var url; try { url = new URL(a.href, location.href); } catch (_) { return; }
