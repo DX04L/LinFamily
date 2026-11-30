@@ -8,11 +8,11 @@
  */
 (function () {
   'use strict';
-  var V = '20261130c', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
+  var V = '20261130d', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
   var API = location.origin === 'https://clc-dx04.pages.dev' ? '/api/dump' : 'https://clc-dx04.pages.dev/api/dump';
   var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>';
-  var libP = null;
+  var libP = null, opened = false;
 
   function js(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   function lib() {
@@ -56,10 +56,12 @@
     if (!(window.firebase && firebase.apps && firebase.apps.length)) return setTimeout(wait, 200);
     firebase.auth().onAuthStateChanged(function (user) {
       if (!user) { mem(null); if (window.CLCAssist) CLCAssist.get({ key: 'clc_assist' }).remove('dump'); return; }
-      var u = new URL(location.href);
-      if (u.searchParams.get('dump') === '1') {
-        u.searchParams.delete('dump'); history.replaceState(history.state, '', u.href);
-        open();
+      // 開框時 lf-music.js 會把網址改掉，所以看它先記下的 lfStartSearch；只打開一次
+      if (!opened && new URLSearchParams(window.lfStartSearch || location.search).get('dump') === '1') {
+        opened = true;
+        var u = new URL(location.href);
+        if (u.searchParams.has('dump')) { u.searchParams.delete('dump'); history.replaceState(history.state, '', u.href); }
+        assist().then(open);
       }
       allowed(user).then(function (ok) {
         if (!ok) return;

@@ -11,9 +11,11 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v19', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v20', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null, ab = null;
+  // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
+  var START = window.lfStartSearch = location.search;
   var SV = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   var HOME = SV('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>');
   var NOTE = SV('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>');
@@ -101,8 +103,7 @@
           document.documentElement.style.overscrollBehaviorY = document.body.style.overscrollBehaviorY = on ? 'none' : '';
         } });
       a.add({ id: 'music', order: 1, label: '音樂', icon: NOTE, onSelect: function () { mp.open(); } });
-      var p = new URLSearchParams(location.search);
-      if (p.get('music') === '1') mp.open();
+      if (new URLSearchParams(START).get('music') === '1') mp.open();
     });
   }
 
@@ -137,7 +138,7 @@
     frame = shell.querySelector('iframe');
     // 框裡換頁時，網址列跟著更新（同網域才讀得到），重新整理會回到同一頁
     // 點框裡的頁面時（焦點跑進框裡）播放器也要縮回去
-    addEventListener('blur', function () { setTimeout(function () { if (mp && document.activeElement === frame) mp.close(); }, 0); });
+    addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== frame) return; if (mp) mp.close(); if (window.CLCDump) CLCDump.close(); }, 0); });
     frame.addEventListener('load', function () {
       try {
         var href = frame.contentWindow.location.href; if (!/^https?:/.test(href)) return;
