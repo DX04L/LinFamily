@@ -139,9 +139,12 @@
     frame = shell.querySelector('iframe');
     // 框裡換頁時，網址列跟著更新（同網域才讀得到），重新整理會回到同一頁
     // 點框裡的頁面時（焦點跑進框裡）播放器也要縮回去
-    addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== frame) return; if (mp) mp.close(); if (window.CLCDump) CLCDump.close(); }, 0); });
+    addEventListener('blur', function () { setTimeout(function () { if (document.activeElement === frame) collapse(); }, 0); });
+    function collapse() { if (mp) mp.close(); if (window.CLCDump) CLCDump.close(); }
     frame.addEventListener('load', function () {
       if (waitDone) { waitDone(); waitDone = null; }
+      // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump；手機點空白處焦點不會跑進框，光靠 blur 收不到
+      try { frame.contentDocument.addEventListener('pointerdown', collapse, true); } catch (_) {}
       try {
         var href = frame.contentWindow.location.href; if (!/^https?:/.test(href)) return;
         document.title = frame.contentDocument.title || document.title;
