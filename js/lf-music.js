@@ -11,7 +11,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v17', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v19', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null, ab = null;
   var SV = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
