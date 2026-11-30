@@ -13,6 +13,8 @@ const SITES = {
 };
 const ORIGINS = ['https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'];
 const SUBJECT = 'https://linfamily.pages.dev/';
+// 點通知打開的頁面：後台沒填（或只填 ./）時用這裡的預設
+const OPEN = { lf: { chat_new: './#family', app_new: './#apps', _test: './#family' } };
 
 const fv = v => !v ? undefined : 'stringValue' in v ? v.stringValue : 'booleanValue' in v ? v.booleanValue
   : 'integerValue' in v ? Number(v.integerValue) : 'arrayValue' in v ? (v.arrayValue.values || []).map(fv)
@@ -72,7 +74,7 @@ export async function onRequestPost({ request, env }) {
     && !(pf(s).off || []).includes(ev) && (e.defaultOn !== false || (pf(s).on || []).includes(ev)));
 
   const d = { name: String(p.data?.name || '').slice(0, 30), text: String(p.data?.text || '').slice(0, 140) };
-  const payload = { site: p.site, event: ev, title: fill(e.title, d) || e.name || '新通知', body: fill(e.body, d), url: String(e.url || './'), tag: `${p.site}-${ev}` };
+  const payload = { site: p.site, event: ev, title: fill(e.title, d) || e.name || '新通知', body: fill(e.body, d), url: String(e.url && e.url !== './' ? e.url : (OPEN[p.site] || {})[ev] || './'), tag: `${p.site}-${ev}` };
   const vapid = { publicKey: c.vapidPublicKey, privateKey: env.VAPID_PRIVATE_KEY, subject: SUBJECT };
   let sent = 0; const fails = [];
   await Promise.allSettled(targets.map(async s => {

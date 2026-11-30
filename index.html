@@ -482,7 +482,7 @@
   <script src="https://clc-dx04.pages.dev/shared/desktop/dashboard-todos.v1.js?v=1"></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=4"></script>
   <script src="js/lf-chat.js?v=49"></script>
-  <script src="shared/push/push.v1.js?v=5"></script>
+  <script src="shared/push/push.v1.js?v=6"></script>
   <script>
   window.addEventListener('DOMContentLoaded', function () {
     'use strict';
@@ -1001,7 +1001,7 @@
       if (on && !d) { b.style.position = 'relative'; d = b.appendChild(Object.assign(document.createElement('span'), { className: 'lfc-tabdot' })); }
       if (on) d.textContent = on > 99 ? '99+' : on; else if (d) d.remove();
     } }) : null;
-    if (window.CLCPush && db) window.CLCPush.init({ site: 'lf', db, auth, toast, store: 'linfamily_' }); // 推播通知（shared/push/）
+    if (window.CLCPush && db) window.CLCPush.init({ site: 'lf', db, auth, toast, store: 'linfamily_', onOpen: url => { const t = { '#family': 'family', '#apps': 'all' }[new URL(url, location.href).hash]; if (t) { tb.setTab(t, true); if (curTab !== t) onTab(t); } } }); // 推播通知（shared/push/）
     if (window.lfChatApi && role) window.lfChatApi.auth(user, role);
     { const t0 = { '#family': 'family', '#apps': 'all' }[location.hash]; if (t0) { tb.setTab(t0, true); if (curTab !== t0) onTab(t0); } }
  // cabinetOnly：Superuser 在 Apps 分頁按 ＋，只加到 App 櫃（不放自己的主畫面）

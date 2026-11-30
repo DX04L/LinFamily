@@ -3,6 +3,7 @@
      site：站名（Firestore 的 push_config/{site}、push_events/{site}.{事件}、push_subs 的 site 欄位）
      store：localStorage key 前綴；api：/api/push 的網址（預設相對路徑，別站填 https://linfamily.pages.dev/api/push）
    預設開啟（autoOn: false 可關）：已允許通知就自動訂閱；還沒問過就在第一次點畫面時跳出允許視窗。
+   onOpen(url)：點通知時 App 已開著，切到 url 的頁面（例如 #family）
    CLCPush.mountToggle(el)：在「我的帳號」放「開啟通知與推播」開關（使用者關掉後記在這台裝置）
    CLCPush.openSettings()：選擇通知項目的視窗（一定要在使用者點擊時呼叫，iPhone 才能跳出允許視窗）
    CLCPush.notify('chat_new', { name, text })：請伺服器發推播；事件要先在後台登錄並開啟才會發
@@ -203,6 +204,10 @@
     init: function (opts) {
       o = Object.assign({ store: opts.site + '_' }, opts); if (!o.api) o.api = new URL('api/push', document.baseURI).href;
       if (o.auth) o.auth.onAuthStateChanged(function () { sync(); });
+      if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function (e) { // 點通知：切到對應頁面（各站用 onOpen(網址) 自己處理，沒給就直接換頁）
+        if (!e.data || e.data.type !== 'clc-open') return;
+        if (o.onOpen) o.onOpen(e.data.url); else if (e.data.url && e.data.url !== location.href) location.href = e.data.url;
+      });
     },
     state: state, enable: enable, forget: forget, notify: notify, badge: badge, openSettings: openSettings, mountToggle: mountToggle
   };

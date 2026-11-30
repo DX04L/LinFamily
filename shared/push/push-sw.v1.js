@@ -22,7 +22,7 @@
     e.notification.close();
     var url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
     e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
-      for (var i = 0; i < list.length; i++) if (list[i].url.indexOf(self.registration.scope) === 0 && 'focus' in list[i]) return list[i].focus();
+      for (var i = 0; i < list.length; i++) if (list[i].url.indexOf(self.registration.scope) === 0 && 'focus' in list[i]) { list[i].postMessage({ type: 'clc-open', url: url }); return list[i].focus(); } // App 開著：叫它切到對應頁面
       return self.clients.openWindow(url);
     }));
   });

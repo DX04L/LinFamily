@@ -132,7 +132,7 @@
           }
         },
         ...CLCPushAdmin.categories({ site: 'lf', db, superusers: SUPERUSERS, seed: [ // 推播（shared/push/）：新事件在這裡加種子，或直接在後台新增
-          { key: 'chat_new', name: '留言板新訊息', title: '{name}', body: '{text}', url: './', audience: 'all' }
+          { key: 'chat_new', name: '留言板新訊息', title: '{name}', body: '{text}', url: './#family', audience: 'all' }
         ] }),
         { id: 'cabinet', icon: '🗂️', title: 'App 櫃', comingSoon: true },
         { id: 'ai', icon: '✨', title: 'AI 助理', comingSoon: true }
