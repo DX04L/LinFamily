@@ -62,12 +62,15 @@ export async function onRequestPost({ request, env }) {
   const q = await query('push_subs', 'site', p.site);
   if (!q.ok) return json({ ok: false, error: '讀取訂閱失敗 ' + q.status }, 502);
   const subs = await rows(q);
+  const pq = await query('push_prefs', 'site', p.site); // 每人「收哪些項目」（跟著帳號）；規則還沒發布時讀不到就用裝置上的設定
+  const prefs = Object.fromEntries((pq.ok ? await rows(pq) : []).map(x => [x.email, x]));
+  const pf = s => prefs[s.email] || s;
 
   // 4. 發給誰：後台「測試名單／所有人」＋每人自己的開關（off／on）；不發給自己
   const list = (e.testEmails || []).map(x => String(x).toLowerCase());
   const targets = test ? subs.filter(s => s.endpoint && s.keys && s.email === me) : subs.filter(s => s.endpoint && s.keys && s.email !== me && s.key === c.vapidPublicKey
     && (e.audience === 'all' || list.includes(s.email))
-    && !(s.off || []).includes(ev) && (e.defaultOn !== false || (s.on || []).includes(ev)));
+    && !(pf(s).off || []).includes(ev) && (e.defaultOn !== false || (pf(s).on || []).includes(ev)));
 
   const d = { name: String(p.data?.name || '').slice(0, 30), text: String(p.data?.text || '').slice(0, 140) };
   const payload = { site: p.site, event: ev, title: fill(e.title, d) || e.name || '新通知', body: fill(e.body, d), url: String(e.url || './'), tag: `${p.site}-${ev}` };
@@ -80,6 +83,6 @@ export async function onRequestPost({ request, env }) {
     else { const t = await r.text().catch(() => ''); fails.push(r.status + ' ' + t.slice(0, 80)); console.warn('push', r.status, t); }
   }));
   const why = test ? {} : { self: subs.filter(s => s.email === me).length, oldKey: subs.filter(s => s.email !== me && s.key !== c.vapidPublicKey).length,
-    notInList: e.audience === 'all' ? 0 : subs.filter(s => s.email !== me && !list.includes(s.email)).length, off: subs.filter(s => (s.off || []).includes(ev)).length };
+    notInList: e.audience === 'all' ? 0 : subs.filter(s => s.email !== me && !list.includes(s.email)).length, off: subs.filter(s => (pf(s).off || []).includes(ev)).length };
   return json({ ok: true, sent, total: targets.length, subs: subs.length, mine: subs.filter(s => s.email === me).length, fails, why });
 }

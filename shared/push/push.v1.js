@@ -23,6 +23,12 @@
   function setUserOff(v) { try { v ? localStorage.setItem(offKey(), '1') : localStorage.removeItem(offKey()); } catch (_) {} }
   var toast = function (m) { (o && o.toast ? o.toast : console.log)(m); };
   var b64 = function (s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); var b = atob(s + '='.repeat((4 - s.length % 4) % 4)); return Uint8Array.from(b, function (c) { return c.charCodeAt(0); }); };
+  function device() { // 例如「Windows · Brave」「iPhone · 主畫面 App」
+    var u = navigator.userAgent, os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux|CrOS/.test(u) ? 'Linux' : '裝置';
+    var br = navigator.brave ? 'Brave' : /Edg\//.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /CriOS|Chrome/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : '瀏覽器';
+    return os + ' · ' + (standalone() ? (ios ? '主畫面 App' : br + ' App') : br);
+  }
+  var prefs = function () { return o.db.collection('push_prefs').doc(o.site + '_' + user().email.toLowerCase()); }; // 收哪些項目：跟著帳號（各裝置同步）
   function local() { try { return JSON.parse(localStorage.getItem(lsKey())) || null; } catch (_) { return null; } }
   function setLocal(v) { try { v ? localStorage.setItem(lsKey(), JSON.stringify(v)) : localStorage.removeItem(lsKey()); } catch (_) {} }
   async function docId(endpoint) {
@@ -41,7 +47,7 @@
 
   async function save(sub, key) {
     var j = sub.toJSON(), u = user(), id = await docId(j.endpoint), old = local();
-    var data = { site: o.site, uid: u.uid, email: u.email.toLowerCase(), endpoint: j.endpoint, keys: j.keys, key: key, ua: navigator.userAgent.slice(0, 160), at: firebase.firestore.FieldValue.serverTimestamp() };
+    var data = { site: o.site, uid: u.uid, email: u.email.toLowerCase(), endpoint: j.endpoint, keys: j.keys, key: key, ua: navigator.userAgent.slice(0, 160), device: device(), at: firebase.firestore.FieldValue.serverTimestamp() };
     if (!old || old.id !== id) { data.off = []; data.on = []; }
     await subs().doc(id).set(data, { merge: true });
     setLocal({ id: id, key: key });
@@ -56,7 +62,8 @@
     var key = await pubKey(); if (!key) return toast('管理員還沒設定推播金鑰');
     var reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
     if (sub && sub.options && sub.options.applicationServerKey && btoa(String.fromCharCode.apply(null, new Uint8Array(sub.options.applicationServerKey))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') !== key) { await sub.unsubscribe(); sub = null; }
-    sub = sub || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(key) });
+    try { sub = sub || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(key) }); }
+    catch (e) { if (navigator.brave) throw new Error('Brave 要先在 brave://settings/privacy 打開「Use Google services for push messaging」，再重新啟動 Brave'); throw e; }
     await save(sub, key); toast('已開啟通知');
   }
   async function forget() {
@@ -107,7 +114,8 @@
       var hint = { install: 'iPhone 要先「加入主畫面」，從主畫面圖示打開才能開啟', unsupported: brave ? 'Brave 要先在 brave://settings/privacy 打開「Use Google services for push messaging」，再重新啟動 Brave' : '這個瀏覽器不支援通知',
         denied: '通知被封鎖了：點網址列左邊的圖示 → Site settings → Notifications 改成 Allow，再重新整理' + (brave ? '（Brave 另外要在 brave://settings/privacy 打開「Use Google services for push messaging」）' : '') }[s] || '';
       el.innerHTML = '<label class="clcp-tg"><span>🔔 開啟通知與推播</span><input type="checkbox" role="switch"' + (on && !dis ? ' checked' : '') + (dis ? ' aria-disabled="true" class="clcp-dis"' : '') + '></label>' +
-        (hint ? '<div class="clcp-hint">' + hint + '</div>' : '') + (s === 'on' ? '<button type="button" class="clcp-more">選擇通知項目 ›</button>' : '');
+        '<div class="clcp-hint">這台裝置：' + device() + '（每台裝置各自開關；收哪些項目跟著帳號）</div>' +
+        (hint || (brave && s !== 'on') ? '<div class="clcp-hint">⚠️ ' + (hint || '如果開不起來：Brave 要先在 brave://settings/privacy 打開「Use Google services for push messaging」，再重新啟動 Brave') + '</div>' : '') + (s === 'on' ? '<button type="button" class="clcp-more">選擇通知項目 ›</button>' : '');
       el.querySelector('input').onclick = function (e) { // 不能開時：按了要有反應（抖一下＋提示怎麼解決）
         if (!dis) return; e.preventDefault(); var lb = el.querySelector('.clcp-tg');
         lb.classList.remove('clcp-shake'); void lb.offsetWidth; lb.classList.add('clcp-shake'); toast(hint);
@@ -154,8 +162,8 @@
     if (s === 'on') {
       var l = local(), mine = {}, evs = [];
       try {
-        var r = await Promise.all([subs().doc(l.id).get(), o.db.collection('push_events').where('site', '==', o.site).get()]);
-        mine = r[0].exists ? r[0].data() : {};
+        var r = await Promise.all([prefs().get().catch(function () { return null; }), subs().doc(l.id).get(), o.db.collection('push_events').where('site', '==', o.site).get()]);
+        mine = r[0] && r[0].exists ? r[0].data() : r[1].exists ? r[1].data() : {}; r = [null, r[2]];
         var me = user().email.toLowerCase();
         evs = r[1].docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).filter(function (e) { return e.enabled && (e.audience === 'all' || (e.testEmails || []).indexOf(me) >= 0); });
       } catch (e) { console.warn(e); }
@@ -184,7 +192,9 @@
     dlg.onchange = function (e) {
       var k = e.target.getAttribute('data-ev'); if (!k) return;
       var FV = firebase.firestore.FieldValue, on = e.target.checked;
-      subs().doc(local().id).update({ off: on ? FV.arrayRemove(k) : FV.arrayUnion(k), on: on ? FV.arrayUnion(k) : FV.arrayRemove(k) })
+      var p = { off: on ? FV.arrayRemove(k) : FV.arrayUnion(k), on: on ? FV.arrayUnion(k) : FV.arrayRemove(k) };
+      prefs().set(Object.assign({ site: o.site, email: user().email.toLowerCase() }, p), { merge: true })
+        .catch(function () { return subs().doc(local().id).update(p); }) // 規則還沒發布時：先存在這台裝置
         .then(function () { toast('已儲存'); }).catch(function (err) { toast('儲存失敗：' + (err.code || err)); });
     };
   }

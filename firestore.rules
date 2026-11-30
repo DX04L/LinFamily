@@ -133,6 +133,11 @@ service cloud.firestore {
       allow read: if chatMember();
       allow write: if isSuper();
     }
+    // push_prefs＝每人「收哪些項目」（跟著帳號，各裝置同步）；文件 ID＝{站}_{email}
+    match /push_prefs/{id} {
+      allow read: if chatMember();
+      allow create, update: if chatMember() && request.resource.data.email == myEmail() && id == request.resource.data.site + '_' + myEmail();
+    }
     match /push_subs/{id} {
       allow read, delete: if chatMember();
       allow create: if chatMember() && request.resource.data.uid == request.auth.uid && request.resource.data.email == myEmail();
