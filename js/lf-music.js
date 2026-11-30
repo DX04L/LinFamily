@@ -12,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v22', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v24', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null, ab = null, waitDone = null;
   // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
