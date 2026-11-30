@@ -6,7 +6,7 @@
  *      改開在全螢幕框裡，桌面和播放器留著，音樂不斷。左下 🏠 關掉框回桌面；瀏覽器返回鍵也可以。
  *      從 linfamily.pages.dev 打開時不用外殼，照舊換頁（音樂會停）。
  *   3. 網址帶 ?app=<網址>：直接開在框裡；再加 &music=1 會展開播放器。
- *   4. 小助理鈕（共用 clc-dx04/shared/widgets/assist）：🎵 打開播放器；開在框裡時多一顆 🏠 回桌面。🎵 在桌面一直有；框裡換頁時，正在播才留著。
+ *   4. 小助理鈕（共用 clc-dx04/shared/widgets/assist）：🎵 打開播放器（一直都有，不看有沒有在播）；開在框裡時多一顆 🏠 回桌面。
  *      播放中小助理鈕顯示跳動音波。只剩一項時點一下直接執行。
  */
 (function () {
@@ -95,12 +95,12 @@
             .then(function (j) { return (j.items || []).map(function (it) { return it.title; }).filter(function (t, i, a) { return t && a.indexOf(t) === i; }); });
         },
         onPlayingChange: function (on) {
-          a.setActive(on); if (on) a.update('music', { hidden: false });
+          a.setActive(on);
           // 播放中不能下拉重新整理（LF 自己的下拉 lf-pull-refresh.js 會看這個 class；瀏覽器內建的用 overscroll-behavior 擋），避免誤觸把音樂關掉
           document.documentElement.classList.toggle('lf-music-playing', on);
           document.documentElement.style.overscrollBehaviorY = document.body.style.overscrollBehaviorY = on ? 'none' : '';
         } });
-      a.add({ id: 'music', order: 1, label: '音樂', icon: NOTE, onSelect: function () { mp.open(); }, hidden: !!(shell && !shell.hidden) });
+      a.add({ id: 'music', order: 1, label: '音樂', icon: NOTE, onSelect: function () { mp.open(); } });
       var p = new URLSearchParams(location.search);
       if (p.get('music') === '1') mp.open();
     });
@@ -145,7 +145,7 @@
         history.replaceState(history.state, '', appUrl(href));
       } catch (_) {}
       // 換到別的頁面時：正在播才留著播放器把手，沒在播就藏起來（回桌面會再出現）
-      if (ab && mp) ab.update('music', { hidden: !mp.playing() }); if (mp && !mp.playing()) mp.close();
+      if (mp) mp.close();
     });
   }
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
@@ -164,7 +164,7 @@
   function closeApp() {
     if (!shell) return;
     shell.hidden = true; frame.src = 'about:blank'; document.documentElement.style.overflow = '';
-    if (ab) { ab.remove('home'); ab.update('music', { hidden: false }); }
+    if (ab) ab.remove('home');
     var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
     history.replaceState(null, '', u.href);
   }
