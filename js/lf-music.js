@@ -12,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v24', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v25', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null, ab = null, waitDone = null;
   // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
@@ -178,12 +178,8 @@
     var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
     history.replaceState(null, '', u.href);
   }
-  // DX（根目錄）和 YA／SR 各站首頁有自己的抬頭和左右滑動，放進框裡會被當成子站而藏起抬頭 → 一律直接換頁
-  function isPortal(url) {
-    return url.origin === location.origin && /^\/((ya|sr)[^\/]*\/?)?(index(\.html)?)?$/.test(url.pathname);
-  }
   function allowed(url) {
-    return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(url.pathname) && !isPortal(url);
+    return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(url.pathname);
   }
 
   document.addEventListener('click', function (e) {
@@ -206,7 +202,6 @@
     if (!app) return;
     var url; try { url = new URL(app, location.href); } catch (_) { return; }
     if (allowed(url)) openApp(url.href, true);
-    else if (SHELL_OK && isPortal(url)) location.replace(url.href);
   })();
 
   libs().then(whenFirebase).then(function () {
