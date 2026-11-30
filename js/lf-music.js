@@ -31,7 +31,7 @@
       js(BASE + 'widgets/music/music-dock.v1.js?v=' + V), assistLib()]).then(function () { return js(BASE + 'widgets/music/music-player.v1.js?v=' + V); });
   }
   var assistP = null;
-  function assistLib() { return assistP || (assistP = window.CLCAssist ? Promise.resolve() : js(BASE + 'widgets/assist/assist-bubble.v1.js?v=10')); }
+  function assistLib() { return assistP || (assistP = window.CLCAssist ? Promise.resolve() : js(BASE + 'widgets/assist/assist-bubble.v1.js?v=11')); }
   // 小助理鈕：預設貼左邊、和以前 🏠 同高；位置跟 clc-dx04 各站共用（同網域同一份）
   function assist() {
     if (!ab) ab = CLCAssist.get({ key: 'clc_assist' });
