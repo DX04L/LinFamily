@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v7', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v8', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null;
 
@@ -67,8 +67,8 @@
           return fetch('https://clc-dx04.pages.dev/api/yt-search?site=lf&q=' + encodeURIComponent(q))
             .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { return j.items || []; });
         },
-        // 歌詞：用 YA 歌詞庫比對（同網域 /ya/api 才能讀，所以只在 clc-dx04.pages.dev/lf/ 有）
-        findLyrics: SHELL_OK ? findLyrics : null,
+        // 歌詞：用 YA 歌詞庫比對（clc-dx04/lf 走同網域 /ya/api；linfamily.pages.dev 直接跨網域讀 YA，YA 已開白名單）
+        findLyrics: findLyrics,
         onPlayingChange: function (on) {
           if (on) mp.hideTab(false);
           // 播放中不能下拉重新整理（LF 自己的下拉 lf-pull-refresh.js 會看這個 class；瀏覽器內建的用 overscroll-behavior 擋），避免誤觸把音樂關掉
@@ -81,12 +81,13 @@
   }
 
   function findLyrics(name) {
+    var API = SHELL_OK ? '/ya/api/' : 'https://clc-ya-portal.pages.dev/api/';
     var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : {}; }); };
-    return get('/ya/api/hymn-suggest?q=' + encodeURIComponent(name.slice(0, 60))).then(function (r) {
+    return get(API + 'hymn-suggest?q=' + encodeURIComponent(name.slice(0, 60))).then(function (r) {
       var it = (r.items || [])[0];
       if (!it || (it.score || 0) < 300) return null;
       var q = /^[a-f0-9]{24}$/.test(it.id) ? 'id=' + it.id : 'title=' + encodeURIComponent(it.title);
-      return get('/ya/api/hymn-search?source=1&' + q).then(function (d) {
+      return get(API + 'hymn-search?source=1&' + q).then(function (d) {
         if (!d.found || !d.lyrics) return null;
         var text = String(d.lyrics).replace(/\r\n?/g, '\n').split('\n')
           .filter(function (l) { return !/^\s*【.*】\s*$/.test(l); })
