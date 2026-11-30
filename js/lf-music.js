@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v12', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261130v13', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null;
 
@@ -50,6 +50,8 @@
           var d = r[0].exists ? r[0].data() : { lists: [], current: '' }, fam = [];
           if (r[1]) r[1].forEach(function (s) { var f = s.data(); fam.push({ id: s.id, name: f.name || '家人共用', items: f.items || [], shared: true, createdBy: f.createdBy || '' }); });
           famJson = {}; fam.forEach(function (l) { famJson[l.id] = pack(l); });
+          // 原本那份「家人共用」還沒加過歌時資料庫裡沒有文件：照樣顯示，第一次加歌才建立
+          if (r[1] && !fam.some(function (l) { return l.id === 'family'; })) fam.unshift({ id: 'family', name: '家人共用', items: [], shared: true, createdBy: '' });
           var own = (d.lists || []).filter(function (l) { return l.id !== 'family' && !l.shared; });
           if (!own.length) own.push({ id: 'my' + Date.now().toString(36), name: '我的清單', items: [] });
           return { lists: own.concat(fam), current: d.current || '' };
@@ -79,7 +81,7 @@
         // 歌詞：用 YA 歌詞庫比對（clc-dx04/lf 走同網域 /ya/api；linfamily.pages.dev 直接跨網域讀 YA，YA 已開白名單）
         findLyrics: findLyrics,
         sharedLists: true,
-        canDeleteList: function (l) { return !l.shared || l.createdBy === user.uid || !!window.isSuperuser; },
+        canDeleteList: function (l) { return !l.shared || (l.id !== 'family' && l.createdBy === user.uid) || !!window.isSuperuser; },
         // 打字時的下拉建議：YA 歌詞庫歌名（不花 YouTube 額度），點了才搜 YouTube
         suggest: function (q) {
           var API = SHELL_OK ? '/ya/api/' : 'https://clc-ya-portal.pages.dev/api/';

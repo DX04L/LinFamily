@@ -69,7 +69,7 @@ service cloud.firestore {
       allow read, write: if signedIn() && docId == 'playlists' && request.auth.uid == uid && (isSuper() || isMember());
     }
     // 音樂播放器「家人共用」清單：每份清單一個文件（可多份）。所有 LF 會員都能看、新增、改名、改內容；
-    // 建立者（createdBy）不能被改掉；刪除只限建立者或 Superuser。舊的 family 沒有建立者，只有 Superuser 能刪。
+    // 建立者（createdBy）不能被改掉；刪除只限建立者或 Superuser。原本那份 family 只有 Superuser 能刪。
     match /music_shared/{listId} {
       allow read: if signedIn() && (isSuper() || isMember());
       allow create: if signedIn() && (isSuper() || isMember())
@@ -78,7 +78,7 @@ service cloud.firestore {
       allow update: if signedIn() && (isSuper() || isMember())
         && request.resource.data.get('createdBy', '') == resource.data.get('createdBy', '')
         && request.resource.data.name is string && request.resource.data.items is list;
-      allow delete: if signedIn() && (isSuper() || (isMember() && resource.data.get('createdBy', '') == request.auth.uid));
+      allow delete: if signedIn() && (isSuper() || (isMember() && listId != 'family' && resource.data.get('createdBy', '') == request.auth.uid));
     }
     // 桌面待辦（同 DX 格式，每筆一份文件；文件 id 前面 ~area-…~ ＝屬於哪個待辦區域），只有本人可讀寫
     match /users/{uid}/todos/{todoId} {
