@@ -62,6 +62,11 @@
     });
     return CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').then(function (fuzzy) {
       mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy, key: 'linfamily_music_dock2', avoid: { right: chatGap, left: 140 },
+        // 打字搜歌：按 Enter 才搜（DX Worker /api/yt-search，金鑰 YT_API_KEY_LF 只在 Worker）
+        searchYouTube: function (q) {
+          return fetch('https://clc-dx04.pages.dev/api/yt-search?site=lf&q=' + encodeURIComponent(q))
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { return j.items || []; });
+        },
         onPlayingChange: function (on) {
           if (on) mp.hideTab(false);
           // 播放中不能下拉重新整理（LF 自己的下拉 lf-pull-refresh.js 會看這個 class；瀏覽器內建的用 overscroll-behavior 擋），避免誤觸把音樂關掉
