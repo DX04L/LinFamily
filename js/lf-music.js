@@ -273,7 +273,8 @@
   }
   function isReady(f) {
     if (!f || !f.__loadAt || Date.now() - f.__loadAt < 600) return false;
-    try { var d = f.contentDocument; return !d.getElementById('clc-site-enter') && !d.documentElement.classList.contains('clc-site-entering'); } catch (_) { return false; }
+    // 頁面自己的經文等待（讀 App 清單、登入）還在：還沒好，不然滑過去會看到暗暗的等待畫面
+    try { var d = f.contentDocument, w = f.contentWindow, vw = w.clcVerseWait; return !d.getElementById('clc-site-enter') && !d.getElementById('clc-sso-busy') && !d.documentElement.classList.contains('clc-site-entering') && !(vw && vw.pending && vw.pending() > 0); } catch (_) { return false; }
   }
   window.lfShellPreload = function (urls) {
     if (!shell || shell.hidden) return;
