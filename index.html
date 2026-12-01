@@ -476,6 +476,7 @@
   </script>
   <script src="https://clc-dx04.pages.dev/shared/toolbar/toolbar.v1.js?v=1"></script>
   <script src="https://clc-dx04.pages.dev/shared/upload/clc-icon-upload.v1.js?v=1"></script>
+  <script src="https://clc-dx04.pages.dev/shared/dialog/dialog-keyboard.v1.js?v=1"></script><!-- 對話框避開鍵盤（平板） -->
   <script src="js/lf-menu.js?v=7"></script>
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
@@ -1128,7 +1129,7 @@
       if (!role) return;
       const app = id ? apps.find(a => a.id === id) : null;
       editingId = app ? app.id : null; if (app) { addPos = null; cabinetOnly = false; }
-      $('lfAppTitle').textContent = app ? '修改 App' : '新增 App';
+      $('lfAppTitle').textContent = app ? '編輯 App' : '新增 App';
       $('lfAppUrl').value = app ? normalizeHannahUrl(app.url || '') : '';
       modeField?.parentElement.remove();
       modeField = window.clcAppEntries?.modeField(dlg.querySelector('form'), app, $('lfAppUrl').closest('label'));
