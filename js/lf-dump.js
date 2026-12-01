@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261201a', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
+  var V = '20261201b', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
   var API = location.origin === 'https://clc-dx04.pages.dev' ? '/api/dump' : 'https://clc-dx04.pages.dev/api/dump';
   var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>';
@@ -52,7 +52,7 @@
       var n = 0;
       (function wait() {
         if (window.CLCAssist) return res();
-        if (++n > 25) return js(BASE + 'widgets/assist/assist-bubble.v1.js?v=13').then(res, res);
+        if (++n > 25) return js(BASE + 'widgets/assist/assist-bubble.v1.js?v=17').then(res, res);
         setTimeout(wait, 200);
       })();
     });

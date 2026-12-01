@@ -482,7 +482,7 @@
   <script src="https://clc-dx04.pages.dev/shared/desktop/dashboard-todos.v1.js?v=1"></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=4"></script>
   <script src="js/lf-chat.js?v=50"></script>
-  <script src="shared/push/push.v1.js?v=6"></script>
+  <script src="shared/push/push.v1.js?v=7"></script>
   <script>
   window.addEventListener('DOMContentLoaded', function () {
     'use strict';
@@ -515,6 +515,11 @@
 
     // ---------- 登入與權限 ----------
     let user = null, role = '', roleUnsub = null, slots = null;
+    // 重新整理時，登入和權限還在確認（上面蓋著霧面經文）：底下先擺「這台裝置上次看到的主畫面」，
+    // 不要先擺預設桌面，霧面底下看到的排列才會跟確認完一樣（2026-12-01）。
+    const LAST_HOME_KEY = 'linfamily_home_last';
+    let roleSettled = false, lastHome = null;
+    try { const c = JSON.parse(localStorage.getItem(LAST_HOME_KEY) || 'null'); if (c && Array.isArray(c.items) && c.items.length) lastHome = c; } catch (_) {}
     const finishAuthWait = auth && window.clcVerseWait?.();
     const isSuper = () => role === 'superuser';
     window.isSuperuser = false;
@@ -536,7 +541,8 @@
     try { if (sessionStorage.getItem('linfamily_entered') === '1') { entered = true; } } catch (_) {}
     function applyRole(r) {
       finishAuthWait?.();
-      role = r || '';
+      role = r || ''; roleSettled = true;
+      if (!role) { lastHome = null; try { localStorage.removeItem(LAST_HOME_KEY); } catch (_) {} } // 登出／沒權限：不留上次的主畫面
       window.isSuperuser = role === 'superuser';
       $('lfAuthIcon').textContent = role === 'superuser' ? '👑' : role ? '☰' : '🔐'; // 一般帳號用三條線選單
       $('lfLogoutBtn').textContent = isSuper() ? '🚪 登出管理員' : '🚪 登出帳號';
@@ -761,6 +767,8 @@
       const showBank = myDesk && bank && !mySeen.includes(bank.id) && !hiddenFor(bank);
       const items = showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps);
       apps = items.filter(a => !hiddenFor(a));
+      if (!roleSettled && lastHome) apps = lastHome.items; // 還在確認登入：維持上次的主畫面
+      if (role && user && deskEmail) try { lastHome = { email: deskEmail, items: apps }; localStorage.setItem(LAST_HOME_KEY, JSON.stringify(lastHome)); } catch (_) {}
       if (role && user && entered) {
         try {
           const items = window.clcSlotGridNormalize(apps).map(a => {
@@ -902,6 +910,7 @@
       return g ? !isOpen(g) : isOwnSite(a);
     }
     apps = apps.filter(a => !isOwnSite(a)); // 權限確認前先不放 DX、YA、SR（確認是 Superuser 才出現），避免打開時先閃出來
+    if (lastHome) apps = lastHome.items; // 這台裝置上次的主畫面（已照那個帳號的權限篩過）
     function tileHref(app) {
       const url = safeUrl(app.url); if (!url) return '#';
       let destination;
@@ -1547,11 +1556,13 @@
       $('lfNoResult').hidden = !q || hits.length > 0;
       return hits;
     }
+    // 上次的主題、桌布也先套上（跟上次的主畫面一起），確認完登入才換成雲端的
+    if (!roleSettled && lastHome && lastHome.email) try { const c = JSON.parse(localStorage.getItem('linfamily_look_' + lastHome.email) || 'null'); if (c) applyLook(c); } catch (_) {}
     syncDesk();
   });
   </script>
   <script src="js/lf-pull-refresh.js?v=music-1" defer></script>
-  <script src="js/lf-music.js?v=20261201v46" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
-  <script src="js/lf-dump.js?v=20261201a" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
+  <script src="js/lf-music.js?v=20261201v50" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
+  <script src="js/lf-dump.js?v=20261201e" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
 </body>
 </html>
