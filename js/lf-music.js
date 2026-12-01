@@ -310,7 +310,9 @@
   window.lfShellDrag = function (href, dx, phase) {
     var f = poolFrame(homeKey(href));
     if (!f || !shell || shell.hidden) return false;
-    var W = shell.clientWidth, side = dx < 0 ? W : -W;
+    // 兩個框重疊 1px、位置取整數：手機螢幕倍率不是整數時，兩頁中間才不會露出一條白縫（2026-12-01 Henry 回報）
+    var W = shell.clientWidth - 1, side = dx < 0 ? W : -W;
+    dx = Math.round(dx);
     if (drag && drag.f !== f) hideStyle(drag.f); // 滑到一半換方向
     drag = { f: f, side: drag && drag.f === f ? drag.side : side };
     if (phase === 'move') drag.side = side;
@@ -327,7 +329,7 @@
       setTimeout(function () { if (!drag && f !== frame) { hideStyle(f); frame.style.transition = 'none'; frame.style.transform = ''; } }, 240);
       return true;
     }
-    frame.style.transform = 'translate3d(' + (-d.side) + 'px,0,0)'; f.style.transform = 'translate3d(0,0,0)';
+    frame.style.transform = 'translate3d(' + (-(d.side + (d.side > 0 ? 1 : -1))) + 'px,0,0)'; f.style.transform = 'translate3d(0,0,0)';
     setTimeout(function () { promote(f, frameUrl(f)); }, 230);
     return true;
   };
