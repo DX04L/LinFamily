@@ -658,7 +658,7 @@
       const b = e.target.closest('button[data-act]'); if (!b) return;
       const act = b.dataset.act;
       setMenu(false);
-      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); } }
+      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); if (window.CLCVault) window.CLCVault.logoutEntry(); /* LF 入口全部登出（DX、YA、SR 的保管箱一起清，2026-12-02） */ } }
       else if (act === 'theme') {
         renderLook();
         renderColorMode();
