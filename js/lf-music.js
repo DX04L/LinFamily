@@ -267,7 +267,9 @@
     for (var i = 0; i < list.length; i++) if (list[i] !== frame && homeKey(frameUrl(list[i]) === 'about:blank' ? list[i].getAttribute('src') : frameUrl(list[i])) === k) return list[i];
     return null;
   }
-  function hideStyle(f) { f.style.transition = 'none'; f.style.visibility = 'hidden'; f.style.transform = 'translate3d(100%,0,0)'; f.style.pointerEvents = 'none'; }
+  function hideStyle(f) { f.style.transition = 'none'; f.style.visibility = 'hidden'; f.style.transform = 'translate3d(100%,0,0)'; f.style.pointerEvents = 'none'; f.inert = true; }
+  // 背後的框載好後就先「畫出來」（還在畫面外、不能點）：滑動時不用等它第一次畫，才不會露出底下的白縫（2026-12-01 Henry 回報）
+  function warm(f) { if (f && f !== frame && f.style.visibility === 'hidden' && !drag) f.style.visibility = 'visible'; }
   function showState(f, on) { // 通知框裡的頁面：被藏到背後／換到前面（背景影片暫停／繼續）
     try { f.contentWindow.__clcShellHidden = !on; f.contentWindow.dispatchEvent(new CustomEvent('clc-shell-visibility', { detail: { visible: on } })); } catch (_) {}
   }
@@ -293,12 +295,12 @@
       }, i * 1500);
     });
   };
-  window.lfShellReady = function (href) { return !!shell && !shell.hidden && !swapping && isReady(poolFrame(homeKey(href))); };
+  window.lfShellReady = function (href) { var f = poolFrame(homeKey(href)), ok = !!shell && !shell.hidden && !swapping && isReady(f); if (ok) warm(f); return ok; };
   // 換到背後的框（f）：f 變成眼前的頁面，原本的框藏到背後留著（再滑回來也是瞬間）
   function promote(f, href) {
     var old = frame;
     frame = f;
-    f.style.transition = 'none'; f.style.transform = ''; f.style.visibility = ''; f.style.pointerEvents = '';
+    f.style.transition = 'none'; f.style.transform = ''; f.style.visibility = ''; f.style.pointerEvents = ''; f.inert = false; shell.style.background = '';
     hideStyle(old);
     showState(f, true); showState(old, false);
     if (href) history.pushState({ lfShell: 1 }, '', appUrl(href)); // 返回鍵回上一站
@@ -316,6 +318,8 @@
     if (drag && drag.f !== f) hideStyle(drag.f); // 滑到一半換方向
     drag = { f: f, side: drag && drag.f === f ? drag.side : side };
     if (phase === 'move') drag.side = side;
+    // 兩頁中間萬一還沒畫好，露出的是新站的底色，不是白色
+    if (!shell.style.background) try { shell.style.background = f.style.background || getComputedStyle(f.contentDocument.body).backgroundColor || '#0f1117'; } catch (_) { shell.style.background = '#0f1117'; }
     var t = phase === 'move' ? 'none' : 'transform 220ms cubic-bezier(.2,.7,.3,1)';
     frame.style.transition = t; f.style.transition = t; f.style.visibility = 'visible';
     if (phase === 'move') {
@@ -326,7 +330,7 @@
     var d = drag; drag = null;
     if (phase === 'cancel') {
       frame.style.transform = 'translate3d(0,0,0)'; f.style.transform = 'translate3d(' + d.side + 'px,0,0)';
-      setTimeout(function () { if (!drag && f !== frame) { hideStyle(f); frame.style.transition = 'none'; frame.style.transform = ''; } }, 240);
+      setTimeout(function () { if (!drag && f !== frame) { hideStyle(f); frame.style.transition = 'none'; frame.style.transform = ''; shell.style.background = ''; } }, 240);
       return true;
     }
     frame.style.transform = 'translate3d(' + (-(d.side + (d.side > 0 ? 1 : -1))) + 'px,0,0)'; f.style.transform = 'translate3d(0,0,0)';
