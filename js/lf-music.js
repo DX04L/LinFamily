@@ -12,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261130v29', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261201v30', BASE = 'https://clc-dx04.pages.dev/shared/';
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
   var mp = null, shell = null, frame = null, ab = null;
   // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
@@ -27,7 +27,8 @@
   }
   function libs() {
     css(BASE + 'widgets/music/music-player.v1.css?v=' + V);
-    return Promise.all([js(BASE + 'search/fuzzy-search.v1.js?v=' + V), js(BASE + 'widgets/music/music-lists.v1.js?v=' + V),
+    // 模糊搜尋可有可無：載不到也照樣出現 PINKY-L 和音樂（以前任一個載失敗，整顆鈕就不見）
+    return Promise.all([js(BASE + 'search/fuzzy-search.v1.js?v=' + V).catch(function () {}), js(BASE + 'widgets/music/music-lists.v1.js?v=' + V),
       js(BASE + 'widgets/music/music-dock.v1.js?v=' + V), assistLib()]).then(function () { return js(BASE + 'widgets/music/music-player.v1.js?v=' + V); });
   }
   var assistP = null;
@@ -77,7 +78,8 @@
         return Promise.all(jobs);
       }
     });
-    return CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').then(function (fuzzy) {
+    var fz = window.CLCFuzzy ? CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').catch(function (e) { console.warn('[音樂] 拼音表載入失敗，改用一般搜尋', e); return null; }) : Promise.resolve(null);
+    return fz.then(function (fuzzy) {
       var a = assist();
       mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy,
         anchor: { rect: a.rect, pos: a.pos, focus: function () { a.el.focus(); } },
@@ -333,6 +335,6 @@
   })();
 
   libs().then(whenFirebase).then(function () {
-    firebase.auth().onAuthStateChanged(function (user) { if (user && !mp) mount(user).catch(function () {}); });
-  }).catch(function () {});
+    firebase.auth().onAuthStateChanged(function (user) { if (user && !mp) mount(user).catch(function (e) { console.warn('[音樂] 掛載失敗', e); }); });
+  }).catch(function (e) { console.warn('[音樂] 程式載入失敗', e); });
 })();
