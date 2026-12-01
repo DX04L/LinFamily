@@ -234,7 +234,7 @@
       if (f === frame && cur !== 'about:blank') { loaded = true; settle(); }
       if (cur === 'about:blank') return;
       f.__loadAt = Date.now();
-      if (f !== frame && !(swapping && swapping.frame === f)) showState(f, false); // 背後預載的框：暫停影片
+      if (f !== frame && !(swapping && swapping.frame === f)) showState(f, false); // 換站中背後的新框：先暫停影片
       rememberBg(f);
       try { pullToRefresh(f.contentDocument); } catch (_) {}
       // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump、小助理鈕的選單；手機點空白處焦點不會跑進框，光靠 blur 收不到
@@ -253,93 +253,22 @@
       history.replaceState(history.state, '', appUrl(href));
     } catch (_) {}
   }
-  // ---------- 左右兩站預載＋滑真的頁面（2026-12-01 Henry 定案）----------
-  // 像手機 App 的左右滑頁（ViewPager、IG 限動）：DX／YA／SR 首頁在背後的框先載好，手指拖的是真的頁面，放手就到。
-  // 背後的框不能用 display:none（寬度變 0，首頁卡片排版會亂）：保持全尺寸、藏起來、移到畫面外。
-  // 背後的框不會多加瀏覽紀錄（建立時就設好 src）；返回鍵回上一站時直接換回那個框。
+  // ---------- DX／YA／SR 首頁：開換站軌道（2026-12-01 Henry 定案）----------
+  // 手機、能換站的人（clc_track_ok，clc-sso.js 記的）開這三站的首頁時，框裡開 DX 的 /sites/（三站並排、瀏覽器原生左右滑）。
+  // LF 自己的滑動、LF overlay、PINKY-L 都在外面，不受影響。
   function homeKey(href) {
     try { var u = new URL(href, location.href); if (u.origin !== location.origin) return ''; var m = /^\/(?:(ya|sr)\/)?(?:index\.html)?$/.exec(u.pathname); return m ? (m[1] || 'dx') : ''; } catch (_) { return ''; }
   }
-  function frameUrl(f) { try { return f.contentWindow.location.href; } catch (_) { return ''; } }
-  function poolFrame(k) {
-    if (!shell || !k) return null;
-    var list = shell.querySelectorAll('iframe');
-    for (var i = 0; i < list.length; i++) if (list[i] !== frame && homeKey(frameUrl(list[i]) === 'about:blank' ? list[i].getAttribute('src') : frameUrl(list[i])) === k) return list[i];
-    return null;
+  function trackHref(href) {
+    var k = homeKey(href); if (!k) return href;
+    try { if (!matchMedia('(pointer:coarse)').matches || localStorage.getItem('clc_track_ok') !== '1') return href; } catch (_) { return href; }
+    var u = new URL(href, location.href), t = new URL('/sites/', location.href);
+    t.searchParams.set('site', k); t.searchParams.set('lfhome', u.searchParams.get('lfhome') || new URL('/lf/', location.href).href);
+    return t.href;
   }
-  function hideStyle(f) { f.style.transition = 'none'; f.style.visibility = 'hidden'; f.style.transform = 'translate3d(100%,0,0)'; f.style.pointerEvents = 'none'; f.inert = true; }
-  // 背後的框載好後就先「畫出來」（還在畫面外、不能點）：滑動時不用等它第一次畫，才不會露出底下的白縫（2026-12-01 Henry 回報）
-  function warm(f) { if (f && f !== frame && f.style.visibility === 'hidden' && !drag) f.style.visibility = 'visible'; }
+  window.lfShellSyncUrl = function () { syncUrl(); }; // 軌道換站後更新 LF 網址（重新整理才會回到同一站）
   function showState(f, on) { // 通知框裡的頁面：被藏到背後／換到前面（背景影片暫停／繼續）
     try { f.contentWindow.__clcShellHidden = !on; f.contentWindow.dispatchEvent(new CustomEvent('clc-shell-visibility', { detail: { visible: on } })); } catch (_) {}
-  }
-  function isReady(f) {
-    if (!f || !f.__loadAt || Date.now() - f.__loadAt < 600) return false;
-    // 頁面自己的經文等待（讀 App 清單、登入）還在：還沒好，不然滑過去會看到暗暗的等待畫面
-    try { var d = f.contentDocument, w = f.contentWindow, vw = w.clcVerseWait; return !d.getElementById('clc-site-enter') && !d.getElementById('clc-sso-busy') && !d.documentElement.classList.contains('clc-site-entering') && !(vw && vw.pending && vw.pending() > 0); } catch (_) { return false; }
-  }
-  window.lfShellPreload = function (urls) {
-    if (!shell || shell.hidden) return;
-    try { if (navigator.connection && navigator.connection.saveData) return; } catch (_) {} // 省數據模式不預載
-    (urls || []).forEach(function (href, i) {
-      setTimeout(function () {
-        var k = homeKey(href);
-        if (!shell || shell.hidden || !k || homeKey(frameUrl(frame)) === k || poolFrame(k)) return;
-        var f = document.createElement('iframe');
-        f.title = frame.title; f.setAttribute('allow', frame.getAttribute('allow') || '');
-        hideStyle(f);
-        try { f.style.background = localStorage.getItem('lf_shell_bg_' + siteKey(href)) || ''; } catch (_) {}
-        f.src = href; // 建立時就設好：不會多一筆瀏覽紀錄
-        shell.insertBefore(f, frame);
-        bindFrame(f);
-      }, i * 1500);
-    });
-  };
-  window.lfShellReady = function (href) { var f = poolFrame(homeKey(href)), ok = !!shell && !shell.hidden && !swapping && isReady(f); if (ok) warm(f); return ok; };
-  // 換到背後的框（f）：f 變成眼前的頁面，原本的框藏到背後留著（再滑回來也是瞬間）
-  function promote(f, href) {
-    var old = frame;
-    frame = f;
-    f.style.transition = 'none'; f.style.transform = ''; f.style.visibility = ''; f.style.pointerEvents = ''; f.inert = false; shell.style.background = '';
-    hideStyle(old);
-    showState(f, true); showState(old, false);
-    if (href) history.pushState({ lfShell: 1 }, '', appUrl(href)); // 返回鍵回上一站
-    syncUrl(); rememberBg(f);
-    if (mp) mp.close();
-  }
-  var drag = null;
-  // 框裡的 clc-sso.js 在滑動時呼叫：phase＝move（跟著手指）、cancel（彈回）、commit（換過去）
-  window.lfShellDrag = function (href, dx, phase) {
-    var f = poolFrame(homeKey(href));
-    if (!f || !shell || shell.hidden) return false;
-    // 兩個框重疊 1px、位置取整數：手機螢幕倍率不是整數時，兩頁中間才不會露出一條白縫（2026-12-01 Henry 回報）
-    var W = shell.clientWidth - 1, side = dx < 0 ? W : -W;
-    dx = Math.round(dx);
-    if (drag && drag.f !== f) hideStyle(drag.f); // 滑到一半換方向
-    drag = { f: f, side: drag && drag.f === f ? drag.side : side };
-    if (phase === 'move') drag.side = side;
-    // 兩頁中間萬一還沒畫好，露出的是新站的底色，不是白色
-    if (!shell.style.background) try { shell.style.background = f.style.background || getComputedStyle(f.contentDocument.body).backgroundColor || '#0f1117'; } catch (_) { shell.style.background = '#0f1117'; }
-    var t = phase === 'move' ? 'none' : 'transform 220ms cubic-bezier(.2,.7,.3,1)';
-    frame.style.transition = t; f.style.transition = t; f.style.visibility = 'visible';
-    if (phase === 'move') {
-      frame.style.transform = 'translate3d(' + dx + 'px,0,0)';
-      f.style.transform = 'translate3d(' + (drag.side + dx) + 'px,0,0)';
-      return true;
-    }
-    var d = drag; drag = null;
-    if (phase === 'cancel') {
-      frame.style.transform = 'translate3d(0,0,0)'; f.style.transform = 'translate3d(' + d.side + 'px,0,0)';
-      setTimeout(function () { if (!drag && f !== frame) { hideStyle(f); frame.style.transition = 'none'; frame.style.transform = ''; shell.style.background = ''; } }, 240);
-      return true;
-    }
-    frame.style.transform = 'translate3d(' + (-(d.side + (d.side > 0 ? 1 : -1))) + 'px,0,0)'; f.style.transform = 'translate3d(0,0,0)';
-    setTimeout(function () { promote(f, frameUrl(f)); }, 230);
-    return true;
-  };
-  function dropPool() {
-    drag = null;
-    if (shell) Array.prototype.slice.call(shell.querySelectorAll('iframe')).forEach(function (f) { if (f !== frame) f.remove(); });
   }
 
   // 左右滑換站（clc-sso.js 在框裡呼叫）：不換頁。新站放在背後另一個框先載，舊框（霧化快照＋經文）一直蓋在上面，
@@ -347,11 +276,8 @@
   var swapping = null;
   window.lfShellSwap = function (href) {
     if (!shell || shell.hidden || swapping) return false;
-    var old = frame, nf = poolFrame(homeKey(href)), poll = 0;
-    if (nf) { // 背後已經在預載這一站（還沒好）：直接用它，好了就換
-      nf.style.transition = 'none'; nf.style.transform = ''; nf.style.visibility = ''; nf.style.pointerEvents = ''; showState(nf, true);
-      poll = setInterval(function () { if (isReady(nf)) reveal(); }, 100);
-    } else {
+    var old = frame, nf, poll = 0;
+    {
       nf = document.createElement('iframe');
       nf.title = old.title; nf.setAttribute('allow', old.getAttribute('allow') || '');
       nf.src = href; // 新框第一次載入不會多一筆瀏覽紀錄
@@ -375,6 +301,7 @@
   window.lfShellSwapReady = function (win) { if (swapping && swapping.frame.contentWindow === win) swapping.reveal(); };
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
   function openApp(href, replace) {
+    href = trackHref(href);
     buildShell();
     // 框直接滑進來（一進來就開框的不滑）；載完才拿掉骨架
     var slide = shell.hidden && !replace;
@@ -392,7 +319,6 @@
   function closeApp() {
     if (!shell) return;
     if (swapping) swapping.cancel();
-    dropPool();
     shell.classList.remove('lf-loading');
     shell.hidden = true; navFrame('about:blank'); document.documentElement.style.overflow = '';
     if (ab) ab.remove('home');
@@ -419,8 +345,6 @@
       if (shell.hidden) return openApp(app, true);
       // 滑過站之後按返回：回上一站（重新載入，骨架蓋著）
       var cur = ''; try { cur = frame.contentWindow.location.href; } catch (_) {}
-      var pf = poolFrame(homeKey(app));
-      if (cur && siteKey(cur) !== siteKey(app) && pf && pf.__loadAt) { drag = null; promote(pf); return; } // 背後留著上一站：直接換回去
       if (cur && siteKey(cur) !== siteKey(app)) { holds = 0; loaded = false; shell.classList.add('lf-loading'); presetBg(app); navFrame(app); }
     }
     else closeApp();
