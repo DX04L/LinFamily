@@ -52,7 +52,7 @@
       var n = 0;
       (function wait() {
         if (window.CLCAssist) return res();
-        if (++n > 25) return js(BASE + 'widgets/assist/assist-bubble.v1.js?v=16').then(res, res);
+        if (++n > 25) return js(BASE + 'widgets/assist/assist-bubble.v1.js?v=17').then(res, res);
         setTimeout(wait, 200);
       })();
     });
