@@ -53,13 +53,16 @@
     await subs().doc(id).set(data, { merge: true });
     setLocal({ id: id, key: key });
   }
-  async function enable() {
+  async function enable(auto) {
     if (!user()) return toast('請先登入');
     var s = state();
-    if (s === 'install') return toast('iPhone 要先「加入主畫面」，從主畫面圖示打開才能開啟通知');
-    if (s === 'unsupported') return toast('這個瀏覽器不支援通知');
+    // 開不起來時一律跳出說明視窗（不用一閃就不見的提示），使用者看完自己關
+    if (s === 'install' || s === 'unsupported' || s === 'denied') return openSettings();
     var p = await Notification.requestPermission(); // 要在點擊當下呼叫
-    if (p !== 'granted') return toast('沒有允許通知，可以到手機或瀏覽器設定裡打開');
+    if (p !== 'granted') { // 自動問的那次只跳一次說明（同一台裝置），之後要開去「我的帳號」的開關
+      var hk = o.store + 'push_hint'; try { if (auto && localStorage.getItem(hk)) return; localStorage.setItem(hk, '1'); } catch (_) {}
+      return openSettings();
+    }
     var key = await pubKey(); if (!key) return toast('管理員還沒設定推播金鑰');
     var reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
     if (sub && sub.options && sub.options.applicationServerKey && btoa(String.fromCharCode.apply(null, new Uint8Array(sub.options.applicationServerKey))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') !== key) { await sub.unsubscribe(); sub = null; }
@@ -77,7 +80,7 @@
   function arm() { // 預設開啟：還沒問過權限時，使用者第一次點畫面就跳出允許視窗（瀏覽器規定要手按）
     if (armed) return; armed = true;
     var go = function () { document.removeEventListener('pointerup', go, true); armed = false;
-      if (user() && !userOff() && state() === 'off' && Notification.permission === 'default') enable().catch(function () {}); };
+      if (user() && !userOff() && state() === 'off' && Notification.permission === 'default') enable(true).catch(function () {}); };
     document.addEventListener('pointerup', go, true);
   }
   async function sync() { // 開 App 時：已開啟就更新這台裝置的訂閱（金鑰換過會自動重訂）
@@ -155,7 +158,9 @@
     var s = state(), msg = {
       install: 'iPhone／iPad 要先用 Safari 按「分享 ⬆︎ → 加入主畫面」，再從主畫面的圖示打開，才能收到通知和圖示紅點。',
       unsupported: '這個瀏覽器不支援通知，請改用 Chrome、Safari 或 Edge。',
-      denied: '通知被封鎖了。請到手機「設定 → 通知」或瀏覽器的網站設定裡允許通知，再回來這裡。',
+      denied: '通知被關掉了，要到設定裡打開：<br>' + (ios ? '📱 iPhone／iPad：「設定 → 通知 → LinFamily」打開「允許通知」。'
+        : /Android/.test(navigator.userAgent) ? '📱 Android：按網址列左邊的鎖頭 🔒（或 App 資訊）→「權限」→「通知」→ 允許。'
+        : '💻 電腦：按網址列左邊的鎖頭 🔒 →「通知」改成「允許」，再重新整理。') + '<br>打開後回到這裡就好。',
       off: '開啟後，App 關著也能收到通知，圖示會顯示未讀數字。',
       on: '這台裝置已開啟通知。可以分別關掉不想收的項目：'
     }[s];
