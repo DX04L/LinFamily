@@ -10,7 +10,7 @@
     bar.innerHTML = '<span class="cce-label"></span><textarea rows="1" aria-label="編輯格子" spellcheck="false"></textarea><div class="cce-actions"><button type="button" data-action="undo" aria-label="復原" title="復原">↶</button><button type="button" data-action="redo" aria-label="重做" title="重做">↷</button><button type="button" data-action="done" class="cce-done">完成</button></div>';
     host.append(bar);
     const field = bar.querySelector('textarea'), label = bar.querySelector('.cce-label');
-    let session = null, history = [], index = 0, composing = false;
+    let session = null, history = [], index = 0, composing = false, closing = false;
     const read = () => ({value:field.value, start:field.selectionStart, end:field.selectionEnd});
     function size() {
       if (!session || session.inline) return;
@@ -38,17 +38,19 @@
       try { field.focus({preventScroll:true}); } catch (_) { field.focus(); }
     }
     function close(commit = true) {
-      if (!session) return;
+      if (!session || closing) return;
+      closing = true;
       const s = session;
       // Finish the native IME before taking the final text snapshot.
       if (!s.inline && document.activeElement === field) field.blur();
       const value = field.value;
       session = null; composing = false; history=[]; index=0;
       bar.hidden = true;
-      if (s.inline) s.onClose?.(commit);
-      else if (commit) s.onCommit?.(value);
-      else s.onCancel?.();
-      opts.onResize?.();
+      try {
+        if (s.inline) s.onClose?.(commit);
+        else if (commit) s.onCommit?.(value);
+        else s.onCancel?.();
+      } finally { closing = false; opts.onResize?.(); }
     }
     function open(config) {
       if (session) close();
