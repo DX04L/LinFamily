@@ -8,3 +8,6 @@
 .clc-cell-editor .cce-done{background:var(--cce-accent,#3d7a47);border-color:var(--cce-accent,#3d7a47);color:#fff;font-size:14px;font-weight:700}
 @media(max-width:360px){.clc-cell-editor .cce-label{max-width:20%;font-size:11px;padding-inline:0}.clc-cell-editor{gap:2px;padding:3px}}
 @media print{.clc-cell-editor{display:none!important}}
+
+/* Native sizing where supported. The JS fallback uses the same row limit. */
+@supports (field-sizing:content){.clc-cell-editor textarea{field-sizing:content;min-height:42px;max-height:calc(22px * var(--cce-max-rows,3) + 20px);}}
