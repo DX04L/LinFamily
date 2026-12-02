@@ -254,14 +254,15 @@
     } catch (_) {}
   }
   // ---------- DX／YA／SR 首頁：開換站軌道（2026-12-01 Henry 定案）----------
-  // 手機、能換站的人（clc_track_ok，clc-sso.js 記的）開這三站的首頁時，框裡開 DX 的 /sites/（三站並排、瀏覽器原生左右滑）。
+  // 2026-12-02：LF 當下已確認 Superuser 才進軌道，不依賴跨入口的 clc_track_ok（SR 連動登出後會清掉）。
+  // /sites/ 仍自行確認內層站台權限，才解鎖原生左右滑與預載。
   // LF 自己的滑動、LF overlay、PINKY-L 都在外面，不受影響。
   function homeKey(href) {
     try { var u = new URL(href, location.href); if (u.origin !== location.origin) return ''; var m = /^\/(?:(ya|sr)\/)?(?:index\.html)?$/.exec(u.pathname); return m ? (m[1] || 'dx') : ''; } catch (_) { return ''; }
   }
   function trackHref(href) {
     var k = homeKey(href); if (!k) return href;
-    try { if (!matchMedia('(pointer:coarse)').matches || localStorage.getItem('clc_track_ok') !== '1') return href; } catch (_) { return href; }
+    try { if (!matchMedia('(pointer:coarse)').matches || window.isSuperuser !== true) return href; } catch (_) { return href; }
     var u = new URL(href, location.href), t = new URL('/sites/', location.href);
     t.searchParams.set('site', k); t.searchParams.set('lfhome', u.searchParams.get('lfhome') || new URL('/lf/', location.href).href);
     return t.href;
