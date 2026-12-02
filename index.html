@@ -953,10 +953,11 @@
         destinationUrl = direct.href;
       }
       return shared?.resolveLink?.(app, destinationUrl, fallback, inside => {
+        // 選了「站內開啟」＝當成 LF 裡的一頁：不放外站的「連結／↗」黑條（layout=app），左下 🏠 回首頁。
         const legacy = tileHref({ ...app, embeddable:true });
-        if (legacy !== url) return { href:legacy, newTab:false };
+        if (legacy !== url) return { href:legacy.startsWith('open.html?') && !/[?&]layout=/.test(legacy) ? legacy + '&layout=app' : legacy, newTab:false };
         const target = new URL(inside, location.href);
-        return { href:'open.html?' + new URLSearchParams({u:target.href,n:app.name || ''}), newTab:false };
+        return { href:'open.html?' + new URLSearchParams({u:target.href,n:app.name || '',layout:'app'}), newTab:false };
       }) || fallback;
     }
     function bindLfLink(link, app) {
