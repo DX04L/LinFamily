@@ -524,6 +524,7 @@
     const finishAuthWait = auth && window.clcVerseWait?.();
     const isSuper = () => role === 'superuser';
     window.isSuperuser = false;
+    window.lfRoleState = auth ? 'pending' : 'denied';
     let entered = true; // 啟動時有權限就直接進首頁；休眠仍會設為 false
     let waitT = null;
     function goHome() { // 先顯示「沒有 App 圖示」的主畫面，等權限與個人桌面讀到再讓圖示出現
@@ -545,6 +546,7 @@
       role = r || ''; roleSettled = true;
       if (!role) { lastHome = null; try { localStorage.removeItem(LAST_HOME_KEY); } catch (_) {} } // 登出／沒權限：不留上次的主畫面
       window.isSuperuser = role === 'superuser';
+      window.lfRoleState = window.isSuperuser ? 'superuser' : 'denied';
       $('lfAuthIcon').textContent = role === 'superuser' ? '👑' : role ? '☰' : '🔐'; // 一般帳號用三條線選單
       $('lfLogoutBtn').textContent = isSuper() ? '🚪 登出管理員' : '🚪 登出帳號';
       $('lfAuthDot').hidden = true; // 不顯示已登入小黃點
@@ -561,9 +563,12 @@
       if (!role) setMenu(false);
       watchDesk();
       if (slots) { slots.render(); if (isSuper()) seedIfNeeded(); }
+      window.dispatchEvent(new CustomEvent('lf-role-settled'));
     }
     if (!auth) document.documentElement.classList.remove('lf-pending');
     if (auth) auth.onAuthStateChanged(u => {
+      window.lfRoleState = 'pending';
+      window.isSuperuser = false;
       authReady = true;
       if (roleUnsub) { roleUnsub(); roleUnsub = null; }
       user = u && u.email && u.emailVerified ? u : null;
@@ -1564,7 +1569,7 @@
   });
   </script>
   <script src="js/lf-pull-refresh.js?v=music-1" defer></script>
-  <script src="js/lf-music.js?v=20261202v54" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
+  <script src="js/lf-music.js?v=20261202v55" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
   <script src="js/lf-dump.js?v=20261201e" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
 </body>
 </html>

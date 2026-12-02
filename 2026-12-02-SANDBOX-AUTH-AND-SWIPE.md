@@ -22,3 +22,8 @@ flowchart TB
 當日背景：LF 切換一般家庭帳號再切回 Superuser 後，從原本 DX 圖示進入無法滑動；直接開指定 /sites/ 的診斷連結，在 DX 登入後可滑，但返回 LF 仍未登入。這不能證明 LF→DX 的 SSO 正常，且須驗證是否違反入口唯一登入來源。下一步記錄故障時 DX 皇冠及滑動狀態；尚未確定根因。
 
 本次只新增文件，沒有修改運作程式。既有 [README](README.md) 與 [DEV-GUIDE](DEV-GUIDE.md) 保留。
+
+
+## 2026-12-02｜三站生命週期管理
+
+LF 主頁明確公布 pending／superuser／denied；手機主站入口在 pending 時等待實際權限，拒絕未授權的舊主站恢復網址；確認 Superuser 後才開 /sites/。若 LF shell 直接載入 DX／YA／SR 首頁（例如返回或從背景恢復），只補進現有軌道，不重載 LF／音樂、不碰子頁或一般 App。返回導覽也走相同規則。配合 DX track.js 第 1–3 階段（預載、Header 選站、容器及權限檢查），詳見 [DX 主紀錄](https://github.com/CLC-Darren/clc-dx04/blob/main/docs/2026-12-02-sandbox-auth-and-swipe.md)。尚待手機 PWA 實機驗收。

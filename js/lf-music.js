@@ -232,7 +232,8 @@
     f.addEventListener('load', function () {
       var cur = 'x'; try { cur = f.contentWindow.location.href; } catch (_) {}
       if (f === frame && cur !== 'about:blank') { loaded = true; settle(); }
-      if (cur === 'about:blank') return;
+      if (cur === 'about:blank') { f.__trackPromoting = null; return; }
+      if (!homeKey(cur)) f.__trackPromoting = null;
       f.__loadAt = Date.now();
       if (f !== frame && !(swapping && swapping.frame === f)) showState(f, false); // 換站中背後的新框：先暫停影片
       rememberBg(f);
@@ -240,6 +241,7 @@
       // 點框裡的頁面（空白處也算）就收起音樂、Brain Dump、小助理鈕的選單；手機點空白處焦點不會跑進框，光靠 blur 收不到
       try { f.contentDocument.addEventListener('pointerdown', collapse, true); } catch (_) {}
       if (f !== frame) return; // 背後還在載的新框：換到前面時才更新網址
+      if (ensureTrack()) return;
       syncUrl();
       // 換到別的頁面時：正在播才留著播放器把手，沒在播就藏起來（回桌面會再出現）
       if (mp) mp.close();
@@ -260,13 +262,59 @@
   function homeKey(href) {
     try { var u = new URL(href, location.href); if (u.origin !== location.origin) return ''; var m = /^\/(?:(ya|sr)\/)?(?:index\.html)?$/.exec(u.pathname); return m ? (m[1] || 'dx') : ''; } catch (_) { return ''; }
   }
+  function trackKey(href) {
+    try {
+      var u = new URL(href, location.href);
+      if (u.origin === location.origin && /^\/sites\/?$/.test(u.pathname)) {
+        var k = u.searchParams.get('site');
+        return ['dx','ya','sr'].includes(k) ? k : 'dx';
+      }
+    } catch (_) {}
+    return '';
+  }
+  function mobileTrack() { try { return matchMedia('(pointer:coarse)').matches; } catch (_) { return false; } }
   function trackHref(href) {
-    var k = homeKey(href); if (!k) return href;
-    try { if (!matchMedia('(pointer:coarse)').matches || window.isSuperuser !== true) return href; } catch (_) { return href; }
-    var u = new URL(href, location.href), t = new URL('/sites/', location.href);
-    t.searchParams.set('site', k); t.searchParams.set('lfhome', u.searchParams.get('lfhome') || new URL('/lf/', location.href).href);
+    var k = homeKey(href) || trackKey(href); if (!k) return href;
+    if (!mobileTrack() || window.isSuperuser !== true || (window.lfRoleState && window.lfRoleState !== 'superuser')) return href;
+    var t = new URL('/sites/', location.href);
+    t.searchParams.set('site', k); t.searchParams.set('lfhome', new URL('/lf/', location.href).href);
     return t.href;
   }
+  // 回復或 iframe 直接導航到普通主站首頁時，已確認 LF Superuser 才補進軌道；不觸碰 App／子頁。
+  function ensureTrack() {
+    if (!shell || shell.hidden || swapping || !mobileTrack() || window.lfRoleState !== 'superuser') return false;
+    var href; try { href = frame.contentWindow.location.href; } catch (_) { return false; }
+    if (!homeKey(href)) return false;
+    var target = trackHref(href);
+    if (target === href || frame.__trackPromoting === href) return false;
+    frame.__trackPromoting = href;
+    holds = 0; loaded = false; shell.classList.add('lf-loading');
+    presetBg(target); navFrame(target);
+    history.replaceState(history.state, '', appUrl(target));
+    return true;
+  }
+  var pendingOpen = null;
+  function mainStation(href) { return !!(homeKey(href) || trackKey(href)); }
+  function resumeTrack() {
+    if (window.lfRoleState === 'pending') return;
+    if (pendingOpen) {
+      var request = pendingOpen; pendingOpen = null;
+      if (window.lfRoleState !== 'superuser') {
+        if (request.replace) closeApp(); // 冷啟動不能用舊網址替未授權帳號恢復主站
+        return;
+      }
+      openApp(request.href, request.replace);
+      return;
+    }
+    if (window.lfRoleState === 'denied' && shell && !shell.hidden) {
+      try { if (mainStation(frame.contentWindow.location.href)) closeApp(); } catch (_) {}
+      return;
+    }
+    ensureTrack();
+  }
+  window.addEventListener('lf-role-settled', resumeTrack);
+  window.addEventListener('pageshow', resumeTrack);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) resumeTrack(); });
   window.lfShellSyncUrl = function () { syncUrl(); }; // 軌道換站後更新 LF 網址（重新整理才會回到同一站）
   function showState(f, on) { // 通知框裡的頁面：被藏到背後／換到前面（背景影片暫停／繼續）
     try { f.contentWindow.__clcShellHidden = !on; f.contentWindow.dispatchEvent(new CustomEvent('clc-shell-visibility', { detail: { visible: on } })); } catch (_) {}
@@ -302,6 +350,11 @@
   window.lfShellSwapReady = function (win) { if (swapping && swapping.frame.contentWindow === win) swapping.reveal(); };
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
   function openApp(href, replace) {
+    if (mobileTrack() && mainStation(href)) {
+      if (window.lfRoleState === 'pending') { pendingOpen = { href: href, replace: replace }; return; }
+      if (window.lfRoleState === 'denied' && (replace || trackKey(href))) { closeApp(); return; }
+    }
+    pendingOpen = null;
     href = trackHref(href);
     buildShell();
     // 框直接滑進來（一進來就開框的不滑）；載完才拿掉骨架
@@ -318,7 +371,12 @@
     });
   }
   function closeApp() {
-    if (!shell) return;
+    pendingOpen = null;
+    if (!shell) {
+      var pendingUrl = new URL(location.href);
+      if (pendingUrl.searchParams.has('app')) { pendingUrl.searchParams.delete('app'); history.replaceState(null, '', pendingUrl.href); }
+      return;
+    }
     if (swapping) swapping.cancel();
     shell.classList.remove('lf-loading');
     shell.hidden = true; navFrame('about:blank'); document.documentElement.style.overflow = '';
@@ -344,11 +402,13 @@
   addEventListener('popstate', function (e) {
     if (e.state && e.state.lfShell) {
       var app = new URLSearchParams(location.search).get('app');
-      if (!app || !shell) return;
-      if (shell.hidden) return openApp(app, true);
+      if (!app) return;
+      if (!shell || shell.hidden || (mobileTrack() && mainStation(app) && window.lfRoleState === 'pending')) return openApp(app, true);
+      if (mobileTrack() && mainStation(app) && window.lfRoleState === 'denied') return closeApp();
+      app = trackHref(app);
       // 滑過站之後按返回：回上一站（重新載入，骨架蓋著）
       var cur = ''; try { cur = frame.contentWindow.location.href; } catch (_) {}
-      if (cur && siteKey(cur) !== siteKey(app)) { holds = 0; loaded = false; shell.classList.add('lf-loading'); presetBg(app); navFrame(app); }
+      if (cur && (siteKey(cur) !== siteKey(app) || (trackKey(app) && trackKey(cur) !== trackKey(app)))) { holds = 0; loaded = false; shell.classList.add('lf-loading'); presetBg(app); navFrame(app); }
     }
     else closeApp();
   });
