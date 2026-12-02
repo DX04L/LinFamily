@@ -24,18 +24,20 @@ with sync_playwright() as pw:
             page.evaluate("window.commits=[];window.ui=CLCCellEditor.mount(document.querySelector('#host'),{maxRows:3});ui.open({label:'2月18日／敬拜',value:'甲',onPreview:v=>document.querySelector('#table').textContent=v,onCommit:v=>commits.push(v)});")
             t=page.locator('textarea')
             h1=t.bounding_box()['height']
-            assert t.bounding_box()['width']>70
+            assert t.bounding_box()['width']>width-85
+            assert page.locator('.clc-cell-editor').bounding_box()['height']<=34
+            assert page.locator('[data-action=undo],[data-action=redo],.cce-label').count()==0
             t.fill('甲\n乙')
             assert t.bounding_box()['height']>h1
             t.fill('\n'.join(['甲乙丙丁']*10))
-            assert t.bounding_box()['height']<=87
+            assert t.bounding_box()['height']<=67
             assert t.evaluate('(e)=>e.scrollHeight>e.clientHeight')
             assert page.locator('#table').bounding_box()['y']>=page.locator('.clc-cell-editor').bounding_box()['y']+page.locator('.clc-cell-editor').bounding_box()['height']
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-            page.locator('[data-action=undo]').tap()
+            t.press('Control+z')
             assert t.input_value()=='甲\n乙'
             assert page.evaluate('document.activeElement===ui.field')
-            page.locator('[data-action=redo]').tap()
+            t.press('Control+Shift+z')
             assert len(t.input_value().splitlines())==10
             page.locator('[data-action=done]').tap()
             assert page.evaluate('commits.length')==1

@@ -7,10 +7,10 @@
     const maxRows = Math.max(1, Math.min(10, Number(opts.maxRows) || 3));
     const bar = document.createElement('div');
     bar.className = 'clc-cell-editor'; bar.hidden = true;
-    bar.innerHTML = '<span class="cce-label"></span><textarea rows="1" aria-label="編輯格子" spellcheck="false"></textarea><div class="cce-actions"><button type="button" data-action="undo" aria-label="復原" title="復原">↶</button><button type="button" data-action="redo" aria-label="重做" title="重做">↷</button><button type="button" data-action="done" class="cce-done">完成</button></div>';
+    bar.innerHTML = '<textarea rows="1" aria-label="編輯格子" spellcheck="false"></textarea><button type="button" data-action="done" class="cce-done" aria-label="完成" title="完成"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>';
     bar.style.setProperty('--cce-max-rows', String(maxRows));
     host.append(bar);
-    const field = bar.querySelector('textarea'), label = bar.querySelector('.cce-label');
+    const field = bar.querySelector('textarea');
     let session = null, history = [], index = 0, composing = false, closing = false;
     const nativeGrow = typeof CSS !== 'undefined' && CSS.supports('field-sizing','content');
     const read = () => ({value:field.value, start:field.selectionStart, end:field.selectionEnd});
@@ -19,7 +19,7 @@
       if (nativeGrow) { opts.onResize?.(); return; }
       const scroll = field.scrollTop;
       const atEnd = field.selectionEnd === field.value.length;
-      const cs = getComputedStyle(field), line = parseFloat(cs.lineHeight) || 22;
+      const cs = getComputedStyle(field), line = parseFloat(cs.lineHeight) || 20;
       const extra = ['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((n,k)=>n+(parseFloat(cs[k])||0),0);
       field.style.height = '0px';
       field.style.height = Math.ceil(Math.max(line+extra, Math.min(field.scrollHeight + (parseFloat(cs.borderTopWidth)||0) + (parseFloat(cs.borderBottomWidth)||0), line*maxRows+extra)))+'px';
@@ -61,8 +61,8 @@
     function open(config) {
       if (session) close();
       session = config; composing=false; bar.hidden=false;
-      label.textContent = config.label || '編輯'; label.title=label.textContent;
-      field.setAttribute('aria-label', label.textContent+'：編輯內容');
+      bar.classList.toggle('is-inline', !!config.inline);
+      field.setAttribute('aria-label', (config.label || '編輯格子')+'：編輯內容');
       field.hidden = !!config.inline;
       if (!config.inline) {
         field.value = String(config.value ?? '');
