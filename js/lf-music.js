@@ -326,6 +326,8 @@
     var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
     history.replaceState(null, '', u.href);
   }
+  // 休眠由 LF Sandbox 外層統一發出：關閉子站框，讓 LF Welcome 顯示；音樂留在外層。
+  window.addEventListener('clc-entry-sleep', closeApp);
   function allowed(url) {
     return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(url.pathname);
   }
