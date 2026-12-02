@@ -8,16 +8,22 @@
     const bar = document.createElement('div');
     bar.className = 'clc-cell-editor'; bar.hidden = true;
     bar.innerHTML = '<span class="cce-label"></span><textarea rows="1" aria-label="編輯格子" spellcheck="false"></textarea><div class="cce-actions"><button type="button" data-action="undo" aria-label="復原" title="復原">↶</button><button type="button" data-action="redo" aria-label="重做" title="重做">↷</button><button type="button" data-action="done" class="cce-done">完成</button></div>';
+    bar.style.setProperty('--cce-max-rows', String(maxRows));
     host.append(bar);
     const field = bar.querySelector('textarea'), label = bar.querySelector('.cce-label');
     let session = null, history = [], index = 0, composing = false, closing = false;
+    const nativeGrow = typeof CSS !== 'undefined' && CSS.supports('field-sizing','content');
     const read = () => ({value:field.value, start:field.selectionStart, end:field.selectionEnd});
     function size() {
       if (!session || session.inline) return;
+      if (nativeGrow) { opts.onResize?.(); return; }
+      const scroll = field.scrollTop;
+      const atEnd = field.selectionEnd === field.value.length;
       const cs = getComputedStyle(field), line = parseFloat(cs.lineHeight) || 22;
       const extra = ['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((n,k)=>n+(parseFloat(cs[k])||0),0);
       field.style.height = '0px';
       field.style.height = Math.ceil(Math.max(line+extra, Math.min(field.scrollHeight + (parseFloat(cs.borderTopWidth)||0) + (parseFloat(cs.borderBottomWidth)||0), line*maxRows+extra)))+'px';
+      field.scrollTop = atEnd ? field.scrollHeight : scroll;
       opts.onResize?.();
     }
     function preview() { if (session && !session.inline) session.onPreview?.(field.value); size(); }
@@ -56,6 +62,7 @@
       if (session) close();
       session = config; composing=false; bar.hidden=false;
       label.textContent = config.label || '編輯'; label.title=label.textContent;
+      field.setAttribute('aria-label', label.textContent+'：編輯內容');
       field.hidden = !!config.inline;
       if (!config.inline) {
         field.value = String(config.value ?? '');
