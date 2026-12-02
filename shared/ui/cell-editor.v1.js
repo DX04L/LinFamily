@@ -71,13 +71,14 @@
       } else opts.onResize?.();
     }
     function action(name) {
-      if (!session || composing) return;
+      if (!session) return;
       if (name === 'done') { close(); return; }
+      if (composing) return;
       if (session.inline) { session.onAction?.(name); return; }
       const next = index + (name === 'undo' ? -1 : 1);
       if (next < 0 || next >= history.length) {
         const boundary=session.onBoundary;
-        if (boundary) { close(); boundary(name); }
+        if (boundary && (name === 'undo' || history.length === 1)) { close(); boundary(name); }
         return;
       }
       index=next;
