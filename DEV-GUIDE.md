@@ -44,6 +44,7 @@
   - 外部網站可內嵌：在 `open.html` 框內開，標題列的「連結」選單分享原始入口網址，↗ 直接開啟。
   - 外部網站不可內嵌（Google 等）：直接開，接受那一列。
 - 空白處按右鍵／手機長按：自訂選單「Copy link」「Open in new window」，外觀照 DX 的 Header 選單；Copy link 後面顯示網址，選單寬度固定，網址太長時跑馬灯流過去；複製的是各站**原本的網址**（DX 底下的 `/ya/`、`/sr/` 換回 YA、SR 自己的網域，LinFamily 主站維持 `clc-dx04.pages.dev/lf/`，自家子頁使用 `linfamily.pages.dev`）（LF 的 `js/lf-menu.js`，DX、YA、SR 的 `header.js`）；新分頁盡量用預設瀏覽器開（Android 用 `intent://`、LINE 加 `openExternalBrowser=1`）。
+- **原生網址解析（2026-12-02）**：四站應使用 LF [shared/navigation/share-url.v1.js 契約](shared/navigation/README.md)，沿用既有 Header/選單。Copy link 與另開共用同一結果；平台外殼變更須通過 LF/DX 的 share URL 回歸測試。不得以網址分享修改 SSO/Vault、滑動、iframe 安全限制或個別 App 業務邏輯；實機未驗收不得標記穩定。
 - **回首頁鈕**：所有 App 統一使用 DX04 的 `lf-back.js`，貼邊時露出半個房子。新 App、外部站與 iframe 的接法請見 [README 的共用 Home 按鈕說明](README.md#新增-app-的共用-home-按鈕)。
 
 ## 5. 外觀
