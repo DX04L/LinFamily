@@ -1,0 +1,10 @@
+/* CLC Cell Editor v1. In normal flow; never docks to keyboard. */
+.clc-cell-editor{display:flex;align-items:flex-start;gap:4px;padding:4px;border:1px solid var(--cce-border,#c5dec8);border-radius:9px;background:var(--cce-bg,#f0f6ef);box-sizing:border-box;min-width:0}
+.clc-cell-editor[hidden],.clc-cell-editor textarea[hidden]{display:none!important}
+.clc-cell-editor .cce-label{flex:0 1 auto;max-width:25%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:flex-start;padding:9px 3px;color:var(--cce-ink,#2c5e34);font-size:12px;font-weight:700;line-height:22px}
+.clc-cell-editor textarea{display:block;flex:1 1 0;min-width:0;width:0;box-sizing:border-box;resize:none;overflow-y:auto;overflow-x:hidden;line-height:22px;font:inherit;font-size:16px;line-height:22px;padding:9px 5px;border:1px solid var(--cce-accent,#3d7a47);border-radius:6px;background:var(--cce-field,#fff);color:var(--cce-text,#1e3323);white-space:pre-wrap;overflow-wrap:anywhere;outline-offset:1px;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.clc-cell-editor .cce-actions{display:flex;flex:none;gap:2px;align-items:flex-start;margin-left:auto}
+.clc-cell-editor button{box-sizing:border-box;min-width:44px;height:44px;padding:0 4px;border:1px solid var(--cce-border,#c5dec8);border-radius:7px;background:var(--cce-field,#fff);color:var(--cce-ink,#2c5e34);font:inherit;font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation}
+.clc-cell-editor .cce-done{background:var(--cce-accent,#3d7a47);border-color:var(--cce-accent,#3d7a47);color:#fff;font-size:14px;font-weight:700}
+@media(max-width:360px){.clc-cell-editor .cce-label{max-width:20%;font-size:11px;padding-inline:0}.clc-cell-editor{gap:2px;padding:3px}}
+@media print{.clc-cell-editor{display:none!important}}
