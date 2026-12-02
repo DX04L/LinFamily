@@ -33,9 +33,8 @@
   let u = ''; try { const x = new URL(p.get('u') || ''); if (/^https?:$/.test(x.protocol)) u = x.href; } catch (_) {}
   if (!u) location.replace('./');
   else {
-    // LF 子 App 有自己的上方列；Henry 自己的站（94s 短網址、Bible Study 等）也不放「連結／↗」黑條，照自家站的樣子開，靠左下 🏠 回首頁。
-    const OWN_SITE = /^(?:(?:dx04l|clc-darren)\.github\.io|(?:94s|biblestudy[\w-]*|bibleoverview[\w-]*|hannah[\w-]*|linfamily|clc-[\w-]+)\.pages\.dev)$/i;
-    if ((p.get('layout') === 'app' && new URL(u).origin === location.origin) || OWN_SITE.test(new URL(u).hostname)) {
+    // layout=app：LF 子 App，或 App 設定選了「站內開啟」的網站 → 不放「連結／↗」黑條，左下 🏠 回首頁。
+    if (p.get('layout') === 'app') {
       document.querySelector('header').hidden = true;
     }
     document.getElementById('t').textContent = document.title = (p.get('n') || new URL(u).hostname).slice(0, 30);
