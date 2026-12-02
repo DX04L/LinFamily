@@ -77,10 +77,25 @@
     inner.append(b); v.classList.add('is-run');
     inner.style.animationDuration = Math.max(6, text.length * 0.22) + 's';
   }
+  // Load the LF-owned versioned resolver without delaying page startup or offline use.
+  if (!window.CLCShareURL && !document.querySelector('script[data-clc-share-resolver]')) {
+    const script = document.createElement('script');
+    script.src = 'https://linfamily.pages.dev/shared/navigation/share-url.v1.js';
+    script.async = true;
+    script.dataset.clcShareResolver = '1';
+    document.head.appendChild(script);
+  }
   const lfOrigin = 'https://linfamily.pages.dev';
   const dxOrigin = 'https://clc-dx04.pages.dev';
   function shareUrl() {
-    const url = new URL(document.body.dataset.lfShareUrl || location.href);
+    const raw = document.body.dataset.lfShareUrl || window.CLC_SHARE_URL || location.href;
+    if (window.CLCShareURL) return window.CLCShareURL.resolve(raw, location.href);
+    // Offline/early load: retain old direct-page behavior; never copy a known wrapper URL.
+    const url = new URL(raw, location.href);
+    if ((url.origin === dxOrigin || url.origin === lfOrigin) &&
+        ((/^\/(?:lf\/?)?(?:index(?:\.html)?)?$/.test(url.pathname) && url.searchParams.has('app')) ||
+         /^\/(?:lf\/)?open(?:\.html)?\/?$/.test(url.pathname) ||
+         (url.origin === dxOrigin && /^\/sites(?:\/index(?:\.html)?)?\/?$/.test(url.pathname)))) return null;
     const viaDx = url.origin === dxOrigin && /^\/lf(?:\/|$)/.test(url.pathname);
     if (!viaDx && url.origin !== lfOrigin) return url.href;
 
@@ -99,6 +114,7 @@
   function show(x, y) {
     close();
     const url = shareUrl();
+    if (!url) { toast('Link unavailable — try again'); return; }
     menu = document.createElement('div');
     menu.className = 'lf-ctx'; menu.setAttribute('role', 'menu');
     menu.innerHTML = '<button type="button" role="menuitem" data-m="copy" class="lf-ctx-copy"><span>Copy link</span><span class="lf-ctx-url"></span></button><button type="button" role="menuitem" data-m="open">Open in new window</button>';
