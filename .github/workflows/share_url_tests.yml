@@ -1,0 +1,36 @@
+name: Share URL regression
+on:
+  push:
+    paths:
+      - 'shared/navigation/**'
+      - 'tests/navigation/**'
+      - 'js/**'
+      - 'QT/index.html'
+      - 'index.html'
+      - 'open.html'
+      - 'sw.js'
+      - 'offline-navigation.v1.js'
+      - '.github/workflows/share_url_tests.yml'
+  pull_request:
+    paths:
+      - 'shared/navigation/**'
+      - 'tests/navigation/**'
+      - 'js/**'
+      - 'QT/index.html'
+      - 'index.html'
+      - 'open.html'
+      - 'sw.js'
+      - 'offline-navigation.v1.js'
+      - '.github/workflows/share_url_tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/navigation/share-url.test.cjs
