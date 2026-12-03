@@ -322,6 +322,10 @@
       familyDesk.put(id, widget, widgetSize);
     }
 
+    const quickDrop = h('<div role="button" tabindex="0" aria-label="Quick Drop" class="lf-family-widget lf-family-quick-drop dk-handle"><img alt="" src="assets/family-quick-drop-v1.svg" draggable="false"></div>');
+    activateTile(quickDrop, () => openFeature('quick-drop'));
+    familyDesk.put('quick-drop', quickDrop, widgetSize);
+
     function familyLayout(layout) {
       if (!layout) return layout;
       const updated = { ...layout };
@@ -393,6 +397,7 @@
       startedOutsideAlbum = false;
     });
     function openFeature(id) {
+      if (id === 'quick-drop') { if (me) window.lfQuickDrop?.open(me); return; }
       if (!me || feature.open) return;
       setOptions(false);
       const photo = id === 'photo';
@@ -1477,6 +1482,7 @@
         $('lfcClearAll').hidden = !isSuper();
         if (was !== (me && me.uid)) {
           if (feature.open) feature.close();
+          window.lfQuickDrop?.close();
           setOptions(false);
           members = {};
           msgs = []; older = []; noMore = false;
@@ -1504,6 +1510,7 @@
         visible = on; dot(); document.body.classList.toggle('lf-tab-family', on);
         if (!on) {
           if (feature.open) feature.close();
+          window.lfQuickDrop?.close();
           familyDesk.closeMenu();
           setOptions(false);
           closeStickers();
