@@ -171,7 +171,7 @@
   }
 
   // ---------- 過關／鼓勵小動畫（Pinky 與 Blues 輪流跳出） ----------
-  const STK = '../../../assets/chat-stickers/';
+  const STK = '../../assets/chat-stickers/';
   const CHEERS = ['Good job!', 'Excellent!', '太棒了！', '好厲害！', 'Great!', '連對 5 題！'];
   const ENCOURAGE = ['😎 再加油哦！', '😎 努力哦！', '😎 繼續挑戰！', '😎 越來越強了！', '😎 你可以的！', '😎 差一點點！'];
 
