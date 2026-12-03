@@ -11,6 +11,7 @@
 - 新站程式一律用**相對路徑**（`images/a.png`），不要用 `/images/a.png`，才能掛在任何路徑底下。
 
 ## 2. 登入（單一登入，DX04 的 `clc-sso.js`）
+- **2026-12-03 平台決策**：LF、DX、YA、SR 與後續自家站台的 Google 互動式登入一律使用 Firebase Authentication SDK 的 Google popup，不使用 Google One Tap／GIS／FedCM 小卡。LF 原本已是此流程，無需重寫。保留 OAuth 2.0、Firebase Token、OAuth Client ID、入口保管箱與既有 SSO／角色權限。遇到 origin_mismatch 先檢查 OAuth 授權來源與 Firebase Authorized domains，不放寬權限。共用正本：[DX 登入架構](https://github.com/CLC-Darren/clc-dx04/blob/main/docs/login-architecture.md)。
 - **登入只往下帶**：LF 登入 → DX、YA、SR 全部自動登入；DX 登入 → YA、SR；YA、SR 只登入自己。
 - **登出：任一站登出，全部登出。**
 - 層級表在 `clc-sso.js` 的 `PARENT`（例：`xx: 'lf'`）；有下層的站要在 `API_KEYS` 放它的 Firebase apiKey（公開值）。
