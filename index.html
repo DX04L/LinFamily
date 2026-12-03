@@ -707,6 +707,7 @@
     const CACHE_KEY = 'linfamily_apps_v2';
     const HANNAH = { id: 'hannah', name: "Hannah's Studio", url: 'HannahProjects/', icon: 'HannahProjects/apple-touch-icon.png', pos: 0 };
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/apple-touch-icon.png' };
+    const HANNAH_MATH = { id: 'hannah-math', name: 'Math', url: 'learn-hannah/math/', icon: 'learn-hannah/math/icon.svg', open: true };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
     let apps = [HANNAH, Object.assign({}, DX04, { pos: 1 }), { ...HANNAH_BANK, pos: 2 }], needsSeed = false, seeding = false, seededList = ['hannah', 'dx04', 'hannah-bank'];
@@ -1094,6 +1095,14 @@
       if (!seeded.has(HANNAH_BANK.id)) {
         seeded.add(HANNAH_BANK.id);
         items = withHannahBank(items);
+        changed = true;
+      }
+      // Math: cabinet seed only; preserve existing IDs, positions and user choices.
+      if (!seeded.has(HANNAH_MATH.id)) {
+        seeded.add(HANNAH_MATH.id);
+        if (!items.some(a => a.id === HANNAH_MATH.id || /(?:^|\/)learn-hannah\/math\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
+          items = withHannahBank(items, HANNAH_MATH);
+        }
         changed = true;
       }
       return { items, seed: changed || !Array.isArray(d.seeded) || d.seeded.length !== seeded.size, seeded: Array.from(seeded) };
