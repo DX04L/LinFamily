@@ -60,3 +60,7 @@
 - 第一版僅限 L1，沿用既有登入與 Popup，不新增 iframe；支援跨裝置上傳、下載、刪除，預定使用 R2 Lifecycle Rules 自動清理滿 7 天的檔案。單檔上限沿用先前建議 2 GB，實作時驗證大型檔案直傳及權限、並行容量控制。
 - 開發優先重用既有元件，採最小 GitHub Actions／Playwright 回歸測試；正常運作不呼叫 AI API。
 - 狀態：規格已決定，尚未建立 Bucket、實作或部署；5 GB 為規劃保留量，非已驗證的實際剩餘容量。
+
+## Quick Drop 共用服務（LF + DX）
+
+已決定由 LF Family 與 DX Home 共用，不另建 Repo。前端正本為 DX `shared/widgets/quick-drop/`，兩站共用同一個私有 R2 Bucket 與 5 GB 總容量（非每站 5 GB），單檔 2 GB、保存 7 天；另預留 5 GB 給未來開發。DX 限 Superuser，LF 沿用原角色，Viewer 唯讀；YA/SR 不開放。開發分支已有前端串接，後端跨站驗證、部署與回歸測試尚未完成，不得視為已上線。[共用契約](https://github.com/CLC-Darren/clc-dx04/blob/feature/quick-drop/shared/widgets/quick-drop/README.md)。
