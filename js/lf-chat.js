@@ -324,6 +324,7 @@
 
     const quickDrop = h('<div role="button" tabindex="0" aria-label="Quick Drop" class="lf-family-widget lf-family-quick-drop dk-handle"><img alt="" src="https://clc-dx04.pages.dev/shared/widgets/quick-drop/icon.v1.svg" draggable="false"></div>');
     activateTile(quickDrop, () => openFeature('quick-drop'));
+    window.CLCQuickDrop?.bindTile(quickDrop,{site:'lf',getUser:()=>me});
     familyDesk.put('quick-drop', quickDrop, widgetSize);
 
     function familyLayout(layout) {
