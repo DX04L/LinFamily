@@ -1,7 +1,7 @@
 /* 三年級國語｜learn-hannah/chinese/3gd */
 @font-face { font-family: "CLC Arial"; src: local("Arial"), local("ArialMT"); font-weight: 100 549; }
 @font-face { font-family: "CLC Arial"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 550 1000; }
-@font-face { font-family: "Bpmf"; src: url("../../../../fonts/BpmfGenSenRounded-R.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Bpmf"; src: url("../../../fonts/BpmfGenSenRounded-R.ttf") format("truetype"); font-display: swap; }
 
 :root {
   --ui: "CLC Arial", Arial, "Microsoft JhengHei", "PingFang TC", sans-serif;
