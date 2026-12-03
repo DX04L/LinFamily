@@ -1,0 +1,1539 @@
+/**
+ * 三年級數學｜五、角（自適應難度 + AI 錯因診斷 + 3 顆無敵星愛心守護）
+ * 核心規則：
+ * 1. 循序漸進自適應難度（diffScore 0..50）：
+ *    - 答對：難度分數 +1（逐步從基礎概念 → 比較辨識 → 圖形應用 → 繪圖與密室挑戰）
+ *    - 答錯：難度分數自動下降（退回較簡單的題型重新鞏固，不會卡死在太難的題目）
+ * 2. 兩次提示＋無敵星愛心守護機制：
+ *    - 第 1 次答錯：跳出「💡 提示 1（還有 1 次機會）」，不扣連勝，可繼續作答。
+ *    - 第 2 次答錯：跳出「💡 提示 2（最後 1 次機會）」＋ AI 針對本次錯誤選項／畫法的具體診斷！
+ *    - 第 3 次仍答錯：顯示正確答案與 AI 深度解析；同時判定「連勝即將歸零」！
+ *      若身上還有「無敵星愛心（最多 3 顆）」，會跳出確認視窗詢問「要不要使用 1 顆無敵星愛心保住連勝？」
+ *      選擇使用：扣除 1 顆愛心，保住目前連勝數（但難度仍會微幅調降 2 格讓孩子穩住腳步）；
+ *      選擇不使用或無愛心：連勝歸零、難度退回基礎重新衝刺！
+ * 3. AI 弱點追蹤與針對性教學：
+ *    - 自動記錄每個知識點（概念、大小比較、時鐘與排序、直角判斷、圖形特徵、畫角畫圖、密室綜合）的錯誤次數與具體迷思（例如「誤以為邊越長角越大」、「大小於符號看反」、「把銳角/鈍角算進直角」等）。
+ *    - 孩子常錯哪一類，AI 老師就會自動提高該弱點題型的出現頻率，並給予客製化教學提示！
+ * 4. 每練習滿 5 題（不論對錯）必觸發 Pinky / Blues 鼓勵動畫；連續答對 50 題即過關！
+ */
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const app = $('#app');
+  const APP_VER = '20261203v2';
+  const GOAL = 50;
+  const MAX_HEARTS = 3;
+  const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  // ---------- 小工具 ----------
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pick = a => a[Math.random() * a.length | 0];
+  const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+  function toast(msg) {
+    document.querySelectorAll('.toast').forEach(t => t.remove());
+    const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+  }
+  const dlg = $('#dlg'), dlgBody = $('#dlgBody');
+  function openDialog(html, bind) { dlgBody.innerHTML = html; bind && bind(dlgBody); dlg.showModal(); }
+
+  // ---------- 朗讀 ----------
+  const TTS_API = (/^\/lf(\/|$)/.test(location.pathname) ? '/lf' : '') + '/api/tts';
+  const TTS = (() => {
+    const ss = window.speechSynthesis;
+    let voice = null, keep = null, audio = null, token = 0;
+    const find = () => { if (!ss) return null; const v = ss.getVoices(); return v.find(x => /zh[-_]TW/i.test(x.lang)) || v.find(x => /zh[-_](HK|Hant)/i.test(x.lang)) || v.find(x => /^(zh|cmn)/i.test(x.lang)) || null; };
+    const ready = new Promise(res => {
+      voice = find(); if (voice || !ss) return res();
+      const t = setTimeout(res, 1500);
+      ss.addEventListener('voiceschanged', () => { voice = find(); if (voice) { clearTimeout(t); res(); } });
+    });
+    function stop() { token++; if (ss) ss.cancel(); if (audio) { audio.pause(); audio = null; } }
+    function online(text, rate, onend, my) {
+      const parts = text.match(/[^。！？]{1,140}[。！？]?/g) || [text];
+      let i = 0;
+      const next = () => {
+        if (my !== token) return;
+        if (i >= parts.length) return onend && onend();
+        audio = new Audio(`${TTS_API}?q=${encodeURIComponent(parts[i++])}${rate < .7 ? '&slow=1' : ''}`);
+        audio.onended = next;
+        audio.onerror = () => {};
+        audio.play().catch(() => {});
+      };
+      next();
+    }
+    async function say(text, opt) {
+      opt = opt || {}; stop(); const my = token;
+      await ready; if (my !== token) return;
+      if (!voice) return online(text, opt.rate || .88, opt.onend, my);
+      setTimeout(() => {
+        if (my !== token) return;
+        const u = new SpeechSynthesisUtterance(text); keep = u;
+        u.voice = voice; u.lang = voice.lang; u.rate = opt.rate || .88;
+        let started = false; u.onstart = () => { started = true; };
+        u.onend = () => { if (my === token && opt.onend) opt.onend(); };
+        u.onerror = e => { if (my !== token || e.error === 'interrupted' || e.error === 'canceled') return; online(text, opt.rate || .88, opt.onend, my); };
+        ss.speak(u);
+        if (ss.paused) ss.resume();
+        setTimeout(() => { if (my === token && !started && !ss.speaking) { ss.cancel(); online(text, opt.rate || .88, opt.onend, my); } }, 1800);
+      }, 60);
+    }
+    return { say, stop };
+  })();
+
+  // ---------- 頁首 ----------
+  function setTheme(m) {
+    const H = document.documentElement;
+    H.classList.toggle('dark', m === 'dark'); H.classList.toggle('paper', m === 'paper');
+    try { localStorage.setItem('linfamily_theme', m === 'dark' ? 'dark' : 'light'); localStorage.setItem('linfamily_learn_paper', m === 'paper' ? '1' : '0'); } catch (e) {}
+  }
+  const curTheme = () => document.documentElement.classList.contains('dark') ? 'dark' : document.documentElement.classList.contains('paper') ? 'paper' : 'light';
+  $('#themeBtn').onclick = () => {
+    const opts = [['light', '☀️ 淺色'], ['dark', '🌙 深色'], ['paper', '📜 護眼（紙張色）']];
+    openDialog(`<h3 style="margin-top:0">畫面顏色</h3><div class="opts">${opts.map(([k, t]) => `<button class="opt ${curTheme() === k ? 'sel' : ''}" data-m="${k}">${t}</button>`).join('')}</div>
+      <div class="row end" style="margin-top:14px"><button class="btn ghost" id="cx">關閉</button></div>`, root => {
+      root.querySelector('#cx').onclick = () => dlg.close();
+      root.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { setTheme(b.dataset.m); dlg.close(); });
+    });
+  };
+  const zyBtn = $('#zyBtn');
+  const syncZy = () => zyBtn.setAttribute('aria-pressed', String(!document.documentElement.classList.contains('nozy')));
+  zyBtn.onclick = () => {
+    const off = document.documentElement.classList.toggle('nozy');
+    try { localStorage.setItem('linfamily_learn_zy', off ? 'off' : 'on'); } catch (e) {}
+    syncZy();
+  };
+  syncZy();
+  $('#backBtn').onclick = () => { location.hash = '#/'; };
+  function head(title, back) { $('#title').textContent = title; document.title = title + '｜三年級數學'; $('#backBtn').hidden = !back; }
+  $('#setBtn').onclick = () => settingsDialog();
+
+  // ---------- 進度與 AI 學習診斷狀態 ----------
+  const SKILL_NAMES = {
+    'parts': '角的部位（頂點、邊、角）',
+    'has-angle': '分辨直線角與曲線圖形',
+    'classify': '直角、銳角、鈍角分類',
+    'compare': '角的大小比較（不受邊長影響）',
+    'order': '時鐘夾角與角度排序（＜ / ＞）',
+    'count-right': '圖形中直角的辨識與計數',
+    'quad': '正方形與長方形特徵',
+    'draw-angle': '方格紙畫直角、銳角、鈍角',
+    'draw-rect': '方格紙畫指定長寬長方形',
+    'escape': '實境密室綜合分類密碼'
+  };
+
+  function getProg() {
+    return store.get(STORE_KEY, null) || {
+      streak: 0,           // 連續答對題數（目標 50 題過關）
+      diffScore: 0,        // 動態難度分數（0..50，答對變難、答錯變簡單）
+      hearts: MAX_HEARTS,  // 無敵星愛心數量（起始 3 顆，可抵免 3 次連勝歸零）
+      bestStreak: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      blockAttempts: 0,    // 本輪 5 題小循環作答次數
+      blockCorrect: 0,     // 本輪 5 題小循環答對次數
+      cleared: false,
+      lastQKey: '',
+      weakStats: {},       // { skillId: { wrong: 0, streakWrong: 0, lastMisconception: '' } }
+      misconceptionLog: [] // 記錄最近錯誤原因供 AI 分析
+    };
+  }
+  function saveProg(p) { store.set(STORE_KEY, p); }
+
+  // 難度分級依據 diffScore（答對往上升、答錯往下降）
+  function tierOf(diffScore) {
+    if (diffScore < 8) return { lv: 1, name: 'Lv.1 基礎概念', desc: '認識角、頂點、邊與基本角分類' };
+    if (diffScore < 18) return { lv: 2, name: 'Lv.2 比較與排序', desc: '角的大小比較、時鐘夾角、青蛙微笑角' };
+    if (diffScore < 30) return { lv: 3, name: 'Lv.3 圖形與應用', desc: '直角三角板檢驗、正方形與長方形特徵' };
+    return { lv: 4, name: 'Lv.4 繪圖與實境挑戰', desc: '動手畫角、畫長方形、密室逃脫綜合密碼' };
+  }
+
+  // AI 弱點診斷引擎：分析哪個單元最常錯、為什麼一直錯，並生成個人化教學建議
+  function analyzeWeakness(p) {
+    const entries = Object.entries(p.weakStats || {}).filter(([, v]) => v.wrong > 0);
+    if (!entries.length) return null;
+    entries.sort((a, b) => (b[1].streakWrong * 3 + b[1].wrong) - (a[1].streakWrong * 3 + a[1].wrong));
+    const [topSkill, stat] = entries[0];
+    return {
+      skillId: topSkill,
+      skillName: SKILL_NAMES[topSkill] || topSkill,
+      wrongCount: stat.wrong,
+      streakWrong: stat.streakWrong,
+      advice: stat.lastMisconception || '建議先放慢速度，拿三角板的直角比對看看喔！'
+    };
+  }
+
+  // ---------- 過關／鼓勵小動畫（Pinky 與 Blues 輪流跳出） ----------
+  const STK = '../../../assets/chat-stickers/';
+  const CHEERS = ['Good job!', 'Excellent!', '太棒了！', '好厲害！', 'Great!', '連對 5 題！'];
+  const ENCOURAGE = ['😎 再加油哦！', '😎 努力哦！', '😎 繼續挑戰！', '😎 越來越強了！', '😎 你可以的！', '😎 差一點點！'];
+
+  function celebrate(big, cheer, customText) {
+    document.querySelectorAll('.cb-ov').forEach(x => x.remove());
+    let turn = 0;
+    try { turn = +(localStorage.getItem('linfamily_learn_cbturn') || 0); localStorage.setItem('linfamily_learn_cbturn', String(1 - turn)); } catch (e) {}
+    const who = turn ? 'blues' : 'pinky';
+    const img = who === 'pinky'
+      ? (cheer ? pick(['pinky-6', 'pinky-4']) : pick(['pinky-4', 'pinky-6', 'pinky-3']))
+      : (cheer ? pick(['blues-6', 'blues-new-3']) : pick(['blues-4', 'blues-6', 'blues-new-3']));
+    const label = customText || pick(cheer ? ENCOURAGE : CHEERS);
+    const ov = document.createElement('div');
+    ov.className = 'cb-ov' + (big ? ' big' : '');
+    const stars = Array.from({ length: cheer ? 10 : 18 }, () =>
+      `<i style="left:${Math.round(Math.random() * 92)}%;animation-delay:${(Math.random() * .9).toFixed(2)}s">${pick(cheer ? ['💪', '💖', '✨'] : ['✨', '⭐', '🌟', '💖'])}</i>`
+    ).join('');
+    ov.innerHTML = `<div class="cb-stars">${stars}</div><div class="cb-text">${big ? '🏆 ' : ''}${esc(label)}</div>
+      <img class="cb-one" src="${STK}${img}.webp" alt="${who}">`;
+    document.body.append(ov);
+    const off = () => ov.remove();
+    ov.onclick = off;
+    setTimeout(off, big ? 4400 : 3400);
+  }
+
+  // ---------- SVG 幾何繪圖引擎 ----------
+  const deg2rad = d => d * Math.PI / 180;
+  function polar(cx, cy, r, deg) {
+    return [+(cx + r * Math.cos(deg2rad(deg))).toFixed(1), +(cy + r * Math.sin(deg2rad(deg))).toFixed(1)];
+  }
+
+  function svgAngle({ w = 240, h = 180, cx = 120, cy = 110, r1 = 80, r2 = 80, a1 = -140, a2 = -30, rightMark = false, arcMark = false, label = '', stroke = 'var(--text)', sw = 3 }) {
+    const [x1, y1] = polar(cx, cy, r1, a1);
+    const [x2, y2] = polar(cx, cy, r2, a2);
+    let extra = '';
+    if (rightMark) {
+      const m = 16;
+      const [px1, py1] = polar(cx, cy, m, a1);
+      const [px2, py2] = polar(cx, cy, m, a2);
+      const pxm = +(px1 + px2 - cx).toFixed(1), pym = +(py1 + py2 - cy).toFixed(1);
+      extra += `<polyline points="${px1},${py1} ${pxm},${pym} ${px2},${py2}" fill="none" stroke="var(--bad)" stroke-width="2.5"/>`;
+    } else if (arcMark) {
+      const ar = 24;
+      const [ax1, ay1] = polar(cx, cy, ar, a1);
+      const [ax2, ay2] = polar(cx, cy, ar, a2);
+      const diff = ((a2 - a1) % 360 + 360) % 360;
+      const large = diff > 180 ? 1 : 0;
+      extra += `<path d="M ${ax1} ${ay1} A ${ar} ${ar} 0 ${large} 1 ${ax2} ${ay2}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+    }
+    if (label) {
+      const mid = (a1 + a2) / 2;
+      const [lx, ly] = polar(cx, cy, 38, mid);
+      extra += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700" fill="var(--main)">${esc(label)}</text>`;
+    }
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+      <polyline points="${x1},${y1} ${cx},${cy} ${x2},${y2}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${cx}" cy="${cy}" r="3.5" fill="${stroke}"/>
+      ${extra}
+    </svg>`;
+  }
+
+  function svgClock({ size = 160, hour = 3, min = 0, tag = '' }) {
+    const cx = size / 2, cy = size / 2 + (tag ? 10 : 0), r = size * 0.4;
+    let ticks = '';
+    for (let i = 1; i <= 12; i++) {
+      const ang = i * 30 - 90;
+      const [tx, ty] = polar(cx, cy, r - 14, ang);
+      const [x1, y1] = polar(cx, cy, r - 4, ang);
+      const [x2, y2] = polar(cx, cy, r, ang);
+      ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--text)" stroke-width="2"/>`;
+      ticks += `<text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="var(--text)">${i}</text>`;
+    }
+    const minAng = min * 6 - 90;
+    const hourAng = ((hour % 12) + min / 60) * 30 - 90;
+    const [mx, my] = polar(cx, cy, r - 20, minAng);
+    const [hx, hy] = polar(cx, cy, r - 32, hourAng);
+    const headTag = tag ? `<text x="${cx}" y="14" text-anchor="middle" font-size="18" font-weight="700" fill="var(--main)">${esc(tag)}</text>` : '';
+    return `<svg width="${size}" height="${size + (tag ? 16 : 0)}" viewBox="0 0 ${size} ${size + (tag ? 16 : 0)}">
+      ${headTag}
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--card)" stroke="var(--text)" stroke-width="2.5"/>
+      ${ticks}
+      <line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/>
+      <line x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="3.5" fill="var(--text)"/>
+    </svg>`;
+  }
+
+  function svgFrog({ spread = 45, label = '' }) {
+    const w = 150, h = 115, cx = 75, cy = 78, len = 22;
+    const half = spread / 2;
+    const [x1, y1] = polar(cx, cy, len, -90 - half);
+    const [x2, y2] = polar(cx, cy, len, -90 + half);
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+      <ellipse cx="75" cy="64" rx="46" ry="26" fill="#DCEBE6" stroke="var(--text)" stroke-width="2.2"/>
+      <circle cx="52" cy="36" r="13" fill="#DCEBE6" stroke="var(--text)" stroke-width="2.2"/>
+      <circle cx="98" cy="36" r="13" fill="#DCEBE6" stroke="var(--text)" stroke-width="2.2"/>
+      <circle cx="52" cy="36" r="5" fill="var(--text)"/>
+      <circle cx="98" cy="36" r="5" fill="var(--text)"/>
+      <polyline points="${x1},${y1} ${cx},${cy} ${x2},${y2}" fill="none" stroke="var(--bad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      ${label ? `<text x="75" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="var(--main)">${esc(label)}</text>` : ''}
+    </svg>`;
+  }
+
+  // ---------- 題庫生成器（支援兩段式提示 + AI 具體錯因診斷 + 弱點加權抽題） ----------
+  function generateQuestion(p) {
+    const tier = tierOf(p.diffScore);
+    const builders = [];
+
+    // ===== Lv.1 基礎概念（diffScore 0..7） =====
+    if (tier.lv === 1) {
+      builders.push({
+        key: 'l1-parts',
+        skill: 'parts',
+        build() {
+          const targets = [
+            {
+              name: '頂點', arrowTo: [95, 130], labelPos: [60, 155],
+              hint1: '提示 1：看看箭頭指的地方，是不是兩條直直的線「相交尖尖的那一點」？',
+              hint2: '提示 2：角有 1 個尖尖的點和 2 條直直的線，尖尖的那個點叫做「頂＿」（兩個字）！',
+              diagnoseChoice(picked) {
+                if (picked === '邊') return '你選到「邊」了！邊是指那兩條長長的直線，箭頭指的紅點是兩條線交會的「頂點」喔。';
+                if (picked === '角') return '你選到「角」了！角是指兩條邊中間張開的區域，箭頭指的紅點是尖尖的「頂點」喔。';
+                return '圓形才會有圓心，角尖尖的交會處叫做「頂點」。';
+              }
+            },
+            {
+              name: '邊', arrowTo: [145, 95], labelPos: [155, 62],
+              hint1: '提示 1：箭頭指的不是尖尖的點，而是從頂點延伸出去「直直的線段」喔！',
+              hint2: '提示 2：一個角有 1 個頂點，和 2 條直直的「＿」（一個字）。',
+              diagnoseChoice(picked) {
+                if (picked === '頂點') return '你選到「頂點」了！頂點是左下角那個紅點，箭頭指著斜斜的直線，叫做「邊」。';
+                return '從頂點延伸出來的兩條直線叫做「邊」，兩條邊夾起來的地方才叫「角」。';
+              }
+            },
+            {
+              name: '角', arrowTo: [120, 118], labelPos: [175, 125],
+              hint1: '提示 1：箭頭指著橘色圓弧標示出來、兩條邊中間「張開的地方」喔！',
+              hint2: '提示 2：我們這個單元正在學的「五、＿」，就是指兩條邊夾起來張開的這個地方！',
+              diagnoseChoice(picked) {
+                if (picked === '頂點') return '頂點是左下角的紅點，橘色弧線標示兩條邊張開的空間叫做「角」。';
+                return '邊是外圍的直線，兩條直線中間夾出的空間叫做「角」。';
+              }
+            }
+          ];
+          const t = pick(targets);
+          const svg = `<svg width="260" height="180" viewBox="0 0 260 180">
+            <polyline points="55,65 95,130 195,70" fill="none" stroke="var(--text)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 115 118 A 24 24 0 0 0 83 110" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+            <circle cx="95" cy="130" r="4.5" fill="var(--bad)"/>
+            <line x1="${t.labelPos[0]}" y1="${t.labelPos[1]}" x2="${t.arrowTo[0]}" y2="${t.arrowTo[1]}" stroke="var(--main)" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <circle cx="${t.arrowTo[0]}" cy="${t.arrowTo[1]}" r="5" fill="var(--main)"/>
+            <rect x="${t.labelPos[0] - 28}" y="${t.labelPos[1] - 16}" width="56" height="32" rx="8" fill="var(--main-soft)" stroke="var(--main)" stroke-width="2"/>
+            <text x="${t.labelPos[0]}" y="${t.labelPos[1]}" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700" fill="var(--main)">（ ？）</text>
+          </svg>`;
+          const opts = ['頂點', '邊', '角', '圓心'];
+          return {
+            type: 'choice',
+            q: '觀察下圖，箭頭指的部位名稱是什麼？',
+            media: svg,
+            opts,
+            a: opts.indexOf(t.name),
+            hint1: t.hint1,
+            hint2: t.hint2,
+            diagnose(pickedIdx) { return t.diagnoseChoice(opts[pickedIdx]); },
+            ex: '角是由「1 個頂點」和「2 條直直的邊」所組成的！'
+          };
+        }
+      });
+
+      builders.push({
+        key: 'l1-has-angle',
+        skill: 'has-angle',
+        build() {
+          const items = [
+            {
+              name: '數字「7」', has: true,
+              svg: `<svg width="120" height="110" viewBox="0 0 120 110"><polyline points="30,25 88,25 52,92" fill="none" stroke="var(--text)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+              why: '「7」有 1 個尖尖的頂點和 2 條直直的邊，所以有角！'
+            },
+            {
+              name: '數字「3」', has: false,
+              svg: `<svg width="120" height="110" viewBox="0 0 120 110"><path d="M 35 28 C 85 15, 85 52, 52 55 C 88 58, 88 95, 35 85" fill="none" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/></svg>`,
+              why: '「3」全部都是彎彎的曲線，沒有直直的邊，所以沒有角！'
+            },
+            {
+              name: '扇形圖案', has: true,
+              svg: `<svg width="120" height="110" viewBox="0 0 120 110"><path d="M 28 55 L 90 24 A 65 65 0 0 1 90 86 Z" fill="none" stroke="var(--text)" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+              why: '扇形雖然右邊是弧線，但左邊尖尖的地方是由「兩條直線」交會而成，所以有 1 個角！'
+            },
+            {
+              name: '貓咪頭像（尖耳朵）', has: true,
+              svg: `<svg width="120" height="110" viewBox="0 0 120 110"><ellipse cx="60" cy="68" rx="36" ry="26" fill="none" stroke="var(--text)" stroke-width="3.5"/><polyline points="32,48 36,20 52,43" fill="none" stroke="var(--text)" stroke-width="3.5" stroke-linejoin="round"/><polyline points="88,48 84,20 68,43" fill="none" stroke="var(--text)" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+              why: '貓咪的臉雖然是圓的，但兩隻耳朵頂端都是兩條直線交會而成的角！'
+            },
+            {
+              name: '圓形', has: false,
+              svg: `<svg width="120" height="110" viewBox="0 0 120 110"><circle cx="60" cy="55" r="36" fill="none" stroke="var(--text)" stroke-width="4"/></svg>`,
+              why: '圓形周圍都是彎曲的線，沒有頂點也沒有直邊，所以沒有角。'
+            }
+          ];
+          const askHas = Math.random() < 0.65;
+          const rightOne = pick(items.filter(x => x.has === askHas));
+          const distractors = shuffle(items.filter(x => x.has !== askHas)).slice(0, 3);
+          const pool = shuffle([rightOne, ...distractors]);
+          return {
+            type: 'choice-card',
+            q: askHas ? '下面哪一個圖形裡面「有角」？' : '下面哪一個圖形裡面「沒有角」？',
+            opts: pool.map(x => ({ label: x.name, svg: x.svg })),
+            a: pool.indexOf(rightOne),
+            hint1: '提示 1：角的兩條邊一定要是「直直的線」！只要線條是彎彎的曲線，就算轉彎也不能算角。',
+            hint2: askHas
+              ? '提示 2：仔細找哪一個圖形有「兩條直線相交出尖尖的頂點」（例如數字 7 的轉折、扇形的左端或貓耳朵）！'
+              : '提示 2：找找看哪一個圖形「全部都是彎彎的曲線」，完全沒有任何直線！',
+            diagnose(pickedIdx) {
+              const chosen = pool[pickedIdx];
+              if (askHas) return `你選的「${chosen.name}」全部都是彎曲的線條，沒有直直的邊，所以沒有角；「${rightOne.name}」才有直線組成的角喔！`;
+              return `你選的「${chosen.name}」裡面其實藏著直線交會的角喔！「${rightOne.name}」才是完全由曲線組成、沒有角的圖形。`;
+            },
+            ex: rightOne.why
+          };
+        }
+      });
+
+      builders.push({
+        key: 'l1-classify',
+        skill: 'classify',
+        build() {
+          const rot = randInt(0, 330);
+          const kind = pick(['直角', '銳角', '鈍角']);
+          const spread = kind === '直角' ? 90 : kind === '銳角' ? randInt(32, 60) : randInt(120, 152);
+          const svg = svgAngle({ w: 240, h: 180, cx: 120, cy: 100, r1: 72, r2: 72, a1: rot, a2: rot + spread });
+          const opts = ['直角', '銳角', '鈍角'];
+          return {
+            type: 'choice',
+            q: '觀察下面這個角，它是哪一種角？（可以拿三角板的直角比比看）',
+            media: svg,
+            opts,
+            a: opts.indexOf(kind),
+            hint1: '提示 1：想像把課本或三角板的「直角（L 形轉角）」放上去比對，看看這個角比直角大還是比直角小？',
+            hint2: kind === '直角'
+              ? '提示 2：這個角的兩條邊剛好跟正方形的角落一模一樣方正，它是「＿角」？'
+              : kind === '銳角'
+                ? '提示 2：這個角比直角還要「尖、還要小」，比直角小的角叫做「＿角」？'
+                : '提示 2：這個角比直角張得「還要開、還要大」，比直角大的角叫做「＿角」？',
+            diagnose(pickedIdx) {
+              const got = opts[pickedIdx];
+              return `你選了「${got}」，但這個角張開的幅度是 ${spread}°（${kind === '直角' ? '剛好等於 90° 直角' : kind === '銳角' ? '小於 90° 直角，比較尖' : '大於 90° 直角，張得比較開'}），所以正確答案是「${kind}」！`;
+            },
+            ex: kind === '直角' ? '這個角和三角板的直角完全重合，是「直角」。'
+              : kind === '銳角' ? '這個角張開的程度比直角小，所以是「銳角」。'
+              : '這個角張開的程度比直角大，所以是「鈍角」。'
+          };
+        }
+      });
+    }
+
+    // ===== Lv.2 比較與排序（diffScore 8..17） =====
+    if (tier.lv === 2) {
+      builders.push({
+        key: 'l2-compare-2',
+        skill: 'compare',
+        build() {
+          const bigSpread = randInt(78, 118);
+          const smallSpread = randInt(28, 52);
+          const bigFirst = Math.random() < 0.5;
+          const rot1 = randInt(-160, -20);
+          const rot2 = randInt(-160, -20);
+          const svg1 = svgAngle({ w: 155, h: 140, cx: 78, cy: 105, r1: bigFirst ? 46 : 86, r2: bigFirst ? 46 : 86, a1: rot1, a2: rot1 + (bigFirst ? bigSpread : smallSpread), arcMark: true, label: '甲' });
+          const svg2 = svgAngle({ w: 155, h: 140, cx: 78, cy: 105, r1: bigFirst ? 86 : 46, r2: bigFirst ? 86 : 46, a1: rot2, a2: rot2 + (bigFirst ? smallSpread : bigSpread), arcMark: true, label: '乙' });
+          const opts = ['角甲比較大', '角乙比較大', '兩個角一樣大'];
+          const ansIdx = bigFirst ? 0 : 1;
+          return {
+            type: 'choice',
+            q: '比比看，哪一個角比較大？（小心陷阱：邊畫得長不代表角比較大喔！）',
+            media: `<div class="row" style="justify-content:center;gap:12px">${svg1}${svg2}</div>`,
+            opts,
+            a: ansIdx,
+            hint1: '提示 1：別被線條的長短騙了！把兩條邊往外無限延長，角的大小其實「完全不會改變」。',
+            hint2: '提示 2：直接看橘色圓弧「張開的嘴巴大小」，哪一個嘴巴張得比較寬？',
+            diagnose() {
+              const smallName = bigFirst ? '角乙' : '角甲';
+              const bigName = bigFirst ? '角甲' : '角乙';
+              return `AI 發現你掉進「邊越長、角越大」的視覺陷阱了！雖然${smallName}的邊畫得很長，但它的開口其實很窄；${bigName}雖然邊比較短，但張開的幅度比較寬，所以${bigName}比較大！`;
+            },
+            ex: `${bigFirst ? '角甲' : '角乙'}的兩條邊張開得比較開，所以${bigFirst ? '角甲' : '角乙'}比較大！`
+          };
+        }
+      });
+
+      builders.push({
+        key: 'l2-overlap',
+        skill: 'compare',
+        build() {
+          const grayBigger = Math.random() < 0.5;
+          const aBase = -155;
+          const aMid = grayBigger ? -112 : -88;
+          const aTop = -45;
+          const cx = 75, cy = 120, r = 95;
+          const [x0, y0] = polar(cx, cy, r, aBase);
+          const [xm, ym] = polar(cx, cy, r, aMid);
+          const [xt, yt] = polar(cx, cy, r, aTop);
+          const svg = `<svg width="240" height="165" viewBox="0 0 240 165">
+            <polygon points="${cx},${cy} ${x0},${y0} ${xm},${ym}" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="${cx},${cy} ${xm},${ym} ${xt},${yt}" fill="var(--card)" stroke="var(--text)" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="${polar(cx, cy, 58, (aBase + aMid) / 2)[0]}" y="${polar(cx, cy, 58, (aBase + aMid) / 2)[1]}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--main)">彩色角</text>
+            <text x="${polar(cx, cy, 58, (aMid + aTop) / 2)[0]}" y="${polar(cx, cy, 58, (aMid + aTop) / 2)[1]}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">白色角</text>
+          </svg>`;
+          const opts = ['彩色角比較大', '白色角比較大', '兩個角一樣大'];
+          return {
+            type: 'choice',
+            q: '觀察下圖，彩色角和白色角哪一個比較大？',
+            media: svg,
+            opts,
+            a: grayBigger ? 0 : 1,
+            hint1: '提示 1：兩個角頂點疊在一起、還共用中間那一條線，只要比比看哪一塊扇形的開口比較寬！',
+            hint2: `提示 2：把中間那條線當成鏡子，${grayBigger ? '左邊彩色那一塊' : '右邊白色那一塊'}張開的幅度明顯更寬喔！`,
+            diagnose() {
+              return `兩個角頂點對齊且共用一條邊時，直接看另一條邊張開的寬度即可，${grayBigger ? '彩色角' : '白色角'}張得比較開。`;
+            },
+            ex: `${grayBigger ? '彩色角' : '白色角'}張開的幅度比較大，所以${grayBigger ? '彩色角' : '白色角'}比較大。`
+          };
+        }
+      });
+
+      builders.push({
+        key: 'l2-clock',
+        skill: 'order',
+        build() {
+          const presets = [
+            { tag: 'ㄅ', h: 1, m: 0, deg: 30 },
+            { tag: 'ㄆ', h: 2, m: 0, deg: 60 },
+            { tag: 'ㄇ', h: 3, m: 0, deg: 90 },
+            { tag: 'ㄈ', h: 4, m: 0, deg: 120 },
+            { tag: 'ㄉ', h: 5, m: 0, deg: 150 }
+          ];
+          const chosen = shuffle(presets).slice(0, 3);
+          const labels = ['ㄅ', 'ㄆ', 'ㄇ'];
+          chosen.forEach((c, i) => { c.tag = labels[i]; });
+          const sorted = chosen.slice().sort((a, b) => b.deg - a.deg);
+          const ansStr = `${sorted[0].tag} ＞ ${sorted[1].tag} ＞ ${sorted[2].tag}`;
+          const ascStr = `${sorted[2].tag} ＞ ${sorted[1].tag} ＞ ${sorted[0].tag}`;
+          const allPerms = [
+            `${chosen[0].tag} ＞ ${chosen[1].tag} ＞ ${chosen[2].tag}`,
+            `${chosen[0].tag} ＞ ${chosen[2].tag} ＞ ${chosen[1].tag}`,
+            `${chosen[1].tag} ＞ ${chosen[0].tag} ＞ ${chosen[2].tag}`,
+            `${chosen[1].tag} ＞ ${chosen[2].tag} ＞ ${chosen[0].tag}`,
+            `${chosen[2].tag} ＞ ${chosen[0].tag} ＞ ${chosen[1].tag}`,
+            `${chosen[2].tag} ＞ ${chosen[1].tag} ＞ ${chosen[0].tag}`
+          ];
+          const opts = shuffle([ansStr, ...shuffle(allPerms.filter(x => x !== ansStr)).slice(0, 3)]);
+          return {
+            type: 'choice',
+            q: '將下面 ㄅ、ㄆ、ㄇ 三個鐘面中，分針與時針的夾角「從大到小」排出來：',
+            media: `<div class="row" style="justify-content:center;gap:8px">${chosen.map(c => svgClock({ size: 112, hour: c.h, min: c.m, tag: c.tag })).join('')}</div>`,
+            opts,
+            a: opts.indexOf(ansStr),
+            hint1: '提示 1：數一數每個時鐘的「時針」和「分針」之間隔了幾個數字大格！隔越多格，夾角就越大。',
+            hint2: `提示 2：這三個鐘面分別隔了 ${chosen.map(c => `${c.tag}有${c.deg / 30}格`).join('、')}，題目要「從大到小」排，最大的放最前面！`,
+            diagnose(pickedIdx) {
+              if (opts[pickedIdx] === ascStr) return 'AI 發現你把順序排反了！你排成了「從小到大」，題目問的是「從大到小」（＞），最大的要放第一個喔！';
+              return `數鐘面上的大格最準確：${sorted.map(c => `${c.tag}隔了${c.deg / 30}大格`).join('、')}，所以從大到小是 ${ansStr}。`;
+            },
+            ex: `分別隔了 ${sorted.map(c => `${c.tag}(${c.deg / 30}格)`).join('、')}，所以從大到小是：${ansStr}。`
+          };
+        }
+      });
+
+      builders.push({
+        key: 'l2-frog',
+        skill: 'order',
+        build() {
+          const spreads = shuffle([28, 52, 78, 108]);
+          const names = ['甲', '乙', '丙', '丁'];
+          const frogs = names.map((n, i) => ({ name: n, sp: spreads[i] }));
+          const asc = frogs.slice().sort((a, b) => a.sp - b.sp);
+          const desc = frogs.slice().sort((a, b) => b.sp - a.sp);
+          const ansStr = asc.map(f => f.name).join(' ＜ ');
+          const wrongDesc = desc.map(f => f.name).join(' ＜ ');
+          const wrong2 = [asc[1], asc[0], asc[2], asc[3]].map(f => f.name).join(' ＜ ');
+          const wrong3 = [asc[0], asc[2], asc[1], asc[3]].map(f => f.name).join(' ＜ ');
+          const opts = shuffle([ansStr, wrongDesc, wrong2, wrong3]);
+          return {
+            type: 'choice',
+            q: '仔細看題目！將下面青蛙的微笑角度「從小到大」排出來：',
+            media: `<div class="row" style="justify-content:center;gap:6px">${frogs.map(f => svgFrog({ spread: f.sp, label: f.name })).join('')}</div>`,
+            opts,
+            a: opts.indexOf(ansStr),
+            hint1: '提示 1：看清楚題目是「從小到大」，符號是「＜」，所以嘴巴張得「最尖、最窄」的那隻青蛙要排在第一個！',
+            hint2: `提示 2：最尖最小的是「${asc[0].name}」，張得最開最大的是「${asc[3].name}」，再比比中間兩隻誰比較窄！`,
+            diagnose(pickedIdx) {
+              if (opts[pickedIdx] === wrongDesc) return 'AI 發現你把「從小到大」看成「從大到小」了！符號「＜」尖尖朝左邊代表「小於」，最小的「' + asc[0].name + '」要放最左邊喔！';
+              return `先挑出最尖的「${asc[0].name}」和最開的「${asc[3].name}」，再比較中間兩隻的開口寬度，正確順序是 ${ansStr}。`;
+            },
+            ex: `微笑角度從小到大依序是：${ansStr}。`
+          };
+        }
+      });
+    }
+
+    // ===== Lv.3 圖形與應用（diffScore 18..29） =====
+    if (tier.lv === 3) {
+      builders.push({
+        key: 'l3-count-right',
+        skill: 'count-right',
+        build() {
+          const shapes = [
+            {
+              name: '直角三角形', count: 1,
+              svg: `<svg width="200" height="160" viewBox="0 0 200 160"><polygon points="45,30 45,130 165,130" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/></svg>`,
+              hint2: '提示 2：上面和右邊兩個角都尖尖的（是銳角），只有左下角方方正正的，共有幾個直角？',
+              ex: '只有左下角 1 個角和三角板的直角一樣大，所以有 1 個直角。'
+            },
+            {
+              name: '斜放的長方形', count: 4,
+              svg: `<svg width="200" height="160" viewBox="0 0 200 160"><g transform="rotate(-22 100 80)"><rect x="48" y="45" width="104" height="70" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3"/></g></svg>`,
+              hint2: '提示 2：把頭歪一邊看，這其實是一個長方形！長方形的 4 個角落全都是直角喔。',
+              ex: '長方形不管怎麼旋轉，4 個角全部都是直角，共有 4 個直角！'
+            },
+            {
+              name: '五邊形', count: 2,
+              svg: `<svg width="200" height="160" viewBox="0 0 200 160"><polygon points="50,35 120,35 155,80 120,125 50,125" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/></svg>`,
+              hint2: '提示 2：右邊三個角都張得很大（鈍角），只有左邊上、下兩個角落是方正的直角喔！',
+              ex: '左上方和左下方這 2 個角是直角，右邊 3 個角都是鈍角，所以有 2 個直角。'
+            },
+            {
+              name: '直角梯形', count: 2,
+              svg: `<svg width="200" height="160" viewBox="0 0 200 160"><polygon points="45,40 125,40 165,125 45,125" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/></svg>`,
+              hint2: '提示 2：右邊有一條斜邊，所以右上是鈍角、右下是銳角；只有左邊上、下兩個角是直角！',
+              ex: '左邊上、下各有 1 個直角，右邊一個鈍角、一個銳角，所以有 2 個直角。'
+            },
+            {
+              name: '一般銳角三角形', count: 0,
+              svg: `<svg width="200" height="160" viewBox="0 0 200 160"><polygon points="100,28 38,130 162,130" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/></svg>`,
+              hint2: '提示 2：三個角全都尖尖的、都比三角板的直角小，一個直角都沒有！',
+              ex: '三個角都比直角小（都是銳角），所以有 0 個直角。'
+            }
+          ];
+          const s = pick(shapes);
+          const opts = ['0 個', '1 個', '2 個', '4 個'];
+          return {
+            type: 'choice',
+            q: '下面這個圖形裡面，一共有幾個「直角」？',
+            media: s.svg,
+            opts,
+            a: opts.indexOf(`${s.count} 個`),
+            hint1: '提示 1：拿手邊三角板或課本的直角，一個角一個角對上去，完全重合的才能算直角（斜放的直角也是直角喔）。',
+            hint2: s.hint2,
+            diagnose(pickedIdx) {
+              return `你在「${s.name}」裡數成了 ${opts[pickedIdx]}，其實把三角板直角對上去檢查，只有 ${s.count} 個角落完全重合（${s.ex}）。`;
+            },
+            ex: s.ex
+          };
+        }
+      });
+
+      builders.push({
+        key: 'l3-quad',
+        skill: 'quad',
+        build() {
+          const askSquare = Math.random() < 0.5;
+          if (askSquare) {
+            const svg = `<svg width="300" height="150" viewBox="0 0 300 150">
+              <g><rect x="20" y="25" width="52" height="86" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5"/><text x="46" y="68" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">ㄅ</text></g>
+              <g transform="rotate(45 145 75)"><rect x="118" y="48" width="54" height="54" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5"/></g>
+              <text x="145" y="75" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">ㄆ</text>
+              <g><polygon points="245,18 278,75 245,132 212,75" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5"/><text x="245" y="75" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">ㄇ</text></g>
+            </svg>`;
+            const opts = ['ㄅ', 'ㄆ', 'ㄇ'];
+            return {
+              type: 'choice',
+              q: '觀察下面 ㄅ、ㄆ、ㄇ 三個圖形，哪一個是「正方形」？',
+              media: svg,
+              opts,
+              a: 1,
+              hint1: '提示 1：正方形一定要同時滿足兩個條件：① 4 條邊一樣長；② 4 個角都是直角！',
+              hint2: '提示 2：ㄅ 的上下邊和左右邊不一樣長；ㄇ 的上下角太尖不是直角；斜斜擺著的 ㄆ 才同時符合兩個條件喔！',
+              diagnose(pickedIdx) {
+                if (opts[pickedIdx] === 'ㄇ') return 'AI 提醒你：ㄇ 雖然 4 條邊看起來一樣長，但上下兩個角是銳角、左右兩個角是鈍角，它沒有直角，所以是「菱形」不是正方形！斜放的 ㄆ 才是正方形。';
+                return 'ㄅ 的上下邊短、左右邊長，4 條邊沒有一樣長，所以 ㄅ 是長方形；斜斜擺著的 ㄆ 才是正方形喔！';
+              },
+              ex: 'ㄆ 雖然斜斜擺著，但 4 條邊一樣長且 4 個角都是直角，所以 ㄆ 是正方形！'
+            };
+          } else {
+            const svg = `<svg width="310" height="145" viewBox="0 0 310 145">
+              <g transform="rotate(-24 55 75)"><rect x="33" y="42" width="44" height="72" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5"/></g>
+              <text x="55" y="78" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">ㄈ</text>
+              <g><polygon points="122,55 182,42 182,85 122,98" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5"/><text x="152" y="70" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">ㄉ</text></g>
+              <g><polygon points="215,42 275,42 292,105 215,105" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5"/><text x="250" y="74" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">ㄊ</text></g>
+            </svg>`;
+            const opts = ['ㄈ', 'ㄉ', 'ㄊ'];
+            return {
+              type: 'choice',
+              q: '觀察下面 ㄈ、ㄉ、ㄊ 三個圖形，哪一個是「長方形」？',
+              media: svg,
+              opts,
+              a: 0,
+              hint1: '提示 1：長方形的 4 個角一定要「全部都是直角」，而且兩雙對邊一樣長！',
+              hint2: '提示 2：ㄉ 是歪斜的平行四邊形，ㄊ 右邊有一條斜線，它們的角都不是直角；斜放的 ㄈ 四個角都是直角喔！',
+              diagnose(pickedIdx) {
+                return `你選的「${opts[pickedIdx]}」有斜邊，角落不是直角；長方形就算斜斜擺著（ㄈ），4 個角也必須全都是直角喔！`;
+              },
+              ex: 'ㄈ 雖然斜斜擺著，但 4 個角都是直角，兩雙對邊一樣長，所以 ㄈ 是長方形！'
+            };
+          }
+        }
+      });
+
+      builders.push({
+        key: 'l3-concept',
+        skill: 'quad',
+        build() {
+          const bank = [
+            {
+              q: '關於「正方形」和「長方形」的敘述，哪一個是正確的？',
+              opts: [
+                '正方形和長方形的 4 個角都是直角',
+                '4 條邊一樣長的圖形一定都是正方形',
+                '長方形的 4 條邊都一樣長',
+                '把正方形轉斜斜的就變成菱形，不再是正方形了'
+              ],
+              a: 0,
+              hint1: '提示 1：想一想正方形和長方形的四個角落，拿三角板去量是不是都是直角？',
+              hint2: '提示 2：4 條邊一樣長但沒有直角的叫做菱形；長方形只有對邊一樣長；圖形旋轉不會改變它的名稱！',
+              diagnose() { return '記住核心口訣：正方形和長方形的共同點就是「4 個角都是直角」！旋轉角度不會改變圖形的性質。'; },
+              ex: '正方形和長方形都有 4 個直角！4 條邊一樣長但沒有直角的叫做菱形。'
+            },
+            {
+              q: '一個長邊 4 公分、短邊 2 公分的長方形，它的四條邊加起來一共幾公分？',
+              opts: ['12 公分', '6 公分', '8 公分', '10 公分'],
+              a: 0,
+              hint1: '提示 1：長方形有幾條邊？有「2 條長邊」和「2 條短邊」，不能只加兩條喔！',
+              hint2: '提示 2：把 4 ＋ 2 ＋ 4 ＋ 2 全部加起來算算看是多少？',
+              diagnose(pickedIdx, chosenText) {
+                if (chosenText === '6 公分') return 'AI 發現你只算了「1 條長邊 ＋ 1 條短邊（4＋2＝6）」！長方形總共有 4 條邊，要再加一次 4＋2，一共 12 公分喔。';
+                return '長方形兩雙對邊一樣長，四條邊分別是 4、2、4、2 公分，全部加起來是 12 公分。';
+              },
+              ex: '4 ＋ 2 ＋ 4 ＋ 2 ＝ 12 公分。'
+            }
+          ];
+          const item = pick(bank);
+          const order = shuffle([0, 1, 2, 3]);
+          const mappedOpts = order.map(i => item.opts[i]);
+          return {
+            type: 'choice',
+            q: item.q,
+            opts: mappedOpts,
+            a: order.indexOf(item.a),
+            hint1: item.hint1,
+            hint2: item.hint2,
+            diagnose(pickedIdx) { return item.diagnose(pickedIdx, mappedOpts[pickedIdx]); },
+            ex: item.ex
+          };
+        }
+      });
+    }
+
+    // ===== Lv.4 繪圖與實境挑戰（diffScore 30..50） =====
+    if (tier.lv === 4) {
+      builders.push({
+        key: 'l4-draw-angle',
+        skill: 'draw-angle',
+        build() {
+          const mode = pick(['right-vertex', 'obtuse-down', 'acute']);
+          if (mode === 'right-vertex') {
+            return {
+              type: 'grid-angle',
+              q: '【任務一】以黑點為頂點、黑線為直角的一邊，在方格點上點出另一個點，畫出一個「直角」！',
+              cols: 7, rows: 6,
+              vertex: [2, 4],
+              fixedPt: [5, 4],
+              targetType: 'right',
+              hint1: '提示 1：黑線是「平平往右」的，要跟水平線夾出 90° 直角，另一條線必須是「直直往上」的垂直線！',
+              hint2: '提示 2：從黑點開始，沿著同一條直線「正上方」數格子點下去（不要往左也不要往右偏）！',
+              diagnose(info) {
+                return `你畫出來的角${info === 'acute' ? '往右偏了，變成了比直角小的「銳角」' : info === 'obtuse' ? '往左偏了，變成了比直角大的「鈍角」' : '跟原本的黑線重疊成直線了'}！要沿著黑點正上方垂直點選才是直角。`;
+              },
+              ex: '從黑點垂直往上連到正上方的格點，就能形成標準的 90° 直角！'
+            };
+          } else if (mode === 'obtuse-down') {
+            return {
+              type: 'grid-angle',
+              q: '以頂端黑點為頂點、黑線為一邊，點出另一個點，畫出一個開口向下的「鈍角」！',
+              cols: 7, rows: 6,
+              vertex: [3, 1],
+              fixedPt: [1, 3],
+              targetType: 'obtuse',
+              hint1: '提示 1：鈍角要比三角板的直角張得「更開」！先把黑點往右下對角線（經過 (4,2)、(5,3)）想像成直角基準線。',
+              hint2: '提示 2：要讓開口比直角更寬，請點在對角線「更右邊」的格子點（例如最右邊那幾排）！',
+              diagnose(info) {
+                return `你畫出來的角是「${info === 'right' ? '剛好 90° 的直角' : '比直角小的銳角'}」，開口還不夠寬！要再往右上方張得更開才是鈍角。`;
+              },
+              ex: '比直角張得更開的角就是鈍角，例如連到 (6, 2) 或 (6, 3)！'
+            };
+          } else {
+            return {
+              type: 'grid-angle',
+              q: '以黑點為頂點、黑線為一邊，在方格點上點出另一個點，畫出一個「銳角」！',
+              cols: 7, rows: 6,
+              vertex: [1, 4],
+              fixedPt: [5, 4],
+              targetType: 'acute',
+              hint1: '提示 1：黑線平平往右，如果直直往上畫會變成「直角」；銳角要比直角「更尖、更小」！',
+              hint2: '提示 2：請往黑點的「右上方」點選（讓兩條線靠得比較近，夾出尖尖的角）！',
+              diagnose(info) {
+                return `你畫出來的角是「${info === 'right' ? '90° 直角' : '張太開的鈍角'}」！銳角要比直角小，要往右邊靠攏一點。`;
+              },
+              ex: '張開程度比直角小的角都是銳角，例如連到 (3, 1) 或 (4, 2)！'
+            };
+          }
+        }
+      });
+
+      builders.push({
+        key: 'l4-draw-rect',
+        skill: 'draw-rect',
+        build() {
+          const longLen = pick([4, 5]);
+          const shortLen = pick([2, 3]);
+          return {
+            type: 'grid-rect',
+            q: `每一格邊長代表 1 公分，請在方格紙上畫出一個「長邊 ${longLen} 公分、短邊 ${shortLen} 公分」的長方形（點擊兩個對角頂點）！`,
+            cols: 8, rows: 6,
+            longLen, shortLen,
+            hint1: `提示 1：點擊兩個對角頂點時，要數「格子間隔數」而不是數點數！橫向數 ${longLen} 格、直向數 ${shortLen} 格。`,
+            hint2: `提示 2：例如先點左上角 (1, 1)，往右數 ${longLen} 格到 ${1 + longLen}，再往下數 ${shortLen} 格到 ${1 + shortLen}，點下 (${1 + longLen}, ${1 + shortLen})！`,
+            diagnose(w, h) {
+              return `AI 檢查你剛才畫的長方形是「${w} 公分 × ${h} 公分」，題目要求的是「${longLen} 公分 × ${shortLen} 公分」！記得是數中間有幾個小格子喔。`;
+            },
+            ex: `長邊 ${longLen} 格、短邊 ${shortLen} 格，4 個角都是直角，就是標準的長方形！`
+          };
+        }
+      });
+
+      builders.push({
+        key: 'l4-escape-code',
+        skill: 'escape',
+        build() {
+          const types = shuffle(['acute', 'acute', 'acute', 'right', 'right', 'obtuse', 'obtuse', pick(['acute', 'right', 'obtuse'])]);
+          const A = types.filter(t => t === 'acute').length;
+          const B = types.filter(t => t === 'right').length;
+          const C = types.filter(t => t === 'obtuse').length;
+          const cells = types.map((t, idx) => {
+            const rot = (idx * 47 + randInt(0, 25)) % 360;
+            const sp = t === 'right' ? 90 : t === 'acute' ? randInt(32, 58) : randInt(122, 150);
+            return `<div style="border:1px solid var(--line);border-radius:10px;padding:4px;background:var(--card);display:flex;justify-content:center;position:relative">
+              <span style="position:absolute;top:2px;left:5px;font-size:11px;color:var(--sub)">${idx + 1}</span>
+              ${svgAngle({ w: 86, h: 74, cx: 43, cy: 42, r1: 30, r2: 30, a1: rot, a2: rot + sp, sw: 2.5 })}
+            </div>`;
+          }).join('');
+          return {
+            type: 'escape-code',
+            q: '【任務二・實境密室逃脫】數一數下面 8 個角中，銳角有 A 個、直角有 B 個、鈍角有 C 個，輸入過關密碼 ABC！',
+            media: `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:420px">${cells}</div>`,
+            ans: [A, B, C],
+            hint1: `提示 1：總共有 8 個角，所以「A ＋ B ＋ C 一定要等於 8」！先拿三角板的直角比比看有幾個直角（B）。`,
+            hint2: `提示 2：這裡面有「${B} 個直角」，剩下的 ${8 - B} 個角裡，比較尖的是銳角（A）、張比較開的是鈍角（C），再數一次！`,
+            diagnose([uA, uB, uC]) {
+              const diffs = [];
+              if (uA !== A) diffs.push(`銳角 A 你數成 ${uA} 個（實際是 ${A} 個）`);
+              if (uB !== B) diffs.push(`直角 B 你數成 ${uB} 個（實際是 ${B} 個，記得旋轉過的直角也是直角）`);
+              if (uC !== C) diffs.push(`鈍角 C 你數成 ${uC} 個（實際是 ${C} 個）`);
+              return `AI 幫你核對密碼 ${uA}${uB}${uC}：${diffs.join('；')}。三種角加起來總共 8 個喔！`;
+            },
+            ex: `銳角 A ＝ ${A} 個、直角 B ＝ ${B} 個、鈍角 C ＝ ${C} 個，過關密碼 ABC 是「${A}${B}${C}」！`
+          };
+        }
+      });
+    }
+
+    // ---------- 弱點加權抽題：如果某個知識點最近連續答錯，AI 優先安排同類型鞏固 ----------
+    let pool = builders.filter(b => b.key !== p.lastQKey);
+    if (!pool.length) pool = builders;
+    const weighted = [];
+    pool.forEach(b => {
+      const ws = (p.weakStats || {})[b.skill];
+      const weight = ws && ws.streakWrong > 0 ? 3 : 1;
+      for (let i = 0; i < weight; i++) weighted.push(b);
+    });
+    const chosen = pick(weighted);
+    const qObj = chosen.build();
+    qObj.key = chosen.key;
+    qObj.skill = chosen.skill;
+    return qObj;
+  }
+
+  // ---------- 畫面：首頁 ----------
+  function homeView() {
+    TTS.stop();
+    head('三年級數學｜五、角', false);
+    const p = getProg();
+    const tier = tierOf(p.diffScore);
+    const pct = Math.min(100, Math.round((p.streak / GOAL) * 100));
+    const weak = analyzeWeakness(p);
+
+    app.innerHTML = `
+      <div class="hero">
+        <p>國小數學 3 上單元卷</p>
+        <h2>📐 五、角</h2>
+        <p>自適應難度特訓・連續答對 50 題即過關！</p>
+      </div>
+
+      <div class="card">
+        <div class="streak-bar">
+          <span>🔥 連勝：<span class="streak-num">${p.streak}</span> / ${GOAL}</span>
+          <span class="hearts-pill" title="連勝歸零時可選擇使用無敵星愛心保命">🛡️ ${'💖'.repeat(p.hearts)}${'🤍'.repeat(MAX_HEARTS - p.hearts)}</span>
+          <span class="lv-pill">${tier.name}</span>
+        </div>
+        <div class="progress"><i style="width:${pct}%"></i></div>
+        <p class="muted" style="text-align:left;font-size:15px;margin:6px 0 12px">
+          答對題目會<b>越來越難</b>，答錯會<b>自動變簡單</b>幫你打穩基礎；每題有<b>兩次提示</b>才公布答案，且擁有 <b>${MAX_HEARTS} 顆無敵星愛心</b>可抵免歸零！最高連勝：<b>${p.bestStreak}</b> 題。
+        </p>
+        ${weak ? `
+          <div class="ai-coach" style="margin-bottom:14px">
+            <div class="ai-coach-hd">🤖 AI 學習診斷小老師 <span class="weak-badge">重點加強：${esc(weak.skillName)}</span></div>
+            <div>${esc(weak.advice)}</div>
+          </div>
+        ` : ''}
+        <div class="row">
+          <button class="btn" id="startBtn" style="flex:1;font-size:20px">${p.cleared ? '🏆 已過關！繼續挑戰' : p.streak > 0 ? '▶ 繼續連勝闖關' : '▶ 開始闖關（從第 1 題）'}</button>
+          <button class="btn ghost" id="conceptBtn">📖 單元概念</button>
+        </div>
+      </div>
+
+      <div class="units" style="grid-template-columns:1fr">
+        <button class="unit ${p.cleared ? 'done' : ''}" id="unitCard">
+          <span class="ic">📐</span>
+          <span class="ut">
+            <b>五、角｜50 題連勝大挑戰</b>
+            <small>${p.cleared ? '✅ 恭喜連續完成 50 題過關！' : `${tier.name}・${tier.desc}`}</small>
+          </span>
+          <span class="heart star" title="目前連勝">
+            <svg viewBox="0 0 24 23" aria-hidden="true"><path d="M12 1.2l3.2 6.6 7.2 1-5.2 5.1 1.3 7.2L12 17.7l-6.5 3.4 1.3-7.2L1.6 8.8l7.2-1z"/></svg>
+            <b>${p.streak}</b>
+          </span>
+        </button>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <button class="btn ghost" id="resetHomeBtn">↺ 重新歸零</button>
+        <span class="spacer"></span>
+        <button class="btn ghost" id="setHomeBtn">⚙ 設定</button>
+      </div>
+    `;
+
+    $('#startBtn').onclick = () => { location.hash = '#/play'; };
+    $('#unitCard').onclick = () => { location.hash = '#/play'; };
+    $('#conceptBtn').onclick = () => { location.hash = '#/concept'; };
+    $('#setHomeBtn').onclick = () => settingsDialog();
+    $('#resetHomeBtn').onclick = () => {
+      const b = $('#resetHomeBtn');
+      if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '再按一次確定歸零'; b.classList.add('accent'); return; }
+      localStorage.removeItem(STORE_KEY);
+      toast('進度已歸零，無敵星愛心已恢復 3 顆！');
+      homeView();
+    };
+  }
+
+  // ---------- 畫面：單元概念整理 ----------
+  function conceptView() {
+    TTS.stop();
+    head('單元概念｜五、角', true);
+    app.innerHTML = `
+      <div class="hero">
+        <h2>📖 「五、角」核心概念</h2>
+        <p>掌握這 4 個重點，考卷正反面全都會！</p>
+      </div>
+      <div class="concept-grid">
+        <div class="concept-item">
+          <h4>1️⃣ 什麼是「角」？</h4>
+          <p>由 <b>1 個頂點</b> 和 <b>2 條直直的邊</b> 所組成的圖形叫做角。如果線條是彎彎的曲線（例如圓形、數字 3），就沒有角。</p>
+          <div class="mini-fig">${svgAngle({ w: 220, h: 130, cx: 80, cy: 95, r1: 65, r2: 85, a1: -120, a2: -25, arcMark: true })}</div>
+        </div>
+        <div class="concept-item">
+          <h4>2️⃣ 怎麼比較角的大小？</h4>
+          <p>角的大小只跟 <b>「兩條邊張開的程度」</b> 有關，<b>跟邊畫得多長沒有關係</b>！張得越開，角就越大。</p>
+        </div>
+        <div class="concept-item">
+          <h4>3️⃣ 直角、銳角、鈍角</h4>
+          <p>• <b>直角</b>：和三角板最大的那個角完全重合，通常會畫上直角記號「∟」。</p>
+          <p>• <b>銳角</b>：張開程度 <b>比直角小</b>（看起來比較尖）。</p>
+          <p>• <b>鈍角</b>：張開程度 <b>比直角大</b>（張得比較開）。</p>
+          <div class="mini-fig" style="gap:10px">
+            ${svgAngle({ w: 95, h: 95, cx: 30, cy: 70, r1: 45, r2: 45, a1: -90, a2: -45, label: '銳角' })}
+            ${svgAngle({ w: 95, h: 95, cx: 30, cy: 70, r1: 45, r2: 45, a1: -90, a2: 0, rightMark: true, label: '直角' })}
+            ${svgAngle({ w: 105, h: 95, cx: 45, cy: 70, r1: 45, r2: 45, a1: -135, a2: 0, label: '鈍角' })}
+          </div>
+        </div>
+        <div class="concept-item">
+          <h4>4️⃣ 正方形與長方形</h4>
+          <p>• <b>正方形</b>：4 個角都是直角，且 <b>4 條邊一樣長</b>（轉斜斜的也還是正方形）。</p>
+          <p>• <b>長方形</b>：4 個角都是直角，且 <b>兩雙對邊一樣長</b>（2 條長邊、2 條短邊）。</p>
+        </div>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:18px">
+        <a class="btn" href="#/play">▶ 懂了！開始 50 題連勝挑戰</a>
+      </div>
+    `;
+  }
+
+  // ---------- 畫面：循環闖關 ----------
+  function playView() {
+    TTS.stop();
+    head('五、角｜闖關特訓', true);
+    const p = getProg();
+    if (p.streak >= GOAL && !p.cleared) {
+      p.cleared = true;
+      saveProg(p);
+    }
+    if (p.streak >= GOAL) return victoryView(p);
+
+    const tier = tierOf(p.diffScore);
+    const q = generateQuestion(p);
+    p.lastQKey = q.key;
+    saveProg(p);
+
+    const dots = Array.from({ length: 10 }, (_, i) => {
+      const thresh = (i + 1) * 5;
+      const on = p.streak >= thresh;
+      return `<div class="ms-dot ${on ? (thresh % 10 === 0 ? 'big' : 'on') : ''}" title="${thresh} 題"></div>`;
+    }).join('');
+
+    window.scrollTo(0, 0);
+    app.innerHTML = `
+      <div class="card">
+        <div class="qhead">
+          <span class="lv-pill">${tier.name}</span>
+          <span>🛡️ ${'💖'.repeat(p.hearts)}${'🤍'.repeat(MAX_HEARTS - p.hearts)} ｜ 🔥 <b>${p.streak}</b>/${GOAL}</span>
+        </div>
+        <div class="milestones">${dots}</div>
+        <div id="qbox"></div>
+        <div id="fb"></div>
+      </div>
+    `;
+
+    renderQuestion(q, $('#qbox'), (isCorrect, aiDiagText) => handleAnswer(p, q, isCorrect, aiDiagText));
+  }
+
+  function handleAnswer(p, q, isCorrect, aiDiagText) {
+    p.totalAnswered++;
+    p.blockAttempts++;
+    if (!p.weakStats) p.weakStats = {};
+    const ws = p.weakStats[q.skill] || (p.weakStats[q.skill] = { wrong: 0, streakWrong: 0, lastMisconception: '' });
+
+    if (isCorrect) {
+      p.totalCorrect++;
+      p.blockCorrect++;
+      p.streak++;
+      // 循序漸進：答對難度 +1（最高 50）
+      p.diffScore = Math.min(GOAL, p.diffScore + 1);
+      if (p.streak > p.bestStreak) p.bestStreak = p.streak;
+      // 該觀念答對了，減輕連續錯誤權重
+      if (ws.streakWrong > 0) ws.streakWrong = Math.max(0, ws.streakWrong - 1);
+      finalizeStep(p, q, true, '', '');
+      return;
+    }
+
+    // ---------- 兩次提示用完仍答錯：記錄 AI 弱點診斷，並處理無敵星愛心詢問 ----------
+    ws.wrong++;
+    ws.streakWrong++;
+    if (aiDiagText) ws.lastMisconception = aiDiagText;
+
+    // 難度調降（答錯變簡單，退回較基礎的題型鞏固）
+    const prevDiff = p.diffScore;
+    p.diffScore = Math.max(0, p.diffScore - 3);
+    const diffDownMsg = prevDiff > p.diffScore
+      ? `（難度已自動調降為「${tierOf(p.diffScore).name}」，先用簡單一點的題目幫你打穩基礎！）`
+      : '';
+
+    // 如果連勝大於 0 且還有無敵星愛心，跳出詢問視窗「要不要使用無敵星愛心？」
+    if (p.streak > 0 && p.hearts > 0) {
+      openDialog(`
+        <div class="celebrate">
+          <div class="big">💖</div>
+          <h3 style="margin:6px 0">這題兩次提示後還是答錯了！</h3>
+          <p style="font-size:18px;line-height:1.7">
+            原本累積的 <b>${p.streak} 題連勝</b> 即將歸零！<br>
+            你目前還有 <b>${p.hearts} 顆無敵星愛心</b>（${'💖'.repeat(p.hearts)}${'🤍'.repeat(MAX_HEARTS - p.hearts)}），<br>
+            <b>要不要使用 1 顆無敵星愛心保住連勝？</b>
+          </p>
+          <div class="row" style="justify-content:center;margin-top:16px;gap:12px">
+            <button class="btn" id="useHeartBtn">💖 使用 1 顆愛心（保住 ${p.streak} 連勝）</button>
+            <button class="btn ghost" id="noHeartBtn">不用，歸零重新開始</button>
+          </div>
+        </div>
+      `, root => {
+        root.querySelector('#useHeartBtn').onclick = () => {
+          p.hearts--;
+          dlg.close();
+          toast(`已使用 1 顆無敵星愛心！保住 ${p.streak} 題連勝（剩餘 ${p.hearts} 顆）`);
+          finalizeStep(
+            p, q, false,
+            `💖 已消耗 1 顆無敵星愛心，成功保住 <b>${p.streak} 題連勝</b>！（剩餘 ${p.hearts}/${MAX_HEARTS} 顆）${diffDownMsg}`,
+            aiDiagText
+          );
+        };
+        root.querySelector('#noHeartBtn').onclick = () => {
+          const lost = p.streak;
+          p.streak = 0;
+          p.diffScore = 0;
+          dlg.close();
+          finalizeStep(
+            p, q, false,
+            `連勝 ${lost} 題已歸零，難度已重置回「Lv.1 基礎概念」，重新暖身再衝刺！`,
+            aiDiagText
+          );
+        };
+      });
+    } else {
+      // 沒有連勝或愛心已用完 → 直接歸零並降難度
+      const lost = p.streak;
+      p.streak = 0;
+      p.diffScore = 0;
+      const reason = lost > 0
+        ? `無敵星愛心已用完（0/${MAX_HEARTS}），連勝 ${lost} 題歸零，難度調回「Lv.1 基礎概念」重新出發！`
+        : `沒關係，題目已調整為最基礎的「Lv.1 基礎概念」，先熟悉觀念再往上挑戰！`;
+      finalizeStep(p, q, false, reason, aiDiagText);
+    }
+  }
+
+  function finalizeStep(p, q, isCorrect, statusNote, aiDiagText) {
+    // 每練習滿 5 題（不管成功了還是失敗了，每 5 題必有鼓勵！）
+    let triggerCelebrate = false;
+    let celebBig = false;
+    let celebCheer = false;
+    let celebText = '';
+
+    if (p.streak >= GOAL) {
+      p.cleared = true;
+      triggerCelebrate = true;
+      celebBig = true;
+      celebCheer = false;
+      celebText = '連續 50 題全對過關！';
+    } else if (p.blockAttempts >= 5) {
+      triggerCelebrate = true;
+      if (p.blockCorrect === 5) {
+        celebBig = (p.streak % 10 === 0);
+        celebCheer = false;
+        celebText = `太棒了！連對 ${p.streak} 題！`;
+      } else {
+        celebBig = false;
+        celebCheer = true;
+        celebText = `完成 5 題特訓！繼續加油！`;
+      }
+      p.blockAttempts = 0;
+      p.blockCorrect = 0;
+    }
+
+    saveProg(p);
+
+    if (triggerCelebrate) {
+      celebrate(celebBig, celebCheer, celebText);
+    }
+
+    const fb = $('#fb');
+    const title = isCorrect
+      ? `✔ 答對了！（連勝 ${p.streak} / ${GOAL} 題・難度：${tierOf(p.diffScore).name}）`
+      : '🤝 兩次提示後公佈正確答案';
+
+    fb.innerHTML = `
+      <div class="fb ${isCorrect ? 'ok' : 'bad'}">
+        <b>${title}</b>
+        ${statusNote ? `<p style="margin:6px 0;font-weight:700">${statusNote}</p>` : ''}
+        <p style="margin:6px 0">${esc(q.ex)}</p>
+        ${!isCorrect && aiDiagText ? `
+          <div class="ai-coach">
+            <div class="ai-coach-hd">🤖 AI 錯因診斷與專屬教導</div>
+            <div>${esc(aiDiagText)}</div>
+          </div>
+        ` : ''}
+      </div>
+      <div class="row end" style="margin-top:12px">
+        <button class="btn" id="nextBtn">${p.streak >= GOAL ? '查看過關獎盃 🏆' : '下一題 ›'}</button>
+      </div>
+    `;
+    fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    $('#nextBtn').onclick = () => playView();
+  }
+
+  // ---------- 畫面：連續答對 50 題過關慶祝頁 ----------
+  function victoryView(p) {
+    head('恭喜過關！', true);
+    app.innerHTML = `
+      <div class="card celebrate">
+        <div class="big">🏆</div>
+        <h2 style="margin:6px 0">太強了！連續答對 50 題！</h2>
+        <p>「五、角」的所有概念、比較、直角判斷與畫圖挑戰全部通關！</p>
+        <p class="muted">總作答 ${p.totalAnswered} 題・最高連勝 ${p.bestStreak} 題・剩餘愛心 ${p.hearts} 顆</p>
+        <div class="row" style="justify-content:center;margin-top:16px">
+          <button class="btn" id="replayBtn">↺ 重新挑戰 50 題</button>
+          <a class="btn ghost" href="#/">回到首頁</a>
+        </div>
+      </div>
+    `;
+    $('#replayBtn').onclick = () => {
+      p.streak = 0;
+      p.diffScore = 0;
+      p.hearts = MAX_HEARTS;
+      p.blockAttempts = 0;
+      p.blockCorrect = 0;
+      p.cleared = false;
+      saveProg(p);
+      playView();
+    };
+  }
+
+  // ---------- 題型渲染引擎（兩次提示機制：第 1 錯給提示 1 → 第 2 錯給提示 2 + AI 診斷 → 第 3 錯公佈答案並判歸零/用愛心） ----------
+  function renderQuestion(q, box, onComplete) {
+    let wrongTries = 0; // 0 → 第 1 錯給 hint1 → 第 2 錯給 hint2 + AI診斷 → 第 3 錯結束本題
+    box.innerHTML = `
+      <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
+        <p class="q" style="flex:1;margin:0 0 10px">${esc(q.q)}</p>
+        <button class="btn ghost" id="readQBtn" style="min-height:40px;padding:6px 12px;font-size:15px" title="唸題目">🔊 聽題目</button>
+      </div>
+      ${q.media ? `<div class="svg-stage">${q.media}</div>` : ''}
+      <div id="qa"></div>
+      <div id="hintBox"></div>
+    `;
+    $('#readQBtn').onclick = () => TTS.say(q.q.replace(/[【】]/g, ''));
+
+    const qa = $('#qa'), hintBox = $('#hintBox');
+
+    function handleAttempt(ok, userInputForDiag) {
+      if (ok) {
+        hintBox.innerHTML = '';
+        onComplete(true, '');
+        return false;
+      }
+      wrongTries++;
+      const diagMsg = q.diagnose ? q.diagnose(userInputForDiag) : '';
+
+      if (wrongTries === 1) {
+        hintBox.innerHTML = `
+          <div class="fb hint">
+            <b>💡 第 1 次提示（還有 2 次機會）</b>
+            <p>${esc(q.hint1)}</p>
+          </div>
+        `;
+        return true;
+      }
+      if (wrongTries === 2) {
+        hintBox.innerHTML = `
+          <div class="fb hint">
+            <b>💡 第 2 次提示（最後 1 次機會！）</b>
+            <p>${esc(q.hint2)}</p>
+            ${diagMsg ? `<div class="ai-coach"><div class="ai-coach-hd">🤖 AI 幫你抓出錯誤原因</div><div>${esc(diagMsg)}</div></div>` : ''}
+          </div>
+        `;
+        return true;
+      }
+      // wrongTries >= 3：兩次提示已用完，公佈答案並觸發愛心／歸零判定
+      hintBox.innerHTML = '';
+      onComplete(false, diagMsg);
+      return false;
+    }
+
+    // 1. 一般選擇題
+    if (q.type === 'choice') {
+      qa.innerHTML = `<div class="opts">${q.opts.map((t, i) => `<button class="opt" data-i="${i}">${esc(t)}</button>`).join('')}</div>`;
+      qa.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        const idx = +b.dataset.i;
+        if (idx === q.a) {
+          b.classList.add('ok');
+          qa.querySelectorAll('.opt').forEach(x => x.disabled = true);
+          handleAttempt(true, idx);
+        } else {
+          b.classList.add('bad');
+          b.disabled = true;
+          if (!handleAttempt(false, idx)) {
+            qa.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.i === q.a) x.classList.add('ok'); });
+          }
+        }
+      });
+    }
+
+    // 2. 圖卡選擇題
+    if (q.type === 'choice-card') {
+      qa.innerHTML = `<div class="opts grid2">${q.opts.map((o, i) => `<button class="opt card-opt" data-i="${i}">${o.svg}<b>${esc(o.label)}</b></button>`).join('')}</div>`;
+      qa.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        const idx = +b.dataset.i;
+        if (idx === q.a) {
+          b.classList.add('ok');
+          qa.querySelectorAll('.opt').forEach(x => x.disabled = true);
+          handleAttempt(true, idx);
+        } else {
+          b.classList.add('bad');
+          b.disabled = true;
+          if (!handleAttempt(false, idx)) {
+            qa.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.i === q.a) x.classList.add('ok'); });
+          }
+        }
+      });
+    }
+
+    // 3. 方格點畫角
+    if (q.type === 'grid-angle') {
+      const step = 42, pad = 28;
+      const W = (q.cols - 1) * step + pad * 2, H = (q.rows - 1) * step + pad * 2;
+      const toPx = ([gx, gy]) => [pad + gx * step, pad + gy * step];
+      const [vx, vy] = toPx(q.vertex);
+      const [fx, fy] = toPx(q.fixedPt);
+      let selPt = null;
+
+      qa.innerHTML = `
+        <div class="draw-wrap">
+          <svg id="gridSvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"></svg>
+          <div class="draw-tools">
+            <button class="btn ghost" id="clearPtBtn" type="button">清除重畫</button>
+            <button class="btn" id="chkAngleBtn" type="button" disabled>畫好了，檢查</button>
+          </div>
+        </div>
+      `;
+      const svgEl = $('#gridSvg'), chkBtn = $('#chkAngleBtn');
+
+      function drawGrid() {
+        let lines = '';
+        for (let c = 0; c < q.cols; c++) {
+          const x = pad + c * step;
+          lines += `<line x1="${x}" y1="${pad}" x2="${x}" y2="${H - pad}" stroke="var(--line)" stroke-width="1.5"/>`;
+        }
+        for (let r = 0; r < q.rows; r++) {
+          const y = pad + r * step;
+          lines += `<line x1="${pad}" y1="${y}" x2="${W - pad}" y2="${y}" stroke="var(--line)" stroke-width="1.5"/>`;
+        }
+        let userLine = '';
+        if (selPt) {
+          const [sx, sy] = toPx(selPt);
+          userLine = `<line x1="${vx}" y1="${vy}" x2="${sx}" y2="${sy}" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+                      <circle cx="${sx}" cy="${sy}" r="7" fill="var(--accent)"/>`;
+        }
+        let dots = '';
+        for (let c = 0; c < q.cols; c++) {
+          for (let r = 0; r < q.rows; r++) {
+            const [px, py] = toPx([c, r]);
+            dots += `<circle cx="${px}" cy="${py}" r="12" fill="transparent" data-c="${c}" data-r="${r}" style="cursor:pointer"/>`;
+            dots += `<circle cx="${px}" cy="${py}" r="3.2" fill="var(--sub)" pointer-events="none"/>`;
+          }
+        }
+        svgEl.innerHTML = `
+          ${lines}
+          <line x1="${vx}" y1="${vy}" x2="${fx}" y2="${fy}" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/>
+          ${userLine}
+          <circle cx="${vx}" cy="${vy}" r="6.5" fill="var(--text)"/>
+          ${dots}
+        `;
+        svgEl.querySelectorAll('[data-c]').forEach(el => {
+          el.onclick = () => {
+            const c = +el.dataset.c, r = +el.dataset.r;
+            if ((c === q.vertex[0] && r === q.vertex[1]) || (c === q.fixedPt[0] && r === q.fixedPt[1])) return;
+            selPt = [c, r];
+            chkBtn.disabled = false;
+            drawGrid();
+          };
+        });
+      }
+      drawGrid();
+      $('#clearPtBtn').onclick = () => { selPt = null; chkBtn.disabled = true; drawGrid(); };
+      chkBtn.onclick = () => {
+        if (!selPt) return;
+        const v1 = [q.fixedPt[0] - q.vertex[0], q.fixedPt[1] - q.vertex[1]];
+        const v2 = [selPt[0] - q.vertex[0], selPt[1] - q.vertex[1]];
+        const dot = v1[0] * v2[0] + v1[1] * v2[1];
+        const cross = v1[0] * v2[1] - v1[1] * v2[0];
+        let drawnType = 'line';
+        if (cross !== 0) drawnType = dot === 0 ? 'right' : dot > 0 ? 'acute' : 'obtuse';
+        const ok = drawnType === q.targetType;
+        if (ok) {
+          chkBtn.disabled = true;
+          handleAttempt(true, drawnType);
+        } else {
+          if (!handleAttempt(false, drawnType)) chkBtn.disabled = true;
+        }
+      };
+    }
+
+    // 4. 方格紙畫長方形
+    if (q.type === 'grid-rect') {
+      const step = 38, pad = 26;
+      const W = (q.cols - 1) * step + pad * 2, H = (q.rows - 1) * step + pad * 2;
+      const toPx = ([gx, gy]) => [pad + gx * step, pad + gy * step];
+      let p1 = null, p2 = null;
+
+      qa.innerHTML = `
+        <div class="draw-wrap">
+          <svg id="rectSvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"></svg>
+          <p class="muted" id="rectStatus" style="margin:0;font-size:15px">請先點選長方形的第一個頂點</p>
+          <div class="draw-tools">
+            <button class="btn ghost" id="clearRectBtn" type="button">清除重畫</button>
+            <button class="btn" id="chkRectBtn" type="button" disabled>畫好了，檢查</button>
+          </div>
+        </div>
+      `;
+      const svgEl = $('#rectSvg'), chkBtn = $('#chkRectBtn'), stEl = $('#rectStatus');
+
+      function drawRectGrid() {
+        let lines = '';
+        for (let c = 0; c < q.cols; c++) {
+          const x = pad + c * step;
+          lines += `<line x1="${x}" y1="${pad}" x2="${x}" y2="${H - pad}" stroke="var(--line)" stroke-width="1.5"/>`;
+        }
+        for (let r = 0; r < q.rows; r++) {
+          const y = pad + r * step;
+          lines += `<line x1="${pad}" y1="${y}" x2="${W - pad}" y2="${y}" stroke="var(--line)" stroke-width="1.5"/>`;
+        }
+        let shape = '';
+        if (p1 && p2) {
+          const x0 = Math.min(p1[0], p2[0]), x1 = Math.max(p1[0], p2[0]);
+          const y0 = Math.min(p1[1], p2[1]), y1 = Math.max(p1[1], p2[1]);
+          const [px0, py0] = toPx([x0, y0]);
+          const [px1, py1] = toPx([x1, y1]);
+          shape = `<rect x="${px0}" y="${py0}" width="${px1 - px0}" height="${py1 - py0}" fill="color-mix(in srgb, var(--main) 22%, transparent)" stroke="var(--main)" stroke-width="3.5"/>`;
+        }
+        if (p1) {
+          const [ax, ay] = toPx(p1);
+          shape += `<circle cx="${ax}" cy="${ay}" r="6" fill="var(--accent)"/>`;
+        }
+        if (p2) {
+          const [bx, by] = toPx(p2);
+          shape += `<circle cx="${bx}" cy="${by}" r="6" fill="var(--accent)"/>`;
+        }
+        let dots = '';
+        for (let c = 0; c < q.cols; c++) {
+          for (let r = 0; r < q.rows; r++) {
+            const [px, py] = toPx([c, r]);
+            dots += `<circle cx="${px}" cy="${py}" r="12" fill="transparent" data-c="${c}" data-r="${r}" style="cursor:pointer"/>`;
+            dots += `<circle cx="${px}" cy="${py}" r="3" fill="var(--sub)" pointer-events="none"/>`;
+          }
+        }
+        svgEl.innerHTML = lines + shape + dots;
+        svgEl.querySelectorAll('[data-c]').forEach(el => {
+          el.onclick = () => {
+            const pt = [+el.dataset.c, +el.dataset.r];
+            if (!p1 || (p1 && p2)) {
+              p1 = pt; p2 = null; chkBtn.disabled = true;
+              stEl.textContent = '請點選對角線的另一個頂點';
+            } else {
+              if (pt[0] === p1[0] || pt[1] === p1[1]) return toast('兩個頂點不能在同一條線上喔');
+              p2 = pt; chkBtn.disabled = false;
+              const w = Math.abs(p2[0] - p1[0]), h = Math.abs(p2[1] - p1[1]);
+              stEl.textContent = `目前畫出：寬 ${w} 公分、高 ${h} 公分`;
+            }
+            drawRectGrid();
+          };
+        });
+      }
+      drawRectGrid();
+      $('#clearRectBtn').onclick = () => { p1 = null; p2 = null; chkBtn.disabled = true; stEl.textContent = '請先點選長方形的第一個頂點'; drawRectGrid(); };
+      chkBtn.onclick = () => {
+        if (!p1 || !p2) return;
+        const w = Math.abs(p2[0] - p1[0]), h = Math.abs(p2[1] - p1[1]);
+        const ok = (w === q.longLen && h === q.shortLen) || (w === q.shortLen && h === q.longLen);
+        if (ok) {
+          chkBtn.disabled = true;
+          handleAttempt(true, [w, h]);
+        } else {
+          // 覆寫 diagnose 參數傳入 w, h
+          const origDiag = q.diagnose;
+          q.diagnose = () => origDiag(w, h);
+          if (!handleAttempt(false, [w, h])) chkBtn.disabled = true;
+        }
+      };
+    }
+
+    // 5. 實境密室逃脫密碼 ABC
+    if (q.type === 'escape-code') {
+      qa.innerHTML = `
+        <div class="code-boxes">
+          <div class="code-box"><label for="inA">銳角 A</label><input id="inA" type="number" inputmode="numeric" min="0" max="8"></div>
+          <div class="code-box"><label for="inB">直角 B</label><input id="inB" type="number" inputmode="numeric" min="0" max="8"></div>
+          <div class="code-box"><label for="inC">鈍角 C</label><input id="inC" type="number" inputmode="numeric" min="0" max="8"></div>
+        </div>
+        <div class="row" style="justify-content:center">
+          <button class="btn" id="chkCodeBtn" type="button">🔓 解開密室密碼</button>
+        </div>
+      `;
+      const inA = $('#inA'), inB = $('#inB'), inC = $('#inC'), chkBtn = $('#chkCodeBtn');
+      inA.oninput = () => { if (inA.value.length >= 1) inB.focus(); };
+      inB.oninput = () => { if (inB.value.length >= 1) inC.focus(); };
+      chkBtn.onclick = () => {
+        if (inA.value === '' || inB.value === '' || inC.value === '') return toast('請把 A、B、C 三個數字都填好喔！');
+        const userArr = [+inA.value, +inB.value, +inC.value];
+        const ok = (userArr[0] === q.ans[0]) && (userArr[1] === q.ans[1]) && (userArr[2] === q.ans[2]);
+        if (ok) {
+          inA.disabled = inB.disabled = inC.disabled = chkBtn.disabled = true;
+          handleAttempt(true, userArr);
+        } else {
+          if (!handleAttempt(false, userArr)) {
+            inA.disabled = inB.disabled = inC.disabled = chkBtn.disabled = true;
+          }
+        }
+      };
+    }
+  }
+
+  // ---------- 設定視窗 ----------
+  function settingsDialog() {
+    const p = getProg();
+    openDialog(`
+      <div class="row" style="margin-bottom:4px">
+        <h3 style="margin:0">⚙ 設定｜五、角</h3>
+        <span class="spacer"></span>
+        <button class="btn" id="cx">完成</button>
+      </div>
+      <p class="muted" style="text-align:left;font-size:13px;margin:0">版本 ${APP_VER}</p>
+      <p class="set-h">跳到指定難度（測試／練習用）</p>
+      <div class="row">
+        <button class="btn ghost" data-jump="0">Lv.1 基礎</button>
+        <button class="btn ghost" data-jump="8">Lv.2 比較</button>
+        <button class="btn ghost" data-jump="18">Lv.3 圖形</button>
+        <button class="btn ghost" data-jump="30">Lv.4 挑戰</button>
+      </div>
+      <p class="set-h">補充無敵星愛心（目前 ${p.hearts}/${MAX_HEARTS} 顆）</p>
+      <div class="row">
+        <button class="btn ghost" id="refillHeartsBtn">💖 補滿 3 顆無敵星愛心</button>
+      </div>
+      <p class="set-h">重設進度</p>
+      <div class="row">
+        <button class="btn ghost" id="rsAll">清除所有連勝與診斷紀錄</button>
+      </div>
+    `, root => {
+      root.querySelector('#cx').onclick = () => { dlg.close(); route(); };
+      root.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
+        const np = getProg();
+        np.diffScore = +b.dataset.jump;
+        np.streak = +b.dataset.jump;
+        np.blockAttempts = 0;
+        np.blockCorrect = 0;
+        np.cleared = false;
+        saveProg(np);
+        toast(`已切換至 ${tierOf(np.diffScore).name}`);
+        dlg.close();
+        location.hash = '#/play';
+        route();
+      });
+      root.querySelector('#refillHeartsBtn').onclick = () => {
+        const np = getProg();
+        np.hearts = MAX_HEARTS;
+        saveProg(np);
+        toast('已補滿 3 顆無敵星愛心 💖💖💖');
+        dlg.close();
+        route();
+      };
+      const rs = root.querySelector('#rsAll');
+      rs.onclick = () => {
+        if (!rs.dataset.sure) { rs.dataset.sure = '1'; rs.textContent = '再按一次確定清除'; rs.classList.add('accent'); return; }
+        localStorage.removeItem(STORE_KEY);
+        toast('已清除所有紀錄');
+        dlg.close();
+        location.hash = '#/';
+        route();
+      };
+    });
+  }
+
+  // ---------- 路由 ----------
+  function route() {
+    TTS.stop();
+    const h = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (h[0] === 'play') return playView();
+    if (h[0] === 'concept') return conceptView();
+    return homeView();
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
