@@ -206,7 +206,12 @@
       if (startY === null) return;
       if (dy < TRIGGER) return reset();
       startY = null; ptrInd.style.opacity = 0;
-      try { win.location.reload(); } catch (_) {}
+      var app = doc.getElementById('appFrame');
+      if (app && app.dataset.src && !app.classList.contains('hidden')) {
+        try { app.contentWindow.location.reload(); } catch (_) {
+          try { app.contentWindow.location.replace(app.dataset.src); } catch (_) {}
+        }
+      } else { try { win.location.reload(); } catch (_) {} }
       setTimeout(reset, 300);
     });
     doc.addEventListener('touchcancel', reset);
@@ -278,6 +283,11 @@
     if (!mobileTrack() || window.isSuperuser !== true || (window.lfRoleState && window.lfRoleState !== 'superuser')) return href;
     var t = new URL('/sites/', location.href);
     t.searchParams.set('site', k); t.searchParams.set('lfhome', new URL('/lf/', location.href).href);
+    // Keep the existing track route on reload; track.js validates the page and waits for authorization.
+    if (trackKey(href)) {
+      var page = new URL(href, location.href).searchParams.get('page');
+      if (page) t.searchParams.set('page', page);
+    }
     return t.href;
   }
   // 回復或 iframe 直接導航到普通主站首頁時，已確認 LF Superuser 才補進軌道；不觸碰 App／子頁。
