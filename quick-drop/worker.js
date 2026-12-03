@@ -94,9 +94,9 @@ export class QuickDropQuota{
   const up=bucket.resumeMultipartUpload(id,f.uploadId);
   if(op==='part'&&req.method==='PUT'){
    const num=Number(n), count=Math.ceil(f.size/PART), expected=Math.min(PART,f.size-(num-1)*PART);
-   if(!Number.isInteger(num)||num<1||num>count||num>f.parts.length+1||Number(req.headers.get('Content-Length'))!==expected)return fail('分段尺寸錯誤');
-   const body=await req.arrayBuffer();if(body.byteLength!==expected)return fail('分段尺寸錯誤');
-   const part=await up.uploadPart(num,body);f.parts[num-1]=part;await store.put('f:'+id,f);return json({ok:true});
+   if(!Number.isInteger(num)||num<1||num>count||num>f.parts.length+1||(req.headers.has('Content-Length')&&Number(req.headers.get('Content-Length'))!==expected))return fail('分段尺寸錯誤');
+   const reader=req.body?.getReader();if(!reader)return fail('缺少資料');const body=new Uint8Array(expected);let offset=0;for(;;){const {done,value}=await reader.read();if(done)break;if(offset+value.byteLength>expected){await reader.cancel();return fail('分段尺寸錯誤');}body.set(value,offset);offset+=value.byteLength;}if(offset!==expected)return fail('分段尺寸錯誤');
+   const part=await up.uploadPart(num,body.buffer);f.parts[num-1]=part;await store.put('f:'+id,f);return json({ok:true});
   }
   if(op==='finish'&&req.method==='POST'){
    if(f.parts.length!==Math.ceil(f.size/PART))return fail('檔案尚未完整');
