@@ -92,6 +92,8 @@
     // 省讀取量：即時監聽只抓最新 PAGE 則；往上捲到頂才再讀更早的（一次性讀取，不監聽）
     const PAGE = 50; let older = [], noMore = false, loadingOlder = false;
     let msgs = [], members = {}, phones = {}, reads = {}, pin = null, myRead = 0, seenTs = 0, firstOpen = true, reply = null, menuOpen = false;
+    let bulkMode = '', bulkBusy = false;
+    const bulkIds = new Set(), oldListeners = new Map();
     const hidden = new Set(JSON.parse(localStorage.getItem('linfamily_chat_hidden') || '[]'));
     const isSuper = () => role === 'superuser';
     const SUP_EMAILS = ['darren710404@gmail.com', 'darren.lin@twclc.org']; // 兩個 Superuser 共用「我的帳號」（名稱、頭像）
@@ -125,6 +127,7 @@
         <div class="lfc-reply" id="lfcReply" hidden>↩︎<span id="lfcReplyText"></span><button id="lfcReplyX">✕</button></div>
         <div class="lfc-sugg" id="lfcSugg" hidden></div>
         <div class="lfc-stks" id="lfcStks" hidden></div>
+        <div class="lfc-bulkbar" id="lfcBulkBar" hidden><button type="button" id="lfcBulkCancel">取消</button><span id="lfcBulkCount" aria-live="polite"></span><button type="button" id="lfcBulkApply"></button></div>
         <div class="lfc-bar">
           <button class="lfc-ibtn" id="lfcMore" title="更多">${IC.more}</button>
           <span class="lfc-tools" id="lfcTools" hidden><button class="lfc-ibtn" id="lfcCam" title="拍照">${IC.cam}</button><button class="lfc-ibtn" id="lfcPic" title="傳照片">${IC.pic}</button></span>
@@ -469,7 +472,7 @@
     }
 
     // ---------- 資料 ----------
-    function stop() { unsubs.forEach(u => u()); unsubs = []; }
+    function stop() { unsubs.forEach(u => u()); unsubs = []; oldListeners.forEach(u => u()); oldListeners.clear(); }
     function start() {
       stop(); firstOpen = true; denied = false;
       unsubs.push(desktopDoc().onSnapshot({ includeMetadataChanges: true }, s => {
@@ -507,6 +510,7 @@
           older = older.concat(msgs.filter(m => !ids.has(m.id) && m.t < first)).filter((m, i, a) => a.findIndex(x => x.id === m.id) === i).sort((a, b) => a.t - b.t); }
         if (s.docs.length < PAGE) noMore = true;
         msgs = older.concat(latest);
+        watchOlder();
         render(); dot(); markRead();
       }, err));
     }
@@ -588,6 +592,7 @@
           <div class="lfc-col">${mine ? '' : `<button class="lfc-name" data-at="${esc(p.name)}" title="@${esc(p.name)}">${esc(p.name)}</button>`}<div class="lfc-line">${body}${meta}</div>${reacts}</div></div>`));
       });
       list.replaceChildren(frag); if (findQ) findMark();
+      if (bulkMode) paintBulk();
       if (firstOpen && visible) {
         const mk = list.querySelector('#lfcUnreadMark');
         if (mk) list.scrollTop = mk.offsetTop - 8; else toBottom();
@@ -611,9 +616,22 @@
         if (s.docs.length < PAGE) noMore = true;
         const ids = new Set(msgs.map(m => m.id));
         const add = s.docs.map(d => Object.assign({ id: d.id }, d.data())).map(m => (m.t = ms(m.ts), m)).filter(m => !ids.has(m.id)).reverse();
-        if (add.length) { const h = list.scrollHeight; older = add.concat(older); msgs = add.concat(msgs); render(); list.scrollTop += list.scrollHeight - h; }
+        if (add.length) { const h = list.scrollHeight; older = add.concat(older); msgs = add.concat(msgs); watchOlder(); render(); list.scrollTop += list.scrollHeight - h; }
       } catch (e) { console.warn('留言板', e); }
       finally { loadingOlder = false; }
+    }
+
+    // Keep loaded historical messages in sync without reading unloaded history.
+    function watchOlder() {
+      const ids = new Set(older.map(m => m.id));
+      oldListeners.forEach((stop, id) => { if (!ids.has(id)) { stop(); oldListeners.delete(id); } });
+      for (const id of ids) if (!oldListeners.has(id)) {
+        oldListeners.set(id, db.collection('lf_chat_messages').doc(id).onSnapshot(d => {
+          if (!oldListeners.has(id)) return;
+          const update = arr => arr.flatMap(m => m.id !== id ? [m] : !d.exists ? [] : [Object.assign({ id }, d.data(), { t: ms(d.data().ts) })]);
+          older = update(older); msgs = update(msgs); render();
+        }, e => console.warn('歷史訊息同步失敗', e)));
+      }
     }
 
     // ---------- 傳送 ----------
@@ -1264,6 +1282,7 @@
     function go(id) { const r = list.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!r) return toast('這則訊息已經太舊或被收回'); r.scrollIntoView({ block: 'center', behavior: 'smooth' }); r.classList.remove('lfc-flash'); void r.offsetWidth; r.classList.add('lfc-flash'); }
     list.addEventListener('click', e => {
       if (menuOpen) return;
+      if (bulkMode) { const row = e.target.closest('.lfc-row'); if (row) { e.preventDefault(); e.stopPropagation(); if (!bulkBusy && bulkEligible(msgs.find(m => m.id === row.dataset.id))) { const id = row.dataset.id; bulkIds.has(id) ? bulkIds.delete(id) : bulkIds.add(id); paintBulk(); } } return; }
       const nm = e.target.closest('.lfc-name[data-at]'); if (nm) return insertAt(nm.dataset.at); // 點名字直接 @
       const av = e.target.closest('.lfc-av'); if (av) return av.dataset.uid ? profile(av.dataset.uid) : av.dataset.at ? insertAt(av.dataset.at) : undefined;
       const q = e.target.closest('[data-go]'); if (q) return go(q.dataset.go);
@@ -1271,11 +1290,11 @@
       const em = e.target.closest('[data-emo]'); if (em) return react(em.closest('.lfc-row').dataset.id, em.dataset.emo);
     });
     let pressT = null, pressXY = null;
-    list.addEventListener('touchstart', e => { const b = e.target.closest('.lfc-bub'); if (!b) return; pressXY = [e.touches[0].clientX, e.touches[0].clientY];
+    list.addEventListener('touchstart', e => { if (bulkMode) return; const b = e.target.closest('.lfc-bub'); if (!b) return; pressXY = [e.touches[0].clientX, e.touches[0].clientY];
       pressT = setTimeout(() => { pressT = null; actions(b.closest('.lfc-row').dataset.id); }, 480); }, { passive: true });
     list.addEventListener('touchmove', e => { if (pressT && pressXY && Math.hypot(e.touches[0].clientX - pressXY[0], e.touches[0].clientY - pressXY[1]) > 10) { clearTimeout(pressT); pressT = null; } }, { passive: true });
     list.addEventListener('touchend', () => { clearTimeout(pressT); pressT = null; });
-    list.addEventListener('contextmenu', e => { const b = e.target.closest('.lfc-bub'); if (!b) return; e.preventDefault(); if (!document.querySelector('.lfc-pop')) actions(b.closest('.lfc-row').dataset.id); });
+    list.addEventListener('contextmenu', e => { if (bulkMode) { e.preventDefault(); return; } const b = e.target.closest('.lfc-bub'); if (!b) return; e.preventDefault(); if (!document.querySelector('.lfc-pop')) actions(b.closest('.lfc-row').dataset.id); });
     $('lfcPin').addEventListener('click', e => { if (e.target.id !== 'lfcUnpin' && pin) go(pin.id); });
     $('lfcUnpin').onclick = () => confirmInChat('取消這則公告？', '取消公告', () => {
       db.collection('lf_chat_meta').doc('pin').set({ id: '' }).catch(() => toast('無法取消公告'));
@@ -1370,10 +1389,60 @@
         await navigator.clipboard.writeText(m.text); toast('已複製，可以貼到其他地方分享');
       } catch (e) { if (e && e.name !== 'AbortError') toast('無法分享'); }
     }
+    function bulkEligible(m) { return !!(me && m && !m.unsent && !hidden.has(m.id) && (bulkMode === 'del' || (m.uid === me.uid && !m.bot))); }
+    function paintBulk() {
+      for (const id of bulkIds) if (!bulkEligible(msgs.find(m => m.id === id))) bulkIds.delete(id);
+      list.querySelectorAll('.lfc-row').forEach(row => {
+        const eligible = bulkEligible(msgs.find(m => m.id === row.dataset.id));
+        let check = row.querySelector('.lfc-bulkcheck');
+        if (!check) { check = h('<button type="button" class="lfc-bulkcheck" aria-label="選取訊息"></button>'); row.prepend(check); }
+        check.disabled = !eligible || bulkBusy; check.setAttribute('aria-pressed', String(bulkIds.has(row.dataset.id))); check.textContent = bulkIds.has(row.dataset.id) ? '✓' : '';
+      });
+      $('lfcBulkCount').textContent = '已選取 ' + bulkIds.size + ' 則';
+      $('lfcBulkApply').textContent = (bulkMode === 'del' ? '刪除' : '收回') + ' (' + bulkIds.size + ')';
+      $('lfcBulkApply').disabled = bulkBusy || !bulkIds.size; $('lfcBulkCancel').disabled = bulkBusy;
+    }
+    function exitBulk() {
+      bulkMode = ''; bulkBusy = false; bulkIds.clear(); box.classList.remove('lfc-bulk-mode'); $('lfcBulkBar').hidden = true;
+      list.querySelectorAll('.lfc-bulkcheck').forEach(el => el.remove());
+    }
+    function beginBulk(mode, id) {
+      if (bulkBusy) return;
+      bulkMode = mode; bulkIds.clear(); bulkIds.add(id); input.blur(); closeStickers(); $('lfcSugg').hidden = true;
+      box.classList.add('lfc-bulk-mode'); $('lfcBulkBar').hidden = false; paintBulk();
+    }
+    $('lfcBulkCancel').onclick = exitBulk;
+    $('lfcBulkApply').onclick = () => {
+      if (bulkBusy || !bulkIds.size) return;
+      const mode = bulkMode, uid = me.uid, label = mode === 'del' ? '刪除' : '收回';
+      confirmInChat(label + '選取的 ' + bulkIds.size + ' 則訊息？' + (mode === 'del' ? '只有你自己看不到。' : '所有人都會看不到原本內容。'), label, async () => {
+        if (!me || me.uid !== uid || bulkMode !== mode) return;
+        const ids = [...bulkIds].filter(id => bulkEligible(msgs.find(m => m.id === id)));
+        if (!ids.length) return exitBulk();
+        if (mode === 'del') {
+          ids.forEach(id => hidden.add(id));
+          try { localStorage.setItem('linfamily_chat_hidden', JSON.stringify([...hidden])); } catch (_) { toast('刪除狀態無法儲存'); }
+          exitBulk(); render(); return;
+        }
+        bulkBusy = true; paintBulk();
+        let done = 0;
+        try {
+          for (let i = 0; i < ids.length; i += 400) {
+            if (!me || me.uid !== uid) break;
+            const chunk = ids.slice(i, i + 400), batch = db.batch();
+            chunk.forEach(id => batch.update(db.collection('lf_chat_messages').doc(id), { unsent: true, text: FV.delete(), img: FV.delete(), stk: FV.delete(), replyTo: FV.delete(), mentions: FV.delete(), reacts: FV.delete() }));
+            await batch.commit(); done += chunk.length;
+            if (!me || me.uid !== uid) return;
+            if (pin && chunk.includes(pin.id)) await db.runTransaction(async tx => { const ref = db.collection('lf_chat_meta').doc('pin'), d = await tx.get(ref); if (d.exists && chunk.includes(d.data().id)) tx.set(ref, { id: '' }); }).catch(() => toast('無法取消公告'));
+          }
+          if (me && me.uid === uid) { exitBulk(); render(); toast('已收回 ' + done + ' 則訊息'); }
+        } catch (_) { if (me && me.uid === uid) { bulkBusy = false; paintBulk(); toast('已收回 ' + done + ' 則，其餘未完成，請重試'); } }
+      });
+    };
     function actions(id) {
       const m = msgs.find(x => x.id === id), row = list.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!m || m.unsent || !row) return;
       if (navigator.vibrate) navigator.vibrate(15);
-      const mine = m.uid === me.uid, canUnsend = mine && Date.now() - m.t < DAY;
+      const mine = m.uid === me.uid, canUnsend = mine && !m.bot;
       const keys = m.img ? ['reply', 'share', 'note', 'album', 'desktop'] : m.stk ? ['reply', 'note'] : ['reply', 'copy', 'share', 'note', 'pin'];
       if (canUnsend) keys.push('unsend'); keys.push('del');
       const bg = h('<div class="lfc-pop-bg"></div>');
@@ -1390,22 +1459,14 @@
       pop.addEventListener('click', e => {
         const em = e.target.closest('[data-e]'); if (em) { react(id, em.dataset.e); return close(); }
         const a = e.target.closest('[data-a]'); if (!a) return; close();
-        const ref = db.collection('lf_chat_messages').doc(id), k = a.dataset.a;
+        const k = a.dataset.a;
         if (k === 'reply') setReply(m);
         if (k === 'copy') navigator.clipboard.writeText(m.text).then(() => toast('已複製'), () => toast('無法複製'));
         if (k === 'share') share(m);
         if (k === 'desktop') savePinnedPhoto(id, true);
         if (k === 'note' || k === 'album') toast(MENU[k][0] + '之後開放');
         if (k === 'pin') db.collection('lf_chat_meta').doc('pin').set({ id, name: prof(m.uid).name, text: m.text.slice(0, 120) }).then(() => toast('已設為公告'), () => toast('無法設為公告'));
-        if (k === 'unsend') confirmInChat('收回這則訊息？所有人都會看不到。', '收回', () => {
-          ref.update({ unsent: true, text: FV.delete(), img: FV.delete(), stk: FV.delete(), replyTo: FV.delete(), mentions: FV.delete(), reacts: FV.delete() }).catch(() => toast('無法收回'));
-          if (pin && pin.id === id) db.collection('lf_chat_meta').doc('pin').set({ id: '' }).catch(() => toast('無法取消公告'));
-        });
-        if (k === 'del') confirmInChat('刪除這則訊息？只有你自己看不到，其他人還看得到。', '刪除', () => {
-          hidden.add(id);
-          try { localStorage.setItem('linfamily_chat_hidden', JSON.stringify([...hidden].slice(-500))); } catch {}
-          render();
-        });
+        if (k === 'unsend' || k === 'del') beginBulk(k, id);
       });
     }
     function profile(uid) {
@@ -1482,6 +1543,7 @@
         const was = me && me.uid; me = r ? u : null; role = r || '';
         $('lfcClearAll').hidden = !isSuper();
         if (was !== (me && me.uid)) {
+          exitBulk();
           if (feature.open) feature.close();
           window.CLCQuickDrop?.close();
           setOptions(false);
@@ -1510,6 +1572,7 @@
       show(on) {
         visible = on; dot(); document.body.classList.toggle('lf-tab-family', on);
         if (!on) {
+          if (!bulkBusy) exitBulk();
           if (feature.open) feature.close();
           window.CLCQuickDrop?.close();
           familyDesk.closeMenu();
