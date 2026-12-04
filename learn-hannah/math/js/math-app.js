@@ -127,7 +127,9 @@
       weakStats: {},       // { skillId: { wrong: 0, streakWrong: 0, lastMisconception: '' } }
       misconceptionLog: [] // 記錄最近錯誤原因供 AI 分析
     };
-    return initMastery(p);
+    initMastery(p);
+    if(p.streak>=GOAL)awardStage(p);
+    return p;
   }
   function saveProg(p) { store.set(STORE_KEY, p); }
   const REQUIRED_TOPICS = ["vertex","sides","notation","curves","corners","trace","opening","direct","indirect","length","rotation","arc","equal","sort","set-square","right","acute","obtuse","right-mark","fold","tool-draw","complex-class","daily","side-properties","right-properties","opposite","rotated-quad","verify-quad","grid-draw","reconstruct"];
@@ -142,7 +144,6 @@
     if(!p.stageAwards||typeof p.stageAwards!=='object')p.stageAwards={};
     if(!p.stageSchema){p.stageSchema=1;p.diffScore=Math.max(0,Math.min(GOAL,Number(p.diffScore)||0));}
     if(!p.mastery.stageKeys)p.mastery.stageKeys={};
-    if(p.streak>=GOAL)awardStage(p);
     if(!p.weakStats)p.weakStats={};
     return p;
   }
