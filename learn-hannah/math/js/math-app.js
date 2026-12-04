@@ -1,26 +1,9 @@
-/**
- * 三年級數學｜五、角（自適應難度 + AI 錯因診斷 + 3 顆無敵星愛心守護）
- * 核心規則：
- * 1. 循序漸進自適應難度（diffScore 0..50）：
- *    - 答對：難度分數 +1（逐步從基礎概念 → 比較辨識 → 圖形應用 → 繪圖與密室挑戰）
- *    - 答錯：難度分數自動下降（退回較簡單的題型重新鞏固，不會卡死在太難的題目）
- * 2. 兩次提示＋無敵星愛心守護機制：
- *    - 第 1 次答錯：跳出「💡 提示 1（還有 1 次機會）」，不扣連勝，可繼續作答。
- *    - 第 2 次答錯：跳出「💡 提示 2（最後 1 次機會）」＋ AI 針對本次錯誤選項／畫法的具體診斷！
- *    - 第 3 次仍答錯：顯示正確答案與 AI 深度解析；同時判定「連勝即將歸零」！
- *      若身上還有「無敵星愛心（最多 3 顆）」，會跳出確認視窗詢問「要不要使用 1 顆無敵星愛心保住連勝？」
- *      選擇使用：扣除 1 顆愛心，保住目前連勝數（但難度仍會微幅調降 2 格讓孩子穩住腳步）；
- *      選擇不使用或無愛心：連勝歸零、難度退回基礎重新衝刺！
- * 3. AI 弱點追蹤與針對性教學：
- *    - 自動記錄每個知識點（概念、大小比較、時鐘與排序、直角判斷、圖形特徵、畫角畫圖、密室綜合）的錯誤次數與具體迷思（例如「誤以為邊越長角越大」、「大小於符號看反」、「把銳角/鈍角算進直角」等）。
- *    - 孩子常錯哪一類，AI 老師就會自動提高該弱點題型的出現頻率，並給予客製化教學提示！
- * 4. 每練習滿 5 題（不論對錯）必觸發 Pinky / Blues 鼓勵動畫；連續答對 50 題即過關！
- */
+/** 三年級數學｜五、角：自適應難度、錯因診斷、三顆無敵星。每次答錯扣一星；第三星耗盡立即歸零。 */
 (function () {
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261204v5';
+  const APP_VER = '20261204v6';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -133,7 +116,7 @@
     return store.get(STORE_KEY, null) || {
       streak: 0,           // 連續答對題數（目標 50 題過關）
       diffScore: 0,        // 動態難度分數（0..50，答對變難、答錯變簡單）
-      hearts: MAX_HEARTS,  // 無敵星愛心數量（起始 3 顆，可抵免 3 次連勝歸零）
+      hearts: MAX_HEARTS,  // 前兩顆保住累積，第三顆用完歸零
       bestStreak: 0,
       totalAnswered: 0,
       totalCorrect: 0,
@@ -146,6 +129,33 @@
     };
   }
   function saveProg(p) { store.set(STORE_KEY, p); }
+  function spendStar(p) {
+    p.hearts = Math.max(0, Math.min(MAX_HEARTS, Number.isInteger(p.hearts) ? p.hearts : MAX_HEARTS) - 1);
+    if (p.hearts === 0) {
+      p.streak = 0; p.diffScore = 0; p.cleared = false;
+      return true;
+    }
+    p.diffScore = Math.max(0, p.diffScore - 3);
+    return false;
+  }
+  function startRoundIfNeeded(p) {
+    if (p.hearts > 0) return false;
+    p.streak = 0; p.diffScore = 0; p.cleared = false;
+    p.hearts = MAX_HEARTS; p.blockAttempts = 0; p.blockCorrect = 0;
+    return true;
+  }
+  function starIcons(p) { return '⭐'.repeat(p.hearts) + '☆'.repeat(MAX_HEARTS - p.hearts); }
+  function refreshChallengeHUD(p) {
+    const stars = $('#challengeStars'), streak = $('#challengeStreak'), level = $('#challengeLevel');
+    if (stars) { stars.textContent = starIcons(p); stars.setAttribute('aria-label', '剩餘 '+p.hearts+' 顆星'); }
+    if (streak) streak.textContent = p.streak;
+    if (level) level.textContent = tierOf(p.diffScore).name;
+    document.querySelectorAll('.milestones .ms-dot').forEach((dot,i) => {
+      const n=(i+1)*5;
+      dot.classList.toggle('on',p.streak>=n && n%10!==0);
+      dot.classList.toggle('big',p.streak>=n && n%10===0);
+    });
+  }
 
   // 難度分級依據 diffScore（答對往上升、答錯往下降）
   function tierOf(diffScore) {
@@ -1117,12 +1127,12 @@
       <div class="card">
         <div class="streak-bar">
           <span>🔥 連勝：<span class="streak-num">${p.streak}</span> / ${GOAL}</span>
-          <span class="hearts-pill" title="連勝歸零時可選擇使用無敵星愛心保命">🛡️ ${'💖'.repeat(p.hearts)}${'🤍'.repeat(MAX_HEARTS - p.hearts)}</span>
+          <span class="hearts-pill" title="每次答錯扣一星，第三星用完即歸零">${starIcons(p)}</span>
           <span class="lv-pill">${tier.name}</span>
         </div>
         <div class="progress"><i style="width:${pct}%"></i></div>
         <p class="muted" style="text-align:left;font-size:15px;margin:6px 0 12px">
-          答對題目會<b>越來越難</b>，答錯會<b>自動變簡單</b>幫你打穩基礎；每題有<b>兩次提示</b>才公布答案，且擁有 <b>${MAX_HEARTS} 顆無敵星愛心</b>可抵免歸零！最高連勝：<b>${p.bestStreak}</b> 題。
+          答對就累積，答錯一次扣一顆星並提供提示；前兩顆星可保住累積，<b>第三顆星用完立即歸零</b>，下一輪恢復三顆星！最高連勝：<b>${p.bestStreak}</b> 題。
         </p>
         ${weak ? `
           <div class="ai-coach" style="margin-bottom:14px">
@@ -1165,7 +1175,7 @@
       const b = $('#resetHomeBtn');
       if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '再按一次確定歸零'; b.classList.add('accent'); return; }
       localStorage.removeItem(STORE_KEY);
-      toast('進度已歸零，無敵星愛心已恢復 3 顆！');
+      toast('進度已歸零，無敵星已恢復 3 顆！');
       homeView();
     };
   }
@@ -1223,6 +1233,7 @@
     }
     if (p.streak >= GOAL) return victoryView(p);
 
+    if (startRoundIfNeeded(p)) saveProg(p);
     const tier = tierOf(p.diffScore);
     const q = generateQuestion(p);
     p.lastQKey = q.key;
@@ -1238,8 +1249,8 @@
     app.innerHTML = `
       <div class="card">
         <div class="qhead">
-          <span class="lv-pill">${tier.name}</span>
-          <span>🛡️ ${'💖'.repeat(p.hearts)}${'🤍'.repeat(MAX_HEARTS - p.hearts)} ｜ 🔥 <b>${p.streak}</b>/${GOAL}</span>
+          <span class="lv-pill" id="challengeLevel">${tier.name}</span>
+          <span><span id="challengeStars" aria-label="剩餘 ${p.hearts} 顆星">${starIcons(p)}</span> ｜ 🔥 <b id="challengeStreak">${p.streak}</b>/${GOAL}</span>
         </div>
         <div class="milestones">${dots}</div>
         <div id="qbox"></div>
@@ -1247,7 +1258,7 @@
       </div>
     `;
 
-    renderQuestion(q, $('#qbox'), (isCorrect, aiDiagText) => handleAnswer(p, q, isCorrect, aiDiagText));
+    renderQuestion(q, $('#qbox'), p, (isCorrect, aiDiagText) => handleAnswer(p, q, isCorrect, aiDiagText));
   }
 
   function handleAnswer(p, q, isCorrect, aiDiagText) {
@@ -1269,67 +1280,8 @@
       return;
     }
 
-    // ---------- 兩次提示用完仍答錯：記錄 AI 弱點診斷，並處理無敵星愛心詢問 ----------
-    ws.wrong++;
-    ws.streakWrong++;
-    if (aiDiagText) ws.lastMisconception = aiDiagText;
-
-    // 難度調降（答錯變簡單，退回較基礎的題型鞏固）
-    const prevDiff = p.diffScore;
-    p.diffScore = Math.max(0, p.diffScore - 3);
-    const diffDownMsg = prevDiff > p.diffScore
-      ? `（難度已自動調降為「${tierOf(p.diffScore).name}」，先用簡單一點的題目幫你打穩基礎！）`
-      : '';
-
-    // 如果連勝大於 0 且還有無敵星愛心，跳出詢問視窗「要不要使用無敵星愛心？」
-    if (p.streak > 0 && p.hearts > 0) {
-      openDialog(`
-        <div class="celebrate">
-          <div class="big">💖</div>
-          <h3 style="margin:6px 0">這題兩次提示後還是答錯了！</h3>
-          <p style="font-size:18px;line-height:1.7">
-            原本累積的 <b>${p.streak} 題連勝</b> 即將歸零！<br>
-            你目前還有 <b>${p.hearts} 顆無敵星愛心</b>（${'💖'.repeat(p.hearts)}${'🤍'.repeat(MAX_HEARTS - p.hearts)}），<br>
-            <b>要不要使用 1 顆無敵星愛心保住連勝？</b>
-          </p>
-          <div class="row" style="justify-content:center;margin-top:16px;gap:12px">
-            <button class="btn" id="useHeartBtn">💖 使用 1 顆愛心（保住 ${p.streak} 連勝）</button>
-            <button class="btn ghost" id="noHeartBtn">不用，歸零重新開始</button>
-          </div>
-        </div>
-      `, root => {
-        root.querySelector('#useHeartBtn').onclick = () => {
-          p.hearts--;
-          dlg.close();
-          toast(`已使用 1 顆無敵星愛心！保住 ${p.streak} 題連勝（剩餘 ${p.hearts} 顆）`);
-          finalizeStep(
-            p, q, false,
-            `💖 已消耗 1 顆無敵星愛心，成功保住 <b>${p.streak} 題連勝</b>！（剩餘 ${p.hearts}/${MAX_HEARTS} 顆）${diffDownMsg}`,
-            aiDiagText
-          );
-        };
-        root.querySelector('#noHeartBtn').onclick = () => {
-          const lost = p.streak;
-          p.streak = 0;
-          p.diffScore = 0;
-          dlg.close();
-          finalizeStep(
-            p, q, false,
-            `連勝 ${lost} 題已歸零，難度已重置回「Lv.1 基礎概念」，重新暖身再衝刺！`,
-            aiDiagText
-          );
-        };
-      });
-    } else {
-      // 沒有連勝或愛心已用完 → 直接歸零並降難度
-      const lost = p.streak;
-      p.streak = 0;
-      p.diffScore = 0;
-      const reason = lost > 0
-        ? `無敵星愛心已用完（0/${MAX_HEARTS}），連勝 ${lost} 題歸零，難度調回「Lv.1 基礎概念」重新出發！`
-        : `沒關係，題目已調整為最基礎的「Lv.1 基礎概念」，先熟悉觀念再往上挑戰！`;
-      finalizeStep(p, q, false, reason, aiDiagText);
-    }
+    // Every wrong attempt has already spent one star and recorded its diagnosis.
+    finalizeStep(p, q, false, '第三顆星已用完，累積歸零。下一輪恢復三顆星，從基礎重新開始！', aiDiagText);
   }
 
   function finalizeStep(p, q, isCorrect, statusNote, aiDiagText) {
@@ -1369,7 +1321,7 @@
     const fb = $('#fb');
     const title = isCorrect
       ? `✔ 答對了！（連勝 ${p.streak} / ${GOAL} 題・難度：${tierOf(p.diffScore).name}）`
-      : '🤝 兩次提示後公佈正確答案';
+      : '⭐ 星星用完，公布正確答案';
 
     fb.innerHTML = `
       <div class="fb ${isCorrect ? 'ok' : 'bad'}">
@@ -1388,6 +1340,7 @@
       </div>
     `;
     fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    refreshChallengeHUD(p);
     $('#nextBtn').onclick = () => playView();
   }
 
@@ -1399,7 +1352,7 @@
         <div class="big">🏆</div>
         <h2 style="margin:6px 0">太強了！連續答對 50 題！</h2>
         <p>「五、角」的所有概念、比較、直角判斷與畫圖挑戰全部通關！</p>
-        <p class="muted">總作答 ${p.totalAnswered} 題・最高連勝 ${p.bestStreak} 題・剩餘愛心 ${p.hearts} 顆</p>
+        <p class="muted">總作答 ${p.totalAnswered} 題・最高連勝 ${p.bestStreak} 題・剩餘星星 ${p.hearts} 顆</p>
         <div class="row" style="justify-content:center;margin-top:16px">
           <button class="btn" id="replayBtn">↺ 重新挑戰 50 題</button>
           <a class="btn ghost" href="#/">回到首頁</a>
@@ -1418,9 +1371,9 @@
     };
   }
 
-  // ---------- 題型渲染引擎（兩次提示機制：第 1 錯給提示 1 → 第 2 錯給提示 2 + AI 診斷 → 第 3 錯公佈答案並判歸零/用愛心） ----------
-  function renderQuestion(q, box, onComplete) {
-    let wrongTries = 0; // 0 → 第 1 錯給 hint1 → 第 2 錯給 hint2 + AI診斷 → 第 3 錯結束本題
+  // ---------- 題型渲染引擎（每次答錯扣一顆星，第三顆耗盡立即歸零） ----------
+  function renderQuestion(q, box, p, onComplete) {
+    let wrongTries = 0, completed = false;
     box.innerHTML = `
       <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
         <p class="q" style="flex:1;margin:0 0 10px">${esc(q.q)}</p>
@@ -1435,37 +1388,34 @@
     const qa = $('#qa'), hintBox = $('#hintBox');
 
     function handleAttempt(ok, userInputForDiag) {
+      if (completed) return false;
       if (ok) {
-        hintBox.innerHTML = '';
-        onComplete(true, '');
-        return false;
+        completed = true; hintBox.innerHTML = '';
+        onComplete(true, ''); return false;
       }
       wrongTries++;
-      const diagMsg = q.diagnose ? q.diagnose(userInputForDiag) : '';
-
-      if (wrongTries === 1) {
-        hintBox.innerHTML = `
-          <div class="fb hint">
-            <b>💡 第 1 次提示（還有 2 次機會）</b>
-            <p>${esc(q.hint1)}</p>
-          </div>
-        `;
-        return true;
+      const reset = spendStar(p);
+      let diagMsg = '';
+      try { diagMsg = q.diagnose ? q.diagnose(userInputForDiag) : ''; } catch (_) {}
+      if (!p.weakStats) p.weakStats = {};
+      const ws = p.weakStats[q.skill] || (p.weakStats[q.skill] = { wrong: 0, streakWrong: 0, lastMisconception: '' });
+      ws.wrong++; ws.streakWrong++;
+      if (diagMsg) ws.lastMisconception = diagMsg;
+      saveProg(p); refreshChallengeHUD(p);
+      if (reset) {
+        completed = true; hintBox.innerHTML = '';
+        onComplete(false, diagMsg); return false;
       }
-      if (wrongTries === 2) {
-        hintBox.innerHTML = `
-          <div class="fb hint">
-            <b>💡 第 2 次提示（最後 1 次機會！）</b>
-            <p>${esc(q.hint2)}</p>
-            ${diagMsg ? `<div class="ai-coach"><div class="ai-coach-hd">🤖 AI 幫你抓出錯誤原因</div><div>${esc(diagMsg)}</div></div>` : ''}
-          </div>
-        `;
-        return true;
-      }
-      // wrongTries >= 3：兩次提示已用完，公佈答案並觸發愛心／歸零判定
-      hintBox.innerHTML = '';
-      onComplete(false, diagMsg);
-      return false;
+      const hint = wrongTries === 1 ? q.hint1 : q.hint2;
+      hintBox.innerHTML = `
+        <div class="fb hint">
+          <b>💡 答錯了，已扣 1 顆星（剩下 ${p.hearts} 顆）</b>
+          <p>目前累積 ${p.streak} 題保留，請再試一次！${p.hearts===1?'再答錯一次就會歸零。':''}</p>
+          <p>${esc(hint)}</p>
+          ${wrongTries>1 && diagMsg ? `<div class="ai-coach"><div class="ai-coach-hd">🤖 錯因診斷</div><div>${esc(diagMsg)}</div></div>` : ''}
+        </div>
+      `;
+      return true;
     }
 
     // 1. 一般選擇題
@@ -1751,10 +1701,8 @@
         <button class="btn ghost" data-jump="18">Lv.3 圖形</button>
         <button class="btn ghost" data-jump="30">Lv.4 挑戰</button>
       </div>
-      <p class="set-h">補充無敵星愛心（目前 ${p.hearts}/${MAX_HEARTS} 顆）</p>
-      <div class="row">
-        <button class="btn ghost" id="refillHeartsBtn">💖 補滿 3 顆無敵星愛心</button>
-      </div>
+      <p class="set-h">無敵星（目前 ${p.hearts}/${MAX_HEARTS} 顆）</p>
+      <p class="muted" style="text-align:left">闖關中不可補星；第三顆用完歸零，下一輪自動補滿。</p>
       <p class="set-h">重設進度</p>
       <div class="row">
         <button class="btn ghost" id="rsAll">清除所有連勝與診斷紀錄</button>
@@ -1763,8 +1711,9 @@
       root.querySelector('#cx').onclick = () => { dlg.close(); route(); };
       root.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
         const np = getProg();
+        startRoundIfNeeded(np);
         np.diffScore = +b.dataset.jump;
-        np.streak = +b.dataset.jump;
+        // Difficulty switch must not grant streak credit.
         np.blockAttempts = 0;
         np.blockCorrect = 0;
         np.cleared = false;
@@ -1774,14 +1723,6 @@
         location.hash = '#/play';
         route();
       });
-      root.querySelector('#refillHeartsBtn').onclick = () => {
-        const np = getProg();
-        np.hearts = MAX_HEARTS;
-        saveProg(np);
-        toast('已補滿 3 顆無敵星愛心 💖💖💖');
-        dlg.close();
-        route();
-      };
       const rs = root.querySelector('#rsAll');
       rs.onclick = () => {
         if (!rs.dataset.sure) { rs.dataset.sure = '1'; rs.textContent = '再按一次確定清除'; rs.classList.add('accent'); return; }
