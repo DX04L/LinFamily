@@ -20,7 +20,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261203v2';
+  const APP_VER = '20261204v4';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -276,6 +276,118 @@
   }
 
   // ---------- 題庫生成器（支援兩段式提示 + AI 具體錯因診斷 + 弱點加權抽題） ----------
+  // ---------- 原創練習卷題型與動態變化 ----------
+  function addPracticeBuilders(builders, level) {
+    // Original practice questions aligned to Grade 3, Unit 5; no third-party worksheets copied.
+    const add = (lv, key, skill, build) => { if (level === lv) builders.push({key:'practice-'+key, skill, build}); };
+    const choice = (q, answer, distractors, hint1, hint2, ex, media='') => {
+      const opts = shuffle([answer, ...distractors]);
+      return {type:'choice', q, opts, a:opts.indexOf(answer), media, hint1, hint2, ex,
+        diagnose(i) { return '你選了「'+opts[i]+'」。'+ex; }};
+    };
+    const angles = ['銳角','直角','鈍角'];
+    const category = d => d<90 ? angles[0] : d===90 ? angles[1] : angles[2];
+    const other = (a, list) => list.filter(x=>x!==a);
+    const diagram = (d, r1=47, r2=47, label='', rot=randInt(0,359)) =>
+      svgAngle({w:126,h:126,cx:63,cy:63,r1,r2,a1:rot,a2:rot+d,arcMark:true,label,sw:2.6});
+    const group = items => `<div class="row" style="justify-content:center;flex-wrap:wrap;gap:4px">${items.join('')}</div>`;
+    add(1,'parts-count','parts',()=>{
+      const vertex=pick([true,false]), a=vertex?'1 個':'2 個';
+      return choice(vertex?'一個角有幾個頂點？':'一個角由幾條直直的邊組成？',a,other(a,['1 個','2 個','3 個','4 個']),
+        '看看兩條直線相遇的地方。','角只有一個共同的起點，從這裡伸出兩條邊。','一個角有一個頂點和兩條直直的邊。',diagram(pick([40,90,130])));
+    });
+    add(1,'class-rule','classify',()=>{
+      const t=pick(angles), a=t==='銳角'?'比直角小':t==='直角'?'和直角一樣大':'比直角大';
+      return choice(`${t}和直角相比，有什麼關係？`,a,other(a,['比直角小','和直角一樣大','比直角大','由邊的長短決定']),
+        '拿三角板的直角當標準。','銳角較尖，鈍角張得較開。',`${t}${a}。角的分類與邊長無關。`);
+    });
+    add(1,'daily-corner','has-angle',()=>{
+      const answer=pick(['書本的方形角落','方形磁磚的角落','長方形桌面的角落','三角旗的尖端']);
+      return choice('哪個地方可以找到由兩條直邊相接形成的角？',answer,['圓形硬幣的圓周','圓形盤子的圓周','圓形時鐘的外圍'],
+        '找兩條直直的邊相遇的位置。','只有彎曲的圓周，不是這裡要找的角。',`${answer}有兩條直邊相遇，可找到角。`);
+    });
+    add(1,'triangle-parts','parts',()=>{
+      const vertex=pick([true,false]);
+      return choice(`一個三角形有幾${vertex?'個頂點':'條邊'}？`,'3 個',['1 個','2 個','4 個'],
+        '沿著三角形的外框數。','三角形有三個尖端，也有三條邊。','三角形有三個頂點、三條邊。',
+        `<svg width="150" height="120" viewBox="0 0 150 120"><polygon points="18,105 132,105 65,15" fill="none" stroke="var(--text)" stroke-width="3"/></svg>`);
+    });
+    add(2,'equal-rotation','compare',()=>{
+      const d=pick([35,50,65,90,115,140]), r=randInt(0,359);
+      return choice('甲、乙兩個角的邊長和方向不同，角的大小有什麼關係？','兩角一樣大',['甲比較大','乙比較大','無法比較'],
+        '想像把兩個角的頂點和其中一條邊對齊。','只要張開程度相同，邊畫得再長也不會改變角。','兩個角的張開程度相同，因此一樣大。',group([diagram(d,32,40,'甲',r),diagram(d,54,49,'乙',r+randInt(35,145))]));
+    });
+    add(2,'order-three','order',()=>{
+      const ds=shuffle([randInt(30,55),90,randInt(120,150)]), labels=['甲','乙','丙'];
+      const desc=pick([true,false]), a=labels.slice().sort((x,y)=>(desc?-1:1)*(ds[labels.indexOf(x)]-ds[labels.indexOf(y)])).join(desc?' ＞ ':' ＜ ');
+      const all=['甲乙丙','甲丙乙','乙甲丙','乙丙甲','丙甲乙','丙乙甲'].map(x=>Array.from(x).join(desc?' ＞ ':' ＜ '));
+      return choice(`把下面三個角由${desc?'大到小':'小到大'}排列。`,a,shuffle(other(a,all)).slice(0,3),
+        '先找直角，再判斷比它小和比它大的角。','銳角最小，直角居中，鈍角最大。',`正確順序是 ${a}。`,group(ds.map((d,i)=>diagram(d,randInt(43,53),randInt(43,53),labels[i]))));
+    });
+    add(2,'clock-type','order',()=>{
+      const h=pick([1,2,3,4,5,7,8,9,10,11]), d=Math.min(h,12-h)*30, a=category(d);
+      return choice(`${h} 點整，時針和分針形成的較小的角是哪一種角？`,a,[...other(a,angles),'不是角'],
+        '把分針當成角的一條邊、時針當成另一條邊。','將較小的開口和三角板的直角比較。',`${h} 點整的較小夾角是${a}。`,svgClock({hour:h,min:0}));
+    });
+    add(2,'open-close','compare',()=>{
+      const wider=pick([true,false]), a=wider?'角變大':'角變小';
+      const object=pick(['剪刀的兩片直刀刃','兩根一端固定的木條','兩根在一端相接的吸管']);
+      return choice(`讓${object}的開口${wider?'張得更開':'合得更攏'}，形成的角會怎麼變？`,a,other(a,['角變大','角變小','角不變','只看邊長才能知道']),
+        '想像兩條邊在同一個頂點轉動。','開口越大，角越大；開口越小，角越小。',`開口${wider?'變寬':'變窄'}，所以${a}。`);
+    });
+    add(3,'right-compare','count-right',()=>{
+      const ds=shuffle([90,randInt(35,65),randInt(115,145),randInt(40,70)]), labels=['甲','乙','丙','丁'], a=labels[ds.indexOf(90)];
+      return choice('下列哪一個角可以和三角板的直角完全重合？',a,other(a,labels),
+        '把三角板的頂點和其中一邊對齊。','角的方向不同也可能是直角。',`${a}是直角，與三角板的直角一樣大。`,group(ds.map((d,i)=>diagram(d,47,47,labels[i]))));
+    });
+    add(3,'polygon-rights','count-right',()=>{
+      const shapes=[
+        {p:'24,20 126,20 126,98 24,98',n:4},
+        {p:'24,20 126,98 24,98',n:1},
+        {p:'32,20 125,20 105,98 12,98',n:0},
+        {p:'24,20 105,20 135,98 24,98',n:2},
+        {p:'24,20 126,20 126,56 78,56 78,98 24,98',n:5}
+      ], s=pick(shapes), a=String(s.n)+' 個';
+      const vals=['0 個','1 個','2 個','3 個','4 個','5 個','6 個'];
+      return choice('數一數，這個圖形內部有幾個直角？',a,shuffle(other(a,vals)).slice(0,3),
+        '沿著外框逐個檢查每個頂點的內角。','比直角大或小的內角都不要算進去。',`這個圖形共有 ${s.n} 個直角。`,
+        `<svg width="168" height="140" viewBox="0 0 168 140"><g transform="translate(9 9)"><polygon points="${s.p}" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.8" stroke-linejoin="round"/></g></svg>`);
+    });
+    add(3,'rectangle-property','quad',()=>{
+      const square=pick([true,false]), s=square?randInt(3,8):randInt(4,9), t=square?s:randInt(1,s-1);
+      return choice(`一個四邊形有四個直角，四條邊依序長 ${s}、${t}、${s}、${t} 公分。它最適合稱為什麼？`,square?'正方形':'長方形（不是正方形）',
+        square?['長方形（不是正方形）','三角形','圓形']:['正方形','三角形','圓形'],
+        '先檢查四個角，再比較四條邊。','四個直角且四邊等長是正方形；只有對邊等長的是一般長方形。',square?'四個直角、四條邊等長，因此是正方形。':'四個直角、對邊等長而相鄰邊不同長，因此是長方形。');
+    });
+    add(3,'quad-common','quad',()=>{
+      const a=pick(['都有 4 個直角','都有 4 條邊','都有 4 個頂點','相對的兩條邊一樣長']);
+      return choice('下列哪一項是正方形與長方形共同具備的特徵？',a,['都只有 3 條邊','都沒有直角','都必須四條邊一樣長'],
+        '想想兩種圖形的角、邊及頂點。','長方形的相鄰邊不一定等長。',`正方形與長方形${a.replace(/^都有/,'都有')}。`);
+    });
+    add(4,'mixed-count','escape',()=>{
+      const ds=shuffle([randInt(32,62),randInt(35,65),90,randInt(115,150),pick([45,90,130]),pick([40,90,140])]);
+      const t=pick(angles), n=ds.filter(d=>category(d)===t).length, a=n+' 個';
+      return choice(`觀察六個角，只數${t}，一共有幾個？`,a,shuffle(other(a,['0 個','1 個','2 個','3 個','4 個','5 個','6 個'])).slice(0,3),
+        '先把每個角和直角比較。',`找出${t}並逐一計數，不要把其他種類算進去。`,`其中${t}共有 ${n} 個。`,group(ds.map((d,i)=>diagram(d,40,45,String(i+1)))));
+    });
+    add(4,'grid-draw-plan','draw-angle',()=>{
+      const target=pick(angles), pts=shuffle([{name:'甲',p:[4,1],t:'銳角'},{name:'乙',p:[2,0],t:'直角'},{name:'丙',p:[0,1],t:'鈍角'},{name:'丁',p:[4,3],t:'銳角'}].slice(0,3).concat([{name:'戊',p:[0,2],t:'平直'}]));
+      const x=c=>25+40*c,y=r=>23+40*r; let grid='';
+      for(let i=0;i<5;i++){grid+=`<line x1="${x(i)}" y1="${y(0)}" x2="${x(i)}" y2="${y(4)}" stroke="var(--line)"/><line x1="${x(0)}" y1="${y(i)}" x2="${x(4)}" y2="${y(i)}" stroke="var(--line)"/>`;}
+      const media=`<svg width="215" height="210" viewBox="0 0 215 210">${grid}<line x1="${x(2)}" y1="${y(2)}" x2="${x(4)}" y2="${y(2)}" stroke="var(--text)" stroke-width="4"/><circle cx="${x(2)}" cy="${y(2)}" r="5" fill="var(--text)"/>${pts.map(v=>`<circle cx="${x(v.p[0])}" cy="${y(v.p[1])}" r="4" fill="var(--main)"/><text x="${x(v.p[0])+8}" y="${y(v.p[1])-7}" fill="var(--text)" font-size="14">${v.name}</text>`).join('')}</svg>`;
+      const a=pts.find(v=>v.t===target).name;
+      return choice(`從黑點再連一條線到哪個點，可以和原本的黑線形成${target}？`,a,other(a,pts.map(v=>v.name)),
+        '黑點是共同的頂點，原本的黑線是其中一條邊。','想像另一條邊和原本黑線形成的較小夾角，再與直角比較。',`連到${a}點會形成${target}。`,media);
+    });
+    add(4,'draw-square','draw-rect',()=>{
+      const n=randInt(2,5);
+      return {type:'grid-rect',q:`每格邊長是 1 公分，請點選兩個對角頂點，畫一個邊長 ${n} 公分的正方形。`,
+        cols:8,rows:7,longLen:n,shortLen:n,
+        hint1:'正方形的四條邊都一樣長。',hint2:`橫向、直向都要數 ${n} 個格子間隔。`,
+        diagnose(w,h){return `要畫出橫向與直向都是 ${n} 格的正方形。`;},ex:`正方形的四條邊都是 ${n} 公分，四個角都是直角。`};
+    });
+  }
+
   function generateQuestion(p) {
     const tier = tierOf(p.diffScore);
     const builders = [];
@@ -840,6 +952,8 @@
         }
       });
     }
+
+    addPracticeBuilders(builders, tier.lv);
 
     // ---------- 弱點加權抽題：如果某個知識點最近連續答錯，AI 優先安排同類型鞏固 ----------
     let pool = builders.filter(b => b.key !== p.lastQKey);
