@@ -459,7 +459,8 @@
 
   <script src="https://clc-dx04.pages.dev/shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
   <script src="https://clc-dx04.pages.dev/shared/desktop/desktop.v1.js?v=37"></script>
-  <script src="https://clc-dx04.pages.dev/shared/desktop/app-entries.v1.js?v=9"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/app-entries.v1.js?v=10"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/app-cabinet.v1.js?v=1"></script>
   <script>
     // 開發準則：確認／操作用的彈出視窗一次只能有一個。開新的對話框時，自動關掉其他對話框和留言板的彈窗。
     // 例外（刻意疊在上面的設計）：圖片裁切 clc-crop，或 dialog 加 data-stack。
@@ -1247,7 +1248,8 @@
 
     // ---------- 權限管理 ----------
     // ---------- 所有 App（預設桌面＝目前全部 App）／新 App 通知 ----------
-    const onDesk = a => apps.some(m => m.id === a.id);
+    // DX publishes the common helper first; keep the original local behavior if unavailable.
+    const onDesk = a => window.clcAppCabinet?.contains(apps,a.id) ?? apps.some(m => m.id === a.id);
     const locked = a => !isSuper() && !isOpen(a);
     const newApps = () => role && myDesk ? globalApps.filter(a => !a.deleted && !mySeen.includes(a.id) && !onDesk(a) && !locked(a)) : [];
     async function addToDesk(a) {
