@@ -1158,7 +1158,7 @@
     else if(missing.length&&(lv<5||p.streak%2===0)){
       const local=missing.filter(b=>b.level===lv);
       pool=local.length?local:missing;
-    }else if(lv===5)pool=all.filter(b=>b.level>=3);
+    }else if(lv===5)pool=all.filter(b=>b.level===5);
     if(!pool.length)pool=eligible.length?eligible:all;
     const different=pool.filter(b=>b.key!==p.lastQKey);if(different.length)pool=different;
     const fresh=pool.filter(b=>!m.used[b.key]);if(fresh.length)pool=fresh;
