@@ -322,3 +322,17 @@ html.dark .lfc-top { background:rgba(0,0,0,.22); border-bottom-color:rgba(255,25
 .lfc-ed-top { position:absolute; top:0; left:0; right:0; z-index:6; display:flex; justify-content:space-between; padding:calc(12px + env(safe-area-inset-top)) 18px 8px; }
 .lfc-ed-top button { font-size:17px; font-weight:700; padding:6px 4px !important; text-shadow:0 1px 3px rgba(0,0,0,.6); }
 .lfc-ed-cropbar { background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; }
+
+/* Messenger bulk actions — isolated from normal chat layout. */
+.lfc-bulkbar[hidden] { display:none; }
+.lfc-bulkbar { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--border); background:var(--surface); }
+.lfc-bulkbar button { min-height:40px; padding:6px 12px; border:0; border-radius:8px; background:var(--btn); color:var(--text); cursor:pointer; font:inherit; }
+.lfc-bulkbar #lfcBulkApply { background:#b42332; color:white; }
+.lfc-bulkbar button:disabled { opacity:.45; cursor:default; }
+.lfc-bulkbar span { font-size:13px; }
+.lfc-bulk-mode .lfc-bar, .lfc-bulk-mode .lfc-reply { display:none; }
+.lfc-bulk-mode .lfc-row { position:relative; padding-left:32px; cursor:pointer; }
+.lfc-bulkcheck { position:absolute; left:0; top:4px; width:24px; height:24px; border:1.5px solid var(--sage); border-radius:6px; color:#fff; background:transparent; font-size:16px; padding:0; cursor:pointer; }
+.lfc-bulkcheck[aria-pressed="true"] { background:#36764a; border-color:#36764a; }
+.lfc-bulkcheck:disabled { opacity:.25; cursor:default; }
+.lfc-bulk-mode .lfc-row .lfc-col { max-width:74%; }
