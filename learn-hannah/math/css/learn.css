@@ -335,3 +335,36 @@ html.dark .heart b { color: #111; }
 .ai-coach-hd { font-weight: 700; color: var(--main); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
 .weak-badge { display: inline-block; padding: 2px 9px; border-radius: 8px; font-size: 13px; font-weight: 700;
   background: var(--accent-soft); color: var(--accent); margin-left: 6px; }
+
+/* Math v6 — existing repo Bpmf font, enlarged question illustrations and touch targets. */
+#qbox, #fb, .concept-grid {
+  font-family: var(--zy);
+}
+html.nozy #qbox, html.nozy #fb, html.nozy .concept-grid {
+  font-family: var(--plain);
+}
+#qbox .q, #qbox .opt, #hintBox .fb, #fb .fb { line-height: 1.85; }
+#qbox button, #fb button { font-family: inherit; }
+#qbox .svg-stage { padding: 8px; width: 100%; min-width: 0; }
+#qbox .svg-stage > svg { width: min(100%, 440px); height: auto; }
+#qbox .svg-stage > .row { width: 100%; justify-content: center; flex-wrap: wrap; gap: 8px !important; }
+#qbox .svg-stage > .row > svg { flex: 0 1 calc(50% - 5px); width: calc(50% - 5px); max-width: 300px; min-width: 0; height: auto; }
+#qbox .svg-stage > div[style*="grid-template-columns:repeat(4,1fr)"] {
+  width: 100% !important; max-width: 600px !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+#qbox .svg-stage > div[style*="grid-template-columns:repeat(4,1fr)"] svg { width: 100%; height: auto; }
+#qbox .draw-wrap { width: 100%; }
+#qbox .draw-wrap svg { width: min(100%, 560px); height: auto; }
+#qbox .draw-wrap #markSvg { width: min(100%, 480px); }
+#qbox .opt.card-opt { min-width: 0; padding: 8px 6px; }
+#qbox .opt.card-opt svg { width: min(100%, 250px); height: auto; }
+#qbox .draw-tools .btn { min-height: 48px; }
+@media (max-width: 700px) {
+  #qbox .svg-stage { padding: 4px; margin: 8px 0 12px; }
+  #qbox .svg-stage > div[style*="grid-template-columns:repeat(4,1fr)"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #qbox .q { line-height: 1.9; }
+  #qbox .opt { line-height: 1.8; }
+}
