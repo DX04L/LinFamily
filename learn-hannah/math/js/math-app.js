@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261204v10';
+  const APP_VER = '20261204v11';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -138,6 +138,11 @@
       if(p.hearts===0&&p.streak===0)p.hearts=MAX_HEARTS;
     }
     if(!p.mastery.topics)p.mastery.topics={};
+    if(!Number.isInteger(p.stage)||p.stage<1||p.stage>3)p.stage=1;
+    if(!p.stageAwards||typeof p.stageAwards!=='object')p.stageAwards={};
+    if(!p.stageSchema){p.stageSchema=1;p.diffScore=Math.max(0,Math.min(GOAL,Number(p.diffScore)||0));}
+    if(!p.mastery.stageKeys)p.mastery.stageKeys={};
+    if(p.streak>=GOAL)awardStage(p);
     if(!p.weakStats)p.weakStats={};
     return p;
   }
@@ -149,14 +154,39 @@
     r.correct++;if(clean&&!r.cleanKeys.includes(q.key))r.cleanKeys.push(q.key);
     m.used[q.key]=(m.used[q.key]||0)+1;
     if(clean&&q.topic)m.topics[q.topic]=(m.topics[q.topic]||0)+1;
+    if(clean)m.stageKeys[q.key]=(m.stageKeys[q.key]||0)+1;
   }
-  function coverage(p){
-    return REQUIRED_TOPICS.filter(k=>(p.mastery.topics?.[k]||0)>0).length;
+  const STAGES=[
+    {name:'簡單',desc:'認識角、比較大小、基本操作',min:1,max:2,steps:[[0,1],[12,2]]},
+    {name:'中級',desc:'角的分類、圖形應用、三角板與畫圖',min:2,max:4,steps:[[0,2],[10,3],[30,4]]},
+    {name:'高級',desc:'複合圖形、剪紙、重疊、綜合推理',min:3,max:5,steps:[[0,3],[8,4],[20,5]]}
+  ];
+  const ADVANCED_KEYS=['curr-cut-corners','curr-cut-rights','curr-overlap','curr-split-multi','curr-inference','curr-angle-in-rect','curr-missing-side','curr-square-cut'];
+  function stageInfo(p){return STAGES[p.stage-1]||STAGES[0];}
+  function stageLevel(p){const st=stageInfo(p);return st.steps.reduce((lv,[at,v])=>p.diffScore>=at?v:lv,st.min);}
+  function requiredStage(p){
+    if(p.stage===3)return ADVANCED_KEYS;
+    return REQUIRED_TOPICS.slice(p.stage===1?0:15,p.stage===1?15:30).map(t=>'curr-'+t);
   }
+  function stageHas(p,key){return !!p.mastery.stageKeys[key]||(p.stage!==3&&key.startsWith('curr-')&&!!p.mastery.topics[key.slice(5)]);}
+  function coverage(p){return requiredStage(p).filter(k=>stageHas(p,k)).length;}
   function isMastered(p){
     const m=p.mastery;
-    return p.streak>=GOAL&&p.hearts===MAX_HEARTS&&m.errors===0&&m.legacy===0&&!m.practice&&coverage(p)===REQUIRED_TOPICS.length;
+    return p.streak>=GOAL&&p.hearts===MAX_HEARTS&&m.errors===0&&m.legacy===0&&!m.practice&&coverage(p)===requiredStage(p).length;
   }
+  function awardStage(p){
+    if(p.streak<GOAL)return false;
+    p.cleared=true;
+    if(!p.stageAwards[p.stage])p.stageAwards[p.stage]={at:new Date().toISOString(),correct:GOAL,hearts:p.hearts,covered:coverage(p),required:requiredStage(p).length,mastered:isMastered(p)};
+    return true;
+  }
+  function advanceStage(p){
+    if(!p.stageAwards[p.stage]||p.stage>=3)return false;
+    p.stage++;restartRound(p);p.diffScore=0;p.blockAttempts=0;p.blockCorrect=0;p.lastQKey='';
+    return true;
+  }
+  function starCount(p){return [1,2,3].filter(n=>p.stageAwards[n]).length;}
+  function stageStars(p){return [1,2,3].map(n=>p.stageAwards[n]?'⭐':'☆').join(' ');}
   function registerWrong(p,q,diag){
     const m=initMastery(p).mastery, ws=p.weakStats[q.skill]||(p.weakStats[q.skill]={wrong:0,streakWrong:0,lastMisconception:''});
     ws.wrong++;ws.streakWrong++;if(diag)ws.lastMisconception=diag;
@@ -166,7 +196,7 @@
   function restartRound(p,lower=false){
     if(lower)p.diffScore=Math.max(0,p.diffScore-3);
     p.streak=0;p.hearts=MAX_HEARTS;p.cleared=false;
-    p.mastery.round={};p.mastery.used={};p.mastery.topics={};p.mastery.errors=0;p.mastery.legacy=0;p.mastery.practice=false;p.bugSkipStreak=0;
+    p.mastery.round={};p.mastery.used={};p.mastery.topics={};p.mastery.stageKeys={};p.mastery.errors=0;p.mastery.legacy=0;p.mastery.practice=false;p.bugSkipStreak=0;
     delete p.pendingHeart;
   }
   function spendHeart(p){
@@ -178,7 +208,7 @@
     const stars = $('#challengeStars'), streak = $('#challengeStreak'), level = $('#challengeLevel');
     if (stars) { stars.textContent = starIcons(p); stars.setAttribute('aria-label', '剩餘 '+p.hearts+' 顆愛心'); }
     if (streak) streak.textContent = p.streak;
-    if (level) level.textContent = tierOf(p.diffScore).name;
+    if (level) level.textContent = stageInfo(p).name+'｜'+tierForLevel(stageLevel(p)).name;
     document.querySelectorAll('.milestones .ms-dot').forEach((dot,i) => {
       const n=(i+1)*5;
       dot.classList.toggle('on',p.streak>=n && n%10!==0);
@@ -187,6 +217,7 @@
   }
 
   // 難度分級依據 diffScore（答對往上升、答錯往下降）
+  function tierForLevel(lv){return tierOf([0,0,5,15,25,35][lv]||0);}
   function tierOf(diffScore){
     if(diffScore<5)return {lv:1,name:'Lv.1 基礎認識',desc:'頂點、邊、角的分類'};
     if(diffScore<15)return {lv:2,name:'Lv.2 理解比較',desc:'大小、三角板、時鐘'};
@@ -1304,25 +1335,29 @@
     return q;
   }
 
-  function generateQuestion(p, replacementLevel) {
-    const m=initMastery(p).mastery,lv=tierOf(p.diffScore).lv;
-    const all=[1,2,3,4,5].flatMap(collectBuilders),eligible=all.filter(b=>b.level<=lv);
-    const missing=b=>REQUIRED_TOPICS.includes(b.topic)&&!m.topics[b.topic];
-    const deficits=REQUIRED_TOPICS.filter(t=>!m.topics[t]).length;
+  function generateQuestion(p,replacementLevel){
+    const m=initMastery(p).mastery,st=stageInfo(p),lv=stageLevel(p);
+    const all=[1,2,3,4,5].flatMap(collectBuilders);
+    const scoped=all.filter(b=>b.level>=st.min&&b.level<=st.max);
+    const eligible=scoped.filter(b=>b.level<=lv);
+    const required=requiredStage(p);
+    const missing=b=>required.includes(b.key)&&!stageHas(p,b.key);
+    const deficits=required.filter(k=>!stageHas(p,k)).length;
     const remaining=GOAL-p.streak;
     let pool=eligible.filter(b=>b.level===lv);
+    const local=pool.filter(missing),prior=eligible.filter(missing);
     const weak=eligible.filter(b=>(p.weakStats[b.skill]?.streakWrong||0)>0&&b.level>=lv-1);
-    const local=pool.filter(missing), prior=eligible.filter(missing);
-    if(deficits>=Math.max(1,remaining-1)&&all.some(missing)&&!m.legacy&&!m.errors)pool=all.filter(missing);
-    else if(weak.length&&p.streak%3===0&&(!local.length||m.errors))pool=weak;
+    if(deficits>=Math.max(1,remaining-2)&&scoped.some(missing))pool=scoped.filter(missing);
     else if(local.length)pool=local;
-    else if(prior.length&&lv<5)pool=prior;
-    else if(lv===5&&prior.length&&p.streak%3===0)pool=prior;
-    else if(lv===5){const advanced=pool.filter(b=>b.key.startsWith('curr-'));if(advanced.length&&p.streak%2===0)pool=advanced;}
-    if(Number.isInteger(replacementLevel)&&replacementLevel>=1&&replacementLevel<=5){pool=all.filter(b=>b.level===replacementLevel);const need=pool.filter(missing);if(need.length>1)pool=need;}
-    if(!pool.length)pool=eligible.length?eligible:all;
+    else if(prior.length&&p.streak%3===0)pool=prior;
+    else if(weak.length&&p.streak%3===0)pool=weak;
+    if(Number.isInteger(replacementLevel)&&replacementLevel>=st.min&&replacementLevel<=st.max){
+      pool=scoped.filter(b=>b.level===replacementLevel);
+      const need=pool.filter(missing);if(need.length>1)pool=need;
+    }
+    if(!pool.length)pool=eligible.length?eligible:scoped;
     const different=pool.filter(b=>b.key!==p.lastQKey);if(different.length)pool=different;
-    const fresh=pool.filter(b=>!m.used[b.key]);if(fresh.length)pool=fresh;
+    const least=Math.min(...pool.map(b=>m.used[b.key]||0));pool=pool.filter(b=>(m.used[b.key]||0)===least);
     const weighted=pool.flatMap(b=>Array((p.weakStats[b.skill]?.streakWrong||0)>0?3:1).fill(b));
     const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;q.topic=chosen.topic;return diversifyQuestion(q,p);
   }
@@ -1330,73 +1365,36 @@
   // ---------- 畫面：首頁 ----------
   function homeView() {
     TTS.stop();
-    head('三年級數學｜五、角', false);
-    const p = getProg();
-    const tier = tierOf(p.diffScore);
-    const pct = Math.min(100, Math.round((p.streak / GOAL) * 100));
-    const weak = analyzeWeakness(p);
-
-    app.innerHTML = `
-      <div class="hero">
-        <p>國小數學 3 上單元卷</p>
-        <h2>📐 五、角</h2>
-        <p>自適應難度特訓・連續答對 50 題即過關！</p>
+    head('三年級數學｜五、角',false);
+    const p=getProg(),st=stageInfo(p),weak=analyzeWeakness(p);
+    const n=starCount(p),pct=Math.min(100,Math.round(p.streak/GOAL*100));
+    app.innerHTML=`
+      <div class="hero"><p>國小數學 3 上單元卷</p><h2>📐 五、角</h2><p>三大星星・三個階段各 50 題・共 150 題</p></div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:40px;letter-spacing:8px;color:#e4a522" aria-label="已獲得 ${n} 顆大星星">${stageStars(p)}</div>
+        <h3 style="margin:4px 0">${n===3?'🏆 單元全部完成！':'已獲得 '+n+' / 3 顆大星星'}</h3>
+        <p class="muted" style="margin:4px 0">每關獨立保存，隨時休息，下次繼續。</p>
       </div>
-
-      <div class="card">
-        <div class="streak-bar">
-          <span>🔥 連勝：<span class="streak-num">${p.streak}</span> / ${GOAL}</span>
-          <span class="hearts-pill" title="三顆愛心，每顆可以保住一次累積">${starIcons(p)}</span>
-          <span class="lv-pill">${tier.name}</span>
-        </div>
-        <div class="progress"><i style="width:${pct}%"></i></div>
-        <p class="muted" style="text-align:left;font-size:15px;margin:6px 0 12px">
-          答對就累積；答錯可選擇使用愛心保住累積，或從零開始。三顆愛心可救三次，用完再答錯就歸零。<b>答對 50 題過關！</b>最高連勝：<b>${p.bestStreak}</b> 題。
-        </p>
-        ${weak ? `
-          <div class="ai-coach" style="margin-bottom:14px">
-            <div class="ai-coach-hd">🤖 AI 學習診斷小老師 <span class="weak-badge">重點加強：${esc(weak.skillName)}</span></div>
-            <div>${esc(weak.advice)}</div>
-          </div>
-        ` : ''}
-        <div class="row">
-          <button class="btn" id="startBtn" style="flex:1;font-size:20px">${p.cleared ? '🏆 已過關！繼續挑戰' : p.streak > 0 ? '▶ 繼續連勝闖關' : '▶ 開始闖關（從第 1 題）'}</button>
-          <button class="btn ghost" id="conceptBtn">📖 單元概念</button>
-        </div>
-      </div>
-
       <div class="units" style="grid-template-columns:1fr">
-        <button class="unit ${p.cleared ? 'done' : ''}" id="unitCard">
-          <span class="ic">📐</span>
-          <span class="ut">
-            <b>五、角｜50 題連勝大挑戰</b>
-            <small>${p.cleared ? '✅ 恭喜連續完成 50 題過關！' : `${tier.name}・${tier.desc}`}</small>
-          </span>
-          <span class="heart star" title="目前連勝">
-            <svg viewBox="0 0 24 23" aria-hidden="true"><path d="M12 1.2l3.2 6.6 7.2 1-5.2 5.1 1.3 7.2L12 17.7l-6.5 3.4 1.3-7.2L1.6 8.8l7.2-1z"/></svg>
-            <b>${p.streak}</b>
-          </span>
-        </button>
+        ${STAGES.map((x,i)=>{const num=i+1,done=!!p.stageAwards[num],current=num===p.stage;return `<button class="unit ${done?'done':''}" data-stage="${num}" ${!current?'disabled':''} style="${!done&&!current?'opacity:.65':''}">
+          <span class="ic" style="font-size:28px">${done?'⭐':current?'☆':'🔒'}</span>
+          <span class="ut"><b>第 ${num} 關｜${x.name}</b><small>${done?'已過關・大星星已保留':current?p.streak+' / 50 題・'+x.desc:x.desc+'・完成前一關解鎖'}</small></span>
+          <span class="muted">${done?'50/50':current?p.streak+'/50':'50題'}</span></button>`;}).join('')}
       </div>
-
-      <div class="row" style="margin-top:16px">
-        <button class="btn ghost" id="resetHomeBtn">↺ 重新歸零</button>
-        <span class="spacer"></span>
-        <button class="btn ghost" id="setHomeBtn">⚙ 設定</button>
+      <div class="card">
+        <div class="streak-bar"><span>第 ${p.stage} 關：<span class="streak-num">${p.streak}</span> / 50</span><span class="hearts-pill">${starIcons(p)}</span><span class="lv-pill">${st.name}</span></div>
+        <div class="progress"><i style="width:${pct}%"></i></div>
+        <p class="muted" style="text-align:left;font-size:15px">每關三顆愛心，每顆可救一次；用完再答錯或選擇不用，只有目前這一關的題數歸零。已取得的大星星不會消失。</p>
+        ${weak?`<div class="ai-coach" style="margin-bottom:14px"><div class="ai-coach-hd">🤖 AI 學習診斷小老師 <span class="weak-badge">重點加強：${esc(weak.skillName)}</span></div><div>${esc(weak.advice)}</div></div>`:''}
+        <div class="row"><button class="btn" id="startBtn" style="flex:1;font-size:20px">${p.cleared?(n===3?'🏆 查看完成紀錄':'⭐ 查看過關・開始下一關'):p.streak?'▶ 繼續第 '+p.stage+' 關':'▶ 開始第 '+p.stage+' 關'}</button><button class="btn ghost" id="conceptBtn">📖 單元概念</button></div>
       </div>
+      <div class="row" style="margin-top:16px"><button class="btn ghost" id="resetHomeBtn" ${p.cleared?'disabled':''}>↺ 本關重新歸零</button><span class="spacer"></span><button class="btn ghost" id="setHomeBtn">⚙ 設定</button></div>
     `;
-
-    $('#startBtn').onclick = () => { location.hash = '#/play'; };
-    $('#unitCard').onclick = () => { location.hash = '#/play'; };
-    $('#conceptBtn').onclick = () => { location.hash = '#/concept'; };
-    $('#setHomeBtn').onclick = () => settingsDialog();
-    $('#resetHomeBtn').onclick = () => {
-      const b = $('#resetHomeBtn');
-      if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '再按一次確定歸零'; b.classList.add('accent'); return; }
-      restartRound(p);saveProg(p);
-      toast('累積歸零，三顆愛心恢復，學習程度保留！');
-      homeView();
-    };
+    $('#startBtn').onclick=()=>{location.hash='#/play';};
+    app.querySelectorAll('[data-stage]:not([disabled])').forEach(b=>b.onclick=()=>{location.hash='#/play';});
+    $('#conceptBtn').onclick=()=>{location.hash='#/concept';};
+    $('#setHomeBtn').onclick=()=>settingsDialog();
+    $('#resetHomeBtn').onclick=()=>{const b=$('#resetHomeBtn');if(p.cleared)return;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='再按一次確定歸零';return;}restartRound(p);saveProg(p);toast('本關歸零，已取得的大星星保留！');homeView();};
   }
 
   // ---------- 畫面：單元概念整理 ----------
@@ -1444,17 +1442,13 @@
   // ---------- 畫面：循環闖關 ----------
   function playView(replacementLevel) {
     TTS.stop();
-    head('五、角｜闖關特訓', true);
     const p = getProg();
-    if (p.streak >= GOAL && !p.cleared) {
-      p.cleared = true;
-      saveProg(p);
-    }
-    if (p.streak >= GOAL) return victoryView(p);
+    head('五、角｜第 '+p.stage+' 關・'+stageInfo(p).name,true);
+    if(p.streak>=GOAL){awardStage(p);saveProg(p);return victoryView(p);}
 
     if(p.pendingHeart)return resumeHeartDecision(p);
-    const tier = tierOf(p.diffScore);
     const q = generateQuestion(p,replacementLevel);
+    const tier = tierForLevel(q.level);
     p.lastQKey = q.key;
     saveProg(p);
 
@@ -1468,9 +1462,10 @@
     app.innerHTML = `
       <div class="card">
         <div class="qhead">
-          <span class="lv-pill" id="challengeLevel">${tier.name}</span>
+          <span class="lv-pill" id="challengeLevel">${stageInfo(p).name}｜${tier.name}</span>
           <span><span id="challengeStars" aria-label="剩餘 ${p.hearts} 顆愛心">${starIcons(p)}</span> ｜ 🔥 <b id="challengeStreak">${p.streak}</b>/${GOAL}</span>
         </div>
+        <div style="text-align:center;font-size:22px;color:#e4a522" aria-label="已獲得 ${starCount(p)} 顆大星星">${stageStars(p)}</div>
         <div class="milestones">${dots}</div>
         <div id="qbox"></div>
         <div id="fb"></div>
@@ -1513,11 +1508,11 @@
     let celebText = '';
 
     if (p.streak >= GOAL) {
-      p.cleared = true;
+      awardStage(p);
       triggerCelebrate = true;
       celebBig = true;
       celebCheer = false;
-      celebText = isMastered(p) ? '50 題全對！數學小達人！' : '完成 50 題過關！';
+      celebText = p.stage===3 ? '三顆大星星！單元全部完成！' : '第 '+p.stage+' 關完成！獲得大星星！';
     } else if (p.blockAttempts >= 5) {
       triggerCelebrate = true;
       if (p.blockCorrect === 5) {
@@ -1541,7 +1536,7 @@
 
     const fb = $('#fb');
     const title = isCorrect
-      ? `✔ 答對了！（連勝 ${p.streak} / ${GOAL} 題・難度：${tierOf(p.diffScore).name}）`
+      ? `✔ 答對了！（連勝 ${p.streak} / ${GOAL} 題・難度：${tierForLevel(stageLevel(p)).name}）`
       : '💡 公布正確答案';
 
     fb.innerHTML = `
@@ -1557,7 +1552,7 @@
         ` : ''}
       </div>
       <div class="row end" style="margin-top:12px">
-        <button class="btn" id="nextBtn">${p.streak >= GOAL ? '查看過關獎盃 🏆' : '下一題 ›'}</button>
+        <button class="btn" id="nextBtn">${p.streak >= GOAL ? '查看大星星 ⭐' : '下一題 ›'}</button>
       </div>
     `;
     fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1566,29 +1561,23 @@
   }
 
   // ---------- 畫面：連續答對 50 題過關慶祝頁 ----------
-  function victoryView(p) {
-    head('恭喜過關！', true);
-    app.innerHTML = `
+  function victoryView(p){
+    awardStage(p);saveProg(p);
+    const n=starCount(p),a=p.stageAwards[p.stage],done=n===3;
+    head(done?'單元全部完成！':'第 '+p.stage+' 關過關！',true);
+    app.innerHTML=`
       <div class="card celebrate">
-        <div class="big">🏆</div>
-        <h2 style="margin:6px 0">${isMastered(p)?'數學小達人！50 題全對！':'太強了！完成 50 題！'}</h2>
-        <p>${isMastered(p)?'三顆愛心完整保留，30 個核心知識點均已驗證。':'單元過關！繼續挑戰可以加強尚未驗證的觀念。'}</p>
-        <p class="muted">本輪首次答對的核心知識點：${coverage(p)}/${REQUIRED_TOPICS.length}</p>
-        <p class="muted">總作答 ${p.totalAnswered} 題・最高連勝 ${p.bestStreak} 題・剩餘愛心 ${p.hearts} 顆</p>
+        <div class="big">${done?'🏆':'⭐'}</div>
+        <h2 style="margin:6px 0">${done?'三顆大星星！150 題全部完成！':'第 '+p.stage+' 關｜'+stageInfo(p).name+'・50 題完成！'}</h2>
+        <p style="font-size:36px;color:#e4a522">${stageStars(p)}</p>
+        <p>已獲得 ${n} / 3 顆大星星。${done?'恭喜完成「五、角」！':'可以休息，下次再挑戰下一關。'}</p>
+        <p class="muted">本關首次答對的必考題型：${a.covered}/${a.required}・剩餘愛心 ${a.hearts} 顆${a.mastered?'・全對精熟！':''}</p>
         <div class="row" style="justify-content:center;margin-top:16px">
-          <button class="btn" id="replayBtn">↺ 重新挑戰 50 題</button>
-          <a class="btn ghost" href="#/">回到首頁</a>
+          ${!done?'<button class="btn" id="nextStage">▶ 開始下一關（50 題）</button>':''}
+          <a class="btn ghost" href="#/">回首頁・下次繼續</a>
         </div>
-      </div>
-    `;
-    $('#replayBtn').onclick = () => {
-      restartRound(p);
-      p.blockAttempts = 0;
-      p.blockCorrect = 0;
-      p.cleared = false;
-      saveProg(p);
-      playView();
-    };
+      </div>`;
+    const btn=$('#nextStage');if(btn)btn.onclick=()=>{if(advanceStage(p)){saveProg(p);playView();}};
   }
 
   // ---------- 題型渲染引擎（自主選擇保命愛心） ----------
@@ -2024,13 +2013,9 @@
         <button class="btn" id="cx">完成</button>
       </div>
       <p class="muted" style="text-align:left;font-size:13px;margin:0">版本 ${APP_VER}</p>
-      <p class="set-h">跳到指定難度（測試／練習用）</p>
+      <p class="set-h">本關難度（測試／練習用，不跳關）</p>
       <div class="row">
-        <button class="btn ghost" data-jump="0">Lv.1 基礎</button>
-        <button class="btn ghost" data-jump="5">Lv.2 比較</button>
-        <button class="btn ghost" data-jump="15">Lv.3 圖形</button>
-        <button class="btn ghost" data-jump="25">Lv.4 挑戰</button>
-        <button class="btn ghost" data-jump="35">Lv.5 精熟</button>
+        ${stageInfo(p).steps.map(([at,lv])=>`<button class="btn ghost" data-jump="${at}" ${p.cleared?'disabled':''}>${tierForLevel(lv).name}</button>`).join('')}
       </div>
       <p class="set-h">愛心（目前 ${p.hearts}/${MAX_HEARTS} 顆）</p>
       <p class="muted" style="text-align:left">每顆可保住一次累積，用完後再答錯就歸零。</p>
@@ -2039,13 +2024,13 @@
       <p class="muted" style="text-align:left;font-size:13px">請先匯出保存，再清除；回報不會自動上傳。</p>
       <p class="set-h">重設進度</p>
       <div class="row">
-        <button class="btn ghost" id="rsAll">清除所有連勝與診斷紀錄</button>
+        <button class="btn ghost" id="rsAll">清除三關星星、所有進度與診斷紀錄</button>
       </div>
     `, root => {
       root.querySelector('#cx').onclick = () => { dlg.close(); route(); };
       root.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
         const np = getProg();
-        if(np.pendingHeart){dlg.close();return playView();}
+        if(np.pendingHeart||np.cleared){dlg.close();return playView();}
         np.diffScore = +b.dataset.jump;
         np.mastery.practice=true;
         // Difficulty switch must not grant streak credit.
@@ -2053,7 +2038,7 @@
         np.blockCorrect = 0;
         np.cleared = false;
         saveProg(np);
-        toast(`已切換至 ${tierOf(np.diffScore).name}`);
+        toast(`已切換至 ${tierForLevel(stageLevel(np)).name}`);
         dlg.close();
         location.hash = '#/play';
         route();
