@@ -483,6 +483,36 @@
     });
   }
 
+  function addWorksheetMarking(builders,level) {
+    const add=(lv,key,skill,build)=>{if(level===lv)builders.push({key:'worksheet-'+key,skill,build});};
+    const pointQ=(q,points,correct,paths,markRight=false)=>({type:'point-select',q,points,correct,paths,markRight,
+      hint1:'沿著外框檢查每一個標示點，兩條直邊相遇才是角。',
+      hint2:markRight?'拿三角板的直角比對，只選內角與直角一樣大的頂點。':'不在兩條直邊相交處的點不要選。',
+      diagnose(){return '再檢查是否漏選了正確位置，或選到了不符合條件的位置。';},
+      ex:`正確位置共 ${correct.length} 處，分別是 ${correct.map(i=>points[i].label).join('、')}。`});
+    const labelPoints=pts=>pts.map(([x,y],i)=>({x,y,label:String.fromCharCode(65+i)}));
+    add(1,'tap-corners','has-angle',()=>{
+      const n=pick([3,4,5,6,8]),vertices=Array.from({length:n},(_,i)=>polar(120,91,63,-90+i*360/n));
+      const pts=[];const correct=[];
+      vertices.forEach((v,i)=>{correct.push(pts.length);pts.push(v);const u=vertices[(i+1)%n];pts.push([(v[0]+u[0])/2,(v[1]+u[1])/2]);});
+      return pointQ('點選圖形外框上所有形成角的位置，再按檢查。',labelPoints(pts),correct,
+        `<polygon points="${vertices.map(v=>v.join(',')).join(' ')}" fill="none" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/>`);
+    });
+    add(3,'tap-rights','count-right',()=>{
+      const shapes=[[[45,35],[185,35],[185,140],[45,140]],[[45,35],[185,140],[45,140]],[[35,35],[165,35],[200,140],[35,140]],[[35,35],[175,35],[205,130],[65,130]]];
+      const pts=pick(shapes);const correct=pts.map((p,i)=>{const a=pts[(i+pts.length-1)%pts.length],b=pts[(i+1)%pts.length];return (a[0]-p[0])*(b[0]-p[0])+(a[1]-p[1])*(b[1]-p[1])===0?i:-1;}).filter(i=>i>=0);
+      return pointQ('點選這個圖形的所有直角頂點，再按檢查。如果沒有直角，直接檢查。',labelPoints(pts),correct,
+        `<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/>`,true);
+    });
+    add(2,'pencil-move','compare',()=>{
+      const smaller=pick([true,false]),d=smaller?35:110,opts=shuffle(['變大','變小','不變']),a=smaller?'變小':'變大',cx=110,cy=105,r=72;
+      const [ax,ay]=polar(cx,cy,r,-65),[bx,by]=polar(cx,cy,r,-d);
+      return {type:'choice',q:'黑色鉛筆不動，另一枝鉛筆從藍色實線轉到虛線位置。兩枝鉛筆夾出的角會如何變化？',opts,a:opts.indexOf(a),
+        media:`<svg width="230" height="150" viewBox="0 0 230 150"><line x1="${cx}" y1="${cy}" x2="182" y2="${cy}" stroke="var(--text)" stroke-width="5"/><line x1="${cx}" y1="${cy}" x2="${ax}" y2="${ay}" stroke="var(--main)" stroke-width="5"/><line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="var(--main)" stroke-dasharray="5 4" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="4" fill="var(--text)"/></svg>`,
+        hint1:'黑色鉛筆是固定的那一邊。',hint2:'比較實線與虛線和黑線形成的開口。',diagnose(){return '角的大小只與開口有關。';},ex:`轉動後開口${a}。`};
+    });
+  }
+
   function generateQuestion(p) {
     const tier = tierOf(p.diffScore);
     const builders = [];
@@ -1050,6 +1080,7 @@
 
     addPracticeBuilders(builders, tier.lv);
     addWorksheetBasics(builders, tier.lv);
+    addWorksheetMarking(builders, tier.lv);
 
     // ---------- 弱點加權抽題：如果某個知識點最近連續答錯，AI 優先安排同類型鞏固 ----------
     let pool = builders.filter(b => b.key !== p.lastQKey);
@@ -1473,6 +1504,34 @@
           }
         }
       });
+    }
+
+
+    // Worksheet marking: select the actual corners in the diagram.
+    if (q.type === 'point-select') {
+      const selected = new Set();
+      let locked = false;
+      qa.innerHTML = '<div class="draw-wrap"><svg id="markSvg" width="240" height="182" viewBox="0 0 240 182"></svg><div class="draw-tools"><button type="button" class="btn ghost" id="clearMarks">清除重選</button><button type="button" class="btn" id="checkMarks">檢查答案</button></div></div>';
+      const svg = $('#markSvg'), check = $('#checkMarks'), clear = $('#clearMarks');
+      function repaint(reveal) {
+        svg.innerHTML = q.paths + q.points.map((pt,i) => {
+          const active = selected.has(i), hit = q.correct.includes(i), color = reveal ? (hit ? 'var(--main)' : 'var(--sub)') : active ? 'var(--main)' : 'var(--sub)';
+          return '<g role="button" tabindex="'+(locked?'-1':'0')+'" aria-label="點 '+pt.label+'" aria-pressed="'+active+'" data-mark="'+i+'" style="cursor:pointer"><circle cx="'+pt.x+'" cy="'+pt.y+'" r="11" fill="var(--card)" stroke="'+color+'" stroke-width="'+(active||reveal&&hit?3:1.5)+'"/><text x="'+pt.x+'" y="'+pt.y+'" font-size="12" text-anchor="middle" dominant-baseline="central" fill="'+color+'">'+pt.label+'</text></g>';
+        }).join('');
+        svg.querySelectorAll('[data-mark]').forEach(el => {
+          const toggle = () => { if(locked)return; const i=+el.dataset.mark; if(selected.has(i))selected.delete(i);else selected.add(i); repaint(false); };
+          el.onclick=toggle;
+          el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}};
+        });
+      }
+      repaint(false);
+      clear.onclick=()=>{if(!locked){selected.clear();repaint(false);}};
+      check.onclick=()=>{
+        if(locked)return;
+        const ok=selected.size===q.correct.length&&q.correct.every(i=>selected.has(i));
+        if(ok){locked=true;check.disabled=clear.disabled=true;repaint(true);handleAttempt(true,Array.from(selected));}
+        else if(!handleAttempt(false,Array.from(selected))){locked=true;check.disabled=clear.disabled=true;repaint(true);}
+      };
     }
 
     // 3. 方格點畫角
