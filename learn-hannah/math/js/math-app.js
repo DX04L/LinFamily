@@ -308,7 +308,8 @@
     });
     add(1,'triangle-parts','parts',()=>{
       const vertex=pick([true,false]);
-      return choice(`一個三角形有幾${vertex?'個頂點':'條邊'}？`,'3 個',['1 個','2 個','4 個'],
+      const unit=vertex?' 個':' 條';
+      return choice(`一個三角形有幾${vertex?'個頂點':'條邊'}？`,'3'+unit,['1'+unit,'2'+unit,'4'+unit],
         '沿著三角形的外框數。','三角形有三個尖端，也有三條邊。','三角形有三個頂點、三條邊。',
         `<svg width="150" height="120" viewBox="0 0 150 120"><polygon points="18,105 132,105 65,15" fill="none" stroke="var(--text)" stroke-width="3"/></svg>`);
     });
