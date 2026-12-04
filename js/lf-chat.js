@@ -509,6 +509,8 @@
         else { const ids = new Set(latest.map(m => m.id)), first = latest[0].t; // 新訊息把舊的擠出監聽範圍：留在 older，不會從畫面消失
           older = older.concat(msgs.filter(m => !ids.has(m.id) && m.t < first)).filter((m, i, a) => a.findIndex(x => x.id === m.id) === i).sort((a, b) => a.t - b.t); }
         if (s.docs.length < PAGE) noMore = true;
+        const latestIds = new Set(latest.map(m => m.id));
+        older = older.filter(m => !latestIds.has(m.id));
         msgs = older.concat(latest);
         watchOlder();
         render(); dot(); markRead();
@@ -1376,6 +1378,7 @@
       album: ['相簿', MI('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="m4 16 4.5-4 3.5 3 2.5-2 5.5 4.5"/><path d="M15 9h3M16.5 7.5v3"/>')],
       pin: ['設為公告', MI('<path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.5 9.5a3.5 3.5 0 0 1 0 5"/>')],
       unsend: ['收回', MI('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>')],
+      silent: ['隱藏收回', MI('<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>')],
       del: ['刪除', MI('<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/><path d="M10.5 11v5.5M13.5 11v5.5"/>')]
     };
     async function share(m) {
@@ -1389,7 +1392,7 @@
         await navigator.clipboard.writeText(m.text); toast('已複製，可以貼到其他地方分享');
       } catch (e) { if (e && e.name !== 'AbortError') toast('無法分享'); }
     }
-    function bulkEligible(m) { return !!(me && m && !m.unsent && !hidden.has(m.id) && (bulkMode === 'del' || (m.uid === me.uid && !m.bot))); }
+    function bulkEligible(m) { return !!(me && m && !m.unsent && !hidden.has(m.id) && (bulkMode === 'del' || (m.uid === me.uid && !m.bot && (bulkMode !== 'silent' || isSuper())))); }
     function paintBulk() {
       for (const id of bulkIds) if (!bulkEligible(msgs.find(m => m.id === id))) bulkIds.delete(id);
       list.querySelectorAll('.lfc-row').forEach(row => {
@@ -1399,7 +1402,7 @@
         check.disabled = !eligible || bulkBusy; check.setAttribute('aria-pressed', String(bulkIds.has(row.dataset.id))); check.textContent = bulkIds.has(row.dataset.id) ? '✓' : '';
       });
       $('lfcBulkCount').textContent = '已選取 ' + bulkIds.size + ' 則';
-      $('lfcBulkApply').textContent = (bulkMode === 'del' ? '刪除' : '收回') + ' (' + bulkIds.size + ')';
+      $('lfcBulkApply').textContent = (bulkMode === 'del' ? '刪除' : bulkMode === 'silent' ? '隱藏收回' : '收回') + ' (' + bulkIds.size + ')';
       $('lfcBulkApply').disabled = bulkBusy || !bulkIds.size; $('lfcBulkCancel').disabled = bulkBusy;
     }
     function exitBulk() {
@@ -1414,9 +1417,9 @@
     $('lfcBulkCancel').onclick = exitBulk;
     $('lfcBulkApply').onclick = () => {
       if (bulkBusy || !bulkIds.size) return;
-      const mode = bulkMode, uid = me.uid, label = mode === 'del' ? '刪除' : '收回';
-      confirmInChat(label + '選取的 ' + bulkIds.size + ' 則訊息？' + (mode === 'del' ? '只有你自己看不到。' : '所有人都會看不到原本內容。'), label, async () => {
-        if (!me || me.uid !== uid || bulkMode !== mode) return;
+      const mode = bulkMode, uid = me.uid, label = mode === 'del' ? '刪除' : mode === 'silent' ? '隱藏收回' : '收回';
+      confirmInChat(label + '選取的 ' + bulkIds.size + ' 則訊息？' + (mode === 'del' ? '只有你自己看不到。' : mode === 'silent' ? '將永久移除訊息，所有人都不會看到收回提示。' : '所有人都會看不到原本內容。'), label, async () => {
+        if (!me || me.uid !== uid || bulkMode !== mode || (mode === 'silent' && !isSuper())) return;
         const ids = [...bulkIds].filter(id => bulkEligible(msgs.find(m => m.id === id)));
         if (!ids.length) return exitBulk();
         if (mode === 'del') {
@@ -1428,11 +1431,12 @@
         let done = 0;
         try {
           for (let i = 0; i < ids.length; i += 400) {
-            if (!me || me.uid !== uid) break;
+            if (!me || me.uid !== uid || (mode === 'silent' && !isSuper())) break;
             const chunk = ids.slice(i, i + 400), batch = db.batch();
-            chunk.forEach(id => batch.update(db.collection('lf_chat_messages').doc(id), { unsent: true, text: FV.delete(), img: FV.delete(), stk: FV.delete(), replyTo: FV.delete(), mentions: FV.delete(), reacts: FV.delete() }));
+            chunk.forEach(id => mode === 'silent' ? batch.delete(db.collection('lf_chat_messages').doc(id)) : batch.update(db.collection('lf_chat_messages').doc(id), { unsent: true, text: FV.delete(), img: FV.delete(), stk: FV.delete(), replyTo: FV.delete(), mentions: FV.delete(), reacts: FV.delete() }));
             await batch.commit(); done += chunk.length;
             if (!me || me.uid !== uid) return;
+            if (mode === 'silent') { const gone = new Set(chunk); older = older.filter(m => !gone.has(m.id)); msgs = msgs.filter(m => !gone.has(m.id)); watchOlder(); render(); }
             if (pin && chunk.includes(pin.id)) await db.runTransaction(async tx => { const ref = db.collection('lf_chat_meta').doc('pin'), d = await tx.get(ref); if (d.exists && chunk.includes(d.data().id)) tx.set(ref, { id: '' }); }).catch(() => toast('無法取消公告'));
           }
           if (me && me.uid === uid) { exitBulk(); render(); toast('已收回 ' + done + ' 則訊息'); }
@@ -1444,10 +1448,10 @@
       if (navigator.vibrate) navigator.vibrate(15);
       const mine = m.uid === me.uid, canUnsend = mine && !m.bot;
       const keys = m.img ? ['reply', 'share', 'note', 'album', 'desktop'] : m.stk ? ['reply', 'note'] : ['reply', 'copy', 'share', 'note', 'pin'];
-      if (canUnsend) keys.push('unsend'); keys.push('del');
+      if (canUnsend) { keys.push('unsend'); if (isSuper()) keys.push('silent'); } keys.push('del');
       const bg = h('<div class="lfc-pop-bg"></div>');
       const pop = h(`<div class="lfc-pop"><div class="lfc-emos">${EMOS.map(e => `<button data-e="${e}">${e}</button>`).join('')}</div>
-        <div class="lfc-menu">${keys.map(k => `<button data-a="${k}" class="${k === 'del' || k === 'unsend' ? 'danger' : ''}">${MENU[k][1]}<span>${MENU[k][0]}</span></button>`).join('')}</div></div>`);
+        <div class="lfc-menu">${keys.map(k => `<button data-a="${k}" class="${k === 'del' || k === 'unsend' || k === 'silent' ? 'danger' : ''}">${MENU[k][1]}<span>${MENU[k][0]}</span></button>`).join('')}</div></div>`);
       const close = () => { bg.remove(); pop.remove(); menuOpen = false; };
       bg.addEventListener('pointerdown', e => { e.preventDefault(); close(); });
       document.body.append(bg, pop); menuOpen = true;
@@ -1466,7 +1470,7 @@
         if (k === 'desktop') savePinnedPhoto(id, true);
         if (k === 'note' || k === 'album') toast(MENU[k][0] + '之後開放');
         if (k === 'pin') db.collection('lf_chat_meta').doc('pin').set({ id, name: prof(m.uid).name, text: m.text.slice(0, 120) }).then(() => toast('已設為公告'), () => toast('無法設為公告'));
-        if (k === 'unsend' || k === 'del') beginBulk(k, id);
+        if (k === 'unsend' || k === 'del' || (k === 'silent' && isSuper())) beginBulk(k, id);
       });
     }
     function profile(uid) {
