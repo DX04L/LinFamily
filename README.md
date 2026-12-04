@@ -60,3 +60,7 @@
 - 第一版僅限 L1，沿用既有登入與 Popup，不新增 iframe；支援跨裝置上傳、下載、刪除，預定使用 R2 Lifecycle Rules 自動清理滿 7 天的檔案。單檔上限沿用先前建議 2 GB，實作時驗證大型檔案直傳及權限、並行容量控制。
 - 開發優先重用既有元件，採最小 GitHub Actions／Playwright 回歸測試；正常運作不呼叫 AI API。
 - 狀態：規格已決定，尚未建立 Bucket、實作或部署；5 GB 為規劃保留量，非已驗證的實際剩餘容量。
+
+## Learn Hannah｜教育引擎（2026-12-04）
+- [Math 三上・五、角 v12 實作與交接](learn-hannah/math/README.md)：三個自由選擇難度，每關 50 題、三愛心，獨立進度與大星星；91 種動態模板、精熟／自適應、選項與標籤變換、Bug Report。
+- [Core AI｜Education Engine（EDU-ENGINE-001）](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md) 為跨學科共用設計正本（私人 repo，需授權）。之後開發 [國語 3GD](learn-hannah/chinese/3gd/) 及其他單元先讀本規格和 Math 交接，不重寫既有功能。現為參考實作，未抽離共用程式庫；國語尚未更新。
