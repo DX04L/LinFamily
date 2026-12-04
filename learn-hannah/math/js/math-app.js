@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261204v7';
+  const APP_VER = '20261204v8';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -163,7 +163,7 @@
   function restartRound(p,lower=false){
     if(lower)p.diffScore=Math.max(0,p.diffScore-3);
     p.streak=0;p.hearts=MAX_HEARTS;p.cleared=false;
-    p.mastery.round={};p.mastery.used={};p.mastery.errors=0;p.mastery.legacy=0;p.mastery.practice=false;
+    p.mastery.round={};p.mastery.used={};p.mastery.errors=0;p.mastery.legacy=0;p.mastery.practice=false;p.bugSkipStreak=0;
     delete p.pendingHeart;
   }
   function spendHeart(p){
@@ -1141,7 +1141,7 @@
     return builders.map(b=>({...b,level}));
   }
 
-  function generateQuestion(p) {
+  function generateQuestion(p, replacementLevel) {
     const m=initMastery(p).mastery,lv=tierOf(p.diffScore).lv;
     const all=[1,2,3,4,5].flatMap(collectBuilders),eligible=all.filter(b=>b.level<=lv);
     const count=k=>m.round[k]?.cleanKeys?.length||0;
@@ -1160,6 +1160,7 @@
       pool=local.length?local:missing;
     }else if(lv===5)pool=all.filter(b=>b.level===5);
     if(!pool.length)pool=eligible.length?eligible:all;
+    if(Number.isInteger(replacementLevel)&&replacementLevel>=1&&replacementLevel<=5)pool=all.filter(b=>b.level===replacementLevel);
     const different=pool.filter(b=>b.key!==p.lastQKey);if(different.length)pool=different;
     const fresh=pool.filter(b=>!m.used[b.key]);if(fresh.length)pool=fresh;
     const weighted=pool.flatMap(b=>Array((p.weakStats[b.skill]?.streakWrong||0)>0?3:1).fill(b));
@@ -1281,7 +1282,7 @@
   }
 
   // ---------- 畫面：循環闖關 ----------
-  function playView() {
+  function playView(replacementLevel) {
     TTS.stop();
     head('五、角｜闖關特訓', true);
     const p = getProg();
@@ -1293,7 +1294,7 @@
 
     if(p.pendingHeart)return resumeHeartDecision(p);
     const tier = tierOf(p.diffScore);
-    const q = generateQuestion(p);
+    const q = generateQuestion(p,replacementLevel);
     p.lastQKey = q.key;
     saveProg(p);
 
@@ -1320,6 +1321,7 @@
   }
 
   function handleAnswer(p, q, isCorrect, aiDiagText, clean) {
+    p.bugSkipStreak=0;
     p.totalAnswered++;
     p.blockAttempts++;
     if (!p.weakStats) p.weakStats = {};
@@ -1430,8 +1432,64 @@
   }
 
   // ---------- 題型渲染引擎（自主選擇保命愛心） ----------
+
+  // Local-only bug reports: exact generated data and a self-contained visual snapshot.
+  const BUG_KEY='linfamily_math_bug_reports_v1', FREE_BUG_SKIPS=2;
+  function bugReports(){const list=store.get(BUG_KEY,[]);return Array.isArray(list)?list:[];}
+  function snapshotQuestion(box){
+    const clone=box.cloneNode(true), src=[box,...box.querySelectorAll('*')], dst=[clone,...clone.querySelectorAll('*')];
+    const props=['display','position','top','left','right','bottom','width','height','max-width','min-width','box-sizing','margin','padding','gap','flex','flex-wrap','align-items','justify-content','grid-template-columns','font-family','font-size','font-weight','line-height','letter-spacing','text-align','white-space','color','background-color','border','border-radius','opacity','overflow','fill','stroke','stroke-width','text-anchor','dominant-baseline'];
+    src.forEach((el,i)=>{
+      const out=dst[i],cs=getComputedStyle(el);
+      props.forEach(k=>{const v=cs.getPropertyValue(k);if(v)out.style.setProperty(k,v);});
+      if(el instanceof HTMLInputElement){out.setAttribute('value',el.value);if(el.checked)out.setAttribute('checked','');}
+      if(el instanceof HTMLTextAreaElement)out.textContent=el.value;
+      if(el instanceof HTMLSelectElement)Array.from(out.options).forEach((o,j)=>o.toggleAttribute('selected',el.options[j].selected));
+      Array.from(out.attributes).forEach(a=>{if(/^on/i.test(a.name))out.removeAttribute(a.name);});
+    });
+    clone.querySelectorAll('script,iframe,object,embed').forEach(el=>el.remove());
+    clone.style.width='100%';clone.style.height='auto';clone.style.margin='0';clone.style.overflow='visible';
+    const rect=box.getBoundingClientRect(),w=Math.max(320,Math.ceil(rect.width)),h=Math.max(150,Math.ceil(box.scrollHeight+24));
+    const wrap=document.createElement('div');wrap.setAttribute('xmlns','http://www.w3.org/1999/xhtml');wrap.style.cssText='box-sizing:border-box;padding:12px;background:'+getComputedStyle(document.body).backgroundColor+';color:'+getComputedStyle(document.body).color+';width:'+w+'px;';wrap.append(clone);
+    return {width:w,height:h,html:wrap.outerHTML,svg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><foreignObject x="0" y="0" width="100%" height="100%">'+new XMLSerializer().serializeToString(wrap)+'</foreignObject></svg>'};
+  }
+  function captureReport(q,p,box){
+    const snap=snapshotQuestion(box);
+    const data=JSON.parse(JSON.stringify(q));
+    return {id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),time:new Date().toISOString(),version:APP_VER,level:q.level,template:q.key,skill:q.skill,question:data,streak:p.streak,snapshot:snap};
+  }
+  function persistReport(report){
+    const list=bugReports();list.push(report);
+    try{localStorage.setItem(BUG_KEY,JSON.stringify(list));return true;}catch(_){return false;}
+  }
+  function addPngIfPossible(report){
+    // Browser SVG-to-canvas support varies; keep the visual HTML/SVG even if PNG is blocked.
+    const img=new Image(),url=URL.createObjectURL(new Blob([report.snapshot.svg],{type:'image/svg+xml;charset=utf-8'}));
+    img.onload=()=>{
+      try{
+        const c=document.createElement('canvas'),scale=Math.min(2,1600/report.snapshot.width,2200/report.snapshot.height);
+        c.width=Math.ceil(report.snapshot.width*scale);c.height=Math.ceil(report.snapshot.height*scale);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        const png=c.toDataURL('image/png');
+        if(png.length>100&&png.length<400000){const list=bugReports(),row=list.find(r=>r.id===report.id);if(row){row.png=png;localStorage.setItem(BUG_KEY,JSON.stringify(list));}}
+      }catch(_){}finally{URL.revokeObjectURL(url);}
+    };img.onerror=()=>URL.revokeObjectURL(url);img.src=url;
+  }
+  function exportBugReports(){
+    const list=bugReports();if(!list.length)return toast('目前沒有題目回報');
+    const html='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>五、角 題目回報</title><style>body{font:16px/1.6 sans-serif;margin:20px;color:#222}section{border:1px solid #ccc;padding:16px;margin:16px 0;overflow:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;height:auto}</style><h1>五、角｜題目回報 '+list.length+' 筆</h1>'+list.map(r=>'<section><h2>'+esc(r.question.q)+'</h2><p>'+esc(r.time)+' ｜ '+esc(r.version)+' ｜ Lv.'+esc(r.level)+' ｜ '+esc(r.template)+'</p>'+(r.png?'<img src="'+r.png+'" alt="題目截圖">':r.snapshot.html)+'<details><summary>原始產題資料（供修正）</summary><pre>'+esc(JSON.stringify({...r,snapshot:undefined,png:undefined},null,2))+'</pre></details></section>').join('')+'</html>';
+    const file=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(file),a=document.createElement('a');
+    a.href=url;a.download='math-bug-reports-'+new Date().toISOString().slice(0,10)+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+  }
+  function restoreReportedQuestion(p,before){
+    p.hearts=before.hearts;p.diffScore=before.diffScore;p.mastery.errors=before.errors;
+    if(before.weak===undefined)delete p.weakStats[before.skill];else p.weakStats[before.skill]=before.weak;
+    delete p.pendingHeart;
+  }
+
   function renderQuestion(q, box, p, onComplete) {
-    let wrongTries = 0, completed = false;
+    let wrongTries = 0, completed = false, reported=false;
+    const before={hearts:p.hearts,diffScore:p.diffScore,errors:p.mastery.errors,skill:q.skill,weak:p.weakStats[q.skill]===undefined?undefined:JSON.parse(JSON.stringify(p.weakStats[q.skill]))};
     box.innerHTML = `
       <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
         <p class="q" style="flex:1;margin:0 0 10px">${esc(q.q)}</p>
@@ -1440,10 +1498,28 @@
       ${q.media ? `<div class="svg-stage">${q.media}</div>` : ''}
       <div id="qa"></div>
       <div id="hintBox"></div>
+      <div class="row end" style="margin-top:10px"><button class="btn ghost" id="bugReportBtn" style="font-size:14px;min-height:40px;padding:6px 12px">⚑ 題目有問題</button></div>
     `;
     $('#readQBtn').onclick = () => TTS.say(q.q.replace(/[【】]/g, ''));
 
-    const qa = $('#qa'), hintBox = $('#hintBox');
+    const qa = $('#qa'), hintBox = $('#hintBox'), reportBtn=$('#bugReportBtn');
+    reportBtn.onclick=()=>{
+      if(reported)return;
+      let report;
+      try{report=captureReport(q,p,box);}catch(_){toast('無法保存題目，請再試一次');return;}
+      if(!persistReport(report)){toast('回報儲存空間不足，請先到設定匯出並清理回報。');return;}
+      reported=true;reportBtn.disabled=true;reportBtn.textContent='已回報';
+      addPngIfPossible(report);
+      if(completed){toast('已保存題目回報');return;}
+      if((p.bugSkipStreak||0)>=FREE_BUG_SKIPS){
+        toast('已記錄問題。連續回報兩題了，請先試著作答或請大人幫忙。');return;
+      }
+      completed=true;
+      restoreReportedQuestion(p,before);
+      p.bugSkipStreak=(p.bugSkipStreak||0)+1;
+      saveProg(p);TTS.stop();playView(q.level);
+      toast('已記錄題目，不計分、不扣愛心，換一題同難度。');
+    };
 
     function handleAttempt(ok, userInputForDiag) {
       if (completed) return false;
@@ -1769,6 +1845,9 @@
       </div>
       <p class="set-h">愛心（目前 ${p.hearts}/${MAX_HEARTS} 顆）</p>
       <p class="muted" style="text-align:left">每顆可保住一次累積，用完後再答錯就歸零。</p>
+      <p class="set-h">題目問題回報（本裝置 ${bugReports().length} 筆）</p>
+      <div class="row"><button class="btn ghost" id="exportBugs">匯出回報</button><button class="btn ghost" id="clearBugs">清除本機回報</button></div>
+      <p class="muted" style="text-align:left;font-size:13px">請先匯出保存，再清除；回報不會自動上傳。</p>
       <p class="set-h">重設進度</p>
       <div class="row">
         <button class="btn ghost" id="rsAll">清除所有連勝與診斷紀錄</button>
@@ -1790,6 +1869,8 @@
         location.hash = '#/play';
         route();
       });
+      root.querySelector('#exportBugs').onclick=exportBugReports;
+      root.querySelector('#clearBugs').onclick=()=>{const b=root.querySelector('#clearBugs');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='再按一次確定清除';return;}localStorage.removeItem(BUG_KEY);dlg.close();toast('已清除本機回報');};
       const rs = root.querySelector('#rsAll');
       rs.onclick = () => {
         if (!rs.dataset.sure) { rs.dataset.sure = '1'; rs.textContent = '再按一次確定清除'; rs.classList.add('accent'); return; }
