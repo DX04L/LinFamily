@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261204v9';
+  const APP_VER = '20261204v10';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -1205,6 +1205,91 @@
     return builders.map(b=>({...b,level}));
   }
 
+
+  // Presentation diversity is independent of mathematics, scoring and learning progress.
+  // Store the most recent presentation per template, including across reloads and rounds.
+  function diversifyQuestion(q,p){
+    const history=p.presentationHistory||(p.presentationHistory={});
+    const prev=history[q.key]||{};
+    const opts=q.opts, single=q.type==='choice'||q.type==='choice-card';
+    const indexed=single||q.type==='multi'||q.type==='sequence';
+    const diag=q.diagnose;
+    let order=Array.isArray(opts)&&indexed?opts.map((_,i)=>i):null;
+    let labels=new Map();
+    const fields=['q','media','paths','hint1','hint2','ex'];
+    const visual=[q.media,q.paths,...(q.points||[]).map(x=>x.label),...(q.type==='choice-card'?(opts||[]).flatMap(x=>[x.svg,x.label]):[])].filter(Boolean).join(' ');
+    // Restrict ASCII relabeling to explicit point labels (never SVG path commands or ABC code fields).
+    const groups=['甲乙丙丁戊己庚辛壬癸','ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎ','ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+    const displayed=visual.replace(/<[^>]*>/g,' ');
+    const present=groups.map((g,i)=>Array.from(g).filter(c=>i===2?(q.points||[]).some(pt=>pt.label===c):displayed.includes(c)));
+    const labelAnswer=()=>{
+      if(single&&opts)return typeof opts[q.a]==='string'?opts[q.a]:opts[q.a]?.label||'';
+      if((q.type==='multi'||q.type==='sequence')&&opts)return q.correct.map(i=>opts[i]).join('、');
+      if(q.type==='point-select')return q.correct.map(i=>q.points[i].label).join('、');
+      return '';
+    };
+    const answer=labelAnswer();
+    function translateText(str,map=labels){
+      if(typeof str!=='string')return str;
+      // A–Z labels occur only in point-selection tasks; don't alter ordinary English words.
+      return str.replace(/[甲乙丙丁戊己庚辛壬癸ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎ]|(?<![A-Za-z])[A-Z](?![A-Za-z])/g,c=>map.get(c)||c);
+    }
+    function translateMarkup(str){
+      if(typeof str!=='string')return str;
+      return str.replace(/>([^<]+)</g,(_,t)=>'>'+translateText(t)+'<');
+    }
+    const labelSig=m=>present.flat().map(c=>m.get(c)||c).join('|');
+    function answerSig(m){
+      let a=translateText(answer,m);
+      if(q.type==='multi'||q.type==='point-select')a=a.split('、').sort().join('、');
+      return a;
+    }
+    // Try alternate label permutations, favor a different correct named answer when possible.
+    if(present.some(a=>a.length>1)){
+      let best=-1;
+      for(let n=0;n<48;n++){
+        const candidate=new Map();
+        present.forEach(a=>{const next=shuffle(a);a.forEach((c,i)=>candidate.set(c,next[i]));});
+        const sig=labelSig(candidate),ans=answerSig(candidate);
+        const score=(sig!==prev.labels?4:0)+(ans!==prev.namedAnswer?2:0)+(present.flat().some(c=>candidate.get(c)!==c)?1:0);
+        if(score>best){best=score;labels=candidate;}if(score===7)break;
+      }
+      // Inference statements without a diagram and numbered code fields are deliberately unchanged.
+      // Comparison tool has its own labels, synchronized with the question.
+      if(q.tool)q.tool={...q.tool,labels:['甲','乙'].map(c=>translateText(c))};
+      fields.forEach(k=>{if(typeof q[k]==='string')q[k]=k==='media'||k==='paths'?translateMarkup(q[k]):translateText(q[k]);});
+      if(q.points)q.points=q.points.map(pt=>({...pt,label:translateText(pt.label)}));
+    }
+    if(order&&order.length>1){
+      const translated=opts.map(x=>typeof x==='string'?translateText(x):{...x,label:translateText(x.label),svg:translateMarkup(x.svg)});
+      const signature=arr=>arr.map(i=>typeof translated[i]==='string'?translated[i]:translated[i].label).join('\u001f');
+      let best=-1,bestOrder=order;
+      for(let n=0;n<64;n++){
+        const candidate=shuffle(order);
+        const indexes=single?[candidate.indexOf(q.a)]:q.correct.map(i=>candidate.indexOf(i));
+        const positions=(q.type==='multi'?indexes.slice().sort((a,b)=>a-b):indexes).join(',');
+        const score=(positions!==prev.positions?8:0)+(signature(candidate)!==prev.options?4:0)+(candidate.some((v,i)=>v!==i)?1:0);
+        if(score>best){best=score;bestOrder=candidate;}if(score===13)break;
+      }
+      order=bestOrder;
+      q.opts=order.map(i=>translated[i]);
+      if(single)q.a=order.indexOf(q.a);
+      else q.correct=q.correct.map(i=>order.indexOf(i));
+    }
+    if(typeof diag==='function'){
+      q.diagnose=function(...args){
+        if(order&&single&&Number.isInteger(args[0]))args[0]=order[args[0]];
+        if(order&&!single&&Array.isArray(args[0]))args[0]=args[0].map(i=>order[i]);
+        return translateText(diag.apply(this,args));
+      };
+    }
+    const indexes=single?[q.a]:(q.type==='multi'||q.type==='sequence'?q.correct:[]);
+    history[q.key]={labels:labelSig(labels),namedAnswer:answerSig(labels),
+      positions:(q.type==='multi'?indexes.slice().sort((a,b)=>a-b):indexes).join(','),
+      options:order?q.opts.map(x=>typeof x==='string'?x:x.label).join('\u001f'):''};
+    return q;
+  }
+
   function generateQuestion(p, replacementLevel) {
     const m=initMastery(p).mastery,lv=tierOf(p.diffScore).lv;
     const all=[1,2,3,4,5].flatMap(collectBuilders),eligible=all.filter(b=>b.level<=lv);
@@ -1225,7 +1310,7 @@
     const different=pool.filter(b=>b.key!==p.lastQKey);if(different.length)pool=different;
     const fresh=pool.filter(b=>!m.used[b.key]);if(fresh.length)pool=fresh;
     const weighted=pool.flatMap(b=>Array((p.weakStats[b.skill]?.streakWrong||0)>0?3:1).fill(b));
-    const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;q.topic=chosen.topic;return q;
+    const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;q.topic=chosen.topic;return diversifyQuestion(q,p);
   }
 
   // ---------- 畫面：首頁 ----------
@@ -1638,13 +1723,13 @@
       check.onclick=()=>{if(q.type==='sequence'&&selected.length!==q.opts.length)return toast('請把所有項目排好');const ok=selected.length===q.correct.length&&(q.type==='sequence'?selected.every((x,i)=>x===q.correct[i]):q.correct.every(x=>selected.includes(x)));if(!handleAttempt(ok,selected.slice())){check.disabled=clear.disabled=true;buttons.forEach(b=>b.disabled=true);}};paint();
     }
     if(q.tool){
-      const t=document.createElement('div');t.className='card';t.style.cssText='margin:8px 0;padding:10px';
-      t.innerHTML='<p style="margin:0 0 8px;font-size:16px">透明紙比角工具：先描甲角，再把工具移到乙角並旋轉，使頂點和一條邊重合。</p><svg id="toolCompare" width="340" height="190" viewBox="0 0 340 190" style="width:100%;height:auto;touch-action:none"></svg><div class="row" style="justify-content:center"><button class="btn ghost" id="traceA">描甲角</button><button class="btn ghost" id="moveB">移到乙角</button></div><label style="display:block;margin-top:8px">旋轉透明紙 <input id="rotateTool" type="range" min="-180" max="180" value="0" style="width:100%"></label>';
+      const t=document.createElement('div'),[labelA,labelB]=q.tool.labels||['甲','乙'];t.className='card';t.style.cssText='margin:8px 0;padding:10px';
+      t.innerHTML='<p style="margin:0 0 8px;font-size:16px">透明紙比角工具：先描'+labelA+'角，再把工具移到'+labelB+'角並旋轉，使頂點和一條邊重合。</p><svg id="toolCompare" width="340" height="190" viewBox="0 0 340 190" style="width:100%;height:auto;touch-action:none"></svg><div class="row" style="justify-content:center"><button class="btn ghost" id="traceA">描'+labelA+'角</button><button class="btn ghost" id="moveB">移到'+labelB+'角</button></div><label style="display:block;margin-top:8px">旋轉透明紙 <input id="rotateTool" type="range" min="-180" max="180" value="0" style="width:100%"></label>';
       qa.before(t);const svg=t.querySelector('svg'),rot=t.querySelector('#rotateTool');let x=85,y=120,traced=false;
       const p=(cx,cy,r,d)=>[cx+r*Math.cos(d*Math.PI/180),cy+r*Math.sin(d*Math.PI/180)];
       const ray=(cx,cy,d,r=58)=>{const e=p(cx,cy,r,d);return 'M'+cx+' '+cy+' L'+e.join(' ');};
-      const paint=()=>{const a=q.tool.angles[0],b=q.tool.angles[1],r=Number(rot.value);svg.innerHTML='<path d="'+ray(85,120,-20)+ray(85,120,-20-a)+ray(255,120,15)+ray(255,120,15-b)+'" fill="none" stroke="var(--text)" stroke-width="3"/><text x="85" y="165" text-anchor="middle" fill="var(--text)">甲</text><text x="255" y="165" text-anchor="middle" fill="var(--text)">乙</text>'+(traced?'<g style="cursor:grab"><circle cx="'+x+'" cy="'+y+'" r="25" fill="var(--main-soft)" opacity=".75"/><path d="'+ray(x,y,-20+r,64)+ray(x,y,-20-a+r,64)+'" stroke="var(--accent)" stroke-width="4" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--accent)"/></g>':'');};
-      t.querySelector('#traceA').onclick=()=>{traced=true;x=85;y=120;rot.value=0;paint();};t.querySelector('#moveB').onclick=()=>{if(!traced)return toast('先描甲角');x=255;y=120;paint();};rot.oninput=paint;
+      const paint=()=>{const a=q.tool.angles[0],b=q.tool.angles[1],r=Number(rot.value);svg.innerHTML='<path d="'+ray(85,120,-20)+ray(85,120,-20-a)+ray(255,120,15)+ray(255,120,15-b)+'" fill="none" stroke="var(--text)" stroke-width="3"/><text x="85" y="165" text-anchor="middle" fill="var(--text)">'+labelA+'</text><text x="255" y="165" text-anchor="middle" fill="var(--text)">'+labelB+'</text>'+(traced?'<g style="cursor:grab"><circle cx="'+x+'" cy="'+y+'" r="25" fill="var(--main-soft)" opacity=".75"/><path d="'+ray(x,y,-20+r,64)+ray(x,y,-20-a+r,64)+'" stroke="var(--accent)" stroke-width="4" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--accent)"/></g>':'');};
+      t.querySelector('#traceA').onclick=()=>{traced=true;x=85;y=120;rot.value=0;paint();};t.querySelector('#moveB').onclick=()=>{if(!traced)return toast('先描'+labelA+'角');x=255;y=120;paint();};rot.oninput=paint;
       let drag=false;svg.onpointerdown=e=>{if(!traced)return;drag=true;svg.setPointerCapture(e.pointerId);};svg.onpointermove=e=>{if(!drag)return;const m=svg.getScreenCTM();if(!m)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());x=Math.max(10,Math.min(330,pt.x));y=Math.max(10,Math.min(180,pt.y));paint();};svg.onpointerup=svg.onpointercancel=()=>{drag=false;};paint();
     }
 
