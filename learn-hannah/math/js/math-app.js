@@ -20,7 +20,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261204v4';
+  const APP_VER = '20261204v5';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -389,6 +389,100 @@
     });
   }
 
+  function addWorksheetBasics(builders, level) {
+    // Coverage checklist: Boyo Grade 3 non-number workbook pp.89–92; Unit 5 worksheet
+    // (KLPS, round 9); SMPS 112 semester 1 p.1. Original diagrams and wording.
+    const add=(lv,key,skill,build)=>{if(level===lv) builders.push({key:'worksheet-'+key,skill,build});};
+    const choice=(q,answer,wrong,hint1,hint2,ex,media='')=>{
+      const opts=shuffle([answer,...wrong]);
+      return {type:'choice',q,opts,a:opts.indexOf(answer),hint1,hint2,ex,media,diagnose(i){return '你選了「'+opts[i]+'」。'+ex;}};
+    };
+    const other=(a,arr)=>arr.filter(x=>x!==a);
+    const group=arr=>`<div class="row" style="justify-content:center;flex-wrap:wrap;gap:3px">${arr.join('')}</div>`;
+    const draw=(d,label='',rot=-d,r1=43,r2=43)=>svgAngle({w:124,h:124,cx:62,cy:62,r1,r2,a1:rot,a2:rot+d,arcMark:true,label});
+    const poly=(points,marks='')=>`<svg width="230" height="175" viewBox="0 0 230 175"><polygon points="${points}" fill="none" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/>${marks}</svg>`;
+    add(1,'polygon-corners','has-angle',()=>{
+      const n=pick([3,4,5,6,8]), pts=Array.from({length:n},(_,i)=>polar(115,87,63,-90+i*360/n));
+      const marks=pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--main)"/>`).join('');
+      const a=n+' 個';
+      return choice('沿著這個圖形的外框，每個藍綠色點都是兩條直邊相接的地方。共有幾個角？',a,other(a,[n-1,n,n+1,n+2].map(x=>x+' 個')),
+        '沿著外框數尖端，不要漏掉。','每個兩條直邊相接的頂點對應一個角。',`這個圖形有 ${n} 個角。`,poly(pts.map(p=>p.join(',')).join(' '),marks));
+    });
+    add(1,'geometry-facts','parts',()=>{
+      const facts=[['五邊形共有幾個角？','5 個',['3 個','4 個','6 個']],['等邊三角形共有幾個角？','3 個',['2 個','4 個','5 個']],['直角三角形共有幾個直角？','1 個',['0 個','2 個','3 個']],['正方形共有幾個直角？','4 個',['1 個','2 個','3 個']],['一個直角的大小是多少度？','90 度',['45 度','60 度','120 度']]];
+      const [q,a,w]=pick(facts);
+      return choice(q,a,w,'想像你手上的三角板或正方形。','可以畫出圖形，再數角或與三角板的直角比較。','正確答案是 '+a+'。');
+    });
+    add(2,'compare-sign','compare',()=>{
+      const ds=pick([[35,65],[45,130],[140,70],[60,30],[125,50],[110,150]]), a=ds[0]>ds[1]?'＞':'＜';
+      return choice('左邊的角和右邊的角相比，中間應填哪個符號？',a,other(a,['＞','＜','＝']),
+        '先比兩個角張開的程度。','符號開口較寬的一端朝向較大的角。',`應填 ${a}。`,group([draw(ds[0]),draw(ds[1])]));
+    });
+    add(2,'same-kind-order','order',()=>{
+      const ds=shuffle(pick([[25,50,130],[115,50,145],[90,135,40],[25,45,70],[105,130,155]])),labels=['甲','乙','丙'];
+      const a=labels.slice().sort((x,y)=>ds[labels.indexOf(y)]-ds[labels.indexOf(x)]).join('、');
+      const all=['甲乙丙','甲丙乙','乙甲丙','乙丙甲','丙甲乙','丙乙甲'].map(x=>Array.from(x).join('、'));
+      return choice('依照角的大小，把最大、第二大、最小的角依序排出來。',a,shuffle(other(a,all)).slice(0,3),
+        '兩個銳角也可能大小不同，鈍角也是。','想像將頂點和一條邊對齊，再看開口。',`從大到小是 ${a}。`,group(ds.map((d,i)=>draw(d,labels[i],pick([-d,15,110])))));
+    });
+    add(2,'triangle-board-pair','compare',()=>{
+      // 45-45-90 and 30-60-90 triangles, each with a right angle at the upper/left corner.
+      const left=`<svg width="158" height="155" viewBox="0 0 158 155"><path d="M25 25 L25 125 L125 125 Z" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5"/><text x="16" y="19" fill="var(--text)">甲</text><text x="12" y="145" fill="var(--text)">乙</text><text x="131" y="140" fill="var(--text)">丙</text></svg>`;
+      const right=`<svg width="158" height="155" viewBox="0 0 158 155"><path d="M22 25 L142 25 L22 94.282 Z" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5"/><text x="8" y="18" fill="var(--text)">丁</text><text x="139" y="17" fill="var(--text)">戊</text><text x="8" y="112" fill="var(--text)">己</text></svg>`;
+      const tasks=[['左邊三角板中，哪個角與甲一樣大？','丙',['乙','丁','戊']],['兩個三角板的六個角中，哪個最小？','戊',['甲','己','丁']],['右邊三角板中，哪個角與乙一樣大？','丁',['戊','己','甲']]];
+      const [q,a,w]=pick(tasks);
+      return choice(q,a,w,'觀察三角板的三個角，找出直角及較尖的角。','可以把兩個角的頂點和其中一條邊想像成重疊。',`答案是角${a}。`,group([left,right]));
+    });
+    add(2,'fan-largest','compare',()=>{
+      const ds=shuffle([35,65,115]),labels=['甲','乙','丙'],a=labels[ds.indexOf(115)];
+      const fans=ds.map((d,i)=>{
+        const [x1,y1]=polar(60,99,65,-90-d/2),[x2,y2]=polar(60,99,65,-90+d/2);
+        return `<svg width="120" height="124" viewBox="0 0 120 124"><path d="M60 99 L${x1} ${y1} A65 65 0 0 1 ${x2} ${y2} Z" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5"/><text x="60" y="119" text-anchor="middle" fill="var(--text)">${labels[i]}</text></svg>`;
+      });
+      return choice('三把扇子的開口不同，哪把扇子張開的角最大？',a,other(a,labels),'看看扇子兩條直邊。','開得最寬的扇子，它的角最大。',`${a}的開口最大。`,group(fans));
+    });
+    add(2,'clock-largest','order',()=>{
+      const hs=shuffle([2,3,5]),labels=['甲','乙','丙'],a=labels[hs.indexOf(5)];
+      return choice('比較三個鐘面，哪個鐘面時針與分針之間較小的角最大？',a,other(a,labels),'分針都是指向12。','比較各時針離分針的張開程度。',`${a}的較小夾角最大。`,group(hs.map((h,i)=>svgClock({size:105,hour:h,min:0,tag:labels[i]}))));
+    });
+    add(2,'gray-white-smaller','compare',()=>{
+      const ds=pick([[40,75],[80,35]]), a=ds[0]<ds[1]?'灰色角':'白色角',cx=110,cy=145,r=100,base=-150;
+      const pts=[base,base+ds[0],base+ds[0]+ds[1]].map(d=>polar(cx,cy,r,d));
+      const media=`<svg width="240" height="170" viewBox="0 0 240 170"><polygon points="${cx},${cy} ${pts[0]} ${pts[1]}" fill="#969696" stroke="var(--text)" stroke-width="2"/><polygon points="${cx},${cy} ${pts[1]} ${pts[2]}" fill="#fff" stroke="var(--text)" stroke-width="2"/><text x="18" y="158" fill="var(--text)" font-size="13">灰色與白色各是一個角</text></svg>`;
+      return choice('兩個角共用一條邊，哪個角比較小？',a,other(a,['灰色角','白色角','一樣大']),'兩個角的頂點重合。','直接看兩塊區域哪一塊開口較窄。',`${a}的開口較窄。`,media);
+    });
+    add(3,'pentagon-obtuse','count-right',()=>{
+      const pts=[[30,55],[105,35],[195,80],[140,145],[55,145]];
+      const n=pts.filter((p,i)=>{const u=pts[(i+4)%5],v=pts[(i+1)%5];return (u[0]-p[0])*(v[0]-p[0])+(u[1]-p[1])*(v[1]-p[1])<0;}).length,a=n+' 個';
+      return choice('數一數這個五邊形內部有幾個鈍角。',a,other(a,['2 個','3 個','4 個','5 個']),'沿圖形外框逐個檢查。','只數比直角大的內角。',`此圖有 ${n} 個鈍角。`,poly(pts.map(p=>p.join(',')).join(' ')));
+    });
+    add(3,'square-recognition','quad',()=>{
+      const items=shuffle([{t:'square',p:'40,35 100,35 100,95 40,95',rot:25},{t:'rectangle',p:'25,35 115,35 115,95 25,95',rot:0},{t:'rhombus',p:'35,65 70,25 105,65 70,105',rot:12}]);
+      // Use a non-square rhombus (horizontal and vertical diagonals unequal).
+      items.find(x=>x.t==='rhombus').p='25,65 70,35 115,65 70,95';
+      const labels=['甲','乙','丙'],a=labels[items.findIndex(x=>x.t==='square')];
+      const media=group(items.map((x,i)=>`<svg width="140" height="140" viewBox="0 0 140 140"><g transform="rotate(${x.rot} 70 65)"><polygon points="${x.p}" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2.5"/></g><text x="70" y="132" text-anchor="middle" fill="var(--text)">${labels[i]}</text></svg>`));
+      return choice('哪個圖形是正方形？注意旋轉方向不影響圖形名稱。',a,other(a,labels),'正方形要同時有四個直角。','四條邊也必須等長。',`${a}符合正方形的兩項條件。`,media);
+    });
+    add(3,'mark-right-shapes','count-right',()=>{
+      const shapes=shuffle([{p:'20,25 95,25 20,90',n:1,t:'triangle'},{p:'15,25 105,25 105,85 15,85',n:4,t:'rectangle'},{p:'30,25 90,25 90,85 30,85',n:4,t:'square'},{p:'35,25 105,25 85,85 15,85',n:0,t:'parallelogram'}]),labs=['甲','乙','丙','丁'];
+      const a=labs[shapes.findIndex(x=>x.n===0)],w=other(a,labs);
+      const media=group(shapes.map((x,i)=>`<svg width="120" height="120" viewBox="0 0 120 120"><polygon points="${x.p}" fill="none" stroke="var(--text)" stroke-width="2.5"/><text x="60" y="112" text-anchor="middle" fill="var(--text)">${labs[i]}</text></svg>`));
+      return choice('哪一個圖形沒有直角？',a,w,'每個頂點都可以用三角板比對。','找出四個圖形中沒有直角的那一個。',`${a}沒有直角，其餘都有。`,media);
+    });
+    add(4,'directional-drawing','draw-angle',()=>{
+      const right=pick([true,false]), targetType=right?'right':'acute',vertex=[2,2],fixedPt=right?[5,2]:[5,4];
+      return {type:'grid-angle',q:right?'以黑點為頂點，畫出開口朝上的直角。':'以黑點為頂點，畫出開口朝下的銳角。',
+        cols:7,rows:7,vertex,fixedPt,targetType,
+        acceptPoint:pt=>right?pt[1]<vertex[1]:pt[1]>vertex[1],
+        markRight:right,
+        hint1:right?'另一條邊要垂直往上。':'另一條邊要往下，並讓夾角比直角小。',
+        hint2:right?'選擇黑點正上方的格點。':'試著選擇黑點的右下方格點，注意不要與原本的線重疊。',
+        diagnose(){return '除了角的大小，還要檢查題目要求的開口方向。';},
+        ex:right?'黑點正上方的格點可以畫出朝上的直角。':'兩條邊朝下張開，且夾角小於直角。'};
+    });
+  }
+
   function generateQuestion(p) {
     const tier = tierOf(p.diffScore);
     const builders = [];
@@ -580,7 +674,7 @@
         build() {
           const grayBigger = Math.random() < 0.5;
           const aBase = -155;
-          const aMid = grayBigger ? -112 : -88;
+          const aMid = grayBigger ? -88 : -112;
           const aTop = -45;
           const cx = 75, cy = 120, r = 95;
           const [x0, y0] = polar(cx, cy, r, aBase);
@@ -955,6 +1049,7 @@
     }
 
     addPracticeBuilders(builders, tier.lv);
+    addWorksheetBasics(builders, tier.lv);
 
     // ---------- 弱點加權抽題：如果某個知識點最近連續答錯，AI 優先安排同類型鞏固 ----------
     let pool = builders.filter(b => b.key !== p.lastQKey);
@@ -1451,7 +1546,7 @@
         const cross = v1[0] * v2[1] - v1[1] * v2[0];
         let drawnType = 'line';
         if (cross !== 0) drawnType = dot === 0 ? 'right' : dot > 0 ? 'acute' : 'obtuse';
-        const ok = drawnType === q.targetType;
+        const ok = drawnType === q.targetType && (!q.acceptPoint || q.acceptPoint(selPt));
         if (ok) {
           chkBtn.disabled = true;
           handleAttempt(true, drawnType);
