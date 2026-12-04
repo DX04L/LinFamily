@@ -1006,7 +1006,7 @@
       active: 'apps', onTab: t => onTab(t), placeholder: '搜尋 App 或卡片內容…', searchHost: document.querySelector('main'),
       addItems: t => addMenu(t),
       onSearch: () => applySearch(),
-      onEnter: () => { if (tb.tab() === 'family') return window.lfChatApi && window.lfChatApi.findNext(); const id = applySearch().find(x => apps.some(a => a.id === x)); const a = id && desk.element(id) && desk.element(id).querySelector('a[href]'); if (a) a.click(); }
+      onEnter: () => { if (tb.tab() === 'family') return window.lfChatApi && window.lfChatApi.findNext(); if (tb.tab() === 'all') { $('lfAll').querySelector('a[href]')?.click(); return; } const id = applySearch().find(x => apps.some(a => a.id === x)); const a = id && desk.element(id) && desk.element(id).querySelector('a[href]'); if (a) a.click(); }
     });
     window.lfHomeSwipe({
       activeTab: () => curTab,
@@ -1260,8 +1260,12 @@
     function renderAll() {
       const sup = isSuper();
       if (sup && curTab === 'all' && !cabUnlocked()) { tb.setTab('apps', true); if (curTab !== 'apps') onTab('apps'); return; } // 重新整理停在 Apps 也要密碼
-      const list = role ? window.clcSlotGridNormalize(globalApps).filter(a => !a.deleted && (sup ? !isYaSr(a) : !onDesk(a) && isOpen(a))).sort((a, b) => a.pos - b.pos) : [];
+      const q = curTab === 'all' ? tb.value() : '';
+      const matches = a => window.clcAppCabinet?.matches(a,q) ?? (!q || [a.name,a.url].some(v=>String(v||'').toLowerCase().includes(q.toLowerCase())));
+      const list = role ? window.clcSlotGridNormalize(globalApps).filter(a => !a.deleted && (sup ? !isYaSr(a) : !onDesk(a) && isOpen(a)) && matches(a)).sort((a, b) => a.pos - b.pos) : [];
       $('lfAllNote').textContent = !role ? '登入後，還沒加到主畫面的 App 會列在這裡。' : sup ? 'App 櫃的全部 App。右邊開關＝是否開放給其他帳號；長按（電腦按右鍵）可從 App 櫃永久刪除。' : list.length ? '還沒加到主畫面的 App（從主畫面移除的也會回到這裡）。' : '全部 App 都在你的主畫面了。';
+      if (role && q && !list.length) $('lfAllNote').textContent = '找不到符合的 App';
+      window.clcAppCabinet?.closeMenu?.();
       const box = $('lfAll'); box.textContent = '';
       // Superuser：分兩區，開放的在上、關閉的在下；切換開關後重新整理清單就會移到另一區
       const ordered = sup ? list.filter(isOpen).concat(list.filter(a => !isOpen(a))) : list;
@@ -1274,10 +1278,14 @@
         const name = document.createElement('span'); name.textContent = a.name;
         link.append(iconEl(a), name);
         row.append(link);
-        const b = document.createElement('button'); b.type = 'button';
-        if (onDesk(a)) { b.textContent = '已在主畫面'; b.disabled = true; }
-        else { b.textContent = '＋ 加到主畫面'; b.addEventListener('click', () => { b.disabled = true; addToDesk(a); }); }
-        row.append(b);
+        const commonAdd = window.clcAppCabinet?.addButton;
+        if (commonAdd) row.append(commonAdd(onDesk(a),()=>addToDesk(a)));
+        else { // Original LF behavior if the shared asset is unavailable during deployment/offline.
+          const b = document.createElement('button'); b.type = 'button';
+          if (onDesk(a)) { b.textContent = '已在主畫面'; b.disabled = true; }
+          else { b.textContent = '＋ 加到主畫面'; b.addEventListener('click', () => { b.disabled = true; addToDesk(a); }); }
+          row.append(b);
+        }
         if (sup) {
           const sw = document.createElement('label'); sw.className = 'lf-open';
           const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked: isOpen(a) });
@@ -1288,7 +1296,8 @@
             catch (err) { cb.checked = !cb.checked; t.textContent = cb.checked ? '開放' : '關閉'; toast('儲存失敗：' + errText(err)); }
           });
           sw.append(cb, t); row.append(sw);
-          rowMenu(row, a);
+          if (window.clcAppCabinet?.bindRowMenu) window.clcAppCabinet.bindRowMenu(row,()=>isSuper()&&cabUnlocked()?[{label:'刪除',danger:true,run:()=>deleteFromCabinet(a)}]:[]);
+          else rowMenu(row, a);
         }
         box.append(row);
       });
@@ -1318,13 +1327,19 @@
       row.addEventListener('click', e => { if (Date.now() - longAt < 800) { e.preventDefault(); e.stopPropagation(); } }, true); // 長按放開不要開 App
     }
     async function deleteFromCabinet(a) {
-      const dlg = document.createElement('dialog'); dlg.className = 'dk-confirm'; // 和主畫面的刪除確認框同一套
-      dlg.setAttribute('aria-label', '刪除確認');
-      dlg.innerHTML = '<form method="dialog"><h2>刪除確認</h2><p></p><div class="dk-actions"><button value="no" autofocus>取消</button><button value="yes" class="dk-danger">刪除</button></div></form>';
-      dlg.querySelector('p').textContent = '確認從 App 櫃刪除「' + a.name + '」？所有人的主畫面也會一起移除。';
-      document.body.append(dlg); dlg.showModal();
-      const ok = await new Promise(r => dlg.addEventListener('close', () => { r(dlg.returnValue === 'yes'); dlg.remove(); }, { once: true }));
-      if (!ok) return;
+      if (!isSuper() || !cabUnlocked()) return;
+      const message = '確認從 App 櫃刪除「' + a.name + '」？所有人的主畫面也會一起移除。';
+      let ok;
+      if (window.clcAppCabinet?.confirmDelete) ok = await window.clcAppCabinet.confirmDelete(message);
+      else {
+        const dlg = document.createElement('dialog'); dlg.className = 'dk-confirm'; // 和主畫面的刪除確認框同一套
+        dlg.setAttribute('aria-label', '刪除確認');
+        dlg.innerHTML = '<form method="dialog"><h2>刪除確認</h2><p></p><div class="dk-actions"><button value="no" autofocus>取消</button><button value="yes" class="dk-danger">刪除</button></div></form>';
+        dlg.querySelector('p').textContent = '確認從 App 櫃刪除「' + a.name + '」？所有人的主畫面也會一起移除。';
+        document.body.append(dlg); dlg.showModal();
+        ok = await new Promise(r => dlg.addEventListener('close', () => { r(dlg.returnValue === 'yes'); dlg.remove(); }, { once: true }));
+      }
+      if (!ok || !isSuper() || !cabUnlocked()) return;
       try {
         await saveGlobal(globalApps.map(x => x.id === a.id ? Object.assign({}, x, { deleted: true }) : x));
         if (onDesk(a)) await persist(withPos().filter(m => m.id !== a.id));
@@ -1561,6 +1576,7 @@
       curTab = tab; syncAddBtn();
       $('panelApps').hidden = tab !== 'apps'; $('panelFamily').hidden = tab !== 'family'; $('panelAll').hidden = tab !== 'all';
       if (tab === 'all') { renderAll(); clearNews(); }
+      else window.clcAppCabinet?.closeMenu?.();
       if (tab !== 'apps') desk.closeMenu();
       if (window.lfChatApi) { window.lfChatApi.show(tab === 'family'); window.lfChatApi.search(tab === 'family' ? tb.value() : ''); }
       try { history.replaceState(history.state, '', tab === 'apps' ? location.pathname + location.search : '#' + (tab === 'all' ? 'apps' : tab)); } catch (_) {} // 重新整理時停在同一個分頁
@@ -1570,6 +1586,7 @@
     function applySearch() {
       const q = tb.value();
       if (tb.tab() === 'family') { if (window.lfChatApi) window.lfChatApi.search(q); return []; } // Family：搜聊天內容
+      if (tb.tab() === 'all') { renderAll(); return []; }
       if (q && tb.tab() !== 'apps') tb.setTab('apps', true);
       const hits = desk.search(q);
       $('lfNoResult').hidden = !q || hits.length > 0;
