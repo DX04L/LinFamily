@@ -1,0 +1,32 @@
+name: LF desktop visual regression
+on:
+  pull_request:
+    paths: ['index.html', '.github/workflows/desktop-visual.yml']
+  push:
+    branches: [main]
+    paths: ['index.html', '.github/workflows/desktop-visual.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: CLC-Darren/clc-dx04
+          ref: cfbca0390f3468a1cd14551aaa45c37cb24bcdf2
+          path: dx-shared
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser runner
+        working-directory: dx-shared
+        run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+      - name: Check DX and LF desktop styles
+        working-directory: dx-shared
+        env:
+          LF_INDEX: ${{ github.workspace }}/index.html
+        run: node shared/desktop/test/visual-regression.test.js
