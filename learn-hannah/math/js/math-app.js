@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261204v8';
+  const APP_VER = '20261204v9';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -130,12 +130,14 @@
     return initMastery(p);
   }
   function saveProg(p) { store.set(STORE_KEY, p); }
+  const REQUIRED_TOPICS = ["vertex","sides","notation","curves","corners","trace","opening","direct","indirect","length","rotation","arc","equal","sort","set-square","right","acute","obtuse","right-mark","fold","tool-draw","complex-class","daily","side-properties","right-properties","opposite","rotated-quad","verify-quad","grid-draw","reconstruct"];
   const REQUIRED_SKILLS = ['parts','has-angle','classify','compare','order','count-right','quad','draw-angle','draw-rect','escape'];
   function initMastery(p) {
     if(!p.mastery || p.mastery.version!==1){
       p.mastery={version:1,skills:{},round:{},used:{},errors:0,legacy:Number(p.streak)||0,practice:false};
       if(p.hearts===0&&p.streak===0)p.hearts=MAX_HEARTS;
     }
+    if(!p.mastery.topics)p.mastery.topics={};
     if(!p.weakStats)p.weakStats={};
     return p;
   }
@@ -146,13 +148,14 @@
     const r=m.round[q.skill]||(m.round[q.skill]={correct:0,cleanKeys:[]});
     r.correct++;if(clean&&!r.cleanKeys.includes(q.key))r.cleanKeys.push(q.key);
     m.used[q.key]=(m.used[q.key]||0)+1;
+    if(clean&&q.topic)m.topics[q.topic]=(m.topics[q.topic]||0)+1;
   }
   function coverage(p){
-    return REQUIRED_SKILLS.filter(k=>(p.mastery.round[k]?.cleanKeys?.length||0)>=2).length;
+    return REQUIRED_TOPICS.filter(k=>(p.mastery.topics?.[k]||0)>0).length;
   }
   function isMastered(p){
     const m=p.mastery;
-    return p.streak>=GOAL&&p.hearts===MAX_HEARTS&&m.errors===0&&m.legacy===0&&!m.practice&&coverage(p)===REQUIRED_SKILLS.length;
+    return p.streak>=GOAL&&p.hearts===MAX_HEARTS&&m.errors===0&&m.legacy===0&&!m.practice&&coverage(p)===REQUIRED_TOPICS.length;
   }
   function registerWrong(p,q,diag){
     const m=initMastery(p).mastery, ws=p.weakStats[q.skill]||(p.weakStats[q.skill]={wrong:0,streakWrong:0,lastMisconception:''});
@@ -163,7 +166,7 @@
   function restartRound(p,lower=false){
     if(lower)p.diffScore=Math.max(0,p.diffScore-3);
     p.streak=0;p.hearts=MAX_HEARTS;p.cleared=false;
-    p.mastery.round={};p.mastery.used={};p.mastery.errors=0;p.mastery.legacy=0;p.mastery.practice=false;p.bugSkipStreak=0;
+    p.mastery.round={};p.mastery.used={};p.mastery.topics={};p.mastery.errors=0;p.mastery.legacy=0;p.mastery.practice=false;p.bugSkipStreak=0;
     delete p.pendingHeart;
   }
   function spendHeart(p){
@@ -185,10 +188,10 @@
 
   // 難度分級依據 diffScore（答對往上升、答錯往下降）
   function tierOf(diffScore){
-    if(diffScore<10)return {lv:1,name:'Lv.1 基礎認識',desc:'頂點、邊、角的分類'};
-    if(diffScore<20)return {lv:2,name:'Lv.2 理解比較',desc:'大小、三角板、時鐘'};
-    if(diffScore<30)return {lv:3,name:'Lv.3 圖形應用',desc:'直角、複合圖形、四邊形'};
-    if(diffScore<40)return {lv:4,name:'Lv.4 操作挑戰',desc:'畫角、畫圖與綜合辨認'};
+    if(diffScore<5)return {lv:1,name:'Lv.1 基礎認識',desc:'頂點、邊、角的分類'};
+    if(diffScore<15)return {lv:2,name:'Lv.2 理解比較',desc:'大小、三角板、時鐘'};
+    if(diffScore<25)return {lv:3,name:'Lv.3 圖形應用',desc:'直角、複合圖形、四邊形'};
+    if(diffScore<35)return {lv:4,name:'Lv.4 操作挑戰',desc:'畫角、畫圖與綜合辨認'};
     return {lv:5,name:'Lv.5 綜合精熟',desc:'陌生情境及多步推理'};
   }
 
@@ -566,6 +569,65 @@
     add('near-right','classify',()=>{const d=pick([75,85,90,95,105]),a=kind(d);return choice('這個角接近直角。仔細觀察，它是哪一種角？',a,kinds.filter(x=>x!==a),'不要只看線的方向。','想像三角板的直角與其中一邊重合。',`這是${a}。`,pic(d,62));});
     add('combined-order','order',()=>{const ds=shuffle([randInt(30,50),randInt(60,80),randInt(110,150)]),labels=['甲','乙','丙'],a=labels.slice().sort((x,y)=>ds[labels.indexOf(x)]-ds[labels.indexOf(y)]).join('、'),all=['甲乙丙','甲丙乙','乙甲丙','乙丙甲','丙甲乙','丙乙甲'].map(x=>Array.from(x).join('、'));return choice('有兩個銳角和一個鈍角。忽略邊長，按角的大小從小到大排列。',a,shuffle(all.filter(x=>x!==a)).slice(0,3),'先找出鈍角。','再比較兩個銳角的開口。',`由小到大：${a}。`,group(ds.map((d,i)=>pic(d,pick([39,48,61]),labels[i]))));});
     add('unknown-corner','parts',()=>{const n=pick([4,5,6,7]),pts=Array.from({length:n},(_,i)=>polar(80,80,57,-90+360*i/n)),media=`<svg width="160" height="160" viewBox="0 0 160 160"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--text)" stroke-width="3"/></svg>`;return choice('沿著這個圖形走一圈，每次在兩條直邊相接的頂點轉彎。總共會經過幾個頂點？',n+' 個',[n-1,n+1,n+2].map(x=>x+' 個'),'從任一個頂點開始。','數一圈，不要把起點算兩次。',`共有 ${n} 個頂點。`,media);});
+  }
+
+  function addCurriculumBuilders(builders,level){
+    const add=(lv,key,skill,build)=>{if(level===lv)builders.push({key:'curr-'+key,topic:key,skill,build});};
+    const labels=['甲','乙','丙','丁','戊','己','庚','辛'];
+    const kinds=['銳角','直角','鈍角'],kind=d=>d<90?kinds[0]:d===90?kinds[1]:kinds[2];
+    const group=a=>`<div class="row" style="justify-content:center;flex-wrap:wrap;gap:8px">${a.join('')}</div>`;
+    const angle=(d,label='',r=52,rot=randInt(0,359))=>svgAngle({w:140,h:140,cx:70,cy:70,r1:r,r2:r,a1:rot,a2:rot+d,arcMark:true,label});
+    const poly=(pts,extra='',w=240,h=180)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" stroke="var(--text)" stroke-width="2.8" fill="var(--main-soft)" stroke-linejoin="round"/>${extra}</svg>`;
+    const mk=(q,h1,h2,ex,media='')=>({q,hint1:h1,hint2:h2,ex,media,diagnose(){return '再看一次圖形和題目的條件。';}});
+    const choice=(q,a,w,h1,h2,ex,media='')=>{const opts=shuffle([a,...w]);return {...mk(q,h1,h2,ex,media),type:'choice',opts,a:opts.indexOf(a)};};
+    const num=(q,a,h1,h2,ex,media='')=>({...mk(q,h1,h2,ex,media),type:'number',ans:a});
+    const multi=(q,opts,correct,h1,h2,ex,media='')=>({...mk(q,h1,h2,ex,media),type:'multi',opts,correct});
+    const seq=(q,opts,correct,h1,h2,ex,media='')=>({...mk(q,h1,h2,ex,media),type:'sequence',opts,correct});
+    const mark=(q,pts,correct,paths,h1,h2,ex)=>({...mk(q,h1,h2,ex),type:'point-select',points:pts.map(([x,y],i)=>({x,y,label:labels[i]||String(i+1)})),correct,paths});
+    const path=(pts,fill='none')=>`<path d="M${pts.map(p=>p.join(' ')).join(' L')} Z" fill="${fill}" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/>`;
+    const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+    const dot=(p,a,b)=>(a[0]-p[0])*(b[0]-p[0])+(a[1]-p[1])*(b[1]-p[1]);
+    const nRight=pts=>pts.filter((p,i)=>dot(p,pts[(i+pts.length-1)%pts.length],pts[(i+1)%pts.length])===0).length;
+    const shapes=[[[35,30],[200,30],[200,75],[130,75],[130,145],[35,145]],[[30,35],[170,35],[210,140],[30,140]],[[45,20],[205,95],[45,150]],[[30,35],[210,35],[175,145],[60,145]]];
+    add(1,'vertex','parts',()=>{const pts=[[45,125],[120,35],[200,125]],v=pick([0,1,2]);return mark('選出圖中兩條邊相接、形成指定角的頂點。',pts,[v],path(pts,'var(--main-soft)')+`<circle cx="${pts[v][0]}" cy="${pts[v][1]}" r="22" fill="none" stroke="var(--accent)" stroke-dasharray="4 4" stroke-width="2"/>`,'看虛線圈住的角。','兩條直邊相接的那一點就是頂點。',`指定頂點是${labels[v]}。`);});
+    add(1,'sides','parts',()=>{const n=randInt(3,7);return num(`有 ${n} 個互不相連的角，每個角都由兩條直邊組成。全部共有幾條邊？`,2*n,'每個角有兩條邊。','把每個角的邊加起來。',`${n} 個角共有 ${2*n} 條邊。`,group(Array.from({length:n},()=>angle(pick([45,90,125]),'',40))));});
+    add(1,'notation','parts',()=>{const i=randInt(0,2),pts=[[42,134],[120,35],[201,134]],a='角'+labels[i];return choice('圖中橙色記號標示的角，可以用哪一個名稱表示？',a,labels.slice(0,3).filter((_,j)=>j!==i).map(x=>'角'+x),'角的名稱要對應頂點。','找橙色記號所在的頂點。',`橙色記號表示${a}。`,poly(pts,pts.map((p,j)=>`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="${i===j?'var(--accent)':'var(--card)'}"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" fill="var(--text)" font-size="15">${labels[j]}</text>`).join('')));});
+    add(1,'curves','has-angle',()=>{const opts=shuffle(['兩根直吸管相交','圓形杯口','彎曲的半圓弧','正方形紙的角落','兩根直木棒的一端相接']);return multi('選出所有能形成角的位置。',opts,opts.map((x,i)=>/直吸管|正方形|直木棒/.test(x)?i:-1).filter(i=>i>=0),'角需要兩條直的邊。','兩條直邊必須相接。','直吸管、正方形角落、直木棒可以形成角。');});
+    add(1,'corners','has-angle',()=>{const pts=pick(shapes);return num('沿著圖形外框，數一數有幾個角。',pts.length,'從一個頂點開始沿外框數。','不要把同一頂點算兩次。',`共有 ${pts.length} 個角。`,poly(pts));});
+    add(2,'trace','draw-angle',()=>{const d=pick([[2,1],[1,2],[-2,1],[-1,2]]),v=[3,3],u=[d[1],-d[0]];return {...mk('描下三角板的直角：黑線是其中一邊，請點出另一邊經過的指定一側格點。','沿著已知的黑線想像放置三角板。','另一邊必須與黑線垂直，且在橙色提示方向一側。','兩邊垂直就是直角。'),q:'黑線代表三角板直角的一邊，請在格點上畫出另一邊，描出相同大小的直角。',type:'grid-angle',cols:7,rows:7,vertex:v,fixedPt:[v[0]+d[0],v[1]+d[1]],targetType:'right',hint2:'另一條線要與黑線垂直。'};});
+    add(2,'opening','compare',()=>{const a=randInt(35,75),b=randInt(105,145),ds=shuffle([a,b]),correct=ds[0]<ds[1]?'變大':'變小';return choice('同一把剪刀由左圖轉到右圖，角的大小如何改變？',correct,['變大','變小','不變'].filter(x=>x!==correct),'只比較開口。','剪刀本身的長度沒有改變。',`角${correct}。`,group([angle(ds[0],'原來'),angle(ds[1],'後來')]));});
+    add(2,'direct','compare',()=>{const d=pick([40,55,70,110,130]),e=pick([d,d+15,d-15]),a=d===e?'一樣大':d>e?'甲較大':'乙較大',rot=pick([-150,-100,-30]);const q=choice('將兩角的頂點和一條邊對齊後，哪個角較大？',a,['甲較大','乙較大','一樣大'].filter(x=>x!==a),'先把頂點重合。','再讓一條邊重合，比較另外一條邊。',`比較開口後，${a}。`,group([angle(d,'甲',58,rot),angle(e,'乙',45,rot+60)]));q.tool={angles:[d,e]};return q;});
+    add(2,'indirect','compare',()=>{const d=pick([35,50,65,110,130]),e=pick([d,d+15,d-15]),a=d===e?'一樣大':d>e?'甲較大':'乙較大';const q=choice('兩個角不能直接搬動。使用透明紙工具，先描甲角，再移到乙角比一比。',a,['甲較大','乙較大','一樣大'].filter(x=>x!==a),'把甲角的開口保存在透明紙上。','將透明紙移到乙角，頂點及一邊對齊。',`${a}。`,group([angle(d,'甲',45),angle(e,'乙',60)]));q.tool={angles:[d,e],trace:true};return q;});
+    add(2,'length','compare',()=>{const a=randInt(35,65),b=randInt(100,135);return choice('甲的邊比較長，乙的邊比較短。哪個角比較大？','乙',['甲','一樣大','不能比較'],'邊長不是角的大小。','比較張開的程度。','乙的開口較大。',group([angle(a,'甲',63),angle(b,'乙',40)]));});
+    add(2,'rotation','compare',()=>{const d=pick([40,65,90,120,140]),e=d+15,ds=shuffle([d,d,e]);return multi('三個角轉向不同，選出大小相同的兩個角。',labels.slice(0,3),ds.map((x,i)=>x===d?i:-1).filter(i=>i>=0),'轉動角不會改變開口。','想像讓頂點和一邊重疊。','兩個開口相同的角大小相等。',group(ds.map((x,i)=>angle(x,labels[i],pick([43,58])))));});
+    add(2,'arc','compare',()=>{const d=pick([50,70,110,130]);return choice('同樣大小的兩個角，甲的弧線記號畫得比較遠。角的大小有沒有改變？','沒有改變',['甲變大','乙變大','不能判斷'],'弧線只是用來標示角。','看兩條邊的張開程度。','記號大小不影響角的大小。',group([svgAngle({w:140,h:140,cx:70,cy:70,r1:60,r2:60,a1:-140,a2:-140+d,arcMark:true,label:'甲'}),angle(d,'乙',37,-140)]));});
+    add(2,'equal','compare',()=>{const d=pick([40,60,90,120]),ds=shuffle([d,d,d+20,d-20]);return multi('找出兩個大小完全相等的角。',labels.slice(0,4),ds.map((x,i)=>x===d?i:-1).filter(i=>i>=0),'把不同長度的邊想像成延長。','只看開口是否相同。','兩個相同開口的角相等。',group(ds.map((x,i)=>angle(x,labels[i],pick([42,57])))));});
+    add(2,'sort','order',()=>{const ds=shuffle([30,55,95,135]),correct=ds.map((_,i)=>i).sort((a,b)=>ds[a]-ds[b]);return seq('請依序點選四個角，由最小排到最大。',labels.slice(0,4),correct,'先找最尖的角。','再找比直角大的角。',`從小到大：${correct.map(i=>labels[i]).join('、')}。`,group(ds.map((d,i)=>angle(d,labels[i],pick([40,58])))));});
+    add(2,'set-square','compare',()=>{const ds=[45,90,45,90,30,60],a=pick([30,45,60,90]),correct=ds.map((d,i)=>d===a?i:-1).filter(i=>i>=0),pts1=[[20,20],[20,140],[140,140]],pts2=[[20,20],[140,20],[20,89.282]];const svg=(p,off)=>poly(p,p.map((x,i)=>`<text x="${x[0]+(i===0?10:0)}" y="${x[1]+(i===0?12:-5)}" font-size="14" fill="var(--text)">${labels[i+off]}</text>`).join(''),160,155);return multi(`兩塊三角板中，選出所有和參考角一樣大的角。`,labels.slice(0,6),correct,'比對兩種三角板的各個角。','相等的角可能在不同三角板上。','符合參考角：'+correct.map(i=>labels[i]).join('、')+'。',group([svg(pts1,0),svg(pts2,3),angle(a,'參考',55,-90)]));});
+    add(3,'right','classify',()=>{const ds=shuffle([90,90,65,115,80]),correct=ds.map((x,i)=>x===90?i:-1).filter(i=>i>=0);return multi('選出所有直角。',labels.slice(0,5),correct,'轉斜的直角仍然是直角。','想像三角板直角疊合。','直角：'+correct.map(i=>labels[i]).join('、')+'。',group(ds.map((d,i)=>angle(d,labels[i]))));});
+    add(3,'acute','classify',()=>{const ds=shuffle([40,75,90,110,135]);const correct=ds.map((d,i)=>d<90?i:-1).filter(i=>i>=0);return multi('選出全部銳角。',labels.slice(0,5),correct,'銳角比直角小。','逐一和直角比較。','銳角：'+correct.map(i=>labels[i]).join('、')+'。',group(ds.map((d,i)=>angle(d,labels[i]))));});
+    add(3,'obtuse','classify',()=>{const ds=shuffle([35,80,90,115,150]);const correct=ds.map((d,i)=>d>90?i:-1).filter(i=>i>=0);return multi('選出全部鈍角。',labels.slice(0,5),correct,'鈍角比直角大。','別把開口很小的角選進去。','鈍角：'+correct.map(i=>labels[i]).join('、')+'。',group(ds.map((d,i)=>angle(d,labels[i]))));});
+    add(3,'right-mark','count-right',()=>{const p=pick(shapes),correct=p.map((v,i)=>dot(v,p[(i+p.length-1)%p.length],p[(i+1)%p.length])===0?i:-1).filter(i=>i>=0);return mark('在圖中所有直角的位置做記號，沒有直角就直接檢查。',p,correct,path(p,'var(--main-soft)'),'沿外框逐個比對。','只選真正垂直的兩邊相接處。',`直角共有 ${correct.length} 個。`);});
+    add(3,'fold','classify',()=>{const opts=shuffle(['先摺出一條直邊','將直邊的兩端對齊並再次摺疊','檢查兩條摺痕交會的角']);return seq('只有一張不規則紙，依序選出摺出直角的步驟。',opts,['先摺出一條直邊','將直邊的兩端對齊並再次摺疊','檢查兩條摺痕交會的角'].map(x=>opts.indexOf(x)),'先有一條直的摺痕。','把直邊對齊再摺。','兩次正確摺疊可形成互相垂直的摺痕。');});
+    add(4,'tool-draw','draw-angle',()=>{const d=pick([[2,1],[1,2],[-2,1],[-1,2]]),v=[3,3];return {...mk('以黑點和斜黑線為基準，畫出三角板能驗證的直角。','把三角板直角的一邊和黑線重疊。','另一邊必須與黑線垂直。','垂直的兩邊形成直角。'),type:'grid-angle',cols:7,rows:7,vertex:v,fixedPt:[v[0]+d[0],v[1]+d[1]],targetType:'right'};});
+    add(3,'complex-class','count-right',()=>{const p=pick(shapes),correct=nRight(p);return num('不規則圖形的外框共有幾個直角？',correct,'沿外框逐一檢查。','兩條邊必須垂直。',`有 ${correct} 個直角。`,poly(p));});
+    add(3,'daily','order',()=>{const hs=shuffle([1,3,5,8,9]),correct=hs.map((h,i)=>Math.min(h,12-h)===3?i:-1).filter(i=>i>=0);return multi('選出時針與分針形成直角的所有鐘面。',labels.slice(0,5),correct,'分針都指向12。','時針指向3或9時形成直角。','3點和9點整形成直角。',group(hs.map((h,i)=>svgClock({size:130,hour:h,min:0,tag:labels[i]}))));});
+    add(3,'side-properties','quad',()=>{const n=randInt(3,8);return num(`正方形的一條邊長 ${n} 公分，另外三條邊的總長是多少公分？`,3*n,'正方形四邊等長。','只加另外三條邊。',`${n}＋${n}＋${n}＝${3*n} 公分。`,poly(rect(55,25,120,120)));});
+    add(3,'right-properties','quad',()=>{const opts=shuffle(['四個角都是直角','有四條邊','只有兩個直角','四個角都一樣大','一定有一條邊比其他三條長']);return multi('選出每個正方形和每個長方形都符合的條件。',opts,opts.map((x,i)=>/四個角都是|有四條邊|四個角都一樣/.test(x)?i:-1).filter(i=>i>=0),'兩種圖形都屬於四邊形。','四個角都和直角一樣大。','兩種圖形均有四邊及四個相等的直角。');});
+    add(3,'opposite','quad',()=>{const a=randInt(5,9),b=randInt(2,4);return {...mk(`長方形相鄰兩邊分別是 ${a}、${b} 公分。依序填出剩餘兩條對邊，再填四邊總長。`,'對邊等長。','四條邊依序長、短、長、短。',`答案為 ${a}、${b}、${2*(a+b)} 公分。`),type:'fill-many',ans:[a,b,2*(a+b)],fieldLabels:['對邊一','對邊二','四邊總長']};});
+    add(3,'rotated-quad','quad',()=>{const a=pick([15,30,45,60]),media=group([`<svg width="140" height="140" viewBox="0 0 140 140"><rect x="40" y="40" width="60" height="60" transform="rotate(${a} 70 70)" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3"/><text x="70" y="132" text-anchor="middle" fill="var(--text)">甲</text></svg>`,`<svg width="140" height="140" viewBox="0 0 140 140"><path d="M70 25 L112 70 L70 115 L28 70 Z" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3"/><text x="70" y="132" text-anchor="middle" fill="var(--text)">乙</text></svg>`,`<svg width="140" height="140" viewBox="0 0 140 140"><rect x="25" y="45" width="90" height="50" transform="rotate(${a} 70 70)" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3"/><text x="70" y="132" text-anchor="middle" fill="var(--text)">丙</text></svg>`]);return multi('選出所有四個角都是直角的圖形。',labels.slice(0,3),[0,2],'旋轉不會改變邊和角。','不能只看四條邊是否相等。','甲及丙的四個角都是直角。',media);});
+    add(4,'verify-quad','quad',()=>{const opts=shuffle(['用尺量四條邊是否等長','用三角板檢查四個角是否為直角','只量一條邊','只看圖形是否擺正']);return multi('要確定一張四邊形紙是正方形，必須確認哪些性質？',opts,opts.map((x,i)=>/四條邊是否|四個角是否/.test(x)?i:-1).filter(i=>i>=0),'正方形的邊和角都有條件。','要同時驗證邊長及直角。','四邊等長且四角為直角才能確認。');});
+    add(4,'grid-draw','draw-rect',()=>{const a=randInt(3,6),b=randInt(2,3);return {...mk(`每格1公分，畫出長 ${a} 公分、寬 ${b} 公分的長方形。`,'注意格子間隔。','橫向與直向分別數指定的格數。',`長 ${a}、寬 ${b} 公分。`),type:'grid-rect',cols:8,rows:8,longLen:a,shortLen:b};});
+    add(4,'reconstruct','draw-rect',()=>{const d=pick([[1,1],[2,1],[1,2],[-1,2]]),a=[3,2],b=[a[0]+d[0],a[1]+d[1]],c=[b[0]-d[1],b[1]+d[0]],four=[a[0]-d[1],a[1]+d[0]],px=p=>[32+p[0]*25,16+p[1]*25];const candidates=shuffle([four,[four[0]+1,four[1]],[four[0],four[1]+1],[four[0]+1,four[1]+1]]);return mark('已有正方形的三個頂點，選出缺少的第四個頂點。',candidates.map(px),[candidates.findIndex(p=>p===four)],`<path d="M${[a,b,c].map(p=>px(p).join(' ')).join(' L')}" stroke="var(--text)" stroke-width="4" fill="none"/>`+[a,b,c].map(p=>`<circle cx="${px(p)[0]}" cy="${px(p)[1]}" r="4" fill="var(--text)"/>`).join(''),'找出與已知邊平行且等長的另一邊。','四條邊等長，四個角為直角。','缺少的頂點要讓對邊平行且等長。');});
+    // Exam-style transfer tasks, separate from the thirty required curriculum topics.
+    add(5,'cut-corners','escape',()=>{const type=pick(['diagonal','parallel','slant']),a=type==='diagonal'?6:8,cut=type==='diagonal'?'M35 30 L185 150':type==='parallel'?'M105 30 V150':'M35 55 L185 115';return num('沿虛線剪開一張長方形紙，分成兩張。兩張紙的角數相加是多少？',a,'分開想像剪下來的兩張紙。','剪線端點若在邊中間會形成新的頂點。',`兩張紙合計 ${a} 個角。`,poly(rect(35,30,150,120),`<path d="${cut}" stroke="var(--accent)" stroke-width="3" stroke-dasharray="7 4" fill="none"/>`));});
+    add(5,'cut-rights','escape',()=>{const t=pick(['diagonal','parallel','slant']),a=t==='parallel'?8:t==='diagonal'?2:4,cut=t==='diagonal'?'M35 30 L185 150':t==='parallel'?'M105 30 V150':'M35 55 L185 115';return num('沿虛線剪開長方形，分成兩張紙。兩張紙各自的直角合計有幾個？',a,'分別數剪開後兩個圖形的直角。','注意新剪出的角不一定是直角。',`合計 ${a} 個直角。`,poly(rect(35,30,150,120),`<path d="${cut}" stroke="var(--accent)" stroke-width="3" stroke-dasharray="7 4" fill="none"/>`));});
+    add(5,'overlap','escape',()=>{const d=pick([25,35,50,65]),other=90-d;return choice('兩個正方形在同一頂點重疊，圖中甲和乙哪個角比較大？',d>other?'甲':'乙',[d>other?'乙':'甲','一樣大'],'兩個相鄰角合成一個直角。','把中間的線想像成分割直角。',`${d>other?'甲':'乙'}的開口較大。`,`<svg width="240" height="190" viewBox="0 0 240 190"><g transform="translate(75 145)"><path d="M0 0 H125 V-125 H0 Z" fill="var(--main-soft)" stroke="var(--text)" stroke-width="2"/><path d="M0 0 H100 V-100 H0 Z" transform="rotate(${-d})" fill="none" stroke="var(--accent)" stroke-width="2.5"/><text x="${50*Math.cos(d*Math.PI/360)}" y="${-50*Math.sin(d*Math.PI/360)}" fill="var(--text)">甲</text><text x="${45*Math.cos((90+d)*Math.PI/360)}" y="${-45*Math.sin((90+d)*Math.PI/360)}" fill="var(--text)">乙</text></g></svg>`);});
+    add(5,'split-multi','escape',()=>{const w=pick([85,100,115]),a=rect(20,20,200,130);return {...mk('長方形被分成兩個三角形和一個長方形。依圖填出三種小圖形的直角總數和所有小圖形的角數總和。','每一小塊都要分開計算。','兩個三角形各三角，另一個四角。','直角 6 個，全部角 10 個。',poly(a,`<path d="M${20+w} 20 V150 M20 20 L${20+w} 150" stroke="var(--text)" stroke-width="3" fill="none"/>`)),type:'fill-many',ans:[6,10],fieldLabels:['直角合計','所有角合計']};});
+    add(5,'inference','compare',()=>{const opts=shuffle(['甲比乙小','乙比丙小','甲比丙小','丙比甲小']);return multi('甲角比乙角小，乙角又比丙角小。哪些敘述一定正確？',opts,opts.map((x,i)=>x==='丙比甲小'?-1:i).filter(i=>i>=0),'可以想成由小到大的隊伍。','甲最小，丙最大。','甲＜乙＜丙。');});
+    add(5,'angle-in-rect','escape',()=>{const a=pick([30,40,55,60]),b=90-a;return {...mk('直角被一條斜線分成甲、乙兩個角。填出其中銳角及直角的個數（只算甲、乙與原本的大角）。','先看甲、乙，再看原本的大角。','兩個小角都比直角小。','銳角2個、直角1個。',`<svg width="230" height="180" viewBox="0 0 230 180"><path d="M30 20 V150 H200 M30 150 L${30+120*Math.cos(a*Math.PI/180)} ${150-120*Math.sin(a*Math.PI/180)}" fill="none" stroke="var(--text)" stroke-width="3"/><text x="48" y="95" fill="var(--text)">乙</text><text x="85" y="140" fill="var(--text)">甲</text></svg>`),type:'fill-many',ans:[2,1],fieldLabels:['銳角','直角']};});
+    add(5,'missing-side','quad',()=>{const n=randInt(3,6),m=randInt(7,10);return num(`長方形四邊總長 ${2*(n+m)} 公分，短邊 ${n} 公分，長邊是多少公分？`,m,'兩條短邊一樣長。','扣掉兩條短邊，再把剩下的分成兩條長邊。',`長邊為 ${m} 公分。`);});
+    add(5,'square-cut','escape',()=>{const n=pick([4,6,8]),a=randInt(1,n-1);return {...mk(`一張邊長 ${n} 格的正方形，從角落剪去 ${a} 格×${a} 格的小正方形。剩下的圖形有幾個頂點？有幾個直角（只數內角為直角的位置）？`,'沿剩下圖形外框走一圈。','凹進去的角不是內部直角。','剩下圖形有6個頂點，5個內直角。',poly([[35,30],[185,30],[185,150-120*a/n],[185-150*a/n,150-120*a/n],[185-150*a/n,150],[35,150]])),type:'fill-many',ans:[6,5],fieldLabels:['頂點','直角']};});
   }
 
   function collectBuilders(level) {
@@ -1138,33 +1200,31 @@
     addWorksheetMarking(builders, tier.lv);
 
     addMasteryBuilders(builders,tier.lv);
+    addCurriculumBuilders(builders,tier.lv);
     return builders.map(b=>({...b,level}));
   }
 
   function generateQuestion(p, replacementLevel) {
     const m=initMastery(p).mastery,lv=tierOf(p.diffScore).lv;
     const all=[1,2,3,4,5].flatMap(collectBuilders),eligible=all.filter(b=>b.level<=lv);
-    const count=k=>m.round[k]?.cleanKeys?.length||0;
-    const needs=b=>count(b.skill)<2&&!(m.round[b.skill]?.cleanKeys||[]).includes(b.key);
-    const deficits=REQUIRED_SKILLS.reduce((n,k)=>n+Math.max(0,2-count(k)),0);
+    const missing=b=>REQUIRED_TOPICS.includes(b.topic)&&!m.topics[b.topic];
+    const deficits=REQUIRED_TOPICS.filter(t=>!m.topics[t]).length;
     const remaining=GOAL-p.streak;
     let pool=eligible.filter(b=>b.level===lv);
-    // On a fresh high-level restart, first reinforce weak topics within the current skill level.
     const weak=eligible.filter(b=>(p.weakStats[b.skill]?.streakWrong||0)>0&&b.level>=lv-1);
-    const missing=eligible.filter(needs);
-    const urgent=deficits>=Math.max(1,remaining-4)&&m.legacy===0&&m.errors===0;
-    if(urgent&&all.some(needs)) pool=all.filter(needs);
-    else if(weak.length&&p.streak%3!==2)pool=weak;
-    else if(missing.length&&(lv<5||p.streak%2===0)){
-      const local=missing.filter(b=>b.level===lv);
-      pool=local.length?local:missing;
-    }else if(lv===5)pool=all.filter(b=>b.level===5);
+    const local=pool.filter(missing), prior=eligible.filter(missing);
+    if(deficits>=Math.max(1,remaining-1)&&all.some(missing)&&!m.legacy&&!m.errors)pool=all.filter(missing);
+    else if(weak.length&&p.streak%3===0&&(!local.length||m.errors))pool=weak;
+    else if(local.length)pool=local;
+    else if(prior.length&&lv<5)pool=prior;
+    else if(lv===5&&prior.length&&p.streak%3===0)pool=prior;
+    else if(lv===5){const advanced=pool.filter(b=>b.key.startsWith('curr-'));if(advanced.length&&p.streak%2===0)pool=advanced;}
+    if(Number.isInteger(replacementLevel)&&replacementLevel>=1&&replacementLevel<=5){pool=all.filter(b=>b.level===replacementLevel);const need=pool.filter(missing);if(need.length>1)pool=need;}
     if(!pool.length)pool=eligible.length?eligible:all;
-    if(Number.isInteger(replacementLevel)&&replacementLevel>=1&&replacementLevel<=5)pool=all.filter(b=>b.level===replacementLevel);
     const different=pool.filter(b=>b.key!==p.lastQKey);if(different.length)pool=different;
     const fresh=pool.filter(b=>!m.used[b.key]);if(fresh.length)pool=fresh;
     const weighted=pool.flatMap(b=>Array((p.weakStats[b.skill]?.streakWrong||0)>0?3:1).fill(b));
-    const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;return q;
+    const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;q.topic=chosen.topic;return q;
   }
 
   // ---------- 畫面：首頁 ----------
@@ -1412,8 +1472,8 @@
       <div class="card celebrate">
         <div class="big">🏆</div>
         <h2 style="margin:6px 0">${isMastered(p)?'數學小達人！50 題全對！':'太強了！完成 50 題！'}</h2>
-        <p>${isMastered(p)?'三顆愛心完整保留，十個核心知識點均已驗證。':'單元過關！繼續挑戰可以加強尚未驗證的觀念。'}</p>
-        <p class="muted">本輪首次答對的知識點：${coverage(p)}/${REQUIRED_SKILLS.length}（每項至少兩種題型）</p>
+        <p>${isMastered(p)?'三顆愛心完整保留，30 個核心知識點均已驗證。':'單元過關！繼續挑戰可以加強尚未驗證的觀念。'}</p>
+        <p class="muted">本輪首次答對的核心知識點：${coverage(p)}/${REQUIRED_TOPICS.length}</p>
         <p class="muted">總作答 ${p.totalAnswered} 題・最高連勝 ${p.bestStreak} 題・剩餘愛心 ${p.hearts} 顆</p>
         <div class="row" style="justify-content:center;margin-top:16px">
           <button class="btn" id="replayBtn">↺ 重新挑戰 50 題</button>
@@ -1558,6 +1618,35 @@
       $('#restartLife').onclick=()=>{if(p.pendingHeart&&!completed)reset('選擇不用愛心，累積歸零，恢復三顆愛心，下一輪降低難度並補強弱點。');};
       return true;
     }
+
+
+    // Curriculum response modes: actual numeric input, all answers, and ordered selection.
+    if(q.type==='number'||q.type==='fill-many'){
+      const expected=q.type==='number'?[q.ans]:q.ans;
+      qa.innerHTML='<div class="row" style="justify-content:center;gap:12px">'+expected.map((_,i)=>'<label style="display:grid;gap:5px;min-width:0;text-align:center">'+esc(q.fieldLabels?.[i]||'答案')+'<input class="ans-field" type="text" inputmode="numeric" autocomplete="off" aria-label="'+esc(q.fieldLabels?.[i]||'答案')+'" style="width:100%;max-width:110px;padding:10px;font:inherit;font-size:24px;text-align:center;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)"></label>').join('')+'</div><div class="row end" style="margin-top:12px"><button class="btn" id="checkFill">檢查答案</button></div>';
+      const fields=Array.from(qa.querySelectorAll('input')),btn=$('#checkFill');
+      const check=()=>{if(fields.some(x=>!/^\d+$/.test(x.value.trim())))return toast('請先填好全部數字');const a=fields.map(x=>Number(x.value));const ok=expected.every((x,i)=>x===a[i]);if(!handleAttempt(ok,a)){btn.disabled=true;fields.forEach(x=>x.disabled=true);}};
+      btn.onclick=check;fields.forEach(x=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}});
+    }
+    if(q.type==='multi'||q.type==='sequence'){
+      let selected=[];
+      qa.innerHTML='<div class="opts">'+q.opts.map((x,i)=>'<button class="opt" data-ci="'+i+'" aria-pressed="false">'+esc(x)+'</button>').join('')+'</div><p id="selectionInfo" class="muted"></p><div class="row end"><button class="btn ghost" id="clearCurr">清除重選</button><button class="btn" id="checkCurr">檢查答案</button></div>';
+      const buttons=Array.from(qa.querySelectorAll('[data-ci]')),check=$('#checkCurr'),clear=$('#clearCurr');
+      const paint=()=>{buttons.forEach((b,i)=>{const n=selected.indexOf(i);b.classList.toggle('sel',n>=0);b.setAttribute('aria-pressed',String(n>=0));b.textContent=(q.type==='sequence'&&n>=0?(n+1)+'. ':'')+q.opts[i];});$('#selectionInfo').textContent=q.type==='sequence'?'順序：'+selected.map(i=>q.opts[i]).join(' → '):'已選 '+selected.length+' 個';};
+      buttons.forEach((b,i)=>b.onclick=()=>{const n=selected.indexOf(i);if(n>=0)selected.splice(n,1);else selected.push(i);paint();});clear.onclick=()=>{selected=[];paint();};
+      check.onclick=()=>{if(q.type==='sequence'&&selected.length!==q.opts.length)return toast('請把所有項目排好');const ok=selected.length===q.correct.length&&(q.type==='sequence'?selected.every((x,i)=>x===q.correct[i]):q.correct.every(x=>selected.includes(x)));if(!handleAttempt(ok,selected.slice())){check.disabled=clear.disabled=true;buttons.forEach(b=>b.disabled=true);}};paint();
+    }
+    if(q.tool){
+      const t=document.createElement('div');t.className='card';t.style.cssText='margin:8px 0;padding:10px';
+      t.innerHTML='<p style="margin:0 0 8px;font-size:16px">透明紙比角工具：先描甲角，再把工具移到乙角並旋轉，使頂點和一條邊重合。</p><svg id="toolCompare" width="340" height="190" viewBox="0 0 340 190" style="width:100%;height:auto;touch-action:none"></svg><div class="row" style="justify-content:center"><button class="btn ghost" id="traceA">描甲角</button><button class="btn ghost" id="moveB">移到乙角</button></div><label style="display:block;margin-top:8px">旋轉透明紙 <input id="rotateTool" type="range" min="-180" max="180" value="0" style="width:100%"></label>';
+      qa.before(t);const svg=t.querySelector('svg'),rot=t.querySelector('#rotateTool');let x=85,y=120,traced=false;
+      const p=(cx,cy,r,d)=>[cx+r*Math.cos(d*Math.PI/180),cy+r*Math.sin(d*Math.PI/180)];
+      const ray=(cx,cy,d,r=58)=>{const e=p(cx,cy,r,d);return 'M'+cx+' '+cy+' L'+e.join(' ');};
+      const paint=()=>{const a=q.tool.angles[0],b=q.tool.angles[1],r=Number(rot.value);svg.innerHTML='<path d="'+ray(85,120,-20)+ray(85,120,-20-a)+ray(255,120,15)+ray(255,120,15-b)+'" fill="none" stroke="var(--text)" stroke-width="3"/><text x="85" y="165" text-anchor="middle" fill="var(--text)">甲</text><text x="255" y="165" text-anchor="middle" fill="var(--text)">乙</text>'+(traced?'<g style="cursor:grab"><circle cx="'+x+'" cy="'+y+'" r="25" fill="var(--main-soft)" opacity=".75"/><path d="'+ray(x,y,-20+r,64)+ray(x,y,-20-a+r,64)+'" stroke="var(--accent)" stroke-width="4" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--accent)"/></g>':'');};
+      t.querySelector('#traceA').onclick=()=>{traced=true;x=85;y=120;rot.value=0;paint();};t.querySelector('#moveB').onclick=()=>{if(!traced)return toast('先描甲角');x=255;y=120;paint();};rot.oninput=paint;
+      let drag=false;svg.onpointerdown=e=>{if(!traced)return;drag=true;svg.setPointerCapture(e.pointerId);};svg.onpointermove=e=>{if(!drag)return;const m=svg.getScreenCTM();if(!m)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());x=Math.max(10,Math.min(330,pt.x));y=Math.max(10,Math.min(180,pt.y));paint();};svg.onpointerup=svg.onpointercancel=()=>{drag=false;};paint();
+    }
+
 
     // 1. 一般選擇題
     if (q.type === 'choice') {
@@ -1838,10 +1927,10 @@
       <p class="set-h">跳到指定難度（測試／練習用）</p>
       <div class="row">
         <button class="btn ghost" data-jump="0">Lv.1 基礎</button>
-        <button class="btn ghost" data-jump="10">Lv.2 比較</button>
-        <button class="btn ghost" data-jump="20">Lv.3 圖形</button>
-        <button class="btn ghost" data-jump="30">Lv.4 挑戰</button>
-        <button class="btn ghost" data-jump="40">Lv.5 精熟</button>
+        <button class="btn ghost" data-jump="5">Lv.2 比較</button>
+        <button class="btn ghost" data-jump="15">Lv.3 圖形</button>
+        <button class="btn ghost" data-jump="25">Lv.4 挑戰</button>
+        <button class="btn ghost" data-jump="35">Lv.5 精熟</button>
       </div>
       <p class="set-h">愛心（目前 ${p.hearts}/${MAX_HEARTS} 顆）</p>
       <p class="muted" style="text-align:left">每顆可保住一次累積，用完後再答錯就歸零。</p>
