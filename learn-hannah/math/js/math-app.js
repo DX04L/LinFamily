@@ -1254,6 +1254,12 @@
         const score=(sig!==prev.labels?4:0)+(ans!==prev.namedAnswer?2:0)+(present.flat().some(c=>candidate.get(c)!==c)?1:0);
         if(score>best){best=score;labels=candidate;}if(score===7)break;
       }
+      // Deterministic fallback: even an unlucky random shuffle cannot repeat the prior label map.
+      if(labelSig(labels)===prev.labels){
+        const group=present.find(a=>a.length>1);
+        const [a,b]=group,va=labels.get(a)||a,vb=labels.get(b)||b;
+        labels.set(a,vb);labels.set(b,va);
+      }
       // Inference statements without a diagram and numbered code fields are deliberately unchanged.
       // Comparison tool has its own labels, synchronized with the question.
       if(q.tool)q.tool={...q.tool,labels:['甲','乙'].map(c=>translateText(c))};
@@ -1271,7 +1277,15 @@
         const score=(positions!==prev.positions?8:0)+(signature(candidate)!==prev.options?4:0)+(candidate.some((v,i)=>v!==i)?1:0);
         if(score>best){best=score;bestOrder=candidate;}if(score===13)break;
       }
-      order=bestOrder;
+      order=bestOrder.slice();
+      const finalPositions=()=>{const a=single?[order.indexOf(q.a)]:q.correct.map(i=>order.indexOf(i));return (q.type==='multi'?a.slice().sort((x,y)=>x-y):a).join(',');};
+      if(finalPositions()===prev.positions){
+        let a,b;
+        if(single){a=order.indexOf(q.a);b=(a+1)%order.length;}
+        else if(q.type==='multi'){a=order.findIndex(i=>q.correct.includes(i));b=order.findIndex(i=>!q.correct.includes(i));}
+        else {a=0;b=1;}
+        if(a>=0&&b>=0&&a!==b)[order[a],order[b]]=[order[b],order[a]];
+      }
       q.opts=order.map(i=>translated[i]);
       if(single)q.a=order.indexOf(q.a);
       else q.correct=q.correct.map(i=>order.indexOf(i));
