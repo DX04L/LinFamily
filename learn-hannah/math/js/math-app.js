@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261204v11';
+  const APP_VER = '20261204v12';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -131,7 +131,7 @@
     if(p.streak>=GOAL)awardStage(p);
     return p;
   }
-  function saveProg(p) { store.set(STORE_KEY, p); }
+  function saveProg(p) { snapshotStage(p); store.set(STORE_KEY, p); }
   const REQUIRED_TOPICS = ["vertex","sides","notation","curves","corners","trace","opening","direct","indirect","length","rotation","arc","equal","sort","set-square","right","acute","obtuse","right-mark","fold","tool-draw","complex-class","daily","side-properties","right-properties","opposite","rotated-quad","verify-quad","grid-draw","reconstruct"];
   const REQUIRED_SKILLS = ['parts','has-angle','classify','compare','order','count-right','quad','draw-angle','draw-rect','escape'];
   function initMastery(p) {
@@ -143,6 +143,7 @@
     if(!Number.isInteger(p.stage)||p.stage<1||p.stage>3)p.stage=1;
     if(!p.stageAwards||typeof p.stageAwards!=='object')p.stageAwards={};
     if(!p.stageSchema){p.stageSchema=1;p.diffScore=Math.max(0,Math.min(GOAL,Number(p.diffScore)||0));}
+    if(!p.stageProgress||typeof p.stageProgress!=='object')p.stageProgress={};
     if(!p.mastery.stageKeys)p.mastery.stageKeys={};
     if(!p.weakStats)p.weakStats={};
     return p;
@@ -181,9 +182,34 @@
     if(!p.stageAwards[p.stage])p.stageAwards[p.stage]={at:new Date().toISOString(),correct:GOAL,hearts:p.hearts,covered:coverage(p),required:requiredStage(p).length,mastered:isMastered(p)};
     return true;
   }
-  function advanceStage(p){
-    if(!p.stageAwards[p.stage]||p.stage>=3)return false;
-    p.stage++;restartRound(p);p.diffScore=0;p.blockAttempts=0;p.blockCorrect=0;p.lastQKey='';
+  // The selected stage is the active state. Other stages retain independent snapshots.
+  const cloneStageData=v=>JSON.parse(JSON.stringify(v));
+  function snapshotStage(p){
+    initMastery(p);
+    const m=p.mastery;
+    p.stageProgress[p.stage]=cloneStageData({
+      streak:p.streak,hearts:p.hearts,diffScore:p.diffScore,cleared:p.cleared,
+      blockAttempts:p.blockAttempts,blockCorrect:p.blockCorrect,lastQKey:p.lastQKey,
+      bugSkipStreak:p.bugSkipStreak||0,pendingHeart:p.pendingHeart||null,
+      mastery:{round:m.round||{},used:m.used||{},topics:m.topics||{},stageKeys:m.stageKeys||{},errors:m.errors||0,legacy:m.legacy||0,practice:!!m.practice}
+    });
+  }
+  function stageProgressOf(p,n){
+    if(n===p.stage)return p;
+    const saved=p.stageProgress[n],award=p.stageAwards[n];
+    if(saved)return saved;
+    return {streak:award?GOAL:0,hearts:award?award.hearts:MAX_HEARTS,diffScore:0,cleared:!!award,blockAttempts:0,blockCorrect:0,lastQKey:'',bugSkipStreak:0,pendingHeart:null,mastery:{round:{},used:{},topics:{},stageKeys:{},errors:0,legacy:0,practice:false}};
+  }
+  function selectStage(p,n){
+    if(!Number.isInteger(n)||n<1||n>3)return false;
+    if(n===p.stage)return true;
+    snapshotStage(p);
+    const saved=cloneStageData(stageProgressOf(p,n));
+    p.stage=n;
+    ['streak','hearts','diffScore','cleared','blockAttempts','blockCorrect','lastQKey','bugSkipStreak'].forEach(k=>p[k]=saved[k]);
+    if(saved.pendingHeart)p.pendingHeart=saved.pendingHeart;else delete p.pendingHeart;
+    Object.assign(p.mastery,saved.mastery);
+    if(p.stageAwards[n]){p.streak=GOAL;p.cleared=true;}
     return true;
   }
   function starCount(p){return [1,2,3].filter(n=>p.stageAwards[n]).length;}
@@ -1374,25 +1400,25 @@
       <div class="card" style="text-align:center">
         <div style="font-size:40px;letter-spacing:8px;color:#e4a522" aria-label="已獲得 ${n} 顆大星星">${stageStars(p)}</div>
         <h3 style="margin:4px 0">${n===3?'🏆 單元全部完成！':'已獲得 '+n+' / 3 顆大星星'}</h3>
-        <p class="muted" style="margin:4px 0">每關獨立保存，隨時休息，下次繼續。</p>
+        <p class="muted" style="margin:4px 0">三關自由選擇，不限順序；各關進度獨立保存。</p>
       </div>
       <div class="units" style="grid-template-columns:1fr">
-        ${STAGES.map((x,i)=>{const num=i+1,done=!!p.stageAwards[num],current=num===p.stage;return `<button class="unit ${done?'done':''}" data-stage="${num}" ${!current?'disabled':''} style="${!done&&!current?'opacity:.65':''}">
-          <span class="ic" style="font-size:28px">${done?'⭐':current?'☆':'🔒'}</span>
-          <span class="ut"><b>第 ${num} 關｜${x.name}</b><small>${done?'已過關・大星星已保留':current?p.streak+' / 50 題・'+x.desc:x.desc+'・完成前一關解鎖'}</small></span>
-          <span class="muted">${done?'50/50':current?p.streak+'/50':'50題'}</span></button>`;}).join('')}
+        ${STAGES.map((x,i)=>{const num=i+1,done=!!p.stageAwards[num],current=num===p.stage,progress=stageProgressOf(p,num);return `<button class="unit ${done?'done':''}" data-stage="${num}" aria-label="${x.name}，${done?'已完成':progress.streak+' / 50 題'}" style="${current?'outline:2px solid var(--main);outline-offset:-2px':''}">
+          <span class="ic" style="font-size:28px">${done?'⭐':'☆'}</span>
+          <span class="ut"><b>${x.name}${current?'・目前關卡':''}</b><small>${done?'已過關・大星星已保留':x.desc+'・'+starIcons(progress)}</small></span>
+          <span class="muted">${done?'50/50':progress.streak+'/50'}</span></button>`;}).join('')}
       </div>
       <div class="card">
         <div class="streak-bar"><span>第 ${p.stage} 關：<span class="streak-num">${p.streak}</span> / 50</span><span class="hearts-pill">${starIcons(p)}</span><span class="lv-pill">${st.name}</span></div>
         <div class="progress"><i style="width:${pct}%"></i></div>
         <p class="muted" style="text-align:left;font-size:15px">每關三顆愛心，每顆可救一次；用完再答錯或選擇不用，只有目前這一關的題數歸零。已取得的大星星不會消失。</p>
         ${weak?`<div class="ai-coach" style="margin-bottom:14px"><div class="ai-coach-hd">🤖 AI 學習診斷小老師 <span class="weak-badge">重點加強：${esc(weak.skillName)}</span></div><div>${esc(weak.advice)}</div></div>`:''}
-        <div class="row"><button class="btn" id="startBtn" style="flex:1;font-size:20px">${p.cleared?(n===3?'🏆 查看完成紀錄':'⭐ 查看過關・開始下一關'):p.streak?'▶ 繼續第 '+p.stage+' 關':'▶ 開始第 '+p.stage+' 關'}</button><button class="btn ghost" id="conceptBtn">📖 單元概念</button></div>
+        <div class="row"><button class="btn" id="startBtn" style="flex:1;font-size:20px">${p.cleared?(n===3?'🏆 查看完成紀錄':'⭐ 查看過關紀錄'):p.streak?'▶ 繼續第 '+p.stage+' 關':'▶ 開始第 '+p.stage+' 關'}</button><button class="btn ghost" id="conceptBtn">📖 單元概念</button></div>
       </div>
       <div class="row" style="margin-top:16px"><button class="btn ghost" id="resetHomeBtn" ${p.cleared?'disabled':''}>↺ 本關重新歸零</button><span class="spacer"></span><button class="btn ghost" id="setHomeBtn">⚙ 設定</button></div>
     `;
     $('#startBtn').onclick=()=>{location.hash='#/play';};
-    app.querySelectorAll('[data-stage]:not([disabled])').forEach(b=>b.onclick=()=>{location.hash='#/play';});
+    app.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{const next=getProg();if(selectStage(next,Number(b.dataset.stage))){saveProg(next);if(location.hash==='#/play')playView();else location.hash='#/play';}});
     $('#conceptBtn').onclick=()=>{location.hash='#/concept';};
     $('#setHomeBtn').onclick=()=>settingsDialog();
     $('#resetHomeBtn').onclick=()=>{const b=$('#resetHomeBtn');if(p.cleared)return;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='再按一次確定歸零';return;}restartRound(p);saveProg(p);toast('本關歸零，已取得的大星星保留！');homeView();};
@@ -1513,7 +1539,7 @@
       triggerCelebrate = true;
       celebBig = true;
       celebCheer = false;
-      celebText = p.stage===3 ? '三顆大星星！單元全部完成！' : '第 '+p.stage+' 關完成！獲得大星星！';
+      celebText = starCount(p)===3 ? '三顆大星星！單元全部完成！' : stageInfo(p).name+'關卡完成！獲得大星星！';
     } else if (p.blockAttempts >= 5) {
       triggerCelebrate = true;
       if (p.blockCorrect === 5) {
@@ -1571,14 +1597,14 @@
         <div class="big">${done?'🏆':'⭐'}</div>
         <h2 style="margin:6px 0">${done?'三顆大星星！150 題全部完成！':'第 '+p.stage+' 關｜'+stageInfo(p).name+'・50 題完成！'}</h2>
         <p style="font-size:36px;color:#e4a522">${stageStars(p)}</p>
-        <p>已獲得 ${n} / 3 顆大星星。${done?'恭喜完成「五、角」！':'可以休息，下次再挑戰下一關。'}</p>
+        <p>已獲得 ${n} / 3 顆大星星。${done?'恭喜完成「五、角」！':'可以休息，下次自由選擇其他關卡。'}</p>
         <p class="muted">本關首次答對的必考題型：${a.covered}/${a.required}・剩餘愛心 ${a.hearts} 顆${a.mastered?'・全對精熟！':''}</p>
         <div class="row" style="justify-content:center;margin-top:16px">
-          ${!done?'<button class="btn" id="nextStage">▶ 開始下一關（50 題）</button>':''}
+          ${!done?'<a class="btn" href="#/">▶ 選擇其他關卡</a>':''}
           <a class="btn ghost" href="#/">回首頁・下次繼續</a>
         </div>
       </div>`;
-    const btn=$('#nextStage');if(btn)btn.onclick=()=>{if(advanceStage(p)){saveProg(p);playView();}};
+
   }
 
   // ---------- 題型渲染引擎（自主選擇保命愛心） ----------
