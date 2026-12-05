@@ -25,9 +25,26 @@
 <style>
   .pinky-share.icon-btn { display:inline-grid; place-items:center; box-sizing:border-box; padding:0; border-radius:50%; border:1px solid #da9dc4; background:#fff; color:#a02f6a; box-shadow:0 3px 0 #d6a5c1; width:29px; height:29px; flex:0 0 auto; }
   .pinky-share.icon-btn:active { box-shadow:0 1px 0 #d6a5c1; }
-  #pinky-share-hud[hidden] { display:none; }
+  #start-panel, #gameover-panel, #record-panel { position:relative; box-sizing:border-box; padding-top:40px; }
+  .pinky-corner-share.icon-btn { position:absolute; top:6px; right:7px; width:34px; height:34px; }
+  .pinky-corner-share:focus-visible, #pinky-start-motion-settings:focus-visible { outline:2px solid #a02f6a; outline-offset:2px; }
+  #pinky-start-motion { display:flex; justify-content:center; align-items:center; gap:4px; flex-wrap:wrap; max-width:100%; margin:0 0 12px; font-size:12px; line-height:1.35; color:#743956; }
+  #pinky-start-motion[data-state="ready"] { color:#267449; font-weight:700; }
+  #pinky-start-motion-settings { color:#a02f6a; background:transparent; border:0; padding:4px 5px; font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+  #pinky-start-motion-settings[hidden] { display:none; }
+  @media (max-width:620px) and (orientation:portrait) {
+    #start-panel, #gameover-panel { max-width:calc(100vw - 24px); max-height:calc(100dvh - 84px); overflow-y:auto; padding-top:39px; }
+  }
+  @media (orientation:landscape) and (max-height:500px) {
+    #start-panel, #gameover-panel, #record-panel { padding-top:34px; }
+    .pinky-corner-share.icon-btn { width:30px; height:30px; top:3px; right:5px; }
+    #start-panel, #gameover-panel { overflow-y:auto; }
+    #start-panel #pinky-start-motion { margin-bottom:6px; font-size:11px; }
+    #start-panel .controls-hint { margin-bottom:4px; }
+    #start-panel .subtitle { margin-block:4px; }
+  }
+  body.pinky-record-compact #record-panel { padding-top:40px; }
   #pinky-share-feedback { position:fixed; z-index:1000; top:65px; left:50%; transform:translateX(-50%); padding:5px 12px; border:1px solid #f19bc5; border-radius:999px; background:#fff8fc; color:#a02f6a; font:600 12px system-ui,sans-serif; pointer-events:none; }
-  @media(max-width:620px) { #pinky-share-hud { display:none; } }
   </style>
 </head>
 <body>
@@ -81,7 +98,6 @@
       <div class="hud-left">
         <span class="badge-title"><img src="pinky-icon.png?v=3" alt="" /> Pinky Jump</span>
         <button type="button" id="pinky-rank-btn" class="icon-btn pinky-arcade-hud" title="Leaderboard" data-zh-title="排行榜">🏆 <span class="pinky-hud-label">TOP JUMP</span> <span id="pinky-top-mr">-----</span></button>
-        <button type="button" id="pinky-share-hud" class="icon-btn pinky-share" data-pinky-share aria-label="Copy game link" title="Copy game link" data-zh-aria-label="複製遊戲連結" data-zh-title="複製遊戲連結"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
         <button type="button" id="pinky-install-btn" class="icon-btn" title="Install Pinky Jump" hidden data-zh-title="安裝 Pinky Jump 到桌面" data-zh="📲 安裝">📲 Install</button>
       </div>
       <div class="hud-right">
@@ -110,6 +126,7 @@
     <!-- 開始 / 結束 互動提示面板 -->
     <div id="ui-overlay" class="ui-overlay">
       <div id="start-panel" class="panel pinky-pick-panel">
+        <button type="button" class="icon-btn pinky-share pinky-corner-share" data-pinky-share aria-label="Copy game link" title="Copy game link" data-zh-aria-label="複製遊戲連結" data-zh-title="複製遊戲連結"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
         <div class="pinky-char-pick">
           <div class="pinky-char-stage">
             <button type="button" class="pinky-char-arrow" data-dir="-1" aria-label="Previous character" data-zh-aria-label="上一個角色">◀</button>
@@ -123,13 +140,18 @@
         <h1>Pinky Jump！</h1>
         <p class="subtitle" data-zh="跨越山峰、穿越棉花雲，閃避飛機與小鳥！收集金幣 🟡、星星 ⭐、愛心 💗">Leap over peaks, dodge birds and planes, and grab coins 🟡, stars ⭐, and hearts 💗!</p>
         <div class="controls-hint">
-          <span data-zh="👆 點畫面跳躍（電腦：空白鍵）｜◀ ▶ 換角色">👆 Tap or press Space to jump · ◀ ▶ change character</span>
+          <span id="pinky-start-control-hint" data-zh="👆 點畫面跳躍（電腦：空白鍵）｜◀ ▶ 換角色">👆 Tap or press Space to jump · ◀ ▶ change character</span>
+        </div>
+        <div id="pinky-start-motion" data-state="off">
+          <span id="pinky-start-motion-status" role="status" data-zh="體感未啟用">Motion not enabled</span>
+          <button id="pinky-start-motion-settings" type="button" data-zh="設定 →">Settings →</button>
         </div>
         <button id="start-btn" class="btn-primary pulse" data-zh="開始奔跑 ▶">Play ▶</button>
         </div>
       </div>
 
       <div id="gameover-panel" class="panel hidden pinky-pick-panel">
+        <button type="button" class="icon-btn pinky-share pinky-corner-share" data-pinky-share aria-label="Copy game link" title="Copy game link" data-zh-aria-label="複製遊戲連結" data-zh-title="複製遊戲連結"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
         <div class="pinky-char-pick">
           <div class="pinky-char-stage">
             <button type="button" class="pinky-char-arrow" data-dir="-1" aria-label="Previous character" data-zh-aria-label="上一個角色">◀</button>
@@ -148,6 +170,7 @@
       </div>
 
       <div id="record-panel" class="panel hidden" aria-live="polite">
+        <button type="button" class="icon-btn pinky-share pinky-corner-share" data-pinky-share aria-label="Copy game link" title="Copy game link" data-zh-aria-label="複製遊戲連結" data-zh-title="複製遊戲連結"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
         <h2 class="gameover-title" data-zh="🏆 登記排行榜">🏆 JOIN THE LEADERBOARD</h2>
         <p><span data-zh="你的成績">Score:</span> <strong id="pinky-new-score">000000</strong> <span data-zh="登記上榜！">· Add to the leaderboard!</span></p>
         <form id="pinky-record-form">
@@ -345,34 +368,19 @@
   <script src="pinky-ui.js?v=2"></script>
   <script src="qrcode.js?v=1"></script>
   <script src="pinky-rtc.js?v=1"></script>
-  <script src="locale.js?v=10"></script>
+  <script src="locale.js?v=11"></script>
   <script src="characters.js?v=3"></script>
   <script src="bluezi.js?v=1"></script>
   <script src="game.js?v=20261125-ios-audio"></script>
   <script src="name-filter.js?v=1"></script>
-  <script src="pinky-online.js?v=39"></script>
+  <script src="pinky-online.js?v=40"></script>
   <script src="../../js/lf-menu.js?v=7"></script>
 <div id="pinky-share-feedback" role="status" hidden></div>
   <script>
   (function () {
-    const hud = document.getElementById('pinky-share-hud');
     const feedback = document.getElementById('pinky-share-feedback');
-    const rank = document.getElementById('pinky-rank-btn');
-    const start = document.getElementById('start-panel');
-    const over = document.getElementById('gameover-panel');
-    const record = document.getElementById('record-panel');
     const url = document.querySelector('link[rel="canonical"]').href;
     let timer;
-    function sync() {
-      hud.hidden = [start, over, record].every(p => p.classList.contains('hidden'));
-      const h = rank.getBoundingClientRect().height;
-      if (h > 0) { hud.style.width = h + 'px'; hud.style.height = h + 'px'; }
-    }
-    const observer = new MutationObserver(sync);
-    [start, over, record].forEach(p => observer.observe(p, {attributes:true, attributeFilter:['class']}));
-    if (window.ResizeObserver) new ResizeObserver(sync).observe(rank);
-    window.addEventListener('resize', sync);
-    sync();
     function legacyCopy() {
       const field = document.createElement('textarea');
       field.value = url; field.readOnly = true;
@@ -393,10 +401,12 @@
         clearTimeout(timer); timer = setTimeout(() => { feedback.hidden = true; }, 2000);
       });
     });
-    // The game uses capture-phase Space to start a run. Prevent it only on Share controls.
+    // Window capture precedes the game's document capture; these secondary actions must never start a run.
     window.addEventListener('keydown', event => {
-      if (event.code === 'Space' && event.target.closest && event.target.closest('[data-pinky-share]')) {
-        event.stopPropagation(); event.preventDefault(); if (!event.repeat) event.target.closest('[data-pinky-share]').click();
+      const control=event.target.closest?.('[data-pinky-share],#pinky-start-motion-settings');
+      if(control && ['Space','ArrowUp','KeyW'].includes(event.code)){
+        event.stopPropagation();
+        if(event.code==='Space'){event.preventDefault();if(!event.repeat)control.click();}
       }
     }, true);
   })();

@@ -1,0 +1,22 @@
+name: Pinky Jump responsive regression
+on:
+  push:
+    branches: [main]
+    paths: ['games/pinky-jump/**', 'tests/pinky-jump-layout.test.cjs', '.github/workflows/pinky-jump-layout.yml']
+  pull_request:
+    paths: ['games/pinky-jump/**', 'tests/pinky-jump-layout.test.cjs', '.github/workflows/pinky-jump-layout.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm i --no-save playwright@1.58.2 && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/pinky-server.log 2>&1 &
+          node tests/pinky-jump-layout.test.cjs

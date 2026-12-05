@@ -502,8 +502,10 @@
   function selectSettingsPane(pane) {
     showSettingsPane(pane);
     if (pane==='motion') {
+      startAutoProbe=false;
       if (!motionEnabled && !motionChecking) enableSensor();
     } else {
+      startAutoProbe=false;
       motionRequest++;
       setMotionEnabled(false);
     }
@@ -695,7 +697,7 @@
     high:{threshold:4.5,cooldown:600}
   };
   let motionEnabled=false,motionChecking=false,motionRequest=0;
-  let motionProbeTimer,lastMotionAt=0;
+  let motionProbeTimer,lastMotionAt=0,startAutoProbe=false;
   let baseline=null,samples=0,previousImpulse=0;
   let motionPeak=0,motionTimer;
   // Lift measurement (11/24): jump height follows the speed gained by the lift (Δv = Σ upward accel × dt),
@@ -708,6 +710,18 @@
     setText(id,text);
     $(id)?.classList.add('pinky-motion-warn');
     showMotionRetry(true);
+    updateStartMotion('unavailable');
+  }
+  function updateStartMotion(state) {
+    if(pairedRoom)return;
+    const row=$('pinky-start-motion');
+    if(!row)return;
+    row.dataset.state=state;
+    const labels={off:'體感未啟用',checking:'正在檢查體感…',ready:'體感已就緒・抬起手機讓 Pinky 跳躍',unavailable:'體感未就緒'};
+    setText('pinky-start-motion-status',labels[state]||labels.off);
+    const link=$('pinky-start-motion-settings');
+    link.hidden=state==='ready';
+    setText('pinky-start-control-hint',state==='ready'?'抬起裝置跳躍｜◀ ▶ 換角色':'👆 點畫面跳躍（電腦：空白鍵）｜◀ ▶ 換角色');
   }
   function clearMotionWarning() {
     for (const id of ['controller-motion-status','pinky-motion-status']) $(id)?.classList.remove('pinky-motion-warn');
@@ -725,6 +739,7 @@
     motionChecking=false;lastMotionAt=0;
     showMotionRetry(false);
     motionEnabled=enabled;
+    if(!enabled)updateStartMotion('off');
     clearTimeout(motionTimer);
     motionTimer=undefined;
     if (!enabled) $('pinky-touch-lock').hidden=true;
@@ -762,6 +777,7 @@
       return;
     }
     setText(id,'正在檢查體感感應器…');
+    updateStartMotion('checking');
     showMotionRetry(true,Boolean(permission));
     if(permission){
       const message=await permission;
@@ -850,6 +866,8 @@
         clearTimeout(motionProbeTimer);motionProbeTimer=undefined;
         showMotionRetry(false);
         setText(pairedRoom?'controller-motion-status':'pinky-motion-status','體感跳躍已就緒。');
+        updateStartMotion('ready');
+        startAutoProbe=false;
       }
       return;
     }
@@ -908,6 +926,9 @@
   function initGame() {
     window.pinkyArcade={
       onStart(){
+        // Do not switch an already-started manual run to motion when a passive check finishes late.
+        if(startAutoProbe && !motionEnabled){motionRequest++;setMotionEnabled(false);}
+        startAutoProbe=false;
         hideRecord();pendingScore=0;scoreSubmitting=false;
         hostSetPhase('playing',0);
       },
@@ -991,6 +1012,13 @@
       hostSetPhase('submitted',final);
     });
     const settings=$('pinky-pair-dialog');
+    $('pinky-start-motion-settings')?.addEventListener('click',()=>{
+      startAutoProbe=false;
+      openGameDialog(settings);
+      showSettingsPane('motion');
+      syncOverlayViewport();
+      retryMotion();
+    });
     $('pinky-pair-btn').addEventListener('click',()=>{
       openGameDialog(settings);
       syncOverlayViewport();
@@ -1127,6 +1155,12 @@
       }
     });
     document.addEventListener('pinky-language-change',refreshScores);
+    // No permission prompt on load. Only mobile/touch devices are passively checked;
+    // desktops retain keyboard controls, and room links keep their pairing flow.
+    if(!roomPattern.test(urlRoom) && navigator.maxTouchPoints>0 && matchMedia('(pointer: coarse)').matches){
+      startAutoProbe=true;
+      enableSensor();
+    } else updateStartMotion('off');
     initSharedScores();
   }
   initGame();
