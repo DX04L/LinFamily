@@ -40,7 +40,7 @@ for(const id of ['l11','l12']){
  console.log('PASS '+id+' all 3 stages and 9 skills');
 }
 
-const expected={l08:[16,21],l09:[17,20],l11:[17,19],l12:[18,22]};
+const expected={l08:[24,37],l09:[25,36],l11:[26,37],l12:[26,38]};
 for(const id of Object.keys(expected)){
  const L=require('../learn-hannah/chinese/3gd/lessons/'+id+'.json');
  const bank=require('../learn-hannah/chinese/3gd/question-bank/'+id+'.json');
@@ -54,7 +54,7 @@ for(const id of Object.keys(expected)){
    let base=0,variant=0,other=0,ids=new Set();
    for(let i=0;i<50;i++){const q=E.next(p,state,lv);assert(q);assert.equal(E.next(p,JSON.parse(JSON.stringify(state)),lv).id,q.id);if(q.origin==='past-exam-adapted')base++;else if(q.origin==='exam-derived')variant++;else other++;if(q.familyId)ids.add(q.familyId);assert(E.answer(state,lv,q,true));assert(E.resolve(state,lv,'next'));}
    assert(state.stages[lv].earned);assert.equal(Object.keys(state.stages[lv].seen).length,9);
-   assert(base>0&&variant>0&&other>0);assert(ids.size>=4);stats.push({lv,base,variant,other,families:ids.size});
+   assert(base>0&&variant>0&&other>0);assert(ids.size>=4);assert(base+variant>=15, 'source-backed practice must be substantial');stats.push({lv,base,variant,other,families:ids.size});
  }}
  const old=E.initial();old.stages[1].n=17;old.stages[1].hearts=2;delete old.stages[1].examSeen;delete old.stages[1].familyRecent;const oldQ=legacy.find(q=>q.level===1);old.stages[1].current={id:oldQ.id,order:null};assert.equal(E.next(p,old,1).id,oldQ.id);assert.equal(old.stages[1].n,17);assert.equal(old.stages[1].hearts,2);
  console.log(id,'real bank sample ranges', [1,2,3].map(lv=>{const a=stats.filter(s=>s.lv===lv);return {lv,sourceMin:Math.min(...a.map(s=>s.base+s.variant)),sourceMax:Math.max(...a.map(s=>s.base+s.variant)),familiesMin:Math.min(...a.map(s=>s.families))}}));
