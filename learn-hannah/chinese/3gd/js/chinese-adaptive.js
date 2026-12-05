@@ -71,6 +71,10 @@
     let p=candidates.filter(q=>!s.recent.includes(q.id));
     if(!p.length)p=candidates;
     if(unseen.length&&p.some(q=>unseen.includes(q.skill)))p=p.filter(q=>unseen.includes(q.skill));
+    // Once broad skill coverage is satisfied, sample every eligible evidenced family.
+    // Missing field in existing saved sessions is treated as an empty map, never resetting progress.
+    else if(!unseen.length&&p.some(q=>q.parentPatternId&&!s.patternSeen?.[q.parentPatternId]))
+      p=p.filter(q=>q.parentPatternId&&!s.patternSeen?.[q.parentPatternId]);
     let min=Math.min(...skills.map(k=>s.seen[k]||0));
     const floor=lv===3?2:1, base=Math.max(floor,Math.min(lv,s.inner||lv));
     const target=Math.max(floor,Math.min(lv,base+(s.bias?.remaining>0?(s.bias.direction==='ease'?-1:s.bias.direction==='challenge'?1:0):0)));
@@ -102,7 +106,8 @@
   function answer(state,lv,q,ok){
     const s=state.stages[lv];if(!s.current||s.current.id!==q.id||s.pending||s.earned)return false;
     const a=state.stats[q.id]||(state.stats[q.id]={n:0,ok:0,wrong:0});a.n++;if(ok)a.ok++;else a.wrong++;
-    s.seen[q.skill]=(s.seen[q.skill]||0)+1;s.recent=[...s.recent,q.id].slice(-5);
+    s.seen[q.skill]=(s.seen[q.skill]||0)+1;
+    if(q.parentPatternId){s.patternSeen=s.patternSeen||{};s.patternSeen[q.parentPatternId]=(s.patternSeen[q.parentPatternId]||0)+1;}s.recent=[...s.recent,q.id].slice(-5);
     s.current=null;s.reportStreak=0;
     const floor=lv===3?2:1;
     s.inner=s.inner||lv;
