@@ -1,0 +1,984 @@
+{
+  "schema": "edu-exam-bank-v1",
+  "lesson": "l09",
+  "curriculum": "南一國語三年級上學期",
+  "status": "selected-verified-readable-items",
+  "note": "原始卷私人歸檔；本庫記錄考點、答案與等價重述。未解析掃描卷不視為已收錄。",
+  "sources": {
+    "AH114": {
+      "school": "新北安和國小",
+      "year": 114,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1sEuUWzeMxcRRWAmHgemd2sJhvepun-oV/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "SL112": {
+      "school": "臺南勝利國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1nSJvIBKeCx1pTp9OjSnQCb-vD_kbxurt/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "GX110": {
+      "school": "彰化廣興國小",
+      "year": 110,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1QxtypJlI0fdlaSSPAxR_Vvd7WwmZPpSt/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "TY113": {
+      "school": "新北桃子腳國小",
+      "year": 113,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1IY1tdDXfdm6V7mJQhLs4fI64l03f4aZn/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "ZZ111": {
+      "school": "彰化中正國小",
+      "year": 111,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1JdcRfLeJZ6Yructo-5FOIW8uMPpdTwjQ/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "NA112": {
+      "school": "彰化內安國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1FcQDp_DhpPS1W3ZeCUK8aVJ1glRdNBpm/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "AH112": {
+      "school": "新北安和國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1SqJqjr6kg8ovXj33XWZqWsFxK0R-3urZ/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    }
+  },
+  "items": [
+    {
+      "id": "l09-exam-actions",
+      "skill": "sec",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "五3"
+        },
+        {
+          "source": "SL112",
+          "locator": "五5"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "看診動作與叮嚀，區分想像",
+        "answer": "聽診、輕敲、休息喝水",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪件事是醫生在看診時實際做的？",
+        "opts": [
+          "聽診並檢查胸背",
+          "與病毒賽跑",
+          "查出孩子所有調皮事",
+          "教孩子參加球賽"
+        ],
+        "a": 0,
+        "ex": "聽診並檢查胸背"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-actions-v1",
+          "parentId": "l09-exam-actions",
+          "level": 2,
+          "question": {
+            "t": "choice",
+            "q": "哪件事只是孩子的想像，不是醫師的檢查動作？",
+            "opts": [
+              "聽見病毒在體內比賽",
+              "仔細聽診",
+              "輕敲胸背",
+              "提醒休息"
+            ],
+            "a": 0,
+            "ex": "聽見病毒在體內比賽"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-wish",
+      "skill": "sec",
+      "level": 2,
+      "sources": [
+        {
+          "source": "GX110",
+          "locator": "三6"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "作者長大想做什麼",
+        "answer": "像醫生照顧孩子",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "孩子最後希望將來做什麼？",
+        "opts": [
+          "像醫生一樣照顧生病的孩子",
+          "成為專門製造白衣的人",
+          "只研究昆蟲",
+          "去參加運動會"
+        ],
+        "a": 0,
+        "ex": "像醫生一樣照顧生病的孩子"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-wish-v1",
+          "parentId": "l09-exam-wish",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "醫生的哪種態度最可能使孩子有這個願望？",
+            "opts": [
+              "親切且關懷病人",
+              "催促病人離開",
+              "對病人冷漠",
+              "嘲笑病人的不安"
+            ],
+            "a": 0,
+            "ex": "親切且關懷病人"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-imagined",
+      "skill": "sec",
+      "level": 2,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "三11"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "判斷病毒運動會屬於想像",
+        "answer": "孩子想像",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "詩中把病毒寫成熱鬧比賽，這是什麼？",
+        "opts": [
+          "孩子的想像",
+          "醫生親眼看見的事",
+          "病毒真的參加比賽",
+          "醫師開的處方"
+        ],
+        "a": 0,
+        "ex": "孩子的想像"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-imagined-v1",
+          "parentId": "l09-exam-imagined",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "把病菌寫成小選手，讀者可理解什麼？",
+            "opts": [
+              "孩子用有趣的畫面描述生病",
+              "病菌有運動場",
+              "所有病菌都會跳高",
+              "醫師正在比賽"
+            ],
+            "a": 0,
+            "ex": "孩子用有趣的畫面描述生病"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-summary",
+      "skill": "idea",
+      "level": 2,
+      "sources": [
+        {
+          "source": "SL112",
+          "locator": "五5"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "醫生穿著與工作描寫的主旨",
+        "answer": "穿著與工作內容",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "一段文字描述白衣、聽診工具與照顧病人的叮嚀，主要重點是？",
+        "opts": [
+          "醫生的外觀和工作",
+          "醫院的地址",
+          "孩子的運動成績",
+          "醫生的家人"
+        ],
+        "a": 0,
+        "ex": "醫生的外觀和工作"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-summary-v1",
+          "parentId": "l09-exam-summary",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "如果要替這一段下小標題，最適合的是？",
+            "opts": [
+              "親切的醫生如何看診",
+              "校園運動會",
+              "我的水果早餐",
+              "新衣服的價錢"
+            ],
+            "a": 0,
+            "ex": "親切的醫生如何看診"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-metaphor",
+      "skill": "pun",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "三14"
+        },
+        {
+          "source": "GX110",
+          "locator": "四5"
+        },
+        {
+          "source": "AH114",
+          "locator": "四9"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "像蘋果那麼紅是比喻，表相同程度",
+        "answer": "臉紅程度與蘋果相似",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "把紅臉比作蘋果，是因為哪個相似特徵？",
+        "opts": [
+          "顏色紅",
+          "味道甜",
+          "形狀完全相同",
+          "都能吃"
+        ],
+        "a": 0,
+        "ex": "顏色紅"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-metaphor-v1",
+          "parentId": "l09-exam-metaphor",
+          "level": 2,
+          "question": {
+            "t": "choice",
+            "q": "「湖面像鏡子那麼平靜」表示什麼？",
+            "opts": [
+              "湖面很平靜，像鏡子一樣",
+              "湖面真的變成鏡子",
+              "鏡子在湖裡游泳",
+              "湖面比所有鏡子都硬"
+            ],
+            "a": 0,
+            "ex": "湖面很平靜，像鏡子一樣"
+          }
+        },
+        {
+          "id": "l09-exam-metaphor-v2",
+          "parentId": "l09-exam-metaphor",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪句也用比喻來描寫外貌？",
+            "opts": [
+              "眼睛如星星般明亮。",
+              "孩子看著窗外。",
+              "醫師輕輕敲門。",
+              "小狗吃完早餐。"
+            ],
+            "a": 0,
+            "ex": "眼睛如星星般明亮。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-personify",
+      "skill": "pun",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "四10"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "病毒運動會的擬人辨識",
+        "answer": "擬人",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪句和把病原寫成會比賽的手法相同？",
+        "opts": [
+          "雨滴在屋簷上跳舞。",
+          "雨滴透明無色。",
+          "小明在操場跑步。",
+          "白衣像白雲。"
+        ],
+        "a": 0,
+        "ex": "雨滴在屋簷上跳舞。"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-personify-v1",
+          "parentId": "l09-exam-personify",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪個句子讓沒有人的行為能力的事物像人一樣？",
+            "opts": [
+              "小花向太陽微笑。",
+              "小花有五片花瓣。",
+              "媽媽微笑著說話。",
+              "小花像小傘。"
+            ],
+            "a": 0,
+            "ex": "小花向太陽微笑。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-tao",
+      "skill": "poly",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "四1"
+        },
+        {
+          "source": "ZZ111",
+          "locator": "一4"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "淘、陶同音",
+        "answer": "ㄊㄠˊ",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪組括號中的字完全同音？",
+        "opts": [
+          "（淘）氣／（陶）土",
+          "（袍）子／（跑）步",
+          "（敲）門／（高）山",
+          "（筒）子／（同）學"
+        ],
+        "a": 0,
+        "ex": "（淘）氣／（陶）土"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-tao-v1",
+          "parentId": "l09-exam-tao",
+          "level": 2,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出淘氣的淘的注音。",
+            "a": "ㄊㄠˊ",
+            "plain": true,
+            "ex": "ㄊㄠˊ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-robe",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "一5"
+        },
+        {
+          "source": "NA112",
+          "locator": "三2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "袍字注音及衣部",
+        "answer": "ㄆㄠˊ／衣",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "白袍的袍是哪個部首？",
+        "opts": [
+          "衣",
+          "手",
+          "足",
+          "水"
+        ],
+        "a": 0,
+        "ex": "衣"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-robe-v1",
+          "parentId": "l09-exam-robe",
+          "level": 2,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出白袍的袍的注音。",
+            "a": "ㄆㄠˊ",
+            "plain": true,
+            "ex": "ㄆㄠˊ"
+          }
+        },
+        {
+          "id": "l09-exam-robe-v2",
+          "parentId": "l09-exam-robe",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填字：長＿（ㄆㄠˊ）。",
+            "a": "袍",
+            "plain": true,
+            "ex": "袍"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-doctor",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "四3"
+        },
+        {
+          "source": "NA112",
+          "locator": "一"
+        },
+        {
+          "source": "ZZ111",
+          "locator": "二10"
+        },
+        {
+          "source": "TY113",
+          "locator": "一6"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "醫字部首、字形",
+        "answer": "醫／酉",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「醫」的部首是？",
+        "opts": [
+          "酉",
+          "殳",
+          "匚",
+          "口"
+        ],
+        "a": 0,
+        "ex": "酉"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-doctor-v1",
+          "parentId": "l09-exam-doctor",
+          "level": 2,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿院（ㄧ）。",
+            "a": "醫",
+            "plain": true,
+            "ex": "醫"
+          }
+        },
+        {
+          "id": "l09-exam-doctor-v2",
+          "parentId": "l09-exam-doctor",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出醫院的醫的注音。",
+            "a": "ㄧ",
+            "plain": true,
+            "ex": "ㄧ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-wear",
+      "skill": "doctor",
+      "level": 2,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "三4"
+        },
+        {
+          "source": "AH114",
+          "locator": "六一己"
+        },
+        {
+          "source": "AH112",
+          "locator": "一1-3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "戴與帶用法",
+        "answer": "戴安全帽／戴口罩",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "進實驗室前要＿好護目鏡。",
+        "opts": [
+          "戴",
+          "帶",
+          "載",
+          "代"
+        ],
+        "a": 0,
+        "ex": "戴"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-wear-v1",
+          "parentId": "l09-exam-wear",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "依序填字：＿口罩、＿雨傘出門。",
+            "opts": [
+              "戴／帶",
+              "帶／戴",
+              "載／代",
+              "戴／戴"
+            ],
+            "a": 0,
+            "ex": "戴／帶"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-med",
+      "skill": "doctor",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "四7"
+        },
+        {
+          "source": "NA112",
+          "locator": "一"
+        },
+        {
+          "source": "AH112",
+          "locator": "二3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "藥、樂辨識",
+        "answer": "藥",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪句用字正確？",
+        "opts": [
+          "請依醫師指示服藥。",
+          "請依醫師指示服樂。",
+          "請依醫師指示服要。",
+          "請依醫師指示服耀。"
+        ],
+        "a": 0,
+        "ex": "請依醫師指示服藥。"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-med-v1",
+          "parentId": "l09-exam-med",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "改正錯字：吃樂。",
+            "a": "吃藥",
+            "plain": true,
+            "ex": "吃藥"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-trunk",
+      "skill": "chars",
+      "level": 2,
+      "sources": [
+        {
+          "source": "GX110",
+          "locator": "二4"
+        },
+        {
+          "source": "ZZ111",
+          "locator": "四2"
+        },
+        {
+          "source": "AH114",
+          "locator": "四7"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "樹幹與乾字辨析、部首",
+        "answer": "幹／干",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "大樹的樹＿上有許多小洞。",
+        "opts": [
+          "幹",
+          "乾",
+          "趕",
+          "竿"
+        ],
+        "a": 0,
+        "ex": "幹"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-trunk-v1",
+          "parentId": "l09-exam-trunk",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "幹字的部首是？",
+            "opts": [
+              "干",
+              "十",
+              "日",
+              "人"
+            ],
+            "a": 0,
+            "ex": "干"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-prep",
+      "skill": "ci",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "五4"
+        },
+        {
+          "source": "AH114",
+          "locator": "二2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "準備的詞義及字形",
+        "answer": "預先安排",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "事先把明天的用品整理好，這個行為叫什麼？",
+        "opts": [
+          "準備",
+          "準時",
+          "標準",
+          "準確"
+        ],
+        "a": 0,
+        "ex": "準備"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-prep-v1",
+          "parentId": "l09-exam-prep",
+          "level": 2,
+          "question": {
+            "t": "typed",
+            "q": "改正錯字：準背。",
+            "a": "準備",
+            "plain": true,
+            "ex": "準備"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-dance",
+      "skill": "ci",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "五3"
+        },
+        {
+          "source": "TY113",
+          "locator": "三11"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "手舞足蹈的意思",
+        "answer": "非常高興",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "聽見得獎消息，孩子興奮得手舞足蹈。這形容？",
+        "opts": [
+          "十分高興",
+          "十分憂愁",
+          "十分害怕",
+          "十分疲倦"
+        ],
+        "a": 0,
+        "ex": "十分高興"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-dance-v1",
+          "parentId": "l09-exam-dance",
+          "level": 2,
+          "question": {
+            "t": "choice",
+            "q": "哪種情形適合用手舞足蹈形容？",
+            "opts": [
+              "收到期待已久的好消息",
+              "安靜看書",
+              "因病臥床",
+              "擔心考試"
+            ],
+            "a": 0,
+            "ex": "收到期待已久的好消息"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-warm",
+      "skill": "split",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "四9"
+        },
+        {
+          "source": "TY113",
+          "locator": "三6"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "陽光般的笑容／溫暖的心理感受",
+        "answer": "親切關懷",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「朋友來探病讓我感到溫暖」的溫暖主要指？",
+        "opts": [
+          "被關心的感受",
+          "室內溫度升高",
+          "喝熱湯",
+          "衣服變厚"
+        ],
+        "a": 0,
+        "ex": "被關心的感受"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-warm-v1",
+          "parentId": "l09-exam-warm",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪句的暖意最接近醫生微笑帶來的感受？",
+            "opts": [
+              "老師的安慰讓我心裡很暖。",
+              "今天陽光很強。",
+              "熱水很暖。",
+              "暖爐開了。"
+            ],
+            "a": 0,
+            "ex": "老師的安慰讓我心裡很暖。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-phrase",
+      "skill": "make",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "六1"
+        },
+        {
+          "source": "ZZ111",
+          "locator": "九3"
+        },
+        {
+          "source": "TY113",
+          "locator": "五2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "短語仿寫、比喻句型",
+        "answer": "動作＋事物般＋形容詞＋的＋名詞",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪個短語與「露出春風般柔和的笑容」結構相近？",
+        "opts": [
+          "響起雷聲般響亮的掌聲",
+          "掌聲響起來",
+          "老師的微笑",
+          "溫柔地笑"
+        ],
+        "a": 0,
+        "ex": "響起雷聲般響亮的掌聲"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-phrase-v1",
+          "parentId": "l09-exam-phrase",
+          "level": 3,
+          "question": {
+            "t": "order",
+            "q": "重組比喻短語。",
+            "items": [
+              "露出",
+              "陽光般",
+              "燦爛的",
+              "笑容"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-punct",
+      "skill": "doctor",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "四4"
+        },
+        {
+          "source": "AH112",
+          "locator": "四8"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "問句結尾問號",
+        "answer": "？",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「你今天舒服一些了嗎□」空格應用？",
+        "opts": [
+          "？",
+          "。",
+          "、",
+          "；"
+        ],
+        "a": 0,
+        "ex": "？"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-punct-v1",
+          "parentId": "l09-exam-punct",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "「你要不要先休息一下□」空格應用？",
+            "opts": [
+              "？",
+              "。",
+              "，",
+              "："
+            ],
+            "a": 0,
+            "ex": "？"
+          }
+        }
+      ]
+    }
+  ]
+}
