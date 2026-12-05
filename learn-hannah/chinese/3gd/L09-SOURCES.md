@@ -26,3 +26,14 @@
 - 5-II-3/4/8（文意、段落、推論），Ad-II-1/2/3：四意義段對應五段、段落配對排序、詩意與主旨、細節情感推論。
 - Ac-II-1/2（標點、基本句型）、文句語氣與複句、Bb-II-1（感情表達）、6-II-2（想像）、6-II-5（童詩仿寫）：句型重組、標點、短語、比喻／擬人、職業線索、開放式寫作和 AI 回饋。
 - 本課題庫是以上能閱讀的題型之原創轉化，不等於所有實體評量卷的逐題移植。真實課本版次、全字逐筆核對及真人驗收尚待。保留第八課原資料。
+
+## 期末考原卷補充（第二輪取得，可讀文字）
+從[公開考卷彙整資料夾](https://drive.google.com/drive/folders/1yfNvzMttdn-J7qR4GhmLl1hd1iUSHEJ4)取得以下四份答案卷的實際文字；部分為直排 OCR，注音字形有錯置，僅採可核對的題意，不抄原題或錯置答案。
+| 原卷 | 第九課相關考點／題型 | 題庫對應 |
+|---|---|---|
+| [新北安和國小114上期末](https://drive.google.com/file/d/1sEuUWzeMxcRRWAmHgemd2sJhvepun-oV/view) | 四1辨音、四3部首、四7錯字、四8詞義、四9–10修辭同異、五3課文反向選擇、八4跨文比較 | poly、doctor、split、pun、sec；增修辭同異、未發生事件、跨課共通人物特質 |
+| [彰化中正國小111上期末](https://drive.google.com/file/d/1JdcRfLeJZ6Yructo-5FOIW8uMPpdTwjQ/view) | 一注音、二國字、三改錯、四部首、九短語仿寫、十造句 | 字音、字形、部首、短語、make 新增時間副詞 |
+| [彰化內安國小112上期末](https://drive.google.com/file/d/1FcQDp_DhpPS1W3ZeCUK8aVJ1glRdNBpm/view) | 一綜合語境字音字形、三部首與造詞、七短語、八句型；其他課閱讀不移植 | char、ci、doctor、make；補部首正誤比較 |
+| [彰化廣興國小110上期末](https://drive.google.com/file/d/1QxtypJlI0fdlaSSPAxR_Vvd7WwmZPpSt/view) | 一國字注音、二圈選形音近字、三6課文願望、四5比喻、六詞義相似與不同 | char、ci、sec、pun、split；增同音及「般」語義比較 |
+| 臺南和順國小114、112答案卷 | 檔案可列出但文字抽取空白 | 未逐題讀取，不列已覆蓋 |
+第二輪在原277個知識模板外新增8個原創題，合計285個。其餘可列出但未逐份取得正文的考卷仍不能聲稱已收錄。
