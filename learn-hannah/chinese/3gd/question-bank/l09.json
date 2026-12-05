@@ -979,6 +979,493 @@
           }
         }
       ]
+    },
+    {
+      "id": "l09-exam-lex-筒",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "一第一段"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：聽筒",
+        "answer": "筒／ㄊㄨㄥˇ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：聽＿（ㄊㄨㄥˇ）",
+        "opts": [
+          "筒",
+          "同",
+          "洞",
+          "桶"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "聽筒"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-lex-筒-v1",
+          "parentId": "l09-exam-lex-筒",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：我把鉛筆放進筆＿。",
+            "opts": [
+              "筒",
+              "同",
+              "洞",
+              "桶"
+            ],
+            "a": 0,
+            "ex": "筆筒"
+          }
+        },
+        {
+          "id": "l09-exam-lex-筒-v2",
+          "parentId": "l09-exam-lex-筒",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：筆＿（ㄊㄨㄥˇ）",
+            "a": "筒",
+            "plain": true,
+            "ex": "筆筒"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-lex-啄",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "GX110",
+          "locator": "二4"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "形近字圈選：啄木鳥",
+        "answer": "啄",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿木鳥（ㄓㄨㄛˊ）",
+        "opts": [
+          "啄",
+          "琢",
+          "逐",
+          "豕"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "啄木鳥"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-lex-啄-v1",
+          "parentId": "l09-exam-lex-啄",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：小鳥低頭＿食種子。",
+            "opts": [
+              "啄",
+              "琢",
+              "逐",
+              "豕"
+            ],
+            "a": 0,
+            "ex": "啄食"
+          }
+        },
+        {
+          "id": "l09-exam-lex-啄-v2",
+          "parentId": "l09-exam-lex-啄",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿食（ㄓㄨㄛˊ）",
+            "a": "啄",
+            "plain": true,
+            "ex": "啄食"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-lex-敲",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "一15"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：敲擊",
+        "answer": "敲／ㄑㄧㄠ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿擊（ㄑㄧㄠ）",
+        "opts": [
+          "敲",
+          "高",
+          "搞",
+          "稿"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "敲擊"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-lex-敲-v1",
+          "parentId": "l09-exam-lex-敲",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：進門前先＿門。",
+            "opts": [
+              "敲",
+              "高",
+              "搞",
+              "稿"
+            ],
+            "a": 0,
+            "ex": "敲門"
+          }
+        },
+        {
+          "id": "l09-exam-lex-敲-v2",
+          "parentId": "l09-exam-lex-敲",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿門（ㄑㄧㄠ）",
+            "a": "敲",
+            "plain": true,
+            "ex": "敲門"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-lex-毒",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "一第一段"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：病毒",
+        "answer": "毒／ㄉㄨˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：病＿（ㄉㄨˊ）",
+        "opts": [
+          "毒",
+          "母",
+          "每",
+          "毐"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "病毒"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-lex-毒-v1",
+          "parentId": "l09-exam-lex-毒",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：要小心防止病＿傳播。",
+            "opts": [
+              "毒",
+              "母",
+              "每",
+              "毐"
+            ],
+            "a": 0,
+            "ex": "消毒"
+          }
+        },
+        {
+          "id": "l09-exam-lex-毒-v2",
+          "parentId": "l09-exam-lex-毒",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：消＿（ㄉㄨˊ）",
+            "a": "毒",
+            "plain": true,
+            "ex": "消毒"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-lex-體",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "GX110",
+          "locator": "二2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "形近字圈選：身體",
+        "answer": "體",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：身＿（ㄊㄧˇ）",
+        "opts": [
+          "體",
+          "禮",
+          "醴",
+          "豊"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "身體"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-lex-體-v1",
+          "parentId": "l09-exam-lex-體",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：運動後要照顧身＿。",
+            "opts": [
+              "體",
+              "禮",
+              "醴",
+              "豊"
+            ],
+            "a": 0,
+            "ex": "體育"
+          }
+        },
+        {
+          "id": "l09-exam-lex-體-v2",
+          "parentId": "l09-exam-lex-體",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿育（ㄊㄧˇ）",
+            "a": "體",
+            "plain": true,
+            "ex": "體育"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-lex-蘋",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "SL112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：蘋果",
+        "answer": "蘋／ㄆㄧㄥˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿果（ㄆㄧㄥˊ）",
+        "opts": [
+          "蘋",
+          "頻",
+          "萍",
+          "平"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "蘋果"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-lex-蘋-v1",
+          "parentId": "l09-exam-lex-蘋",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：我想吃一顆＿果。",
+            "opts": [
+              "蘋",
+              "頻",
+              "萍",
+              "平"
+            ],
+            "a": 0,
+            "ex": "蘋果汁"
+          }
+        },
+        {
+          "id": "l09-exam-lex-蘋-v2",
+          "parentId": "l09-exam-lex-蘋",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿果汁（ㄆㄧㄥˊ）",
+            "a": "蘋",
+            "plain": true,
+            "ex": "蘋果汁"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-lex-般",
+      "skill": "ci",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "四8"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "語詞解釋：陽光般",
+        "answer": "般",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「春風般的笑容」中的「般」表示？",
+        "opts": [
+          "像……一樣",
+          "搬運",
+          "分班",
+          "完全不同"
+        ],
+        "a": 0,
+        "ex": "像……一樣"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-lex-般-v1",
+          "parentId": "l09-exam-lex-般",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "「雪一般潔白」表示什麼？",
+            "opts": [
+              "和雪一樣白",
+              "比所有雪更白",
+              "雪是黑的",
+              "雪會搬家"
+            ],
+            "a": 0,
+            "ex": "和雪一樣白"
+          }
+        },
+        {
+          "id": "l09-exam-lex-般-v2",
+          "parentId": "l09-exam-lex-般",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：一＿（ㄅㄢ）",
+            "a": "般",
+            "plain": true,
+            "ex": "一般"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09-exam-lex-備",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "GX110",
+          "locator": "二2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "形近字圈選：準備",
+        "answer": "備",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：準＿（ㄅㄟˋ）",
+        "opts": [
+          "備",
+          "背",
+          "倍",
+          "憊"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "準備"
+      },
+      "derived": [
+        {
+          "id": "l09-exam-lex-備-v1",
+          "parentId": "l09-exam-lex-備",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：出發前要準＿好用品。",
+            "opts": [
+              "備",
+              "背",
+              "倍",
+              "憊"
+            ],
+            "a": 0,
+            "ex": "設備"
+          }
+        },
+        {
+          "id": "l09-exam-lex-備-v2",
+          "parentId": "l09-exam-lex-備",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：設＿（ㄅㄟˋ）",
+            "a": "備",
+            "plain": true,
+            "ex": "設備"
+          }
+        }
+      ]
     }
   ]
 }
