@@ -8,7 +8,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205b';
+  const APP_VER = '20261205c';
   const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
@@ -241,7 +241,7 @@
   // ---------- 課程資料與進度 ----------
   const cache = {};
   async function loadLesson(id) {
-    if (!cache[id]) cache[id] = fetch('lessons/' + id + '.json?v=20261205b').then(r => r.json());
+    if (!cache[id]) cache[id] = fetch('lessons/' + id + '.json?v=20261205c').then(r => r.json());
     return cache[id];
   }
   function progress(L) {
@@ -362,7 +362,7 @@
 
   async function listView() {
     head('三年級國語', false);
-    const list = await fetch('lessons/index.json?v=20261205b').then(r => r.json());
+    const list = await fetch('lessons/index.json?v=20261205c').then(r => r.json());
     app.innerHTML = `<div class="hero"><h2>📚 三年級國語</h2><p>選一課開始</p></div><div class="units">${list.map(l => {
       const p = store.get(KEY(l.id), null);
       const adaptive=store.get('linfamily_learn_3gd_adaptive_v1_'+l.id,null);
@@ -981,11 +981,12 @@
     },
 
     zhuyin(q, qa, ctl) {
-      const kb = LearnHW.zhuyin({ onChange: v => chk.disabled = !v });
-      qa.append(kb.el);
       const row = document.createElement('div'); row.className = 'row end'; row.style.marginTop = '12px';
-      row.innerHTML = '<button class="btn" disabled>檢查</button>'; qa.append(row);
+      row.innerHTML = '<button class="btn" disabled>檢查</button>';
       const chk = row.querySelector('button');
+      // zhuyin() calls onChange synchronously during initial setup.
+      const kb = LearnHW.zhuyin({ onChange: v => chk.disabled = !v });
+      qa.append(kb.el, row);
       const tone = s => (s.match(/[ˊˇˋ˙]/) || [''])[0], base = s => s.replace(/[ˊˇˋ˙]/g, '');
       chk.onclick = () => {
         const v = LearnHW.normZy(kb.value()), a = LearnHW.normZy(q.a);
