@@ -1,4 +1,4 @@
-# Learn Hannah Math｜三上數學・五、角
+# Learn Hannah Math｜三上數學（第五、六課）
 
 開發交接：2026-12-04（台灣時間）；本輪停止於 `20261204v12`。  
 正式入口：https://linfamily.pages.dev/learn-hannah/math/  
@@ -52,3 +52,10 @@ v12 實作 commit [4820833](https://github.com/DX04L/LinFamily/commit/4820833d05
 ## 下一次開發
 
 先閱讀 Core AI 的 [Education Engine](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md) 與開發原則。國語 3GD 是下一個適配候選，今天不改國語程式；先盤點國語教材／舊進度與題型，套用相同三關、愛心、精熟、防背答案、鼓勵及回報契約，但使用國語專屬知識點與判分。經兩科實證後再評估抽出共用程式模組。本輪只補文件，不修改正式 App 或其他站。
+
+## 2026-12-05｜統一 Math App
+- App 櫃保留既有 `hannah-math` ID、Math 名稱、入口 `/learn-hannah/math/`、icon.svg 路徑；換成四則運算 SVG 圖示，不修改 LF App 櫃配置或 Firestore。
+- 首頁課程選擇：第五課 `angle.html`、第六課 `area/`，各自顯示既有三顆星與累積答對進度。兩課儲存鍵及 Bug Report 鍵保持不變；不新增 iframe 或 App 櫃項目。
+- 兩課首頁「全部課程」返回選課；既有 `/math/#/play`、`#/concept` 舊連結導向第五課。第五課安全更新查詢 `angle.html`，第六課維持 `area/index.html`。
+- 第五課 v13、第六課 v3 只變更導航與版本；未重寫題庫及評分。第六課來源見 [area/README.md](area/README.md)。
+- 待驗證：Cloudflare 版本、真實手機及 App 櫃內導航；現有 CI/Playwright 未完整導入。
