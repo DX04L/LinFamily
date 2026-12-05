@@ -1,6 +1,13 @@
 # Learn Hannah｜三年級國語（南一版三上）
-版本：20261205d｜[Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)
+版本：20261205e｜[Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)
 入口：https://linfamily.pages.dev/learn-hannah/chinese/3gd/ ｜ 第八課 #/l08、第九課 #/l09、第十一課 #/l11、第十二課 #/l12
+
+## 強制開發流程（2026-12-05）
+所有小學科目一律先讀 [Learn Hannah 共用 README](../../README.md) 與 [Education Engine v1.2 §9](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)，先歸檔真實原卷，再建立獨立基礎題庫、衍生題庫、課綱補充題；不得先憑空生成再補來源。
+- [獨立考古題庫](question-bank/README.md)：第8、9、11、12課分別載入對應 JSON，基礎題101筆、衍生148筆，共249筆可追溯模板。既有1088筆標記 supplementary，保留舊ID與進度。
+- 新版總模板：第8課300、第9課346、第11課344、第12課347，共1337筆。每關優先抽未作答來源題並兼顧九能力、難度、弱點與近期題目家族，非要求每一道都出。
+- 原始卷以私人 Drive 完整檔案副本歸檔；掃描無法取文字者尚待逐題辨識，不算已建題。授權不明的卷不公開複製全文。
+- 下列舊版筆數與驗證紀錄是歷史里程碑。
 
 ## 第十一、十二課（2026-12-05）
 - 第11課石虎的告白：281個知識題模板，15個生字、16個詞、14題語文表達。自述體、第一人稱、換位思考與保育，複句及形音義。
@@ -30,7 +37,7 @@
 
 ## 測試與限制
 - tests/chinese-adaptive.test.cjs、tests/chinese-adaptive-ui.test.cjs、.github/workflows/chinese-adaptive.yml：核心及 Playwright 手機／桌面，使用測試登入和 mock AI；不讀正式資料。
-- 既有教材適配，並非重新完成考古題與課綱來源研究；教材授權、逐題正確性與實際教學成效仍待核驗。
+- 20261205e 已另建可讀來源的考古題庫並接入四課出題；未解析掃描卷、其他年份／各校未取得卷、全部逐題正確性與實際教學成效仍待核驗。
 - 正式 Gemini API 金鑰、實際 model、Firebase 權限、手機手寫輸入、部署及真人試用需另外驗收。若 /api/learn-coach 回 503，確認 LF Cloudflare Pages 的 GEMINI_API_KEY（不貼在前端或 repo）；既有 Pinky 設定可沿用。
 - 暫不抽離數學／國語共用程式庫，先比較兩科實際回饋後再整理。保留其他課及數學頁面。
 
