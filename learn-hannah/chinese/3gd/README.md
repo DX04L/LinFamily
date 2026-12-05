@@ -1,5 +1,5 @@
 # Learn Hannah｜三年級國語（南一版三上）
-版本：20261205b｜[Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)
+版本：20261205c｜[Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)
 入口：https://linfamily.pages.dev/learn-hannah/chinese/3gd/ ｜ 第八課 #/l08、第九課 #/l09
 
 ## 第九課（2026-12-05）
@@ -25,3 +25,5 @@
 - 既有教材適配，並非重新完成考古題與課綱來源研究；教材授權、逐題正確性與實際教學成效仍待核驗。
 - 正式 Gemini API 金鑰、實際 model、Firebase 權限、手機手寫輸入、部署及真人試用需另外驗收。若 /api/learn-coach 回 503，確認 LF Cloudflare Pages 的 GEMINI_API_KEY（不貼在前端或 repo）；既有 Pinky 設定可沿用。
 - 暫不抽離數學／國語共用程式庫，先比較兩科實際回饋後再整理。保留其他課及數學頁面。
+
+- 20261205c：增加四份實際期末卷映射的8題；修正注音鍵盤初始化時的同步 callback 先於檢查按鈕初始化而引發的錯誤，並加上固定注音題的瀏覽器回歸。
