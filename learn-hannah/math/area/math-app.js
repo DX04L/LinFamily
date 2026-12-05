@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205v2';
+  const APP_VER = '20261205v3';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u6_v1';
@@ -456,7 +456,7 @@ function areaBank(level){
     const p=getProg(),st=stageInfo(p),weak=analyzeWeakness(p);
     const n=starCount(p),pct=Math.min(100,Math.round(p.streak/GOAL*100));
     app.innerHTML=`
-      <div class="hero"><p><a href="../" style="color:inherit">‹ 五、角</a>　｜　六、面積</p><p>國小數學 3 上單元卷</p><h2>▦ 六、面積</h2><p>三大星星・三個階段各 50 題・共 150 題</p></div>
+      <div class="hero"><p>國小數學 3 上單元卷</p><h2>▦ 六、面積</h2><p>三大星星・三個階段各 50 題・共 150 題</p></div>
       <div class="card" style="text-align:center">
         <div style="font-size:40px;letter-spacing:8px;color:#e4a522" aria-label="已獲得 ${n} 顆大星星">${stageStars(p)}</div>
         <h3 style="margin:4px 0">${n===3?'🏆 單元全部完成！':'已獲得 '+n+' / 3 顆大星星'}</h3>
