@@ -71,4 +71,4 @@ v12 實作 commit [4820833](https://github.com/DX04L/LinFamily/commit/4820833d05
 
 
 ## 共用 Education Engine 規範（唯一正本）
-本 App 是同一 Education Engine（EDU-ENGINE-001）的科目適配，不是獨立引擎版本。每次開發先讀 [Core AI 最新正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md) 第9、10節；[共用入口](../README.md)。本 README 的歷史規範、研究階段及驗收敘述如有差異，以正本為準；保留本 App 版本與實作紀錄，不另訂題庫研究流程。當前採 Question-first Research，研究高頻、特殊及綜合命題；學習內容深度研究留待後續共用討論。可取得原卷優先合法私人歸檔，無法下載但可讀的題照樣列來源與代表題；先建獨立來源庫再衍生，實際出題驗收。
+本 App 是同一 Education Engine（EDU-ENGINE-001）的科目適配，不是獨立引擎版本。每次開發先讀 [Core AI 最新正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md) 第9、10節；[共用入口](../../learn-hannah/README.md)。本 README 的歷史規範、研究階段及驗收敘述如有差異，以正本為準；保留本 App 版本與實作紀錄，不另訂題庫研究流程。當前採 Question-first Research，研究高頻、特殊及綜合命題；學習內容深度研究留待後續共用討論。
