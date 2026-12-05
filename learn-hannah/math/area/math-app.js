@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205v4';
+  const APP_VER = '20261205v5';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u6_v1';
@@ -325,7 +325,7 @@ function areaBank(level){
  add('largest','compare',5,()=>{let n=R(3,5),a=n*2,b=(n+1)*2,c=n*2-1;const rs=rect(n,2);rs[1]='1'.repeat(n-1)+'0';return ch('三個圖形哪一個面積最大？','圖二',['圖一','圖三'],grid(rect(n,2),'圖一・每格 1 cm²')+grid(rect(n+1,2),'圖二・每格 1 cm²')+grid(rs,'圖三・每格 1 cm²'),'先各別數出三個面積，再找最大的。','圖一 '+a+'、圖二 '+b+'、圖三 '+c+' 平方公分，圖二最大。');});
  return B;
 }
-  const collectBuilders=l=>areaBank(l).concat(window.MATH_AUDIT_BUILDERS(6,l));
+  const collectBuilders=l=>areaBank(l).concat(window.MATH_AUDIT_BUILDERS(6,l)).concat(window.MATH_PATTERN_BUILDERS(6,l));
   function diversifyQuestion(q,p){
     const history=p.presentationHistory||(p.presentationHistory={});
     const prev=history[q.key]||{};
@@ -445,8 +445,8 @@ function areaBank(level){
     if(!pool.length)pool=eligible.length?eligible:scoped;
     const different=pool.filter(b=>b.key!==p.lastQKey);if(different.length)pool=different;
     const least=Math.min(...pool.map(b=>m.used[b.key]||0));pool=pool.filter(b=>(m.used[b.key]||0)===least);
-    const weighted=pool.flatMap(b=>Array((p.weakStats[b.skill]?.streakWrong||0)>0?3:1).fill(b));
-    const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;q.topic=chosen.topic;return diversifyQuestion(q,p);
+    const weighted=pool.flatMap(b=>Array(((p.weakStats[b.skill]?.streakWrong||0)>0?3:1)*window.MATH_PATTERN_WEIGHT(6,b.key)).fill(b));
+    const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;q.topic=chosen.topic;const patterns=window.MATH_PATTERN_MATCH(6,chosen.key);q.patternIds=patterns.map(x=>x.patternId);q.bankType=q.parentPatternId?'derived':patterns.length?'pattern-aligned-legacy':'curriculum-or-legacy';return diversifyQuestion(q,p);
   }
 
   // ---------- 畫面：首頁 ----------
