@@ -1,6 +1,14 @@
 # Learn Hannah｜三年級國語（南一版三上）
-版本：20261205c｜[Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)
-入口：https://linfamily.pages.dev/learn-hannah/chinese/3gd/ ｜ 第八課 #/l08、第九課 #/l09
+版本：20261205d｜[Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)
+入口：https://linfamily.pages.dev/learn-hannah/chinese/3gd/ ｜ 第八課 #/l08、第九課 #/l09、第十一課 #/l11、第十二課 #/l12
+
+## 第十一、十二課（2026-12-05）
+- 第11課石虎的告白：281個知識題模板，15個生字、16個詞、14題語文表達。自述體、第一人稱、換位思考與保育，複句及形音義。
+- 第12課昆蟲的保命妙招：283個知識題模板，15個生字、16個詞、14題語文表達。說明文、列舉、總分總、因果、表格資料及詞句。
+- 沿用原有共用引擎及入口，儲存鍵各自獨立，不變更第8、9課教材。第10課本次未新增。
+- AI 教練提供四課的正確課別及能力名稱；第11、12課導讀為原創摘要，連結學校課文來源。
+- [課綱、考卷與題型覆蓋](L11-L12-SOURCES.md)；可讀題型原創轉化，未取得原卷及授權限制據實記錄。
+- 核心模擬兩課各3000題通過，四課 Node/Playwright CI 與部署狀態以 PR 為準；正式 AI 及真機尚需驗收。
 
 ## 第九課（2026-12-05）
 - 共用第八課引擎、同一 App 入口與課程列表；第八課資料與 storage key 原樣保留，第九課獨立 `linfamily_learn_3gd_adaptive_v1_l09`，不跨課混用星心、題目統計或寫作草稿。

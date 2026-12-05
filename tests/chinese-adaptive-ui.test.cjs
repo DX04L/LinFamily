@@ -67,7 +67,23 @@ const KEY='linfamily_learn_3gd_adaptive_v1_l08';
    await page.locator('#backBtn').click();await page.locator('a[href="#/l08"]').click();
    await page.getByText('簡單闖關',{exact:true}).waitFor();
    assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].n,KEY),1);
-   console.log('PASS both lessons viewport '+vp.width);await c.close();
+   for(const [id,first] of [['l11','額'],['l12','昆']]){
+    await page.locator('#backBtn').click();await page.locator('a[href="#/'+id+'"]').click();
+    await page.getByText('簡單闖關',{exact:true}).waitFor();
+    await page.getByText('課文導讀',{exact:true}).click();await page.getByText('導讀摘要（非課文全文）',{exact:false}).waitFor();
+    await page.locator('#doneRead').click();await page.getByText('簡單闖關',{exact:true}).waitFor();
+    const key='linfamily_learn_3gd_adaptive_v1_'+id,seed=E.initial();seed.stages[1].current={id:'char-word-'+first,order:[0,1,2,3]};
+    await page.evaluate(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key,state:seed});
+    await page.goto(url+'?fixture='+id+'#/'+id+'/challenge/1');await page.locator('#qa [data-i="0"]').click();await page.getByText('答對了！',{exact:true}).waitFor();
+    await page.locator('#askHint').click();await page.getByText('Pinky 測試指引',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].n,key),1);
+    await page.reload();await page.getByText('答對了！',{exact:true}).waitFor();
+    await page.locator('#backBtn').click();await page.getByText('生字書寫',{exact:true}).click();await page.locator('#paper').waitFor();
+    await page.locator('#backBtn').click();await page.getByText('語文表達',{exact:true}).click();await page.locator('[data-draft="0"]').fill('我會愛護動物。');await page.reload();assert.equal(await page.locator('[data-draft="0"]').inputValue(),'我會愛護動物。');
+    await page.locator('#backBtn').click();await page.getByText('簡單闖關',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].n,KEY),1);
+   }
+   console.log('PASS all four lessons viewport '+vp.width);await c.close();
   }
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
