@@ -2371,24 +2371,12 @@
         "solutionStructure": "比較語義，不只比對字形",
         "commonError": "共同字形不一定表示相近意思",
         "frequency": {
-          "observedPapers": 3,
+          "observedPapers": 1,
           "denominator": 3,
           "observedItemCount": null,
           "status": "lower-bound-selected-evidence"
         },
         "evidence": [
-          {
-            "sourceId": "SL112",
-            "locator": "四3",
-            "access": "readable-text",
-            "verification": "question structure read; source answer key may have OCR errors"
-          },
-          {
-            "sourceId": "AH112",
-            "locator": "四11",
-            "access": "readable-text",
-            "verification": "question structure read; source answer key may have OCR errors"
-          },
           {
             "sourceId": "TZ113",
             "locator": "三4、6",
@@ -2410,8 +2398,8 @@
             "sampleId": "l09-word-relation-base",
             "kind": "representative",
             "parentPatternId": "l09-word-relation",
-            "sourceId": "SL112",
-            "sourceLocator": "四3",
+            "sourceId": "TZ113",
+            "sourceLocator": "三4、6",
             "t": "choice",
             "q": "哪一組詞的意思最接近？",
             "opts": [
@@ -2429,8 +2417,8 @@
             "sampleId": "l09-word-relation-derived",
             "kind": "derived",
             "parentPatternId": "l09-word-relation",
-            "sourceId": "SL112",
-            "sourceLocator": "四3",
+            "sourceId": "TZ113",
+            "sourceLocator": "三4、6",
             "t": "choice",
             "q": "哪組詞義的關係和「仔細／粗心」相同？",
             "opts": [
