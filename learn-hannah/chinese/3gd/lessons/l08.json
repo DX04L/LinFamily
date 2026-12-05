@@ -2202,7 +2202,7 @@
         "solutionStructure": "檢查詞義與動作或描述對象是否相容",
         "commonError": "把形容心情的詞套在物品上",
         "frequency": {
-          "observedPapers": 3,
+          "observedPapers": 2,
           "denominator": 3,
           "observedItemCount": null,
           "status": "lower-bound-selected-evidence"
@@ -2211,12 +2211,6 @@
           {
             "sourceId": "SL112",
             "locator": "四7",
-            "access": "readable-text",
-            "verification": "question structure read; source answer key may have OCR errors"
-          },
-          {
-            "sourceId": "AH112",
-            "locator": "四11",
             "access": "readable-text",
             "verification": "question structure read; source answer key may have OCR errors"
           },
