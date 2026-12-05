@@ -948,6 +948,556 @@
           }
         }
       ]
+    },
+    {
+      "id": "l11-exam-lex-額",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "SL112",
+          "locator": "一1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：額頭",
+        "answer": "額／ㄜˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿頭（ㄜˊ）",
+        "opts": [
+          "額",
+          "客",
+          "顏",
+          "頰"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "額頭"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-額-v1",
+          "parentId": "l11-exam-lex-額",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：他的＿頭上流著汗。",
+            "opts": [
+              "額",
+              "客",
+              "顏",
+              "頰"
+            ],
+            "a": 0,
+            "ex": "額外"
+          }
+        },
+        {
+          "id": "l11-exam-lex-額-v2",
+          "parentId": "l11-exam-lex-額",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿外（ㄜˊ）",
+            "a": "額",
+            "plain": true,
+            "ex": "額外"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-虎",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：老虎",
+        "answer": "虎／ㄏㄨˇ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：老＿（ㄏㄨˇ）",
+        "opts": [
+          "虎",
+          "處",
+          "號",
+          "虛"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "老虎"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-虎-v1",
+          "parentId": "l11-exam-lex-虎",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：動物園裡有老＿。",
+            "opts": [
+              "虎",
+              "處",
+              "號",
+              "虛"
+            ],
+            "a": 0,
+            "ex": "石虎"
+          }
+        },
+        {
+          "id": "l11-exam-lex-虎-v2",
+          "parentId": "l11-exam-lex-虎",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：石＿（ㄏㄨˇ）",
+            "a": "虎",
+            "plain": true,
+            "ex": "石虎"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-灣",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：臺灣",
+        "answer": "灣／ㄨㄢ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：臺＿（ㄨㄢ）",
+        "opts": [
+          "灣",
+          "彎",
+          "戀",
+          "蠻"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "臺灣"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-灣-v1",
+          "parentId": "l11-exam-lex-灣",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：船停在海＿裡。",
+            "opts": [
+              "灣",
+              "彎",
+              "戀",
+              "蠻"
+            ],
+            "a": 0,
+            "ex": "海灣"
+          }
+        },
+        {
+          "id": "l11-exam-lex-灣-v2",
+          "parentId": "l11-exam-lex-灣",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：海＿（ㄨㄢ）",
+            "a": "灣",
+            "plain": true,
+            "ex": "海灣"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-獨",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：獨自",
+        "answer": "獨／ㄉㄨˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿自（ㄉㄨˊ）",
+        "opts": [
+          "獨",
+          "濁",
+          "燭",
+          "觸"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "獨自"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-獨-v1",
+          "parentId": "l11-exam-lex-獨",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：他＿自完成作業。",
+            "opts": [
+              "獨",
+              "濁",
+              "燭",
+              "觸"
+            ],
+            "a": 0,
+            "ex": "獨立"
+          }
+        },
+        {
+          "id": "l11-exam-lex-獨-v2",
+          "parentId": "l11-exam-lex-獨",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿立（ㄉㄨˊ）",
+            "a": "獨",
+            "plain": true,
+            "ex": "獨立"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-祖",
+      "skill": "poly",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "四3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "注音同異：媽祖",
+        "answer": "祖／ㄗㄨˇ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「媽祖」的「祖」讀作什麼？",
+        "opts": [
+          "ㄗㄨˇ",
+          "ㄜˊ",
+          "ㄏㄨˇ",
+          "ㄇㄠ"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "ㄗㄨˇ"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-祖-v1",
+          "parentId": "l11-exam-lex-祖",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "「祖先」的「祖」讀音是？",
+            "opts": [
+              "ㄗㄨˇ",
+              "ㄜˊ",
+              "ㄏㄨˇ",
+              "ㄇㄠ"
+            ],
+            "a": 0,
+            "plain": true,
+            "ex": "ㄗㄨˇ"
+          }
+        },
+        {
+          "id": "l11-exam-lex-祖-v2",
+          "parentId": "l11-exam-lex-祖",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出「媽祖」的「祖」注音。",
+            "a": "ㄗㄨˇ",
+            "plain": true,
+            "ex": "ㄗㄨˇ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-蛙",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：青蛙",
+        "answer": "蛙／ㄨㄚ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：青＿（ㄨㄚ）",
+        "opts": [
+          "蛙",
+          "娃",
+          "哇",
+          "佳"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "青蛙"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-蛙-v1",
+          "parentId": "l11-exam-lex-蛙",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：池塘裡有一隻青＿。",
+            "opts": [
+              "蛙",
+              "娃",
+              "哇",
+              "佳"
+            ],
+            "a": 0,
+            "ex": "蛙鳴"
+          }
+        },
+        {
+          "id": "l11-exam-lex-蛙-v2",
+          "parentId": "l11-exam-lex-蛙",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿鳴（ㄨㄚ）",
+            "a": "蛙",
+            "plain": true,
+            "ex": "蛙鳴"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-類",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：肉類",
+        "answer": "類／ㄌㄟˋ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：肉＿（ㄌㄟˋ）",
+        "opts": [
+          "類",
+          "賴",
+          "頗",
+          "累"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "肉類"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-類-v1",
+          "parentId": "l11-exam-lex-類",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：這家店賣很多種＿的書。",
+            "opts": [
+              "類",
+              "賴",
+              "頗",
+              "累"
+            ],
+            "a": 0,
+            "ex": "人類"
+          }
+        },
+        {
+          "id": "l11-exam-lex-類-v2",
+          "parentId": "l11-exam-lex-類",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：人＿（ㄌㄟˋ）",
+            "a": "類",
+            "plain": true,
+            "ex": "人類"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-雞",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：雞肉",
+        "answer": "雞／ㄐㄧ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿肉（ㄐㄧ）",
+        "opts": [
+          "雞",
+          "鴨",
+          "稚",
+          "難"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "雞肉"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-雞-v1",
+          "parentId": "l11-exam-lex-雞",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：清晨公＿開始啼叫。",
+            "opts": [
+              "雞",
+              "鴨",
+              "稚",
+              "難"
+            ],
+            "a": 0,
+            "ex": "公雞"
+          }
+        },
+        {
+          "id": "l11-exam-lex-雞-v2",
+          "parentId": "l11-exam-lex-雞",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：公＿（ㄐㄧ）",
+            "a": "雞",
+            "plain": true,
+            "ex": "公雞"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-肉",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "二5"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "改錯：雞肉",
+        "answer": "肉",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：雞＿（ㄖㄡˋ）",
+        "opts": [
+          "肉",
+          "內",
+          "入",
+          "兩"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "雞肉"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-肉-v1",
+          "parentId": "l11-exam-lex-肉",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：芒果的果＿很香甜。",
+            "opts": [
+              "肉",
+              "內",
+              "入",
+              "兩"
+            ],
+            "a": 0,
+            "ex": "果肉"
+          }
+        },
+        {
+          "id": "l11-exam-lex-肉-v2",
+          "parentId": "l11-exam-lex-肉",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：果＿（ㄖㄡˋ）",
+            "a": "肉",
+            "plain": true,
+            "ex": "果肉"
+          }
+        }
+      ]
     }
   ]
 }
