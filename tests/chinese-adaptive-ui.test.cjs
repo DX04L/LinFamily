@@ -1,0 +1,40 @@
+const { chromium }=require('playwright');
+const assert=require('node:assert/strict');
+const E=require('../learn-hannah/chinese/3gd/js/chinese-adaptive.js');
+const KEY='linfamily_learn_3gd_adaptive_v1_l08';
+(async()=>{
+ const b=await chromium.launch({headless:true});
+ try{
+  for(const vp of [{width:390,height:844},{width:1280,height:900}]){
+   const c=await b.newContext({viewport:vp,hasTouch:vp.width<500,isMobile:vp.width<500});
+   await c.addInitScript(()=>{
+    const u={email:'darren710404@gmail.com',getIdToken:async()=>'test-only'};
+    const auth=()=>({currentUser:u,setPersistence:()=>Promise.resolve(),onAuthStateChanged:fn=>queueMicrotask(()=>fn(u))});
+    auth.Auth={Persistence:{LOCAL:'local'}};window.firebase={apps:[{}],auth};
+   });
+   await c.route('**/*',r=>r.request().url().includes('/api/learn-coach')?r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,skill:'chars',direction:'ease',message:'Pinky 測試指引'})}):r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
+   const page=await c.newPage();
+   const url='http://127.0.0.1:8765/learn-hannah/chinese/3gd/';
+   await page.goto(url+'#/l08');await page.getByText('簡單闖關',{exact:true}).waitFor();
+   await page.getByText('高級闖關',{exact:true}).click();await page.locator('#qbox').waitFor();await page.locator('#backBtn').click();await page.getByText('簡單闖關',{exact:true}).waitFor();
+   const seed=E.initial();seed.stages[1].current={id:'char-word-店',order:[1,0,2,3]};
+   await page.evaluate(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key:KEY,state:seed});
+   await page.goto(url+'#/l08/challenge/1');await page.reload();await page.locator('#qa [data-i="0"]').click();
+   await page.getByText('答對了！',{exact:true}).waitFor();
+   assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].n,KEY),1);
+   await page.locator('#askHint').click();await page.getByText('Pinky 測試指引',{exact:true}).waitFor();
+   assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].bias.skill,KEY),'chars');
+   await page.reload();await page.getByText('答對了！',{exact:true}).waitFor();await page.locator('#advance').click();
+   const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
+   saved.stages[1].current={id:'char-word-店',order:[0,1,2,3]};saved.stages[1].pending=null;
+   await page.evaluate(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key:KEY,state:saved});await page.reload();
+   await page.locator('#qa [data-i="1"]').click();await page.locator('#heart').waitFor();await page.reload();await page.locator('#heart').click();
+   assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].hearts,KEY),2);
+   await page.locator('#backBtn').click();await page.getByText('生字書寫',{exact:true}).click();await page.locator('#paper').waitFor();await page.locator('#reveal').click();await page.getByText('隱藏範字',{exact:true}).waitFor();
+   await page.locator('#backBtn').click();await page.getByText('語文表達',{exact:true}).click();await page.locator('[data-draft="0"]').fill('我覺得他很開心。');await page.reload();assert.equal(await page.locator('[data-draft="0"]').inputValue(),'我覺得他很開心。');
+   await page.locator('#backBtn').click();await page.getByText('課文朗讀',{exact:true}).click();await page.locator('#doneRead').waitFor();await page.locator('#doneRead').click();await page.getByText('簡單闖關',{exact:true}).waitFor();
+   assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].n,KEY),1);
+   console.log('PASS viewport '+vp.width);await c.close();
+  }
+ }finally{await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
