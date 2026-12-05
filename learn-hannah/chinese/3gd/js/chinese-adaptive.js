@@ -80,6 +80,9 @@
     // Avoid immediate repetition of equivalent exam family, while keeping required skill coverage.
     const freshFamily=p.filter(q=>!q.familyId||!(s.familyRecent||[]).includes(q.familyId));if(freshFamily.length)p=freshFamily;
     let min=Math.min(...skills.map(k=>s.seen[k]||0));
+    // Prefer unread source families before supplemental items, while keeping skills balanced.
+    const priority=p.filter(q=>q.familyId&&!s.examSeen?.[q.id]&&(s.seen[q.skill]||0)<=min+2);
+    if(priority.length)p=priority;
     const floor=lv===3?2:1, base=Math.max(floor,Math.min(lv,s.inner||lv));
     const target=Math.max(floor,Math.min(lv,base+(s.bias?.remaining>0?(s.bias.direction==='ease'?-1:s.bias.direction==='challenge'?1:0):0)));
     const score=q=>{
