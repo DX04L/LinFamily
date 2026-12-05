@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261204v12';
+  const APP_VER = '20261205v13';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -2099,7 +2099,7 @@
     try{
       const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),900);
       try{
-        const u=new URL('index.html',location.href);
+        const u=new URL('angle.html',location.href);
         const res=await fetch(u,{cache:'no-store',signal:ctl.signal});
         if(res.ok){
           const html=await res.text(),m=/math-app\.js\?v=(\d{8}v\d+)/.exec(html);
