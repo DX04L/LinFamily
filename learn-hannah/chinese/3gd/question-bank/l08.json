@@ -1,0 +1,915 @@
+{
+  "schema": "edu-exam-bank-v1",
+  "lesson": "l08",
+  "curriculum": "南一國語三年級上學期",
+  "status": "selected-verified-readable-items",
+  "note": "原始卷私人歸檔；本庫記錄考點、答案與等價重述。未解析掃描卷不視為已收錄。",
+  "sources": {
+    "ZZ111": {
+      "school": "彰化中正國小",
+      "year": 111,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1JdcRfLeJZ6Yructo-5FOIW8uMPpdTwjQ/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "NA112": {
+      "school": "彰化內安國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1FcQDp_DhpPS1W3ZeCUK8aVJ1glRdNBpm/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "AH112": {
+      "school": "新北安和國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1SqJqjr6kg8ovXj33XWZqWsFxK0R-3urZ/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "TY113": {
+      "school": "新北桃子腳國小",
+      "year": 113,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1IY1tdDXfdm6V7mJQhLs4fI64l03f4aZn/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "GX110": {
+      "school": "彰化廣興國小",
+      "year": 110,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1QxtypJlI0fdlaSSPAxR_Vvd7WwmZPpSt/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "AH114": {
+      "school": "新北安和國小",
+      "year": 114,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1sEuUWzeMxcRRWAmHgemd2sJhvepun-oV/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    }
+  },
+  "items": [
+    {
+      "id": "l08-exam-loss",
+      "skill": "sec",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "五7"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "小飛心情不好的原因",
+        "answer": "打籃球輸了",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "小飛走進理髮店前，哪件事讓他失落？",
+        "opts": [
+          "球賽失利",
+          "剪壞頭髮",
+          "考試遲到",
+          "遺失書包"
+        ],
+        "a": 0,
+        "ex": "球賽失利"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-loss-v1",
+          "parentId": "l08-exam-loss",
+          "level": 2,
+          "question": {
+            "t": "choice",
+            "q": "若要說明小飛需要安慰的原因，哪個事件最關鍵？",
+            "opts": [
+              "他在籃球比賽落敗",
+              "他看見鏡子",
+              "他走進店裡",
+              "哥哥拿起剪刀"
+            ],
+            "a": 0,
+            "ex": "他在籃球比賽落敗"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-comfort",
+      "skill": "sec",
+      "level": 2,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "五1"
+        },
+        {
+          "source": "AH112",
+          "locator": "五4"
+        },
+        {
+          "source": "TY113",
+          "locator": "三12"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "哥哥以幽默和鼓勵改善心情，辨別無安慰作用的作法",
+        "answer": "鼓勵再努力，不是勸放棄",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "下列哪種作法不像理髮師鼓勵小飛？",
+        "opts": [
+          "要他永遠放棄打球",
+          "分享失敗經驗",
+          "以玩笑化解失落",
+          "鼓勵他再試一次"
+        ],
+        "a": 0,
+        "ex": "要他永遠放棄打球"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-comfort-v1",
+          "parentId": "l08-exam-comfort",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "同學輸了比賽，哪句話最符合哥哥的精神？",
+            "opts": [
+              "這次沒成功，下次一起練習！",
+              "你不適合運動。",
+              "輸球都是別人的錯。",
+              "以後別參加比賽。"
+            ],
+            "a": 0,
+            "ex": "這次沒成功，下次一起練習！"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-humor",
+      "skill": "sec",
+      "level": 2,
+      "sources": [
+        {
+          "source": "GX110",
+          "locator": "三4"
+        },
+        {
+          "source": "TY113",
+          "locator": "三12"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "籃球近視的玩笑用意",
+        "answer": "逗小飛笑、使他放鬆",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哥哥把沒投進球說成球看不清楚，想達到什麼效果？",
+        "opts": [
+          "讓小飛笑一笑、放鬆心情",
+          "替籃球配眼鏡",
+          "責怪小飛的球技",
+          "教小飛視力保健"
+        ],
+        "a": 0,
+        "ex": "讓小飛笑一笑、放鬆心情"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-humor-v1",
+          "parentId": "l08-exam-humor",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "假如哥哥說球需要再練習準頭，這種說法的目的最可能是？",
+            "opts": [
+              "用幽默減少失敗的挫折感",
+              "真的訓練球本身",
+              "要求換一顆新球",
+              "解釋眼睛構造"
+            ],
+            "a": 0,
+            "ex": "用幽默減少失敗的挫折感"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-character",
+      "skill": "sec",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "五2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "理髮師也曾剪壞頭髮而難過；辨識錯誤敘述",
+        "answer": "哥哥也會因失敗而難過",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "關於理髮師的過去，哪個說法不合課意？",
+        "opts": [
+          "他從未因剪髮失敗而難過",
+          "他有自己的失敗經驗",
+          "他願意安慰小飛",
+          "他以開朗態度面對孩子"
+        ],
+        "a": 0,
+        "ex": "他從未因剪髮失敗而難過"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-character-v1",
+          "parentId": "l08-exam-character",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哥哥分享剪髮失敗的往事，讓小飛明白什麼？",
+            "opts": [
+              "大人也會失敗，還能重新努力",
+              "只有孩子會犯錯",
+              "剪髮一定成功",
+              "失敗應永遠隱瞞"
+            ],
+            "a": 0,
+            "ex": "大人也會失敗，還能重新努力"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-transfer",
+      "skill": "idea",
+      "level": 3,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "八4"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "跨文比較，受挫後以幽默鼓勵他人",
+        "answer": "樂觀面對失敗並鼓勵他人",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "另一篇故事裡，受傷的阿姨還講笑話讓家人放心。她與魔髮哥哥最相似的地方是？",
+        "opts": [
+          "用樂觀與幽默帶給別人力量",
+          "兩人都會剪頭髮",
+          "兩人都打籃球",
+          "兩人都在醫院工作"
+        ],
+        "a": 0,
+        "ex": "用樂觀與幽默帶給別人力量"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-transfer-v1",
+          "parentId": "l08-exam-transfer",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "小飛的故事最想讓讀者明白什麼？",
+            "opts": [
+              "遇到挫折仍可以重新努力，也能關心別人",
+              "只要理髮就能贏球",
+              "笑話可以取代所有練習",
+              "比賽不應有輸贏"
+            ],
+            "a": 0,
+            "ex": "遇到挫折仍可以重新努力，也能關心別人"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-pun",
+      "skill": "pun",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "三7"
+        },
+        {
+          "source": "AH112",
+          "locator": "四10"
+        },
+        {
+          "source": "NA112",
+          "locator": "五3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "辨識諧音替換",
+        "answer": "髮／法；魚／餘",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「魔髮」和「魔法」利用哪種關係？",
+        "opts": [
+          "讀音相同或相近",
+          "部首完全相同",
+          "兩字意義相同",
+          "筆畫完全相同"
+        ],
+        "a": 0,
+        "ex": "讀音相同或相近"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-pun-v1",
+          "parentId": "l08-exam-pun",
+          "level": 2,
+          "question": {
+            "t": "choice",
+            "q": "哪個祝福語使用與魔髮相似的諧音手法？",
+            "opts": [
+              "年年有魚（餘）",
+              "笑口常開",
+              "生日快樂",
+              "心想事成"
+            ],
+            "a": 0,
+            "ex": "年年有魚（餘）"
+          }
+        },
+        {
+          "id": "l08-exam-pun-v2",
+          "parentId": "l08-exam-pun",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "下列哪一項沒有刻意替換成同音字的效果？",
+            "opts": [
+              "一路順風",
+              "柿柿如意",
+              "年年有魚",
+              "橘祥如意"
+            ],
+            "a": 0,
+            "ex": "一路順風"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-art",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "一1"
+        },
+        {
+          "source": "TY113",
+          "locator": "一18"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "藝術的術字形／注音",
+        "answer": "術 ㄕㄨˋ",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：藝＿（ㄕㄨˋ）",
+        "opts": [
+          "術",
+          "述",
+          "束",
+          "樹"
+        ],
+        "a": 0,
+        "ex": "術"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-art-v1",
+          "parentId": "l08-exam-art",
+          "level": 2,
+          "question": {
+            "t": "typed",
+            "q": "填國字：美＿（ㄕㄨˋ）展。",
+            "a": "術",
+            "plain": true,
+            "ex": "術"
+          }
+        },
+        {
+          "id": "l08-exam-art-v2",
+          "parentId": "l08-exam-art",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出藝術的術的注音。",
+            "a": "ㄕㄨˋ",
+            "plain": true,
+            "ex": "ㄕㄨˋ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-magic",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "二4"
+        },
+        {
+          "source": "TY113",
+          "locator": "一19"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "魔術的魔字形",
+        "answer": "魔",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "正確寫法是哪個？",
+        "opts": [
+          "魔術",
+          "摩術",
+          "磨術",
+          "模術"
+        ],
+        "a": 0,
+        "ex": "魔術"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-magic-v1",
+          "parentId": "l08-exam-magic",
+          "level": 2,
+          "question": {
+            "t": "typed",
+            "q": "填字：變＿術。",
+            "a": "魔",
+            "plain": true,
+            "ex": "魔"
+          }
+        },
+        {
+          "id": "l08-exam-magic-v2",
+          "parentId": "l08-exam-magic",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出魔法的魔的注音。",
+            "a": "ㄇㄛˊ",
+            "plain": true,
+            "ex": "ㄇㄛˊ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-loss-typo",
+      "skill": "doctor",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "二1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "失誤、籃框字形辨析",
+        "answer": "失誤／籃框",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪一句沒有錯字？",
+        "opts": [
+          "這次投籃失誤，球沒進框。",
+          "這次投籃失物，球沒進框。",
+          "這次投籃失誤，球沒進匡。",
+          "這次投籃矢誤，球沒進框。"
+        ],
+        "a": 0,
+        "ex": "這次投籃失誤，球沒進框。"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-loss-typo-v1",
+          "parentId": "l08-exam-loss-typo",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "改正詞語：籃匡。請輸入完整詞語。",
+            "a": "籃框",
+            "plain": true,
+            "ex": "籃框"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-tidy",
+      "skill": "ci",
+      "level": 1,
+      "sources": [
+        {
+          "source": "GX110",
+          "locator": "一7"
+        },
+        {
+          "source": "TY113",
+          "locator": "三6"
+        },
+        {
+          "source": "ZZ111",
+          "locator": "二1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "整齊字詞及用法",
+        "answer": "排列有序",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "把書一本本排好，最適合用什麼詞形容？",
+        "opts": [
+          "整齊",
+          "開朗",
+          "煩惱",
+          "奇特"
+        ],
+        "a": 0,
+        "ex": "整齊"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-tidy-v1",
+          "parentId": "l08-exam-tidy",
+          "level": 2,
+          "question": {
+            "t": "typed",
+            "q": "改正錯字：整其。",
+            "a": "整齊",
+            "plain": true,
+            "ex": "整齊"
+          }
+        },
+        {
+          "id": "l08-exam-tidy-v2",
+          "parentId": "l08-exam-tidy",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪個句子恰當使用整齊？",
+            "opts": [
+              "大家把桌椅排得整齊。",
+              "弟弟的聲音很整齊地甜。",
+              "這杯水很整齊。",
+              "今天的心情很整齊。"
+            ],
+            "a": 0,
+            "ex": "大家把桌椅排得整齊。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-nearsight",
+      "skill": "ci",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "五2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "近視眼的語境",
+        "answer": "看遠處不清楚",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "拿下眼鏡後看不清遠方黑板，可能有什麼問題？",
+        "opts": [
+          "近視",
+          "聽力",
+          "嗅覺",
+          "味覺"
+        ],
+        "a": 0,
+        "ex": "近視"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-nearsight-v1",
+          "parentId": "l08-exam-nearsight",
+          "level": 2,
+          "question": {
+            "t": "choice",
+            "q": "哪句話適合用近視來描述？",
+            "opts": [
+              "他看遠方招牌時有些模糊。",
+              "他吃不出鹹味。",
+              "他聽不到鈴聲。",
+              "他怕冷。"
+            ],
+            "a": 0,
+            "ex": "他看遠方招牌時有些模糊。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-total",
+      "skill": "split",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "四8"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "全數詞義，非部分",
+        "answer": "全部",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哥哥將借來的書全數歸還，表示歸還多少？",
+        "opts": [
+          "所有借來的書",
+          "其中一本",
+          "只還一半",
+          "一本也沒還"
+        ],
+        "a": 0,
+        "ex": "所有借來的書"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-total-v1",
+          "parentId": "l08-exam-total",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "下列哪個詞可以替換全數而不改變意思？",
+            "opts": [
+              "全部",
+              "少許",
+              "部分",
+              "偶爾"
+            ],
+            "a": 0,
+            "ex": "全部"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-zeng",
+      "skill": "poly",
+      "level": 2,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "七7–8"
+        },
+        {
+          "source": "AH114",
+          "locator": "三"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "曾經與曾祖父的曾不同音",
+        "answer": "ㄘㄥˊ／ㄗㄥ",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「曾經、曾祖父」的曾讀音依序是？",
+        "opts": [
+          "ㄘㄥˊ／ㄗㄥ",
+          "ㄗㄥ／ㄘㄥˊ",
+          "ㄘㄥˊ／ㄘㄥˊ",
+          "ㄗㄥ／ㄗㄥ"
+        ],
+        "a": 0,
+        "ex": "ㄘㄥˊ／ㄗㄥ"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-zeng-v1",
+          "parentId": "l08-exam-zeng",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出曾經的曾的注音。",
+            "a": "ㄘㄥˊ",
+            "plain": true,
+            "ex": "ㄘㄥˊ"
+          }
+        },
+        {
+          "id": "l08-exam-zeng-v2",
+          "parentId": "l08-exam-zeng",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出曾祖母的曾的注音。",
+            "a": "ㄗㄥ",
+            "plain": true,
+            "ex": "ㄗㄥ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-solve",
+      "skill": "make",
+      "level": 2,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "九2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "短語：動詞＋修飾語＋的＋名詞",
+        "answer": "處理眼前的問題類結構",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪個短語與「完成今天的作業」結構相同？",
+        "opts": [
+          "解決目前的困難",
+          "快樂的孩子",
+          "在教室裡",
+          "非常努力"
+        ],
+        "a": 0,
+        "ex": "解決目前的困難"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-solve-v1",
+          "parentId": "l08-exam-solve",
+          "level": 3,
+          "question": {
+            "t": "order",
+            "q": "重組短語。",
+            "items": [
+              "克服",
+              "眼前的",
+              "困難"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-emotion",
+      "skill": "split",
+      "level": 2,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "三4"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "愉快／煩惱為反義關係",
+        "answer": "反義",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪一組詞與愉快、煩惱的關係相同？",
+        "opts": [
+          "細心／粗心",
+          "暖和／溫暖",
+          "休息／歇息",
+          "預備／準備"
+        ],
+        "a": 0,
+        "ex": "細心／粗心"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-emotion-v1",
+          "parentId": "l08-exam-emotion",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "選出與失落意思相對的詞。",
+            "opts": [
+              "振作",
+              "沮喪",
+              "難過",
+              "灰心"
+            ],
+            "a": 0,
+            "ex": "振作"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-repeat",
+      "skill": "doctor",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "四6"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "刪除贅詞使句子通順",
+        "answer": "移除重複／贅語",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪個句子刪去了不必要的詞？",
+        "opts": [
+          "我把快樂分享給朋友。",
+          "我把快樂的部分的事情分享給朋友。",
+          "我把快樂分享分享給朋友。",
+          "我把快樂快樂分享給朋友。"
+        ],
+        "a": 0,
+        "ex": "我把快樂分享給朋友。"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-repeat-v1",
+          "parentId": "l08-exam-repeat",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "「哥哥用幽默的方式來來安慰我。」應刪哪一部分？",
+            "opts": [
+              "一個來",
+              "哥哥",
+              "幽默",
+              "安慰"
+            ],
+            "a": 0,
+            "ex": "一個來"
+          }
+        }
+      ]
+    }
+  ]
+}
