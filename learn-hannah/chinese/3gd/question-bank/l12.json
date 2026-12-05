@@ -1021,6 +1021,496 @@
           }
         }
       ]
+    },
+    {
+      "id": "l12-exam-lex-昆",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "一13"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：昆蟲",
+        "answer": "昆／ㄎㄨㄣ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿蟲（ㄎㄨㄣ）",
+        "opts": [
+          "昆",
+          "昏",
+          "比",
+          "混"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "昆蟲"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-昆-v1",
+          "parentId": "l12-exam-lex-昆",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：花園裡有各種＿蟲。",
+            "opts": [
+              "昆",
+              "昏",
+              "比",
+              "混"
+            ],
+            "a": 0,
+            "ex": "昆弟"
+          }
+        },
+        {
+          "id": "l12-exam-lex-昆-v2",
+          "parentId": "l12-exam-lex-昆",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿弟（ㄎㄨㄣ）",
+            "a": "昆",
+            "plain": true,
+            "ex": "昆弟"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-擊",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "一16"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：敲擊",
+        "answer": "擊／ㄐㄧˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：敲＿（ㄐㄧˊ）",
+        "opts": [
+          "擊",
+          "繫",
+          "繳",
+          "摯"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "敲擊"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-擊-v1",
+          "parentId": "l12-exam-lex-擊",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：樂手＿鼓伴奏。",
+            "opts": [
+              "擊",
+              "繫",
+              "繳",
+              "摯"
+            ],
+            "a": 0,
+            "ex": "擊鼓"
+          }
+        },
+        {
+          "id": "l12-exam-lex-擊-v2",
+          "parentId": "l12-exam-lex-擊",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿鼓（ㄐㄧˊ）",
+            "a": "擊",
+            "plain": true,
+            "ex": "擊鼓"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-演",
+      "skill": "poly",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "一1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "注音：表演",
+        "answer": "演／ㄧㄢˇ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「表演」的「演」讀作什麼？",
+        "opts": [
+          "ㄧㄢˇ",
+          "ㄎㄨㄣ",
+          "ㄍㄨㄥ",
+          "ㄐㄧˊ"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "ㄧㄢˇ"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-演-v1",
+          "parentId": "l12-exam-lex-演",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "「演化」的「演」讀音是？",
+            "opts": [
+              "ㄧㄢˇ",
+              "ㄎㄨㄣ",
+              "ㄍㄨㄥ",
+              "ㄐㄧˊ"
+            ],
+            "a": 0,
+            "plain": true,
+            "ex": "ㄧㄢˇ"
+          }
+        },
+        {
+          "id": "l12-exam-lex-演-v2",
+          "parentId": "l12-exam-lex-演",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出「表演」的「演」注音。",
+            "a": "ㄧㄢˇ",
+            "plain": true,
+            "ex": "ㄧㄢˇ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-保",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "一第一段"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：保持",
+        "answer": "保／ㄅㄠˇ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿持（ㄅㄠˇ）",
+        "opts": [
+          "保",
+          "堡",
+          "呆",
+          "抱"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "保持"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-保-v1",
+          "parentId": "l12-exam-lex-保",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：我們要＿護自然。",
+            "opts": [
+              "保",
+              "堡",
+              "呆",
+              "抱"
+            ],
+            "a": 0,
+            "ex": "保命"
+          }
+        },
+        {
+          "id": "l12-exam-lex-保-v2",
+          "parentId": "l12-exam-lex-保",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿命（ㄅㄠˇ）",
+            "a": "保",
+            "plain": true,
+            "ex": "保命"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-敵",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "二2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "改錯：敵人",
+        "answer": "敵",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿人（ㄉㄧˊ）",
+        "opts": [
+          "敵",
+          "適",
+          "摘",
+          "滴"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "敵人"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-敵-v1",
+          "parentId": "l12-exam-lex-敵",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：動物有時需要躲避天＿。",
+            "opts": [
+              "敵",
+              "適",
+              "摘",
+              "滴"
+            ],
+            "a": 0,
+            "ex": "天敵"
+          }
+        },
+        {
+          "id": "l12-exam-lex-敵-v2",
+          "parentId": "l12-exam-lex-敵",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：天＿（ㄉㄧˊ）",
+            "a": "敵",
+            "plain": true,
+            "ex": "天敵"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-退",
+      "skill": "poly",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "一7"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "注音：後退",
+        "answer": "退／ㄊㄨㄟˋ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「後退」的「退」讀作什麼？",
+        "opts": [
+          "ㄊㄨㄟˋ",
+          "ㄎㄨㄣ",
+          "ㄍㄨㄥ",
+          "ㄐㄧˊ"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "ㄊㄨㄟˋ"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-退-v1",
+          "parentId": "l12-exam-lex-退",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "「擊退」的「退」讀音是？",
+            "opts": [
+              "ㄊㄨㄟˋ",
+              "ㄎㄨㄣ",
+              "ㄍㄨㄥ",
+              "ㄐㄧˊ"
+            ],
+            "a": 0,
+            "plain": true,
+            "ex": "ㄊㄨㄟˋ"
+          }
+        },
+        {
+          "id": "l12-exam-lex-退-v2",
+          "parentId": "l12-exam-lex-退",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出「後退」的「退」注音。",
+            "a": "ㄊㄨㄟˋ",
+            "plain": true,
+            "ex": "ㄊㄨㄟˋ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-屁",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "四5"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "正字辨識：屁股",
+        "answer": "屁",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿股（ㄆㄧˋ）",
+        "opts": [
+          "屁",
+          "尼",
+          "比",
+          "尾"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "屁股"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-屁-v1",
+          "parentId": "l12-exam-lex-屁",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：跌倒時他的＿股碰到地面。",
+            "opts": [
+              "屁",
+              "尼",
+              "比",
+              "尾"
+            ],
+            "a": 0,
+            "ex": "放屁"
+          }
+        },
+        {
+          "id": "l12-exam-lex-屁-v2",
+          "parentId": "l12-exam-lex-屁",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：放＿（ㄆㄧˋ）",
+            "a": "屁",
+            "plain": true,
+            "ex": "放屁"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-節",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "一1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：節目",
+        "answer": "節／ㄐㄧㄝˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿目（ㄐㄧㄝˊ）",
+        "opts": [
+          "節",
+          "即",
+          "卻",
+          "結"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "節目"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-節-v1",
+          "parentId": "l12-exam-lex-節",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：我們應該＿省用水。",
+            "opts": [
+              "節",
+              "即",
+              "卻",
+              "結"
+            ],
+            "a": 0,
+            "ex": "節日"
+          }
+        },
+        {
+          "id": "l12-exam-lex-節-v2",
+          "parentId": "l12-exam-lex-節",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿日（ㄐㄧㄝˊ）",
+            "a": "節",
+            "plain": true,
+            "ex": "節日"
+          }
+        }
+      ]
     }
   ]
 }
