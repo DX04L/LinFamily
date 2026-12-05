@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205v14';
+  const APP_VER = '20261205v15';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -1260,7 +1260,7 @@
 
     addMasteryBuilders(builders,tier.lv);
     addCurriculumBuilders(builders,tier.lv);
-    return builders.concat(window.MATH_AUDIT_BUILDERS(5,level)).map(b=>({...b,level}));
+    return builders.concat(window.MATH_AUDIT_BUILDERS(5,level)).concat(window.MATH_PATTERN_BUILDERS(5,level)).map(b=>({...b,level}));
   }
 
 
@@ -1385,8 +1385,8 @@
     if(!pool.length)pool=eligible.length?eligible:scoped;
     const different=pool.filter(b=>b.key!==p.lastQKey);if(different.length)pool=different;
     const least=Math.min(...pool.map(b=>m.used[b.key]||0));pool=pool.filter(b=>(m.used[b.key]||0)===least);
-    const weighted=pool.flatMap(b=>Array((p.weakStats[b.skill]?.streakWrong||0)>0?3:1).fill(b));
-    const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;q.topic=chosen.topic;return diversifyQuestion(q,p);
+    const weighted=pool.flatMap(b=>Array(((p.weakStats[b.skill]?.streakWrong||0)>0?3:1)*window.MATH_PATTERN_WEIGHT(5,b.key)).fill(b));
+    const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;q.topic=chosen.topic;const patterns=window.MATH_PATTERN_MATCH(5,chosen.key);q.patternIds=patterns.map(x=>x.patternId);q.bankType=q.parentPatternId?'derived':patterns.length?'pattern-aligned-legacy':'curriculum-or-legacy';return diversifyQuestion(q,p);
   }
 
   // ---------- 畫面：首頁 ----------
