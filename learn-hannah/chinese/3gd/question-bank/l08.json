@@ -58,6 +58,15 @@
       "url": "https://drive.google.com/file/d/1sEuUWzeMxcRRWAmHgemd2sJhvepun-oV/view",
       "status": "read-text",
       "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "SL112": {
+      "school": "臺南勝利國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1nSJvIBKeCx1pTp9OjSnQCb-vD_kbxurt/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
     }
   },
   "items": [
@@ -907,6 +916,494 @@
             ],
             "a": 0,
             "ex": "一個來"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-lex-圍",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "一第二段"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：圍巾",
+        "answer": "圍／ㄨㄟˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿巾（ㄨㄟˊ）",
+        "opts": [
+          "圍",
+          "偉",
+          "違",
+          "衛"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "圍巾"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-lex-圍-v1",
+          "parentId": "l08-exam-lex-圍",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：哥哥把剪髮＿巾圍在我脖子上。",
+            "opts": [
+              "圍",
+              "偉",
+              "違",
+              "衛"
+            ],
+            "a": 0,
+            "ex": "包圍"
+          }
+        },
+        {
+          "id": "l08-exam-lex-圍-v2",
+          "parentId": "l08-exam-lex-圍",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：包＿（ㄨㄟˊ）",
+            "a": "圍",
+            "plain": true,
+            "ex": "包圍"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-lex-巾",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "一第二段"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：圍巾",
+        "answer": "巾／ㄐㄧㄣ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：圍＿（ㄐㄧㄣ）",
+        "opts": [
+          "巾",
+          "中",
+          "市",
+          "布"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "圍巾"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-lex-巾-v1",
+          "parentId": "l08-exam-lex-巾",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：他解開圍＿時，我看著鏡子。",
+            "opts": [
+              "巾",
+              "中",
+              "市",
+              "布"
+            ],
+            "a": 0,
+            "ex": "毛巾"
+          }
+        },
+        {
+          "id": "l08-exam-lex-巾-v2",
+          "parentId": "l08-exam-lex-巾",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：毛＿（ㄐㄧㄣ）",
+            "a": "巾",
+            "plain": true,
+            "ex": "毛巾"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-lex-愉",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "SL112",
+          "locator": "一1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：愉快",
+        "answer": "愉／ㄩˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿快（ㄩˊ）",
+        "opts": [
+          "愉",
+          "偷",
+          "輸",
+          "喻"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "愉快"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-lex-愉-v1",
+          "parentId": "l08-exam-lex-愉",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：我們把不＿快全數剪掉。",
+            "opts": [
+              "愉",
+              "偷",
+              "輸",
+              "喻"
+            ],
+            "a": 0,
+            "ex": "愉快"
+          }
+        },
+        {
+          "id": "l08-exam-lex-愉-v2",
+          "parentId": "l08-exam-lex-愉",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿快（ㄩˊ）",
+            "a": "愉",
+            "plain": true,
+            "ex": "愉快"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-lex-機",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "二1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "改錯：手機",
+        "answer": "機",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：手＿（ㄐㄧ）",
+        "opts": [
+          "機",
+          "幾",
+          "磯",
+          "基"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "手機"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-lex-機-v1",
+          "parentId": "l08-exam-lex-機",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：你還有＿會打球。",
+            "opts": [
+              "機",
+              "幾",
+              "磯",
+              "基"
+            ],
+            "a": 0,
+            "ex": "機會"
+          }
+        },
+        {
+          "id": "l08-exam-lex-機-v2",
+          "parentId": "l08-exam-lex-機",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿會（ㄐㄧ）",
+            "a": "機",
+            "plain": true,
+            "ex": "機會"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-lex-鏡",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "一第二段"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：鏡子",
+        "answer": "鏡／ㄐㄧㄥˋ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿子（ㄐㄧㄥˋ）",
+        "opts": [
+          "鏡",
+          "境",
+          "竟",
+          "鐘"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "鏡子"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-lex-鏡-v1",
+          "parentId": "l08-exam-lex-鏡",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：我看著＿子中的自己。",
+            "opts": [
+              "鏡",
+              "境",
+              "竟",
+              "鐘"
+            ],
+            "a": 0,
+            "ex": "眼鏡"
+          }
+        },
+        {
+          "id": "l08-exam-lex-鏡-v2",
+          "parentId": "l08-exam-lex-鏡",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：眼＿（ㄐㄧㄥˋ）",
+            "a": "鏡",
+            "plain": true,
+            "ex": "眼鏡"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-lex-視",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "二1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "改錯：電視",
+        "answer": "視",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：電＿（ㄕˋ）",
+        "opts": [
+          "視",
+          "示",
+          "祝",
+          "現"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "電視"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-lex-視-v1",
+          "parentId": "l08-exam-lex-視",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：一定是那顆球有近＿眼。",
+            "opts": [
+              "視",
+              "示",
+              "祝",
+              "現"
+            ],
+            "a": 0,
+            "ex": "近視"
+          }
+        },
+        {
+          "id": "l08-exam-lex-視-v2",
+          "parentId": "l08-exam-lex-視",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：近＿（ㄕˋ）",
+            "a": "視",
+            "plain": true,
+            "ex": "近視"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-lex-桶",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "三6"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "桶筒字形辨析：存錢筒",
+        "answer": "桶",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "用來儲存雨水的大容器是水＿。",
+        "opts": [
+          "桶",
+          "筒",
+          "同",
+          "統"
+        ],
+        "a": 0,
+        "ex": "水桶；原卷考查筒與桶的字形差異。"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-lex-桶-v1",
+          "parentId": "l08-exam-lex-桶",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：把不愉快倒進垃圾＿。",
+            "opts": [
+              "桶",
+              "通",
+              "痛",
+              "捅"
+            ],
+            "a": 0,
+            "ex": "水桶"
+          }
+        },
+        {
+          "id": "l08-exam-lex-桶-v2",
+          "parentId": "l08-exam-lex-桶",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：水＿（ㄊㄨㄥˇ）",
+            "a": "桶",
+            "plain": true,
+            "ex": "水桶"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08-exam-lex-數",
+      "skill": "poly",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "三3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "讀音同異：數學",
+        "answer": "數／ㄕㄨˋ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「數學」的「數」讀作什麼？",
+        "opts": [
+          "ㄕㄨˋ",
+          "ㄉㄧㄢˋ",
+          "ㄎㄨㄤ",
+          "ㄉㄠ"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "ㄕㄨˋ"
+      },
+      "derived": [
+        {
+          "id": "l08-exam-lex-數-v1",
+          "parentId": "l08-exam-lex-數",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "「全數」的「數」讀音是？",
+            "opts": [
+              "ㄕㄨˋ",
+              "ㄉㄧㄢˋ",
+              "ㄎㄨㄤ",
+              "ㄉㄠ"
+            ],
+            "a": 0,
+            "plain": true,
+            "ex": "ㄕㄨˋ"
+          }
+        },
+        {
+          "id": "l08-exam-lex-數-v2",
+          "parentId": "l08-exam-lex-數",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出「數學」的「數」注音。",
+            "a": "ㄕㄨˋ",
+            "plain": true,
+            "ex": "ㄕㄨˋ"
           }
         }
       ]
