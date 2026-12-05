@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205v5';
+  const APP_VER = '20261205v6';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u6_v1';
@@ -457,6 +457,7 @@ function areaBank(level){
     const n=starCount(p),pct=Math.min(100,Math.round(p.streak/GOAL*100));
     app.innerHTML=`
       <div class="hero"><p>國小數學 3 上單元卷</p><h2>▦ 六、面積</h2><p>三大星星・三個階段各 50 題・共 150 題</p></div>
+      ${window.MATH_REVIEW?.home(6)||'<div class="card"><button class="btn" id="conceptBtn" style="width:100%">📖 本課重點</button></div>'}
       <div class="card" style="text-align:center">
         <div style="font-size:40px;letter-spacing:8px;color:#e4a522" aria-label="已獲得 ${n} 顆大星星">${stageStars(p)}</div>
         <h3 style="margin:4px 0">${n===3?'🏆 單元全部完成！':'已獲得 '+n+' / 3 顆大星星'}</h3>
@@ -473,7 +474,7 @@ function areaBank(level){
         <div class="progress"><i style="width:${pct}%"></i></div>
         <p class="muted" style="text-align:left;font-size:15px">每關三顆愛心，每顆可救一次；用完再答錯或選擇不用，只有目前這一關的題數歸零。已取得的大星星不會消失。</p>
         ${weak?`<div class="ai-coach" style="margin-bottom:14px"><div class="ai-coach-hd">🤖 適性學習小老師 <span class="weak-badge">重點加強：${esc(weak.skillName)}</span></div><div>${esc(weak.advice)}</div></div>`:''}
-        <div class="row"><button class="btn" id="startBtn" style="flex:1;font-size:20px">${p.cleared?(n===3?'🏆 查看完成紀錄':'⭐ 查看過關紀錄'):p.streak?'▶ 繼續第 '+p.stage+' 關':'▶ 開始第 '+p.stage+' 關'}</button><button class="btn ghost" id="conceptBtn">📖 單元概念</button></div>
+        <div class="row"><button class="btn" id="startBtn" style="flex:1;font-size:20px">${p.cleared?(n===3?'🏆 查看完成紀錄':'⭐ 查看過關紀錄'):p.streak?'▶ 繼續第 '+p.stage+' 關':'▶ 開始第 '+p.stage+' 關'}</button></div>
       </div>
       <div class="row" style="margin-top:16px"><button class="btn ghost" id="resetHomeBtn" ${p.cleared?'disabled':''}>↺ 本關重新歸零</button><span class="spacer"></span><button class="btn ghost" id="setHomeBtn">⚙ 設定</button></div>
     `;
@@ -485,7 +486,7 @@ function areaBank(level){
   }
 
   // ---------- 畫面：單元概念整理 ----------
-  function conceptView(){TTS.stop();head('單元概念｜六、面積',true);app.innerHTML='<div class="hero"><h2>📖 六、面積</h2></div><div class="concept-grid"><div class="concept-item"><h4>1️⃣ 認識平方公分</h4><p>邊長 1 公分的正方形面積是 1 平方公分，記成 1 cm²。數出覆蓋的方格就知道面積。</p><svg width="170" viewBox="0 0 170 100"><rect x="30" y="10" width="60" height="60" fill="#77b9a2" stroke="currentColor"/><text x="60" y="88" text-anchor="middle" fill="currentColor">1 公分</text><text x="96" y="44" fill="currentColor">1 公分</text></svg></div><div class="concept-item"><h4>2️⃣ 切割拼湊</h4><p>兩個半格合成一個整格。剪開再拼起來，只要沒有重疊或丟掉一塊，面積不變。</p></div><div class="concept-item"><h4>3️⃣ 估測面積</h4><p>先數完整格，接近半格的部分兩兩配對。完整格與所有碰到的格也能提供面積的大致範圍。</p></div></div><div class="row" style="justify-content:center;margin-top:18px"><a class="btn" href="#/play">▶ 開始挑戰</a></div>';}
+  function conceptView(){if(window.MATH_REVIEW){TTS.stop();head('本課重點',true);app.innerHTML=window.MATH_REVIEW.page(6);return;}TTS.stop();head('單元概念｜六、面積',true);app.innerHTML='<div class="hero"><h2>📖 六、面積</h2></div><div class="concept-grid"><div class="concept-item"><h4>1️⃣ 認識平方公分</h4><p>邊長 1 公分的正方形面積是 1 平方公分，記成 1 cm²。數出覆蓋的方格就知道面積。</p><svg width="170" viewBox="0 0 170 100"><rect x="30" y="10" width="60" height="60" fill="#77b9a2" stroke="currentColor"/><text x="60" y="88" text-anchor="middle" fill="currentColor">1 公分</text><text x="96" y="44" fill="currentColor">1 公分</text></svg></div><div class="concept-item"><h4>2️⃣ 切割拼湊</h4><p>兩個半格合成一個整格。剪開再拼起來，只要沒有重疊或丟掉一塊，面積不變。</p></div><div class="concept-item"><h4>3️⃣ 估測面積</h4><p>先數完整格，接近半格的部分兩兩配對。完整格與所有碰到的格也能提供面積的大致範圍。</p></div></div><div class="row" style="justify-content:center;margin-top:18px"><a class="btn" href="#/play">▶ 開始挑戰</a></div>';}
   function playView(replacementLevel) {
     TTS.stop();
     const p = getProg();
