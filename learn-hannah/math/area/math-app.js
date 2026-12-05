@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205v1';
+  const APP_VER = '20261205v2';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u6_v1';
@@ -289,7 +289,7 @@ function areaBank(level){
  const num=(q,ans,media,hint,ex)=>({type:'number',q,ans,media,hint1:hint,hint2:ex,ex,diagnose:()=>hint,fieldLabels:['平方公分']});
  const ch=(q,yes,no,media,hint,ex)=>({type:'choice',q,opts:[yes,...no],a:0,media,hint1:hint,hint2:ex,ex,diagnose:()=>hint});
  const mu=(q,yes,no,hint,ex)=>({type:'multi',q,opts:[...yes,...no],correct:yes.map((_,i)=>i),hint1:hint,hint2:ex,ex,diagnose:()=>hint});
- const cmp=(a,b,media)=>{let yes=a>b?'左圖較大':a<b?'右圖較大':'一樣大';return ch('比較兩圖的面積。',yes,['左圖較大','右圖較大','一樣大'].filter(x=>x!==yes),media,'分別數兩圖的塗色格，別只看邊長。',`左圖 ${a}、右圖 ${b} 平方公分。`);};
+ const cmp=(a,b,media)=>{let yes=a>b?'圖一較大':a<b?'圖二較大':'一樣大';return ch('比較兩圖的面積。',yes,['圖一較大','圖二較大','一樣大'].filter(x=>x!==yes),media,'分別數兩圖的塗色格，別只看邊長。',`圖一 ${a}、圖二 ${b} 平方公分。`);};
  const ngrid=(q,rs)=>num(q,count(rs),grid(rs),'一整格算一，兩個半格合成一格。',`塗色部分共 ${count(rs)} 平方公分。`);
  const add=(key,skill,l,build)=>{if(l===level)B.push({key:'curr-'+key,topic:key,skill,level:l,build});};
  add('unit','unit',1,()=>ch('哪一個是 1 平方公分？','邊長 1 公分的正方形面積',['長 1 公分的線段','周長 1 公分的圖形','邊長 2 公分的正方形面積'],grid(['1']),'面積是平面占的大小。','邊長 1 公分的正方形，面積是 1 平方公分。'));
@@ -298,8 +298,8 @@ function areaBank(level){
  add('irregular','count',1,()=>{let w=R(3,6),rs=rect(w,R(2,4));rs[0]='0'+'1'.repeat(w-1);return ngrid('綠色圖形的面積是多少平方公分？',rs);});
  add('meaning','unit',1,()=>ch('要知道紙張占桌面的大小，要量什麼？','面積',['重量','長度','容量'],null,'想想需要多少小格蓋住紙。','面積表示平面圖形占的大小。'));
  add('rows','count',2,()=>{let w=R(3,9),h=R(2,5);return {type:'fill-many',q:'看圖填每排格數、排數和面積。',ans:[w,h,w*h],fieldLabels:['每排格數','排數','平方公分'],media:grid(rect(w,h)),hint1:'先數橫著的一排，再數有幾排。',hint2:`${w} 格有 ${h} 排。`,ex:`${w} × ${h} = ${w*h} 格。`,diagnose:()=> '不要把每排格數和排數相加。'};});
- add('compare','compare',2,()=>{let a=R(3,6),b=R(2,4),c=R(2,6),d=R(2,4);return cmp(a*b,c*d,grid(rect(a,b),'左圖・每格 1 cm²')+grid(rect(c,d),'右圖・每格 1 cm²'));});
- add('equal','compare',2,()=>{let n=R(3,6);return cmp(2*n,2*n,grid(rect(n,2),'左圖・每格 1 cm²')+grid(rect(2,n),'右圖・每格 1 cm²'));});
+ add('compare','compare',2,()=>{let a=R(3,6),b=R(2,4),c=R(2,6),d=R(2,4);return cmp(a*b,c*d,grid(rect(a,b),'圖一・每格 1 cm²')+grid(rect(c,d),'圖二・每格 1 cm²'));});
+ add('equal','compare',2,()=>{let n=R(3,6);return cmp(2*n,2*n,grid(rect(n,2),'圖一・每格 1 cm²')+grid(rect(2,n),'圖二・每格 1 cm²'));});
  add('half','half',2,()=>{let w=R(2,5);return ngrid('兩個半格合成一格。塗色面積是多少？',['1'.repeat(w),'hj'+'0'.repeat(w-2)]);});
  add('tile','operation',2,()=>{let n=R(3,9),ids=Array.from({length:16},(_,i)=>i);return {type:'point-select',q:'點出所有綠色格子的中心，再檢查答案。',points:ids.map(i=>({x:54+i%4*43,y:26+Math.floor(i/4)*43,label:String(i+1)})),paths:ids.map(i=>`<rect x="${34+i%4*43}" y="${6+Math.floor(i/4)*43}" width="40" height="40" rx="3" stroke="var(--sub)" fill="${i<n?'#77b9a2':'none'}"/>`).join(''),correct:ids.slice(0,n),hint1:'只點綠色格。',hint2:`共 ${n} 個綠色方格。`,ex:`面積是 ${n} 平方公分。`,diagnose:()=> '不要點空白格或重複計算。'};});
  add('cut','half',3,()=>{let w=R(2,6),rs=rect(w,R(2,5));rs[0]='hj'+'1'.repeat(w-2);return ngrid('將半格拼成整格，算出綠色面積。',rs);});
@@ -318,6 +318,11 @@ function areaBank(level){
  add('est-compare','estimate',5,()=>{let a=R(5,9),b=R(2,4)*2,c=a+b/2+R(1,3);return ch(`葉片一約占 ${a} 個整格和 ${b} 個半格，葉片二約占 ${c} 個整格。哪片較大？`,'葉片二',['葉片一','一樣大'],null,'先將兩個半格合成一格。',`葉片一約 ${a+b/2}，葉片二約 ${c} 平方公分。`);});
  add('reason','unit',5,()=>mu('哪些量面積的方法正確？（可複選）',['用相同大小的格子鋪滿，不重疊','兩個半格拼成一整格'],['只看圖形最長的邊','重複計算重疊方格'],'數的是覆蓋範圍，不是邊長。','使用相同面積單位、不留空隙、不重疊。'));
  add('design','operation',5,()=>draw(R(13,20)));
+
+ add('unit-value','unit',1,()=>ch('一個邊長 1 公分的小正方形，面積是多少？','1 平方公分',['1 公分','4 平方公分','1 平方公尺'],null,'邊長是長度，面積是小方格占的大小。','一個單位正方形就是 1 平方公分。'));
+ add('separate-halves','half',3,()=>{let w=R(3,5),h=R(2,4),rs=Array(h).fill('0'.repeat(w));rs[0]='h'+'1'.repeat(w-2)+'0';rs[h-1]='0'.repeat(w-1)+'j';return ngrid('半格分散在不同位置，塗色面積合計是多少？',rs);});
+ add('three-count','count',3,()=>{let a=R(2,4),b=R(2,3),c=R(3,5),d=R(2,4),e=R(2,5),z=R(2,3);return {type:'fill-many',q:'看圖，依序填入圖一、圖二、圖三的面積（平方公分）。',ans:[a*b,c*d,e*z],fieldLabels:['圖一','圖二','圖三'],media:grid(rect(a,b),'圖一・每格 1 cm²')+grid(rect(c,d),'圖二・每格 1 cm²')+grid(rect(e,z),'圖三・每格 1 cm²'),hint1:'每張圖分開點數，不要加在一起。',hint2:'每排格數乘排數可以快速點數。',ex:'三圖面積依序為 '+[a*b,c*d,e*z].join('、')+' 平方公分。',diagnose:()=> '依照圖一到圖三的順序，各別數格。'};});
+ add('largest','compare',5,()=>{let n=R(3,5),a=n*2,b=(n+1)*2,c=n*2-1;const rs=rect(n,2);rs[1]='1'.repeat(n-1)+'0';return ch('三個圖形哪一個面積最大？','圖二',['圖一','圖三'],grid(rect(n,2),'圖一・每格 1 cm²')+grid(rect(n+1,2),'圖二・每格 1 cm²')+grid(rs,'圖三・每格 1 cm²'),'先各別數出三個面積，再找最大的。','圖一 '+a+'、圖二 '+b+'、圖三 '+c+' 平方公分，圖二最大。');});
  return B;
 }
   const collectBuilders=areaBank;
