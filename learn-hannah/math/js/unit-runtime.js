@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   const app = $('#app');
   const UNIT=window.MATH_LESSON;
-  const APP_VER='20261205v2';
+  const APP_VER = '20261205v3';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY='linfamily_learn_math_3a_u'+UNIT.id+'_v1';
@@ -283,7 +283,7 @@
   }
 
   // ---------- SVG 幾何繪圖引擎 ----------
-const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,l));
+const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,l)).concat(window.MATH_PATTERN_BUILDERS(UNIT.id,l));
   
   function diversifyQuestion(q,p){
     const history=p.presentationHistory||(p.presentationHistory={});
@@ -404,8 +404,8 @@ const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,
     if(!pool.length)pool=eligible.length?eligible:scoped;
     const different=pool.filter(b=>b.key!==p.lastQKey);if(different.length)pool=different;
     const least=Math.min(...pool.map(b=>m.used[b.key]||0));pool=pool.filter(b=>(m.used[b.key]||0)===least);
-    const weighted=pool.flatMap(b=>Array((p.weakStats[b.skill]?.streakWrong||0)>0?3:1).fill(b));
-    const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;q.topic=chosen.topic;return diversifyQuestion(q,p);
+    const weighted=pool.flatMap(b=>Array(((p.weakStats[b.skill]?.streakWrong||0)>0?3:1)*window.MATH_PATTERN_WEIGHT(UNIT.id,b.key)).fill(b));
+    const chosen=pick(weighted),q=chosen.build();q.key=chosen.key;q.skill=chosen.skill;q.level=chosen.level;q.topic=chosen.topic;const patterns=window.MATH_PATTERN_MATCH(UNIT.id,chosen.key);q.patternIds=patterns.map(x=>x.patternId);q.bankType=q.parentPatternId?'derived':patterns.length?'pattern-aligned-legacy':'curriculum-or-legacy';return diversifyQuestion(q,p);
   }
 
   // ---------- 畫面：首頁 ----------
