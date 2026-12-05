@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205v15';
+  const APP_VER = '20261205v16';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -1397,6 +1397,7 @@
     const n=starCount(p),pct=Math.min(100,Math.round(p.streak/GOAL*100));
     app.innerHTML=`
       <div class="hero"><p>國小數學 3 上單元卷</p><h2>📐 五、角</h2><p>三大星星・三個階段各 50 題・共 150 題</p></div>
+      ${window.MATH_REVIEW?.home(5)||'<div class="card"><button class="btn" id="conceptBtn" style="width:100%">📖 本課重點</button></div>'}
       <div class="card" style="text-align:center">
         <div style="font-size:40px;letter-spacing:8px;color:#e4a522" aria-label="已獲得 ${n} 顆大星星">${stageStars(p)}</div>
         <h3 style="margin:4px 0">${n===3?'🏆 單元全部完成！':'已獲得 '+n+' / 3 顆大星星'}</h3>
@@ -1413,7 +1414,7 @@
         <div class="progress"><i style="width:${pct}%"></i></div>
         <p class="muted" style="text-align:left;font-size:15px">每關三顆愛心，每顆可救一次；用完再答錯或選擇不用，只有目前這一關的題數歸零。已取得的大星星不會消失。</p>
         ${weak?`<div class="ai-coach" style="margin-bottom:14px"><div class="ai-coach-hd">🤖 AI 學習診斷小老師 <span class="weak-badge">重點加強：${esc(weak.skillName)}</span></div><div>${esc(weak.advice)}</div></div>`:''}
-        <div class="row"><button class="btn" id="startBtn" style="flex:1;font-size:20px">${p.cleared?(n===3?'🏆 查看完成紀錄':'⭐ 查看過關紀錄'):p.streak?'▶ 繼續第 '+p.stage+' 關':'▶ 開始第 '+p.stage+' 關'}</button><button class="btn ghost" id="conceptBtn">📖 單元概念</button></div>
+        <div class="row"><button class="btn" id="startBtn" style="flex:1;font-size:20px">${p.cleared?(n===3?'🏆 查看完成紀錄':'⭐ 查看過關紀錄'):p.streak?'▶ 繼續第 '+p.stage+' 關':'▶ 開始第 '+p.stage+' 關'}</button></div>
       </div>
       <div class="row" style="margin-top:16px"><button class="btn ghost" id="resetHomeBtn" ${p.cleared?'disabled':''}>↺ 本關重新歸零</button><span class="spacer"></span><button class="btn ghost" id="setHomeBtn">⚙ 設定</button></div>
     `;
@@ -1425,7 +1426,7 @@
   }
 
   // ---------- 畫面：單元概念整理 ----------
-  function conceptView() {
+  function conceptView(){if(window.MATH_REVIEW){TTS.stop();head('本課重點',true);app.innerHTML=window.MATH_REVIEW.page(5);return;}
     TTS.stop();
     head('單元概念｜五、角', true);
     app.innerHTML = `
