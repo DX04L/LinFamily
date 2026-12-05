@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205v3';
+  const APP_VER = '20261205v4';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u6_v1';
@@ -325,7 +325,7 @@ function areaBank(level){
  add('largest','compare',5,()=>{let n=R(3,5),a=n*2,b=(n+1)*2,c=n*2-1;const rs=rect(n,2);rs[1]='1'.repeat(n-1)+'0';return ch('三個圖形哪一個面積最大？','圖二',['圖一','圖三'],grid(rect(n,2),'圖一・每格 1 cm²')+grid(rect(n+1,2),'圖二・每格 1 cm²')+grid(rs,'圖三・每格 1 cm²'),'先各別數出三個面積，再找最大的。','圖一 '+a+'、圖二 '+b+'、圖三 '+c+' 平方公分，圖二最大。');});
  return B;
 }
-  const collectBuilders=areaBank;
+  const collectBuilders=l=>areaBank(l).concat(window.MATH_AUDIT_BUILDERS(6,l));
   function diversifyQuestion(q,p){
     const history=p.presentationHistory||(p.presentationHistory={});
     const prev=history[q.key]||{};
