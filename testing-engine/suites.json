@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "repo": "DX04L/LinFamily",
+  "suites": [
+    {
+      "id": "share-url",
+      "path": "tests/navigation/share-url.test.cjs",
+      "kind": "node-test",
+      "profile": "unit",
+      "level": "L2",
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "viewport",
+      "path": "tests/ui/viewport.test.cjs",
+      "kind": "script",
+      "profile": "unit",
+      "level": "L2",
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "math-pattern-bank",
+      "path": "learn-hannah/math/question-bank/test-pattern-bank.cjs",
+      "kind": "script",
+      "profile": "unit",
+      "level": "L2",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "pinky-responsive",
+      "path": "tests/pinky-jump-layout.test.cjs",
+      "kind": "script",
+      "profile": "browser",
+      "level": "L3",
+      "timeoutSeconds": 180
+    }
+  ]
+}
