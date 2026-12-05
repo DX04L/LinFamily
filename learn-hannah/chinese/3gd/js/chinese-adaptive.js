@@ -5,7 +5,7 @@
   const clean=s=>String(s??'').replace(/\{\d\}/g,'');
   const uniq=a=>[...new Set(a)];
   const mix=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-  const newStage=()=>({n:0,hearts:3,earned:false,current:null,pending:null,seen:{},recent:[],bias:null,examSeen:{},familyRecent:[]});
+  const newStage=()=>({n:0,hearts:3,earned:false,current:null,pending:null,seen:{},recent:[],bias:null,examSeen:{},familySeen:{},familyRecent:[]});
   const initial=()=>({version:1,stages:{1:newStage(),2:newStage(),3:newStage()},stats:{},presentations:{},drafts:{},writing:{},reports:[],aiDaily:{date:'',n:0},coach:''});
   const choice=(id,skill,level,q,a,opts,extra={})=>({id,skill,level,t:'choice',q,opts:uniq([a,...opts.filter(x=>x!==a)]).slice(0,4),a:0,...extra});
   function pool(L){
@@ -86,7 +86,7 @@
       const a=stats[q.id]||{n:0,ok:0,wrong:0}, count=s.seen[q.skill]||0;
       const weak=a.n?(a.wrong||0)/a.n:0;
       const bias=s.bias?.remaining>0&&s.bias.skill===q.skill?3.5:0;
-      const exam=q.familyId?(s.examSeen?.[q.id]?0.4:(s.examSeen?.[q.familyId]?4.0:6.0)):0;
+      const exam=q.familyId?(s.examSeen?.[q.id]?0.4:(s.familySeen?.[q.familyId]?4.0:6.0)):0;
       return exam+(a.n===0?2.5:0)+weak*3+((a.wrong||0)>0?0.2:0)+(q.level===target?2.2:0)-Math.min(7,count-min)*1.8+bias+r()*.65;
     };
     return p.map(q=>({q,score:score(q)})).sort((a,b)=>b.score-a.score)[0]?.q||null;
@@ -111,7 +111,7 @@
     const s=state.stages[lv];if(!s.current||s.current.id!==q.id||s.pending||s.earned)return false;
     const a=state.stats[q.id]||(state.stats[q.id]={n:0,ok:0,wrong:0});a.n++;if(ok)a.ok++;else a.wrong++;
     s.seen[q.skill]=(s.seen[q.skill]||0)+1;s.recent=[...s.recent,q.id].slice(-5);
-    if(q.familyId){s.examSeen ||= {};s.examSeen[q.id]=(s.examSeen[q.id]||0)+1;if(q.id!==q.familyId)s.examSeen[q.familyId]=(s.examSeen[q.familyId]||0)+1;s.familyRecent=[...(s.familyRecent||[]),q.familyId].slice(-2);}
+    if(q.familyId){s.examSeen ||= {};s.examSeen[q.id]=(s.examSeen[q.id]||0)+1;s.familySeen ||= {};s.familySeen[q.familyId]=(s.familySeen[q.familyId]||0)+1;s.familyRecent=[...(s.familyRecent||[]),q.familyId].slice(-2);}
     else s.familyRecent=[...(s.familyRecent||[]),null].slice(-2);
     s.current=null;s.reportStreak=0;
     const floor=lv===3?2:1;
