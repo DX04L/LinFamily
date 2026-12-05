@@ -1688,6 +1688,18 @@ function showTouchLock() {
   clearTimeout(touchLockTimer);
   touchLockTimer = setTimeout(() => { touchLock.hidden = true; }, 2000);
 }
+let idleTouchTap=null;
+gameWrapper.addEventListener('pointermove',event=>{
+  if(idleTouchTap?.id===event.pointerId && Math.hypot(event.clientX-idleTouchTap.x,event.clientY-idleTouchTap.y)>12)idleTouchTap=null;
+});
+gameWrapper.addEventListener('pointercancel',event=>{if(idleTouchTap?.id===event.pointerId)idleTouchTap=null;});
+gameWrapper.addEventListener('pointerup',event=>{
+  const tap=idleTouchTap;
+  if(tap?.id!==event.pointerId)return;
+  idleTouchTap=null;
+  if(gameState!==tap.state || document.querySelector('dialog[open]') || !document.getElementById('record-panel').classList.contains('hidden'))return;
+  if(Math.hypot(event.clientX-tap.x,event.clientY-tap.y)<=12 && performance.now()-tap.at<500)startGame();
+});
 gameWrapper.addEventListener('pointerdown', event => {
   if (event.isPrimary === false || event.button !== 0) return;
   // The entire game canvas responds; HUD actions and dialogs are excluded.
@@ -1702,6 +1714,10 @@ gameWrapper.addEventListener('pointerdown', event => {
   if (gameState === 'START' || gameState === 'GAMEOVER') {
     const recordOpen = !document.getElementById('record-panel').classList.contains('hidden');
     if (recordOpen || (gameState === 'GAMEOVER' && performance.now() - gameOverAt < 700)) return;
+    if(event.pointerType==='touch'){
+      idleTouchTap={id:event.pointerId,x:event.clientX,y:event.clientY,at:performance.now(),state:gameState};
+      return;
+    }
     event.preventDefault();
     startGame();
     return;

@@ -21,12 +21,33 @@ const assert = require('node:assert/strict');
    assert(m.x>=0&&m.x+m.width<=width+1&&m.y>=0&&m.y+m.height<=height+1,label+' primary inside viewport');
    assert(await page.locator('[data-pinky-share]:visible').count()===1,label+' single share');
    await share.click();assert(await page.evaluate(()=>pinkyUI.current())===name,label+' share does not start game');
-   if(name==='start'){
-    const motion=page.locator('#pinky-start-motion');assert(await motion.isVisible(),label+' status visible');
-    const mb=await motion.boundingBox();assert(mb&&mb.y+mb.height<=m.y+1,label+' status above play');
+   if(name!=='record'){
+    const motion=panel.locator('.pinky-mode-status'),toggle=panel.locator('.pinky-mode-toggle');
+    assert(await motion.isVisible()&&await toggle.isVisible(),label+' status/toggle visible');
+    const mb=await motion.boundingBox(),tb=await toggle.boundingBox();assert(mb&&tb&&tb.y+tb.height<=mb.y+1&&mb.y+mb.height<=m.y+1,label+' toggle/status above play');
+    await panel.locator('[data-local-mode="touch"]').click();
+    assert(await panel.locator('[data-local-mode="touch"]').getAttribute('aria-pressed')==='true',label+' touch selected');
+    assert(await page.evaluate(()=>localStorage.getItem('pinky-control-mode'))==='touch',label+' preference stored');
+    assert(await page.evaluate(()=>pinkyUI.current())===name,label+' mode switch does not start game');
+    assert(await panel.locator('[data-local-mode="touch"]').evaluate(el=>getComputedStyle(el).boxShadow)==='none',label+' no block shadow');
    }
   }
   await page.evaluate(()=>pinkyUI.screen(null));assert(await page.locator('[data-pinky-share]:visible').count()===0,label+' share hidden during run');
+  // Synthetic touch events test the actual gesture state machine; browser/physical gestures still need real-device testing.
+  const pull=async(screen)=>{
+   await page.evaluate(screen=>{pinkyUI.screen(screen);const el=document.getElementById('game-canvas');
+    const send=(type,y)=>{const t=new Touch({identifier:7,target:el,clientX:80,clientY:y});el.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,touches:type==='touchend'?[]:[t],changedTouches:[t]}));};
+    send('touchstart',60);send('touchmove',160);
+   },screen);
+   return page.locator('#pinky-refresh-indicator').evaluate(el=>Number(el.style.opacity));
+  };
+  assert(await pull(null)===0,label+' playing blocks pull');
+  assert(await pull('record')===0,label+' record blocks pull');
+  assert(await pull('start')>0,label+' idle start pull allowed');
+  await page.evaluate(()=>document.getElementById('game-canvas').dispatchEvent(new TouchEvent('touchcancel',{bubbles:true})));
+  assert(await pull('gameover')>0,label+' idle gameover pull allowed');
+  await page.evaluate(()=>document.getElementById('game-canvas').dispatchEvent(new TouchEvent('touchcancel',{bubbles:true})));
+  assert(await page.locator('html').evaluate(el=>getComputedStyle(el).overscrollBehaviorY)==='none',label+' native overscroll blocked');
   console.log('PASS '+label);await context.close();
  }
  }finally{await browser.close()}

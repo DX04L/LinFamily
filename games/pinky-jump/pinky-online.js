@@ -501,14 +501,10 @@
   }
   function selectSettingsPane(pane) {
     showSettingsPane(pane);
-    if (pane==='motion') {
-      startAutoProbe=false;
-      if (!motionEnabled && !motionChecking) enableSensor();
-    } else {
-      startAutoProbe=false;
-      motionRequest++;
-      setMotionEnabled(false);
-    }
+    if(localRunActive)return; // settings can be viewed and sensitivity adjusted, not switch the run mode
+    if (pane==='motion') chooseLocalMode('motion');
+    else if(pane==='general')chooseLocalMode('touch');
+    else {startAutoProbe=false;motionRequest++;setMotionEnabled(false);}
   }
   let phoneViewMode='motion', phoneCommandBusy=false, phoneBusySince=0, pairedRunScore=0;
   // The phone may change character before a run and after game over (not while playing, paused or entering a name).
@@ -698,6 +694,15 @@
   };
   let motionEnabled=false,motionChecking=false,motionRequest=0;
   let motionProbeTimer,lastMotionAt=0,startAutoProbe=false;
+  const MODE_KEY='pinky-control-mode';
+  const mobileControls=navigator.maxTouchPoints>0 && matchMedia('(pointer: coarse)').matches;
+  let localMode=mobileControls?'motion':'touch';
+  try { const saved=localStorage.getItem(MODE_KEY); if(saved==='motion'||saved==='touch')localMode=saved; } catch(_){}
+  let localRunActive=false;
+  function saveLocalMode(mode) {
+    localMode=mode;
+    try { localStorage.setItem(MODE_KEY,mode); } catch(_){}
+  }
   let baseline=null,samples=0,previousImpulse=0;
   let motionPeak=0,motionTimer;
   // Lift measurement (11/24): jump height follows the speed gained by the lift (Δv = Σ upward accel × dt),
@@ -714,14 +719,31 @@
   }
   function updateStartMotion(state) {
     if(pairedRoom)return;
-    const row=$('pinky-start-motion');
-    if(!row)return;
-    row.dataset.state=state;
-    const labels={off:'體感未啟用',checking:'正在檢查體感…',ready:'體感已就緒・抬起手機讓 Pinky 跳躍',unavailable:'體感未就緒'};
-    setText('pinky-start-motion-status',labels[state]||labels.off);
-    const link=$('pinky-start-motion-settings');
-    link.hidden=state==='ready';
-    setText('pinky-start-control-hint',state==='ready'?'抬起裝置跳躍｜◀ ▶ 換角色':'👆 點畫面跳躍（電腦：空白鍵）｜◀ ▶ 換角色');
+    const actual=motionEnabled?'motion':'touch';
+    const selected=state==='checking' && localMode==='motion'?'motion':actual;
+    const labels={off:'點畫面或空白鍵跳躍',checking:'正在檢查體感…',ready:'✓ 體感已就緒・抬起手機跳躍',unavailable:'體感未就緒・可使用一般控制'};
+    for(const prefix of ['start','over']){
+      const row=$('pinky-'+prefix+'-motion');
+      if(!row)continue;
+      row.dataset.state=state;
+      setText('pinky-'+prefix+'-motion-status',labels[state]||labels.off);
+      $('pinky-'+prefix+'-motion-settings').hidden=state!=='unavailable';
+      $('pinky-'+prefix+'-mode').querySelectorAll('[data-local-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.localMode===selected)));
+    }
+  }
+  function chooseLocalMode(mode, requestAccess=false) {
+    if(pairedRoom || localRunActive)return;
+    startAutoProbe=false;
+    saveLocalMode(mode);
+    if(mode==='touch'){
+      motionRequest++;setMotionEnabled(false);
+      showSettingsPane('general');
+      return;
+    }
+    showSettingsPane('motion');
+    if(motionEnabled){updateStartMotion('ready');return;}
+    if(requestAccess)retryMotion();
+    else if(!motionChecking)enableSensor();
   }
   function clearMotionWarning() {
     for (const id of ['controller-motion-status','pinky-motion-status']) $(id)?.classList.remove('pinky-motion-warn');
@@ -799,6 +821,8 @@
   }
   function retryMotion() {
     // The call must start synchronously in a trusted click, before any await.
+    if(!pairedRoom && localRunActive)return;
+    if(!pairedRoom)saveLocalMode('motion');
     enableSensor(requestMotionPermission());
   }
   function monitorMotion() {
@@ -927,12 +951,15 @@
     window.pinkyArcade={
       onStart(){
         // Do not switch an already-started manual run to motion when a passive check finishes late.
-        if(startAutoProbe && !motionEnabled){motionRequest++;setMotionEnabled(false);}
+        if(!motionEnabled){motionRequest++;setMotionEnabled(false);}
         startAutoProbe=false;
+        localRunActive=true;
         hideRecord();pendingScore=0;scoreSubmitting=false;
         hostSetPhase('playing',0);
       },
       onGameOver(score,motion,cheat){
+        localRunActive=false;
+        if(!pairedRoom)updateStartMotion(motionEnabled?'ready':localMode==='motion'?'unavailable':'off');
         pendingMotion=motion===true;
         const qualified=cheat!==true&&newRecord(score);
         hostSetPhase(qualified?'record':'gameover',score);
@@ -1012,13 +1039,15 @@
       hostSetPhase('submitted',final);
     });
     const settings=$('pinky-pair-dialog');
-    $('pinky-start-motion-settings')?.addEventListener('click',()=>{
+    document.querySelectorAll('[data-local-mode]').forEach(button=>button.addEventListener('click',()=>chooseLocalMode(button.dataset.localMode,true)));
+    document.querySelectorAll('[data-motion-settings]').forEach(button=>button.addEventListener('click',()=>{
+      if(localRunActive)return;
       startAutoProbe=false;
       openGameDialog(settings);
       showSettingsPane('motion');
       syncOverlayViewport();
       retryMotion();
-    });
+    }));
     $('pinky-pair-btn').addEventListener('click',()=>{
       openGameDialog(settings);
       syncOverlayViewport();
@@ -1157,8 +1186,9 @@
     document.addEventListener('pinky-language-change',refreshScores);
     // No permission prompt on load. Only mobile/touch devices are passively checked;
     // desktops retain keyboard controls, and room links keep their pairing flow.
-    if(!roomPattern.test(urlRoom) && navigator.maxTouchPoints>0 && matchMedia('(pointer: coarse)').matches){
+    if(!roomPattern.test(urlRoom) && localMode==='motion'){
       startAutoProbe=true;
+      showSettingsPane('motion');
       enableSensor();
     } else updateStartMotion('off');
     initSharedScores();

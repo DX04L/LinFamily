@@ -25,6 +25,11 @@
 - 權限檢查改為實際感應資料與校準狀態，開始畫面顯示 Motion 就緒與設定入口；Share 固定非遊玩面板角落。跳躍力度、物理及計分未修改。
 - [程式 commit](https://github.com/DX04L/LinFamily/commit/d6e1ace9154b2e687e63add7e10d050b1b5b86cc)、[四尺寸 Playwright 測試](https://github.com/DX04L/LinFamily/actions/runs/47474565730) 已通過；正式部署與手機真機感應仍待驗收。
 
+## 2026-12-05｜開始／死亡控制模式與下拉重整
+- 共用 Motion Jump／Touch 雙選切換，狀態同步；手機初次偏好 Motion，桌面 Touch，記住玩家選擇；感應未就緒保留 Touch，開始後不切換模式。保留 Share、選角、HUD、原跳躍物理及排行榜；按鈕無塊狀陰影。
+- 原生下拉刷新仍封鎖，沿用 LF Math 手勢策略，僅開始／死亡可下拉重整本頁；遊玩、暫停、對話框、排行榜登記、配對時封鎖。手機背景輕點才開始，拖曳不開始。
+- 四種尺寸與控制／手勢回歸測試已加入，實機 Chrome／Brave、PWA 待驗收。
+
 ## Core AI task metadata
 此區是本專案目前待辦的機器可讀摘要，與上方最新交接同次更新；完成須有驗收證據。Core AI 快取只讀此來源。
 
@@ -37,8 +42,8 @@
     "title": "Motion Jump 與 Share 實機驗收",
     "status": "awaiting_user",
     "priority": "unspecified",
-    "next_action": "確認正式站新版開始畫面、Chrome/Brave 體感權限與實際跳躍、手機配對電腦，以及直向橫向 Share 位置。",
-    "evidence": "main 已提交 UI 與感應權限修改；GitHub Actions 四種尺寸通過，真機感應與正式部署仍待驗證。"
+    "next_action": "確認開始與死亡畫面的模式切換、重新開啟保留偏好、Chrome/Brave 體感與配對、直橫 Share、下拉重整及遊玩／暫停禁止重整。",
+    "evidence": "既有四尺寸 UI 測試通過；新版模式與手勢測試已加入，正式部署與真機仍待驗收。"
   },
   {
     "id": "PINKY-20261205-02",
