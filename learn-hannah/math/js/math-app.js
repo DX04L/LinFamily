@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205v13';
+  const APP_VER = '20261205v14';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -167,8 +167,8 @@
   function stageInfo(p){return STAGES[p.stage-1]||STAGES[0];}
   function stageLevel(p){const st=stageInfo(p);return st.steps.reduce((lv,[at,v])=>p.diffScore>=at?v:lv,st.min);}
   function requiredStage(p){
-    if(p.stage===3)return ADVANCED_KEYS;
-    return REQUIRED_TOPICS.slice(p.stage===1?0:15,p.stage===1?15:30).map(t=>'curr-'+t);
+    const st=stageInfo(p),extra=[1,2,3,4,5].filter(l=>l>=st.min&&l<=st.max).flatMap(l=>window.MATH_AUDIT_BUILDERS(5,l)).map(b=>b.key);
+    return (p.stage===3?ADVANCED_KEYS:REQUIRED_TOPICS.slice(p.stage===1?0:15,p.stage===1?15:30).map(t=>'curr-'+t)).concat(extra);
   }
   function stageHas(p,key){return !!p.mastery.stageKeys[key]||(p.stage!==3&&key.startsWith('curr-')&&!!p.mastery.topics[key.slice(5)]);}
   function coverage(p){return requiredStage(p).filter(k=>stageHas(p,k)).length;}
@@ -1260,7 +1260,7 @@
 
     addMasteryBuilders(builders,tier.lv);
     addCurriculumBuilders(builders,tier.lv);
-    return builders.map(b=>({...b,level}));
+    return builders.concat(window.MATH_AUDIT_BUILDERS(5,level)).map(b=>({...b,level}));
   }
 
 
