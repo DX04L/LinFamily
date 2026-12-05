@@ -52,6 +52,15 @@
       ];
       high.forEach(([skill,q,a,opts],i)=>out.push(choice('l08-reason-'+i,skill,3,q,a,opts,{ex:a})));
     }
+    // Preserve all legacy IDs; evidence-based samples are appended under stable IDs.
+    for(const q of out)q.bankKind='legacy';
+    for(const pattern of L.patternBank?.patterns||[]){
+      const f=pattern.frequency||{}, priority=f.denominator>0?Math.min(2.5,2.5*f.observedPapers/f.denominator):0;
+      for(const sample of pattern.samples||[]){
+        if(!['representative','derived'].includes(sample.kind)||sample.parentPatternId!==pattern.patternId)continue;
+        out.push({...sample,id:'pattern-'+sample.sampleId,skill:pattern.skill,bankKind:sample.kind,patternPriority:priority});
+      }
+    }
     return out.filter(q=>q.t!=='choice'||(q.opts.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length));
   }
   function eligible(all,lv){return all.filter(q=>lv===1?q.level===1:lv===2?q.level<=2:q.level>=2||!all.some(x=>x.skill===q.skill&&x.level>=2));}
@@ -62,6 +71,10 @@
     let p=candidates.filter(q=>!s.recent.includes(q.id));
     if(!p.length)p=candidates;
     if(unseen.length&&p.some(q=>unseen.includes(q.skill)))p=p.filter(q=>unseen.includes(q.skill));
+    // Once broad skill coverage is satisfied, sample every eligible evidenced family.
+    // Missing field in existing saved sessions is treated as an empty map, never resetting progress.
+    else if(!unseen.length&&p.some(q=>q.parentPatternId&&!s.patternSeen?.[q.parentPatternId]))
+      p=p.filter(q=>q.parentPatternId&&!s.patternSeen?.[q.parentPatternId]);
     let min=Math.min(...skills.map(k=>s.seen[k]||0));
     const floor=lv===3?2:1, base=Math.max(floor,Math.min(lv,s.inner||lv));
     const target=Math.max(floor,Math.min(lv,base+(s.bias?.remaining>0?(s.bias.direction==='ease'?-1:s.bias.direction==='challenge'?1:0):0)));
@@ -69,7 +82,8 @@
       const a=stats[q.id]||{n:0,ok:0,wrong:0}, count=s.seen[q.skill]||0;
       const weak=a.n?(a.wrong||0)/a.n:0;
       const bias=s.bias?.remaining>0&&s.bias.skill===q.skill?3.5:0;
-      return (a.n===0?2.5:0)+weak*3+((a.wrong||0)>0?0.2:0)+(q.level===target?2.2:0)-Math.min(7,count-min)*1.8+bias+r()*.65;
+      const evidencePriority=(q.patternPriority||0)*(a.n===0?1:0.35);
+      return (a.n===0?2.5:0)+weak*3+((a.wrong||0)>0?0.2:0)+(q.level===target?2.2:0)-Math.min(7,count-min)*1.8+bias+evidencePriority+r()*.65;
     };
     return p.map(q=>({q,score:score(q)})).sort((a,b)=>b.score-a.score)[0]?.q||null;
   }
@@ -92,7 +106,8 @@
   function answer(state,lv,q,ok){
     const s=state.stages[lv];if(!s.current||s.current.id!==q.id||s.pending||s.earned)return false;
     const a=state.stats[q.id]||(state.stats[q.id]={n:0,ok:0,wrong:0});a.n++;if(ok)a.ok++;else a.wrong++;
-    s.seen[q.skill]=(s.seen[q.skill]||0)+1;s.recent=[...s.recent,q.id].slice(-5);
+    s.seen[q.skill]=(s.seen[q.skill]||0)+1;
+    if(q.parentPatternId){s.patternSeen=s.patternSeen||{};s.patternSeen[q.parentPatternId]=(s.patternSeen[q.parentPatternId]||0)+1;}s.recent=[...s.recent,q.id].slice(-5);
     s.current=null;s.reportStreak=0;
     const floor=lv===3?2:1;
     s.inner=s.inner||lv;
@@ -159,7 +174,7 @@
       if(state.reports.length){const btn=document.createElement('button');btn.className='btn ghost';btn.textContent='匯出題目回報 ('+state.reports.length+')';btn.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state.reports,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=L.id+'-question-reports.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};app.append(btn);}
     }
     function report(q,lv){
-      let record={version:'20261205b',lesson:L.id,stage:lv,question:{...q},time:new Date().toISOString()};
+      let record={version:'20261205e',lesson:L.id,stage:lv,question:{...q},time:new Date().toISOString()};
       state.reports.push(record);save();toast('題目回報已儲存在本機。');
     }
     function challenge(lv){

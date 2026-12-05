@@ -2014,4 +2014,421 @@
    }
   ]
  }
+,
+  "patternBank": {
+    "version": "1.3",
+    "status": "candidate-research-incomplete",
+    "scope": "三份新讀、可比較的112–113南一三上期末卷；另兩份108–109跨版及前輪四份不混入此分母；僅已明確定位之考點，未全卷逐小題計次",
+    "sources": {
+      "SL112": {
+        "title": "臺南勝利國小112上期末",
+        "url": "https://drive.google.com/file/d/1nSJvIBKeCx1pTp9OjSnQCb-vD_kbxurt/view"
+      },
+      "AH112": {
+        "title": "新北安和國小112上期末",
+        "url": "https://drive.google.com/file/d/1SqJqjr6kg8ovXj33XWZqWsFxK0R-3urZ/view"
+      },
+      "TZ113": {
+        "title": "新北桃子腳國小113上期末",
+        "url": "https://drive.google.com/file/d/1IY1tdDXfdm6V7mJQhLs4fI64l03f4aZn/view"
+      }
+    },
+    "patterns": [
+      {
+        "patternId": "l08-context-char",
+        "skill": "chars",
+        "purpose": "在句子語境辨別國字",
+        "typicalQuestion": "在句子語境辨別國字",
+        "solutionStructure": "利用詞義、聲音和部件確認正確字形",
+        "commonError": "只依聲音猜字",
+        "frequency": {
+          "observedPapers": 3,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "一1–4",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "AH112",
+            "locator": "一1–2",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "一1–22",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l08-context-char-base",
+            "kind": "representative",
+            "parentPatternId": "l08-context-char",
+            "sourceId": "SL112",
+            "sourceLocator": "一1–4",
+            "t": "choice",
+            "q": "他把球投進籃＿。",
+            "opts": [
+              "框",
+              "匡",
+              "筐",
+              "眶"
+            ],
+            "a": 0,
+            "ex": "框",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l08-context-char-derived",
+            "kind": "derived",
+            "parentPatternId": "l08-context-char",
+            "sourceId": "SL112",
+            "sourceLocator": "一1–4",
+            "t": "typed",
+            "q": "請填入正確國字：比賽時不小心失＿（ㄨˋ）。",
+            "a": "誤",
+            "ex": "誤",
+            "plain": true,
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l08-context-fix",
+        "skill": "doctor",
+        "purpose": "找出短文或句子的錯別字",
+        "typicalQuestion": "找出短文或句子的錯別字",
+        "solutionStructure": "讀完整句，定位形近或同音的錯字並替換",
+        "commonError": "只看單字、不看搭配",
+        "frequency": {
+          "observedPapers": 3,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "二1–2",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "AH112",
+            "locator": "二1–3",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "二",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l08-context-fix-base",
+            "kind": "representative",
+            "parentPatternId": "l08-context-fix",
+            "sourceId": "SL112",
+            "sourceLocator": "二1–2",
+            "t": "choice",
+            "q": "哪個詞有錯字？",
+            "opts": [
+              "近試眼",
+              "理髮店",
+              "圍巾",
+              "剪刀"
+            ],
+            "a": 0,
+            "ex": "近試眼",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l08-context-fix-derived",
+            "kind": "derived",
+            "parentPatternId": "l08-context-fix",
+            "sourceId": "SL112",
+            "sourceLocator": "二1–2",
+            "t": "typed",
+            "q": "改正「垃圾統」：請輸入完整詞語。",
+            "a": "垃圾桶",
+            "ex": "垃圾桶",
+            "plain": true,
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l08-word-use",
+        "skill": "ci",
+        "purpose": "依語境判斷詞語使用",
+        "typicalQuestion": "依語境判斷詞語使用",
+        "solutionStructure": "檢查詞義與動作或描述對象是否相容",
+        "commonError": "把形容心情的詞套在物品上",
+        "frequency": {
+          "observedPapers": 2,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "四7",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "三6",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l08-word-use-base",
+            "kind": "representative",
+            "parentPatternId": "l08-word-use",
+            "sourceId": "SL112",
+            "sourceLocator": "四7",
+            "t": "choice",
+            "q": "哪句的「愉快」用得正確？",
+            "opts": [
+              "和朋友聊天讓我心情愉快。",
+              "這把剪刀很愉快。",
+              "我把愉快放進書包。"
+            ],
+            "a": 0,
+            "ex": "和朋友聊天讓我心情愉快。",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l08-word-use-derived",
+            "kind": "derived",
+            "parentPatternId": "l08-word-use",
+            "sourceId": "SL112",
+            "sourceLocator": "四7",
+            "t": "choice",
+            "q": "哪句詞語使用不恰當？",
+            "opts": [
+              "我把桌子排得很開朗。",
+              "我曾經參加比賽。",
+              "書本放得很整齊。",
+              "我錯過了機會。"
+            ],
+            "a": 0,
+            "ex": "我把桌子排得很開朗。",
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l08-homophone-pun",
+        "skill": "pun",
+        "purpose": "辨別諧音與一般用字",
+        "typicalQuestion": "辨別諧音與一般用字",
+        "solutionStructure": "先還原通常寫法，再確認換字是否利用同音創造新意",
+        "commonError": "只看字形不同就認定諧音",
+        "frequency": {
+          "observedPapers": 2,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "AH112",
+            "locator": "四10",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "三7",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l08-homophone-pun-base",
+            "kind": "representative",
+            "parentPatternId": "l08-homophone-pun",
+            "sourceId": "AH112",
+            "sourceLocator": "四10",
+            "t": "choice",
+            "q": "哪個招牌用諧音表現麵包店的特色？",
+            "opts": [
+              "麵麵俱到",
+              "美味麵包",
+              "新鮮出爐",
+              "今日特價"
+            ],
+            "a": 0,
+            "ex": "麵麵俱到",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l08-homophone-pun-derived",
+            "kind": "derived",
+            "parentPatternId": "l08-homophone-pun",
+            "sourceId": "AH112",
+            "sourceLocator": "四10",
+            "t": "choice",
+            "q": "「薯」一「薯」二用在地瓜攤，運用了什麼方法？",
+            "opts": [
+              "以近音替換原成語的字",
+              "以相反意思嘲笑客人",
+              "用數字表示售價",
+              "單純重複形容詞"
+            ],
+            "a": 0,
+            "ex": "以近音替換原成語的字",
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l08-comfort-inference",
+        "skill": "sec",
+        "purpose": "推論幽默或鼓勵的作用",
+        "typicalQuestion": "推論幽默或鼓勵的作用",
+        "solutionStructure": "由對話推斷目的，辨別真正能支持朋友的方式",
+        "commonError": "將玩笑當真或誤以為放棄等於安慰",
+        "frequency": {
+          "observedPapers": 2,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "AH112",
+            "locator": "五4",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "三12",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l08-comfort-inference-base",
+            "kind": "representative",
+            "parentPatternId": "l08-comfort-inference",
+            "sourceId": "AH112",
+            "sourceLocator": "五4",
+            "t": "choice",
+            "q": "朋友投球失敗，哪一句最能鼓勵他？",
+            "opts": [
+              "我們再一起練習，下次會更進步。",
+              "你永遠不可能成功。",
+              "再也不要碰球了。"
+            ],
+            "a": 0,
+            "ex": "我們再一起練習，下次會更進步。",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l08-comfort-inference-derived",
+            "kind": "derived",
+            "parentPatternId": "l08-comfort-inference",
+            "sourceId": "AH112",
+            "sourceLocator": "五4",
+            "t": "choice",
+            "q": "朋友跑步落後，小安笑說：鞋子今天還沒睡醒呢！最可能想做什麼？",
+            "opts": [
+              "用幽默減輕朋友的失落",
+              "證明鞋子真的會睡覺",
+              "要求朋友把鞋子丟掉",
+              "責怪朋友不認真"
+            ],
+            "a": 0,
+            "ex": "用幽默減輕朋友的失落",
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      }
+    ]
+  }
 }

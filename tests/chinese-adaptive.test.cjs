@@ -25,7 +25,7 @@ assert.equal(E.normalize('　籃 框 '),'籃框');console.log('PASS: question va
 const L9=require('../learn-hannah/chinese/3gd/lessons/l09.json');
 const p9=E.pool(L9), lessonIndex=require('../learn-hannah/chinese/3gd/lessons/index.json');
 assert.deepEqual(lessonIndex.map(l=>l.id),['l08','l09','l11','l12']);
-assert.equal(p9.length,285);assert.equal(new Set(p9.map(q=>q.id)).size,p9.length);
+assert.equal(p9.length,295);assert.equal(new Set(p9.map(q=>q.id)).size,p9.length);
 assert.equal(L9.chars.filter(c=>!c.supplement).length,15);assert.equal(E.expressions(L9).length,17);
 for(const q of p9){assert(!q.write&&!['write','open'].includes(q.t));if(q.t==='choice'){assert.equal(q.opts.length,new Set(q.opts).size,q.id);assert(q.a>=0&&q.a<q.opts.length,q.id);}if(q.t==='fix'&&q.opts)assert(q.fa>=0&&q.fa<q.opts.length,q.id);if(q.t==='match')assert.equal(q.left.length,q.right.length);}
 for(let k=0;k<20;k++){const state=E.initial();for(let lv of [2,3,1]){for(let i=0;i<50;i++){const q=E.next(p9,state,lv);assert(q);const copy=JSON.parse(JSON.stringify(state));assert.equal(E.next(p9,copy,lv).id,q.id);assert(E.answer(state,lv,q,true));assert(!E.answer(state,lv,q,true));assert(E.resolve(state,lv,'next'));}assert(state.stages[lv].earned);assert.equal(Object.keys(state.stages[lv].seen).length,9);}}
@@ -38,4 +38,28 @@ for(const id of ['l11','l12']){
  for(const q of p){assert(!q.write&&!['write','open'].includes(q.t));if(q.t==='choice'){assert.equal(q.opts.length,new Set(q.opts).size,q.id);assert(q.a>=0&&q.a<q.opts.length,q.id);}if(q.t==='match')assert.equal(q.left.length,q.right.length);}
  for(let k=0;k<20;k++){const s=E.initial();for(const lv of [3,1,2]){for(let i=0;i<50;i++){const q=E.next(p,s,lv);assert(q);assert.equal(E.next(p,JSON.parse(JSON.stringify(s)),lv).id,q.id);assert(E.answer(s,lv,q,true));assert(!E.answer(s,lv,q,true));assert(E.resolve(s,lv,'next'));}assert(s.stages[lv].earned);assert.equal(Object.keys(s.stages[lv].seen).length,9);}}
  console.log('PASS '+id+' all 3 stages and 9 skills');
+}
+
+for(const id of ['l08','l09','l11','l12']){
+ const L=require('../learn-hannah/chinese/3gd/lessons/'+id+'.json'), p=E.pool(L), bank=L.patternBank;
+ assert.equal(bank.patterns.length,5);
+ assert.equal(p.filter(q=>q.bankKind==='representative').length,5);
+ assert.equal(p.filter(q=>q.bankKind==='derived').length,5);
+ for(const pat of bank.patterns){
+  assert.equal(pat.frequency.observedPapers,new Set(pat.evidence.map(e=>e.sourceId)).size);
+  assert(pat.frequency.observedPapers<=pat.frequency.denominator);
+  for(const s of pat.samples){
+   assert(bank.sources[s.sourceId]);assert.equal(s.parentPatternId,pat.patternId);
+   assert(p.some(q=>q.id==='pattern-'+s.sampleId&&q.parentPatternId===pat.patternId));
+   if(s.t==='choice'){assert.equal(s.opts.length,new Set(s.opts).size);assert(s.a>=0&&s.a<s.opts.length);}
+   else assert(s.a);
+  }
+ }
+ for(const level of [1,2,3]){
+  let n=0;const state=E.initial();
+  for(let i=0;i<50;i++){const q=E.next(p,state,level,()=>0.5);assert(q);if(q.parentPatternId)n++;assert(E.answer(state,level,q,true));assert(E.resolve(state,level,'next'));}
+  assert(n>0,id+' stage '+level+' must draw evidence-backed questions');
+  assert.equal(Object.keys(state.stages[level].seen).length,9);
+ }
+ console.log('PASS '+id+' traceable pattern bank in all three stages');
 }

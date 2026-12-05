@@ -83,6 +83,18 @@ const KEY='linfamily_learn_3gd_adaptive_v1_l08';
     await page.locator('#backBtn').click();await page.getByText('簡單闖關',{exact:true}).waitFor();
     assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].n,KEY),1);
    }
+   // Force a real evidence-backed question into a restored session and verify browser grading.
+   for(const id of ['l08','l09','l11','l12']){
+    const lesson=require('../learn-hannah/chinese/3gd/lessons/'+id+'.json');
+    const q=E.pool(lesson).find(q=>q.bankKind==='representative'&&q.t==='choice');
+    const key='linfamily_learn_3gd_adaptive_v1_'+id,seed=E.initial();
+    seed.stages[1].current={id:q.id,order:q.opts.map((_,i)=>i)};
+    await page.evaluate(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key,state:seed});
+    await page.goto(url+'?pattern='+id+'#/'+id+'/challenge/1');
+    await page.locator('#qa [data-i="0"]').click();
+    await page.getByText('答對了！',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].n,key),1);
+   }
    console.log('PASS all four lessons viewport '+vp.width);await c.close();
   }
  }finally{await b.close();}

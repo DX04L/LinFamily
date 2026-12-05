@@ -2269,4 +2269,426 @@
     "觀察課本插圖，描述一種防禦方法。",
     "比較石虎和昆蟲面對的生存挑戰。"
   ]
+,
+  "patternBank": {
+    "version": "1.3",
+    "status": "candidate-research-incomplete",
+    "scope": "三份新讀、可比較的112–113南一三上期末卷；另兩份108–109跨版及前輪四份不混入此分母；僅已明確定位之考點，未全卷逐小題計次",
+    "sources": {
+      "SL112": {
+        "title": "臺南勝利國小112上期末",
+        "url": "https://drive.google.com/file/d/1nSJvIBKeCx1pTp9OjSnQCb-vD_kbxurt/view"
+      },
+      "AH112": {
+        "title": "新北安和國小112上期末",
+        "url": "https://drive.google.com/file/d/1SqJqjr6kg8ovXj33XWZqWsFxK0R-3urZ/view"
+      },
+      "TZ113": {
+        "title": "新北桃子腳國小113上期末",
+        "url": "https://drive.google.com/file/d/1IY1tdDXfdm6V7mJQhLs4fI64l03f4aZn/view"
+      }
+    },
+    "patterns": [
+      {
+        "patternId": "l12-context-char",
+        "skill": "chars",
+        "purpose": "在句子語境辨別國字",
+        "typicalQuestion": "在句子語境辨別國字",
+        "solutionStructure": "利用詞義、聲音和部件確認正確字形",
+        "commonError": "只依聲音猜字",
+        "frequency": {
+          "observedPapers": 3,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "一1–4",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "AH112",
+            "locator": "一1–2",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "一1–22",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l12-context-char-base",
+            "kind": "representative",
+            "parentPatternId": "l12-context-char",
+            "sourceId": "SL112",
+            "sourceLocator": "一1–4",
+            "t": "choice",
+            "q": "竹＿蟲的外形很像樹枝。",
+            "opts": [
+              "節",
+              "結",
+              "截",
+              "捷"
+            ],
+            "a": 0,
+            "ex": "節",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l12-context-char-derived",
+            "kind": "derived",
+            "parentPatternId": "l12-context-char",
+            "sourceId": "SL112",
+            "sourceLocator": "一1–4",
+            "t": "typed",
+            "q": "請填入正確國字：昆蟲遇到天＿（ㄉㄧˊ）時需要保護自己。",
+            "a": "敵",
+            "ex": "敵",
+            "plain": true,
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l12-context-fix",
+        "skill": "doctor",
+        "purpose": "找出短文或句子的錯別字",
+        "typicalQuestion": "找出短文或句子的錯別字",
+        "solutionStructure": "讀完整句，定位形近或同音的錯字並替換",
+        "commonError": "只看單字、不看搭配",
+        "frequency": {
+          "observedPapers": 3,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "二1–2",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "AH112",
+            "locator": "二1–3",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "二",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l12-context-fix-base",
+            "kind": "representative",
+            "parentPatternId": "l12-context-fix",
+            "sourceId": "SL112",
+            "sourceLocator": "二1–2",
+            "t": "choice",
+            "q": "哪個詞有錯字？",
+            "opts": [
+              "攻繫",
+              "昆蟲",
+              "演化",
+              "保命"
+            ],
+            "a": 0,
+            "ex": "攻繫",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l12-context-fix-derived",
+            "kind": "derived",
+            "parentPatternId": "l12-context-fix",
+            "sourceId": "SL112",
+            "sourceLocator": "二1–2",
+            "t": "typed",
+            "q": "改正「逼貞」：請輸入完整詞語。",
+            "a": "逼真",
+            "ex": "逼真",
+            "plain": true,
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l12-synonym-in-context",
+        "skill": "split",
+        "purpose": "找出可替換且文義不變的詞",
+        "typicalQuestion": "找出可替換且文義不變的詞",
+        "solutionStructure": "在句子中測試代入詞語",
+        "commonError": "只看詞語的字數或有無數字",
+        "frequency": {
+          "observedPapers": 3,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "四3",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "AH112",
+            "locator": "四11",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "三9",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l12-synonym-in-context-base",
+            "kind": "representative",
+            "parentPatternId": "l12-synonym-in-context",
+            "sourceId": "SL112",
+            "sourceLocator": "四3",
+            "t": "choice",
+            "q": "「昆蟲的防禦方式各式各樣。」哪個詞可以替換各式各樣？",
+            "opts": [
+              "五花八門",
+              "一動也不動",
+              "獨一無二"
+            ],
+            "a": 0,
+            "ex": "五花八門",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l12-synonym-in-context-derived",
+            "kind": "derived",
+            "parentPatternId": "l12-synonym-in-context",
+            "sourceId": "SL112",
+            "sourceLocator": "四3",
+            "t": "choice",
+            "q": "小芸把假花做得和真的十分相像。哪個詞最貼切？",
+            "opts": [
+              "逼真",
+              "威風",
+              "聞風而逃",
+              "手舞足蹈"
+            ],
+            "a": 0,
+            "ex": "逼真",
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l12-main-explanation",
+        "skill": "idea",
+        "purpose": "歸納說明文多例子的共同重點",
+        "typicalQuestion": "歸納說明文多例子的共同重點",
+        "solutionStructure": "抽出所有例子的共同作用而非只複述一例",
+        "commonError": "以第一個例子當成全文主旨",
+        "frequency": {
+          "observedPapers": 2,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "五4",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "三10、七（結構、遷移閱讀）",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l12-main-explanation-base",
+            "kind": "representative",
+            "parentPatternId": "l12-main-explanation",
+            "sourceId": "SL112",
+            "sourceLocator": "五4",
+            "t": "choice",
+            "q": "蝴蝶利用斑紋、竹節蟲利用外形、椿象利用氣味。這些例子共同說明什麼？",
+            "opts": [
+              "昆蟲有不同的防禦方式。",
+              "所有昆蟲長得一樣。",
+              "昆蟲都只會放出氣味。"
+            ],
+            "a": 0,
+            "ex": "昆蟲有不同的防禦方式。",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l12-main-explanation-derived",
+            "kind": "derived",
+            "parentPatternId": "l12-main-explanation",
+            "sourceId": "SL112",
+            "sourceLocator": "五4",
+            "t": "choice",
+            "q": "一篇文章先提出動物保護自己的問題，再分別列出三種方法，最後總結。最可能是哪種文體及結構？",
+            "opts": [
+              "說明文，總分總",
+              "記敘文，時間倒敘",
+              "詩歌，重複押韻",
+              "應用文，書信格式"
+            ],
+            "a": 0,
+            "ex": "說明文，總分總",
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l12-method-mapping",
+        "skill": "sec",
+        "purpose": "對照昆蟲與防禦方法並遷移",
+        "typicalQuestion": "對照昆蟲與防禦方法並遷移",
+        "solutionStructure": "從文字證據配對策略、功能和動物",
+        "commonError": "將不同昆蟲方法互換",
+        "frequency": {
+          "observedPapers": 2,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "AH112",
+            "locator": "五5",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "七（新文本）",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l12-method-mapping-base",
+            "kind": "representative",
+            "parentPatternId": "l12-method-mapping",
+            "sourceId": "AH112",
+            "sourceLocator": "五5",
+            "t": "choice",
+            "q": "哪個配對最合理？",
+            "opts": [
+              "竹節蟲—外形像樹枝",
+              "椿象—外形像石頭",
+              "枯葉蝶—用毒餌捕食"
+            ],
+            "a": 0,
+            "ex": "竹節蟲—外形像樹枝",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l12-method-mapping-derived",
+            "kind": "derived",
+            "parentPatternId": "l12-method-mapping",
+            "sourceId": "AH112",
+            "sourceLocator": "五5",
+            "t": "choice",
+            "q": "有一種蟲的翅膀像樹葉，停在枝頭便不容易被發現。這個例子最接近哪一種策略？",
+            "opts": [
+              "利用外形與環境相似來隱藏自己",
+              "用聲音吸引敵人",
+              "用鮮明色彩引人注意",
+              "用速度追捕獵物"
+            ],
+            "a": 0,
+            "ex": "利用外形與環境相似來隱藏自己",
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      }
+    ]
+  }
 }
