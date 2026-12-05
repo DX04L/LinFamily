@@ -51,8 +51,8 @@
     const score=q=>{
       const a=stats[q.id]||{n:0,ok:0,wrong:0}, count=s.seen[q.skill]||0;
       const weak=a.n?(a.wrong||0)/a.n:0;
-      const bias=s.bias?.remaining>0&&s.bias.skill===q.skill?2.1:0;
-      return (a.n===0?2.5:0)+weak*3+(a.wrong||0>0?0.2:0)+(q.level===lv?1.5:0)-Math.min(7,count-min)*1.8+bias+r()*.65;
+      const bias=s.bias?.remaining>0&&s.bias.skill===q.skill?3.5:0;
+      return (a.n===0?2.5:0)+weak*3+((a.wrong||0)>0?0.2:0)+(q.level===lv?1.5:0)-Math.min(7,count-min)*1.8+bias+r()*.65;
     };
     return p.map(q=>({q,score:score(q)})).sort((a,b)=>b.score-a.score)[0]?.q||null;
   }
@@ -92,11 +92,12 @@
   }
   function expressions(L){return Object.entries(L.bank||{}).flatMap(([skill,levels])=>Object.entries(levels).flatMap(([lv,qs])=>qs.flatMap((q,i)=>q.t==='open'?[{...q,id:`${skill}-${lv}-${i}`,skill}]:[]))).concat((L.extend||[]).map((q,i)=>({id:'extend-'+i,skill:'make',q}))); }
   const normalize=s=>String(s??'').normalize('NFKC').trim().replace(/\s+/g,'');
+  const liveStates=new Map();
   function mount(ctx){
     const {L,app,head,zy,esc,renderQ,celebrate,TTS,toast,readDone,oldProgress}=ctx;
     const key='linfamily_learn_3gd_adaptive_v1_'+L.id, all=pool(L);
-    let state=initial();
-    try{const raw=JSON.parse(localStorage.getItem(key));if(raw?.version===1)state=raw;}catch{}
+    let state=liveStates.get(key);
+    if(!state){state=initial();try{const raw=JSON.parse(localStorage.getItem(key));if(raw?.version===1)state=raw;}catch{}liveStates.set(key,state);}
     const $=s=>app.querySelector(s), save=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch{toast('本機儲存失敗，請先不要關閉頁面。');}};
     const href=(page='')=>`#/${L.id}${page?'/'+page:''}`, go=p=>{location.hash=href(p);}, stars=()=>[1,2,3].map(n=>state.stages[n].earned?'⭐':'☆').join(' ');
     const setHead=t=>{head(t,true);document.querySelector('#setBtn').hidden=true;};
@@ -114,16 +115,13 @@
         const token=await user.getIdToken(), prefix=/^\/lf(\/|$)/.test(location.pathname)?'/lf':'';
         const r=await fetch(prefix+'/api/learn-coach',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({kind,skills:skillSummary(all,state),...extra}),signal:AbortSignal.timeout(15000)});
         const j=await r.json();if(!r.ok||!j.ok||typeof j.message!=='string')throw Error('unavailable');
-        if(!app.contains(target)&&target)return; // stale view must not overwrite another view
         if(kind==='coach'){
-          const latest=JSON.parse(localStorage.getItem(key)||'null');
-          if(latest?.version===1)state=latest;
           state.coach=j.message.slice(0,350);
-          if(extra.stage&&Object.hasOwn(SKILLS,j.skill)&&!state.stages[extra.stage].earned)state.stages[extra.stage].bias={skill:j.skill,remaining:3};
+          if(extra.stage&&eligible(all,extra.stage).some(q=>q.skill===j.skill)&&!state.stages[extra.stage].earned)state.stages[extra.stage].bias={skill:j.skill,remaining:3};
           save();
         }
-        if(target)target.textContent=j.message;
-      }catch{if(target)target.textContent='AI 暫時無法連線，仍可正常練習。先看題目提示，再試一次。';}
+        if(target&&app.contains(target))target.textContent=j.message;
+      }catch{if(target&&app.contains(target))target.textContent='AI 暫時無法連線，仍可正常練習。先看題目提示，再試一次。';}
     }
     function home(){
       setHead(`第${L.no}課`);
