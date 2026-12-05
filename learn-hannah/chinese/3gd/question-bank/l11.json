@@ -110,7 +110,7 @@
         {
           "id": "l11-exam-recipient-v1",
           "parentId": "l11-exam-recipient",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "石虎向讀者說出困境，期盼哪一方改變作法？",
@@ -162,7 +162,7 @@
         {
           "id": "l11-exam-wish-v1",
           "parentId": "l11-exam-wish",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "哪個行動最符合石虎的期望？",
@@ -210,7 +210,7 @@
         {
           "id": "l11-exam-habitat-v1",
           "parentId": "l11-exam-habitat",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "保留田野與森林連接的地方主要能幫助什麼？",
@@ -626,7 +626,7 @@
         {
           "id": "l11-exam-alone-v1",
           "parentId": "l11-exam-alone",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "這件禮物是親手製作、全世界只有一份。適合用什麼形容？",
