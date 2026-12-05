@@ -106,7 +106,7 @@
         {
           "id": "l09-exam-actions-v1",
           "parentId": "l09-exam-actions",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "哪件事只是孩子的想像，不是醫師的檢查動作？",
@@ -306,7 +306,7 @@
         {
           "id": "l09-exam-metaphor-v1",
           "parentId": "l09-exam-metaphor",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "「湖面像鏡子那麼平靜」表示什麼？",
@@ -806,7 +806,7 @@
         {
           "id": "l09-exam-dance-v1",
           "parentId": "l09-exam-dance",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "哪種情形適合用手舞足蹈形容？",
