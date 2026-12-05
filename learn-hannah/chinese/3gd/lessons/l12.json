@@ -2541,7 +2541,7 @@
         "solutionStructure": "抽出所有例子的共同作用而非只複述一例",
         "commonError": "以第一個例子當成全文主旨",
         "frequency": {
-          "observedPapers": 3,
+          "observedPapers": 2,
           "denominator": 3,
           "observedItemCount": null,
           "status": "lower-bound-selected-evidence"
@@ -2550,12 +2550,6 @@
           {
             "sourceId": "SL112",
             "locator": "五4",
-            "access": "readable-text",
-            "verification": "question structure read; source answer key may have OCR errors"
-          },
-          {
-            "sourceId": "AH112",
-            "locator": "五5（方法辨析）",
             "access": "readable-text",
             "verification": "question structure read; source answer key may have OCR errors"
           },
@@ -2625,7 +2619,7 @@
         "solutionStructure": "從文字證據配對策略、功能和動物",
         "commonError": "將不同昆蟲方法互換",
         "frequency": {
-          "observedPapers": 3,
+          "observedPapers": 2,
           "denominator": 3,
           "observedItemCount": null,
           "status": "lower-bound-selected-evidence"
@@ -2634,12 +2628,6 @@
           {
             "sourceId": "AH112",
             "locator": "五5",
-            "access": "readable-text",
-            "verification": "question structure read; source answer key may have OCR errors"
-          },
-          {
-            "sourceId": "SL112",
-            "locator": "五4",
             "access": "readable-text",
             "verification": "question structure read; source answer key may have OCR errors"
           },
