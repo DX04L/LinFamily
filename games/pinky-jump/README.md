@@ -20,3 +20,35 @@
 - 鼓勵玩家使用體感控制：評估全程有效 Motion Jump 的額外加分、專屬能力或道具／成就。
 - 保留一般控制作為無感應器／無障礙替代方式；先驗證體感操作可靠性，再評估獎勵公平性與獨立排行榜，避免因權限或誤觸取得獎勵。
 - 本階段僅記錄構想，不改分數、物理、能力或排行榜規則。
+
+## 2026-12-05｜Motion Jump／Share 驗收
+- 權限檢查改為實際感應資料與校準狀態，開始畫面顯示 Motion 就緒與設定入口；Share 固定非遊玩面板角落。跳躍力度、物理及計分未修改。
+- [程式 commit](https://github.com/DX04L/LinFamily/commit/d6e1ace9154b2e687e63add7e10d050b1b5b86cc)、[四尺寸 Playwright 測試](https://github.com/DX04L/LinFamily/actions/runs/47474565730) 已通過；正式部署與手機真機感應仍待驗收。
+
+## Core AI task metadata
+此區是本專案目前待辦的機器可讀摘要，與上方最新交接同次更新；完成須有驗收證據。Core AI 快取只讀此來源。
+
+<!-- core-ai:tasks:v1 -->
+```json
+[
+  {
+    "id": "PINKY-20261205-01",
+    "project": "Pinky Jump",
+    "title": "Motion Jump 與 Share 實機驗收",
+    "status": "awaiting_user",
+    "priority": "unspecified",
+    "next_action": "確認正式站新版開始畫面、Chrome/Brave 體感權限與實際跳躍、手機配對電腦，以及直向橫向 Share 位置。",
+    "evidence": "main 已提交 UI 與感應權限修改；GitHub Actions 四種尺寸通過，真機感應與正式部署仍待驗證。"
+  },
+  {
+    "id": "PINKY-20261205-02",
+    "project": "Pinky Jump",
+    "title": "Motion Jump 獎勵設計",
+    "status": "deferred",
+    "priority": "unspecified",
+    "next_action": "體感穩定後再討論額外加分、專屬能力／道具與排行榜公平性；目前只記錄。",
+    "evidence": "README Future backlog，尚未實作。"
+  }
+]
+```
+<!-- /core-ai:tasks -->
