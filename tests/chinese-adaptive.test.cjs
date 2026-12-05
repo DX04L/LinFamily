@@ -39,3 +39,23 @@ for(const id of ['l11','l12']){
  for(let k=0;k<20;k++){const s=E.initial();for(const lv of [3,1,2]){for(let i=0;i<50;i++){const q=E.next(p,s,lv);assert(q);assert.equal(E.next(p,JSON.parse(JSON.stringify(s)),lv).id,q.id);assert(E.answer(s,lv,q,true));assert(!E.answer(s,lv,q,true));assert(E.resolve(s,lv,'next'));}assert(s.stages[lv].earned);assert.equal(Object.keys(s.stages[lv].seen).length,9);}}
  console.log('PASS '+id+' all 3 stages and 9 skills');
 }
+
+const expected={l08:[16,21],l09:[17,20],l11:[17,19],l12:[18,22]};
+for(const id of Object.keys(expected)){
+ const L=require('../learn-hannah/chinese/3gd/lessons/'+id+'.json');
+ const bank=require('../learn-hannah/chinese/3gd/question-bank/'+id+'.json');
+ const legacy=E.pool(L),p=E.pool({...L,examBank:bank}),sources=p.filter(q=>q.origin==='past-exam-adapted'),derived=p.filter(q=>q.origin==='exam-derived');
+ assert.equal(sources.length,expected[id][0]);assert.equal(derived.length,expected[id][1]);
+ assert.equal(p.length,legacy.length+sources.length+derived.length);assert.equal(p.length,new Set(p.map(q=>q.id)).size);
+ for(const q of legacy){assert(p.some(x=>x.id===q.id&&x.origin==='supplementary'));}
+ for(const q of [...sources,...derived]){assert(q.sources.length&&q.sources.every(s=>s.locator&&s.school&&s.year&&s.url));if(q.origin==='exam-derived')assert(sources.some(s=>s.id===q.parentId&&s.skill===q.skill));if(q.t==='choice'){assert.equal(q.opts.length,new Set(q.opts).size);assert(q.a>=0&&q.a<q.opts.length);}}
+ const stats=[];
+ for(let trial=0;trial<20;trial++){const state=E.initial();for(const lv of [1,2,3]){
+   let base=0,variant=0,other=0,ids=new Set();
+   for(let i=0;i<50;i++){const q=E.next(p,state,lv);assert(q);assert.equal(E.next(p,JSON.parse(JSON.stringify(state)),lv).id,q.id);if(q.origin==='past-exam-adapted')base++;else if(q.origin==='exam-derived')variant++;else other++;if(q.familyId)ids.add(q.familyId);assert(E.answer(state,lv,q,true));assert(E.resolve(state,lv,'next'));}
+   assert(state.stages[lv].earned);assert.equal(Object.keys(state.stages[lv].seen).length,9);
+   assert(base>0&&variant>0&&other>0);assert(ids.size>=4);stats.push({lv,base,variant,other,families:ids.size});
+ }}
+ const old=E.initial();old.stages[1].n=17;old.stages[1].hearts=2;delete old.stages[1].examSeen;delete old.stages[1].familyRecent;const oldQ=legacy.find(q=>q.level===1);old.stages[1].current={id:oldQ.id,order:null};assert.equal(E.next(p,old,1).id,oldQ.id);assert.equal(old.stages[1].n,17);assert.equal(old.stages[1].hearts,2);
+ console.log(id,'real bank sample ranges', [1,2,3].map(lv=>{const a=stats.filter(s=>s.lv===lv);return {lv,sourceMin:Math.min(...a.map(s=>s.base+s.variant)),sourceMax:Math.max(...a.map(s=>s.base+s.variant)),familiesMin:Math.min(...a.map(s=>s.families))}}));
+}
