@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   const app = $('#app');
   const UNIT=window.MATH_LESSON;
-  const APP_VER='20261205v1';
+  const APP_VER='20261205v2';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY='linfamily_learn_math_3a_u'+UNIT.id+'_v1';
@@ -283,7 +283,7 @@
   }
 
   // ---------- SVG 幾何繪圖引擎 ----------
-const collectBuilders=UNIT.bank;
+const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,l));
   
   function diversifyQuestion(q,p){
     const history=p.presentationHistory||(p.presentationHistory={});
