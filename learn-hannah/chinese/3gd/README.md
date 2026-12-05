@@ -35,3 +35,7 @@
 - 暫不抽離數學／國語共用程式庫，先比較兩科實際回饋後再整理。保留其他課及數學頁面。
 
 - 20261205c：增加四份實際期末卷映射的8題；修正注音鍵盤初始化時的同步 callback 先於檢查按鈕初始化而引發的錯誤，並加上固定注音題的瀏覽器回歸。
+
+
+## 共用 Education Engine 規範（唯一正本）
+本 App 是同一 Education Engine（EDU-ENGINE-001）的科目適配，不是獨立引擎版本。每次開發先讀 [Core AI 最新正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md) 第9、10節；[共用入口](../../README.md)。本 README 的歷史規範、研究階段及驗收敘述如有差異，以正本為準；保留本 App 版本與實作紀錄，不另訂題庫研究流程。當前採 Question-first Research，研究高頻、特殊及綜合命題；學習內容深度研究留待後續共用討論。
