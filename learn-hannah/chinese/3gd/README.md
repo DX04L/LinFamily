@@ -1,6 +1,14 @@
-# Learn Hannah｜國語三上第八課 魔「髮」哥哥
-版本：20261205a｜[Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)
-入口：https://linfamily.pages.dev/learn-hannah/chinese/3gd/#/l08
+# Learn Hannah｜三年級國語（南一版三上）
+版本：20261205b｜[Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)
+入口：https://linfamily.pages.dev/learn-hannah/chinese/3gd/ ｜ 第八課 #/l08、第九課 #/l09
+
+## 第九課（2026-12-05）
+- 共用第八課引擎、同一 App 入口與課程列表；第八課資料與 storage key 原樣保留，第九課獨立 `linfamily_learn_3gd_adaptive_v1_l09`，不跨課混用星心、題目統計或寫作草稿。
+- 277 個可評分題模板；簡單候選 90、中級 176、高級 187（難度間重疊），九類能力，15 個 114 學年教案生字＋1 個歷年補充字「伯」，18 個詞語，17 題語文表達。課文導讀為自寫摘要，另連學校教材，不重製未確認授權全文。
+- 三關各 50 題、3 愛心、3 星；沿用 Gemini 教練，按 lesson 傳送正確課別及聯想修辭分類。第九課題型含形音義、部首筆畫、多音字、同反義、意義段、童詩、人物聯想、比喻擬人、標點、造句與職業線索。
+- 來源與涵蓋矩陣：[L09-SOURCES.md](L09-SOURCES.md)。公開可讀來源用來設計等價原創題；商業原卷/封閉附件未取得，不宣稱全數匯入。正式 AI 與部署仍須驗收。
+
+## 第八課既有實作
 
 ## 實作
 - 三個自由選擇難度，各累積答對 50 題；每關三顆愛心，完成得一顆大星星。答錯可用愛心保留進度；第四次錯誤重新開始本關，其他關卡與歷史保留。每五題沿用 Pinky／Blues 動畫。

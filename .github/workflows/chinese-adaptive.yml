@@ -1,7 +1,7 @@
 name: Learn Hannah Chinese adaptive regression
 on:
   push:
-    branches: [main, learn-chinese-adaptive-l08-20261205]
+    branches: [main, 'learn-chinese-*']
     paths: ['learn-hannah/chinese/3gd/**', 'functions/api/learn-coach.js', 'tests/chinese-adaptive*.test.cjs', '.github/workflows/chinese-adaptive.yml']
   pull_request:
     paths: ['learn-hannah/chinese/3gd/**', 'functions/api/learn-coach.js', 'tests/chinese-adaptive*.test.cjs', '.github/workflows/chinese-adaptive.yml']

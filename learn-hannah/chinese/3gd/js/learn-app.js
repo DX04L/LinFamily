@@ -8,7 +8,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205a';
+  const APP_VER = '20261205b';
   const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
@@ -241,7 +241,7 @@
   // ---------- 課程資料與進度 ----------
   const cache = {};
   async function loadLesson(id) {
-    if (!cache[id]) cache[id] = fetch('lessons/' + id + '.json?v=20261124z').then(r => r.json());
+    if (!cache[id]) cache[id] = fetch('lessons/' + id + '.json?v=20261205b').then(r => r.json());
     return cache[id];
   }
   function progress(L) {
@@ -346,7 +346,7 @@
       if (!p.length) { curL = null; return listView(); }
       const L = curL = await loadLesson(p[0]);
       if (p[1] === 'read') return readView(L);
-      if (L.id === 'l08' && window.LearnChineseAdaptive) {
+      if ((L.id === 'l08' || L.adaptive) && window.LearnChineseAdaptive) {
         const legacy = store.get(KEY(L.id), null);
         const parts = p.slice();
         if (parts[1] === 'cards') parts[1] = 'handwriting';
@@ -362,7 +362,7 @@
 
   async function listView() {
     head('三年級國語', false);
-    const list = await fetch('lessons/index.json?v=20261124z').then(r => r.json());
+    const list = await fetch('lessons/index.json?v=20261205b').then(r => r.json());
     app.innerHTML = `<div class="hero"><h2>📚 三年級國語</h2><p>選一課開始</p></div><div class="units">${list.map(l => {
       const p = store.get(KEY(l.id), null);
       const adaptive=store.get('linfamily_learn_3gd_adaptive_v1_'+l.id,null);
@@ -486,12 +486,12 @@
   }
   function readView(L) {
     const p = progress(L);
-    head('課文朗讀', true);
-    if(L.id==='l08' && window.LearnChineseAdaptive) $('#setBtn').hidden=true;
+    head(L.readingMode?'課文導讀':'課文朗讀', true);
+    if((L.id==='l08'||L.adaptive) && window.LearnChineseAdaptive) $('#setBtn').hidden=true;
     const secOf = n => L.sections.find(s => s.paras.includes(n));
     app.innerHTML = `
-      <div class="hero"><h2 class="zy">${zy(L.title)}</h2><p>${esc(L.author)}</p></div>
-      <div class="row" style="margin-bottom:10px"><button class="btn" id="playAll">▶ 全文朗讀</button><button class="btn ghost" id="stop" hidden>■ 停止</button><span class="spacer"></span><small class="muted">點有底線的字看字卡</small></div>
+      <div class="hero"><h2 class="zy">${zy(L.title)}</h2><p>${esc(L.author)}</p>${L.readingMode?`<p class="muted">${esc(L.readingMode)}｜請搭配課本原文 <a href="${esc(L.sourceUrl)}" target="_blank" rel="noopener noreferrer">學校教材參考</a></p>`:""}</div>
+      <div class="row" style="margin-bottom:10px"><button class="btn" id="playAll">▶ ${L.readingMode?'導讀朗讀':'全文朗讀'}</button><button class="btn ghost" id="stop" hidden>■ 停止</button><span class="spacer"></span><small class="muted">點有底線的字看字卡</small></div>
       <div class="card">${L.paras.map((t, i) => {
         const n = i + 1, s = secOf(n);
         const tag = s && s.paras[0] === n ? `<div class="sec-tag">${s.name}</div>` : '';
@@ -518,14 +518,14 @@
     app.querySelectorAll('.ch').forEach(s => s.onclick = () => charDialog(L, s.dataset.c));
     $('#doneRead').onclick = () => {
       L.paras.forEach((_, i) => markRead(i + 1));
-      p.readDone = true; save(L, p); toast('讀完了！開始闖關'); if(L.id==='l08'&&window.LearnChineseAdaptive){location.hash='#/'+L.id;return;} const nx = nextUnit(L, p, 'read'); location.hash = nx ? `#/${L.id}/u/${nx.id}` : '#/' + L.id;
+      p.readDone = true; save(L, p); toast('讀完了！開始闖關'); if((L.id==='l08'||L.adaptive)&&window.LearnChineseAdaptive){location.hash='#/'+L.id;return;} const nx = nextUnit(L, p, 'read'); location.hash = nx ? `#/${L.id}/u/${nx.id}` : '#/' + L.id;
     };
   }
 
   // ---------- 字卡 ----------
   function charDialog(L, ch) {
     const c = L.chars.find(x => x.c === ch); if (!c) return;
-    if(L.id==='l08'&&window.LearnChineseAdaptive){
+    if((L.id==='l08'||L.adaptive)&&window.LearnChineseAdaptive){
       openDialog(`<div class="bigchar zy">${esc(c.c)}</div><dl class="meta"><dt>注音</dt><dd class="plain">${esc(c.zy)}</dd><dt>部首</dt><dd class="plain">${esc(c.rad)}</dd><dt>總筆畫</dt><dd>${c.total} 畫</dd><dt>語詞</dt><dd class="zy">${c.words.map(zy).join('、')}</dd></dl><div class="row end"><button class="btn ghost" id="cl">關閉</button><button class="btn" id="practice">書寫練習</button></div>`,root=>{
         root.querySelector('#cl').onclick=()=>dlg.close();
         root.querySelector('#practice').onclick=()=>{dlg.close();location.hash='#/'+L.id+'/handwriting/'+L.chars.indexOf(c);};
