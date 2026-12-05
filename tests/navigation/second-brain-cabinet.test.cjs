@@ -3,7 +3,7 @@ const html=fs.readFileSync(new URL('file://'+__dirname+'/../../index.html'),'utf
 const match=html.match(/const SECOND_BRAIN = (\{[^\n]+\});/);
 const fn=html.slice(html.indexOf('    function fromCloud(d)'),html.indexOf('    function seedIfNeeded()'));
 assert.ok(match&&fn.includes('SECOND_BRAIN'));
-const seed=vm.runInNewContext('const SECOND_BRAIN='+match[1]+';'+fn+';fromCloud');
+const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud');
 const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math']};
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('private cabinet seed preserves existing positions and opens outside frame',()=>{const r=plain(seed(base));assert.deepEqual(r.items[0],base.items[0]);const a=r.items[1];assert.equal(a.id,'second-brain');assert.equal(a.open,false);assert.equal(a.openMode,'external');assert.equal(a.embeddable,false);assert.ok(r.seeded.includes(a.id));assert.equal(r.items.length,2);assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,2);assert.equal(plain(seed({items:base.items,seeded:r.seeded})).items.length,1)});
