@@ -2183,4 +2183,420 @@
     "請用自己的話說出醫生的叮嚀。",
     "如果朋友不舒服，你可以怎麼關心他？"
   ]
+,
+  "patternBank": {
+    "version": "1.3",
+    "status": "candidate-research-incomplete",
+    "scope": "三份新讀、可比較的112–113南一三上期末卷；另兩份108–109跨版及前輪四份不混入此分母；僅已明確定位之考點，未全卷逐小題計次",
+    "sources": {
+      "SL112": {
+        "title": "臺南勝利國小112上期末",
+        "url": "https://drive.google.com/file/d/1nSJvIBKeCx1pTp9OjSnQCb-vD_kbxurt/view"
+      },
+      "AH112": {
+        "title": "新北安和國小112上期末",
+        "url": "https://drive.google.com/file/d/1SqJqjr6kg8ovXj33XWZqWsFxK0R-3urZ/view"
+      },
+      "TZ113": {
+        "title": "新北桃子腳國小113上期末",
+        "url": "https://drive.google.com/file/d/1IY1tdDXfdm6V7mJQhLs4fI64l03f4aZn/view"
+      }
+    },
+    "patterns": [
+      {
+        "patternId": "l09-context-char",
+        "skill": "chars",
+        "purpose": "在句子語境辨別國字",
+        "typicalQuestion": "在句子語境辨別國字",
+        "solutionStructure": "利用詞義、聲音和部件確認正確字形",
+        "commonError": "只依聲音猜字",
+        "frequency": {
+          "observedPapers": 3,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "一1–4",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "AH112",
+            "locator": "一1–2",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "一1–22",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l09-context-char-base",
+            "kind": "representative",
+            "parentPatternId": "l09-context-char",
+            "sourceId": "SL112",
+            "sourceLocator": "一1–4",
+            "t": "choice",
+            "q": "醫生拿起聽＿檢查身體。",
+            "opts": [
+              "筒",
+              "桶",
+              "統",
+              "同"
+            ],
+            "a": 0,
+            "ex": "筒",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l09-context-char-derived",
+            "kind": "derived",
+            "parentPatternId": "l09-context-char",
+            "sourceId": "SL112",
+            "sourceLocator": "一1–4",
+            "t": "typed",
+            "q": "請填入正確國字：看病要依照醫生的指示吃＿（ㄧㄠˋ）。",
+            "a": "藥",
+            "ex": "藥",
+            "plain": true,
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l09-context-fix",
+        "skill": "doctor",
+        "purpose": "找出短文或句子的錯別字",
+        "typicalQuestion": "找出短文或句子的錯別字",
+        "solutionStructure": "讀完整句，定位形近或同音的錯字並替換",
+        "commonError": "只看單字、不看搭配",
+        "frequency": {
+          "observedPapers": 3,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "二1–2",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "AH112",
+            "locator": "二1–3",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "二",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l09-context-fix-base",
+            "kind": "representative",
+            "parentPatternId": "l09-context-fix",
+            "sourceId": "SL112",
+            "sourceLocator": "二1–2",
+            "t": "choice",
+            "q": "哪個詞有錯字？",
+            "opts": [
+              "代上帽子",
+              "穿白袍",
+              "聽筒",
+              "準備"
+            ],
+            "a": 0,
+            "ex": "代上帽子",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l09-context-fix-derived",
+            "kind": "derived",
+            "parentPatternId": "l09-context-fix",
+            "sourceId": "SL112",
+            "sourceLocator": "二1–2",
+            "t": "typed",
+            "q": "改正「逃氣」：請輸入完整詞語。",
+            "a": "淘氣",
+            "ex": "淘氣",
+            "plain": true,
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l09-word-relation",
+        "skill": "split",
+        "purpose": "從詞義判斷相近或相反關係",
+        "typicalQuestion": "從詞義判斷相近或相反關係",
+        "solutionStructure": "比較語義，不只比對字形",
+        "commonError": "共同字形不一定表示相近意思",
+        "frequency": {
+          "observedPapers": 3,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "四3",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "AH112",
+            "locator": "四11",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "三4、6",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l09-word-relation-base",
+            "kind": "representative",
+            "parentPatternId": "l09-word-relation",
+            "sourceId": "SL112",
+            "sourceLocator": "四3",
+            "t": "choice",
+            "q": "哪一組詞的意思最接近？",
+            "opts": [
+              "仔細／細心",
+              "溫暖／寒冷",
+              "淘氣／安靜"
+            ],
+            "a": 0,
+            "ex": "仔細／細心",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l09-word-relation-derived",
+            "kind": "derived",
+            "parentPatternId": "l09-word-relation",
+            "sourceId": "SL112",
+            "sourceLocator": "四3",
+            "t": "choice",
+            "q": "哪組詞義的關係和「仔細／粗心」相同？",
+            "opts": [
+              "溫暖／冰冷",
+              "準備／預備",
+              "開心／愉快",
+              "休息／歇息"
+            ],
+            "a": 0,
+            "ex": "溫暖／冰冷",
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l09-figurative-imagination",
+        "skill": "pun",
+        "purpose": "判斷童詩聯想及比喻",
+        "typicalQuestion": "判斷童詩聯想及比喻",
+        "solutionStructure": "區別想像和實際事實，找出兩者共同特徵",
+        "commonError": "以為詩中病毒真的在運動",
+        "frequency": {
+          "observedPapers": 2,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "AH112",
+            "locator": "四9（跨課比喻）",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          },
+          {
+            "sourceId": "TZ113",
+            "locator": "三11、14",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l09-figurative-imagination-base",
+            "kind": "representative",
+            "parentPatternId": "l09-figurative-imagination",
+            "sourceId": "AH112",
+            "sourceLocator": "四9（跨課比喻）",
+            "t": "choice",
+            "q": "「雲朵像棉花糖」是因為兩者有什麼相似處？",
+            "opts": [
+              "看起來白白軟軟的",
+              "兩者都能吃",
+              "兩者都是糖做的"
+            ],
+            "a": 0,
+            "ex": "看起來白白軟軟的",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l09-figurative-imagination-derived",
+            "kind": "derived",
+            "parentPatternId": "l09-figurative-imagination",
+            "sourceId": "AH112",
+            "sourceLocator": "四9（跨課比喻）",
+            "t": "choice",
+            "q": "小朋友想像肚子裡有小鼓手在敲鼓，實際是聽見肚子咕嚕叫。這是什麼寫法？",
+            "opts": [
+              "利用聲音產生有趣聯想",
+              "記錄真的有人在肚子裡",
+              "提供醫學檢查的結果",
+              "描寫鼓手的外貌"
+            ],
+            "a": 0,
+            "ex": "利用聲音產生有趣聯想",
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      },
+      {
+        "patternId": "l09-person-main",
+        "skill": "idea",
+        "purpose": "從人物描述歸納段落重點",
+        "typicalQuestion": "從人物描述歸納段落重點",
+        "solutionStructure": "合併外表、工具與動作，選較完整的大意",
+        "commonError": "只選一個細節",
+        "frequency": {
+          "observedPapers": 1,
+          "denominator": 3,
+          "observedItemCount": null,
+          "status": "lower-bound-selected-evidence"
+        },
+        "evidence": [
+          {
+            "sourceId": "SL112",
+            "locator": "五5",
+            "access": "readable-text",
+            "verification": "question structure read; source answer key may have OCR errors"
+          }
+        ],
+        "variants": [
+          "代表等價題",
+          "同結構變化題"
+        ],
+        "difficulty": [
+          1,
+          2,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "l09-person-main-base",
+            "kind": "representative",
+            "parentPatternId": "l09-person-main",
+            "sourceId": "SL112",
+            "sourceLocator": "五5",
+            "t": "choice",
+            "q": "護士拿著體溫計，輕聲詢問病人並記下資料。這段主要寫什麼？",
+            "opts": [
+              "護士照顧病人的工作",
+              "體溫計的價格",
+              "病人的生日"
+            ],
+            "a": 0,
+            "ex": "護士照顧病人的工作",
+            "level": 1,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          },
+          {
+            "sampleId": "l09-person-main-derived",
+            "kind": "derived",
+            "parentPatternId": "l09-person-main",
+            "sourceId": "SL112",
+            "sourceLocator": "五5",
+            "t": "choice",
+            "q": "小朋友描寫醫生穿白袍、檢查身體、提醒休息。哪項大意最完整？",
+            "opts": [
+              "介紹醫生的特徵及照顧病人的工作",
+              "只說醫生衣服很白",
+              "只說小朋友想睡覺",
+              "介紹醫院的建築"
+            ],
+            "a": 0,
+            "ex": "介紹醫生的特徵及照顧病人的工作",
+            "level": 3,
+            "license": "original equivalent question; source reproduction rights unconfirmed",
+            "verification": "authored answer reviewed; automated structure test required"
+          }
+        ]
+      }
+    ]
+  }
 }
