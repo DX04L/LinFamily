@@ -502,7 +502,7 @@
   function selectSettingsPane(pane) {
     showSettingsPane(pane);
     if (pane==='motion') {
-      if (!motionEnabled) enableSensor();
+      if (!motionEnabled && !motionChecking) enableSensor();
     } else {
       motionRequest++;
       setMotionEnabled(false);
@@ -694,7 +694,8 @@
     normal:{threshold:7,cooldown:750},
     high:{threshold:4.5,cooldown:600}
   };
-  let motionEnabled=false,motionRequest=0;
+  let motionEnabled=false,motionChecking=false,motionRequest=0;
+  let motionProbeTimer,lastMotionAt=0;
   let baseline=null,samples=0,previousImpulse=0;
   let motionPeak=0,motionTimer;
   // Lift measurement (11/24): jump height follows the speed gained by the lift (Δv = Σ upward accel × dt),
@@ -706,12 +707,23 @@
     const id=pairedRoom?'controller-motion-status':'pinky-motion-status';
     setText(id,text);
     $(id)?.classList.add('pinky-motion-warn');
+    showMotionRetry(true);
   }
   function clearMotionWarning() {
     for (const id of ['controller-motion-status','pinky-motion-status']) $(id)?.classList.remove('pinky-motion-warn');
   }
+  function showMotionRetry(visible, disabled=false) {
+    const active=pairedRoom?'controller-motion-retry':'pinky-motion-retry';
+    for (const id of ['controller-motion-retry','pinky-motion-retry']) {
+      const button=$(id);
+      if(button){button.hidden=!visible||id!==active;button.disabled=disabled;}
+    }
+  }
   function setMotionEnabled(enabled) {
     clearMotionWarning();
+    clearTimeout(motionProbeTimer);motionProbeTimer=undefined;
+    motionChecking=false;lastMotionAt=0;
+    showMotionRetry(false);
     motionEnabled=enabled;
     clearTimeout(motionTimer);
     motionTimer=undefined;
@@ -725,7 +737,7 @@
   }
   async function requestMotionPermission() {
     try {
-      if(typeof DeviceMotionEvent==='undefined')return '此裝置不支援體感。';
+      if(!window.isSecureContext || typeof DeviceMotionEvent==='undefined')return '此裝置或瀏覽器不支援體感。';
       if(typeof DeviceMotionEvent.requestPermission==='function' &&
          await DeviceMotionEvent.requestPermission()!=='granted')
         return '需要動作感應權限。';
@@ -734,20 +746,50 @@
         DeviceOrientationEvent.requestPermission().catch(()=>{});
       return '';
     } catch(_) {
-      return '無法取得動作感應權限。';
+      return '無法取得動作感應權限，請點選重新檢查。';
     }
   }
-  async function enableSensor(permission=requestMotionPermission()) {
+  // First observe browser-delivered data; a permission API being present is not proof that
+  // the sensor is available (new Chromium, Safari, privacy settings, or missing hardware).
+  // Only an explicit permission result of granted, or normal browser-delivered data during
+  // a passive check, can lead to Ready. Never override a denied permission.
+  async function enableSensor(permission) {
     const request=++motionRequest;
-    const message=await permission;
-    if (request!==motionRequest)return;
-    setMotionEnabled(!message);
-    const fallback=pairedRoom?'可切到「手機控制」跳躍。':'仍可點畫面跳躍。';
-    setText(pairedRoom?'controller-motion-status':'pinky-motion-status',message?PinkyLocale.message('{0}{1}',message,fallback):'請先握穩裝置，等待體感校準。');
-    if (!message) setTimeout(()=>{
-      if(request===motionRequest && motionEnabled && !samples)
-        setMotionWarning('偵測不到體感感應器：請到瀏覽器「網站設定 → 動作感應器（Motion sensors）」改成允許，改好後重新整理並重新配對。');
-    },2600);
+    setMotionEnabled(false);
+    const id=pairedRoom?'controller-motion-status':'pinky-motion-status';
+    if(!window.isSecureContext || typeof DeviceMotionEvent==='undefined'){
+      setMotionWarning('此裝置或瀏覽器不支援體感。');
+      return;
+    }
+    setText(id,'正在檢查體感感應器…');
+    showMotionRetry(true,Boolean(permission));
+    if(permission){
+      const message=await permission;
+      if(request!==motionRequest)return;
+      if(message){
+        setMotionWarning(PinkyLocale.message('{0} {1}',message,'請確認本網站的動作感應器權限已允許，再點重新檢查。'));
+        return;
+      }
+    }
+    if(request!==motionRequest)return;
+    motionChecking=true;
+    showMotionRetry(true);
+    motionProbeTimer=setTimeout(()=>{
+      if(request!==motionRequest || !motionChecking)return;
+      const partial=samples>0;
+      setMotionEnabled(false);
+      setMotionWarning(partial?'感應資料不足，請握穩裝置並重新檢查。':'未收到體感資料。請點重新檢查授權；若仍無法使用，確認本網站的動作感應器權限及手機系統感應器設定。');
+    },4000);
+  }
+  function retryMotion() {
+    // The call must start synchronously in a trusted click, before any await.
+    enableSensor(requestMotionPermission());
+  }
+  function monitorMotion() {
+    if(motionEnabled && !document.hidden && lastMotionAt && performance.now()-lastMotionAt>3500){
+      setMotionEnabled(false);
+      setMotionWarning('體感資料已中斷，請重新檢查。');
+    }
   }
   function finishLift(cfg) {
     const {peak,dv}=lift;
@@ -786,9 +828,10 @@
     tiltStep((isIOS?1:-1)*Math.asin(g)*180/Math.PI);
   }
   function motionFrame(event) {
-    if(!motionEnabled)return;
+    if(!motionEnabled && !motionChecking)return;
     const a=event.accelerationIncludingGravity;
     if(!a||![a.x,a.y,a.z].every(Number.isFinite))return;
+    lastMotionAt=performance.now();
     if (!baseline) baseline={x:a.x,y:a.y,z:a.z};
     const dx=a.x-baseline.x,dy=a.y-baseline.y,dz=a.z-baseline.z;
     const length=Math.max(1,Math.hypot(baseline.x,baseline.y,baseline.z));
@@ -798,8 +841,16 @@
       baseline.x+=dx*weight;baseline.y+=dy*weight;baseline.z+=dz*weight;
     }
     if (samples<24) {
-      if (samples===0) clearMotionWarning();
-      if (++samples===24)setText(pairedRoom?'controller-motion-status':'pinky-motion-status','體感跳躍已就緒。');
+      if (samples===0) {
+        clearMotionWarning();
+        setText(pairedRoom?'controller-motion-status':'pinky-motion-status','已收到體感資料，請握穩裝置校準。');
+      }
+      if (++samples===24){
+        motionChecking=false;motionEnabled=true;
+        clearTimeout(motionProbeTimer);motionProbeTimer=undefined;
+        showMotionRetry(false);
+        setText(pairedRoom?'controller-motion-status':'pinky-motion-status','體感跳躍已就緒。');
+      }
       return;
     }
     const cfg=sensitivities[$(pairedRoom?'controller-remote-sensitivity':'controller-sensitivity').value]||sensitivities.normal;
@@ -1045,7 +1096,13 @@
       $('pinky-help-open').focus();
     });
     settings.addEventListener('close',()=>showHelp(false));
+    $('pinky-motion-retry')?.addEventListener('click',retryMotion);
+    $('controller-motion-retry')?.addEventListener('click',retryMotion);
     window.addEventListener('devicemotion',motionFrame);
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden && motionEnabled)lastMotionAt=performance.now();
+    });
+    setInterval(monitorMotion,1500);
     window.addEventListener('offline',()=>{
       if(pairedRoom)disconnectPhone('網路已中斷，請重新配對。');
     });
