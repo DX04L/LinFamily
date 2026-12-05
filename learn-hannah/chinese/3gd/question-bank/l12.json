@@ -1,0 +1,1530 @@
+{
+  "schema": "edu-exam-bank-v1",
+  "lesson": "l12",
+  "curriculum": "南一國語三年級上學期",
+  "status": "selected-verified-readable-items",
+  "note": "原始卷私人歸檔；本庫記錄考點、答案與等價重述。未解析掃描卷不視為已收錄。",
+  "sources": {
+    "ZZ111": {
+      "school": "彰化中正國小",
+      "year": 111,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1JdcRfLeJZ6Yructo-5FOIW8uMPpdTwjQ/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "AH112": {
+      "school": "新北安和國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1SqJqjr6kg8ovXj33XWZqWsFxK0R-3urZ/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "AH114": {
+      "school": "新北安和國小",
+      "year": 114,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1sEuUWzeMxcRRWAmHgemd2sJhvepun-oV/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "YP108": {
+      "school": "臺北延平國小",
+      "year": 108,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/10HPgOwi3jYDxY6khq41jfDzcEDtHQzS7/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "SL112": {
+      "school": "臺南勝利國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1nSJvIBKeCx1pTp9OjSnQCb-vD_kbxurt/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "TY113": {
+      "school": "新北桃子腳國小",
+      "year": 113,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1IY1tdDXfdm6V7mJQhLs4fI64l03f4aZn/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "NA112": {
+      "school": "彰化內安國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1FcQDp_DhpPS1W3ZeCUK8aVJ1glRdNBpm/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "AH109": {
+      "school": "新北安和國小",
+      "year": 109,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1vDHddSBunJJ6IoQbJAQcb7zrslfeXHfU/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認；僅採考點與等價重述",
+      "note": "舊版課次不同，僅對應昆蟲保命相關題意"
+    }
+  },
+  "items": [
+    {
+      "id": "l12-exam-methods",
+      "skill": "sec",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "六1–4"
+        },
+        {
+          "source": "AH112",
+          "locator": "五5"
+        },
+        {
+          "source": "AH114",
+          "locator": "五5"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "四種昆蟲防禦方式配對；甲蟲／椿象不可錯置",
+        "answer": "小灰蝶眼斑、竹節蟲偽裝、甲蟲不動、椿象臭味",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "match",
+        "q": "把昆蟲與保命方法配對。",
+        "left": [
+          "小灰蝶",
+          "竹節蟲",
+          "甲蟲（課文例）",
+          "椿象"
+        ],
+        "right": [
+          "眼斑轉移注意",
+          "外形偽裝",
+          "靜止不動",
+          "氣味驅敵"
+        ]
+      },
+      "derived": [
+        {
+          "id": "l12-exam-methods-v1",
+          "parentId": "l12-exam-methods",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "哪個方法最符合竹節蟲？",
+            "opts": [
+              "像枝條般融入環境",
+              "用後翅眼斑吸引注意",
+              "散發難聞氣味",
+              "變成另一種昆蟲"
+            ],
+            "a": 0,
+            "ex": "像枝條般融入環境"
+          }
+        },
+        {
+          "id": "l12-exam-methods-v2",
+          "parentId": "l12-exam-methods",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪組課文昆蟲與方法配對有誤？",
+            "opts": [
+              "椿象－後翅眼斑",
+              "竹節蟲－外形偽裝",
+              "小灰蝶－轉移注意",
+              "甲蟲（課文例）－不動"
+            ],
+            "a": 0,
+            "ex": "椿象－後翅眼斑"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-drop",
+      "skill": "sec",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "五5"
+        },
+        {
+          "source": "YP108",
+          "locator": "三7"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "有些毛毛蟲裝死掉落",
+        "answer": "假死後向下掉落",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪種求生行動符合課文描述的部分毛毛蟲？",
+        "opts": [
+          "裝死並掉落",
+          "變成樹枝",
+          "釋放臭味",
+          "後翅出現眼斑"
+        ],
+        "a": 0,
+        "ex": "裝死並掉落"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-drop-v1",
+          "parentId": "l12-exam-drop",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "毛毛蟲遇威脅時假裝不動並掉下去，可能有何好處？",
+            "opts": [
+              "使敵人失去追蹤機會",
+              "讓自己長大",
+              "增加食物甜度",
+              "變得會飛"
+            ],
+            "a": 0,
+            "ex": "使敵人失去追蹤機會"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-not",
+      "skill": "sec",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "五5"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "判斷未出現的保命方法",
+        "answer": "只在晚上出現非本文例子",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪項不是本課列舉的求生方式？",
+        "opts": [
+          "只在夜晚活動",
+          "偽裝外形",
+          "用氣味驅敵",
+          "假死"
+        ],
+        "a": 0,
+        "ex": "只在夜晚活動"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-not-v1",
+          "parentId": "l12-exam-not",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "若要整理課文中的保命例子，哪個不宜加入？",
+            "opts": [
+              "石虎夜間覓食",
+              "小灰蝶眼斑",
+              "竹節蟲偽裝",
+              "椿象氣味"
+            ],
+            "a": 0,
+            "ex": "石虎夜間覓食"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-main",
+      "skill": "idea",
+      "level": 1,
+      "sources": [
+        {
+          "source": "SL112",
+          "locator": "五4"
+        },
+        {
+          "source": "AH109",
+          "locator": "三、17"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "多個例子共同主旨",
+        "answer": "昆蟲各種防禦方式",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "一段介紹小灰蝶、竹節蟲與椿象的防禦方式，主要重點是？",
+        "opts": [
+          "昆蟲有多樣的求生本領",
+          "所有昆蟲都會飛",
+          "昆蟲都只用臭味",
+          "昆蟲都長得相同"
+        ],
+        "a": 0,
+        "ex": "昆蟲有多樣的求生本領"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-main-v1",
+          "parentId": "l12-exam-main",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "用一句話統整這幾個例子，哪個最好？",
+            "opts": [
+              "不同昆蟲會運用各自的特徵求生。",
+              "所有動物都住水裡。",
+              "每種昆蟲都沒有天敵。",
+              "竹節蟲是植物。"
+            ],
+            "a": 0,
+            "ex": "不同昆蟲會運用各自的特徵求生。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-table",
+      "skill": "idea",
+      "level": 3,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "三10"
+        },
+        {
+          "source": "TY113",
+          "locator": "七6"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "總分總結構及閱讀標題（跨文同能力）",
+        "answer": "先總說，再例證，最後歸納",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "若文章先說昆蟲有多種本領，接著舉三例，最後總結生命力，結構是？",
+        "opts": [
+          "總分總",
+          "只有對話",
+          "先結論再日期",
+          "倒敘日記"
+        ],
+        "a": 0,
+        "ex": "總分總"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-table-v1",
+          "parentId": "l12-exam-table",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪個標題最適合一篇介紹偽裝、警戒色及氣味防禦的說明文？",
+            "opts": [
+              "昆蟲的多樣求生法",
+              "我昨天吃的早餐",
+              "校園運動會",
+              "一棵樹的高度"
+            ],
+            "a": 0,
+            "ex": "昆蟲的多樣求生法"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-comparison",
+      "skill": "pun",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "四9"
+        },
+        {
+          "source": "AH114",
+          "locator": "四9"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "後翅眼斑的比喻同類比較",
+        "answer": "比喻",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪句和把昆蟲翅膀斑紋比作眼睛的手法相同？",
+        "opts": [
+          "清晨的露珠像透明珍珠。",
+          "蝴蝶停在葉上。",
+          "老師拿出書本。",
+          "葉子是綠色的。"
+        ],
+        "a": 0,
+        "ex": "清晨的露珠像透明珍珠。"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-comparison-v1",
+          "parentId": "l12-exam-comparison",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "比喻眼斑像眼睛，主要想說明什麼？",
+            "opts": [
+              "花紋外形的相似之處",
+              "蝴蝶真的有更多眼睛",
+              "每種昆蟲都相同",
+              "翅膀能聽聲音"
+            ],
+            "a": 0,
+            "ex": "花紋外形的相似之處"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-reading",
+      "skill": "sec",
+      "level": 3,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "七2–4"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "跨文新昆蟲防禦例子、共同策略",
+        "answer": "警戒／偽裝／互助比較",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "讀一小段：甲蟲甲的顏色像葉子，昆蟲乙有醒目顏色提醒天敵不要靠近。兩者差別為何？",
+        "opts": [
+          "甲躲避注意，乙用外觀警告",
+          "兩者都靠氣味",
+          "兩者都假死",
+          "兩者都靠唱歌"
+        ],
+        "a": 0,
+        "ex": "甲躲避注意，乙用外觀警告"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-reading-v1",
+          "parentId": "l12-exam-reading",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "閱讀：某種小蟲提供食物給螞蟻，螞蟻則保護小蟲。這是哪種關係？",
+            "opts": [
+              "互相幫助",
+              "單方攻擊",
+              "外形偽裝",
+              "假死逃命"
+            ],
+            "a": 0,
+            "ex": "互相幫助"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-wing",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "四3"
+        },
+        {
+          "source": "ZZ111",
+          "locator": "一10"
+        },
+        {
+          "source": "TY113",
+          "locator": "一14"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "翅字部首、注音",
+        "answer": "羽／ㄔˋ",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "翅的部首是？",
+        "opts": [
+          "羽",
+          "支",
+          "口",
+          "木"
+        ],
+        "a": 0,
+        "ex": "羽"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-wing-v1",
+          "parentId": "l12-exam-wing",
+          "level": 2,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出翅膀的翅的注音。",
+            "a": "ㄔˋ",
+            "plain": true,
+            "ex": "ㄔˋ"
+          }
+        },
+        {
+          "id": "l12-exam-wing-v2",
+          "parentId": "l12-exam-wing",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：後＿（ㄔˋ）。",
+            "a": "翅",
+            "plain": true,
+            "ex": "翅"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-attack",
+      "skill": "doctor",
+      "level": 2,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "三7"
+        },
+        {
+          "source": "AH112",
+          "locator": "二2"
+        },
+        {
+          "source": "NA112",
+          "locator": "二"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "攻擊形近字",
+        "answer": "攻擊",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪個詞寫法正確？",
+        "opts": [
+          "攻擊",
+          "功擊",
+          "攻繫",
+          "工擊"
+        ],
+        "a": 0,
+        "ex": "攻擊"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-attack-v1",
+          "parentId": "l12-exam-attack",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "改正錯字：攻繫。",
+            "a": "攻擊",
+            "plain": true,
+            "ex": "攻擊"
+          }
+        },
+        {
+          "id": "l12-exam-attack-v2",
+          "parentId": "l12-exam-attack",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "依序選字：成＿、＿打。",
+            "opts": [
+              "功／攻",
+              "攻／功",
+              "攻／攻",
+              "功／功"
+            ],
+            "a": 0,
+            "ex": "功／攻"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-skill",
+      "skill": "doctor",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "四4"
+        },
+        {
+          "source": "ZZ111",
+          "locator": "三9"
+        },
+        {
+          "source": "TY113",
+          "locator": "二8"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "技術、演技字形",
+        "answer": "技",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪個字可同時填進「演＿、＿術」？",
+        "opts": [
+          "技",
+          "枝",
+          "支",
+          "肢"
+        ],
+        "a": 0,
+        "ex": "技"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-skill-v1",
+          "parentId": "l12-exam-skill",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "改正錯字：演枝。",
+            "a": "演技",
+            "plain": true,
+            "ex": "演技"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-surround",
+      "skill": "ci",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "四8"
+        },
+        {
+          "source": "NA112",
+          "locator": "二"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "四周詞義、正字",
+        "answer": "周圍各方",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "花園四周有許多樹，四周表示？",
+        "opts": [
+          "周圍各個方向",
+          "只有前方",
+          "一整個星期",
+          "四座山"
+        ],
+        "a": 0,
+        "ex": "周圍各個方向"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-surround-v1",
+          "parentId": "l12-exam-surround",
+          "level": 2,
+          "question": {
+            "t": "typed",
+            "q": "改正錯字：四舟。",
+            "a": "四周",
+            "plain": true,
+            "ex": "四周"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-evolve",
+      "skill": "ci",
+      "level": 2,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "五6"
+        },
+        {
+          "source": "YP108",
+          "locator": "二5"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "演化詞義和字形，原卷標答疑誤",
+        "answer": "演化",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "生物的特徵經過許多世代逐漸改變，叫做什麼？",
+        "opts": [
+          "演化",
+          "演員",
+          "演技",
+          "演戲"
+        ],
+        "a": 0,
+        "ex": "演化"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-evolve-v1",
+          "parentId": "l12-exam-evolve",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "改正錯字：眼化（生物世代變化）。",
+            "a": "演化",
+            "plain": true,
+            "ex": "演化"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-variety",
+      "skill": "split",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "三9"
+        },
+        {
+          "source": "NA112",
+          "locator": "七2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "五花八門的近義",
+        "answer": "各式各樣",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "市集的小物五花八門，意思是？",
+        "opts": [
+          "種類很多",
+          "只有五種",
+          "全部同色",
+          "只有一種"
+        ],
+        "a": 0,
+        "ex": "種類很多"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-variety-v1",
+          "parentId": "l12-exam-variety",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "「各式各樣的求生本領」可換成哪個短語？",
+            "opts": [
+              "五花八門的求生本領",
+              "一模一樣的求生本領",
+              "聞風而逃的求生本領",
+              "一動也不動的求生本領"
+            ],
+            "a": 0,
+            "ex": "五花八門的求生本領"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-real",
+      "skill": "split",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "四11"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "逼真不是就是真的",
+        "answer": "很像真實的",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "模型做得逼真，是指？",
+        "opts": [
+          "很接近真實的樣子",
+          "它就是真的動物",
+          "完全不像原物",
+          "它一定會動"
+        ],
+        "a": 0,
+        "ex": "很接近真實的樣子"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-real-v1",
+          "parentId": "l12-exam-real",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪句恰當使用逼真？",
+            "opts": [
+              "這個紙做的鳥像真的一樣逼真。",
+              "我把逼真放入書包。",
+              "雨傘很逼真地喝水。",
+              "今天是逼真星期日。"
+            ],
+            "a": 0,
+            "ex": "這個紙做的鳥像真的一樣逼真。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-life",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "三4"
+        },
+        {
+          "source": "SL112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "命字部首／字形",
+        "answer": "口",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "生命的命是哪個部首？",
+        "opts": [
+          "口",
+          "人",
+          "卩",
+          "一"
+        ],
+        "a": 0,
+        "ex": "口"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-life-v1",
+          "parentId": "l12-exam-life",
+          "level": 2,
+          "question": {
+            "t": "typed",
+            "q": "填國字：保＿（ㄇㄧㄥˋ）。",
+            "a": "命",
+            "plain": true,
+            "ex": "命"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-poly",
+      "skill": "poly",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "四2"
+        },
+        {
+          "source": "TY113",
+          "locator": "三3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "假裝／放假異音（與偽裝語境相關）",
+        "answer": "ㄐㄧㄚˇ／ㄐㄧㄚˋ",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「假裝、放假」的假讀音依序為？",
+        "opts": [
+          "ㄐㄧㄚˇ／ㄐㄧㄚˋ",
+          "ㄐㄧㄚˋ／ㄐㄧㄚˇ",
+          "ㄐㄧㄚˇ／ㄐㄧㄚˇ",
+          "ㄐㄧㄚˋ／ㄐㄧㄚˋ"
+        ],
+        "a": 0,
+        "ex": "ㄐㄧㄚˇ／ㄐㄧㄚˋ"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-poly-v1",
+          "parentId": "l12-exam-poly",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出假裝的假的注音。",
+            "a": "ㄐㄧㄚˇ",
+            "plain": true,
+            "ex": "ㄐㄧㄚˇ"
+          }
+        },
+        {
+          "id": "l12-exam-poly-v2",
+          "parentId": "l12-exam-poly",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出放假的假的注音。",
+            "a": "ㄐㄧㄚˋ",
+            "plain": true,
+            "ex": "ㄐㄧㄚˋ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-purpose",
+      "skill": "make",
+      "level": 2,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "五1"
+        },
+        {
+          "source": "TY113",
+          "locator": "六"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "為了表目的、因為所以情境",
+        "answer": "為了／因為…所以…",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "＿＿讓自己不易被發現，有些昆蟲的外形與環境相似。",
+        "opts": [
+          "為了",
+          "此外",
+          "但是",
+          "例如"
+        ],
+        "a": 0,
+        "ex": "為了"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-purpose-v1",
+          "parentId": "l12-exam-purpose",
+          "level": 3,
+          "question": {
+            "t": "order",
+            "q": "排列因果句。",
+            "items": [
+              "因為",
+              "小蟲的外形像葉子，",
+              "所以",
+              "天敵較難找到牠。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-strokes",
+      "skill": "chars",
+      "level": 2,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "三2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "節與逼等13畫比較，核對教材筆畫",
+        "answer": "節、逼13畫",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "依國字標準筆畫，哪個字與節的總筆畫數相同？",
+        "opts": [
+          "逼",
+          "竹",
+          "保",
+          "命"
+        ],
+        "a": 0,
+        "ex": "逼"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-strokes-v1",
+          "parentId": "l12-exam-strokes",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "「節」總共幾畫？（輸入數字）",
+            "a": "13",
+            "plain": true,
+            "ex": "13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-昆",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "一13"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：昆蟲",
+        "answer": "昆／ㄎㄨㄣ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿蟲（ㄎㄨㄣ）",
+        "opts": [
+          "昆",
+          "昏",
+          "比",
+          "混"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "昆蟲"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-昆-v1",
+          "parentId": "l12-exam-lex-昆",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：花園裡有各種＿蟲。",
+            "opts": [
+              "昆",
+              "昏",
+              "比",
+              "混"
+            ],
+            "a": 0,
+            "ex": "花園裡有各種昆蟲。"
+          }
+        },
+        {
+          "id": "l12-exam-lex-昆-v2",
+          "parentId": "l12-exam-lex-昆",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿弟（ㄎㄨㄣ）",
+            "a": "昆",
+            "plain": true,
+            "ex": "昆弟"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-擊",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "一16"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：敲擊",
+        "answer": "擊／ㄐㄧˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：敲＿（ㄐㄧˊ）",
+        "opts": [
+          "擊",
+          "繫",
+          "繳",
+          "摯"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "敲擊"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-擊-v1",
+          "parentId": "l12-exam-lex-擊",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：樂手＿鼓伴奏。",
+            "opts": [
+              "擊",
+              "繫",
+              "繳",
+              "摯"
+            ],
+            "a": 0,
+            "ex": "樂手擊鼓伴奏。"
+          }
+        },
+        {
+          "id": "l12-exam-lex-擊-v2",
+          "parentId": "l12-exam-lex-擊",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿鼓（ㄐㄧˊ）",
+            "a": "擊",
+            "plain": true,
+            "ex": "擊鼓"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-演",
+      "skill": "poly",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "一1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "注音：表演",
+        "answer": "演／ㄧㄢˇ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「表演」的「演」讀作什麼？",
+        "opts": [
+          "ㄧㄢˇ",
+          "ㄎㄨㄣ",
+          "ㄍㄨㄥ",
+          "ㄐㄧˊ"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "ㄧㄢˇ"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-演-v1",
+          "parentId": "l12-exam-lex-演",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "「演化」的「演」讀音是？",
+            "opts": [
+              "ㄧㄢˇ",
+              "ㄎㄨㄣ",
+              "ㄍㄨㄥ",
+              "ㄐㄧˊ"
+            ],
+            "a": 0,
+            "plain": true,
+            "ex": "ㄧㄢˇ"
+          }
+        },
+        {
+          "id": "l12-exam-lex-演-v2",
+          "parentId": "l12-exam-lex-演",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出「表演」的「演」注音。",
+            "a": "ㄧㄢˇ",
+            "plain": true,
+            "ex": "ㄧㄢˇ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-保",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "一第一段"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：保持",
+        "answer": "保／ㄅㄠˇ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿持（ㄅㄠˇ）",
+        "opts": [
+          "保",
+          "堡",
+          "呆",
+          "抱"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "保持"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-保-v1",
+          "parentId": "l12-exam-lex-保",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：我們要＿護自然。",
+            "opts": [
+              "保",
+              "堡",
+              "呆",
+              "抱"
+            ],
+            "a": 0,
+            "ex": "我們要保護自然。"
+          }
+        },
+        {
+          "id": "l12-exam-lex-保-v2",
+          "parentId": "l12-exam-lex-保",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿命（ㄅㄠˇ）",
+            "a": "保",
+            "plain": true,
+            "ex": "保命"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-敵",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "二2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "改錯：敵人",
+        "answer": "敵",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿人（ㄉㄧˊ）",
+        "opts": [
+          "敵",
+          "適",
+          "摘",
+          "滴"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "敵人"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-敵-v1",
+          "parentId": "l12-exam-lex-敵",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：動物有時需要躲避天＿。",
+            "opts": [
+              "敵",
+              "適",
+              "摘",
+              "滴"
+            ],
+            "a": 0,
+            "ex": "動物有時需要躲避天敵。"
+          }
+        },
+        {
+          "id": "l12-exam-lex-敵-v2",
+          "parentId": "l12-exam-lex-敵",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：天＿（ㄉㄧˊ）",
+            "a": "敵",
+            "plain": true,
+            "ex": "天敵"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-退",
+      "skill": "poly",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "一7"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "注音：後退",
+        "answer": "退／ㄊㄨㄟˋ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「後退」的「退」讀作什麼？",
+        "opts": [
+          "ㄊㄨㄟˋ",
+          "ㄎㄨㄣ",
+          "ㄍㄨㄥ",
+          "ㄐㄧˊ"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "ㄊㄨㄟˋ"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-退-v1",
+          "parentId": "l12-exam-lex-退",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "「擊退」的「退」讀音是？",
+            "opts": [
+              "ㄊㄨㄟˋ",
+              "ㄎㄨㄣ",
+              "ㄍㄨㄥ",
+              "ㄐㄧˊ"
+            ],
+            "a": 0,
+            "plain": true,
+            "ex": "ㄊㄨㄟˋ"
+          }
+        },
+        {
+          "id": "l12-exam-lex-退-v2",
+          "parentId": "l12-exam-lex-退",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出「後退」的「退」注音。",
+            "a": "ㄊㄨㄟˋ",
+            "plain": true,
+            "ex": "ㄊㄨㄟˋ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-屁",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "四5"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "正字辨識：屁股",
+        "answer": "屁",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿股（ㄆㄧˋ）",
+        "opts": [
+          "屁",
+          "尼",
+          "比",
+          "尾"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "屁股"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-屁-v1",
+          "parentId": "l12-exam-lex-屁",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：跌倒時他的＿股碰到地面。",
+            "opts": [
+              "屁",
+              "尼",
+              "比",
+              "尾"
+            ],
+            "a": 0,
+            "ex": "跌倒時他的屁股碰到地面。"
+          }
+        },
+        {
+          "id": "l12-exam-lex-屁-v2",
+          "parentId": "l12-exam-lex-屁",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：放＿（ㄆㄧˋ）",
+            "a": "屁",
+            "plain": true,
+            "ex": "放屁"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-exam-lex-節",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "一1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：節目",
+        "answer": "節／ㄐㄧㄝˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿目（ㄐㄧㄝˊ）",
+        "opts": [
+          "節",
+          "即",
+          "卻",
+          "結"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "節目"
+      },
+      "derived": [
+        {
+          "id": "l12-exam-lex-節-v1",
+          "parentId": "l12-exam-lex-節",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：我們應該＿省用水。",
+            "opts": [
+              "節",
+              "即",
+              "卻",
+              "結"
+            ],
+            "a": 0,
+            "ex": "我們應該節省用水。"
+          }
+        },
+        {
+          "id": "l12-exam-lex-節-v2",
+          "parentId": "l12-exam-lex-節",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿日（ㄐㄧㄝˊ）",
+            "a": "節",
+            "plain": true,
+            "ex": "節日"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1503 @@
+{
+  "schema": "edu-exam-bank-v1",
+  "lesson": "l11",
+  "curriculum": "南一國語三年級上學期",
+  "status": "selected-verified-readable-items",
+  "note": "原始卷私人歸檔；本庫記錄考點、答案與等價重述。未解析掃描卷不視為已收錄。",
+  "sources": {
+    "ZZ111": {
+      "school": "彰化中正國小",
+      "year": 111,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1JdcRfLeJZ6Yructo-5FOIW8uMPpdTwjQ/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "NA112": {
+      "school": "彰化內安國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1FcQDp_DhpPS1W3ZeCUK8aVJ1glRdNBpm/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "AH112": {
+      "school": "新北安和國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1SqJqjr6kg8ovXj33XWZqWsFxK0R-3urZ/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "GX110": {
+      "school": "彰化廣興國小",
+      "year": 110,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1QxtypJlI0fdlaSSPAxR_Vvd7WwmZPpSt/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "SL112": {
+      "school": "臺南勝利國小",
+      "year": 112,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1nSJvIBKeCx1pTp9OjSnQCb-vD_kbxurt/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "TY113": {
+      "school": "新北桃子腳國小",
+      "year": 113,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1IY1tdDXfdm6V7mJQhLs4fI64l03f4aZn/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "AH114": {
+      "school": "新北安和國小",
+      "year": 114,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1sEuUWzeMxcRRWAmHgemd2sJhvepun-oV/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認，公開僅等價重述"
+    }
+  },
+  "items": [
+    {
+      "id": "l11-exam-recipient",
+      "skill": "sec",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "五8"
+        },
+        {
+          "source": "NA112",
+          "locator": "五5"
+        },
+        {
+          "source": "AH112",
+          "locator": "五2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "石虎告白對象，原卷標答有疑按課意",
+        "answer": "人類",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "石虎在課文中向誰說出自己的心願？",
+        "opts": [
+          "人類",
+          "其他石虎",
+          "老虎",
+          "青蛙"
+        ],
+        "a": 0,
+        "ex": "人類"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-recipient-v1",
+          "parentId": "l11-exam-recipient",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "石虎向讀者說出困境，期盼哪一方改變作法？",
+            "opts": [
+              "人類",
+              "太陽",
+              "河流",
+              "野兔"
+            ],
+            "a": 0,
+            "ex": "人類"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-wish",
+      "skill": "sec",
+      "level": 1,
+      "sources": [
+        {
+          "source": "GX110",
+          "locator": "三3"
+        },
+        {
+          "source": "AH112",
+          "locator": "五2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "石虎希望保留家園",
+        "answer": "還給牠們安全家園",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "石虎最後最想要人們做什麼？",
+        "opts": [
+          "保留適合生活的家園",
+          "教牠做家務",
+          "幫牠買玩具",
+          "把牠當寵物"
+        ],
+        "a": 0,
+        "ex": "保留適合生活的家園"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-wish-v1",
+          "parentId": "l11-exam-wish",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "哪個行動最符合石虎的期望？",
+            "opts": [
+              "保護原本的山林與田野",
+              "擴大獵捕活動",
+              "設置更多捕獸夾",
+              "任意使用毒餌"
+            ],
+            "a": 0,
+            "ex": "保護原本的山林與田野"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-habitat",
+      "skill": "sec",
+      "level": 1,
+      "sources": [
+        {
+          "source": "SL112",
+          "locator": "閱讀石虎1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "石虎棲地",
+        "answer": "田野與森林交界",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪裡較適合石虎活動？",
+        "opts": [
+          "田野鄰近山林的地方",
+          "冰原",
+          "海底",
+          "沙漠中心"
+        ],
+        "a": 0,
+        "ex": "田野鄰近山林的地方"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-habitat-v1",
+          "parentId": "l11-exam-habitat",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "保留田野與森林連接的地方主要能幫助什麼？",
+            "opts": [
+              "保護野生動物生活空間",
+              "增加商場面積",
+              "讓汽車行駛更快",
+              "讓動物變成寵物"
+            ],
+            "a": 0,
+            "ex": "保護野生動物生活空間"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-protection",
+      "skill": "sec",
+      "level": 2,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "三13"
+        },
+        {
+          "source": "SL112",
+          "locator": "閱讀石虎3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "不宜將野生石虎關入動物園作一般保育，尊重生命",
+        "answer": "保留安全棲地、減少人為威脅",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪個做法較不符合石虎保育訴求？",
+        "opts": [
+          "把野生石虎任意抓走飼養",
+          "道路注意減速",
+          "減少過度開發",
+          "不設捕獸陷阱"
+        ],
+        "a": 0,
+        "ex": "把野生石虎任意抓走飼養"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-protection-v1",
+          "parentId": "l11-exam-protection",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "新道路經過石虎活動區，哪項措施最能減少衝突？",
+            "opts": [
+              "設置安全通行措施並提醒減速",
+              "把所有樹砍光",
+              "增加夜間車速",
+              "放置捕獸夾"
+            ],
+            "a": 0,
+            "ex": "設置安全通行措施並提醒減速"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-nature",
+      "skill": "idea",
+      "level": 3,
+      "sources": [
+        {
+          "source": "SL112",
+          "locator": "閱讀石虎2–3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "延伸說明文與主旨辨識",
+        "answer": "說明文；尊重生命",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "一段客觀介紹石虎棲地、食物和威脅的文字，屬於哪種文體？",
+        "opts": [
+          "說明文",
+          "童詩",
+          "日記",
+          "邀請卡"
+        ],
+        "a": 0,
+        "ex": "說明文"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-nature-v1",
+          "parentId": "l11-exam-nature",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "這類文章介紹棲地遭破壞的問題，主要希望讀者理解什麼？",
+            "opts": [
+              "野生生命也需要安全環境",
+              "石虎是寵物",
+              "只能在動物園看動物",
+              "所有道路都不能使用"
+            ],
+            "a": 0,
+            "ex": "野生生命也需要安全環境"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-visual",
+      "skill": "pun",
+      "level": 2,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "三8"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "視覺描寫：額頭白紋、眼線與斑點",
+        "answer": "視覺",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "描述石虎身上的白紋與黑點，主要運用哪種感官？",
+        "opts": [
+          "視覺",
+          "嗅覺",
+          "味覺",
+          "聽覺"
+        ],
+        "a": 0,
+        "ex": "視覺"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-visual-v1",
+          "parentId": "l11-exam-visual",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪句也運用視覺描寫？",
+            "opts": [
+              "小鳥有亮黃色的羽毛。",
+              "鳥鳴清脆。",
+              "花朵散發香氣。",
+              "石頭摸起來粗糙。"
+            ],
+            "a": 0,
+            "ex": "小鳥有亮黃色的羽毛。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-wan",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "四5"
+        },
+        {
+          "source": "TY113",
+          "locator": "一1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "萬字部首、字形",
+        "answer": "艸",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "萬字的部首是？",
+        "opts": [
+          "艸",
+          "田",
+          "禸",
+          "日"
+        ],
+        "a": 0,
+        "ex": "艸"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-wan-v1",
+          "parentId": "l11-exam-wan",
+          "level": 2,
+          "question": {
+            "t": "typed",
+            "q": "填字：千＿（ㄨㄢˋ）不要忘記。",
+            "a": "萬",
+            "plain": true,
+            "ex": "萬"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-cat",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "二1"
+        },
+        {
+          "source": "ZZ111",
+          "locator": "二5"
+        },
+        {
+          "source": "TY113",
+          "locator": "一3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "貓字形、音",
+        "answer": "貓 ㄇㄠ",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪個詞語寫法正確？",
+        "opts": [
+          "小貓",
+          "小貌",
+          "小苗",
+          "小描"
+        ],
+        "a": 0,
+        "ex": "小貓"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-cat-v1",
+          "parentId": "l11-exam-cat",
+          "level": 2,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出貓咪的貓的注音。",
+            "a": "ㄇㄠ",
+            "plain": true,
+            "ex": "ㄇㄠ"
+          }
+        },
+        {
+          "id": "l11-exam-cat-v2",
+          "parentId": "l11-exam-cat",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填字：野＿（ㄇㄠ）。",
+            "a": "貓",
+            "plain": true,
+            "ex": "貓"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-occupy",
+      "skill": "poly",
+      "level": 2,
+      "sources": [
+        {
+          "source": "ZZ111",
+          "locator": "七1–2"
+        },
+        {
+          "source": "AH112",
+          "locator": "三一己"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "占卜／占領異音，形近字",
+        "answer": "ㄓㄢ／ㄓㄢˋ",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「占卜、占領」的占依序讀作？",
+        "opts": [
+          "ㄓㄢ／ㄓㄢˋ",
+          "ㄓㄢˋ／ㄓㄢ",
+          "ㄓㄢˋ／ㄓㄢˋ",
+          "ㄓㄢ／ㄓㄢ"
+        ],
+        "a": 0,
+        "ex": "ㄓㄢ／ㄓㄢˋ"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-occupy-v1",
+          "parentId": "l11-exam-occupy",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出占領的占的注音。",
+            "a": "ㄓㄢˋ",
+            "plain": true,
+            "ex": "ㄓㄢˋ"
+          }
+        },
+        {
+          "id": "l11-exam-occupy-v2",
+          "parentId": "l11-exam-occupy",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出占卜的占的注音。",
+            "a": "ㄓㄢ",
+            "plain": true,
+            "ex": "ㄓㄢ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-occupy-write",
+      "skill": "doctor",
+      "level": 2,
+      "sources": [
+        {
+          "source": "GX110",
+          "locator": "二5"
+        },
+        {
+          "source": "AH112",
+          "locator": "三一己"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "占為己有字形",
+        "answer": "占",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "不應把別人的東西＿為己有。",
+        "opts": [
+          "占",
+          "站",
+          "讚",
+          "沾"
+        ],
+        "a": 0,
+        "ex": "占"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-occupy-write-v1",
+          "parentId": "l11-exam-occupy-write",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "改正錯字：站為己有。",
+            "a": "占為己有",
+            "plain": true,
+            "ex": "占為己有"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-alone",
+      "skill": "ci",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "四3"
+        },
+        {
+          "source": "TY113",
+          "locator": "四"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "獨來獨往與獨一無二情境辨析",
+        "answer": "單獨行動／無可替代",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "有些動物平常自己行動，很少結伴。適合形容為？",
+        "opts": [
+          "獨來獨往",
+          "獨一無二",
+          "三五成群",
+          "五花八門"
+        ],
+        "a": 0,
+        "ex": "獨來獨往"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-alone-v1",
+          "parentId": "l11-exam-alone",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "這件禮物是親手製作、全世界只有一份。適合用什麼形容？",
+            "opts": [
+              "獨一無二",
+              "獨來獨往",
+              "占為己有",
+              "威風凜凜"
+            ],
+            "a": 0,
+            "ex": "獨一無二"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-unique",
+      "skill": "split",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "三二4"
+        },
+        {
+          "source": "NA112",
+          "locator": "四3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "獨一無二詞義",
+        "answer": "沒有相同的",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「這幅畫獨一無二」主要表示？",
+        "opts": [
+          "非常特別，沒有另一幅相同的",
+          "有一大群人畫畫",
+          "畫家獨自出門",
+          "畫作被人占用"
+        ],
+        "a": 0,
+        "ex": "非常特別，沒有另一幅相同的"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-unique-v1",
+          "parentId": "l11-exam-unique",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪個詞最接近獨一無二？",
+            "opts": [
+              "舉世無雙",
+              "各式各樣",
+              "不分彼此",
+              "三五成群"
+            ],
+            "a": 0,
+            "ex": "舉世無雙"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-capture",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "NA112",
+          "locator": "三3"
+        },
+        {
+          "source": "AH112",
+          "locator": "一2-5"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "捉部首及字形",
+        "answer": "手",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "捉的部首是？",
+        "opts": [
+          "手",
+          "足",
+          "口",
+          "木"
+        ],
+        "a": 0,
+        "ex": "手"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-capture-v1",
+          "parentId": "l11-exam-capture",
+          "level": 2,
+          "question": {
+            "t": "typed",
+            "q": "填字：捕＿（ㄓㄨㄛ）。",
+            "a": "捉",
+            "plain": true,
+            "ex": "捉"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-taiwan",
+      "skill": "doctor",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "二2"
+        },
+        {
+          "source": "AH112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "臺灣正字，臺、灣",
+        "answer": "臺灣",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "依本課課本用字，哪個詞正確？",
+        "opts": [
+          "臺灣",
+          "臺彎",
+          "壺灣",
+          "臺戀"
+        ],
+        "a": 0,
+        "ex": "臺灣"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-taiwan-v1",
+          "parentId": "l11-exam-taiwan",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "依本課寫法，改正：臺彎。",
+            "a": "臺灣",
+            "plain": true,
+            "ex": "臺灣"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-wei",
+      "skill": "split",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "四11"
+        },
+        {
+          "source": "AH114",
+          "locator": "六一丙"
+        },
+        {
+          "source": "ZZ111",
+          "locator": "二6"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "威風詞義及威風凜凜",
+        "answer": "有氣勢",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "威風凜凜形容什麼？",
+        "opts": [
+          "氣勢令人敬畏",
+          "天氣寒冷",
+          "心情悲傷",
+          "行走緩慢"
+        ],
+        "a": 0,
+        "ex": "氣勢令人敬畏"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-wei-v1",
+          "parentId": "l11-exam-wei",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪句最適合用威風形容？",
+            "opts": [
+              "獅子站在岩石上，氣勢十足。",
+              "小魚安靜游動。",
+              "窗戶結了一層霜。",
+              "小孩慢慢入睡。"
+            ],
+            "a": 0,
+            "ex": "獅子站在岩石上，氣勢十足。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-change",
+      "skill": "make",
+      "level": 2,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "七1"
+        },
+        {
+          "source": "NA112",
+          "locator": "八2"
+        },
+        {
+          "source": "SL112",
+          "locator": "六2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "越來越…也越來越…句型",
+        "answer": "兩個逐漸改變情況",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "哪句正確使用兩個逐漸變化的情況？",
+        "opts": [
+          "天氣越來越暖，花也越開越多。",
+          "天氣越來越昨天，花也越來越。",
+          "我越來越一支筆。",
+          "桌子越來越書包。"
+        ],
+        "a": 0,
+        "ex": "天氣越來越暖，花也越開越多。"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-change-v1",
+          "parentId": "l11-exam-change",
+          "level": 3,
+          "question": {
+            "t": "order",
+            "q": "重組句子。",
+            "items": [
+              "樹木越來越多，",
+              "鳥兒",
+              "也越來越常出現。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-early",
+      "skill": "make",
+      "level": 2,
+      "sources": [
+        {
+          "source": "GX110",
+          "locator": "四4"
+        },
+        {
+          "source": "AH112",
+          "locator": "四12"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "早在…就…句型",
+        "answer": "早於某時間發生",
+        "verification": "題意以可讀原卷核對；答案以語義／教材核對",
+        "reuse": "等價重述（非原卷逐字）"
+      },
+      "question": {
+        "t": "choice",
+        "q": "早在上個星期，大家＿＿已開始準備。",
+        "opts": [
+          "就",
+          "卻沒有",
+          "和",
+          "或者"
+        ],
+        "a": 0,
+        "ex": "就"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-early-v1",
+          "parentId": "l11-exam-early",
+          "level": 3,
+          "question": {
+            "t": "choice",
+            "q": "哪句使用早在…就…的時間關係？",
+            "opts": [
+              "早在開學前，我就把書包整理好了。",
+              "我在教室裡讀書。",
+              "老師說明新作業。",
+              "放學後我回家。"
+            ],
+            "a": 0,
+            "ex": "早在開學前，我就把書包整理好了。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-額",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "SL112",
+          "locator": "一1"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：額頭",
+        "answer": "額／ㄜˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿頭（ㄜˊ）",
+        "opts": [
+          "額",
+          "客",
+          "顏",
+          "頰"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "額頭"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-額-v1",
+          "parentId": "l11-exam-lex-額",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：他的＿頭上流著汗。",
+            "opts": [
+              "額",
+              "客",
+              "顏",
+              "頰"
+            ],
+            "a": 0,
+            "ex": "他的額頭上流著汗。"
+          }
+        },
+        {
+          "id": "l11-exam-lex-額-v2",
+          "parentId": "l11-exam-lex-額",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿外（ㄜˊ）",
+            "a": "額",
+            "plain": true,
+            "ex": "額外"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-虎",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH114",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：老虎",
+        "answer": "虎／ㄏㄨˇ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：老＿（ㄏㄨˇ）",
+        "opts": [
+          "虎",
+          "處",
+          "號",
+          "虛"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "老虎"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-虎-v1",
+          "parentId": "l11-exam-lex-虎",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：動物園裡有老＿。",
+            "opts": [
+              "虎",
+              "處",
+              "號",
+              "虛"
+            ],
+            "a": 0,
+            "ex": "動物園裡有老虎。"
+          }
+        },
+        {
+          "id": "l11-exam-lex-虎-v2",
+          "parentId": "l11-exam-lex-虎",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：石＿（ㄏㄨˇ）",
+            "a": "虎",
+            "plain": true,
+            "ex": "石虎"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-灣",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：臺灣",
+        "answer": "灣／ㄨㄢ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：臺＿（ㄨㄢ）",
+        "opts": [
+          "灣",
+          "彎",
+          "戀",
+          "蠻"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "臺灣"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-灣-v1",
+          "parentId": "l11-exam-lex-灣",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：船停在海＿裡。",
+            "opts": [
+              "灣",
+              "彎",
+              "戀",
+              "蠻"
+            ],
+            "a": 0,
+            "ex": "船停在海灣裡。"
+          }
+        },
+        {
+          "id": "l11-exam-lex-灣-v2",
+          "parentId": "l11-exam-lex-灣",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：海＿（ㄨㄢ）",
+            "a": "灣",
+            "plain": true,
+            "ex": "海灣"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-獨",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：獨自",
+        "answer": "獨／ㄉㄨˊ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿自（ㄉㄨˊ）",
+        "opts": [
+          "獨",
+          "濁",
+          "燭",
+          "觸"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "獨自"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-獨-v1",
+          "parentId": "l11-exam-lex-獨",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：他＿自完成作業。",
+            "opts": [
+              "獨",
+              "濁",
+              "燭",
+              "觸"
+            ],
+            "a": 0,
+            "ex": "他獨自完成作業。"
+          }
+        },
+        {
+          "id": "l11-exam-lex-獨-v2",
+          "parentId": "l11-exam-lex-獨",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿立（ㄉㄨˊ）",
+            "a": "獨",
+            "plain": true,
+            "ex": "獨立"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-祖",
+      "skill": "poly",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "四3"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "注音同異：媽祖",
+        "answer": "祖／ㄗㄨˇ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "「媽祖」的「祖」讀作什麼？",
+        "opts": [
+          "ㄗㄨˇ",
+          "ㄜˊ",
+          "ㄏㄨˇ",
+          "ㄇㄠ"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "ㄗㄨˇ"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-祖-v1",
+          "parentId": "l11-exam-lex-祖",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "「祖先」的「祖」讀音是？",
+            "opts": [
+              "ㄗㄨˇ",
+              "ㄜˊ",
+              "ㄏㄨˇ",
+              "ㄇㄠ"
+            ],
+            "a": 0,
+            "plain": true,
+            "ex": "ㄗㄨˇ"
+          }
+        },
+        {
+          "id": "l11-exam-lex-祖-v2",
+          "parentId": "l11-exam-lex-祖",
+          "level": 3,
+          "question": {
+            "t": "zhuyin",
+            "q": "組出「媽祖」的「祖」注音。",
+            "a": "ㄗㄨˇ",
+            "plain": true,
+            "ex": "ㄗㄨˇ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-蛙",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：青蛙",
+        "answer": "蛙／ㄨㄚ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：青＿（ㄨㄚ）",
+        "opts": [
+          "蛙",
+          "娃",
+          "哇",
+          "佳"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "青蛙"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-蛙-v1",
+          "parentId": "l11-exam-lex-蛙",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：池塘裡有一隻青＿。",
+            "opts": [
+              "蛙",
+              "娃",
+              "哇",
+              "佳"
+            ],
+            "a": 0,
+            "ex": "池塘裡有一隻青蛙。"
+          }
+        },
+        {
+          "id": "l11-exam-lex-蛙-v2",
+          "parentId": "l11-exam-lex-蛙",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：＿鳴（ㄨㄚ）",
+            "a": "蛙",
+            "plain": true,
+            "ex": "蛙鳴"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-類",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：肉類",
+        "answer": "類／ㄌㄟˋ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：肉＿（ㄌㄟˋ）",
+        "opts": [
+          "類",
+          "賴",
+          "頗",
+          "累"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "肉類"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-類-v1",
+          "parentId": "l11-exam-lex-類",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：這家店賣很多種＿的書。",
+            "opts": [
+              "類",
+              "賴",
+              "頗",
+              "累"
+            ],
+            "a": 0,
+            "ex": "這家店賣很多種類的書。"
+          }
+        },
+        {
+          "id": "l11-exam-lex-類-v2",
+          "parentId": "l11-exam-lex-類",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：人＿（ㄌㄟˋ）",
+            "a": "類",
+            "plain": true,
+            "ex": "人類"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-雞",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "AH112",
+          "locator": "一2"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "國字注音：雞肉",
+        "answer": "雞／ㄐㄧ",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：＿肉（ㄐㄧ）",
+        "opts": [
+          "雞",
+          "鴨",
+          "稚",
+          "難"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "雞肉"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-雞-v1",
+          "parentId": "l11-exam-lex-雞",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：清晨公＿開始啼叫。",
+            "opts": [
+              "雞",
+              "鴨",
+              "稚",
+              "難"
+            ],
+            "a": 0,
+            "ex": "清晨公雞開始啼叫。"
+          }
+        },
+        {
+          "id": "l11-exam-lex-雞-v2",
+          "parentId": "l11-exam-lex-雞",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：公＿（ㄐㄧ）",
+            "a": "雞",
+            "plain": true,
+            "ex": "公雞"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11-exam-lex-肉",
+      "skill": "chars",
+      "level": 1,
+      "sources": [
+        {
+          "source": "TY113",
+          "locator": "二5"
+        }
+      ],
+      "sourceItem": {
+        "assessment": "改錯：雞肉",
+        "answer": "肉",
+        "verification": "原卷可讀題意與課程字詞核對；非原卷全文，答案獨立核對",
+        "reuse": "等價重述"
+      },
+      "question": {
+        "t": "choice",
+        "q": "選出正確國字：雞＿（ㄖㄡˋ）",
+        "opts": [
+          "肉",
+          "內",
+          "入",
+          "兩"
+        ],
+        "a": 0,
+        "plain": true,
+        "ex": "雞肉"
+      },
+      "derived": [
+        {
+          "id": "l11-exam-lex-肉-v1",
+          "parentId": "l11-exam-lex-肉",
+          "level": 1,
+          "question": {
+            "t": "choice",
+            "q": "依句意選字：芒果的果＿很香甜。",
+            "opts": [
+              "肉",
+              "內",
+              "入",
+              "兩"
+            ],
+            "a": 0,
+            "ex": "芒果的果肉很香甜。"
+          }
+        },
+        {
+          "id": "l11-exam-lex-肉-v2",
+          "parentId": "l11-exam-lex-肉",
+          "level": 3,
+          "question": {
+            "t": "typed",
+            "q": "填國字：果＿（ㄖㄡˋ）",
+            "a": "肉",
+            "plain": true,
+            "ex": "果肉"
+          }
+        }
+      ]
+    }
+  ]
+}

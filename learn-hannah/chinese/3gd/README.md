@@ -1,6 +1,11 @@
 # Learn Hannah｜三年級國語（南一版三上）
-版本：20261205e｜[Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)
+版本：20261205f｜[Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)
 入口：https://linfamily.pages.dev/learn-hannah/chinese/3gd/ ｜ 第八課 #/l08、第九課 #/l09、第十一課 #/l11、第十二課 #/l12
+
+## 20261205f｜獨立既有考古題庫與 v1.4 命題家族整合
+先讀 [共用 README](../../README.md) 與 [Core AI Education Engine 最新正本第9、10節](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)。四課各自的 [獨立來源題庫](question-bank/README.md) 實際接入出題：101筆來源考點／等價代表題、148筆具 parentId 的衍生題，並保留上一版20個命題家族、40道代表與衍生題、原1088個補充題。合計1377個可評分模板（310、356、354、357）。
+原始試卷或答案檔已歸檔52個（含重複副本，不等於52份獨立考卷），未解析掃描卷不算已分析；命題頻率仍按原有可比樣本分母，不硬把檔案數當頻率。各課實際優先使用來源題、避免重複、維持九類能力及弱點適性，原進度、ID、星心不變。尚未達到廣泛跨卷分析飽和，標候選研究待補。
+下列 20261205e 數字為歷史里程碑。
 
 ## 20261205e｜Education Engine v1.4 追溯補強（候選版）
 

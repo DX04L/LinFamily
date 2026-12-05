@@ -5,7 +5,7 @@
   const clean=s=>String(s??'').replace(/\{\d\}/g,'');
   const uniq=a=>[...new Set(a)];
   const mix=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-  const newStage=()=>({n:0,hearts:3,earned:false,current:null,pending:null,seen:{},recent:[],bias:null});
+  const newStage=()=>({n:0,hearts:3,earned:false,current:null,pending:null,seen:{},recent:[],bias:null,examSeen:{},familySeen:{},familyRecent:[]});
   const initial=()=>({version:1,stages:{1:newStage(),2:newStage(),3:newStage()},stats:{},presentations:{},drafts:{},writing:{},reports:[],aiDaily:{date:'',n:0},coach:''});
   const choice=(id,skill,level,q,a,opts,extra={})=>({id,skill,level,t:'choice',q,opts:uniq([a,...opts.filter(x=>x!==a)]).slice(0,4),a:0,...extra});
   function pool(L){
@@ -52,13 +52,27 @@
       ];
       high.forEach(([skill,q,a,opts],i)=>out.push(choice('l08-reason-'+i,skill,3,q,a,opts,{ex:a})));
     }
-    // Preserve all legacy IDs; evidence-based samples are appended under stable IDs.
-    for(const q of out)q.bankKind='legacy';
+    // Original curriculum items are supplementary, never relabelled as past exams.
+    out=out.map(q=>({...q,origin:'supplementary',bankKind:'legacy'}));
     for(const pattern of L.patternBank?.patterns||[]){
       const f=pattern.frequency||{}, priority=f.denominator>0?Math.min(2.5,2.5*f.observedPapers/f.denominator):0;
       for(const sample of pattern.samples||[]){
         if(!['representative','derived'].includes(sample.kind)||sample.parentPatternId!==pattern.patternId)continue;
-        out.push({...sample,id:'pattern-'+sample.sampleId,skill:pattern.skill,bankKind:sample.kind,patternPriority:priority});
+        out.push({...sample,id:'pattern-'+sample.sampleId,skill:pattern.skill,bankKind:sample.kind,patternPriority:priority,origin:sample.kind==='representative'?'pattern-representative':'pattern-derived'});
+      }
+    }
+
+    const bank=L.examBank;
+    if(bank){
+      if(bank.schema!=='edu-exam-bank-v1'||bank.lesson!==L.id||!Array.isArray(bank.items)||!bank.items.length)throw Error('Invalid exam bank');
+      for(const e of bank.items){
+        if(!e.sources?.length||e.sources.some(s=>!bank.sources[s.source]||!s.locator)||!SKILLS[e.skill])throw Error('Invalid source mapping '+e.id);
+        const meta={skill:e.skill,familyId:e.id,sources:e.sources.map(s=>({...s,school:bank.sources[s.source].school,year:bank.sources[s.source].year,url:bank.sources[s.source].url}))};
+        out.push({...e.question,...meta,id:e.id,level:e.level,origin:'past-exam-adapted'});
+        for(const v of e.derived||[]){
+          if(v.parentId!==e.id)throw Error('Invalid derived parent '+v.id);
+          out.push({...v.question,...meta,id:v.id,parentId:e.id,level:v.level,origin:'exam-derived'});
+        }
       }
     }
     return out.filter(q=>q.t!=='choice'||(q.opts.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length));
@@ -71,19 +85,21 @@
     let p=candidates.filter(q=>!s.recent.includes(q.id));
     if(!p.length)p=candidates;
     if(unseen.length&&p.some(q=>unseen.includes(q.skill)))p=p.filter(q=>unseen.includes(q.skill));
-    // Once broad skill coverage is satisfied, sample every eligible evidenced family.
-    // Missing field in existing saved sessions is treated as an empty map, never resetting progress.
-    else if(!unseen.length&&p.some(q=>q.parentPatternId&&!s.patternSeen?.[q.parentPatternId]))
-      p=p.filter(q=>q.parentPatternId&&!s.patternSeen?.[q.parentPatternId]);
+    else if(!unseen.length&&p.some(q=>q.parentPatternId&&!s.patternSeen?.[q.parentPatternId]))p=p.filter(q=>q.parentPatternId&&!s.patternSeen?.[q.parentPatternId]);
+    // Avoid immediate repetition of equivalent exam family, while keeping required skill coverage.
+    const freshFamily=p.filter(q=>!q.familyId||!(s.familyRecent||[]).includes(q.familyId));if(freshFamily.length)p=freshFamily;
     let min=Math.min(...skills.map(k=>s.seen[k]||0));
+    // Prefer unread source families before supplemental items, while keeping skills balanced.
+    const priority=p.filter(q=>q.familyId&&!s.examSeen?.[q.id]&&(s.seen[q.skill]||0)<=min+2);
+    if(priority.length)p=priority;
     const floor=lv===3?2:1, base=Math.max(floor,Math.min(lv,s.inner||lv));
     const target=Math.max(floor,Math.min(lv,base+(s.bias?.remaining>0?(s.bias.direction==='ease'?-1:s.bias.direction==='challenge'?1:0):0)));
     const score=q=>{
       const a=stats[q.id]||{n:0,ok:0,wrong:0}, count=s.seen[q.skill]||0;
       const weak=a.n?(a.wrong||0)/a.n:0;
       const bias=s.bias?.remaining>0&&s.bias.skill===q.skill?3.5:0;
-      const evidencePriority=(q.patternPriority||0)*(a.n===0?1:0.35);
-      return (a.n===0?2.5:0)+weak*3+((a.wrong||0)>0?0.2:0)+(q.level===target?2.2:0)-Math.min(7,count-min)*1.8+bias+evidencePriority+r()*.65;
+      const exam=q.familyId?(s.examSeen?.[q.id]?0.4:(s.familySeen?.[q.familyId]?4.0:6.0)):0;
+      return exam+(q.patternPriority||0)*(a.n===0?1:0.35)+(a.n===0?2.5:0)+weak*3+((a.wrong||0)>0?0.2:0)+(q.level===target?2.2:0)-Math.min(7,count-min)*1.8+bias+r()*.65;
     };
     return p.map(q=>({q,score:score(q)})).sort((a,b)=>b.score-a.score)[0]?.q||null;
   }
@@ -106,8 +122,10 @@
   function answer(state,lv,q,ok){
     const s=state.stages[lv];if(!s.current||s.current.id!==q.id||s.pending||s.earned)return false;
     const a=state.stats[q.id]||(state.stats[q.id]={n:0,ok:0,wrong:0});a.n++;if(ok)a.ok++;else a.wrong++;
-    s.seen[q.skill]=(s.seen[q.skill]||0)+1;
-    if(q.parentPatternId){s.patternSeen=s.patternSeen||{};s.patternSeen[q.parentPatternId]=(s.patternSeen[q.parentPatternId]||0)+1;}s.recent=[...s.recent,q.id].slice(-5);
+    s.seen[q.skill]=(s.seen[q.skill]||0)+1;s.recent=[...s.recent,q.id].slice(-5);
+    if(q.familyId){s.examSeen ||= {};s.examSeen[q.id]=(s.examSeen[q.id]||0)+1;s.familySeen ||= {};s.familySeen[q.familyId]=(s.familySeen[q.familyId]||0)+1;s.familyRecent=[...(s.familyRecent||[]),q.familyId].slice(-2);}
+    else s.familyRecent=[...(s.familyRecent||[]),null].slice(-2);
+    if(q.parentPatternId){s.patternSeen ||= {};s.patternSeen[q.parentPatternId]=(s.patternSeen[q.parentPatternId]||0)+1;}
     s.current=null;s.reportStreak=0;
     const floor=lv===3?2:1;
     s.inner=s.inner||lv;
@@ -174,7 +192,7 @@
       if(state.reports.length){const btn=document.createElement('button');btn.className='btn ghost';btn.textContent='匯出題目回報 ('+state.reports.length+')';btn.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state.reports,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=L.id+'-question-reports.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};app.append(btn);}
     }
     function report(q,lv){
-      let record={version:'20261205e',lesson:L.id,stage:lv,question:{...q},time:new Date().toISOString()};
+      let record={version:'20261205f',lesson:L.id,stage:lv,question:{...q},time:new Date().toISOString()};
       state.reports.push(record);save();toast('題目回報已儲存在本機。');
     }
     function challenge(lv){
@@ -187,7 +205,7 @@
       let q=pending?all.find(x=>x.id===pending.id):next(all,state,lv);
       if(!q){app.innerHTML='<p>暫時找不到題目，請回課程。</p>';return;}
       save();
-      app.innerHTML=`<div class="card">${header(lv)}<p class="muted">${esc(labels[q.skill])}</p><div id="qbox"></div><div id="fb"></div><div class="row end" style="margin-top:10px"><button class="btn ghost" id="report">題目有問題</button></div></div>`;
+      app.innerHTML=`<div class="card">${header(lv)}<p class="muted" data-question-origin="${q.origin}">${esc(labels[q.skill])}${q.familyId?`・${q.origin==='past-exam-adapted'?'考古題改編':'考古題衍生'}`:''}</p><div id="qbox"></div><div id="fb"></div><div class="row end" style="margin-top:10px"><button class="btn ghost" id="report">題目有問題</button></div></div>`;
       $('#report').onclick=()=>{if(!confirm('回報這題有問題？'))return;report(q,lv);$('#report').disabled=true;if(!s.pending&&(s.reportStreak||0)<2){s.reportStreak=(s.reportStreak||0)+1;s.recent=[...s.recent,q.id].slice(-5);s.current=null;save();challenge(lv);} };
       if(pending)return feedback(lv,q);
       const done=r=>{if(!answer(state,lv,q,!!r.ok))return;save();if(r.ok&&state.stages[lv].n%5===0)celebrate(state.stages[lv].earned);feedback(lv,q);};

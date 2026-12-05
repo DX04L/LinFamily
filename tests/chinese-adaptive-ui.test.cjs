@@ -95,6 +95,20 @@ const KEY='linfamily_learn_3gd_adaptive_v1_l08';
     await page.getByText('答對了！',{exact:true}).waitFor();
     assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].n,key),1);
    }
+   for(const id of ['l08','l09','l11','l12']){
+    const bank=require('../learn-hannah/chinese/3gd/question-bank/'+id+'.json');
+    const item=bank.items.find(x=>x.level===1&&x.question.t==='choice');
+    const key='linfamily_learn_3gd_adaptive_v1_'+id;
+    const before=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+    before.stages[1].current={id:item.id,order:item.question.opts.map((_,i)=>i)};
+    before.stages[1].pending=null;
+    await page.evaluate(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key,state:before});
+    await page.goto(url+'?sourceFixture='+id+'#/'+id+'/challenge/1');
+    await page.locator('[data-question-origin="past-exam-adapted"]').waitFor();
+    await page.locator('#qa [data-i="0"]').click();await page.getByText('答對了！',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stages[1].n,key),before.stages[1].n+1);
+    assert(await page.evaluate(({key,q})=>JSON.parse(localStorage.getItem(key)).stages[1].examSeen[q]>0,{key,q:item.id}));
+   }
    console.log('PASS all four lessons viewport '+vp.width);await c.close();
   }
  }finally{await b.close();}
