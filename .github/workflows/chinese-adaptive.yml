@@ -1,0 +1,34 @@
+name: Learn Hannah Chinese adaptive regression
+on:
+  push:
+    branches: [main, learn-chinese-adaptive-l08-20261205]
+    paths: ['learn-hannah/chinese/3gd/**', 'functions/api/learn-coach.js', 'tests/chinese-adaptive*.test.cjs', '.github/workflows/chinese-adaptive.yml']
+  pull_request:
+    paths: ['learn-hannah/chinese/3gd/**', 'functions/api/learn-coach.js', 'tests/chinese-adaptive*.test.cjs', '.github/workflows/chinese-adaptive.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check learn-hannah/chinese/3gd/js/learn-app.js
+          node --check learn-hannah/chinese/3gd/js/chinese-adaptive.js
+          node --input-type=module --check < functions/api/learn-coach.js
+          node tests/chinese-adaptive.test.cjs
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm i --no-save playwright@1.58.2 && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/learn-server.log 2>&1 &
+          node tests/chinese-adaptive-ui.test.cjs
