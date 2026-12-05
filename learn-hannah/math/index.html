@@ -31,6 +31,8 @@
     <button class="icon-btn" id="themeBtn" aria-label="畫面顏色">◐</button>
   </div>
 </header>
+<nav id="mathUnitNav" aria-label="數學單元" style="display:flex;justify-content:center;padding:8px 12px 0;gap:12px"><span style="font-weight:700;color:var(--text)">五、角</span><a href="./area/" style="color:var(--main);font-weight:700">六、面積 ›</a></nav>
+<script>(function(){var nav=document.getElementById("mathUnitNav");function sync(){nav.style.display=/^#\/?(play|concept)/.test(location.hash)?"none":"flex";}window.addEventListener("hashchange",sync);sync();})();</script>
 
 <main id="app" aria-live="polite">
   <p class="loading">載入中…</p>
