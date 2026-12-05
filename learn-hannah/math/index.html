@@ -1,47 +1,40 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
-<head>
-<meta charset="utf-8">
-<meta name="application-name" content="三年級數學・五、角">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4E8B7E">
-<title>三年級數學｜五、角</title>
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="application-name" content="Math">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4E8B7E">
+<title>Math｜Learn Hannah</title><link rel="icon" type="image/svg+xml" href="icon.svg?v=20261205">
 <script>
-  (function () {
-    try {
-      var t = localStorage.getItem('linfamily_theme');
-      var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.classList.toggle('dark', dark);
-      if (!dark && localStorage.getItem('linfamily_learn_paper') === '1') document.documentElement.classList.add('paper');
-      if (localStorage.getItem('linfamily_learn_zy') === 'off') document.documentElement.classList.add('nozy');
-    } catch (e) {}
-  })();
-</script>
-<link rel="stylesheet" href="css/learn.css?v=20261204v6">
-</head>
-<body>
-<header class="top">
-  <button class="icon-btn" id="backBtn" aria-label="返回" hidden>‹</button>
-  <h1 id="title">三年級數學｜五、角</h1>
-  <div class="top-r">
-    <button class="pill" id="zyBtn" aria-pressed="true" title="注音開關">注音</button>
-    <button class="icon-btn" id="setBtn" aria-label="設定">⚙</button>
-    <button class="icon-btn" id="themeBtn" aria-label="畫面顏色">◐</button>
-  </div>
-</header>
-<nav id="mathUnitNav" aria-label="數學單元" style="display:flex;justify-content:center;padding:8px 12px 0;gap:12px"><span style="font-weight:700;color:var(--text)">五、角</span><a href="./area/" style="color:var(--main);font-weight:700">六、面積 ›</a></nav>
-<script>(function(){var nav=document.getElementById("mathUnitNav");function sync(){nav.style.display=/^#\/?(play|concept)/.test(location.hash)?"none":"flex";}window.addEventListener("hashchange",sync);sync();})();</script>
-
-<main id="app" aria-live="polite">
-  <p class="loading">載入中…</p>
-</main>
-
-<dialog id="dlg"><div id="dlgBody"></div></dialog>
-
-<script src="js/math-app.js?v=20261204v12"></script>
-<script defer src="../../js/lf-menu.js?v=7"></script>
-<script defer src="js/pull-refresh.js?v=20261204-1"></script>
-</body>
-</html>
+(function(){
+  var h=location.hash.slice(1).split('/').filter(Boolean)[0];
+  if(h==='play'||h==='concept'){var next=new URL('angle.html',location.href);next.hash=location.hash;location.replace(next.href);return;}
+  try{var t=localStorage.getItem('linfamily_theme');var dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',dark);if(!dark&&localStorage.getItem('linfamily_learn_paper')==='1')document.documentElement.classList.add('paper');if(localStorage.getItem('linfamily_learn_zy')==='off')document.documentElement.classList.add('nozy');}catch(e){}
+})();
+</script><link rel="stylesheet" href="css/learn.css?v=20261204v6">
+<style>
+.math-hero{display:flex;align-items:center;gap:16px;text-align:left;padding:10px 0 24px}.math-hero img{width:72px;height:72px;flex:none;border-radius:17px}.math-hero h2{margin:0 0 4px;font-size:32px;line-height:1.1}.math-hero p{margin:0;color:var(--sub);font-size:15px}
+.course-heading{display:flex;align-items:baseline;justify-content:space-between;margin:4px 0 12px;gap:10px}.course-heading h2{margin:0;font-size:19px}.course-heading small{color:var(--sub);font-size:13px}.course-list{display:grid;gap:12px}
+.course-card{display:grid;grid-template-columns:66px minmax(0,1fr) 20px;align-items:center;gap:13px;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;min-height:116px;transition:border-color .15s,transform .15s}.course-card:hover{border-color:var(--main)}.course-card:active{transform:scale(.98)}.course-card:focus-visible{outline:2px solid var(--main);outline-offset:3px}
+.course-art{width:66px;height:66px;display:grid;place-items:center;background:var(--main-soft);color:var(--main);border-radius:15px}.course-art svg{width:54px;height:54px}.course-card h3{font-size:21px;margin:0 0 4px}.course-card .description{font-size:13px;color:var(--sub);margin:0 0 9px;line-height:1.4}.course-chevron{color:var(--sub);font-size:25px;text-align:right}
+.course-status{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.course-stars{color:#d6a43c;letter-spacing:3px;font-size:19px;line-height:1}.course-count{color:var(--sub);font-size:12px;font-variant-numeric:tabular-nums}.course-progress{height:5px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:7px}.course-progress i{display:block;height:100%;width:0;background:var(--main);border-radius:6px}
+@media(max-width:350px){.course-card{grid-template-columns:52px minmax(0,1fr) 14px;padding:12px;gap:9px}.course-art{width:52px;height:52px}.course-art svg{width:43px;height:43px}.course-card h3{font-size:19px}}
+</style></head><body>
+<header class="top"><h1>Math</h1><button id="mathTheme" class="icon-btn" aria-label="切換畫面顏色" title="切換畫面顏色">◐</button></header>
+<main><div class="math-hero"><img src="icon.svg?v=20261205" alt=""><div><h2>Math</h2><p>Learn Hannah・數學學習</p></div></div>
+<section aria-labelledby="semester"><div class="course-heading"><h2 id="semester">三年級上學期</h2><small>康軒版・2 個單元</small></div><div class="course-list">
+<a class="course-card" href="angle.html" data-storage="linfamily_learn_math_3a_u5_v2"><div class="course-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 51V12M13 51H53M13 51L47 17" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M13 38h13v13M13 31a20 20 0 0 1 14 6" fill="none" stroke="#d6a43c" stroke-width="2.4"/><circle cx="13" cy="51" r="3" fill="currentColor"/></svg></div><div><h3 class="zy">五、角</h3><p class="description">認識角、比較大小、圖形操作</p><div class="course-status"><span class="course-stars" aria-label="0 顆星">☆☆☆</span><span class="course-count">0 / 150 題</span></div><div class="course-progress"><i></i></div></div><span class="course-chevron" aria-hidden="true">›</span></a>
+<a class="course-card" href="area/" data-storage="linfamily_learn_math_3a_u6_v1"><div class="course-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 9h46v46H9z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9h34v23H32v23H9z" fill="currentColor" opacity=".35"/><path d="M20.5 9v46M32 9v46M43.5 9v46M9 20.5h46M9 32h46M9 43.5h46" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></div><div><h3 class="zy">六、面積</h3><p class="description">平方公分、切割拼湊、估測</p><div class="course-status"><span class="course-stars" aria-label="0 顆星">☆☆☆</span><span class="course-count">0 / 150 題</span></div><div class="course-progress"><i></i></div></div><span class="course-chevron" aria-hidden="true">›</span></a>
+</div></section></main>
+<script>
+(function(){
+  function renderProgress(){
+    document.querySelectorAll('.course-card').forEach(function(card){
+      var p={};try{p=JSON.parse(localStorage.getItem(card.dataset.storage)||'{}')||{};}catch(e){}
+      var active=[1,2,3].includes(p.stage)?p.stage:1,stars=0,total=0;
+      for(var i=1;i<=3;i++){var awarded=!!(p.stageAwards&&p.stageAwards[i]);var snap=i===active?p:p.stageProgress&&p.stageProgress[i];var score=Math.max(0,Math.min(50,Math.floor(Number(snap&&snap.streak)||0)));if(awarded){stars++;score=50;}total+=score;}
+      var star=card.querySelector('.course-stars');star.textContent='★'.repeat(stars)+'☆'.repeat(3-stars);star.setAttribute('aria-label',stars+' 顆星');card.querySelector('.course-count').textContent=total+' / 150 題';card.querySelector('.course-progress i').style.width=(total/150*100)+'%';
+    });
+  }
+  renderProgress();window.addEventListener('pageshow',renderProgress);window.addEventListener('storage',renderProgress);
+  document.getElementById('mathTheme').onclick=function(){var h=document.documentElement,mode=h.classList.contains('dark')?'paper':h.classList.contains('paper')?'light':'dark';h.classList.toggle('dark',mode==='dark');h.classList.toggle('paper',mode==='paper');try{localStorage.setItem('linfamily_theme',mode==='dark'?'dark':'light');localStorage.setItem('linfamily_learn_paper',mode==='paper'?'1':'0');}catch(e){}};
+})();
+</script><script defer src="../../js/lf-menu.js?v=7"></script><script defer src="js/pull-refresh.js?v=20261204-1"></script></body></html>
