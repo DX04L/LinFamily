@@ -30,12 +30,27 @@
     for(let i=0;i<(L.ci||[]).length;i++){
       const w=L.ci[i], other=L.ci.filter(x=>x.w!==w.w).map(x=>x.w);
       out.push(choice('ci-mean-'+i,'ci',1,`哪一個詞符合這個意思？${w.mean}`,w.w,other.slice(i%8,i%8+3),{ex:`${w.w}：${w.mean}`}));
-      out.push(choice('ci-fill-'+i,'ci',2,`選出適合的圈詞：${w.sent.replace('[]','＿＿')}`,w.w,other.slice(i%8,i%8+3),{ex:w.sent.replace('[]',w.w)}));
+      out.push(choice('ci-fill-'+i,'ci',2,`依課文選出缺少的圈詞：${w.sent.replace('[]','＿＿')}`,w.w,other.slice(i%8,i%8+3),{ex:w.sent.replace('[]',w.w)}));
       out.push({id:'ci-dict-'+i,skill:'ci',level:3,t:'typed',q:'聽一聽，輸入這個圈詞（請先確認輸入的字）。',audio:w.w,a:w.w,hint:w.mean,ex:w.sent.replace('[]',w.w)});
       if(w.wrong&&w.wrong.i>=0&&w.wrong.i<w.w.length){
         const bad=w.w.slice(0,w.wrong.i)+w.wrong.c+w.w.slice(w.wrong.i+1);
         out.push({id:'ci-fix-'+i,skill:'ci',level:3,t:'typed',q:`改正這個圈詞的錯字：${bad}。請輸入完整詞語。`,a:w.w,hint:w.mean,ex:w.sent.replace('[]',w.w)});
       }
+    }
+    if(L.id==='l08'){
+      const high=[
+        ['sec','哥哥說球有近視眼，真正的用意是什麼？','用玩笑安慰小飛，讓他重新有信心',['批評小飛沒有努力','真的認為球需要眼鏡','不讓小飛再打籃球']],
+        ['sec','哥哥說要把不愉快剪掉，這句話的意思是什麼？','希望小飛放下不開心的心情',['要把小飛的球衣剪掉','希望小飛把垃圾拿走','真的能用剪刀剪掉心情']],
+        ['sec','哪一項最能說明小飛最後心情變好了？','他在鏡子裡看見微笑的自己',['他進理髮店時說打球輸了','哥哥圍上剪髮圍巾','哥哥拿起剪刀']],
+        ['idea','哪一個選項最完整地說出課文大意？','小飛打球失敗，哥哥用幽默和自身經驗鼓勵他，讓他找回好心情',['理髮師在教小飛怎麼打籃球','小飛去理髮店學習剪頭髮','小飛打球失敗，以後就不打球了']],
+        ['idea','如果好朋友比賽失敗，哪個做法最像魔髮哥哥？','聽他說心情，鼓勵他下次再努力',['責怪他讓大家輸了','要求他立刻忘掉所有事情','告訴他永遠不要再比賽']],
+        ['pun','標題使用「魔髮」而不是「魔法」，主要有什麼效果？','用相近讀音連結理髮工作與讓人開心的魔法',['表示理髮師真的會施法','表示「髮」和「法」意思完全相同','表示理髮師不會寫國字']],
+        ['make','哪個句子最適合使用「果然」？','我聽說這本書很有趣，讀了以後果然很好看。',['我還不知道明天會不會下雨，果然。','我果然昨天買了一本鉛筆。','我果然和桌子一起變得很大。']],
+        ['make','哪個句子最能表達「機會」的意思？','這次沒有成功，下次還有機會再試一次。',['我把機會拿去削尖。','機會是我書包的顏色。','我用機會量桌子的長度。']],
+        ['make','哪個句子中的「曾經」用得最適當？','我曾經跟家人一起去海邊玩。',['我曾經明年才要去海邊。','我曾經現在正在寫字。','請把曾經放進鉛筆盒。']],
+        ['make','哪個句子中的「整齊」用得最適當？','大家把書本排得很整齊。',['大家把笑聲排得很整齊。','這杯水喝起來很整齊。','我肚子餓得很整齊。']]
+      ];
+      high.forEach(([skill,q,a,opts],i)=>out.push(choice('l08-reason-'+i,skill,3,q,a,opts,{ex:a})));
     }
     return out.filter(q=>q.t!=='choice'||(q.opts.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length));
   }
@@ -76,7 +91,7 @@
     const s=state.stages[lv];if(!s.current||s.current.id!==q.id||s.pending||s.earned)return false;
     const a=state.stats[q.id]||(state.stats[q.id]={n:0,ok:0,wrong:0});a.n++;if(ok)a.ok++;else a.wrong++;
     s.seen[q.skill]=(s.seen[q.skill]||0)+1;s.recent=[...s.recent,q.id].slice(-5);
-    s.current=null;
+    s.current=null;s.reportStreak=0;
     if(ok){s.n=Math.min(LIMIT,s.n+1);if(s.n===LIMIT)s.earned=true;}
     s.pending={id:q.id,ok,forced:!ok&&s.hearts===0};return true;
   }
@@ -134,6 +149,7 @@
       ${oldProgress?'<p class="muted">舊版紀錄保留；新版 50 題星星制另起進度。</p>':''}
       <div class="card"><b>我的學習方向</b>${skillSummary(all,state).map(x=>`<p style="margin:6px 0">${SKILLS[x.skill]}：${x.n?`${x.n-x.wrong}/${x.n} 次答對`:'尚未練習'}</p>`).join('')}${coachBlock()}<button class="btn ghost" id="coachAsk">請 Pinky 幫我分析</button></div>`;
       $('#coachAsk').onclick=()=>ai('coach',{},$('#eduCoach'),true);
+      if(state.reports.length){const btn=document.createElement('button');btn.className='btn ghost';btn.textContent='匯出題目回報 ('+state.reports.length+')';btn.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state.reports,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='l08-question-reports.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};app.append(btn);}
     }
     function report(q,lv){
       let record={version:'20261205a',lesson:L.id,stage:lv,question:{...q},time:new Date().toISOString()};
@@ -150,7 +166,7 @@
       if(!q){app.innerHTML='<p>暫時找不到題目，請回課程。</p>';return;}
       save();
       app.innerHTML=`<div class="card">${header(lv)}<p class="muted">${esc(SKILLS[q.skill])}</p><div id="qbox"></div><div id="fb"></div><div class="row end" style="margin-top:10px"><button class="btn ghost" id="report">題目有問題</button></div></div>`;
-      $('#report').onclick=()=>{report(q,lv);$('#report').disabled=true;};
+      $('#report').onclick=()=>{if(!confirm('回報這題有問題？'))return;report(q,lv);$('#report').disabled=true;if(!s.pending&&(s.reportStreak||0)<2){s.reportStreak=(s.reportStreak||0)+1;s.recent=[...s.recent,q.id].slice(-5);s.current=null;save();challenge(lv);} };
       if(pending)return feedback(lv,q);
       const done=r=>{if(!answer(state,lv,q,!!r.ok))return;save();if(r.ok&&state.stages[lv].n%5===0)celebrate(state.stages[lv].earned);feedback(lv,q);};
       if(q.t==='typed'){
@@ -180,7 +196,7 @@
     }
     function handwriting(){
       setHead('生字書寫');
-      let idx=0, show=false, strokes=[], stroke=null, canvas;
+      let idx=Math.max(0,Math.min(L.chars.length-1,Number(ctx.parts[2])||0)), show=false, strokes=[], stroke=null, canvas;
       function draw(){
         const c=L.chars[idx], count=Object.keys(state.writing).length;
         app.innerHTML=`<div class="card"><div class="qhead"><b>生字 ${idx+1}/${L.chars.length}</b><small>已練習 ${count}/${L.chars.length}</small></div><p>請寫出「${esc(c.zy)}」，${zy(c.words[0].replace(c.c,'＿'))}。</p><canvas id="paper" width="320" height="320" aria-label="手寫練習格" style="width:min(100%,320px);aspect-ratio:1;display:block;margin:auto;border:1px solid #8888;border-radius:8px;touch-action:none;background:#fff"></canvas><div class="row" style="flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="undo">復原</button><button class="btn ghost" id="clear">清除</button><button class="btn ghost" id="reveal">${show?'隱藏範字':'顯示範字'}</button></div><p id="model" class="plain">${show?`範字：${esc(c.c)}　部首：${esc(c.rad)}　${c.total} 畫`:'完成後自行對照範字，或請家長看看。'}</p><div class="row"><button class="btn ghost" id="prev" ${idx===0?'disabled':''}>上一字</button><button class="btn" id="mark">我練習好了</button><button class="btn ghost" id="next" ${idx===L.chars.length-1?'disabled':''}>下一字</button></div><p class="muted">不使用自動手寫辨識，不評分、不扣愛心。</p></div>`;
