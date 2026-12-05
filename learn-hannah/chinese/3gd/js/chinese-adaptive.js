@@ -11,7 +11,7 @@
   function pool(L){
     let out=[];
     for(const [skill,levels] of Object.entries(L.bank||{}))for(const [lv,qs] of Object.entries(levels))qs.forEach((q,i)=>{
-      if(!['choice','order','match','circle','fix','zhuyin'].includes(q.t))return;
+      if(!['choice','order','match','circle','fix','zhuyin','typed'].includes(q.t))return;
       let a={...q,id:`${skill}-${lv}-${i}`,skill,level:+lv};
       if(a.t==='fix'&&a.write){
         let c=L.chars.find(c=>c.c===a.write);a.opts=uniq([a.write,...a.a,...(c?.look||[])]).slice(0,4);a.fa=0;delete a.write;a.q=a.q.replace('寫出','選出');
@@ -30,7 +30,7 @@
     for(let i=0;i<(L.ci||[]).length;i++){
       const w=L.ci[i], other=L.ci.filter(x=>x.w!==w.w).map(x=>x.w);
       out.push(choice('ci-mean-'+i,'ci',1,`哪一個詞符合這個意思？${w.mean}`,w.w,other.slice(i%8,i%8+3),{ex:`${w.w}：${w.mean}`}));
-      out.push(choice('ci-fill-'+i,'ci',2,`依課文選出缺少的圈詞：${w.sent.replace('[]','＿＿')}`,w.w,other.slice(i%8,i%8+3),{ex:w.sent.replace('[]',w.w)}));
+      out.push(choice('ci-fill-'+i,'ci',2,`${w.contextOriginal?'依句意選出適合的語詞：':'依課文選出缺少的圈詞：'}${w.sent.replace('[]','＿＿')}`,w.w,other.slice(i%8,i%8+3),{ex:w.sent.replace('[]',w.w)}));
       out.push({id:'ci-dict-'+i,skill:'ci',level:3,t:'typed',q:'聽一聽，輸入這個圈詞（請先確認輸入的字）。',audio:w.w,a:w.w,hint:w.mean,ex:w.sent.replace('[]',w.w)});
       if(w.wrong&&w.wrong.i>=0&&w.wrong.i<w.w.length){
         const bad=w.w.slice(0,w.wrong.i)+w.wrong.c+w.w.slice(w.wrong.i+1);
@@ -117,7 +117,7 @@
   const liveStates=new Map();
   function mount(ctx){
     const {L,app,head,zy,esc,renderQ,celebrate,TTS,toast,readDone,oldProgress}=ctx;
-    const key='linfamily_learn_3gd_adaptive_v1_'+L.id, all=pool(L);
+    const key='linfamily_learn_3gd_adaptive_v1_'+L.id, all=pool(L), labels={...SKILLS,...L.skillLabels};
     let state=liveStates.get(key);
     if(!state){state=initial();try{const raw=JSON.parse(localStorage.getItem(key));if(raw?.version===1)state=raw;}catch{}liveStates.set(key,state);}
     const $=s=>app.querySelector(s), save=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch{toast('本機儲存失敗，請先不要關閉頁面。');}};
@@ -135,7 +135,7 @@
       if(target)target.textContent='Pinky 正在想適合你的提示…';
       try{
         const token=await user.getIdToken(), prefix=/^\/lf(\/|$)/.test(location.pathname)?'/lf':'';
-        const r=await fetch(prefix+'/api/learn-coach',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({kind,skills:skillSummary(all,state),...extra}),signal:AbortSignal.timeout(15000)});
+        const r=await fetch(prefix+'/api/learn-coach',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({kind,lesson:L.id,skills:skillSummary(all,state),...extra}),signal:AbortSignal.timeout(15000)});
         const j=await r.json();if(!r.ok||!j.ok||typeof j.message!=='string')throw Error('unavailable');
         if(kind==='coach'){
           state.coach=j.message.slice(0,350);
@@ -149,17 +149,17 @@
       setHead(`第${L.no}課`);
       const earned=[1,2,3].filter(n=>state.stages[n].earned).length;
       app.innerHTML=`<div class="hero"><p>第${L.no}課</p><h2 class="zy">${zy(L.title)}</h2><p>${esc(L.author)}</p><div style="font-size:32px;letter-spacing:.25em" aria-label="${earned} 顆星">${stars()}</div><p>${earned===3?'知識闖關完成！仍可練習書寫與語文表達。':'知識闖關・三個難度自由選擇'}</p></div>
-      <div class="units"><a class="unit" href="${href('read')}"><span class="ic">📖</span><span><b>課文朗讀</b><small>${readDone?'已讀完，可重讀':'先讀課文，可自由跳過'}</small></span></a>
+      <div class="units"><a class="unit" href="${href('read')}"><span class="ic">📖</span><span><b>${L.readingMode?'課文導讀':'課文朗讀'}</b><small>${readDone?'已讀完，可重讀':L.readingMode?'摘要朗讀，可搭配課本':'先讀課文，可自由跳過'}</small></span></a>
       ${[1,2,3].map(n=>{let s=state.stages[n];return `<a class="unit ${s.earned?'done':''}" href="${href('challenge/'+n)}"><span class="ic">${s.earned?'⭐':['','🌱','🚀','🏆'][n]}</span><span><b>${LEVEL[n]}闖關</b><small>${s.n}/50・${'❤️'.repeat(s.hearts)}${'♡'.repeat(3-s.hearts)}</small></span></a>`;}).join('')}
       <a class="unit" href="${href('handwriting')}"><span class="ic">✍️</span><span><b>生字書寫</b><small>描字、默寫、自我對照；不扣愛心</small></span></a>
       <a class="unit" href="${href('expression')}"><span class="ic">💬</span><span><b>語文表達</b><small>造句、課文大意、延伸討論；AI 引導不計分</small></span></a></div>
       ${oldProgress?'<p class="muted">舊版紀錄保留；新版 50 題星星制另起進度。</p>':''}
-      <div class="card"><b>我的學習方向</b>${skillSummary(all,state).map(x=>`<p style="margin:6px 0">${SKILLS[x.skill]}：${x.n?`${x.n-x.wrong}/${x.n} 次答對`:'尚未練習'}</p>`).join('')}${coachBlock()}<button class="btn ghost" id="coachAsk">請 Pinky 幫我分析</button></div>`;
+      <div class="card"><b>我的學習方向</b>${skillSummary(all,state).map(x=>`<p style="margin:6px 0">${labels[x.skill]}：${x.n?`${x.n-x.wrong}/${x.n} 次答對`:'尚未練習'}</p>`).join('')}${coachBlock()}<button class="btn ghost" id="coachAsk">請 Pinky 幫我分析</button></div>`;
       $('#coachAsk').onclick=()=>ai('coach',{},$('#eduCoach'),true);
-      if(state.reports.length){const btn=document.createElement('button');btn.className='btn ghost';btn.textContent='匯出題目回報 ('+state.reports.length+')';btn.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state.reports,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='l08-question-reports.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};app.append(btn);}
+      if(state.reports.length){const btn=document.createElement('button');btn.className='btn ghost';btn.textContent='匯出題目回報 ('+state.reports.length+')';btn.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state.reports,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=L.id+'-question-reports.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};app.append(btn);}
     }
     function report(q,lv){
-      let record={version:'20261205a',lesson:L.id,stage:lv,question:{...q},time:new Date().toISOString()};
+      let record={version:'20261205b',lesson:L.id,stage:lv,question:{...q},time:new Date().toISOString()};
       state.reports.push(record);save();toast('題目回報已儲存在本機。');
     }
     function challenge(lv){
@@ -167,12 +167,12 @@
       setHead(`${LEVEL[lv]}闖關`);
       let s=state.stages[lv], pending=s.pending;
       if(s.earned&&!pending){
-        app.innerHTML=`<div class="card celebrate"><div class="big">🌟</div><h2>${LEVEL[lv]}完成</h2><p>答對 50 題，拿到一顆大星星！</p><p>${stars()}</p><a class="btn" href="${href()}">回到第八課</a></div>`;return;
+        app.innerHTML=`<div class="card celebrate"><div class="big">🌟</div><h2>${LEVEL[lv]}完成</h2><p>答對 50 題，拿到一顆大星星！</p><p>${stars()}</p><a class="btn" href="${href()}">回到第${L.no}課</a></div>`;return;
       }
       let q=pending?all.find(x=>x.id===pending.id):next(all,state,lv);
       if(!q){app.innerHTML='<p>暫時找不到題目，請回課程。</p>';return;}
       save();
-      app.innerHTML=`<div class="card">${header(lv)}<p class="muted">${esc(SKILLS[q.skill])}</p><div id="qbox"></div><div id="fb"></div><div class="row end" style="margin-top:10px"><button class="btn ghost" id="report">題目有問題</button></div></div>`;
+      app.innerHTML=`<div class="card">${header(lv)}<p class="muted">${esc(labels[q.skill])}</p><div id="qbox"></div><div id="fb"></div><div class="row end" style="margin-top:10px"><button class="btn ghost" id="report">題目有問題</button></div></div>`;
       $('#report').onclick=()=>{if(!confirm('回報這題有問題？'))return;report(q,lv);$('#report').disabled=true;if(!s.pending&&(s.reportStreak||0)<2){s.reportStreak=(s.reportStreak||0)+1;s.recent=[...s.recent,q.id].slice(-5);s.current=null;save();challenge(lv);} };
       if(pending)return feedback(lv,q);
       const done=r=>{if(!answer(state,lv,q,!!r.ok))return;save();if(r.ok&&state.stages[lv].n%5===0)celebrate(state.stages[lv].earned);feedback(lv,q);};
