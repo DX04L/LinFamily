@@ -67,6 +67,16 @@
       "url": "https://drive.google.com/file/d/1FcQDp_DhpPS1W3ZeCUK8aVJ1glRdNBpm/view",
       "status": "read-text",
       "rights": "原卷授權未逐份確認，公開僅等價重述"
+    },
+    "AH109": {
+      "school": "新北安和國小",
+      "year": 109,
+      "semester": 1,
+      "exam": "期末",
+      "url": "https://drive.google.com/file/d/1vDHddSBunJJ6IoQbJAQcb7zrslfeXHfU/view",
+      "status": "read-text",
+      "rights": "原卷授權未逐份確認；僅採考點與等價重述",
+      "note": "舊版課次不同，僅對應昆蟲保命相關題意"
     }
   },
   "items": [
@@ -255,6 +265,10 @@
         {
           "source": "SL112",
           "locator": "五4"
+        },
+        {
+          "source": "AH109",
+          "locator": "三、17"
         }
       ],
       "sourceItem": {
@@ -1066,7 +1080,7 @@
               "混"
             ],
             "a": 0,
-            "ex": "昆弟"
+            "ex": "花園裡有各種昆蟲。"
           }
         },
         {
@@ -1127,7 +1141,7 @@
               "摯"
             ],
             "a": 0,
-            "ex": "擊鼓"
+            "ex": "樂手擊鼓伴奏。"
           }
         },
         {
@@ -1250,7 +1264,7 @@
               "抱"
             ],
             "a": 0,
-            "ex": "保命"
+            "ex": "我們要保護自然。"
           }
         },
         {
@@ -1311,7 +1325,7 @@
               "滴"
             ],
             "a": 0,
-            "ex": "天敵"
+            "ex": "動物有時需要躲避天敵。"
           }
         },
         {
@@ -1434,7 +1448,7 @@
               "尾"
             ],
             "a": 0,
-            "ex": "放屁"
+            "ex": "跌倒時他的屁股碰到地面。"
           }
         },
         {
@@ -1495,7 +1509,7 @@
               "結"
             ],
             "a": 0,
-            "ex": "節日"
+            "ex": "我們應該節省用水。"
           }
         },
         {
