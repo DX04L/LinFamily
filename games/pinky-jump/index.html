@@ -26,7 +26,6 @@
   .pinky-share.icon-btn { display:inline-grid; place-items:center; box-sizing:border-box; padding:0; border-radius:50%; border:1px solid #da9dc4; background:#fff; color:#a02f6a; box-shadow:0 3px 0 #d6a5c1; width:29px; height:29px; flex:0 0 auto; }
   .pinky-share.icon-btn:active { box-shadow:0 1px 0 #d6a5c1; }
   #pinky-share-hud[hidden] { display:none; }
-  .pinky-share-end { margin:4px auto; }
   #pinky-share-feedback { position:fixed; z-index:1000; top:65px; left:50%; transform:translateX(-50%); padding:5px 12px; border:1px solid #f19bc5; border-radius:999px; background:#fff8fc; color:#a02f6a; font:600 12px system-ui,sans-serif; pointer-events:none; }
   @media(max-width:620px) { #pinky-share-hud { display:none; } }
   </style>
@@ -145,7 +144,6 @@
         <p class="final-score-text"><span data-zh="本次得分：">Score:</span> <span id="final-score">0</span></p>
         <p id="new-record-badge" class="new-record hidden" data-zh="🎉 刷新最高紀錄！">🎉 New high score!</p>
         <button id="restart-btn" class="btn-primary" data-zh="再玩一次 ↻">Play Again ↻</button>
-        <button type="button" id="pinky-share-over" class="icon-btn pinky-share pinky-share-end" data-pinky-share aria-label="Copy game link" title="Copy game link" data-zh-aria-label="複製遊戲連結" data-zh-title="複製遊戲連結"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
         </div>
       </div>
 
@@ -160,7 +158,6 @@
           </div>
           <button id="pinky-skip-record" type="button" data-zh="不用登記，略過">Skip</button>
           <p id="pinky-record-message" role="status"></p>
-          <button type="button" id="pinky-share-record" class="icon-btn pinky-share pinky-share-end" data-pinky-share aria-label="Copy game link" title="Copy game link" data-zh-aria-label="複製遊戲連結" data-zh-title="複製遊戲連結"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
         </form>
       </div>
     </div>
