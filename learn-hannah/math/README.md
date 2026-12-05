@@ -59,3 +59,8 @@ v12 實作 commit [4820833](https://github.com/DX04L/LinFamily/commit/4820833d05
 - 兩課首頁「全部課程」返回選課；既有 `/math/#/play`、`#/concept` 舊連結導向第五課。第五課安全更新查詢 `angle.html`，第六課維持 `area/index.html`。
 - 第五課 v13、第六課 v3 只變更導航與版本；未重寫題庫及評分。第六課來源見 [area/README.md](area/README.md)。
 - 待驗證：Cloudflare 版本、真實手機及 App 櫃內導航；現有 CI/Playwright 未完整導入。
+
+
+## 三上第七至九課（2026-12-05）
+- 新增除法、公升和毫升、分數於原 Math 首頁。三新課共用 runtime、題庫來源矩陣與獨立進度。見 [來源及限制](SOURCES-789.md)。
+- 已提交 main，未完成正式網站／真機驗收。原始PDF下載受阻，不稱已下載；可由原站連結取得。
