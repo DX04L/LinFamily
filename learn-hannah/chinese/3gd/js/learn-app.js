@@ -8,7 +8,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205e';
+  const APP_VER = '20261205f';
   const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
@@ -241,7 +241,12 @@
   // ---------- 課程資料與進度 ----------
   const cache = {};
   async function loadLesson(id) {
-    if (!cache[id]) cache[id] = fetch('lessons/' + id + '.json?v=20261205e').then(r => r.json());
+    if (!cache[id]) cache[id] = (async()=>{
+      const get=async path=>{const r=await fetch(path+'?v='+APP_VER);if(!r.ok)throw Error('Load failed: '+path);return r.json();};
+      const L=await get('lessons/'+id+'.json');
+      if(['l08','l09','l11','l12'].includes(id))L.examBank=await get('question-bank/'+id+'.json');
+      return L;
+    })().catch(e=>{delete cache[id];throw e;});
     return cache[id];
   }
   function progress(L) {
@@ -362,7 +367,7 @@
 
   async function listView() {
     head('三年級國語', false);
-    const list = await fetch('lessons/index.json?v=20261205e').then(r => r.json());
+    const list = await fetch('lessons/index.json?v=20261205f').then(r => r.json());
     app.innerHTML = `<div class="hero"><h2>📚 三年級國語</h2><p>選一課開始</p></div><div class="units">${list.map(l => {
       const p = store.get(KEY(l.id), null);
       const adaptive=store.get('linfamily_learn_3gd_adaptive_v1_'+l.id,null);
