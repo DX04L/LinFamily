@@ -33,6 +33,14 @@
       "profile": "browser",
       "level": "L3",
       "timeoutSeconds": 180
+    },
+    {
+      "id": "second-brain-cabinet",
+      "path": "tests/navigation/second-brain-cabinet.test.cjs",
+      "kind": "node-test",
+      "profile": "unit",
+      "level": "L2",
+      "timeoutSeconds": 60
     }
   ]
 }
