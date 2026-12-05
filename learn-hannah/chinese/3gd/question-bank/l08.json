@@ -93,7 +93,7 @@
         {
           "id": "l08-exam-loss-v1",
           "parentId": "l08-exam-loss",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "若要說明小飛需要安慰的原因，哪個事件最關鍵？",
@@ -353,7 +353,7 @@
         {
           "id": "l08-exam-pun-v1",
           "parentId": "l08-exam-pun",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "哪個祝福語使用與魔髮相似的諧音手法？",
@@ -599,7 +599,7 @@
         {
           "id": "l08-exam-tidy-v2",
           "parentId": "l08-exam-tidy",
-          "level": 3,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "哪個句子恰當使用整齊？",
@@ -647,7 +647,7 @@
         {
           "id": "l08-exam-nearsight-v1",
           "parentId": "l08-exam-nearsight",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "哪句話適合用近視來描述？",
