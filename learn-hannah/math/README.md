@@ -4,6 +4,9 @@
 正式入口：https://linfamily.pages.dev/learn-hannah/math/  
 共用設計正本：[Education Engine｜EDU-ENGINE-001（Core AI，私人 repo，需授權）](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)。
 
+## 強制共用開發流程（2026-12-05）
+先讀 [Learn Hannah 共用 README](../README.md) 及 [Education Engine v1.2 §9](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)。所有小學科目與年級同一原則：先歸檔原卷、建立獨立考題基本盤與來源索引，再由真實考題衍生，最後補足課綱缺口，並驗證實際出題。數學沿用既有 [三上題庫中心](question-bank/README.md)；不得把未解析原卷或一般生成題算成已驗證考古題。此輪僅更新流程入口，不改數學 runtime。
+
 ## 目前實作
 
 - 三關簡單、中級、高級，每關 50 題、三顆愛心，任意順序可開始。每關累積答對 50 題獲一顆大星星，三顆共 150 題為單元完成。
