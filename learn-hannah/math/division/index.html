@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="application-name" content="三年級數學・七、除法">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4E8B7E">
+<title>三年級數學｜七、除法</title>
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('linfamily_theme');
+      var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+      if (!dark && localStorage.getItem('linfamily_learn_paper') === '1') document.documentElement.classList.add('paper');
+      if (localStorage.getItem('linfamily_learn_zy') === 'off') document.documentElement.classList.add('nozy');
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="../css/learn.css?v=20261204v6">
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn" id="backBtn" aria-label="返回" hidden>‹</button>
+  <h1 id="title">三年級數學｜七、除法</h1>
+  <div class="top-r">
+    <button class="pill" id="zyBtn" aria-pressed="true" title="注音開關">注音</button>
+    <button class="icon-btn" id="setBtn" aria-label="設定">⚙</button>
+    <button class="icon-btn" id="themeBtn" aria-label="畫面顏色">◐</button>
+  </div>
+</header>
+<nav id="mathUnitNav" aria-label="數學課程" style="max-width:760px;margin:auto;padding:6px 16px 0"><a href="../" style="display:inline-flex;align-items:center;min-height:44px;color:var(--main);font-weight:700;text-decoration:none">‹ 全部課程</a></nav>
+<script>(function(){var nav=document.getElementById("mathUnitNav");function sync(){var h=location.hash.slice(1).split('/').filter(Boolean)[0];nav.hidden=h==='play'||h==='concept';}window.addEventListener("hashchange",sync);sync();})();</script>
+
+<main id="app" aria-live="polite">
+  <p class="loading">載入中…</p>
+</main>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<script src="../js/source-papers-789.js?v=20261205v1"></script>
+<script src="../js/unit-banks-789.js?v=20261205v1"></script>
+<script src="../js/unit-runtime.js?v=20261205v1"></script>
+<script defer src="../../../js/lf-menu.js?v=7"></script>
+<script defer src="../js/pull-refresh.js?v=20261204-1"></script>
+</body>
+</html>
