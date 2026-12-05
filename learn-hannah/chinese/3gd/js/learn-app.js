@@ -8,7 +8,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261124z';
+  const APP_VER = '20261205a';
   const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
@@ -346,6 +346,13 @@
       if (!p.length) { curL = null; return listView(); }
       const L = curL = await loadLesson(p[0]);
       if (p[1] === 'read') return readView(L);
+      if (L.id === 'l08' && window.LearnChineseAdaptive) {
+        const legacy = store.get(KEY(L.id), null);
+        const parts = p.slice();
+        if (parts[1] === 'cards') parts[1] = 'handwriting';
+        if (parts[1] === 'extend') parts[1] = 'expression';
+        return window.LearnChineseAdaptive.mount({L,app,head,zy,esc,renderQ,celebrate,TTS,toast,parts,readDone:!!legacy?.readDone,oldProgress:legacy});
+      }
       if (p[1] === 'cards') return cardsView(L);
       if (p[1] === 'extend') return extendView(L);
       if (p[1] === 'u' && p[2]) return unitView(L, p[2]);
@@ -358,7 +365,9 @@
     const list = await fetch('lessons/index.json?v=20261124z').then(r => r.json());
     app.innerHTML = `<div class="hero"><h2>📚 三年級國語</h2><p>選一課開始</p></div><div class="units">${list.map(l => {
       const p = store.get(KEY(l.id), null);
-      return `<a class="unit" href="#/${l.id}" style="text-decoration:none;color:inherit"><span class="ic">${l.no}</span><span><b class="zy">${zy(l.title)}</b><small>第${l.no}課${p && p.done ? '・✅ 完成' : ''}</small></span></a>`;
+      const adaptive=store.get('linfamily_learn_3gd_adaptive_v1_'+l.id,null);
+      const complete=adaptive ? [1,2,3].every(n=>adaptive.stages?.[n]?.earned) : l.id!=='l08'&&p?.done;
+      return `<a class="unit" href="#/${l.id}" style="text-decoration:none;color:inherit"><span class="ic">${l.no}</span><span><b class="zy">${zy(l.title)}</b><small>第${l.no}課${complete ? '・✅ 完成' : ''}</small></span></a>`;
     }).join('')}</div>`;
   }
 
@@ -478,6 +487,7 @@
   function readView(L) {
     const p = progress(L);
     head('課文朗讀', true);
+    if(L.id==='l08' && window.LearnChineseAdaptive) $('#setBtn').hidden=true;
     const secOf = n => L.sections.find(s => s.paras.includes(n));
     app.innerHTML = `
       <div class="hero"><h2 class="zy">${zy(L.title)}</h2><p>${esc(L.author)}</p></div>
@@ -508,13 +518,19 @@
     app.querySelectorAll('.ch').forEach(s => s.onclick = () => charDialog(L, s.dataset.c));
     $('#doneRead').onclick = () => {
       L.paras.forEach((_, i) => markRead(i + 1));
-      p.readDone = true; save(L, p); toast('讀完了！開始闖關'); const nx = nextUnit(L, p, 'read'); location.hash = nx ? `#/${L.id}/u/${nx.id}` : '#/' + L.id;
+      p.readDone = true; save(L, p); toast('讀完了！開始闖關'); if(L.id==='l08'&&window.LearnChineseAdaptive){location.hash='#/'+L.id;return;} const nx = nextUnit(L, p, 'read'); location.hash = nx ? `#/${L.id}/u/${nx.id}` : '#/' + L.id;
     };
   }
 
   // ---------- 字卡 ----------
   function charDialog(L, ch) {
     const c = L.chars.find(x => x.c === ch); if (!c) return;
+    if(L.id==='l08'&&window.LearnChineseAdaptive){
+      openDialog(`<div class="bigchar zy">${esc(c.c)}</div><dl class="meta"><dt>注音</dt><dd class="plain">${esc(c.zy)}</dd><dt>部首</dt><dd class="plain">${esc(c.rad)}</dd><dt>總筆畫</dt><dd>${c.total} 畫</dd><dt>語詞</dt><dd class="zy">${c.words.map(zy).join('、')}</dd></dl><div class="row end"><button class="btn ghost" id="cl">關閉</button><button class="btn" id="practice">書寫練習</button></div>`,root=>{
+        root.querySelector('#cl').onclick=()=>dlg.close();
+        root.querySelector('#practice').onclick=()=>{dlg.close();location.hash='#/'+L.id+'/handwriting/'+L.chars.indexOf(c);};
+      });return;
+    }
     openDialog(`<div class="bigchar zy">${esc(c.c)}</div>
       <dl class="meta"><dt>注音</dt><dd class="plain">${esc(c.zy)}</dd><dt>部首</dt><dd class="plain">${esc(c.rad)}（部首外 ${c.rs} 畫）</dd><dt>總筆畫</dt><dd>${c.total} 畫</dd><dt>語詞</dt><dd class="zy">${c.words.map(zy).join('、')}</dd></dl>
       <p style="margin:0 0 8px;color:var(--sub)">照著淡淡的字寫寫看：</p><div id="pp"></div>
@@ -685,7 +701,7 @@
         if (over) return false;
         tries++;
         if (ok) { over = true; hint.innerHTML = ''; done({ ok: true, first: tries === 1 && !ctl.hinted, show: extra && extra.good }); return false; }
-        if (tries < MAXTRY) {
+        if (!q._singleAttempt && tries < MAXTRY) {
           hint.innerHTML = `<div class="fb hint"><b>💡 再想想</b>${hintFor(L, q, tries, extra)}<div class="row end"><button class="btn ghost" type="button">知道了</button></div></div>`;
           hint.querySelector('.fb.hint .btn').onclick = () => { hint.innerHTML = ''; };
           return true;
@@ -823,7 +839,7 @@
   const PUNCT = /^[，。、！？：；「」]$/;
   const TYPES = {
     choice(q, qa, ctl, cls) {
-      const order = shuffle(q.opts.map((t, i) => i));
+      const order = q._presentation || shuffle(q.opts.map((t, i) => i));
       const oc = q.optsPlain || q.plain ? 'plain' : cls;
       qa.innerHTML = `<div class="opts ${q.big ? 'big' : ''}">${order.map(i => `<button class="opt ${oc}" data-i="${i}">${zy(q.opts[i])}</button>`).join('')}</div>`;
       const reveal = `答案是：${zy(q.opts[q.a])}`;
@@ -837,7 +853,7 @@
 
     order(q, qa, ctl) {
       const n = q.items.length, picked = Array(n).fill(null), lock = Array(n).fill(false);
-      const items = shuffle(q.items.map((t, i) => i));
+      const items = q._presentation || shuffle(q.items.map((t, i) => i));
       qa.innerHTML = `<div class="slots">${q.items.map((_, i) => `<button class="slot zy" data-s="${i}">${i + 1}.</button>`).join('')}</div>
         <div class="chips">${items.map(i => `<button class="chip zy" data-i="${i}">${zy(q.items[i])}</button>`).join('')}</div>
         <div class="row end" style="margin-top:12px"><button class="btn" id="chk" disabled>檢查</button></div>`;
@@ -860,7 +876,7 @@
     },
 
     match(q, qa, ctl) {
-      const R = shuffle(q.right.map((t, i) => i));
+      const R = q._presentation || shuffle(q.right.map((t, i) => i));
       qa.innerHTML = `<div class="match"><div class="col">${q.left.map((t, i) => `<button class="mi zy" data-l="${i}">${zy(t)}</button>`).join('')}</div>
         <div class="col">${R.map(i => `<button class="mi zy" data-r="${i}">${zy(q.right[i])}</button>`).join('')}</div></div>
         <div class="row end" style="margin-top:12px"><button class="btn" id="chk" disabled>檢查</button></div>`;
@@ -933,7 +949,7 @@
         const s2 = qa.querySelector('#step2');
         if (q.opts) {
           s2.innerHTML = `<p class="q" style="font-size:20px;margin-top:16px">找到了！要改成哪一個？</p><div></div>`;
-          TYPES.choice({ opts: q.opts, a: q.fa }, s2.lastChild, ctl, cls);
+          TYPES.choice({ opts: q.opts, a: q.fa, _presentation:q._presentation }, s2.lastChild, ctl, cls);
         } else if (q.write) {
           s2.innerHTML = `<p class="q" style="font-size:20px;margin-top:16px">找到了！寫出正確的字：</p><div></div>`;
           TYPES.write({ a: q.write }, s2.lastChild, ctl, cls);
