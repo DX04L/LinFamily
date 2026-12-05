@@ -63,11 +63,13 @@
     if(!p.length)p=candidates;
     if(unseen.length&&p.some(q=>unseen.includes(q.skill)))p=p.filter(q=>unseen.includes(q.skill));
     let min=Math.min(...skills.map(k=>s.seen[k]||0));
+    const floor=lv===3?2:1, base=Math.max(floor,Math.min(lv,s.inner||lv));
+    const target=Math.max(floor,Math.min(lv,base+(s.bias?.remaining>0?(s.bias.direction==='ease'?-1:s.bias.direction==='challenge'?1:0):0)));
     const score=q=>{
       const a=stats[q.id]||{n:0,ok:0,wrong:0}, count=s.seen[q.skill]||0;
       const weak=a.n?(a.wrong||0)/a.n:0;
       const bias=s.bias?.remaining>0&&s.bias.skill===q.skill?3.5:0;
-      return (a.n===0?2.5:0)+weak*3+((a.wrong||0)>0?0.2:0)+(q.level===lv?1.5:0)-Math.min(7,count-min)*1.8+bias+r()*.65;
+      return (a.n===0?2.5:0)+weak*3+((a.wrong||0)>0?0.2:0)+(q.level===target?2.2:0)-Math.min(7,count-min)*1.8+bias+r()*.65;
     };
     return p.map(q=>({q,score:score(q)})).sort((a,b)=>b.score-a.score)[0]?.q||null;
   }
@@ -92,6 +94,11 @@
     const a=state.stats[q.id]||(state.stats[q.id]={n:0,ok:0,wrong:0});a.n++;if(ok)a.ok++;else a.wrong++;
     s.seen[q.skill]=(s.seen[q.skill]||0)+1;s.recent=[...s.recent,q.id].slice(-5);
     s.current=null;s.reportStreak=0;
+    const floor=lv===3?2:1;
+    s.inner=s.inner||lv;
+    s.correctRun=ok?(s.correctRun||0)+1:0;s.wrongRun=ok?0:(s.wrongRun||0)+1;
+    if(s.wrongRun>=2){s.inner=Math.max(floor,s.inner-1);s.wrongRun=0;}
+    if(s.correctRun>=3){s.inner=Math.min(lv,s.inner+1);s.correctRun=0;}
     if(ok){s.n=Math.min(LIMIT,s.n+1);if(s.n===LIMIT)s.earned=true;}
     s.pending={id:q.id,ok,forced:!ok&&s.hearts===0};return true;
   }
@@ -99,7 +106,7 @@
     const s=state.stages[lv];if(!s.pending)return false;
     if(s.pending.ok){if(action!=='next')return false;s.pending=null;return true;}
     if(action==='heart'&&s.hearts>0){s.hearts--;s.pending=null;return true;}
-    if(action==='reset'||s.pending.forced){state.stages[lv]={...newStage(),earned:s.earned};return true;}
+    if(action==='reset'||s.pending.forced){state.stages[lv]={...newStage(),earned:s.earned,inner:Math.max(lv===3?2:1,(s.inner||lv)-1)};return true;}
     return false;
   }
   function skillSummary(all,state){
@@ -132,7 +139,7 @@
         const j=await r.json();if(!r.ok||!j.ok||typeof j.message!=='string')throw Error('unavailable');
         if(kind==='coach'){
           state.coach=j.message.slice(0,350);
-          if(extra.stage&&eligible(all,extra.stage).some(q=>q.skill===j.skill)&&!state.stages[extra.stage].earned)state.stages[extra.stage].bias={skill:j.skill,remaining:3};
+          if(extra.stage&&eligible(all,extra.stage).some(q=>q.skill===j.skill)&&!state.stages[extra.stage].earned)state.stages[extra.stage].bias={skill:j.skill,direction:['ease','steady','challenge'].includes(j.direction)?j.direction:'steady',remaining:3};
           save();
         }
         if(target&&app.contains(target))target.textContent=j.message;
@@ -170,7 +177,7 @@
       if(pending)return feedback(lv,q);
       const done=r=>{if(!answer(state,lv,q,!!r.ok))return;save();if(r.ok&&state.stages[lv].n%5===0)celebrate(state.stages[lv].earned);feedback(lv,q);};
       if(q.t==='typed'){
-        $('#qbox').innerHTML=`<p class="q ${q.plain?'plain':'zy'}">${zy(q.q)}</p>${q.audio?'<button class="btn ghost" id="listen">🔊 聽圈詞</button>':''}<input class="ans plain" id="typed" ${q.numeric?'inputmode="numeric"':''} autocomplete="off" autocorrect="off" placeholder="確認文字後再送出"><div class="row end"><button class="btn" id="check">確認答案</button></div>`;
+        $('#qbox').innerHTML=`<p class="q ${q.plain?'plain':'zy'}">${zy(q.q)}</p>${q.audio?'<button class="btn ghost" id="listen">🔊 聽圈詞</button>':''}<input class="ans plain" style="width:100%;min-height:48px;font:inherit;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px" id="typed" ${q.numeric?'inputmode="numeric"':''} autocomplete="off" autocorrect="off" placeholder="確認文字後再送出"><div class="row end"><button class="btn" id="check">確認答案</button></div>`;
         if(q.audio)$('#listen').onclick=()=>TTS.say(q.audio,{rate:.8});
         $('#check').onclick=()=>{const input=$('#typed');if(!normalize(input.value))return toast('請先輸入答案。');input.readOnly=true;$('#check').disabled=true;done({ok:normalize(input.value)===normalize(q.a)});};
       }else renderQ(L,{...q,_singleAttempt:true},$('#qbox'),done);
