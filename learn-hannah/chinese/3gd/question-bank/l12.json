@@ -114,7 +114,7 @@
         {
           "id": "l12-exam-methods-v1",
           "parentId": "l12-exam-methods",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "哪個方法最符合竹節蟲？",
@@ -279,7 +279,7 @@
         {
           "id": "l12-exam-main-v1",
           "parentId": "l12-exam-main",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "用一句話統整這幾個例子，哪個最好？",
@@ -759,7 +759,7 @@
         {
           "id": "l12-exam-variety-v1",
           "parentId": "l12-exam-variety",
-          "level": 2,
+          "level": 1,
           "question": {
             "t": "choice",
             "q": "「各式各樣的求生本領」可換成哪個短語？",
