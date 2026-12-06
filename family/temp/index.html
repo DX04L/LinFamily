@@ -80,6 +80,13 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 #micFeedback[data-state=recording] #micDot{background:#e05a59}#micFeedback[data-state=done] #micDot{background:#4e8b7e}
 #micWave{display:flex;align-items:center;gap:3px;height:24px;width:29px}#micWave i{width:3px;height:3px;border-radius:3px;background:currentColor;transition:height 60ms linear}#micFeedback:not([data-state=recording]) #micWave{display:none}
 #micCancel{font-size:12px;padding:4px 8px;min-height:27px}.mic-note{margin:5px 0;color:var(--muted);font-size:11px}
+
+.pinky-heading{display:flex;align-items:center;gap:8px;min-width:0}.pinky-heading>div{min-width:0}.pinky-heading small{font-size:13px;font-weight:600}
+.pinky-face{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:34px;height:31px;overflow:visible;pointer-events:none}
+.pinky-face img,.pinky-face svg{width:100%;height:100%;object-fit:contain;display:block;overflow:visible}
+.pinky-face>span{display:block;width:100%;height:100%}.pinky-heading>.pinky-face{width:47px;height:43px}
+.pinky-action{display:inline-flex!important;align-items:center;gap:5px;white-space:nowrap}.helper-actions .pinky-action{padding:3px 8px 3px 5px}
+#selectionAI{font-size:13px;padding:4px 9px 4px 5px}.pinky-action .pinky-face{width:29px;height:27px}
 </style>
 </head>
 <body>
@@ -216,43 +223,59 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 </script>
 
 <dialog id="explainDlg" aria-labelledby="explainTitle">
-<div class="helper-head"><div><small>聖經小老師</small><h2 id="explainTitle"></h2></div><button id="explainClose" type="button" aria-label="關閉">✕</button></div>
+<div class="helper-head"><div class="pinky-heading"><span id="pinkyHeader" class="pinky-face" aria-hidden="true"><img src="https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1" alt=""></span><div><small>Pinky-L 小老師</small><h2 id="explainTitle"></h2></div></div><button id="explainClose" type="button" aria-label="關閉">✕</button></div>
 <div id="helperThread" role="log" aria-live="polite"></div>
 <div class="helper-feedback"><p id="explainHint" role="status"></p><button id="helperRetry" type="button" hidden>↻ 重試回答</button></div>
-<div class="helper-actions"><button id="explainAI" type="button">✦ AI 解釋</button><label for="translateLang">翻譯</label><select id="translateLang"><option value="en">英文</option><option value="ja">日文</option><option value="ko">韓文</option></select><button id="translateGo" type="button">翻譯</button><button id="explainLogin" type="button" hidden>Google 登入</button></div>
+<div class="helper-actions"><button id="explainAI" class="pinky-action" type="button"><span id="pinkyExplain" class="pinky-face" aria-hidden="true"><img src="https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1" alt=""></span><span>AI 解釋</span></button><label for="translateLang">翻譯</label><select id="translateLang"><option value="en">英文</option><option value="ja">日文</option><option value="ko">韓文</option></select><button id="translateGo" type="button">翻譯</button><button id="explainLogin" type="button" hidden>Google 登入</button></div>
 <form id="helperForm"><button id="helperMic" type="button" aria-label="開始語音提問" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8"/></svg><span class="mic-stop" aria-hidden="true">■</span></button><input id="helperInput" maxlength="240" placeholder="還有什麼想問的？" autocomplete="off" aria-label="追問"><button id="helperSend" type="submit" aria-label="送出">↑</button></form>
 <div id="micFeedback" hidden role="status"><span id="micDot"></span><span id="micLabel"></span><span id="micWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="micTime"></span><button id="micCancel" type="button">取消</button></div><p class="mic-note">語音提問：按麥克風開始，再按一次轉文字（錄音送 Google 辨識）。</p><label class="helper-auto"><input id="helperAuto" type="checkbox" checked> 自動朗讀回答</label>
 </dialog>
-<div id="selectionTool" hidden data-no-lf-menu><button id="selectionAI" type="button">✦ AI 小老師</button></div>
+<div id="selectionTool" hidden data-no-lf-menu><button id="selectionAI" class="pinky-action" type="button"><span id="pinkySelect" class="pinky-face" aria-hidden="true"><img src="https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1" alt=""></span><span>Pinky-L 小老師</span></button></div>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
 <script src="../../js/lf-menu.js?v=11" defer></script>
+<script src="https://clc-dx04.pages.dev/shared/widgets/assist/assist-bubble.v1.js?v=20" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
 const words={"伯利恆":"耶穌出生的小城。","野地":"城外空曠的地方。","牧羊的人":"照顧羊、保護羊的人。","按著更次":"大家輪流在不同的時間看守羊群。","主的使者":"神派來傳達消息的天使。","主的榮光":"神的榮耀像明亮的光一樣顯現。","甚懼怕":"非常害怕。","懼怕":"害怕。","大喜的信息":"讓人非常開心的好消息。","萬民":"全世界所有的人。","大衛的城":"伯利恆是大衛王的故鄉。神應許救主會從大衛的家族出生。","救主":"耶穌來拯救我們脫離罪，帶我們回到神身邊。","主基督":"耶穌是我們的主，也是神應許的救主。","嬰孩":"剛出生不久的小寶寶。","臥在":"躺在。","馬槽":"放飼料給動物吃的槽子。","記號":"幫助牧羊人認出耶穌的線索。","一大隊天兵":"許許多多的天使，像一支天上的大軍。","讚美":"告訴神，祂有多麼美好。","至高之處":"這裡指天上，神掌管一切的地方。","榮耀歸與　神":"把一切的讚美和尊榮都獻給神。","平安":"不只是沒有危險，更是因為神與我們同在而安心。","所喜悅的人":"蒙神喜愛的人。","升天":"回到天上。","所成的事":"已經發生的事情。","所指示":"神所告訴他們的事。","急忙":"很快地趕去。","尋見":"找到了。","馬利亞":"耶穌的媽媽。","約瑟":"在地上和馬利亞一起照顧、養育耶穌的人。","找到道路":"相信並跟隨耶穌，讓祂帶領我們走正確的路。"};
 const $=id=>document.getElementById(id);
 const dlg=$('explainDlg'),title=$('explainTitle'),thread=$('helperThread'),hint=$('explainHint'),ai=$('explainAI'),login=$('explainLogin'),tool=$('selectionTool'),reading=document.querySelector('.reading'),input=$('helperInput'),send=$('helperSend'),mic=$('helperMic'),auto=$('helperAuto'),translate=$('translateGo'),lang=$('translateLang');
 const retryBtn=$('helperRetry');
+const pinkySlots=[['pinkyHeader',dlg],['pinkyExplain',dlg],['pinkySelect',tool]].map(([id,host])=>({el:$(id),host,face:null}));
+let pinkyMood='',pinkyTalking=false;
+function syncPinky(){
+  if(!window.CLCAssist?.createFace)return;
+  for(const slot of pinkySlots){
+    const visible=slot.host===dlg?dlg.open:!tool.hidden;
+    if(!visible){if(slot.face?.el.isConnected)slot.face.el.remove();continue}
+    if(!slot.face)slot.face=CLCAssist.createFace();
+    if(!slot.face.el.isConnected){slot.el.replaceChildren(slot.face.el);slot.face.wake()}
+    slot.face.hold(pinkyMood);slot.face.talk(pinkyTalking);
+  }
+}
+function updatePinky(mood,talking=pinkyTalking){pinkyMood=mood;pinkyTalking=talking;syncPinky()}
+const pinkyWatch=new MutationObserver(syncPinky);pinkyWatch.observe(dlg,{attributes:true,attributeFilter:['open']});pinkyWatch.observe(tool,{attributes:true,attributeFilter:['hidden']});
+syncPinky();
 const prefix=location.pathname.startsWith('/lf/')?'/lf':'';
 let chosen='',selection='',generation=0,request=null,auth=null,authReady=Promise.resolve(),history=[],busy=false,pending=null,recognition=null,voice=null,activeVoiceButton=null;
 const errors={missing_token:'登入憑證未送達，請重新登入。',invalid_token:'登入已過期，請重新登入。',email_unverified:'請使用已驗證的 Google 帳號。',not_member:'此帳號未列入 LF 家人名單或已停用。',member_lookup_denied:'無法讀取 LF 家人權限。',auth_unavailable:'登入驗證暫時無法連線。',not_configured:'AI 金鑰尚未設定。',rate_limit:'請稍後再試。'};
 try{if(window.firebase){if(!firebase.apps.length)firebase.initializeApp({apiKey:'AIzaSyBPcURIjgwtEVi_nTaZT569e_nwJb4IsUs',authDomain:'linfamily-31cb6.firebaseapp.com',projectId:'linfamily-31cb6',appId:'1:299667187224:web:8df32264698caad761c56d'});auth=firebase.auth();authReady=new Promise(resolve=>{const unsub=auth.onAuthStateChanged(()=>{resolve();unsub()},resolve);setTimeout(resolve,3500)})}}catch(e){}
 try{auto.checked=localStorage.getItem('lf-helper-auto')!=='off'}catch(e){}
 auto.onchange=()=>{try{localStorage.setItem('lf-helper-auto',auto.checked?'on':'off')}catch(e){}if(!auto.checked)stopVoice()};
-function stopVoice(){if(voice){voice.pause();voice.onended=voice.onerror=null;voice=null}if(activeVoiceButton){activeVoiceButton.textContent='▶ 朗讀';activeVoiceButton=null}}
+function stopVoice(){updatePinky(pinkyMood,false);if(voice){voice.pause();voice.onended=voice.onerror=null;voice=null}if(activeVoiceButton){activeVoiceButton.textContent='▶ 朗讀';activeVoiceButton=null}}
 function speak(text,language='zh-TW',button=null){
  if(button&&activeVoiceButton===button){stopVoice();return}stopVoice();$('readStop').click();
  const audio=new Audio(prefix+'/api/tts?q='+encodeURIComponent(text.slice(0,180))+'&lang='+encodeURIComponent(language));voice=audio;activeVoiceButton=button;if(button)button.textContent='■ 停止';
- audio.playbackRate=.9;audio.onended=()=>{if(voice===audio)stopVoice()};audio.onerror=()=>{if(voice===audio){stopVoice();hint.textContent='語音暫時無法播放，仍可閱讀文字。'}};
+ audio.playbackRate=.9;audio.onplaying=()=>{if(voice===audio)updatePinky(pinkyMood,true)};audio.onended=()=>{if(voice===audio)stopVoice()};audio.onerror=()=>{if(voice===audio){stopVoice();hint.textContent='語音暫時無法播放，仍可閱讀文字。'}};
  audio.play().catch(()=>{if(voice===audio){stopVoice();hint.textContent='請按回答下方的朗讀按鈕播放。'}});
 }
 function message(role,text,language='zh-TW',remember=true){const box=document.createElement('div');box.className='helper-msg '+role;const p=document.createElement('div');p.textContent=text;box.append(p);if(role==='assistant'){const b=document.createElement('button');b.type='button';b.className='helper-read';b.textContent='▶ 朗讀';b.onclick=()=>speak(text,language,b);box.append(b)}thread.append(box);thread.scrollTop=thread.scrollHeight;if(remember){history.push({role,text});history=history.slice(-8)}return box}
-function setBusy(v){busy=v;ai.disabled=translate.disabled=send.disabled=v;mic.disabled=v||!voiceSupported();retryBtn.hidden=v||!pending;retryBtn.disabled=v}
+function setBusy(v){busy=v;updatePinky(v?'thinking':'');ai.disabled=translate.disabled=send.disabled=v;mic.disabled=v||!voiceSupported();retryBtn.hidden=v||!pending;retryBtn.disabled=v}
 function stopMic(){resetMic(true)}
 function cancel(){generation++;request?.abort();request=null;stopVoice();stopMic();pending=null;setBusy(false)}
 function show(word){cancel();chosen=word;title.textContent=word;thread.replaceChildren();history=[];input.value='';hint.textContent='';login.hidden=true;tool.hidden=true;if(!dlg.open)dlg.showModal();const fixed=Object.hasOwn(words,word)?words[word]:null;if(fixed){message('assistant',fixed);hint.textContent='經文小字典 · 可以繼續追問'}else ask('explain')}
 async function ask(mode,question='',retry=false){
- if(busy)return;const token=++generation,word=chosen;stopVoice();stopMic();setBusy(true);login.hidden=true;hint.textContent='小老師正在想…';
+ if(busy)return;const token=++generation,word=chosen;stopVoice();stopMic();setBusy(true);login.hidden=true;hint.textContent='Pinky-L 正在想…';
  const task=retry&&pending?pending:{mode,question,context:history.slice(-6),language:lang.value};pending=task;const context=task.context;if(mode==='chat'&&!retry)message('user',question);
  await authReady;if(token!==generation)return;
  if(!auth?.currentUser){hint.textContent='登入 LF 帳號後即可使用 AI。';login.hidden=!auth;setBusy(false);return}
@@ -261,7 +284,7 @@ async function ask(mode,question='',retry=false){
  const res=await fetch(prefix+'/api/scripture-explain',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+id},body:JSON.stringify(payload),signal:request.signal});
  const data=await res.json();if(token!==generation)return;if(!res.ok||!data.ok){if(res.status===401||res.status===403){login.hidden=false;login.textContent='切換 Google 帳號'}throw Error(errors[data.error]||'AI 暫時無法回答，請再試一次。')}
  const language=mode==='translate'?({en:'en',ja:'ja',ko:'ko'}[task.language]||'zh-TW'):'zh-TW';
- const box=message('assistant',data.message,language);pending=null;hint.textContent='AI 解說 · 有疑問可以問老師';if(auto.checked)speak(data.message,language,box.querySelector('button'));
+ const box=message('assistant',data.message,language);pending=null;hint.textContent='AI 解說 · 有疑問可以繼續問 Pinky-L';if(auto.checked)speak(data.message,language,box.querySelector('button'));
  }catch(e){if(token===generation)hint.textContent=e.name==='AbortError'?'等待回答逾時，請按重試回答。':e.message||'連線失敗，請重試。'}finally{clearTimeout(timeout);if(token===generation)setBusy(false)}
 }
 reading.addEventListener('click',e=>{const t=e.target.closest('.gloss');if(t&&!String(getSelection()).trim())show(t.dataset.word)});
@@ -274,7 +297,7 @@ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
 const micBox=$('micFeedback'),micLabel=$('micLabel'),micTime=$('micTime'),micCancel=$('micCancel'),bars=[...$('micWave').children];
 let micState='idle',micEpoch=0,stream=null,recorder=null,ac=null,analyser=null,raf=0,recordTimer=0,sttAbort=null,startAt=0,heard=false;
 function voiceSupported(){return !!((navigator.mediaDevices?.getUserMedia&&window.MediaRecorder)||Speech)}
-function micUI(state,label=''){micState=state;micBox.hidden=state==='idle';micBox.dataset.state=state;micLabel.textContent=label;mic.setAttribute('aria-pressed',String(state==='recording'||state==='starting'));mic.setAttribute('aria-label',state==='recording'?'停止錄音並轉文字':state==='starting'?'取消啟動麥克風':'開始語音提問');micCancel.hidden=!['starting','recording','processing'].includes(state);micTime.textContent='';if(state!=='recording')bars.forEach(x=>x.style.height='3px')}
+function micUI(state,label=''){micState=state;updatePinky(busy?'thinking':state==='recording'?'listening':state==='processing'?'working':state==='error'?'error':'');micBox.hidden=state==='idle';micBox.dataset.state=state;micLabel.textContent=label;mic.setAttribute('aria-pressed',String(state==='recording'||state==='starting'));mic.setAttribute('aria-label',state==='recording'?'停止錄音並轉文字':state==='starting'?'取消啟動麥克風':'開始語音提問');micCancel.hidden=!['starting','recording','processing'].includes(state);micTime.textContent='';if(state!=='recording')bars.forEach(x=>x.style.height='3px')}
 function releaseAudio(){clearTimeout(recordTimer);cancelAnimationFrame(raf);raf=0;stream?.getTracks().forEach(t=>t.stop());stream=null;if(ac){ac.close().catch(()=>{});ac=null}analyser=null}
 function resetMic(hide){micEpoch++;sttAbort?.abort();sttAbort=null;if(recorder){recorder.onstop=null;recorder.onerror=null;try{if(recorder.state!=='inactive')recorder.stop()}catch{}recorder=null}if(recognition){const r=recognition;recognition=null;try{r.abort()}catch{}}releaseAudio();if(hide)micUI('idle')}
 function micError(msg){resetMic(false);micUI('error',msg)}
