@@ -66,6 +66,7 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 .english .english-verse{border-top:1px solid var(--line);padding-top:1em;margin-top:1.6em}
 .english .english-message{font-size:1.12em;color:var(--accent);text-align:center;margin:1.2em 0 .4em}
 .language-tabs button{min-width:0;flex:0 1 116px;white-space:nowrap}
+.language-tabs button[hidden]{display:none!important}
 .performance>p[lang="zh-Hant-TW"]{font-family:Bpmf,"Microsoft JhengHei","PingFang TC",sans-serif;margin-bottom:.34em}
 .performance>p[lang="en"]{font-family:system-ui,Arial,sans-serif;font-size:calc(clamp(22px,3.6vw,32px) * var(--scale));line-height:1.65;letter-spacing:0;line-break:auto;overflow-wrap:break-word;margin-bottom:.95em}
 .performance .praise{white-space:pre-line}
@@ -115,7 +116,7 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 <g transform="translate(350 74)" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-30 19V-2L0-22 30-2V19M-38 1 0-26 38 1M-30 19H30M-12 8 12 8 8 16H-8Z"/><path d="m-8 16-4 8m20-8 4 8"/><ellipse cx="0" cy="5" rx="7" ry="3" fill="var(--gold)" stroke="none"/></g>
 </svg>
 </div>
-<div class="language-tabs" role="group" aria-label="朗讀語言"><button type="button" data-reading-lang="zh" aria-pressed="true">中文</button><button type="button" data-reading-lang="en" aria-pressed="false">English</button><button type="button" data-reading-lang="show1" aria-pressed="false">表演版一</button></div>
+<div class="language-tabs" role="group" aria-label="朗讀語言"><button type="button" data-reading-lang="zh" aria-pressed="true">中文</button><button type="button" data-reading-lang="en" aria-pressed="false">English</button><button type="button" data-reading-lang="show1" aria-pressed="false" hidden>表演版備用</button><button type="button" data-reading-lang="show2" aria-pressed="false">表演版</button></div>
 <div id="readingContent" data-lf-select-text>
 <div class="reading" data-lf-select-text id="readingZh"><p>在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>的<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="郊外">郊外</span>，</p>
 <p>有一些<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧人">牧人</span>在夜間看守羊群。</p>
@@ -164,6 +165,31 @@ Peace to all men and women on earth who please him.</p>
 <p lang="en" class="english-verse">Jesus said, “I am the way, the truth, and the life. No one can come to the Father except through me.”</p>
 
 <p lang="en" class="english-message">Find Jesus, and you will find the way.</p></div>
+<div class="reading performance" id="readingShow2" hidden><p lang="zh-Hant-TW">在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>的<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="郊外">郊外</span>，</p>
+<p lang="zh-Hant-TW">有一些<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧人">牧人</span>在夜間看守羊群。</p>
+<p lang="zh-Hant-TW"><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的一位使者">主的一位使者</span>站在他們旁邊，</p>
+<p lang="zh-Hant-TW"><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的榮光">主的榮光</span>四面照著他們，</p>
+<p lang="zh-Hant-TW">他們就<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="非常害怕">非常害怕</span>。天使說：</p>
+
+<p lang="en">“Don’t be afraid. I’m here to announce a great and joyful news that is meant for everybody, worldwide:</p>
+
+<p lang="en">A Savior has just been born in David’s town, a Savior who is Messiah and the Lord.</p>
+
+<p lang="en">This is what you’re to look for: a baby wrapped in a blanket and lying in a manger.”</p>
+
+<p lang="en">At once the angel was joined by a huge angelic choir singing God’s praises:</p>
+
+<p lang="en" class="praise">Glory to God in the heavenly heights,
+Peace to all men and women on earth who please him.</p>
+
+<p lang="zh-Hant-TW">眾天使離開他們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="升天">升天</span>去了，那些<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧人">牧人</span>彼此說：「我們往<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>去，</p>
+<p lang="zh-Hant-TW">看看主<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所指示">所指示</span>我們已經<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="成就">成就</span>的事。」</p>
+
+<p lang="zh-Hant-TW">他們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="急忙">急忙</span>去了，找到<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬利亞">馬利亞</span>、<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="約瑟">約瑟</span>和那<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡的<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span>。</p>
+
+<p lang="en" class="english-verse">Jesus said, “I am the way, the truth, and the life. No one can come to the Father except through me.”</p>
+
+<p lang="en" class="english-message">Find Jesus, and you will find the way.</p></div>
 </div>
 </article>
 </main>
@@ -182,9 +208,9 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 (()=>{
   const play=document.getElementById('readPlay'),stop=document.getElementById('readStop'),rate=document.getElementById('readRate'),status=document.getElementById('readStatus');
   const tabs=[...document.querySelectorAll('[data-reading-lang]')];
-  const panels={zh:document.getElementById('readingZh'),en:document.getElementById('readingEn'),show1:document.getElementById('readingShow1')};
+  const panels={zh:document.getElementById('readingZh'),en:document.getElementById('readingEn'),show1:document.getElementById('readingShow1'),show2:document.getElementById('readingShow2')};
   let lang='zh',paragraphs=[],segments=[];
-  const googleLabel=()=>lang==='show1'?'Google 中英雙語':lang==='en'?'Google English 語音':'Google 中文語音';
+  const googleLabel=()=>(lang==='show1'||lang==='show2')?'Google 中英雙語':lang==='en'?'Google English 語音':'Google 中文語音';
   // Split at natural boundaries within the existing 180-character TTS limit.
   function splitSpeech(text){
     const result=[];let rest=text.trim();
@@ -260,12 +286,13 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
   rate.addEventListener('change',()=>{audio.playbackRate=speed();try{localStorage.setItem('lf-temp-luke-rate',rate.value)}catch(e){}});
   function setLanguage(next){
     if(!Object.hasOwn(panels,next))return;
+    if(next==='show1'&&tabs.find(b=>b.dataset.readingLang==='show1')?.hidden)next='show2';
     finish();window.getSelection()?.removeAllRanges();
     lang=next;document.documentElement.dataset.readingLang=lang;
     for(const [id,panel] of Object.entries(panels))panel.hidden=id!==lang;
     tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.readingLang===lang)));
-    document.getElementById('readingTitle').textContent=lang==='show1'?'路加福音 2:8–16 · 約翰福音 14:6':lang==='en'?'Luke 2:8–16 · John 14:6':'路加福音 2:8–16';
-    document.getElementById('readingEyebrow').textContent=lang==='show1'?'聖誕朗讀 · 表演版一':lang==='en'?'Christmas Reading':'聖誕朗讀';
+    document.getElementById('readingTitle').textContent=(lang==='show1'||lang==='show2')?'路加福音 2:8–16 · 約翰福音 14:6':lang==='en'?'Luke 2:8–16 · John 14:6':'路加福音 2:8–16';
+    document.getElementById('readingEyebrow').textContent=lang==='show2'?'聖誕朗讀 · 表演版':lang==='show1'?'聖誕朗讀 · 表演版備用':lang==='en'?'Christmas Reading':'聖誕朗讀';
     collect();update(googleLabel());
     try{localStorage.setItem('lf-temp-luke-lang',lang)}catch{}
     document.dispatchEvent(new Event('scripture-language-change'));
