@@ -1,7 +1,7 @@
 // Learn Hannah | authenticated, bounded Gemini guidance. No score/heart changes.
 const FB_PROJECT='linfamily-31cb6';
 const SUPER=['darren710404@gmail.com','darren.lin@twclc.org'];
-import { generateReadingReply } from '../_lib/reading-ai.js';
+import { generateReadingReply, transcribeReadingAudio } from '../_lib/reading-ai.js';
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 // Validate Firebase ID tokens with Google's public signing keys; no browser API key required.
 const KEY_URL='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
@@ -25,8 +25,8 @@ async function verify(token){
 }
 export async function onRequestPost({request,env}){
   try{
-    if(Number(request.headers.get('Content-Length')||0)>20000)return json({ok:false,error:'request_too_large'},413);
-    const raw=await request.text();if(raw.length>20000)return json({ok:false,error:'request_too_large'},413);
+    if(Number(request.headers.get('Content-Length')||0)>1050000)return json({ok:false,error:'request_too_large'},413);
+    const raw=await request.text();if(raw.length>1050000)return json({ok:false,error:'request_too_large'},413);
     let p;try{p=JSON.parse(raw)}catch{return json({ok:false,error:'bad_request'},400)}
     if(!p||typeof p!=='object')return json({ok:false,error:'bad_request'},400);
     // The DX /lf/ proxy may remove the Authorization header; accept the same signed token in JSON.
@@ -47,6 +47,13 @@ export async function onRequestPost({request,env}){
     }
     if(!env.GEMINI_API_KEY && (!env.READING_AI_PROVIDER || env.READING_AI_PROVIDER==='gemini'))return json({ok:false,error:'not_configured'},503);
     if(env.LEARN_COACH_LIMITER){const hit=await env.LEARN_COACH_LIMITER.limit({key:claims.sub});if(!hit.success)return json({ok:false,error:'rate_limit'},429);}
+    if(p.mode==='transcribe'){
+      if(!['audio/webm','audio/ogg','audio/m4a'].includes(p.mime)||typeof p.audio!=='string'||p.audio.length>1000000||!p.audio.length||!/^[A-Za-z0-9+/]+={0,2}$/.test(p.audio))return json({ok:false,error:'bad_request'},400);
+      const result=await transcribeReadingAudio(env,{audio:p.audio,mime:p.mime});
+      if(result===null)return json({ok:false,error:'unavailable'},502);
+      return json({ok:true,message:result});
+    }
+    if(raw.length>20000)return json({ok:false,error:'request_too_large'},413);
     const passage="在伯利恆之野地裡有牧羊的人，夜間按著更次看守羊群。\n有主的使者站在他們旁邊，主的榮光四面照著他們；牧羊的人就甚懼怕。\n那天使對他們說：「不要懼怕！我報給你們大喜的信息，是關乎萬民的；因今天在大衛的城裡，為你們生了救主，就是主基督。你們要看見一個嬰孩，包著布，臥在馬槽裡，那就是記號了。」\n忽然，有一大隊天兵同那天使讚美　神說：\n「在至高之處榮耀歸與　神！在地上平安歸與他所喜悅的人！」\n眾天使離開他們，升天去了。牧羊的人彼此說：「我們往伯利恆去，看看所成的事，就是主所指示我們的。」\n他們急忙去了，就尋見馬利亞和約瑟，又有那嬰孩臥在馬槽裡。\n找到耶穌，就能找到道路。";
     const word=typeof p.word==='string'?p.word.trim():'';
     const norm=s=>s.replace(/\s/g,'');
