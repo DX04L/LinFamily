@@ -24,7 +24,11 @@ const helper=PinkyLAssistant.mount({role:'小老師',selectionRoot:reading,looku
  onExternalAudio:fn=>document.getElementById('readPlay').addEventListener('click',fn),
  preferenceKey:'lf-helper-auto'});
 document.addEventListener('scripture-language-change',()=>{helper.close();helper.stopAudio()});
-PinkyLIntro.show({app:'scripture-christmas',version:'20261206-1',role:'小老師',avatarUrl:'https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1'});
+// The stage text lives outside the selection root; study tools stay in the study tabs.
+let introChecked=false;
+function maybeIntro(){if(introChecked||document.documentElement.dataset.readingLang==='show2')return;introChecked=true;PinkyLIntro.show({app:'scripture-christmas',version:'20261206-1',role:'小老師',avatarUrl:'https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1'});}
+document.addEventListener('scripture-language-change',maybeIntro);
+maybeIntro();
 reading.addEventListener('click',e=>{const t=e.target.closest('.gloss');if(t&&!String(getSelection()).trim())helper.open(t.dataset.word,lookup(t.dataset.word))});
 reading.addEventListener('keydown',e=>{const t=e.target.closest('.gloss');if(t&&['Enter',' '].includes(e.key)){e.preventDefault();helper.open(t.dataset.word,lookup(t.dataset.word))}});
 });

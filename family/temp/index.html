@@ -73,6 +73,11 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 .performance>p[lang="en"]+p[lang="zh-Hant-TW"],.performance>p[lang="zh-Hant-TW"]+p[lang="en"]{margin-top:1.15em}
 .performance .english-verse{border-top:1px solid var(--line);padding-top:1em;margin-top:1.6em}
 .performance>p.english-message{font-size:calc(clamp(25px,4vw,36px) * var(--scale));color:var(--accent);text-align:center;margin:1.2em 0 .4em}
+/* Performance reading guides: not interactive glossary links. */
+#readingShow2{--cluster-line:#397d9c}
+html[data-theme=dark] #readingShow2{--cluster-line:#80b9dc}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) #readingShow2{--cluster-line:#80b9dc}}
+#readingShow2 .read-cluster{text-decoration-line:underline;text-decoration-color:var(--cluster-line);text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-skip-ink:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media print{.language-tabs{display:none}}
 </style>
 <link rel="stylesheet" href="../../shared/engines/pinky-l/assistant.v1.css">
@@ -165,34 +170,34 @@ Peace to all men and women on earth who please him.</p>
 <p lang="en" class="english-verse">Jesus said, “I am the way, the truth, and the life. No one can come to the Father except through me.”</p>
 
 <p lang="en" class="english-message">Find Jesus, and you will find the way.</p></div>
-<div class="reading performance" id="readingShow2" hidden><p lang="zh-Hant-TW">在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>的<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="郊外">郊外</span>，</p>
-<p lang="zh-Hant-TW">有一些<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧人">牧人</span>在夜間看守羊群。</p>
-<p lang="zh-Hant-TW"><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的一位使者">主的一位使者</span>站在他們旁邊，</p>
-<p lang="zh-Hant-TW"><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的榮光">主的榮光</span>四面照著他們，</p>
-<p lang="zh-Hant-TW">他們就<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="非常害怕">非常害怕</span>。天使說：</p>
-
-<p lang="en">“Don’t be afraid. I’m here to announce a great and joyful news that is meant for everybody, worldwide:</p>
-
-<p lang="en">A Savior has just been born in David’s town, a Savior who is Messiah and the Lord.</p>
-
-<p lang="en">This is what you’re to look for: a baby wrapped in a blanket and lying in a manger.”</p>
-
-<p lang="zh-Hant-TW">忽然有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="一大隊天兵">一大隊天兵</span>，</p>
-<p lang="zh-Hant-TW">同那天使一起<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="讚美">讚美</span>神說：</p>
-<p lang="zh-Hant-TW" class="praise">「在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="至高之處">至高之處</span>，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="榮耀歸與神">榮耀歸與神</span>！
-在地上，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="平安">平安</span>歸與他<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所喜悅的人">所喜悅的人</span>！」</p>
-
-<p lang="zh-Hant-TW">眾天使離開他們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="升天">升天</span>去了，那些<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧人">牧人</span>彼此說：「我們往<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>去，</p>
-<p lang="zh-Hant-TW">看看主<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所指示">所指示</span>我們已經<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="成就">成就</span>的事。」</p>
-
-<p lang="zh-Hant-TW">他們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="急忙">急忙</span>去了，找到<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬利亞">馬利亞</span>、<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="約瑟">約瑟</span>和那<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡的<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span>。</p>
-
-<p lang="en" class="english-verse">Jesus said, “I am the way, the truth, and the life. No one can come to the Father except through me.”</p>
-
-<p lang="en">Jesus was born on this day.</p>
-
-<p lang="en" class="english-message">Find Jesus, and you will find the way.</p></div>
 </div>
+<div class="reading performance" id="readingShow2" hidden><p lang="zh-Hant-TW"><span class="read-cluster">在伯利恆的郊外</span>，</p>
+<p lang="zh-Hant-TW">有一些牧人<span class="read-cluster">在夜間看守羊群</span>。</p>
+<p lang="zh-Hant-TW"><span class="read-cluster">主的一位使者</span><span class="read-cluster">站在他們旁邊</span>，</p>
+<p lang="zh-Hant-TW"><span class="read-cluster">主的榮光</span><span class="read-cluster">四面照著他們</span>，</p>
+<p lang="zh-Hant-TW">他們就<span class="read-cluster">非常害怕</span>。<span class="read-cluster">天使說</span>：</p>
+
+<p lang="en">“<span class="read-cluster">Don’t be afraid</span>. I’m here to announce <span class="read-cluster">a great and joyful news</span> that is <span class="read-cluster">meant for everybody</span>, worldwide:</p>
+
+<p lang="en"><span class="read-cluster">A Savior has just been born</span> <span class="read-cluster">in David’s town</span>, a Savior who is <span class="read-cluster">Messiah and the Lord</span>.</p>
+
+<p lang="en">This is what you’re to look for: <span class="read-cluster">a baby wrapped in a blanket</span> and <span class="read-cluster">lying in a manger</span>.”</p>
+
+<p lang="zh-Hant-TW">忽然有<span class="read-cluster">一大隊天兵</span>，</p>
+<p lang="zh-Hant-TW"><span class="read-cluster">同那天使一起</span><span class="read-cluster">讚美神說</span>：</p>
+<p lang="zh-Hant-TW" class="praise">「<span class="read-cluster">在至高之處</span>，<span class="read-cluster">榮耀歸與神</span>！
+在地上，<span class="read-cluster">平安歸與他所喜悅的人</span>！」</p>
+
+<p lang="zh-Hant-TW">眾天使<span class="read-cluster">離開他們升天去了</span>，那些牧人彼此說：「<span class="read-cluster">我們往伯利恆去</span>，</p>
+<p lang="zh-Hant-TW">看看<span class="read-cluster">主所指示我們已經成就的事</span>。」</p>
+
+<p lang="zh-Hant-TW"><span class="read-cluster">他們急忙去了</span>，找到<span class="read-cluster">馬利亞、約瑟</span>和那<span class="read-cluster">臥在馬槽裡的嬰孩</span>。</p>
+
+<p lang="en" class="english-verse">Jesus said, “<span class="read-cluster">I am the way, the truth, and the life</span>. No one can <span class="read-cluster">come to the Father</span> <span class="read-cluster">except through me</span>.”</p>
+
+<p lang="en">Jesus was <span class="read-cluster">born on this day</span>.</p>
+
+<p lang="en" class="english-message"><span class="read-cluster">Find Jesus</span>, and <span class="read-cluster">you will find the way</span>.</p></div>
 </article>
 </main>
 <script>
@@ -312,6 +317,6 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 <script src="https://clc-dx04.pages.dev/shared/widgets/assist/assist-bubble.v1.js?v=21" defer></script>
 <script src="../../shared/engines/pinky-l/assistant.v1.js" defer></script>
 <script src="../../shared/engines/pinky-l/onboarding.v1.js" defer></script>
-<script src="pinky-adapter.js?v=20261206-bilingual2" defer></script>
+<script src="pinky-adapter.js?v=20261206-stage3" defer></script>
 </body>
 </html>
