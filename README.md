@@ -64,3 +64,7 @@
 ## Learn Hannah｜教育引擎（2026-12-04）
 - [Math 三上・五、角 v12 實作與交接](learn-hannah/math/README.md)：三個自由選擇難度，每關 50 題、三愛心，獨立進度與大星星；91 種動態模板、精熟／自適應、選項與標籤變換、Bug Report。
 - [Core AI｜Education Engine（EDU-ENGINE-001）](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md) 為跨學科共用設計正本（私人 repo，需授權）。之後開發 [國語 3GD](learn-hannah/chinese/3gd/) 及其他單元先讀本規格和 Math 交接，不重寫既有功能。現為參考實作，未抽離共用程式庫；國語尚未更新。
+
+## 站內原生短網址（2026-12-06）
+- 新增或修改分享入口時，先讀 [Core AI｜Native Short Share URLs](https://github.com/DX04L/core-AI/blob/main/KNOWLEDGE-GOVERNANCE.md#native-short-share-urls)。本站短路徑優先，直接複製，不另建短網址服務或改動既有權限。開發及驗收規則見本站開發指引。
+
