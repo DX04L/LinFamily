@@ -18,7 +18,8 @@
   function onBody(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
   var timer = setTimeout(window.SA_FAIL, 12000);
 
-  Promise.all([load(V + 'firebase-app-compat.js')]).then(function () { return Promise.all([load(V + 'firebase-auth-compat.js'), load(V + 'firebase-firestore-compat.js')]); }).then(function () {
+  var have = window.firebase && firebase.auth && firebase.firestore;
+  (have ? Promise.resolve() : load(V + 'firebase-app-compat.js').then(function () { return Promise.all([load(V + 'firebase-auth-compat.js'), load(V + 'firebase-firestore-compat.js')]); })).then(function () {
     if (!firebase.apps.length) firebase.initializeApp(FB);
     var auth = firebase.auth(), db = firebase.firestore();
     db.enablePersistence({ synchronizeTabs: true }).catch(function () {});

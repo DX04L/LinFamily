@@ -22,7 +22,7 @@
  const ownsRefresh=scripts.some(s=>/pull-refresh\.js|frame-refresh\.js/.test(s))||/\/games\//.test(doc.location.pathname);
  if(!ownsRefresh)detach=bind(doc,doc,false);
  // Install the same link menu in first-party pages which do not already own it.
- if(!scripts.some(s=>/lf-menu\.js/.test(s))&&!doc.defaultView.lfOpenNewTab&&!/\/games\//.test(doc.location.pathname)){const s=doc.createElement('script');s.src=new URL('js/lf-menu.js?v=11',location.href).href;doc.head.append(s)}
+ if(!scripts.some(s=>/lf-menu\.js/.test(s))&&!doc.defaultView.lfOpenNewTab&&!/\/(?:games|learn-hannah)\//.test(doc.location.pathname)){const s=doc.createElement('script');s.src=new URL('js/lf-menu.js?v=11',location.href).href;doc.head.append(s)}
  }
  frame.addEventListener('load',attach);
  // A hidden header cannot provide controls for a cross-origin iframe.

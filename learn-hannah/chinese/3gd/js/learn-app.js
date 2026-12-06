@@ -231,11 +231,12 @@
   };
   syncZy();
   $('#backBtn').onclick = () => {
-    const p = location.hash.replace(/^#\/?/, '').split('/');
+    const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (!p.length) { location.href = '../../'; return; }   // 課程清單 → 快樂小學堂首頁
     location.hash = p.length > 1 ? '#/' + p[0] : '#/';
   };
   let curL = null;
-  function head(title, back) { $('#title').textContent = title; document.title = title + '｜三年級國語'; $('#backBtn').hidden = !back; $('#setBtn').hidden = !back || !curL; }
+  function head(title, back) { $('#title').textContent = title; document.title = title + '｜三年級國語'; $('#backBtn').hidden = false; $('#setBtn').hidden = !back || !curL; }
   $('#setBtn').onclick = () => curL && settingsDialog(curL);
 
   // ---------- 課程資料與進度 ----------
@@ -316,26 +317,9 @@
     storageBucket: 'linfamily-31cb6.firebasestorage.app', messagingSenderId: '299667187224', appId: '1:299667187224:web:8df32264698caad761c56d'
   };
   let allowed = false, isSuper = false;
-  function gate() {
-    if (!window.firebase) { app.innerHTML = '<p class="muted">無法載入登入元件，請檢查網路後重新整理。</p>'; return; }
-    if (!firebase.apps.length) firebase.initializeApp(FB);
-    const auth = firebase.auth();
-    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
-    auth.onAuthStateChanged(async user => {
-      if (!user) { allowed = false; return showLogin(auth); }
-      const email = (user.email || '').toLowerCase();
-      isSuper = SUPERUSERS.includes(email);
-      if (isSuper) allowed = true;
-      else {
-        try {
-          const d = await firebase.firestore().collection('admin_users').doc(email).get();
-          allowed = d.exists && d.data().active !== false;
-          if (!allowed && window.SchoolAuth) allowed = !!(await window.SchoolAuth.ready.then(u => u, () => null));
-        } catch (e) { allowed = false; }
-      }
-      if (!allowed) { head('三年級國語', false); app.innerHTML = `<div class="card"><p>${esc(email)} 沒有使用權限，請找爸爸開通。</p><button class="btn ghost" id="out">換帳號</button></div>`; $('#out').onclick = () => auth.signOut(); return; }
-      route();
-    });
+  function gate() {   // 登入與名單交給快樂小學堂的共用閘門（school/school-auth.js）
+    (window.SchoolAuth ? window.SchoolAuth.ready : Promise.reject()).then(u => { allowed = true; isSuper = !!(u && u.isSuper); route(); })
+      .catch(() => { app.innerHTML = '<p class="muted">登入元件載入失敗，請重新整理。</p>'; });
   }
   function showLogin(auth) {
     head('三年級國語', false);

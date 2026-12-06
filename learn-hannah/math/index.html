@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head>
-<meta charset="utf-8"><meta name="application-name" content="Math">
+<meta charset="utf-8"><meta name="application-name" content="三年級數學">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4E8B7E">
-<title>Math｜Learn Hannah</title><link rel="icon" type="image/svg+xml" href="icon.svg?v=20261205">
+<title>三年級數學｜快樂小學堂</title><link rel="icon" type="image/svg+xml" href="icon.svg?v=20261205">
 <script>
 (function(){
   var h=location.hash.slice(1).split('/').filter(Boolean)[0];
@@ -17,9 +17,9 @@
 .course-art{width:66px;height:66px;display:grid;place-items:center;background:var(--main-soft);color:var(--main);border-radius:15px}.course-art svg{width:54px;height:54px}.course-card h3{font-size:21px;margin:0 0 4px}.course-card .description{font-size:13px;color:var(--sub);margin:0 0 9px;line-height:1.4}.course-chevron{color:var(--sub);font-size:25px;text-align:right}
 .course-status{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.course-stars{color:#d6a43c;letter-spacing:3px;font-size:19px;line-height:1}.course-count{color:var(--sub);font-size:12px;font-variant-numeric:tabular-nums}.course-progress{height:5px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:7px}.course-progress i{display:block;height:100%;width:0;background:var(--main);border-radius:6px}
 @media(max-width:350px){.course-card{grid-template-columns:52px minmax(0,1fr) 14px;padding:12px;gap:9px}.course-art{width:52px;height:52px}.course-art svg{width:43px;height:43px}.course-card h3{font-size:19px}}
-</style><script src="../school/school-shared.js?v=2" data-share="learn-hannah/math/"></script></head><body>
-<header class="top"><h1>Math</h1><button id="mathTheme" class="icon-btn" aria-label="切換畫面顏色" title="切換畫面顏色">◐</button></header>
-<main><div class="math-hero"><img src="icon.svg?v=20261205" alt=""><div><h2>Math</h2><p>Learn Hannah・數學學習</p></div></div>
+</style><script src="../school/school-shared.js?v=3"></script></head><body>
+<header class="top"><a class="icon-btn" href="../" aria-label="返回快樂小學堂" title="返回快樂小學堂" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">‹</a><h1>三年級數學</h1><div class="top-r"></div></header>
+<main><div class="math-hero"><img src="icon.svg?v=20261205" alt=""><div><h2>三年級數學</h2><p>康軒版・選一個單元開始</p></div></div>
 <section aria-labelledby="semester"><div class="course-heading"><h2 id="semester">三年級上學期</h2><small>康軒版・5 個單元</small></div><div class="course-list">
 <a class="course-card" href="angle.html" data-storage="linfamily_learn_math_3a_u5_v2"><div class="course-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 51V12M13 51H53M13 51L47 17" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M13 38h13v13M13 31a20 20 0 0 1 14 6" fill="none" stroke="#d6a43c" stroke-width="2.4"/><circle cx="13" cy="51" r="3" fill="currentColor"/></svg></div><div><h3 class="zy">五、角</h3><p class="description">認識角、比較大小、圖形操作</p><div class="course-status"><span class="course-stars" aria-label="0 顆星">☆☆☆</span><span class="course-count">0 / 150 題</span></div><div class="course-progress"><i></i></div></div><span class="course-chevron" aria-hidden="true">›</span></a>
 <a class="course-card" href="area/" data-storage="linfamily_learn_math_3a_u6_v1"><div class="course-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 9h46v46H9z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9h34v23H32v23H9z" fill="currentColor" opacity=".35"/><path d="M20.5 9v46M32 9v46M43.5 9v46M9 20.5h46M9 32h46M9 43.5h46" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></div><div><h3 class="zy">六、面積</h3><p class="description">平方公分、切割拼湊、估測</p><div class="course-status"><span class="course-stars" aria-label="0 顆星">☆☆☆</span><span class="course-count">0 / 150 題</span></div><div class="course-progress"><i></i></div></div><span class="course-chevron" aria-hidden="true">›</span></a>
@@ -38,7 +38,6 @@
     });
   }
   renderProgress();window.addEventListener('pageshow',renderProgress);window.addEventListener('storage',renderProgress);
-  document.getElementById('mathTheme').onclick=function(){var h=document.documentElement,mode=h.classList.contains('dark')?'paper':h.classList.contains('paper')?'light':'dark';h.classList.toggle('dark',mode==='dark');h.classList.toggle('paper',mode==='paper');try{localStorage.setItem('linfamily_theme',mode==='dark'?'dark':'light');localStorage.setItem('linfamily_learn_paper',mode==='paper'?'1':'0');}catch(e){}};
 })();
 </script><script defer src="js/pull-refresh.js?v=20261204-1"></script>
 <link rel="stylesheet" href="../../shared/engines/pinky-l/assistant.v1.css">

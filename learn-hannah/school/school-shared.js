@@ -6,12 +6,13 @@
   var root = document.documentElement;
   // 先鎖住畫面，等 school-auth.js 確認有權限再放行（避免閃出內容）
   var st = document.createElement('style');
-  st.textContent = 'html.sa-lock body>*:not(#sa-gate){display:none!important}#themeBtn,#mathTheme{display:none!important}.g3-share{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--main,#4E8B7E);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.g3-share:hover{background:var(--main-soft,#DCEBE6)}.g3-share svg{width:22px;height:22px}';
+  st.textContent = 'html.sa-lock body>*:not(#sa-gate){display:none!important}#themeBtn,#mathTheme,#zyBtn{display:none!important}.g3-share{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--main,#4E8B7E);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.g3-share:hover{background:var(--main-soft,#DCEBE6)}.g3-share svg{width:22px;height:22px}';
   document.head.appendChild(st);
+  var pc = document.createElement('link'); pc.rel = 'preconnect'; pc.href = 'https://www.gstatic.com'; document.head.appendChild(pc);
   var _r; window.SchoolAuth = { ready: new Promise(function (r) { _r = r; }), _r: function (v) { _r(v); }, signOut: function () { return window.firebase ? firebase.auth().signOut() : Promise.resolve(); } };
   if (!me || me.getAttribute('data-gate') !== 'off') {
     root.classList.add('sa-lock');
-    var s = document.createElement('script'); s.src = me.src.replace(/school-shared\.js.*$/, 'school-auth.js?v=1'); s.onerror = function () { window.SA_FAIL && window.SA_FAIL(); };
+    var s = document.createElement('script'); s.src = me.src.replace(/school-shared\.js.*$/, 'school-auth.js?v=2'); s.onerror = function () { window.SA_FAIL && window.SA_FAIL(); };
     document.head.appendChild(s);
   }
   var path = me && me.getAttribute('data-share');

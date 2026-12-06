@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="chinese/3gd/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('linfamily_theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;var h=document.documentElement;h.classList.toggle('dark',d);if(!d&&localStorage.getItem('linfamily_learn_paper')==='1')h.classList.add('paper')}catch(e){}</script>
 <link rel="stylesheet" href="school/school.css?v=2">
-<script src="school/school-shared.js?v=2" data-share="learn-hannah/"></script>
+<script src="school/school-shared.js?v=3" data-share="learn-hannah/"></script>
 </head><body>
 <header class="s-top"><span class="s-brand"><img src="school/icon.svg" alt="">快樂小學堂</span><span class="top-r"></span>
 <button class="gear" id="gear" aria-label="設定" title="設定" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
@@ -15,6 +15,8 @@
   <div class="who" id="who"></div>
   <h3>畫面顏色</h3>
   <div class="themes" id="themes"><button data-m="light"><i style="background:#F6F3EC"></i>白色</button><button data-m="dark"><i style="background:#141414"></i>黑色</button><button data-m="paper"><i style="background:#F3EAD6"></i>紙張</button></div>
+  <h3>注音</h3>
+  <div class="themes" id="zy" style="grid-template-columns:repeat(2,1fr)"><button data-z="on">顯示注音</button><button data-z="off">不顯示注音</button></div>
   <a class="it" id="adm" href="admin-users.html" hidden>🛠 管理後台</a>
   <button class="it" id="out">↩ 登出</button>
 </div>
@@ -58,6 +60,9 @@
     try{localStorage.setItem('linfamily_theme',m==='dark'?'dark':'light');localStorage.setItem('linfamily_learn_paper',m==='paper'?'1':'0')}catch(x){}
     pt();var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=m==='dark'?'#141414':m==='paper'?'#5B7D6C':'#4E8B7E'};
   pt();
+  var zyEl=document.getElementById('zy');function zv(){try{return localStorage.getItem('linfamily_learn_zy')==='off'?'off':'on'}catch(e){return'on'}}
+  function pz(){[].forEach.call(zyEl.children,function(b){b.setAttribute('aria-pressed',b.dataset.z===zv())})}
+  zyEl.onclick=function(e){var b=e.target.closest('button');if(!b)return;try{localStorage.setItem('linfamily_learn_zy',b.dataset.z)}catch(x){}pz()};pz();
   document.getElementById('out').onclick=function(){window.SchoolAuth&&SchoolAuth.signOut()};
   (window.SchoolAuth?SchoolAuth.ready:Promise.resolve(null)).then(function(u){if(!u)return;document.getElementById('who').textContent=(u.name?u.name+'・':'')+u.email;if(u.isAdmin)document.getElementById('adm').hidden=false});
 })();
