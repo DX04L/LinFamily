@@ -60,9 +60,43 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 .language-tabs button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
 .reading[hidden]{display:none!important}
 .reading.english{font-family:system-ui,Arial,sans-serif;font-size:calc(clamp(22px,3.6vw,32px) * var(--scale));line-height:1.65;letter-spacing:0;line-break:auto;overflow-wrap:break-word}
-.english .praise{white-space:pre-line}
+.english .praise,#readingZh .praise{white-space:pre-line}
+#readingZh>p{margin-bottom:.34em}
+#readingZh>.message{border-top:1px solid var(--line);padding-top:1em;margin-top:1em;text-align:center;color:var(--accent);font-size:1.12em;line-height:1.75}
 .english .english-verse{border-top:1px solid var(--line);padding-top:1em;margin-top:1.6em}
 .english .english-message{font-size:1.12em;color:var(--accent);text-align:center;margin:1.2em 0 .4em}
+.language-tabs button{min-width:0;flex:0 1 116px;white-space:nowrap}
+.language-tabs button[hidden]{display:none!important}
+.performance>p[lang="zh-Hant-TW"]{font-family:Bpmf,"Microsoft JhengHei","PingFang TC",sans-serif;margin-bottom:.34em}
+.performance>p[lang="en"]{font-family:system-ui,Arial,sans-serif;font-size:calc(clamp(22px,3.6vw,32px) * var(--scale));line-height:1.65;letter-spacing:0;line-break:auto;overflow-wrap:break-word;margin-bottom:.95em}
+.performance .praise{white-space:pre-line}
+.performance>p[lang="en"]+p[lang="zh-Hant-TW"],.performance>p[lang="zh-Hant-TW"]+p[lang="en"]{margin-top:1.15em}
+.performance .english-verse{border-top:1px solid var(--line);padding-top:1em;margin-top:1.6em}
+.performance>p.english-message{font-size:calc(clamp(25px,4vw,36px) * var(--scale));color:var(--accent);text-align:center;margin:1.2em 0 .4em}
+/* Performance reading guides: not interactive glossary links. */
+#readingShow2{--cluster-line:#397d9c}
+html[data-theme=dark] #readingShow2{--cluster-line:#80b9dc}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) #readingShow2{--cluster-line:#80b9dc}}
+#readingShow2 .read-cluster{text-decoration-line:underline;text-decoration-color:var(--cluster-line);text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-skip-ink:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* Stage script: the director's line breaks are authoritative. Fit rather than reflow. */
+#readingShow2{--stage-fit-zh:1;--stage-fit-en:1;--stage-pause:#a66b32}
+html[data-theme=dark] #readingShow2{--stage-pause:#f3bd81}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) #readingShow2{--stage-pause:#f3bd81}}
+#readingShow2 .stage-block{margin:0;line-height:1.8}
+#readingShow2 .stage-block[lang="zh-Hant-TW"]{font-size:calc(clamp(25px,4.2vw,36px) * var(--scale) * var(--stage-fit-zh))}
+#readingShow2 .stage-block[lang="en"]{font-size:calc(clamp(22px,3.6vw,32px) * var(--scale) * var(--stage-fit-en));line-height:1.55}
+#readingShow2 .stage-gap{margin-top:1.05em}
+#readingShow2 .stage-line{display:block;width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#readingShow2 .stage-block[data-pause] .stage-line:last-child::after{display:inline-block;content:" #";color:var(--stage-pause);font:700 1.1em/1 system-ui,sans-serif;vertical-align:middle;margin-left:.45em;white-space:pre}
+#readingShow2 .stage-block[data-pause="2"] .stage-line:last-child::after{content:" ##"}
+#readingShow2 .stage-block[data-pause="3"] .stage-line:last-child::after{content:" ###"}
+#readingShow2 .stage-ya{display:inline-block;position:relative;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;font-size:1.10em;font-weight:700;padding-right:.52em;line-height:1;vertical-align:baseline}
+#readingShow2 .stage-ya::after{content:"ㄧ\A ㄚ";white-space:pre;position:absolute;right:.47em;top:50%;transform:translateY(-50%);font:400 .32em/1.05 system-ui,sans-serif}
+#readingShow2 .stage-ya::before{content:"ˇ";position:absolute;right:0;top:50%;transform:translateY(-50%);font:400 .30em/1 system-ui,sans-serif}
+#readingShow2 .stage-block.english-message{text-align:center;color:var(--accent);margin-top:.65em}
+#readingShow2 .english-message .stage-line{margin-inline:auto}
+#readingShow2 .stage-block.praise{margin-top:1.05em;margin-bottom:.25em}
 @media print{.language-tabs{display:none}}
 </style>
 <link rel="stylesheet" href="../../shared/engines/pinky-l/assistant.v1.css">
@@ -106,23 +140,28 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 <g transform="translate(350 74)" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-30 19V-2L0-22 30-2V19M-38 1 0-26 38 1M-30 19H30M-12 8 12 8 8 16H-8Z"/><path d="m-8 16-4 8m20-8 4 8"/><ellipse cx="0" cy="5" rx="7" ry="3" fill="var(--gold)" stroke="none"/></g>
 </svg>
 </div>
-<div class="language-tabs" role="group" aria-label="朗讀語言"><button type="button" data-reading-lang="zh" aria-pressed="true">中文</button><button type="button" data-reading-lang="en" aria-pressed="false">English</button></div>
+<div class="language-tabs" role="group" aria-label="朗讀語言"><button type="button" data-reading-lang="zh" aria-pressed="true">中文</button><button type="button" data-reading-lang="en" aria-pressed="false">English</button><button type="button" data-reading-lang="show1" aria-pressed="false" hidden>表演版備用</button><button type="button" data-reading-lang="show2" aria-pressed="false">表演版</button></div>
 <div id="readingContent" data-lf-select-text>
-<div class="reading" data-lf-select-text id="readingZh">
-<p>在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>之<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="野地">野地</span>裡有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧羊的人">牧羊的人</span>，夜間<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="按著更次">按著更次</span>看守羊群。</p>
-<p>有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的使者">主的使者</span>站在他們旁邊，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的榮光">主的榮光</span>四面照著他們；<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧羊的人">牧羊的人</span>就<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="甚懼怕">甚懼怕</span>。</p>
-<p>那天使對他們說：「不要<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="懼怕">懼怕</span>！我報給你們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="大喜的信息">大喜的信息</span>，是關乎<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="萬民">萬民</span>的；因今天在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="大衛的城">大衛的城</span>裡，為你們生了<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="救主">救主</span>，就是<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主基督">主基督</span>。你們要看見一個<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span>，包著布，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡，那就是<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="記號">記號</span>了。」</p>
-<p>忽然，有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="一大隊天兵">一大隊天兵</span>同那天使<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="讚美">讚美</span>　神說：</p>
-<p class="praise">「在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="至高之處">至高之處</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="榮耀歸與　神">榮耀歸與　神</span>！在地上<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="平安">平安</span>歸與他<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所喜悅的人">所喜悅的人</span>！」</p>
-<p>眾天使離開他們，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="升天">升天</span>去了。<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧羊的人">牧羊的人</span>彼此說：「我們往<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>去，看看<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所成的事">所成的事</span>，就是主<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所指示">所指示</span>我們的。」</p>
-<p>他們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="急忙">急忙</span>去了，就<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="尋見">尋見</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬利亞">馬利亞</span>和<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="約瑟">約瑟</span>，又有那<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡。</p>
-<div class="ending">
-<p class="cue">（停一拍）</p>
-<p class="message">找到耶穌，就能<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="找到道路">找到道路</span>。</p>
-<p class="cue">接著走上台上加入牧羊的小孩群。</p>
-</div>
-</div>
-<div class="reading english" id="readingEn" lang="en" hidden><p>There were shepherds camping in the neighborhood. They had set night watches over their sheep. Suddenly, God’s angel stood among them and God’s glory blazed around them. They were terrified. The angel said, “Don’t be afraid. I’m here to announce a great and joyful news that is meant for everybody, worldwide: A Savior has just been born in David’s town, a Savior who is Messiah and Master. This is what you’re to look for: a baby wrapped in a blanket and lying in a manger.”</p>
+<div class="reading" data-lf-select-text id="readingZh"><p>在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>的<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="郊外">郊外</span>，</p>
+<p>有一些<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧人">牧人</span>在夜間看守羊群。</p>
+<p><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的一位使者">主的一位使者</span>站在他們旁邊，</p>
+<p><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的榮光">主的榮光</span>四面照著他們，</p>
+<p>他們就<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="非常害怕">非常害怕</span>。</p>
+<p>天使說：“<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="不要怕">不要怕</span>！<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="看哪">看哪</span>！我報給你們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="大喜的信息">大喜的信息</span>，是關於<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="萬民">萬民</span>的：</p>
+<p>今天在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="大衛的城">大衛的城</span>裡，</p>
+<p>為你們生了<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="救主">救主</span>，就是<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主基督">主基督</span>。</p>
+<p>你們要找到一個<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span>，包著布，</p>
+<p><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡，那就是<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="記號">記號</span>了。</p>
+<p>忽然有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="一大隊天兵">一大隊天兵</span>，</p>
+<p>同那天使一起<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="讚美">讚美</span>神說：</p>
+<p class="praise">“在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="至高之處">至高之處</span>，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="榮耀歸與神">榮耀歸與神</span>！
+在地上，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="平安">平安</span>歸與他<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所喜悅的人">所喜悅的人</span>！”</p>
+<p>眾天使離開他們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="升天">升天</span>去了，那些<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧人">牧人</span>彼此說：“我們往<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>去，</p>
+<p>看看主<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所指示">所指示</span>我們已經<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="成就">成就</span>的事。” </p>
+<p>他們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="急忙">急忙</span>去了，找到<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬利亞">馬利亞</span>、<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="約瑟">約瑟</span>和那<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡的<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span>。</p>
+
+<p class="message">找到了耶穌，就<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="找到了道路">找到了道路</span>。</p></div>
+<div class="reading english" id="readingEn" lang="en" hidden><p>There were shepherds camping in the neighborhood. They had set night watches over their sheep. Suddenly, God’s angel stood among them and God’s glory blazed around them. They were terrified. The angel said, “Don’t be afraid. I’m here to announce a great and joyful news that is meant for everybody, worldwide: A Savior has just been born in David’s town, a Savior who is Messiah and the Lord. This is what you’re to look for: a baby wrapped in a blanket and lying in a manger.”</p>
 <p>At once the angel was joined by a huge angelic choir singing God’s praises:</p>
 <p class="praise">Glory to God in the heavenly heights,
 Peace to all men and women on earth who please him.</p>
@@ -132,7 +171,52 @@ Peace to all men and women on earth who please him.</p>
 <p class="english-verse">Jesus said, “I am the way, the truth, and the life. No one can come to the Father except through me.</p>
 
 <p class="english-message">Find Jesus, and you will find the way.</p></div>
+<div class="reading performance" id="readingShow1" hidden><p lang="en">There were shepherds camping in the neighborhood. They had set night watches over their sheep. Suddenly, God’s angel stood among them and God’s glory blazed around them. They were terrified.</p>
+
+<p lang="zh-Hant-TW">天使說：「<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="不要怕">不要怕</span>！<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="看哪">看哪</span>！我報給你們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="大喜的信息">大喜的信息</span>，是關於<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="萬民">萬民</span>的：</p>
+<p lang="zh-Hant-TW">今天在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="大衛的城">大衛的城</span>裡，</p>
+<p lang="zh-Hant-TW">為你們生了<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="救主">救主</span>，就是<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主基督">主基督</span>。</p>
+<p lang="zh-Hant-TW">你們要找到一個<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span>，包著布，</p>
+<p lang="zh-Hant-TW"><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡，那就是<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="記號">記號</span>了。」</p>
+<p lang="zh-Hant-TW">忽然有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="一大隊天兵">一大隊天兵</span>，</p>
+<p lang="zh-Hant-TW">同那天使一起<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="讚美">讚美</span>神說：</p>
+<p lang="zh-Hant-TW" class="praise">「在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="至高之處">至高之處</span>，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="榮耀歸與神">榮耀歸與神</span>！
+在地上，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="平安">平安</span>歸與他<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所喜悅的人">所喜悅的人</span>！」</p>
+
+<p lang="en">As the angel choir withdrew into heaven, the shepherds talked it over. “Let’s get over to Bethlehem as fast as we can and see for ourselves what God has revealed to us.” They left, running, and found Mary and Joseph, and the baby lying in the manger. Seeing was believing.</p>
+
+
+<p lang="en" class="english-verse">Jesus said, “I am the way, the truth, and the life. No one can come to the Father except through me.”</p>
+
+<p lang="en" class="english-message">Find Jesus, and you will find the way.</p></div>
 </div>
+<div class="reading performance" id="readingShow2" hidden><p lang="zh-Hant-TW" class="stage-block" data-pause="1"><span class="stage-line"><span class="read-cluster">在伯利恆的郊外</span>，</span>
+<span class="stage-line">有一些牧人<span class="read-cluster">在夜間看守羊群</span>。</span></p>
+<p lang="zh-Hant-TW" class="stage-block stage-gap" data-pause="2"><span class="stage-line"><span class="read-cluster">主的一位使者</span><span class="read-cluster">站在他們旁邊</span>，</span>
+<span class="stage-line"><span class="read-cluster">主的榮光</span><span class="read-cluster">四面照著他們</span>，</span>
+<span class="stage-line">他們就<span class="read-cluster">非常害怕</span>。</span>
+<span class="stage-line"><span class="read-cluster">天使說</span>：</span></p>
+<p lang="en" class="stage-block stage-gap" data-pause="1"><span class="stage-line">“<span class="read-cluster">Don’t be afraid</span>. I’m here to announce</span>
+<span class="stage-line"><span class="read-cluster">a great and joyful news</span> that is</span>
+<span class="stage-line"><span class="read-cluster">meant for everybody</span>, worldwide:</span></p>
+<p lang="en" class="stage-block stage-gap" data-pause="1"><span class="stage-line"><span class="read-cluster">A Savior has just been born</span> <span class="read-cluster">in David’s town</span>,</span>
+<span class="stage-line">a Savior who is <span class="read-cluster">Messiah and the Lord</span>.</span></p>
+<p lang="en" class="stage-block stage-gap" data-pause="1"><span class="stage-line">This is what you’re to look for:</span></p>
+<p lang="en" class="stage-block" data-pause="3"><span class="stage-line"><span class="read-cluster">a baby wrapped in a blanket</span></span>
+<span class="stage-line">and <span class="read-cluster">lying in a manger</span>.”</span></p>
+<p lang="zh-Hant-TW" class="stage-block stage-gap" data-pause="1"><span class="stage-line">忽然有<span class="read-cluster">一大隊天兵</span>，</span>
+<span class="stage-line"><span class="read-cluster">同那天使一起</span><span class="read-cluster">讚美神說</span>：</span></p>
+<p lang="zh-Hant-TW" class="stage-block praise stage-gap" data-pause="2"><span class="stage-line">「<span class="read-cluster">在至高之處</span>，<span class="read-cluster">榮耀歸與神</span>！</span>
+<span class="stage-line">在地上，<span class="read-cluster">平安歸與他所喜悅的人</span>！」</span></p>
+<p lang="zh-Hant-TW" class="stage-block stage-gap" data-pause="2"><span class="stage-line">眾天使<span class="read-cluster">離開他們升天去了</span>，</span>
+<span class="stage-line">那些牧人彼此說：「<span class="read-cluster">我們往伯利恆去</span>，</span>
+<span class="stage-line">看看<span class="read-cluster">主所指示我們已經成就的事</span>。」</span></p>
+<p lang="zh-Hant-TW" class="stage-block stage-gap"><span class="stage-line"><span class="read-cluster">他們急忙去了</span>，找到<span class="read-cluster">馬利<span class="stage-ya">亞</span>、約瑟</span></span>
+<span class="stage-line">和那<span class="read-cluster">臥在馬槽裡的嬰孩</span>。</span></p>
+<p lang="en" class="stage-block english-verse stage-gap" data-pause="2"><span class="stage-line">Jesus said, “<span class="read-cluster">I am the way, the truth, and the life</span>.</span>
+<span class="stage-line">No one can <span class="read-cluster">come to the Father</span> <span class="read-cluster">except through me</span>.”</span></p>
+<p lang="en" class="stage-block stage-gap" data-pause="1"><span class="stage-line">Jesus was <span class="read-cluster">born on this day</span>.</span></p>
+<p lang="en" class="stage-block english-message"><span class="stage-line"><span class="read-cluster">Find Jesus</span>, and <span class="read-cluster">you will find the way</span>.</span></p></div>
 </article>
 </main>
 <script>
@@ -150,9 +234,9 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 (()=>{
   const play=document.getElementById('readPlay'),stop=document.getElementById('readStop'),rate=document.getElementById('readRate'),status=document.getElementById('readStatus');
   const tabs=[...document.querySelectorAll('[data-reading-lang]')];
-  const panels={zh:document.getElementById('readingZh'),en:document.getElementById('readingEn')};
+  const panels={zh:document.getElementById('readingZh'),en:document.getElementById('readingEn'),show1:document.getElementById('readingShow1'),show2:document.getElementById('readingShow2')};
   let lang='zh',paragraphs=[],segments=[];
-  const googleLabel=()=>lang==='en'?'Google English 語音':'Google 中文語音';
+  const googleLabel=()=>(lang==='show1'||lang==='show2')?'Google 中英雙語':lang==='en'?'Google English 語音':'Google 中文語音';
   // Split at natural boundaries within the existing 180-character TTS limit.
   function splitSpeech(text){
     const result=[];let rest=text.trim();
@@ -165,7 +249,7 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
     }
     if(rest)result.push(rest);return result;
   }
-  function collect(){paragraphs=[...panels[lang].querySelectorAll('.reading > p, .ending > .message')];segments=paragraphs.flatMap(p=>splitSpeech(p.textContent.trim().replace(/　/g,' ')).map(text=>({p,text})))}
+  function collect(){paragraphs=[...panels[lang].querySelectorAll('.reading > p, .ending > .message')];segments=paragraphs.flatMap(p=>splitSpeech(p.textContent.trim().replace(/　/g,' ')).map(text=>({p,text,lang:(p.lang||panels[lang].lang)==='en'?'en':'zh-TW'})))}
   collect();
   const api=(location.pathname.startsWith('/lf/')?'/lf':'')+'/api/tts';
   const audio=new Audio(); audio.preload='auto';
@@ -186,19 +270,19 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
   function finish(message){
     generation++;state='idle';clearMedia();paragraphs.forEach(p=>p.classList.remove('is-reading'));index=0;update(message||'朗讀完成');
   }
-  function url(i){return api+'?lang='+(lang==='en'?'en':'zh-TW')+'&q='+encodeURIComponent(segments[i].text)}
+  function url(i){return api+'?lang='+segments[i].lang+'&q='+encodeURIComponent(segments[i].text)}
   function advance(token){
     if(token!==generation||state==='idle')return;
-    waiting=true;const next=segments[index+1],current=segments[index];const delay=next?.p!==current.p&&next?.p.matches('.message,.english-verse,.english-message')?1000:next?.p===current.p?60:180;
+    waiting=true;const next=segments[index+1],current=segments[index];const pause=Number(current.p.dataset.pause)||0;const delay=next?.p===current.p?60:lang==='show2'?(pause?[0,400,800,1300][pause]:180):next?.p?.matches('.message,.english-verse,.english-message')?1000:180;
     if(state==='playing')timer=setTimeout(()=>{waiting=false;index++;if(index>=segments.length)finish();else start()},delay);
   }
   function device(token){
     if(token!==generation||state==='idle'||(source==='device'&&utterance))return;
     if(!ss||typeof SpeechSynthesisUtterance==='undefined'){finish('Google 語音暫時無法播放，請稍後再試。');return}
-    const voices=ss.getVoices(), voice=lang==='en'?(voices.find(v=>/^en[-_]US$/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))):(voices.find(v=>/^zh[-_]TW$/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang)));
+    const voices=ss.getVoices(), voice=segments[index].lang==='en'?(voices.find(v=>/^en[-_]US$/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))):(voices.find(v=>/^zh[-_]TW$/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang)));
     if(!voice&&voices.length){finish('Google 語音暫時無法播放，裝置沒有對應語音。');return}
     source='device';audio.onended=audio.onerror=null;audio.pause();utterance=new SpeechSynthesisUtterance(segments[index].text);
-    utterance.lang=voice?voice.lang:(lang==='en'?'en-US':'zh-TW');if(voice)utterance.voice=voice;utterance.rate=speed();
+    utterance.lang=voice?voice.lang:(segments[index].lang==='en'?'en-US':'zh-TW');if(voice)utterance.voice=voice;utterance.rate=speed();
     utterance.onend=()=>advance(token);utterance.onerror=()=>{if(token===generation)finish('語音播放失敗，請再試一次。')};
     update('Google 暫不可用 · '+label());ss.speak(utterance);if(state==='paused')ss.pause();
   }
@@ -227,20 +311,21 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
   stop.addEventListener('click',()=>finish('已停止'));
   rate.addEventListener('change',()=>{audio.playbackRate=speed();try{localStorage.setItem('lf-temp-luke-rate',rate.value)}catch(e){}});
   function setLanguage(next){
-    if(!panels[next])return;
+    if(!Object.hasOwn(panels,next))return;
+    if(next==='show1'&&tabs.find(b=>b.dataset.readingLang==='show1')?.hidden)next='show2';
     finish();window.getSelection()?.removeAllRanges();
     lang=next;document.documentElement.dataset.readingLang=lang;
     for(const [id,panel] of Object.entries(panels))panel.hidden=id!==lang;
     tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.readingLang===lang)));
-    document.getElementById('readingTitle').textContent=lang==='en'?'Luke 2:8–16 · John 14:6':'路加福音 2:8–16';
-    document.getElementById('readingEyebrow').textContent=lang==='en'?'Christmas Reading':'聖誕朗讀';
+    document.getElementById('readingTitle').textContent=(lang==='show1'||lang==='show2')?'路加福音 2:8–16 · 約翰福音 14:6':lang==='en'?'Luke 2:8–16 · John 14:6':'路加福音 2:8–16';
+    document.getElementById('readingEyebrow').textContent=lang==='show2'?'聖誕朗讀 · 表演版':lang==='show1'?'聖誕朗讀 · 表演版備用':lang==='en'?'Christmas Reading':'聖誕朗讀';
     collect();update(googleLabel());
     try{localStorage.setItem('lf-temp-luke-lang',lang)}catch{}
     document.dispatchEvent(new Event('scripture-language-change'));
   }
   tabs.forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.readingLang)));
   let savedLang='zh';try{savedLang=localStorage.getItem('lf-temp-luke-lang')||'zh'}catch{}
-  setLanguage(panels[savedLang]?savedLang:'zh');
+  setLanguage(Object.hasOwn(panels,savedLang)?savedLang:'zh');
   window.addEventListener('pagehide',()=>finish(googleLabel()));
 })();
 </script>
@@ -251,6 +336,30 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 <script src="https://clc-dx04.pages.dev/shared/widgets/assist/assist-bubble.v1.js?v=21" defer></script>
 <script src="../../shared/engines/pinky-l/assistant.v1.js" defer></script>
 <script src="../../shared/engines/pinky-l/onboarding.v1.js" defer></script>
-<script src="pinky-adapter.js?v=20261206-en1" defer></script>
+<script src="pinky-adapter.js?v=20261206-stage3" defer></script>
+<script>
+(()=>{
+ const stage=document.getElementById('readingShow2'),root=document.documentElement;
+ let scheduled=false;
+ function fit(){
+  scheduled=false;if(stage.hidden||!stage.clientWidth)return;
+  stage.style.setProperty('--stage-fit-zh','1');stage.style.setProperty('--stage-fit-en','1');
+  const factors={zh:1,en:1};
+  for(const p of stage.querySelectorAll('.stage-block')){
+   const c=getComputedStyle(p),available=p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+   if(available<=0)continue;
+   const k=p.lang==='en'?'en':'zh';
+   for(const line of p.querySelectorAll('.stage-line')){const width=line.getBoundingClientRect().width;if(width>available)factors[k]=Math.min(factors[k],(available-1)/width)}
+  }
+  for(const k of ['zh','en'])stage.style.setProperty('--stage-fit-'+k,String(Math.max(.05,Math.min(1,factors[k]))));
+ }
+ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(fit)}}
+ window.addEventListener('resize',schedule);document.addEventListener('scripture-language-change',schedule);
+ if(typeof ResizeObserver!=='undefined'){let width=-1;new ResizeObserver(()=>{if(stage.clientWidth!==width){width=stage.clientWidth;schedule()}}).observe(stage)}
+ new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['style']});
+ document.fonts?.ready.then(schedule);document.fonts?.addEventListener?.('loadingdone',schedule);
+ schedule();
+})();
+</script>
 </body>
 </html>
