@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>路加福音 2:8–16｜聖誕朗讀</title>
+<title>路加福音 2:8–16 · 約翰福音 14:6｜聖誕朗讀</title>
 <script>
 try { const p=JSON.parse(localStorage.getItem('lf-temp-luke-reading-v1')||'{}'); if(['light','dark','auto'].includes(p.theme)) document.documentElement.dataset.theme=p.theme; if(Number.isFinite(p.scale)) document.documentElement.style.setProperty('--scale',Math.min(2,Math.max(.7,p.scale))); } catch(e){}
 </script>
@@ -63,7 +63,7 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 .english .praise,#readingZh .praise{white-space:pre-line}
 #readingZh>p{margin-bottom:.34em}
 #readingZh>.message{border-top:1px solid var(--line);padding-top:1em;margin-top:1em;text-align:center;color:var(--accent);font-size:1.12em;line-height:1.75}
-.english .english-verse{border-top:1px solid var(--line);padding-top:1em;margin-top:1.6em}
+.english .english-verse,#readingZh>.chinese-verse{border-top:1px solid var(--line);padding-top:1em;margin-top:1.6em}
 .english .english-message{font-size:1.12em;color:var(--accent);text-align:center;margin:1.2em 0 .4em}
 @media print{.language-tabs{display:none}}
 </style>
@@ -98,7 +98,7 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 <article>
 <div class="hero">
 <p class="eyebrow" id="readingEyebrow">聖誕朗讀</p>
-<h1 id="readingTitle">路加福音 2:8–16</h1>
+<h1 id="readingTitle">路加福音 2:8–16 · 約翰福音 14:6</h1>
 <svg class="scene" viewBox="0 0 700 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <g fill="var(--gold)"><path d="M350 4 355 22 374 27 355 32 350 51 345 32 326 27 345 22Z"/><circle cx="210" cy="22" r="2.5"/><circle cx="490" cy="32" r="2"/><circle cx="550" cy="10" r="2"/><circle cx="130" cy="48" r="2"/></g>
 <path d="M0 98Q110 42 230 93T460 85T700 78V120H0Z" fill="var(--hill2)"/>
@@ -127,6 +127,8 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 <p>眾天使離開他們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="升天">升天</span>去了，那些<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧人">牧人</span>彼此說：“我們往<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>去，</p>
 <p>看看主<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所指示">所指示</span>我們已經<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="成就">成就</span>的事。” </p>
 <p>他們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="急忙">急忙</span>去了，找到<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬利亞">馬利亞</span>、<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="約瑟">約瑟</span>和那<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡的<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span>。</p>
+
+<p class="chinese-verse">耶穌對他說：“我就是道路、真理、生命，如果不是藉著我，沒有人能到父那裡去。</p>
 
 <p class="message">找到了耶穌，就<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="找到了道路">找到了道路</span>。</p></div>
 <div class="reading english" id="readingEn" lang="en" hidden><p>There were shepherds camping in the neighborhood. They had set night watches over their sheep. Suddenly, God’s angel stood among them and God’s glory blazed around them. They were terrified. The angel said, “Don’t be afraid. I’m here to announce a great and joyful news that is meant for everybody, worldwide: A Savior has just been born in David’s town, a Savior who is Messiah and the Lord. This is what you’re to look for: a baby wrapped in a blanket and lying in a manger.”</p>
@@ -196,7 +198,7 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
   function url(i){return api+'?lang='+(lang==='en'?'en':'zh-TW')+'&q='+encodeURIComponent(segments[i].text)}
   function advance(token){
     if(token!==generation||state==='idle')return;
-    waiting=true;const next=segments[index+1],current=segments[index];const delay=next?.p!==current.p&&next?.p.matches('.message,.english-verse,.english-message')?1000:next?.p===current.p?60:180;
+    waiting=true;const next=segments[index+1],current=segments[index];const delay=next?.p!==current.p&&next?.p.matches('.message,.chinese-verse,.english-verse,.english-message')?1000:next?.p===current.p?60:180;
     if(state==='playing')timer=setTimeout(()=>{waiting=false;index++;if(index>=segments.length)finish();else start()},delay);
   }
   function device(token){
@@ -239,7 +241,7 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
     lang=next;document.documentElement.dataset.readingLang=lang;
     for(const [id,panel] of Object.entries(panels))panel.hidden=id!==lang;
     tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.readingLang===lang)));
-    document.getElementById('readingTitle').textContent=lang==='en'?'Luke 2:8–16 · John 14:6':'路加福音 2:8–16';
+    document.getElementById('readingTitle').textContent=lang==='en'?'Luke 2:8–16 · John 14:6':'路加福音 2:8–16 · 約翰福音 14:6';
     document.getElementById('readingEyebrow').textContent=lang==='en'?'Christmas Reading':'聖誕朗讀';
     collect();update(googleLabel());
     try{localStorage.setItem('lf-temp-luke-lang',lang)}catch{}
