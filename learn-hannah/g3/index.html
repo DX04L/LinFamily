@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="application-name" content="G3 Studies">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4E8B7E">
+<title>G3 Studies｜Learn Hannah</title>
+<link rel="icon" type="image/svg+xml" href="../math/icon.svg">
+<script>try{var t=localStorage.getItem('linfamily_theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}</script>
+<style>
+@font-face{font-family:"CLC Arial";src:local("Arial");font-weight:100 549}
+@font-face{font-family:"CLC Arial";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:550 1000}
+:root{--bg:#f5f7f6;--card:#fff;--tx:#1d2b28;--sub:#66756f;--pri:#4E8B7E;--pad:16px}
+html.dark{--bg:#121816;--card:#1c2522;--tx:#e8f0ed;--sub:#93a39d}
+@media(min-width:600px){:root{--pad:24px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "CLC Arial",Arial,"Microsoft JhengHei","PingFang TC",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:720px;margin:0 auto;padding:24px var(--pad) 80px}
+h1{font-size:20px;margin:0 0 4px}.sub{color:var(--sub);font-size:13px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;padding:10px;margin:-10px}
+.app{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;background:var(--card);border-radius:20px;color:var(--tx);text-decoration:none;min-height:130px;justify-content:center;transition:transform .2s}
+.app:hover{transform:scale(1.05)}.app:active{transform:scale(.95)}
+.ic{width:64px;height:64px;border-radius:16px;background:var(--pri);color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ic img{width:100%;height:100%}.nm{font-size:16px;font-weight:700}
+.home{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;background:rgba(30,40,38,.7);opacity:.28;display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.home:hover,.home:active{opacity:.9}
+</style></head><body>
+<main>
+<h1>G3 Studies</h1><p class="sub">三年級學習</p>
+<div class="grid" id="g">
+<a class="app" href="../chinese/3gd/"><span class="ic">國</span><span class="nm">國語</span></a>
+<a class="app" href="../math/"><span class="ic"><img src="../math/icon.svg" alt=""></span><span class="nm">數學</span></a>
+</div>
+</main>
+<a class="home" href="../../" aria-label="回首頁" title="回首頁"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></a>
+</body></html>
