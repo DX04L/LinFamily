@@ -101,3 +101,9 @@
 - **操作流程。** 拍完先看原圖，在現有照片編輯畫面選 AI Touch-up。按「開始修圖」才把原圖和選用的參考照送給 Google。處理完成後可切換比較兩版，採用後再繼續編輯、存到手機或傳送。取消或失敗時保留原圖，仍可照常操作。
 - **實作評估。** 前端接在 [Messenger 照片編輯器](js/lf-chat.js)，後端可參考 [現有 Pinky API](functions/api/pinky.js) 的 Cloudflare Pages 與 Gemini 串接方式。另開影像端點前，確認模型支援圖片輸出、雙圖輸入及現有專案的權限與額度。
 - **驗證重點。** 用輕微與嚴重手震、低光人像、含文字的照片，以及冷光／暖光參考照測試。檢查 AI 是否改動人臉或文字、補出原圖看不到的細節，或誤把參考照中的人物、衣服或背景帶進結果。
+
+## 站內原生短網址（2026-12-06）
+- 遵守 [Core AI｜Native Short Share URLs](https://github.com/DX04L/core-AI/blob/main/KNOWLEDGE-GOVERNANCE.md#native-short-share-urls)：所有對外 Copy link／Share／Header 右鍵／手機長按優先使用本站短路徑，沿用既有 Worker 明確路由與穩定 ID；不為固定網址新增 KV、Token、快照、期限、外部短網址或權限流程。
+- 顯示與實際複製同一短網址；剪貼簿立即執行，不等待網路或資料庫，成功不額外提示，失敗才提供替代方式。資料發布另行處理，不因縮短網址變更原權限。
+- 新路徑登記 README，保留舊網址及必要深連結參數；依共用 Header 契約及測試規範驗證手機、電腦、未登入／登入、LINE、導覽與部署，未實機驗證不得標記完成。
+
