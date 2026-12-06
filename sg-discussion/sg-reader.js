@@ -381,6 +381,7 @@ const SGReader = (() => {
       + '</div><button type="button" data-action="note">新增／編輯註記</button>'
       + '<button type="button" data-action="copy">複製文字</button>'
       + '<button type="button" data-action="delete" hidden>刪除標記</button>';
+    const pinky=document.createElement('button');pinky.type='button';pinky.dataset.action='pinky';pinky.textContent='Pinky-L';toolbar.append(pinky);
     document.body.appendChild(toolbar);
     document.body.insertAdjacentHTML('beforeend', `
       <div id="sg-reader-status" class="sg-tools" role="status" hidden></div>
@@ -405,6 +406,7 @@ const SGReader = (() => {
     toolbar.addEventListener('click', async event => {
       const button = event.target.closest('button');
       if (!button || !active) return;
+      if(button.dataset.action==='pinky'){const quote=active.item.quote.slice(0,320);if(!window.LFPinkyHelper)return;clear();selection()?.removeAllRanges();window.LFPinkyHelper.open(quote);return;}
       if (button.dataset.color) save({ color: button.dataset.color });
       if (button.dataset.action === 'note') {
         dialog.returnValue = '';

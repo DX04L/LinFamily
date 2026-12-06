@@ -349,6 +349,7 @@ const QTReader = (() => {
     toolbar.innerHTML = '<div class="qt-swatches">' + Object.entries(colors).map(([label, color]) =>
       `<button type="button" data-color="${color}" style="--mark:#${color}" aria-label="${label}色反白"></button>`).join('')
       + '</div><button type="button" data-action="note">Add note</button><button type="button" data-action="copy">Copy</button>';
+    const pinky=document.createElement('button');pinky.type='button';pinky.dataset.action='pinky';pinky.textContent='Pinky-L';toolbar.append(pinky);
     document.body.appendChild(toolbar);
     document.body.insertAdjacentHTML('beforeend', `
       <div id="qt-reader-status" class="qt-tools" role="status" hidden></div>
@@ -365,6 +366,7 @@ const QTReader = (() => {
     toolbar.addEventListener('click', async event => {
       const button = event.target.closest('button');
       if (!button || !active) return;
+      if(button.dataset.action==='pinky'){const quote=active.item.quote.slice(0,320);if(!window.LFPinkyHelper)return;clear();selection()?.removeAllRanges();window.LFPinkyHelper.open(quote);return;}
       if (button.dataset.color) save({color:button.dataset.color});
       if (button.dataset.action === 'note') {
         dialog.returnValue = '';
