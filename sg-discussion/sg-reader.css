@@ -225,7 +225,7 @@ main {
   padding: 8px;
   border: 1px solid var(--border-hairline);
   border-radius: 14px;
-  background: #FFFFFF;
+  background: var(--bg-card, #FFFFFF);   /* 深色模式跟著卡片色（以前寫死白底，字是淺色就看不見） */
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
 }
 
@@ -281,7 +281,7 @@ main {
 }
 
 .sg-tools[aria-label] button[data-action]:hover {
-  background: var(--bg-page);
+  background: var(--bg-segmented, var(--bg-page));
 }
 
 /* 行動裝置自訂長按選取游標與遮罩 */
