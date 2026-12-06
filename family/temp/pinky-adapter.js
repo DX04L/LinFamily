@@ -23,7 +23,7 @@ const helper=PinkyLAssistant.mount({role:'小老師',selectionRoot:reading,looku
  beforeAudio:()=>document.getElementById('readStop').click(),
  onExternalAudio:fn=>document.getElementById('readPlay').addEventListener('click',fn),
  preferenceKey:'lf-helper-auto'});
-PinkyLIntro.show({app:'scripture-christmas',version:'20261206-1',role:'小老師',avatarUrl:'https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1',onTry:()=>helper.open('馬槽',lookup('馬槽'))});
+PinkyLIntro.show({app:'scripture-christmas',version:'20261206-1',role:'小老師',avatarUrl:'https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1'});
 reading.addEventListener('click',e=>{const t=e.target.closest('.gloss');if(t&&!String(getSelection()).trim())helper.open(t.dataset.word,lookup(t.dataset.word))});
 reading.addEventListener('keydown',e=>{const t=e.target.closest('.gloss');if(t&&['Enter',' '].includes(e.key)){e.preventDefault();helper.open(t.dataset.word,lookup(t.dataset.word))}});
 });

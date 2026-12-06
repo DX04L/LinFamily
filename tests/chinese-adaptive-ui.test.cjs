@@ -21,13 +21,12 @@ const KEY='linfamily_learn_3gd_adaptive_v1_l08';
    await intro.getByRole('button',{name:'下次再提醒',exact:true}).click();
    await intro.waitFor({state:'detached'});
    await page.reload();await intro.waitFor({state:'visible'});
-   if(vp.width<500){
-    await intro.getByRole('button',{name:'現在試用',exact:true}).click();
-    await page.locator('#explainDlg[open]').waitFor({state:'visible'});
-    await page.locator('#explainClose').click();await page.locator('#explainDlg[open]').waitFor({state:'detached'});
-   }else{
-    await intro.getByRole('button',{name:'略過',exact:true}).click();
-   }
+   assert.equal(await intro.getByRole('button').count(),2);
+   const originalUrl=page.url();
+   await intro.getByRole('button',{name:'我知道了',exact:true}).click();
+   await intro.waitFor({state:'detached'});
+   assert.equal(page.url(),originalUrl);
+   assert.equal(await page.locator('#explainDlg[open]').count(),0);
    await page.reload();await page.getByText('簡單闖關',{exact:true}).waitFor();
    assert.equal(await page.evaluate(()=>localStorage.getItem('pinky-l:onboarding:chinese:20261206-1')),'seen');
    assert.equal(await intro.count(),0);

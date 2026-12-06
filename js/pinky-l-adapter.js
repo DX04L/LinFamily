@@ -22,6 +22,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   const allowed=new Set(['https://ai-ebook-reader-pilot.darren710404.workers.dev']);
   if(parent!==self){window.addEventListener('message',e=>{if(e.source!==parent||!allowed.has(e.origin)||e.data?.type!=='pinky-l-selection'||typeof e.data.text!=='string')return;const text=e.data.text.trim().slice(0,320);if(text)helper.open(text);else welcome()});const ref=(()=>{try{return new URL(document.referrer).origin}catch{return ''}})();if(allowed.has(ref))parent.postMessage({type:'pinky-l-ready'},ref)}
   else welcome();
- }else PinkyLIntro.show({app:page,version:'20261206-1',role,avatarUrl:avatar,description:script.dataset.description||undefined,onTry:welcome});
+ }else PinkyLIntro.show({app:page,version:'20261206-1',role,avatarUrl:avatar,description:script.dataset.description||undefined});
 });
 })();
