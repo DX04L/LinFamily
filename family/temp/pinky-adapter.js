@@ -10,10 +10,10 @@ async function api(payload,{signal,retry=false}={}){
  await authReady;if(signal?.aborted)throw new DOMException('Aborted','AbortError');
  if(!auth?.currentUser){const e=Error('請先登入 LF 帳號。');e.status=401;throw e}
  const id=await auth.currentUser.getIdToken(retry);
- const res=await fetch(prefix+'/api/scripture-explain',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+id},body:JSON.stringify({...payload,idToken:id}),signal});
+ const res=await fetch(prefix+'/api/scripture-explain',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+id},body:JSON.stringify({...payload,readingLanguage:document.documentElement.dataset.readingLang||'zh',idToken:id}),signal});
  const data=await res.json();if(!res.ok||!data.ok){const e=Error(errors[data.error]||'AI 暫時無法回答，請再試一次。');e.status=res.status;throw e}return data;
 }
-const reading=document.querySelector('.reading');
+const reading=document.getElementById('readingContent');
 const helper=PinkyLAssistant.mount({role:'小老師',selectionRoot:reading,lookup,fixedLabel:'經文小字典 · 可以繼續追問',request:api,
  transcribe:async(blob,{mime,signal})=>{const audio=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob)});return api({mode:'transcribe',audio,mime},{signal})},
  ttsUrl:(text,lang)=>prefix+'/api/tts?q='+encodeURIComponent(text)+'&lang='+encodeURIComponent(lang),
@@ -23,6 +23,7 @@ const helper=PinkyLAssistant.mount({role:'小老師',selectionRoot:reading,looku
  beforeAudio:()=>document.getElementById('readStop').click(),
  onExternalAudio:fn=>document.getElementById('readPlay').addEventListener('click',fn),
  preferenceKey:'lf-helper-auto'});
+document.addEventListener('scripture-language-change',()=>{helper.close();helper.stopAudio()});
 PinkyLIntro.show({app:'scripture-christmas',version:'20261206-1',role:'小老師',avatarUrl:'https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1'});
 reading.addEventListener('click',e=>{const t=e.target.closest('.gloss');if(t&&!String(getSelection()).trim())helper.open(t.dataset.word,lookup(t.dataset.word))});
 reading.addEventListener('keydown',e=>{const t=e.target.closest('.gloss');if(t&&['Enter',' '].includes(e.key)){e.preventDefault();helper.open(t.dataset.word,lookup(t.dataset.word))}});

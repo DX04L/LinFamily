@@ -54,6 +54,16 @@ html[data-theme=dark] .gloss{ text-decoration-color:#b9a47e }
 .gloss:hover,.gloss:focus-visible{text-decoration-color:var(--accent);outline:none}
 html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 @media print{.gloss{text-decoration:none}}
+
+.language-tabs{display:flex;justify-content:center;gap:4px;padding:10px 12px 0;background:var(--paper)}
+.language-tabs button{min-width:100px;border-radius:10px;min-height:40px;font-weight:600}
+.language-tabs button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.reading[hidden]{display:none!important}
+.reading.english{font-family:system-ui,Arial,sans-serif;font-size:calc(clamp(22px,3.6vw,32px) * var(--scale));line-height:1.65;letter-spacing:0;line-break:auto;overflow-wrap:break-word}
+.english .praise{white-space:pre-line}
+.english .english-verse{border-top:1px solid var(--line);padding-top:1em;margin-top:1.6em}
+.english .english-message{font-size:1.12em;color:var(--accent);text-align:center;margin:1.2em 0 .4em}
+@media print{.language-tabs{display:none}}
 </style>
 <link rel="stylesheet" href="../../shared/engines/pinky-l/assistant.v1.css">
 </head>
@@ -85,8 +95,8 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 <main>
 <article>
 <div class="hero">
-<p class="eyebrow">聖誕朗讀</p>
-<h1>路加福音 2:8–16</h1>
+<p class="eyebrow" id="readingEyebrow">聖誕朗讀</p>
+<h1 id="readingTitle">路加福音 2:8–16</h1>
 <svg class="scene" viewBox="0 0 700 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <g fill="var(--gold)"><path d="M350 4 355 22 374 27 355 32 350 51 345 32 326 27 345 22Z"/><circle cx="210" cy="22" r="2.5"/><circle cx="490" cy="32" r="2"/><circle cx="550" cy="10" r="2"/><circle cx="130" cy="48" r="2"/></g>
 <path d="M0 98Q110 42 230 93T460 85T700 78V120H0Z" fill="var(--hill2)"/>
@@ -96,7 +106,9 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 <g transform="translate(350 74)" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-30 19V-2L0-22 30-2V19M-38 1 0-26 38 1M-30 19H30M-12 8 12 8 8 16H-8Z"/><path d="m-8 16-4 8m20-8 4 8"/><ellipse cx="0" cy="5" rx="7" ry="3" fill="var(--gold)" stroke="none"/></g>
 </svg>
 </div>
-<div class="reading" data-lf-select-text>
+<div class="language-tabs" role="group" aria-label="朗讀語言"><button type="button" data-reading-lang="zh" aria-pressed="true">中文</button><button type="button" data-reading-lang="en" aria-pressed="false">English</button></div>
+<div id="readingContent" data-lf-select-text>
+<div class="reading" data-lf-select-text id="readingZh">
 <p>在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>之<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="野地">野地</span>裡有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧羊的人">牧羊的人</span>，夜間<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="按著更次">按著更次</span>看守羊群。</p>
 <p>有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的使者">主的使者</span>站在他們旁邊，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的榮光">主的榮光</span>四面照著他們；<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧羊的人">牧羊的人</span>就<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="甚懼怕">甚懼怕</span>。</p>
 <p>那天使對他們說：「不要<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="懼怕">懼怕</span>！我報給你們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="大喜的信息">大喜的信息</span>，是關乎<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="萬民">萬民</span>的；因今天在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="大衛的城">大衛的城</span>裡，為你們生了<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="救主">救主</span>，就是<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主基督">主基督</span>。你們要看見一個<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span>，包著布，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡，那就是<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="記號">記號</span>了。」</p>
@@ -109,6 +121,17 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 <p class="message">找到耶穌，就能<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="找到道路">找到道路</span>。</p>
 <p class="cue">接著走上台上加入牧羊的小孩群。</p>
 </div>
+</div>
+<div class="reading english" id="readingEn" lang="en" hidden><p>There were shepherds camping in the neighborhood. They had set night watches over their sheep. Suddenly, God’s angel stood among them and God’s glory blazed around them. They were terrified. The angel said, “Don’t be afraid. I’m here to announce a great and joyful news that is meant for everybody, worldwide: A Savior has just been born in David’s town, a Savior who is Messiah and Master. This is what you’re to look for: a baby wrapped in a blanket and lying in a manger.”</p>
+<p>At once the angel was joined by a huge angelic choir singing God’s praises:</p>
+<p class="praise">Glory to God in the heavenly heights,
+Peace to all men and women on earth who please him.</p>
+<p>As the angel choir withdrew into heaven, the shepherds talked it over. “Let’s get over to Bethlehem as fast as we can and see for ourselves what God has revealed to us.” They left, running, and found Mary and Joseph, and the baby lying in the manger. Seeing was believing.</p>
+
+
+<p class="english-verse">Jesus said, “I am the way, the truth, and the life. No one can come to the Father except through me.</p>
+
+<p class="english-message">Find Jesus, and you will find the way.</p></div>
 </div>
 </article>
 </main>
@@ -126,7 +149,24 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 <script>
 (()=>{
   const play=document.getElementById('readPlay'),stop=document.getElementById('readStop'),rate=document.getElementById('readRate'),status=document.getElementById('readStatus');
-  const paragraphs=[...document.querySelectorAll('.reading > p, .ending > .message')];
+  const tabs=[...document.querySelectorAll('[data-reading-lang]')];
+  const panels={zh:document.getElementById('readingZh'),en:document.getElementById('readingEn')};
+  let lang='zh',paragraphs=[],segments=[];
+  const googleLabel=()=>lang==='en'?'Google English 語音':'Google 中文語音';
+  // Split at natural boundaries within the existing 180-character TTS limit.
+  function splitSpeech(text){
+    const result=[];let rest=text.trim();
+    while(rest.length>170){
+      const head=rest.slice(0,170);
+      let cut=Math.max(...[...head.matchAll(/[。！？；.!?;](?:[”」])?\s*/g)].map(m=>m.index+m[0].length),0);
+      if(cut<65){cut=Math.max(...[...head.matchAll(/\s+|[，、,：:]/g)].map(m=>m.index+m[0].length),0)}
+      if(cut<1)cut=170;
+      result.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trimStart();
+    }
+    if(rest)result.push(rest);return result;
+  }
+  function collect(){paragraphs=[...panels[lang].querySelectorAll('.reading > p, .ending > .message')];segments=paragraphs.flatMap(p=>splitSpeech(p.textContent.trim().replace(/　/g,' ')).map(text=>({p,text})))}
+  collect();
   const api=(location.pathname.startsWith('/lf/')?'/lf':'')+'/api/tts';
   const audio=new Audio(); audio.preload='auto';
   const ss=window.speechSynthesis;
@@ -137,7 +177,7 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
     play.textContent=state==='playing'?'Ⅱ 暫停':state==='paused'?'▶ 繼續':'▶ 全文朗讀';
     stop.disabled=state==='idle';status.textContent=message;
   }
-  function label(){return (source==='google'?'Google 語音':'裝置語音')+' · '+(index+1)+' / '+paragraphs.length}
+  function label(){return (source==='google'?'Google 語音':'裝置語音')+' · '+(paragraphs.indexOf(segments[index]?.p)+1)+' / '+paragraphs.length}
   function clearMedia(){
     clearTimeout(timer);timer=0;waiting=false;
     audio.onended=audio.onerror=null;audio.pause();audio.removeAttribute('src');audio.load();
@@ -146,27 +186,27 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
   function finish(message){
     generation++;state='idle';clearMedia();paragraphs.forEach(p=>p.classList.remove('is-reading'));index=0;update(message||'朗讀完成');
   }
-  function url(i){return api+'?q='+encodeURIComponent(paragraphs[i].textContent.trim().replace(/　/g,' '))}
+  function url(i){return api+'?lang='+(lang==='en'?'en':'zh-TW')+'&q='+encodeURIComponent(segments[i].text)}
   function advance(token){
     if(token!==generation||state==='idle')return;
-    waiting=true;const delay=index===paragraphs.length-2?1000:180;
-    if(state==='playing')timer=setTimeout(()=>{waiting=false;index++;if(index>=paragraphs.length)finish();else start()},delay);
+    waiting=true;const next=segments[index+1],current=segments[index];const delay=next?.p!==current.p&&next?.p.matches('.message,.english-verse,.english-message')?1000:next?.p===current.p?60:180;
+    if(state==='playing')timer=setTimeout(()=>{waiting=false;index++;if(index>=segments.length)finish();else start()},delay);
   }
   function device(token){
-    if(token!==generation||state==='idle')return;
+    if(token!==generation||state==='idle'||(source==='device'&&utterance))return;
     if(!ss||typeof SpeechSynthesisUtterance==='undefined'){finish('Google 語音暫時無法播放，請稍後再試。');return}
-    const voices=ss.getVoices(), voice=voices.find(v=>/^zh[-_]TW$/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));
-    if(!voice&&voices.length){finish('Google 語音暫時無法播放，裝置沒有中文語音。');return}
-    source='device';audio.onended=audio.onerror=null;audio.pause();utterance=new SpeechSynthesisUtterance(paragraphs[index].textContent.trim());
-    utterance.lang=voice?voice.lang:'zh-TW';if(voice)utterance.voice=voice;utterance.rate=speed();
+    const voices=ss.getVoices(), voice=lang==='en'?(voices.find(v=>/^en[-_]US$/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))):(voices.find(v=>/^zh[-_]TW$/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang)));
+    if(!voice&&voices.length){finish('Google 語音暫時無法播放，裝置沒有對應語音。');return}
+    source='device';audio.onended=audio.onerror=null;audio.pause();utterance=new SpeechSynthesisUtterance(segments[index].text);
+    utterance.lang=voice?voice.lang:(lang==='en'?'en-US':'zh-TW');if(voice)utterance.voice=voice;utterance.rate=speed();
     utterance.onend=()=>advance(token);utterance.onerror=()=>{if(token===generation)finish('語音播放失敗，請再試一次。')};
     update('Google 暫不可用 · '+label());ss.speak(utterance);if(state==='paused')ss.pause();
   }
   function start(){
     if(state!=='playing')return;
     const token=++generation;clearMedia();
-    paragraphs.forEach((p,i)=>p.classList.toggle('is-reading',i===index));
-    const p=paragraphs[index],rect=p.getBoundingClientRect(),bar=document.querySelector('.toolbar').getBoundingClientRect().bottom;
+    paragraphs.forEach(p=>p.classList.toggle('is-reading',p===segments[index].p));
+    const p=segments[index].p,rect=p.getBoundingClientRect(),bar=document.querySelector('.toolbar').getBoundingClientRect().bottom;
     if(rect.top<bar+12||rect.top>innerHeight-80)p.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     if(source==='device'){device(token);return}
     audio.src=url(index);audio.playbackRate=speed();audio.preservesPitch=true;
@@ -174,19 +214,34 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
     audio.onerror=()=>device(token);
     update(label());
     audio.play().catch(err=>{if(token!==generation||state!=='playing'||source!=='google')return;if(err.name==='NotAllowedError'){state='paused';update('請按繼續播放');return}device(token)});
-    if(index+1<paragraphs.length)fetch(url(index+1),{cache:'force-cache'}).then(r=>{if(r.ok)return r.blob()}).catch(()=>{});
+    if(index+1<segments.length)fetch(url(index+1),{cache:'force-cache'}).then(r=>{if(r.ok)return r.blob()}).catch(()=>{});
   }
   play.addEventListener('click',()=>{
-    if(state==='idle'){index=0;source='google';state='playing';start();return}
+    if(state==='idle'){if(!segments.length)return;index=0;source='google';state='playing';start();return}
     if(state==='playing'){state='paused';clearTimeout(timer);if(source==='google')audio.pause();else if(ss)ss.pause();update('已暫停 · '+label());return}
     state='playing';update(label());
-    if(waiting){waiting=false;index++;if(index>=paragraphs.length)finish();else start();return}
+    if(waiting){waiting=false;index++;if(index>=segments.length)finish();else start();return}
     if(source==='device'){if(ss)ss.resume();return}
     const token=generation;audio.play().catch(err=>{if(token!==generation||state!=='playing')return;if(err.name==='NotAllowedError'){state='paused';update('請按繼續播放')}else device(token)});
   });
   stop.addEventListener('click',()=>finish('已停止'));
   rate.addEventListener('change',()=>{audio.playbackRate=speed();try{localStorage.setItem('lf-temp-luke-rate',rate.value)}catch(e){}});
-  window.addEventListener('pagehide',()=>finish('Google 中文語音'));
+  function setLanguage(next){
+    if(!panels[next])return;
+    finish();window.getSelection()?.removeAllRanges();
+    lang=next;document.documentElement.dataset.readingLang=lang;
+    for(const [id,panel] of Object.entries(panels))panel.hidden=id!==lang;
+    tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.readingLang===lang)));
+    document.getElementById('readingTitle').textContent=lang==='en'?'Luke 2:8–16 · John 14:6':'路加福音 2:8–16';
+    document.getElementById('readingEyebrow').textContent=lang==='en'?'Christmas Reading':'聖誕朗讀';
+    collect();update(googleLabel());
+    try{localStorage.setItem('lf-temp-luke-lang',lang)}catch{}
+    document.dispatchEvent(new Event('scripture-language-change'));
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.readingLang)));
+  let savedLang='zh';try{savedLang=localStorage.getItem('lf-temp-luke-lang')||'zh'}catch{}
+  setLanguage(panels[savedLang]?savedLang:'zh');
+  window.addEventListener('pagehide',()=>finish(googleLabel()));
 })();
 </script>
 
@@ -196,6 +251,6 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 <script src="https://clc-dx04.pages.dev/shared/widgets/assist/assist-bubble.v1.js?v=21" defer></script>
 <script src="../../shared/engines/pinky-l/assistant.v1.js" defer></script>
 <script src="../../shared/engines/pinky-l/onboarding.v1.js" defer></script>
-<script src="pinky-adapter.js" defer></script>
+<script src="pinky-adapter.js?v=20261206-en1" defer></script>
 </body>
 </html>
