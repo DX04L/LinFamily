@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>路加福音 2:8–16｜聖誕朗讀</title>
+<script>
+try { const p=JSON.parse(localStorage.getItem('lf-temp-luke-reading-v1')||'{}'); if(['light','dark','auto'].includes(p.theme)) document.documentElement.dataset.theme=p.theme; if(Number.isFinite(p.scale)) document.documentElement.style.setProperty('--scale',Math.min(2,Math.max(.7,p.scale))); } catch(e){}
+</script>
+<style>
+@font-face{font-family:Bpmf;src:url('../../fonts/BpmfGenSenRounded-R.ttf') format('truetype');font-display:swap;font-weight:400}
+:root{color-scheme:light;--scale:1;--bg:#f8f3e9;--paper:#fffdf7;--ink:#37463f;--muted:#627267;--line:#e1dbca;--accent:#966321;--gold:#c79948;--sky:#dceae6;--hill:#a6bca7;--hill2:#c9d8bd;--bar:#fffdf7;--focus:#8f6326}
+:root[data-theme=dark]{color-scheme:dark;--bg:#151e27;--paper:#202c36;--ink:#f2ead8;--muted:#bcc9c4;--line:#3a4c55;--accent:#f6d28d;--gold:#f0cd83;--sky:#263b50;--hill:#415b60;--hill2:#344b57;--bar:#202c36;--focus:#f6d28d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#151e27;--paper:#202c36;--ink:#f2ead8;--muted:#bcc9c4;--line:#3a4c55;--accent:#f6d28d;--gold:#f0cd83;--sky:#263b50;--hill:#415b60;--hill2:#344b57;--bar:#202c36;--focus:#f6d28d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+.toolbar{position:sticky;top:0;z-index:2;background:var(--bar);border-bottom:1px solid var(--line);padding: max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
+.tools{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:7px 11px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#size{min-width:46px;text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+main{max-width:940px;margin:auto;padding:clamp(12px,3vw,32px) clamp(12px,3vw,28px) max(36px,env(safe-area-inset-bottom))}
+article{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.hero{position:relative;background:var(--sky);text-align:center;padding:24px 12px 0}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.22em;color:var(--muted);margin:0 0 8px}
+h1{font-family:Bpmf,"Microsoft JhengHei",sans-serif;font-weight:400;font-size:clamp(23px,4.5vw,38px);margin:0;color:var(--ink);line-height:1.6}
+.scene{width:100%;height:clamp(78px,16vw,135px);display:block;margin-top:4px}
+.reading{font-family:Bpmf,"Microsoft JhengHei","PingFang TC",sans-serif;font-size:calc(clamp(25px,4.2vw,36px) * var(--scale));font-weight:400;line-height:1.85;letter-spacing:.015em;padding:clamp(18px,5vw,48px);overflow-wrap:anywhere;line-break:strict}
+.reading p{margin:0 0 .95em}
+.reading .praise{color:var(--accent);padding:.55em .65em;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:var(--bg)}
+.cue{font-family:Bpmf,"Microsoft JhengHei",sans-serif;color:var(--muted);font-size:.67em;text-align:center;line-height:1.75}
+.ending{border-top:1px solid var(--line);padding-top:1em;text-align:center}
+.ending .message{font-size:1.12em;color:var(--accent);line-height:1.75;margin:.3em 0 .8em}
+.ending .cue:last-child{margin-bottom:0}
+@media(max-width:370px){button{padding:6px 9px;font-size:13px}.reading{padding:16px}.tools{gap:6px}}
+@media print{.toolbar{display:none}body,article{background:white;color:black}main{padding:0}article{border:none}.reading{font-size:18pt}.hero{background:white}.scene{height:60px}}
+</style>
+</head>
+<body>
+<header class="toolbar" aria-label="朗讀設定">
+<div class="tools">
+<div class="group" role="group" aria-label="文字大小">
+<button id="smaller" type="button" aria-label="縮小文字">A−</button>
+<output id="size" aria-live="polite">100%</output>
+<button id="larger" type="button" aria-label="放大文字">A＋</button>
+<button id="reset" type="button" aria-label="恢復自動適應字級">自動字級</button>
+</div>
+<div class="group" role="group" aria-label="頁面明暗">
+<button type="button" data-mode="auto" aria-pressed="true">自動</button>
+<button type="button" data-mode="light" aria-pressed="false">☀ 明亮</button>
+<button type="button" data-mode="dark" aria-pressed="false">☾ 夜間</button>
+</div>
+</div>
+</header>
+<main>
+<article>
+<div class="hero">
+<p class="eyebrow">聖誕朗讀</p>
+<h1>路加福音 2:8–16</h1>
+<svg class="scene" viewBox="0 0 700 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="var(--gold)"><path d="M350 4 355 22 374 27 355 32 350 51 345 32 326 27 345 22Z"/><circle cx="210" cy="22" r="2.5"/><circle cx="490" cy="32" r="2"/><circle cx="550" cy="10" r="2"/><circle cx="130" cy="48" r="2"/></g>
+<path d="M0 98Q110 42 230 93T460 85T700 78V120H0Z" fill="var(--hill2)"/>
+<path d="M0 105Q160 70 300 108T540 93T700 100V120H0Z" fill="var(--hill)"/>
+<g transform="translate(125 78)" stroke="#53665d" stroke-width="2.5" stroke-linecap="round"><path d="M8 23v10m20-10v10"/><ellipse cx="17" cy="15" rx="22" ry="14" fill="#fff9e8" stroke="none"/><circle cx="38" cy="14" r="10" fill="#67786c" stroke="none"/><path d="m36 7 6-5 3 8" fill="#67786c" stroke="none"/><circle cx="41" cy="12" r="1.4" fill="#fff9e8" stroke="none"/></g>
+<g transform="translate(505 86) scale(.85)" stroke="#53665d" stroke-width="2.5" stroke-linecap="round"><path d="M8 23v10m20-10v10"/><ellipse cx="17" cy="15" rx="22" ry="14" fill="#fff9e8" stroke="none"/><circle cx="38" cy="14" r="10" fill="#67786c" stroke="none"/><circle cx="41" cy="12" r="1.4" fill="#fff9e8" stroke="none"/></g>
+<g transform="translate(350 74)" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-30 19V-2L0-22 30-2V19M-38 1 0-26 38 1M-30 19H30M-12 8 12 8 8 16H-8Z"/><path d="m-8 16-4 8m20-8 4 8"/><ellipse cx="0" cy="5" rx="7" ry="3" fill="var(--gold)" stroke="none"/></g>
+</svg>
+</div>
+<div class="reading">
+<p>在伯利恆之野地裡有牧羊的人，夜間按著更次看守羊群。</p>
+<p>有主的使者站在他們旁邊，主的榮光四面照著他們；牧羊的人就甚懼怕。</p>
+<p>那天使對他們說：「不要懼怕！我報給你們大喜的信息，是關乎萬民的；因今天在大衛的城裡，為你們生了救主，就是主基督。你們要看見一個嬰孩，包著布，臥在馬槽裡，那就是記號了。」</p>
+<p>忽然，有一大隊天兵同那天使讚美　神說：</p>
+<p class="praise">「在至高之處榮耀歸與　神！在地上平安歸與他所喜悅的人！」</p>
+<p>眾天使離開他們，升天去了。牧羊的人彼此說：「我們往伯利恆去，看看所成的事，就是主所指示我們的。」</p>
+<p>他們急忙去了，就尋見馬利亞和約瑟，又有那嬰孩臥在馬槽裡。</p>
+<div class="ending">
+<p class="cue">（停一拍）</p>
+<p class="message">找到耶穌，就能找到道路。</p>
+<p class="cue">接著走上台上加入牧羊的小孩群。</p>
+</div>
+</div>
+</article>
+</main>
+<script>
+(()=>{const root=document.documentElement,key='lf-temp-luke-reading-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+let scale=Number.isFinite(saved.scale)?Math.min(2,Math.max(.7,saved.scale)):1;
+let theme=['light','dark','auto'].includes(saved.theme)?saved.theme:'auto';
+const smaller=document.getElementById('smaller'),larger=document.getElementById('larger'),size=document.getElementById('size'),modes=[...document.querySelectorAll('[data-mode]')];
+function render(){root.dataset.theme=theme;root.style.setProperty('--scale',scale);size.textContent=Math.round(scale*100)+'%';smaller.disabled=scale<=.7;larger.disabled=scale>=2;modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===theme)));try{localStorage.setItem(key,JSON.stringify({scale,theme}))}catch(e){}}
+function change(n){scale=Math.min(2,Math.max(.7,Math.round((scale+n)*10)/10));render()}
+smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click',()=>change(.1));document.getElementById('reset').addEventListener('click',()=>{scale=1;render()});modes.forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.mode;render()}));render();
+})();
+</script>
+</body>
+</html>
