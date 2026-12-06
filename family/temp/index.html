@@ -71,7 +71,7 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 .helper-read{display:block;margin-top:6px;min-height:28px;font-family:system-ui,sans-serif;font-size:12px;padding:2px 8px}
 .helper-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:9px;font-size:12px}.helper-actions button,.helper-actions select{min-height:34px;font:inherit;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:5px 8px}
 #helperForm{display:flex;gap:6px;align-items:center}#helperInput{font:inherit;font-size:16px;flex:1;min-width:0;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px}
-.helper-auto{display:block;font-size:12px;color:var(--muted);margin-top:8px}#explainHint{min-height:1em}
+.helper-auto{display:block;font-size:12px;color:var(--muted);margin-top:8px}#explainHint{min-height:1em}.helper-feedback{display:flex;align-items:center;justify-content:space-between;gap:8px}.helper-feedback p{flex:1}.helper-feedback button{font-size:13px;white-space:nowrap;border:1px solid var(--accent);color:var(--ink);border-radius:9px;padding:7px 10px}.helper-feedback button[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -210,7 +210,7 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 <dialog id="explainDlg" aria-labelledby="explainTitle">
 <div class="helper-head"><div><small>聖經小老師</small><h2 id="explainTitle"></h2></div><button id="explainClose" type="button" aria-label="關閉">✕</button></div>
 <div id="helperThread" role="log" aria-live="polite"></div>
-<p id="explainHint" role="status"></p>
+<div class="helper-feedback"><p id="explainHint" role="status"></p><button id="helperRetry" type="button" hidden>↻ 重試回答</button></div>
 <div class="helper-actions"><button id="explainAI" type="button">✦ AI 解釋</button><label for="translateLang">翻譯</label><select id="translateLang"><option value="en">英文</option><option value="ja">日文</option><option value="ko">韓文</option></select><button id="translateGo" type="button">翻譯</button><button id="explainLogin" type="button" hidden>Google 登入</button></div>
 <form id="helperForm"><button id="helperMic" type="button" aria-label="語音提問">🎙</button><input id="helperInput" maxlength="240" placeholder="還有什麼想問的？" autocomplete="off" aria-label="追問"><button id="helperSend" type="submit" aria-label="送出">↑</button></form>
 <label class="helper-auto"><input id="helperAuto" type="checkbox" checked> 自動朗讀回答</label>
@@ -224,6 +224,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 const words={"伯利恆":"耶穌出生的小城。","野地":"城外空曠的地方。","牧羊的人":"照顧羊、保護羊的人。","按著更次":"大家輪流在不同的時間看守羊群。","主的使者":"神派來傳達消息的天使。","主的榮光":"神的榮耀像明亮的光一樣顯現。","甚懼怕":"非常害怕。","懼怕":"害怕。","大喜的信息":"讓人非常開心的好消息。","萬民":"全世界所有的人。","大衛的城":"伯利恆是大衛王的故鄉。神應許救主會從大衛的家族出生。","救主":"耶穌來拯救我們脫離罪，帶我們回到神身邊。","主基督":"耶穌是我們的主，也是神應許的救主。","嬰孩":"剛出生不久的小寶寶。","臥在":"躺在。","馬槽":"放飼料給動物吃的槽子。","記號":"幫助牧羊人認出耶穌的線索。","一大隊天兵":"許許多多的天使，像一支天上的大軍。","讚美":"告訴神，祂有多麼美好。","至高之處":"這裡指天上，神掌管一切的地方。","榮耀歸與　神":"把一切的讚美和尊榮都獻給神。","平安":"不只是沒有危險，更是因為神與我們同在而安心。","所喜悅的人":"蒙神喜愛的人。","升天":"回到天上。","所成的事":"已經發生的事情。","所指示":"神所告訴他們的事。","急忙":"很快地趕去。","尋見":"找到了。","馬利亞":"耶穌的媽媽。","約瑟":"在地上和馬利亞一起照顧、養育耶穌的人。","找到道路":"相信並跟隨耶穌，讓祂帶領我們走正確的路。"};
 const $=id=>document.getElementById(id);
 const dlg=$('explainDlg'),title=$('explainTitle'),thread=$('helperThread'),hint=$('explainHint'),ai=$('explainAI'),login=$('explainLogin'),tool=$('selectionTool'),reading=document.querySelector('.reading'),input=$('helperInput'),send=$('helperSend'),mic=$('helperMic'),auto=$('helperAuto'),translate=$('translateGo'),lang=$('translateLang');
+const retryBtn=$('helperRetry');
 const prefix=location.pathname.startsWith('/lf/')?'/lf':'';
 let chosen='',selection='',generation=0,request=null,auth=null,authReady=Promise.resolve(),history=[],busy=false,pending=null,recognition=null,voice=null,activeVoiceButton=null;
 const errors={missing_token:'登入憑證未送達，請重新登入。',invalid_token:'登入已過期，請重新登入。',email_unverified:'請使用已驗證的 Google 帳號。',not_member:'此帳號未列入 LF 家人名單或已停用。',member_lookup_denied:'無法讀取 LF 家人權限。',auth_unavailable:'登入驗證暫時無法連線。',not_configured:'AI 金鑰尚未設定。',rate_limit:'請稍後再試。'};
@@ -238,28 +239,28 @@ function speak(text,language='zh-TW',button=null){
  audio.play().catch(()=>{if(voice===audio){stopVoice();hint.textContent='請按回答下方的朗讀按鈕播放。'}});
 }
 function message(role,text,language='zh-TW',remember=true){const box=document.createElement('div');box.className='helper-msg '+role;const p=document.createElement('div');p.textContent=text;box.append(p);if(role==='assistant'){const b=document.createElement('button');b.type='button';b.className='helper-read';b.textContent='▶ 朗讀';b.onclick=()=>speak(text,language,b);box.append(b)}thread.append(box);thread.scrollTop=thread.scrollHeight;if(remember){history.push({role,text});history=history.slice(-8)}return box}
-function setBusy(v){busy=v;ai.disabled=translate.disabled=send.disabled=v}
+function setBusy(v){busy=v;ai.disabled=translate.disabled=send.disabled=v;retryBtn.hidden=v||!pending;retryBtn.disabled=v}
 function stopMic(){if(recognition){const r=recognition;recognition=null;try{r.abort()}catch(e){}}mic.textContent='🎙'}
-function cancel(){generation++;request?.abort();request=null;stopVoice();stopMic();setBusy(false);pending=null}
+function cancel(){generation++;request?.abort();request=null;stopVoice();stopMic();pending=null;setBusy(false)}
 function show(word){cancel();chosen=word;title.textContent=word;thread.replaceChildren();history=[];input.value='';hint.textContent='';login.hidden=true;tool.hidden=true;if(!dlg.open)dlg.showModal();const fixed=Object.hasOwn(words,word)?words[word]:null;if(fixed){message('assistant',fixed);hint.textContent='經文小字典 · 可以繼續追問'}else ask('explain')}
 async function ask(mode,question='',retry=false){
  if(busy)return;const token=++generation,word=chosen;stopVoice();stopMic();setBusy(true);login.hidden=true;hint.textContent='小老師正在想…';
- const context=history.slice(-6);pending={mode,question};if(mode==='chat'&&!retry)message('user',question);
+ const task=retry&&pending?pending:{mode,question,context:history.slice(-6),language:lang.value};pending=task;const context=task.context;if(mode==='chat'&&!retry)message('user',question);
  await authReady;if(token!==generation)return;
  if(!auth?.currentUser){hint.textContent='登入 LF 帳號後即可使用 AI。';login.hidden=!auth;setBusy(false);return}
- try{request=new AbortController();const id=await auth.currentUser.getIdToken();if(token!==generation)return;
- const payload={word,mode,question,history:context,language:lang.value,idToken:id};
+ let timeout;try{request=new AbortController();const controller=request;timeout=setTimeout(()=>controller.abort(),30000);const id=await auth.currentUser.getIdToken(retry);if(token!==generation)return;
+ const payload={word,mode,question,history:context,language:task.language,idToken:id};
  const res=await fetch(prefix+'/api/scripture-explain',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+id},body:JSON.stringify(payload),signal:request.signal});
  const data=await res.json();if(token!==generation)return;if(!res.ok||!data.ok){if(res.status===401||res.status===403){login.hidden=false;login.textContent='切換 Google 帳號'}throw Error(errors[data.error]||'AI 暫時無法回答，請再試一次。')}
- const language=mode==='translate'?({en:'en',ja:'ja',ko:'ko'}[lang.value]||'zh-TW'):'zh-TW';
+ const language=mode==='translate'?({en:'en',ja:'ja',ko:'ko'}[task.language]||'zh-TW'):'zh-TW';
  const box=message('assistant',data.message,language);pending=null;hint.textContent='AI 解說 · 有疑問可以問老師';if(auto.checked)speak(data.message,language,box.querySelector('button'));
- }catch(e){if(token===generation&&e.name!=='AbortError')hint.textContent=e.message||'連線失敗'}finally{if(token===generation)setBusy(false)}
+ }catch(e){if(token===generation)hint.textContent=e.name==='AbortError'?'等待回答逾時，請按重試回答。':e.message||'連線失敗，請重試。'}finally{clearTimeout(timeout);if(token===generation)setBusy(false)}
 }
 reading.addEventListener('click',e=>{const t=e.target.closest('.gloss');if(t&&!String(getSelection()).trim())show(t.dataset.word)});
 reading.addEventListener('keydown',e=>{const t=e.target.closest('.gloss');if(t&&['Enter',' '].includes(e.key)){e.preventDefault();show(t.dataset.word)}});
 function selected(){const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount||dlg.open){tool.hidden=true;return}const range=s.getRangeAt(0),word=s.toString().trim();if(!reading.contains(range.startContainer)||!reading.contains(range.endContainer)||!word||word.length>320){tool.hidden=true;return}selection=word;const rect=range.getBoundingClientRect();tool.hidden=false;tool.style.left=Math.max(90,Math.min(innerWidth-90,rect.left+rect.width/2))+'px';tool.style.top=Math.max(8,Math.min(innerHeight-52,rect.bottom+8))+'px'}
 document.addEventListener('selectionchange',selected);document.addEventListener('pointerup',()=>setTimeout(selected,50));window.addEventListener('scroll',()=>{tool.hidden=true},{passive:true});$('selectionAI').addEventListener('pointerdown',e=>e.preventDefault());$('selectionAI').onclick=()=>{const w=selection;getSelection()?.removeAllRanges();if(w)show(w)};
-ai.onclick=()=>ask('explain');translate.onclick=()=>ask('translate');$('helperForm').onsubmit=e=>{e.preventDefault();const q=input.value.trim();if(q&&!busy){input.value='';ask('chat',q)}};
+retryBtn.onclick=()=>{if(pending&&!busy)ask(pending.mode,pending.question,true)};ai.onclick=()=>ask('explain');translate.onclick=()=>ask('translate');$('helperForm').onsubmit=e=>{e.preventDefault();const q=input.value.trim();if(q&&!busy){input.value='';ask('chat',q)}};
 login.onclick=async()=>{const task=pending;try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await auth.signInWithPopup(provider);if(dlg.open&&task)ask(task.mode,task.question,true)}catch(e){hint.textContent='登入未完成，請再試一次。'}};
 const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!Speech){mic.disabled=true;mic.title='此瀏覽器不支援語音辨識，請使用文字提問'}
