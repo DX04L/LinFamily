@@ -17,7 +17,7 @@
 .course-art{width:66px;height:66px;display:grid;place-items:center;background:var(--main-soft);color:var(--main);border-radius:15px}.course-art svg{width:54px;height:54px}.course-card h3{font-size:21px;margin:0 0 4px}.course-card .description{font-size:13px;color:var(--sub);margin:0 0 9px;line-height:1.4}.course-chevron{color:var(--sub);font-size:25px;text-align:right}
 .course-status{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.course-stars{color:#d6a43c;letter-spacing:3px;font-size:19px;line-height:1}.course-count{color:var(--sub);font-size:12px;font-variant-numeric:tabular-nums}.course-progress{height:5px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:7px}.course-progress i{display:block;height:100%;width:0;background:var(--main);border-radius:6px}
 @media(max-width:350px){.course-card{grid-template-columns:52px minmax(0,1fr) 14px;padding:12px;gap:9px}.course-art{width:52px;height:52px}.course-art svg{width:43px;height:43px}.course-card h3{font-size:19px}}
-</style></head><body>
+</style><script src="../g3/g3-shared.js?v=1" data-share="learn-hannah/math/"></script></head><body>
 <header class="top"><h1>Math</h1><button id="mathTheme" class="icon-btn" aria-label="切換畫面顏色" title="切換畫面顏色">◐</button></header>
 <main><div class="math-hero"><img src="icon.svg?v=20261205" alt=""><div><h2>Math</h2><p>Learn Hannah・數學學習</p></div></div>
 <section aria-labelledby="semester"><div class="course-heading"><h2 id="semester">三年級上學期</h2><small>康軒版・5 個單元</small></div><div class="course-list">
@@ -40,11 +40,11 @@
   renderProgress();window.addEventListener('pageshow',renderProgress);window.addEventListener('storage',renderProgress);
   document.getElementById('mathTheme').onclick=function(){var h=document.documentElement,mode=h.classList.contains('dark')?'paper':h.classList.contains('paper')?'light':'dark';h.classList.toggle('dark',mode==='dark');h.classList.toggle('paper',mode==='paper');try{localStorage.setItem('linfamily_theme',mode==='dark'?'dark':'light');localStorage.setItem('linfamily_learn_paper',mode==='paper'?'1':'0');}catch(e){}};
 })();
-</script><script defer src="../../js/lf-menu.js?v=7"></script><script defer src="js/pull-refresh.js?v=20261204-1"></script>
+</script><script defer src="js/pull-refresh.js?v=20261204-1"></script>
 <link rel="stylesheet" href="../../shared/engines/pinky-l/assistant.v1.css">
 <script src="https://clc-dx04.pages.dev/shared/widgets/assist/assist-bubble.v1.js?v=21" defer></script>
 <script src="../../shared/engines/pinky-l/assistant.v1.js" defer></script>
 <script src="../../shared/engines/pinky-l/onboarding.v1.js" defer></script>
 <script src="../../js/firebase-config.js?v=1" defer></script>
-<script src="../../js/pinky-l-adapter.js?v=20261206-3" data-app="math" data-role="小老師" data-page="math-home" data-button="main" defer></script>
+<script src="../../js/pinky-l-adapter.js?v=20261206-3" data-app="math" data-role="小老師" data-page="math-home" defer></script>
 </body></html>

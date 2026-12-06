@@ -781,7 +781,7 @@
     function showApps() {
       const bank = globalApps.find(a => a.id === HANNAH_BANK.id);
       const showBank = myDesk && bank && !mySeen.includes(bank.id) && !hiddenFor(bank);
-      const items = showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps);
+      const items = swapRetired(showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps));
       apps = items.filter(a => !hiddenFor(a));
       if (!roleSettled && lastHome) apps = lastHome.items; // 還在確認登入：維持上次的主畫面
       if (role && user && deskEmail) try { lastHome = { email: deskEmail, items: apps }; localStorage.setItem(LAST_HOME_KEY, JSON.stringify(lastHome)); } catch (_) {}
@@ -919,9 +919,21 @@
     // 從 App 櫃刪除＝標記 deleted（保留 id），所有人主畫面上的那一格一起消失。
     const isYaSr = a => isOwnSite(a) && /clc-(ya|sr)-portal/.test(safeUrl(a.url));
     const isOpen = a => typeof a.open === 'boolean' ? a.open : !isOwnSite(a);
+    // 舊的 Math／國語已由 G3 Studies 取代：桌面上舊格一律不顯示，第一個舊格的位置換成 G3 Studies。
+    function isRetiredHannah(a) { return a.id === 'hannah-math' || /(?:^|\/)learn-hannah\/(?:math|chinese\/3gd)\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')); }
+    function g3Live() { return globalApps.some(x => x.id === HANNAH_G3.id && !x.deleted); }
+    function swapRetired(list) {
+      if (!g3Live()) return list;
+      const old = list.filter(isRetiredHannah);
+      if (!old.length) return list;
+      const out = list.filter(a => !isRetiredHannah(a));
+      if (!out.some(a => a.id === HANNAH_G3.id)) out.push(Object.assign({}, HANNAH_G3, { pos: Math.min(...old.map(a => a.pos).filter(Number.isFinite)) }));
+      return out;
+    }
     function hiddenFor(a) {
       const g = globalApps.find(x => x.id === a.id);
       if (g && g.deleted) return true;
+      if (isRetiredHannah(a) && g3Live()) return true;
       if (isSuper()) return false;
       return g ? !isOpen(g) : isOwnSite(a);
     }
@@ -1109,16 +1121,8 @@
       // G3 Studies: one-time swap — replaces the old Math / 國語 tiles (same slot); never re-added after deletion.
       if (!seeded.has(HANNAH_G3.id)) {
         seeded.add(HANNAH_G3.id);
-        const isOld = a => a.id === 'hannah-math' || /(?:^|\/)learn-hannah\/(?:math|chinese\/3gd)\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || ''));
         if (!items.some(a => a.id === HANNAH_G3.id || /(?:^|\/)learn-hannah\/g3\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
-          const old = items.filter(isOld);
-          if (old.length) {
-            const pos = Math.min(...old.map(a => a.pos).filter(Number.isFinite));
-            items = window.clcSlotGridNormalize(items.filter(a => !isOld(a)));
-            items = items.concat({ ...HANNAH_G3, pos: Number.isFinite(pos) ? pos : items.length });
-          } else {
-            items = withHannahBank(items, HANNAH_G3);
-          }
+          items = withHannahBank(items.map(a => isRetiredHannah(a) ? Object.assign({}, a, { deleted: true }) : a), HANNAH_G3);
         }
         changed = true;
       }
