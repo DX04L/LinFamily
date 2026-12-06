@@ -523,6 +523,7 @@ function areaBank(level){
   }
 
   function handleAnswer(p, q, isCorrect, aiDiagText, clean) {
+    try{window.SchoolStats&&SchoolStats.log({k:q.skill||q.key||q.id,ok:!!isCorrect})}catch(_){}
     p.bugSkipStreak=0;
     p.totalAnswered++;
     p.blockAttempts++;

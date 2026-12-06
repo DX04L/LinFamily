@@ -714,7 +714,7 @@
     const CACHE_KEY = 'linfamily_apps_v2';
     const HANNAH = { id: 'hannah', name: "Hannah's Studio", url: 'HannahProjects/', icon: 'HannahProjects/apple-touch-icon.png', pos: 0 };
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/apple-touch-icon.png' };
-    const HANNAH_G3 = { id: 'hannah-g3', name: 'G3 Studies', url: 'learn-hannah/g3/', icon: 'learn-hannah/g3/icon.svg', open: true };
+    const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
@@ -920,7 +920,7 @@
     const isYaSr = a => isOwnSite(a) && /clc-(ya|sr)-portal/.test(safeUrl(a.url));
     const isOpen = a => typeof a.open === 'boolean' ? a.open : !isOwnSite(a);
     // 舊的 Math／國語已由 G3 Studies 取代：桌面上舊格一律不顯示，第一個舊格的位置換成 G3 Studies。
-    function isRetiredHannah(a) { return a.id === 'hannah-math' || /(?:^|\/)learn-hannah\/(?:math|chinese\/3gd)\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')); }
+    function isRetiredHannah(a) { return a.id === 'hannah-math' || a.id === 'hannah-g3' || /(?:^|\/)learn-hannah\/(?:math|chinese\/3gd|g3)\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')); }
     function g3Live() { return globalApps.some(x => x.id === HANNAH_G3.id && !x.deleted); }
     function swapRetired(list) {
       if (!g3Live()) return list;
@@ -1121,7 +1121,7 @@
       // G3 Studies: one-time swap — replaces the old Math / 國語 tiles (same slot); never re-added after deletion.
       if (!seeded.has(HANNAH_G3.id)) {
         seeded.add(HANNAH_G3.id);
-        if (!items.some(a => a.id === HANNAH_G3.id || /(?:^|\/)learn-hannah\/g3\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
+        if (!items.some(a => a.id === HANNAH_G3.id || /(?:^|\/)learn-hannah\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
           items = withHannahBank(items.map(a => isRetiredHannah(a) ? Object.assign({}, a, { deleted: true }) : a), HANNAH_G3);
         }
         changed = true;

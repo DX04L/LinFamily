@@ -330,6 +330,7 @@
         try {
           const d = await firebase.firestore().collection('admin_users').doc(email).get();
           allowed = d.exists && d.data().active !== false;
+          if (!allowed && window.SchoolAuth) allowed = !!(await window.SchoolAuth.ready.then(u => u, () => null));
         } catch (e) { allowed = false; }
       }
       if (!allowed) { head('三年級國語', false); app.innerHTML = `<div class="card"><p>${esc(email)} 沒有使用權限，請找爸爸開通。</p><button class="btn ghost" id="out">換帳號</button></div>`; $('#out').onclick = () => auth.signOut(); return; }
@@ -696,6 +697,7 @@
   // ---------- 題型 ----------
   // 每個題型呼叫 ctl.submit(ok, { hint, reveal })：答錯時回傳 true＝可以再試（題型自己恢復可作答）
   function renderQ(L, q, box, done) {
+    const _done = done; done = r => { try { window.SchoolStats && SchoolStats.log({ k: q.t || q.id, ok: !!(r && r.ok) }); } catch (_) {} _done(r); };
     const cls = q.plain ? 'plain' : 'zy';
     box.innerHTML = `<p class="q ${cls}">${zy(q.q)}</p><div id="qa"></div><div id="hint"></div>`;
     const qa = box.querySelector('#qa'), hint = box.querySelector('#hint');
