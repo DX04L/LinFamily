@@ -38,6 +38,15 @@ h1{font-family:Bpmf,"Microsoft JhengHei",sans-serif;font-weight:400;font-size:cl
 .ending .cue:last-child{margin-bottom:0}
 @media(max-width:370px){button{padding:6px 9px;font-size:13px}.reading{padding:16px}.tools{gap:6px}}
 @media print{.toolbar{display:none}body,article{background:white;color:black}main{padding:0}article{border:none}.reading{font-size:18pt}.hero{background:white}.scene{height:60px}}
+
+.audio-tools{max-width:900px;margin:7px auto 0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:7px}
+.audio-tools button{min-height:40px}
+.audio-tools #readPlay{background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:700;min-width:92px}
+.audio-tools select{font:inherit;font-size:14px;min-height:40px;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.audio-status{font-size:12px;color:var(--muted);flex:1;min-width:85px}
+.reading p.is-reading{outline:2px solid var(--gold);outline-offset:5px;border-radius:7px;background:var(--bg)}
+.reading p{scroll-margin-top:160px}
+@media(max-width:430px){.audio-tools{gap:5px}.audio-tools button,.audio-tools select{font-size:13px}.audio-status{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -54,6 +63,14 @@ h1{font-family:Bpmf,"Microsoft JhengHei",sans-serif;font-weight:400;font-size:cl
 <button type="button" data-mode="light" aria-pressed="false">☀ 明亮</button>
 <button type="button" data-mode="dark" aria-pressed="false">☾ 夜間</button>
 </div>
+</div>
+
+<div class="audio-tools" role="group" aria-label="語音朗讀">
+<button id="readPlay" type="button">▶ 全文朗讀</button>
+<button id="readStop" type="button" disabled>■ 停止</button>
+<label for="readRate" style="font-size:13px">語速</label>
+<select id="readRate"><option value=".75">慢速 0.75×</option><option value=".9" selected>練習 0.9×</option><option value="1">正常 1×</option><option value="1.15">稍快 1.15×</option></select>
+<span id="readStatus" class="audio-status" role="status">Google 中文語音</span>
 </div>
 </header>
 <main>
@@ -94,6 +111,73 @@ const smaller=document.getElementById('smaller'),larger=document.getElementById(
 function render(){root.dataset.theme=theme;root.style.setProperty('--scale',scale);size.textContent=Math.round(scale*100)+'%';smaller.disabled=scale<=.7;larger.disabled=scale>=2;modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===theme)));try{localStorage.setItem(key,JSON.stringify({scale,theme}))}catch(e){}}
 function change(n){scale=Math.min(2,Math.max(.7,Math.round((scale+n)*10)/10));render()}
 smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click',()=>change(.1));document.getElementById('reset').addEventListener('click',()=>{scale=1;render()});modes.forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.mode;render()}));render();
+})();
+</script>
+
+<script>
+(()=>{
+  const play=document.getElementById('readPlay'),stop=document.getElementById('readStop'),rate=document.getElementById('readRate'),status=document.getElementById('readStatus');
+  const paragraphs=[...document.querySelectorAll('.reading > p, .ending > .message')];
+  const api=(location.pathname.startsWith('/lf/')?'/lf':'')+'/api/tts';
+  const audio=new Audio(); audio.preload='auto';
+  const ss=window.speechSynthesis;
+  let index=0, state='idle', source='google', generation=0, timer=0, waiting=false, utterance=null;
+  const speed=()=>Number(rate.value)||.9;
+  try{const v=localStorage.getItem('lf-temp-luke-rate');if([...rate.options].some(o=>o.value===v))rate.value=v}catch(e){}
+  function update(message){
+    play.textContent=state==='playing'?'Ⅱ 暫停':state==='paused'?'▶ 繼續':'▶ 全文朗讀';
+    stop.disabled=state==='idle';status.textContent=message;
+  }
+  function label(){return (source==='google'?'Google 語音':'裝置語音')+' · '+(index+1)+' / '+paragraphs.length}
+  function clearMedia(){
+    clearTimeout(timer);timer=0;waiting=false;
+    audio.onended=audio.onerror=null;audio.pause();audio.removeAttribute('src');audio.load();
+    if(ss&&utterance){utterance.onend=utterance.onerror=null;ss.cancel()}utterance=null;
+  }
+  function finish(message){
+    generation++;state='idle';clearMedia();paragraphs.forEach(p=>p.classList.remove('is-reading'));index=0;update(message||'朗讀完成');
+  }
+  function url(i){return api+'?q='+encodeURIComponent(paragraphs[i].textContent.trim().replace(/　/g,' '))}
+  function advance(token){
+    if(token!==generation||state==='idle')return;
+    waiting=true;const delay=index===paragraphs.length-2?1000:180;
+    if(state==='playing')timer=setTimeout(()=>{waiting=false;index++;if(index>=paragraphs.length)finish();else start()},delay);
+  }
+  function device(token){
+    if(token!==generation||state==='idle')return;
+    if(!ss||typeof SpeechSynthesisUtterance==='undefined'){finish('Google 語音暫時無法播放，請稍後再試。');return}
+    const voices=ss.getVoices(), voice=voices.find(v=>/^zh[-_]TW$/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));
+    if(!voice&&voices.length){finish('Google 語音暫時無法播放，裝置沒有中文語音。');return}
+    source='device';audio.onended=audio.onerror=null;audio.pause();utterance=new SpeechSynthesisUtterance(paragraphs[index].textContent.trim());
+    utterance.lang=voice?voice.lang:'zh-TW';if(voice)utterance.voice=voice;utterance.rate=speed();
+    utterance.onend=()=>advance(token);utterance.onerror=()=>{if(token===generation)finish('語音播放失敗，請再試一次。')};
+    update('Google 暫不可用 · '+label());ss.speak(utterance);if(state==='paused')ss.pause();
+  }
+  function start(){
+    if(state!=='playing')return;
+    const token=++generation;clearMedia();
+    paragraphs.forEach((p,i)=>p.classList.toggle('is-reading',i===index));
+    const p=paragraphs[index],rect=p.getBoundingClientRect(),bar=document.querySelector('.toolbar').getBoundingClientRect().bottom;
+    if(rect.top<bar+12||rect.top>innerHeight-80)p.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    if(source==='device'){device(token);return}
+    audio.src=url(index);audio.playbackRate=speed();audio.preservesPitch=true;
+    audio.onended=()=>advance(token);
+    audio.onerror=()=>device(token);
+    update(label());
+    audio.play().catch(err=>{if(token!==generation||state!=='playing'||source!=='google')return;if(err.name==='NotAllowedError'){state='paused';update('請按繼續播放');return}device(token)});
+    if(index+1<paragraphs.length)fetch(url(index+1),{cache:'force-cache'}).then(r=>{if(r.ok)return r.blob()}).catch(()=>{});
+  }
+  play.addEventListener('click',()=>{
+    if(state==='idle'){index=0;source='google';state='playing';start();return}
+    if(state==='playing'){state='paused';clearTimeout(timer);if(source==='google')audio.pause();else if(ss)ss.pause();update('已暫停 · '+label());return}
+    state='playing';update(label());
+    if(waiting){waiting=false;index++;if(index>=paragraphs.length)finish();else start();return}
+    if(source==='device'){if(ss)ss.resume();return}
+    const token=generation;audio.play().catch(err=>{if(token!==generation||state!=='playing')return;if(err.name==='NotAllowedError'){state='paused';update('請按繼續播放')}else device(token)});
+  });
+  stop.addEventListener('click',()=>finish('已停止'));
+  rate.addEventListener('change',()=>{audio.playbackRate=speed();try{localStorage.setItem('lf-temp-luke-rate',rate.value)}catch(e){}});
+  window.addEventListener('pagehide',()=>finish('Google 中文語音'));
 })();
 </script>
 </body>
