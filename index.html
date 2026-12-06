@@ -714,7 +714,7 @@
     const CACHE_KEY = 'linfamily_apps_v2';
     const HANNAH = { id: 'hannah', name: "Hannah's Studio", url: 'HannahProjects/', icon: 'HannahProjects/apple-touch-icon.png', pos: 0 };
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/apple-touch-icon.png' };
-    const HANNAH_MATH = { id: 'hannah-math', name: 'Math', url: 'learn-hannah/math/', icon: 'learn-hannah/math/icon.svg', open: true };
+    const HANNAH_G3 = { id: 'hannah-g3', name: 'G3 Studies', url: 'learn-hannah/g3/', icon: 'learn-hannah/g3/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
@@ -1106,11 +1106,19 @@
         items = withHannahBank(items);
         changed = true;
       }
-      // Math: cabinet seed only; preserve existing IDs, positions and user choices.
-      if (!seeded.has(HANNAH_MATH.id)) {
-        seeded.add(HANNAH_MATH.id);
-        if (!items.some(a => a.id === HANNAH_MATH.id || /(?:^|\/)learn-hannah\/math\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
-          items = withHannahBank(items, HANNAH_MATH);
+      // G3 Studies: one-time swap — replaces the old Math / 國語 tiles (same slot); never re-added after deletion.
+      if (!seeded.has(HANNAH_G3.id)) {
+        seeded.add(HANNAH_G3.id);
+        const isOld = a => a.id === 'hannah-math' || /(?:^|\/)learn-hannah\/(?:math|chinese\/3gd)\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || ''));
+        if (!items.some(a => a.id === HANNAH_G3.id || /(?:^|\/)learn-hannah\/g3\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
+          const old = items.filter(isOld);
+          if (old.length) {
+            const pos = Math.min(...old.map(a => a.pos).filter(Number.isFinite));
+            items = window.clcSlotGridNormalize(items.filter(a => !isOld(a)));
+            items = items.concat({ ...HANNAH_G3, pos: Number.isFinite(pos) ? pos : items.length });
+          } else {
+            items = withHannahBank(items, HANNAH_G3);
+          }
         }
         changed = true;
       }
