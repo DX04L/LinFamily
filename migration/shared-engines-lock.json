@@ -1,0 +1,60 @@
+{
+  "source": "DX04L/shared-engines",
+  "revision": "a22782937f7e1db963f288934072fb154f4d48e4",
+  "stage": "preview-only partial vendoring",
+  "files": [
+    {
+      "path": "shared/desktop/desktop.v1.css",
+      "sha": "ec063902918afc35bf9ff3490117aa063e34f9e5"
+    },
+    {
+      "path": "shared/desktop/desktop-tokens.v1.css",
+      "sha": "72ab8970d0ab6885c9e62534e71087798eed5a64"
+    },
+    {
+      "path": "shared/desktop/desktop.v1.js",
+      "sha": "145d85ab78018ffe839c7185a12ed55fefffecc5"
+    },
+    {
+      "path": "shared/toolbar/toolbar.v1.css",
+      "sha": "9eea8dd419b77fb28301e12752d9e347f5861392"
+    },
+    {
+      "path": "shared/toolbar/toolbar.v1.js",
+      "sha": "9f3cca0dc3ac1ede2fe798f4b16e9f0d2d633984"
+    },
+    {
+      "path": "shared/dialog/dialog-keyboard.v1.js",
+      "sha": "926044d7e62c011aee5d9cf18ead58cce0a4f199"
+    },
+    {
+      "path": "shared/desktop/dashboard-widgets.v1.css",
+      "sha": "9c335d02ceeffbdf2ac8d4b8c4037996a5731cdc"
+    },
+    {
+      "path": "shared/desktop/dashboard-todos.v1.css",
+      "sha": "40dd883571c7f760ce891d399344bd0b1d4596be"
+    },
+    {
+      "path": "shared/desktop/desk-cards.v1.css",
+      "sha": "b9246a184ca48661a1ae021e3174b05dda0c5f9e"
+    },
+    {
+      "path": "shared/home/clc-slot-grid.v1.js",
+      "sha": "7ad6a2060058c84c19c449f682e228ba9188fa78"
+    },
+    {
+      "path": "shared/desktop/app-cabinet.v1.js",
+      "sha": "856fbc483ccd24ba97145d8a0e24ec262d6ffb55"
+    },
+    {
+      "path": "shared/desktop/dashboard-todos.v1.js",
+      "sha": "979cad31500281c89af6b9df3a74f8e31e17477f"
+    },
+    {
+      "path": "shared/desktop/desk-cards.v1.js",
+      "sha": "a35d83cd75f48cb05ac3c9bf4370c9031dfc465b"
+    }
+  ],
+  "remaining": "Site-specific URL, auth, routing, APIs, app-entries, platform-ui, upload, quick-drop, assist and missing icon unchanged."
+}
