@@ -16,6 +16,22 @@ const KEY='linfamily_learn_3gd_adaptive_v1_l08';
    const page=await c.newPage();
    const url='http://127.0.0.1:8765/learn-hannah/chinese/3gd/';
    await page.goto(url+'#/l08');await page.getByText('簡單闖關',{exact:true}).waitFor();
+   const intro=page.locator('dialog[data-pinky-intro]');
+   await intro.waitFor({state:'visible'});
+   await intro.getByRole('button',{name:'下次再提醒',exact:true}).click();
+   await intro.waitFor({state:'detached'});
+   await page.reload();await intro.waitFor({state:'visible'});
+   if(vp.width<500){
+    await intro.getByRole('button',{name:'現在試用',exact:true}).click();
+    await page.locator('#explainDlg[open]').waitFor({state:'visible'});
+    await page.locator('#explainClose').click();await page.locator('#explainDlg[open]').waitFor({state:'detached'});
+   }else{
+    await intro.getByRole('button',{name:'略過',exact:true}).click();
+   }
+   await page.reload();await page.getByText('簡單闖關',{exact:true}).waitFor();
+   assert.equal(await page.evaluate(()=>localStorage.getItem('pinky-l:onboarding:chinese:20261206-1')),'seen');
+   assert.equal(await intro.count(),0);
+
    await page.getByText('高級闖關',{exact:true}).click();await page.locator('#qbox').waitFor();await page.locator('#backBtn').click();await page.getByText('簡單闖關',{exact:true}).waitFor();
    const zySeed=E.initial();zySeed.stages[3].current={id:'char-zy-店',order:null};
    await page.evaluate(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key:KEY,state:zySeed});
