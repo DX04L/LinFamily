@@ -22,3 +22,7 @@ QT Header 分享未取得獨立網址。查 LF js/lf-menu.js、js/lf-music.js、
 ## 2026-12-02｜DX 站內開啟實測回報與根因修正
 使用者回報 DX Header Copy link 實際複製 https://clc-dx04.pages.dev/。查證 DX shared/desktop/app-entries.v1.js 的 showInHeader：站內開啟 overlay 保留首頁 location，只有 useHeaderMenu（YA/SR）為真才登記 appFrame，DX Header pageUrl 因未找到 appFrame 退回首頁；既有測試直接提供假 appFrame，漏測實際建立元件。以原始 showInHeader 與 pageUrl 模擬重現舊版開啟 QT 仍取 DX 首頁；修正為所有具有 clc-header 的站內 overlay 共用既有 appFrame 契約，保留避免重複 ID 的條件及關閉時移除。useHeaderMenu 的顯示工具列條件、iframe sandbox/allow、歷史、登入、滑動均不變。不新增共用模組、不提前搬遷既有 desktop 模組。DX commit [11ec3cb](https://github.com/CLC-Darren/clc-dx04/commit/11ec3cb45d7c7aa065b89bf0b9f3f9624a59d644)，DX index app-entries v10 [0fb0a3a](https://github.com/CLC-Darren/clc-dx04/commit/0fb0a3a9a297f7707b4eb8f3965f4b7a1d9415ea)。
 原始函式模擬確認 DX 開啟 QT 取得 /lf/QT/、關閉恢復 DX 首頁、跨域 App 使用登記入口、YA 保持原行為。DX regression 新增實際 producer + Header 串接測試，CI 納入 desktop app-entries 與 index 變更。正式部署、完整 CI、手機實機尚未驗收；下一次先檢查 DX app-entries v10 與實際選單。若仍不正確，依兩次停損原則先進行實機診斷，不再堆疊補丁。
+
+## 站內原生短網址（2026-12-06）
+- 遵守 [Core AI 正本](https://github.com/DX04L/core-AI/blob/main/KNOWLEDGE-GOVERNANCE.md#native-short-share-urls)：App 有固定短入口時以 `window.CLC_SHARE_URL`／`data-lf-share-url` 指向本站短路徑；解析器只負責取得原生分享網址，不建立短網址資料庫，不任意改寫第三方連結。
+- Copy link 立即複製，不等待網路或資料庫；成功不額外提示，失敗才提供替代方式。內容發布與網址分享分離，維持原本資料權限。新增路由記錄 README 並回歸測試。
