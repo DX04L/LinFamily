@@ -100,6 +100,15 @@ html[data-theme=dark] #readingShow2{--stage-pause:#f3bd81}
 #readingShow2 .stage-block.praise[lang="zh-Hant-TW"]{font-size:calc(clamp(34px,5.2vw,48px) * var(--scale) * var(--stage-fit-praise))}
 #readingShow2 .stage-block.praise .stage-line{margin:0;white-space:nowrap}
 @media(max-width:600px){#readingShow2{padding-inline:clamp(8px,2.3vw,14px)}}
+/* Desktop reading defaults: slightly larger than QT, without changing touch layouts. */
+@media screen and (min-width:1024px) and (hover:hover) and (pointer:fine){
+  #readingZh{font-size:calc(26px * var(--scale));line-height:1.85}
+  #readingEn{font-size:calc(24px * var(--scale));line-height:1.65}
+  #readingShow2 .stage-block[lang="zh-Hant-TW"]{font-size:calc(26px * var(--scale) * var(--stage-fit-zh))}
+  #readingShow2 .stage-block[lang="en"]{font-size:calc(24px * var(--scale) * var(--stage-fit-en))}
+  #readingShow2 .stage-block.praise[lang="zh-Hant-TW"]{font-size:calc(26px * var(--scale) * var(--stage-fit-praise))}
+  #readingShow2 .stage-block.english-message{font-size:calc(28px * var(--scale) * var(--stage-fit-message))}
+}
 @media print{.language-tabs{display:none}}
 </style>
 <link rel="stylesheet" href="../../shared/engines/pinky-l/assistant.v1.css">
