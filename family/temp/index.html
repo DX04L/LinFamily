@@ -78,6 +78,25 @@ html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
 html[data-theme=dark] #readingShow2{--cluster-line:#80b9dc}
 @media(prefers-color-scheme:dark){html:not([data-theme=light]) #readingShow2{--cluster-line:#80b9dc}}
 #readingShow2 .read-cluster{text-decoration-line:underline;text-decoration-color:var(--cluster-line);text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-skip-ink:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* Stage script: the director's line breaks are authoritative. Fit rather than reflow. */
+#readingShow2{--stage-fit-zh:1;--stage-fit-en:1;--stage-pause:#a66b32}
+html[data-theme=dark] #readingShow2{--stage-pause:#f3bd81}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) #readingShow2{--stage-pause:#f3bd81}}
+#readingShow2 .stage-block{margin:0;line-height:1.8}
+#readingShow2 .stage-block[lang="zh-Hant-TW"]{font-size:calc(clamp(25px,4.2vw,36px) * var(--scale) * var(--stage-fit-zh))}
+#readingShow2 .stage-block[lang="en"]{font-size:calc(clamp(22px,3.6vw,32px) * var(--scale) * var(--stage-fit-en));line-height:1.55}
+#readingShow2 .stage-gap{margin-top:1.05em}
+#readingShow2 .stage-line{display:block;width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#readingShow2 .stage-block[data-pause] .stage-line:last-child::after{display:inline-block;content:" #";color:var(--stage-pause);font:600 .55em/1 system-ui,sans-serif;vertical-align:middle;margin-left:.45em;white-space:pre}
+#readingShow2 .stage-block[data-pause="2"] .stage-line:last-child::after{content:" ##"}
+#readingShow2 .stage-block[data-pause="3"] .stage-line:last-child::after{content:" ###"}
+#readingShow2 .stage-ya{display:inline-block;position:relative;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;font-size:.88em;padding-right:.52em;line-height:1;vertical-align:baseline}
+#readingShow2 .stage-ya::after{content:"ㄧ\A ㄚ";white-space:pre;position:absolute;right:.47em;top:50%;transform:translateY(-50%);font:400 .32em/1.05 system-ui,sans-serif}
+#readingShow2 .stage-ya::before{content:"ˇ";position:absolute;right:0;top:50%;transform:translateY(-50%);font:400 .30em/1 system-ui,sans-serif}
+#readingShow2 .stage-block.english-message{text-align:center;color:var(--accent);margin-top:.65em}
+#readingShow2 .english-message .stage-line{margin-inline:auto}
+#readingShow2 .stage-block.praise{margin-top:1.05em;margin-bottom:.25em}
 @media print{.language-tabs{display:none}}
 </style>
 <link rel="stylesheet" href="../../shared/engines/pinky-l/assistant.v1.css">
@@ -171,33 +190,33 @@ Peace to all men and women on earth who please him.</p>
 
 <p lang="en" class="english-message">Find Jesus, and you will find the way.</p></div>
 </div>
-<div class="reading performance" id="readingShow2" hidden><p lang="zh-Hant-TW"><span class="read-cluster">在伯利恆的郊外</span>，</p>
-<p lang="zh-Hant-TW">有一些牧人<span class="read-cluster">在夜間看守羊群</span>。</p>
-<p lang="zh-Hant-TW"><span class="read-cluster">主的一位使者</span><span class="read-cluster">站在他們旁邊</span>，</p>
-<p lang="zh-Hant-TW"><span class="read-cluster">主的榮光</span><span class="read-cluster">四面照著他們</span>，</p>
-<p lang="zh-Hant-TW">他們就<span class="read-cluster">非常害怕</span>。<span class="read-cluster">天使說</span>：</p>
-
-<p lang="en">“<span class="read-cluster">Don’t be afraid</span>. I’m here to announce <span class="read-cluster">a great and joyful news</span> that is <span class="read-cluster">meant for everybody</span>, worldwide:</p>
-
-<p lang="en"><span class="read-cluster">A Savior has just been born</span> <span class="read-cluster">in David’s town</span>, a Savior who is <span class="read-cluster">Messiah and the Lord</span>.</p>
-
-<p lang="en">This is what you’re to look for: <span class="read-cluster">a baby wrapped in a blanket</span> and <span class="read-cluster">lying in a manger</span>.”</p>
-
-<p lang="zh-Hant-TW">忽然有<span class="read-cluster">一大隊天兵</span>，</p>
-<p lang="zh-Hant-TW"><span class="read-cluster">同那天使一起</span><span class="read-cluster">讚美神說</span>：</p>
-<p lang="zh-Hant-TW" class="praise">「<span class="read-cluster">在至高之處</span>，<span class="read-cluster">榮耀歸與神</span>！
-在地上，<span class="read-cluster">平安歸與他所喜悅的人</span>！」</p>
-
-<p lang="zh-Hant-TW">眾天使<span class="read-cluster">離開他們升天去了</span>，那些牧人彼此說：「<span class="read-cluster">我們往伯利恆去</span>，</p>
-<p lang="zh-Hant-TW">看看<span class="read-cluster">主所指示我們已經成就的事</span>。」</p>
-
-<p lang="zh-Hant-TW"><span class="read-cluster">他們急忙去了</span>，找到<span class="read-cluster">馬利亞、約瑟</span>和那<span class="read-cluster">臥在馬槽裡的嬰孩</span>。</p>
-
-<p lang="en" class="english-verse">Jesus said, “<span class="read-cluster">I am the way, the truth, and the life</span>. No one can <span class="read-cluster">come to the Father</span> <span class="read-cluster">except through me</span>.”</p>
-
-<p lang="en">Jesus was <span class="read-cluster">born on this day</span>.</p>
-
-<p lang="en" class="english-message"><span class="read-cluster">Find Jesus</span>, and <span class="read-cluster">you will find the way</span>.</p></div>
+<div class="reading performance" id="readingShow2" hidden><p lang="zh-Hant-TW" class="stage-block" data-pause="1"><span class="stage-line"><span class="read-cluster">在伯利恆的郊外</span>，</span>
+<span class="stage-line">有一些牧人<span class="read-cluster">在夜間看守羊群</span>。</span></p>
+<p lang="zh-Hant-TW" class="stage-block stage-gap" data-pause="2"><span class="stage-line"><span class="read-cluster">主的一位使者</span><span class="read-cluster">站在他們旁邊</span>，</span>
+<span class="stage-line"><span class="read-cluster">主的榮光</span><span class="read-cluster">四面照著他們</span>，</span>
+<span class="stage-line">他們就<span class="read-cluster">非常害怕</span>。</span>
+<span class="stage-line"><span class="read-cluster">天使說</span>：</span></p>
+<p lang="en" class="stage-block stage-gap" data-pause="1"><span class="stage-line">“<span class="read-cluster">Don’t be afraid</span>. I’m here to announce</span>
+<span class="stage-line"><span class="read-cluster">a great and joyful news</span> that is</span>
+<span class="stage-line"><span class="read-cluster">meant for everybody</span>, worldwide:</span></p>
+<p lang="en" class="stage-block stage-gap" data-pause="1"><span class="stage-line"><span class="read-cluster">A Savior has just been born</span> <span class="read-cluster">in David’s town</span>,</span>
+<span class="stage-line">a Savior who is <span class="read-cluster">Messiah and the Lord</span>.</span></p>
+<p lang="en" class="stage-block stage-gap" data-pause="1"><span class="stage-line">This is what you’re to look for:</span></p>
+<p lang="en" class="stage-block" data-pause="3"><span class="stage-line"><span class="read-cluster">a baby wrapped in a blanket</span></span>
+<span class="stage-line">and <span class="read-cluster">lying in a manger</span>.”</span></p>
+<p lang="zh-Hant-TW" class="stage-block stage-gap" data-pause="1"><span class="stage-line">忽然有<span class="read-cluster">一大隊天兵</span>，</span>
+<span class="stage-line"><span class="read-cluster">同那天使一起</span><span class="read-cluster">讚美神說</span>：</span></p>
+<p lang="zh-Hant-TW" class="stage-block praise stage-gap" data-pause="2"><span class="stage-line">「<span class="read-cluster">在至高之處</span>，<span class="read-cluster">榮耀歸與神</span>！</span>
+<span class="stage-line">在地上，<span class="read-cluster">平安歸與他所喜悅的人</span>！」</span></p>
+<p lang="zh-Hant-TW" class="stage-block stage-gap" data-pause="2"><span class="stage-line">眾天使<span class="read-cluster">離開他們升天去了</span>，</span>
+<span class="stage-line">那些牧人彼此說：「<span class="read-cluster">我們往伯利恆去</span>，</span>
+<span class="stage-line">看看<span class="read-cluster">主所指示我們已經成就的事</span>。」</span></p>
+<p lang="zh-Hant-TW" class="stage-block stage-gap"><span class="stage-line"><span class="read-cluster">他們急忙去了</span>，找到<span class="read-cluster">馬利<span class="stage-ya">亞</span>、約瑟</span></span>
+<span class="stage-line">和那<span class="read-cluster">臥在馬槽裡的嬰孩</span>。</span></p>
+<p lang="en" class="stage-block english-verse stage-gap" data-pause="2"><span class="stage-line">Jesus said, “<span class="read-cluster">I am the way, the truth, and the life</span>.</span>
+<span class="stage-line">No one can <span class="read-cluster">come to the Father</span> <span class="read-cluster">except through me</span>.”</span></p>
+<p lang="en" class="stage-block stage-gap" data-pause="1"><span class="stage-line">Jesus was <span class="read-cluster">born on this day</span>.</span></p>
+<p lang="en" class="stage-block english-message"><span class="stage-line"><span class="read-cluster">Find Jesus</span>, and <span class="read-cluster">you will find the way</span>.</span></p></div>
 </article>
 </main>
 <script>
@@ -254,7 +273,7 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
   function url(i){return api+'?lang='+segments[i].lang+'&q='+encodeURIComponent(segments[i].text)}
   function advance(token){
     if(token!==generation||state==='idle')return;
-    waiting=true;const next=segments[index+1],current=segments[index];const delay=next?.p!==current.p&&next?.p.matches('.message,.english-verse,.english-message')?1000:next?.p===current.p?60:180;
+    waiting=true;const next=segments[index+1],current=segments[index];const pause=Number(current.p.dataset.pause)||0;const delay=next?.p===current.p?60:lang==='show2'?(pause?[0,400,800,1300][pause]:180):next?.p?.matches('.message,.english-verse,.english-message')?1000:180;
     if(state==='playing')timer=setTimeout(()=>{waiting=false;index++;if(index>=segments.length)finish();else start()},delay);
   }
   function device(token){
@@ -318,5 +337,29 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 <script src="../../shared/engines/pinky-l/assistant.v1.js" defer></script>
 <script src="../../shared/engines/pinky-l/onboarding.v1.js" defer></script>
 <script src="pinky-adapter.js?v=20261206-stage3" defer></script>
+<script>
+(()=>{
+ const stage=document.getElementById('readingShow2'),root=document.documentElement;
+ let scheduled=false;
+ function fit(){
+  scheduled=false;if(stage.hidden||!stage.clientWidth)return;
+  stage.style.setProperty('--stage-fit-zh','1');stage.style.setProperty('--stage-fit-en','1');
+  const factors={zh:1,en:1};
+  for(const p of stage.querySelectorAll('.stage-block')){
+   const c=getComputedStyle(p),available=p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+   if(available<=0)continue;
+   const k=p.lang==='en'?'en':'zh';
+   for(const line of p.querySelectorAll('.stage-line')){const width=line.getBoundingClientRect().width;if(width>available)factors[k]=Math.min(factors[k],(available-1)/width)}
+  }
+  for(const k of ['zh','en'])stage.style.setProperty('--stage-fit-'+k,String(Math.max(.05,Math.min(1,factors[k]))));
+ }
+ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(fit)}}
+ window.addEventListener('resize',schedule);document.addEventListener('scripture-language-change',schedule);
+ if(typeof ResizeObserver!=='undefined'){let width=-1;new ResizeObserver(()=>{if(stage.clientWidth!==width){width=stage.clientWidth;schedule()}}).observe(stage)}
+ new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['style']});
+ document.fonts?.ready.then(schedule);document.fonts?.addEventListener?.('loadingdone',schedule);
+ schedule();
+})();
+</script>
 </body>
 </html>
