@@ -9,6 +9,7 @@
  */
 (function () {
   'use strict';
+  if (window.__lfLinkMenuInstalled) return; window.__lfLinkMenuInstalled = true;
   const OBJECT = 'a, button, input, textarea, select, label, img, svg, video, audio, iframe, canvas, dialog, summary, [contenteditable], [role="button"], [data-slot], [role="menu"], [data-lf-menu-ignore], #lfHomeBtn, .cab-main, .cab-item, .slot-cell, .slot-empty, .lf-menu, .lf-ctx, .dk-item, .dk-menu, .todo-more';
   const ua = navigator.userAgent || '';
   const isAndroid = /Android/i.test(ua);
@@ -163,7 +164,7 @@
     clearTimeout(lp && lp.timer); lp = null;
     if (e.touches.length !== 1 || !canOpen(e.target)) return;
     const t = e.touches[0];
-    lp = { x: t.clientX, y: t.clientY, timer: setTimeout(() => { if (lp && !document.querySelector('dialog[open]') && !hasOpenMenu()) { show(lp.x, lp.y); try { getSelection().removeAllRanges(); } catch (_) {} } }, 550) };
+    lp = { x: t.clientX, y: t.clientY, timer: setTimeout(() => { if (lp && canOpen(e.target)) { show(lp.x, lp.y); } }, 550) };
   }, { passive: true });
   document.addEventListener('touchmove', e => {
     if (!lp) return; const t = e.touches[0];

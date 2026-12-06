@@ -9,8 +9,8 @@
     'display:grid;place-items:center;font-size:20px;font-weight:700;background:var(--btn,#E6E7E9);color:var(--pine,#4E8B7E);box-shadow:0 2px 10px rgba(0,0,0,.18);' +
     'opacity:0;transform:translateY(-50px);transition:opacity .15s;pointer-events:none;';
   document.body.appendChild(ind);
-  let startY = null, dy = 0;
-  const busy = () => document.documentElement.classList.contains('lf-music-playing') || document.querySelector('dialog[open]') || document.querySelector('.slot-grid.is-editing') || !document.getElementById('lfWelcome')?.hidden;
+  let startY = null, startX = 0, dy = 0;
+  const busy = () => document.documentElement.classList.contains('lf-music-playing') || document.querySelector('dialog[open], .lf-ctx, .lfc-pop, .lf-swiping, .is-dragging') || document.querySelector('.slot-grid.is-editing') || !document.getElementById('lfWelcome')?.hidden;
   document.addEventListener('touchstart', e => {
     const target = e.target;
     const header = target.closest?.('.lf-top') &&
@@ -19,6 +19,7 @@
     const section = !target.closest?.('#lfChat') && target.closest?.('main > section');
     const canStart = header || (section && section.scrollTop <= 0);
     startY = canStart && e.touches.length === 1 && !busy() ? e.touches[0].clientY : null;
+    startX = e.touches[0]?.clientX || 0;
     dy = 0;
   }, { passive: true });
   function reset() {
@@ -31,7 +32,9 @@
   document.addEventListener('touchmove', e => {
     if (startY === null) return;
     if (busy() || e.defaultPrevented || e.touches.length !== 1) { reset(); return; }
-    dy = Math.min(MAX, Math.max(0, (e.touches[0].clientY - startY) * 0.6));
+    const dx = Math.abs(e.touches[0].clientX - startX), delta = e.touches[0].clientY - startY;
+    if (dx > 15 && dx > Math.abs(delta) || delta < -10) { reset(); return; }
+    dy = Math.min(MAX, Math.max(0, delta * 0.6));
     ind.style.transition = 'opacity .15s';
     ind.style.opacity = dy > 10 ? Math.min(1, dy / TRIGGER) : 0;
     ind.style.transform = `translateY(${dy - 40}px) rotate(${dy * 4}deg)`;
