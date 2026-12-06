@@ -47,6 +47,18 @@ h1{font-family:Bpmf,"Microsoft JhengHei",sans-serif;font-weight:400;font-size:cl
 .reading p.is-reading{outline:2px solid var(--gold);outline-offset:5px;border-radius:7px;background:var(--bg)}
 .reading p{scroll-margin-top:160px}
 @media(max-width:430px){.audio-tools{gap:5px}.audio-tools button,.audio-tools select{font-size:13px}.audio-status{flex-basis:100%}}
+
+.gloss{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:.17em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.gloss:hover,.gloss:focus-visible{text-decoration-color:var(--accent);outline:none}
+#explainDlg{width:min(460px,calc(100% - 28px));max-height:80dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--paper);color:var(--ink)}
+#explainDlg::backdrop{background:#0006}
+#explainTitle,#explainText{font-family:Bpmf,"Microsoft JhengHei",sans-serif;font-weight:400;overflow-wrap:anywhere}
+#explainTitle{font-size:27px;margin:0 0 12px}#explainText{font-size:23px;line-height:1.8;margin:0 0 16px;white-space:pre-wrap}
+.explain-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}#explainHint{font-size:12px;color:var(--muted);margin:8px 0}
+#selectionTool{position:fixed;z-index:10;transform:translateX(-50%);background:var(--paper);padding:4px;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #0002}
+#selectionTool[hidden]{display:none}
+html[data-theme=dark] .lf-ctx{color:#fff;background:#202c36}
+@media print{#selectionTool,#explainDlg{display:none!important}.gloss{text-decoration:none}}
 </style>
 </head>
 <body>
@@ -88,16 +100,16 @@ h1{font-family:Bpmf,"Microsoft JhengHei",sans-serif;font-weight:400;font-size:cl
 </svg>
 </div>
 <div class="reading">
-<p>在伯利恆之野地裡有牧羊的人，夜間按著更次看守羊群。</p>
-<p>有主的使者站在他們旁邊，主的榮光四面照著他們；牧羊的人就甚懼怕。</p>
-<p>那天使對他們說：「不要懼怕！我報給你們大喜的信息，是關乎萬民的；因今天在大衛的城裡，為你們生了救主，就是主基督。你們要看見一個嬰孩，包著布，臥在馬槽裡，那就是記號了。」</p>
-<p>忽然，有一大隊天兵同那天使讚美　神說：</p>
-<p class="praise">「在至高之處榮耀歸與　神！在地上平安歸與他所喜悅的人！」</p>
-<p>眾天使離開他們，升天去了。牧羊的人彼此說：「我們往伯利恆去，看看所成的事，就是主所指示我們的。」</p>
-<p>他們急忙去了，就尋見馬利亞和約瑟，又有那嬰孩臥在馬槽裡。</p>
+<p>在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>之<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="野地">野地</span>裡有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧羊的人">牧羊的人</span>，夜間<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="按著更次">按著更次</span>看守羊群。</p>
+<p>有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的使者">主的使者</span>站在他們旁邊，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主的榮光">主的榮光</span>四面照著他們；<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧羊的人">牧羊的人</span>就<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="甚懼怕">甚懼怕</span>。</p>
+<p>那天使對他們說：「不要<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="懼怕">懼怕</span>！我報給你們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="大喜的信息">大喜的信息</span>，是關乎<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="萬民">萬民</span>的；因今天在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="大衛的城">大衛的城</span>裡，為你們生了<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="救主">救主</span>，就是<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="主基督">主基督</span>。你們要看見一個<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span>，包著布，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡，那就是<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="記號">記號</span>了。」</p>
+<p>忽然，有<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="一大隊天兵">一大隊天兵</span>同那天使<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="讚美">讚美</span>　神說：</p>
+<p class="praise">「在<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="至高之處">至高之處</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="榮耀歸與　神">榮耀歸與　神</span>！在地上<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="平安">平安</span>歸與他<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所喜悅的人">所喜悅的人</span>！」</p>
+<p>眾天使離開他們，<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="升天">升天</span>去了。<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="牧羊的人">牧羊的人</span>彼此說：「我們往<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="伯利恆">伯利恆</span>去，看看<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所成的事">所成的事</span>，就是主<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="所指示">所指示</span>我們的。」</p>
+<p>他們<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="急忙">急忙</span>去了，就<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="尋見">尋見</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬利亞">馬利亞</span>和<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="約瑟">約瑟</span>，又有那<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="嬰孩">嬰孩</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="臥在">臥在</span><span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="馬槽">馬槽</span>裡。</p>
 <div class="ending">
 <p class="cue">（停一拍）</p>
-<p class="message">找到耶穌，就能找到道路。</p>
+<p class="message">找到耶穌，就能<span class="gloss" role="button" tabindex="0" aria-haspopup="dialog" data-word="找到道路">找到道路</span>。</p>
 <p class="cue">接著走上台上加入牧羊的小孩群。</p>
 </div>
 </div>
@@ -179,6 +191,38 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
   rate.addEventListener('change',()=>{audio.playbackRate=speed();try{localStorage.setItem('lf-temp-luke-rate',rate.value)}catch(e){}});
   window.addEventListener('pagehide',()=>finish('Google 中文語音'));
 })();
+</script>
+
+<dialog id="explainDlg" aria-labelledby="explainTitle">
+<h2 id="explainTitle"></h2><p id="explainText" aria-live="polite"></p>
+<p id="explainHint"></p><div class="explain-actions"><button id="explainSpeak" type="button">▶ 朗讀解說</button><button id="explainAI" type="button">✦ AI 解釋</button><button id="explainLogin" type="button" hidden>Google 登入</button><button id="explainClose" type="button">關閉</button></div>
+</dialog>
+<div id="selectionTool" hidden data-no-lf-menu><button id="selectionAI" type="button">✦ AI 解釋選取文字</button></div>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
+<script src="../../js/lf-menu.js?v=9" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const words={"伯利恆":"耶穌出生的小城。","野地":"城外空曠的地方。","牧羊的人":"照顧羊、保護羊的人。","按著更次":"大家輪流在不同的時間看守羊群。","主的使者":"神派來傳達消息的天使。","主的榮光":"神的榮耀像明亮的光一樣顯現。","甚懼怕":"非常害怕。","懼怕":"害怕。","大喜的信息":"讓人非常開心的好消息。","萬民":"全世界所有的人。","大衛的城":"伯利恆是大衛王的故鄉。神應許救主會從大衛的家族出生。","救主":"耶穌來拯救我們脫離罪，帶我們回到神身邊。","主基督":"耶穌是我們的主，也是神應許的救主。","嬰孩":"剛出生不久的小寶寶。","臥在":"躺在。","馬槽":"放飼料給動物吃的槽子。","記號":"幫助牧羊人認出耶穌的線索。","一大隊天兵":"許許多多的天使，像一支天上的大軍。","讚美":"告訴神，祂有多麼美好。","至高之處":"這裡指天上，神掌管一切的地方。","榮耀歸與　神":"把一切的讚美和尊榮都獻給神。","平安":"不只是沒有危險，更是因為神與我們同在而安心。","所喜悅的人":"蒙神喜愛的人。","升天":"回到天上。","所成的事":"已經發生的事情。","所指示":"神所告訴他們的事。","急忙":"很快地趕去。","尋見":"找到了。","馬利亞":"耶穌的媽媽。","約瑟":"在地上和馬利亞一起照顧、養育耶穌的人。","找到道路":"相信並跟隨耶穌，讓祂帶領我們走正確的路。"};
+const dlg=document.getElementById('explainDlg'),title=document.getElementById('explainTitle'),body=document.getElementById('explainText'),hint=document.getElementById('explainHint'),speak=document.getElementById('explainSpeak'),ai=document.getElementById('explainAI'),login=document.getElementById('explainLogin'),tool=document.getElementById('selectionTool'),reading=document.querySelector('.reading');
+const prefix=location.pathname.startsWith('/lf/')?'/lf':'';
+const cache=new Map();let chosen='',selection='',generation=0,request=null,auth=null,authReady=Promise.resolve(),voice=new Audio(),speaking=false;
+try{if(window.firebase){if(!firebase.apps.length)firebase.initializeApp({apiKey:'AIzaSyBPcURIjgwtEVi_nTaZT569e_nwJb4IsUs',authDomain:'linfamily-31cb6.firebaseapp.com',projectId:'linfamily-31cb6',appId:'1:299667187224:web:8df32264698caad761c56d'});auth=firebase.auth();authReady=new Promise(resolve=>{let unsub=auth.onAuthStateChanged(()=>{resolve();unsub()},resolve);setTimeout(resolve,3500)})}}catch(e){}
+function stopVoice(){voice.pause();voice.removeAttribute('src');speaking=false;speak.textContent='▶ 朗讀解說'}
+function cancel(){generation++;request?.abort();request=null;stopVoice()}
+function show(word){cancel();chosen=word;title.textContent=word;body.textContent=words[word]||cache.get(word)||'選取的經文可以請 AI 解釋。';hint.textContent=words[word]?'經文小字典':cache.has(word)?'AI 解說':'AI 自由選字';speak.disabled=!(words[word]||cache.has(word));ai.disabled=false;login.hidden=true;tool.hidden=true;if(!dlg.open)dlg.showModal()}
+async function explain(){const word=chosen,token=++generation;request?.abort();request=null;stopVoice();ai.disabled=true;login.hidden=true;hint.textContent='AI 正在解釋…';await authReady;if(token!==generation)return;
+if(cache.has(word)){body.textContent=cache.get(word);hint.textContent='AI 解說';speak.disabled=false;ai.disabled=false;return}
+if(!auth?.currentUser){hint.textContent='請登入 LinFamily 帳號使用 AI；固定解說不需登入。';login.hidden=!auth;ai.disabled=false;return}
+try{request=new AbortController();const id=await auth.currentUser.getIdToken();if(token!==generation)return;const r=await fetch(prefix+'/api/scripture-explain',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+id},body:JSON.stringify({word}),signal:request.signal});const j=await r.json();if(token!==generation)return;if(!r.ok||!j.ok)throw Error(r.status===403?'此帳號沒有 AI 使用權限。':r.status===429?'請稍後再試。':r.status===503?'AI 金鑰尚未設定或無法使用。':'AI 暫時無法解說，請稍後再試。');cache.set(word,j.message);body.textContent=j.message;hint.textContent='AI 解說 · 如有疑問可問老師';speak.disabled=false}catch(e){if(token===generation&&e.name!=='AbortError')hint.textContent=e.message||'連線失敗'}finally{if(token===generation)ai.disabled=false}}
+reading.addEventListener('click',e=>{const t=e.target.closest('.gloss');if(t&&!String(getSelection()).trim())show(t.dataset.word)});
+reading.addEventListener('keydown',e=>{const t=e.target.closest('.gloss');if(t&&['Enter',' '].includes(e.key)){e.preventDefault();show(t.dataset.word)}});
+function selected(){const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount||dlg.open){tool.hidden=true;return}const range=s.getRangeAt(0),word=s.toString().trim();if(!reading.contains(range.startContainer)||!reading.contains(range.endContainer)||!word||word.length>320){tool.hidden=true;return}selection=word;const rect=range.getBoundingClientRect();tool.hidden=false;tool.style.left=Math.max(110,Math.min(innerWidth-110,rect.left+rect.width/2))+'px';tool.style.top=Math.max(8,Math.min(innerHeight-52,rect.bottom+8))+'px'}
+document.addEventListener('selectionchange',selected);document.addEventListener('pointerup',()=>setTimeout(selected,50));window.addEventListener('scroll',()=>{tool.hidden=true},{passive:true});document.getElementById('selectionAI').addEventListener('pointerdown',e=>e.preventDefault());document.getElementById('selectionAI').onclick=()=>{const w=selection;getSelection()?.removeAllRanges();if(w){show(w);explain()}};
+ai.onclick=explain;login.onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());if(dlg.open)explain()}catch(e){hint.textContent='登入未完成，請再試一次。'}};
+speak.onclick=()=>{if(speaking){stopVoice();return}document.getElementById('readStop').click();voice.src=prefix+'/api/tts?q='+encodeURIComponent(body.textContent.slice(0,180));voice.playbackRate=.9;speaking=true;speak.textContent='■ 停止解說';voice.play().catch(()=>{stopVoice();hint.textContent='語音暫時無法播放。'})};voice.onended=stopVoice;voice.onerror=stopVoice;
+document.getElementById('readPlay').addEventListener('click',stopVoice);document.getElementById('explainClose').onclick=()=>dlg.close();dlg.addEventListener('close',cancel);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+});
 </script>
 </body>
 </html>
