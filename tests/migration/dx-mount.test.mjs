@@ -30,6 +30,12 @@ test('upstream allowlist', () => {
   for (const bad of ['https://evil.com', 'http://abc.clc-dx04.pages.dev', 'https://clc-dx04.pages.dev.evil.com', 'http://localhost:8788', 'nope'])
     assert.equal(M.upstreamOrigin({ DX_UPSTREAM: bad }), DX, bad);
   assert.equal(M.upstreamOrigin({ DX_UPSTREAM: 'http://localhost:8788', DX_UPSTREAM_ALLOW_LOCAL: '1' }), 'http://localhost:8788');
+  // 預覽網址自動對應同名 DX 預覽；正式網址、其他網域一律正式 DX
+  assert.equal(M.upstreamOrigin({}, 'lf-mount.linfamily.pages.dev'), 'https://lf-mount.clc-dx04.pages.dev');
+  assert.equal(M.upstreamOrigin({}, 'linfamily.pages.dev'), DX);
+  assert.equal(M.upstreamOrigin({}, 'a.b.linfamily.pages.dev'), DX);
+  assert.equal(M.upstreamOrigin({}, 'x.linfamily.pages.dev.evil.com'), DX);
+  assert.equal(M.upstreamOrigin({ DX_UPSTREAM: 'https://z.clc-dx04.pages.dev' }, 'lf-mount.linfamily.pages.dev'), 'https://z.clc-dx04.pages.dev');
 });
 
 test('Location rewrite keeps external sign-in URLs', () => {

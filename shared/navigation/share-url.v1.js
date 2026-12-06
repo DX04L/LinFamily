@@ -46,7 +46,8 @@
       if (u.origin === DX && !proxy && open(path)) return null;
       if (key || u.origin === DX) {
         if (u.searchParams.has('lfhome')) u.searchParams.delete('lfhome');
-        if (key === 'lf' && home(path)) return DX + '/lf/' + u.search + u.hash;
+        // LF 主站分享 LF 自己的網址（2026-12-06 Darren 決定，隨平台搬遷切換生效；原本為 DX /lf/）
+        if (key === 'lf' && home(path)) return hosts.lf + '/' + u.search + u.hash;
         if (proxy) return hosts[key] + path + u.search + u.hash;
       }
       return u.href;

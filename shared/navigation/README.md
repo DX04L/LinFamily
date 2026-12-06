@@ -7,7 +7,7 @@ QT Header 分享未取得獨立網址。查 LF js/lf-menu.js、js/lf-music.js、
 
 ## 使用方式
 正本 LF shared/navigation/share-url.v1.js，網址 https://linfamily.pages.dev/shared/navigation/share-url.v1.js。Classic script，window.CLCShareURL.resolve(raw, base) -> HTTP(S) URL 字串或 null；Node 可 require。純函式不讀 DOM、認證、storage、clipboard、不做導覽。只辨識受信任平台的路由，限制解包深度及拒絕無效協定/帳密 URL；第三方 app、u 等有效 query 原樣保留。
-- LF 主站仍分享 DX /lf/；LF 子頁回原生 LF 網域，YA/SR 各回自己的網域。
+- LF 主站分享 LF 自己的網址 https://linfamily.pages.dev/（2026-12-06 Darren 決定，隨平台搬遷切換；之前為 DX /lf/）；LF 子頁回原生 LF 網域，YA/SR 各回自己的網域。
 - LF ?app=、LF open.html?u=、DX /sites/?site= 依既有契約解包。DX open.html?id= 不能由 id 推測目標，Header 先取目前 iframe / 已登錄入口。
 - 保留既有 window.CLC_SHARE_URL（SR Serve 固定分享不帶季度）及 body data-lf-share-url。QT 固定分享 https://linfamily.pages.dev/QT/；其他 App 如需固定入口才顯式設定。不將 QT 專屬規則寫進共用元件。
 - Copy link、Open in new window 和選單預覽使用同一個解析結果；LINE/Android 既有開啟策略不變。

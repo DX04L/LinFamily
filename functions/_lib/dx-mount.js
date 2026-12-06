@@ -13,10 +13,14 @@ export function realPath(p) {
   return MOUNT + p;
 }
 
-// 上游可由環境變數 DX_UPSTREAM 指向 DX 預覽站；只接受 https 的 *.clc-dx04.pages.dev
-export function upstreamOrigin(env) {
+// 上游：環境變數 DX_UPSTREAM（只接受 https 的 *.clc-dx04.pages.dev）；沒設時，LF 預覽網址 <分支>.linfamily.pages.dev 自動對應 <分支>.clc-dx04.pages.dev
+// （兩個 repo 用同名分支即可，不必設變數）；正式網址一律 DX 正式站。
+export function upstreamOrigin(env, host) {
   const raw = env && env.DX_UPSTREAM;
-  if (!raw) return DX_PROD;
+  if (!raw) {
+    const m = /^([a-z0-9-]{1,63})\.linfamily\.pages\.dev$/.exec(host || '');
+    return m ? `https://${m[1]}.clc-dx04.pages.dev` : DX_PROD;
+  }
   try {
     const u = new URL(raw);
     if (u.protocol === 'https:' && (u.hostname === 'clc-dx04.pages.dev' || u.hostname.endsWith('.clc-dx04.pages.dev'))) return u.origin;

@@ -2,7 +2,7 @@
   /dx/* → DX（clc-dx04.pages.dev）同網域轉送（2026-12-06 平台搬遷 M3）
   讓 LF 網域成為最高層入口：LF＝/、DX＝/dx/、YA＝/dx/ya/、SR＝/dx/sr/。DX 獨立使用仍在 DX 自己的網域。
   只做網址換算，不碰登入資料；登入規則照 DX 的 Vault／SSO（LF 網域一律是 LF 入口）。
-  預覽測試：在 Cloudflare Pages「Preview」環境變數設 DX_UPSTREAM＝DX 的預覽網址。
+  預覽測試：兩個 repo 推同名分支（例：lf-mount），LF 預覽會自動接 DX 同名預覽；或在 Preview 環境變數設 DX_UPSTREAM。
 */
 import { MOUNT, realPath, upstreamOrigin, rewriteLocation, rewriteAttr, mountManifest, forwardHeaders } from '../_lib/dx-mount.js';
 
@@ -15,7 +15,7 @@ export async function onRequest({ request, env }) {
   // DX 網域上的 /lf/ 在這裡就是根目錄，不再轉一圈
   if (/^\/lf(?:\/|$)/i.test(rest)) return Response.redirect(url.origin + realPath(rest) + url.search, 302);
 
-  const upstream = upstreamOrigin(env);
+  const upstream = upstreamOrigin(env, url.hostname);
   const upstreamUrl = upstream + rest + url.search;
   const init = { method: request.method, headers: forwardHeaders(request.headers, url.origin), redirect: 'manual' };
   if (request.method !== 'GET' && request.method !== 'HEAD') init.body = request.body;
