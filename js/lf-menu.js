@@ -145,7 +145,6 @@
 
   // 外站的 iframe 由瀏覽器隔離，從外層標題列提供同一個選單。
   document.querySelector('[data-lf-menu-button]')?.addEventListener('click', event => {
-    if (!document.body.dataset.lfShareUrl) return;
     const rect = event.currentTarget.getBoundingClientRect();
     show(rect.left, rect.bottom + 4);
   });
@@ -153,7 +152,7 @@
   // 電腦右鍵（Android 長按也會觸發 contextmenu）
   document.addEventListener('contextmenu', e => {
     if (menu && menu.contains(e.target)) { e.preventDefault(); return; }
-    if (!canOpen(e.target)) return;
+    if (!canOpen(e.target) || (e.pointerType === 'touch' && e.target.closest?.('[data-lf-select-text]'))) return;
     e.preventDefault();
     if (Date.now() - openedAt < 800) return; // 長按計時器已經開過
     show(e.clientX, e.clientY);
@@ -162,7 +161,7 @@
   let lp = null;
   document.addEventListener('touchstart', e => {
     clearTimeout(lp && lp.timer); lp = null;
-    if (e.touches.length !== 1 || !canOpen(e.target)) return;
+    if (e.touches.length !== 1 || !canOpen(e.target) || e.target.closest?.('[data-lf-select-text]')) return;
     const t = e.touches[0];
     lp = { x: t.clientX, y: t.clientY, timer: setTimeout(() => { if (lp && canOpen(e.target)) { show(lp.x, lp.y); } }, 550) };
   }, { passive: true });

@@ -14,7 +14,7 @@
  target.addEventListener('touchstart',start,{passive:true});target.addEventListener('touchmove',move,{passive:false});target.addEventListener('touchend',end,{passive:false});target.addEventListener('touchcancel',hide,{passive:true});return()=>{target.removeEventListener('touchstart',start);target.removeEventListener('touchmove',move);target.removeEventListener('touchend',end);target.removeEventListener('touchcancel',hide)}}
  bind(bar,document,true);
  const refresh=document.createElement('button');refresh.type='button';refresh.textContent='↻';refresh.setAttribute('aria-label','重新整理目前網頁');refresh.addEventListener('click',reload);bar.append(refresh);
- function attach(){detach();hide();let doc;try{doc=frame.contentDocument;if(!doc||!doc.body||doc.location.href==='about:blank')return;if(doc.location.origin!==location.origin)throw Error('cross-origin')}catch(e){bar.hidden=false;return}
+ function attach(){detach();hide();let doc;try{doc=frame.contentDocument;if(!doc){bar.hidden=false;return}if(!doc.body||doc.location.href==='about:blank')return;if(doc.location.origin!==location.origin)throw Error('cross-origin')}catch(e){bar.hidden=false;return}
  bar.hidden=savedHidden;
  const href=doc.location.href;document.body.dataset.lfShareUrl=href;const ext=document.getElementById('ext');if(ext)ext.href=href;
  const scripts=[...doc.scripts].map(s=>s.src);
@@ -22,7 +22,7 @@
  const ownsRefresh=scripts.some(s=>/pull-refresh\.js|frame-refresh\.js/.test(s))||/\/games\//.test(doc.location.pathname);
  if(!ownsRefresh)detach=bind(doc,doc,false);
  // Install the same link menu in first-party pages which do not already own it.
- if(!scripts.some(s=>/lf-menu\.js/.test(s))&&!doc.defaultView.lfOpenNewTab&&!/\/games\//.test(doc.location.pathname)){const s=doc.createElement('script');s.src=new URL('js/lf-menu.js?v=10',location.href).href;doc.head.append(s)}
+ if(!scripts.some(s=>/lf-menu\.js/.test(s))&&!doc.defaultView.lfOpenNewTab&&!/\/games\//.test(doc.location.pathname)){const s=doc.createElement('script');s.src=new URL('js/lf-menu.js?v=11',location.href).href;doc.head.append(s)}
  }
  frame.addEventListener('load',attach);
  // A hidden header cannot provide controls for a cross-origin iframe.
