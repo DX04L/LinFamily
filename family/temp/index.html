@@ -226,7 +226,7 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 <div class="helper-head"><div class="pinky-heading"><span id="pinkyHeader" class="pinky-face" aria-hidden="true"><img src="https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1" alt=""></span><div><small>Pinky-L 小老師</small><h2 id="explainTitle"></h2></div></div><button id="explainClose" type="button" aria-label="關閉">✕</button></div>
 <div id="helperThread" role="log" aria-live="polite"></div>
 <div class="helper-feedback"><p id="explainHint" role="status"></p><button id="helperRetry" type="button" hidden>↻ 重試回答</button></div>
-<div class="helper-actions"><button id="explainAI" class="pinky-action" type="button"><span id="pinkyExplain" class="pinky-face" aria-hidden="true"><img src="https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1" alt=""></span><span>AI 解釋</span></button><label for="translateLang">翻譯</label><select id="translateLang"><option value="en">英文</option><option value="ja">日文</option><option value="ko">韓文</option></select><button id="translateGo" type="button">翻譯</button><button id="explainLogin" type="button" hidden>Google 登入</button></div>
+<div class="helper-actions"><button id="explainAI" type="button">AI 小老師</button><label for="translateLang">翻譯</label><select id="translateLang"><option value="en">英文</option><option value="ja">日文</option><option value="ko">韓文</option></select><button id="translateGo" type="button">翻譯</button><button id="explainLogin" type="button" hidden>Google 登入</button></div>
 <form id="helperForm"><button id="helperMic" type="button" aria-label="開始語音提問" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8"/></svg><span class="mic-stop" aria-hidden="true">■</span></button><input id="helperInput" maxlength="240" placeholder="還有什麼想問的？" autocomplete="off" aria-label="追問"><button id="helperSend" type="submit" aria-label="送出">↑</button></form>
 <div id="micFeedback" hidden role="status"><span id="micDot"></span><span id="micLabel"></span><span id="micWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="micTime"></span><button id="micCancel" type="button">取消</button></div><p class="mic-note">語音提問：按麥克風開始，再按一次轉文字（錄音送 Google 辨識）。</p><label class="helper-auto"><input id="helperAuto" type="checkbox" checked> 自動朗讀回答</label>
 </dialog>
@@ -234,21 +234,21 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
 <script src="../../js/lf-menu.js?v=11" defer></script>
-<script src="https://clc-dx04.pages.dev/shared/widgets/assist/assist-bubble.v1.js?v=20" defer></script>
+<script src="https://clc-dx04.pages.dev/shared/widgets/assist/assist-bubble.v1.js?v=21" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
 const words={"伯利恆":"耶穌出生的小城。","野地":"城外空曠的地方。","牧羊的人":"照顧羊、保護羊的人。","按著更次":"大家輪流在不同的時間看守羊群。","主的使者":"神派來傳達消息的天使。","主的榮光":"神的榮耀像明亮的光一樣顯現。","甚懼怕":"非常害怕。","懼怕":"害怕。","大喜的信息":"讓人非常開心的好消息。","萬民":"全世界所有的人。","大衛的城":"伯利恆是大衛王的故鄉。神應許救主會從大衛的家族出生。","救主":"耶穌來拯救我們脫離罪，帶我們回到神身邊。","主基督":"耶穌是我們的主，也是神應許的救主。","嬰孩":"剛出生不久的小寶寶。","臥在":"躺在。","馬槽":"放飼料給動物吃的槽子。","記號":"幫助牧羊人認出耶穌的線索。","一大隊天兵":"許許多多的天使，像一支天上的大軍。","讚美":"告訴神，祂有多麼美好。","至高之處":"這裡指天上，神掌管一切的地方。","榮耀歸與　神":"把一切的讚美和尊榮都獻給神。","平安":"不只是沒有危險，更是因為神與我們同在而安心。","所喜悅的人":"蒙神喜愛的人。","升天":"回到天上。","所成的事":"已經發生的事情。","所指示":"神所告訴他們的事。","急忙":"很快地趕去。","尋見":"找到了。","馬利亞":"耶穌的媽媽。","約瑟":"在地上和馬利亞一起照顧、養育耶穌的人。","找到道路":"相信並跟隨耶穌，讓祂帶領我們走正確的路。"};
 const $=id=>document.getElementById(id);
 const dlg=$('explainDlg'),title=$('explainTitle'),thread=$('helperThread'),hint=$('explainHint'),ai=$('explainAI'),login=$('explainLogin'),tool=$('selectionTool'),reading=document.querySelector('.reading'),input=$('helperInput'),send=$('helperSend'),mic=$('helperMic'),auto=$('helperAuto'),translate=$('translateGo'),lang=$('translateLang');
 const retryBtn=$('helperRetry');
-const pinkySlots=[['pinkyHeader',dlg],['pinkyExplain',dlg],['pinkySelect',tool]].map(([id,host])=>({el:$(id),host,face:null}));
+const pinkySlots=[['pinkyHeader',dlg],['pinkySelect',tool]].map(([id,host])=>({el:$(id),host,face:null}));
 let pinkyMood='',pinkyTalking=false;
 function syncPinky(){
   if(!window.CLCAssist?.createFace)return;
   for(const slot of pinkySlots){
     const visible=slot.host===dlg?dlg.open:!tool.hidden;
     if(!visible){if(slot.face?.el.isConnected)slot.face.el.remove();continue}
-    if(!slot.face)slot.face=CLCAssist.createFace();
+    if(!slot.face)slot.face=CLCAssist.createFace({calmTalk:true});
     if(!slot.face.el.isConnected){slot.el.replaceChildren(slot.face.el);slot.face.wake()}
     slot.face.hold(pinkyMood);slot.face.talk(pinkyTalking);
   }
