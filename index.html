@@ -949,6 +949,7 @@
         const u = destination, sub = host.match(/^clc-(ya|sr)-portal\.pages\.dev$/);
         const own = sub ? new URL('https://clc-dx04.pages.dev/' + sub[1] + u.pathname + u.search + u.hash) : u; // YA、SR 走 DX04 底下的 /ya、/sr
         own.searchParams.set('lfhome', location.href.split('#')[0]);
+        if (window.CLCPath && window.CLCPath.mount) { const m = new URL(window.CLCPath.local(own.href)); return m.pathname + m.search + m.hash; } // LF 網域：DX、YA、SR 開在同網域 /dx/（2026-12-06 平台搬遷）
         return own.origin === location.origin ? own.pathname + own.search + own.hash : own.href; // 同網域（LinFamily 在 DX04 的 /lf/ 底下）不會出現瀏覽器那一列
       }
       if (!isExternal(url)) return url;

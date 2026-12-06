@@ -13,7 +13,9 @@
 (function () {
   'use strict';
   var V = '20261201v32', BASE = 'https://clc-dx04.pages.dev/shared/';
-  var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
+  // LF 網域掛載 DX（/dx/，2026-12-06 平台搬遷）時同樣是同網域外殼；路徑一律用 DX 的虛擬路徑判斷（clc-dx04 vault.v1.js 的 CLCPath）
+  var CP = window.CLCPath || { mount: '', v: function (p) { return p; }, r: function (p) { return p; } };
+  var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev' || !!CP.mount;
   var mp = null, shell = null, frame = null, ab = null;
   // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
   var START = window.lfStartSearch = location.search;
@@ -95,7 +97,7 @@
         canDeleteList: function (l) { return !l.shared || (l.id !== 'family' && l.createdBy === user.uid) || !!window.isSuperuser; },
         // 打字時的下拉建議：YA 歌詞庫歌名（不花 YouTube 額度），點了才搜 YouTube
         suggest: function (q) {
-          var API = SHELL_OK ? '/ya/api/' : 'https://clc-ya-portal.pages.dev/api/';
+          var API = SHELL_OK ? CP.r('/ya/api/') : 'https://clc-ya-portal.pages.dev/api/';
           return fetch(API + 'hymn-suggest?q=' + encodeURIComponent(q.slice(0, 60))).then(function (r) { return r.ok ? r.json() : {}; })
             .then(function (j) { return (j.items || []).map(function (it) { return it.title; }).filter(function (t, i, a) { return t && a.indexOf(t) === i; }); });
         },
@@ -111,7 +113,7 @@
   }
 
   function findLyrics(name) {
-    var API = SHELL_OK ? '/ya/api/' : 'https://clc-ya-portal.pages.dev/api/';
+    var API = SHELL_OK ? CP.r('/ya/api/') : 'https://clc-ya-portal.pages.dev/api/';
     var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : {}; }); };
     return get(API + 'hymn-suggest?q=' + encodeURIComponent(name.slice(0, 60))).then(function (r) {
       var it = (r.items || [])[0];
@@ -217,7 +219,7 @@
     doc.addEventListener('touchcancel', reset);
   }
   // 框的底色跟著裡面的頁面（DX 是深色）：換頁時新頁還沒畫出來的那一下，露出的是同色而不是白色，才不會閃
-  function siteKey(href) { try { return (new URL(href, location.href).pathname.split('/')[1] || 'dx'); } catch (_) { return ''; } }
+  function siteKey(href) { try { return (CP.v(new URL(href, location.href).pathname).split('/')[1] || 'dx'); } catch (_) { return ''; } }
   function rememberBg(f) {
     f = f || frame;
     try {
@@ -265,12 +267,12 @@
   // /sites/ 仍自行確認內層站台權限，才解鎖原生左右滑與預載。
   // LF 自己的滑動、LF overlay、PINKY-L 都在外面，不受影響。
   function homeKey(href) {
-    try { var u = new URL(href, location.href); if (u.origin !== location.origin) return ''; var m = /^\/(?:(ya|sr)\/)?(?:index\.html)?$/.exec(u.pathname); return m ? (m[1] || 'dx') : ''; } catch (_) { return ''; }
+    try { var u = new URL(href, location.href); if (u.origin !== location.origin) return ''; var m = /^\/(?:(ya|sr)\/)?(?:index\.html)?$/.exec(CP.v(u.pathname)); return m ? (m[1] || 'dx') : ''; } catch (_) { return ''; }
   }
   function trackKey(href) {
     try {
       var u = new URL(href, location.href);
-      if (u.origin === location.origin && /^\/sites\/?$/.test(u.pathname)) {
+      if (u.origin === location.origin && /^\/sites\/?$/.test(CP.v(u.pathname))) {
         var k = u.searchParams.get('site');
         return ['dx','ya','sr'].includes(k) ? k : 'dx';
       }
@@ -281,8 +283,8 @@
   function trackHref(href) {
     var k = homeKey(href) || trackKey(href); if (!k) return href;
     if (!mobileTrack() || window.isSuperuser !== true || (window.lfRoleState && window.lfRoleState !== 'superuser')) return href;
-    var t = new URL('/sites/', location.href);
-    t.searchParams.set('site', k); t.searchParams.set('lfhome', new URL('/lf/', location.href).href);
+    var t = new URL(CP.r('/sites/'), location.href);
+    t.searchParams.set('site', k); t.searchParams.set('lfhome', new URL(CP.r('/lf/'), location.href).href);
     // Keep the existing track route on reload; track.js validates the page and waits for authorization.
     if (trackKey(href)) {
       var page = new URL(href, location.href).searchParams.get('page');
@@ -397,7 +399,7 @@
   // 休眠由 LF Sandbox 外層統一發出：關閉子站框，讓 LF Welcome 顯示；音樂留在外層。
   window.addEventListener('clc-entry-sleep', closeApp);
   function allowed(url) {
-    return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(url.pathname);
+    return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname));
   }
 
   document.addEventListener('click', function (e) {

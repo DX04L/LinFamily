@@ -22,6 +22,8 @@
     for (let depth = 0; u && depth < 8; depth++) {
       if (seen.has(u.href)) return null;
       seen.add(u.href);
+      // LF 網域掛載的 DX（/dx/…，2026-12-06 平台搬遷）＝DX 原網址
+      if (u.origin === hosts.lf && /^\/dx(?:\/|$)/.test(u.pathname)) { u = parse(DX + (u.pathname.slice(3) || '/') + u.search + u.hash); continue; }
       const proxy = u.origin === DX && u.pathname.match(/^\/(lf|ya|sr)(\/.*)?$/i);
       const key = proxy ? proxy[1].toLowerCase() : Object.keys(hosts).find(k => hosts[k] === u.origin);
       const path = proxy ? proxy[2] || '/' : u.pathname;
