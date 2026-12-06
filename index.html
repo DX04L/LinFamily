@@ -715,6 +715,7 @@
     const HANNAH = { id: 'hannah', name: "Hannah's Studio", url: 'HannahProjects/', icon: 'HannahProjects/apple-touch-icon.png', pos: 0 };
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/apple-touch-icon.png' };
     const HANNAH_MATH = { id: 'hannah-math', name: 'Math', url: 'learn-hannah/math/', icon: 'learn-hannah/math/icon.svg', open: true };
+    const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
@@ -1110,6 +1111,16 @@
         seeded.add(HANNAH_MATH.id);
         if (!items.some(a => a.id === HANNAH_MATH.id || /(?:^|\/)learn-hannah\/math\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
           items = withHannahBank(items, HANNAH_MATH);
+        }
+        changed = true;
+      }
+      // Christmas reading: one-time cabinet seed; preserve existing entries and positions.
+      if (!seeded.has(CHRISTMAS_READING.id)) {
+        seeded.add(CHRISTMAS_READING.id);
+        if (!items.some(a => a.id === CHRISTMAS_READING.id || /(?:^|\/)family\/temp\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
+          const occupied = new Set(items.map(a => a.pos));
+          let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ ...CHRISTMAS_READING, pos });
         }
         changed = true;
       }

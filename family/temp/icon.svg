@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<title>聖誕朗讀</title>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e8f1e9"/><stop offset="1" stop-color="#f9efd8"/></linearGradient><clipPath id="c"><rect width="128" height="128" rx="27"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="128" height="128" fill="url(#sky)"/>
+<path d="M0 103Q28 80 64 103T128 97V128H0Z" fill="#a8c0a3"/>
+<path d="M0 116Q40 95 78 115T128 111V128H0Z" fill="#88aa91"/>
+<path d="M65 12Q67 29 84 31Q67 33 65 50Q63 33 46 31Q63 29 65 12Z" fill="#d9a744"/>
+<circle cx="30" cy="28" r="2.5" fill="#d9a744"/><circle cx="99" cy="45" r="2" fill="#d9a744"/>
+<g stroke="#6c655e" stroke-width="4" stroke-linecap="round"><path d="M44 91v13M84 91v13"/></g>
+<path d="M31 73C23 59 38 49 48 55C53 42 71 44 77 54C91 47 105 60 99 71C110 85 97 99 83 96C74 106 55 105 47 97C30 99 20 86 31 73Z" fill="#fffcf1"/>
+<ellipse cx="39" cy="74" rx="13" ry="7" fill="#b7a18b" transform="rotate(-27 39 74)"/><ellipse cx="89" cy="74" rx="13" ry="7" fill="#b7a18b" transform="rotate(27 89 74)"/>
+<rect x="44" y="61" width="40" height="34" rx="18" fill="#d7c0a5"/>
+<path d="M47 64C44 54 55 51 61 56C69 49 81 54 82 64C77 69 72 66 68 64C63 69 58 69 54 64Z" fill="#fffcf1"/>
+<circle cx="56" cy="76" r="2.5" fill="#514d46"/><circle cx="72" cy="76" r="2.5" fill="#514d46"/>
+<path d="M61 83Q64 87 67 83" fill="none" stroke="#514d46" stroke-width="1.8" stroke-linecap="round"/>
+<ellipse cx="51" cy="82" rx="4" ry="2.5" fill="#e9a79b" opacity=".8"/><ellipse cx="77" cy="82" rx="4" ry="2.5" fill="#e9a79b" opacity=".8"/>
+</g></svg>
