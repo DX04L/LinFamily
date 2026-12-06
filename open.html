@@ -48,10 +48,11 @@
     const home = new URL('./', location.href);
     const launchedFromHome = [home.href, new URL('index.html', home).href, new URL('index', home).href]
       .includes(document.referrer.split(/[?#]/)[0]);
-    if (launchedFromHome || !u || !['https://linfamily.pages.dev/QT/', 'https://clc-dx04.pages.dev/lf/QT/'].some(base => {
+    let isG3 = false; try { isG3 = /\/learn-hannah\/g3(?:\/|$)/.test(new URL(u).pathname); } catch (_) {} // G3 Studies 是學習入口，不放左下 🏠
+    if (!isG3 && (launchedFromHome || !u || !['https://linfamily.pages.dev/QT/', 'https://clc-dx04.pages.dev/lf/QT/'].some(base => {
       const target = new URL(u);
       return [base, base.slice(0, -1), base + 'index.html', base + 'index'].includes(target.origin + target.pathname);
-    })) {
+    }))) {
       const script = document.createElement('script');
       script.src = 'https://clc-dx04.pages.dev/lf-back.js?v=20';
       script.dataset.home = './';
