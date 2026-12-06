@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="reading-build" content="1207.2">
 <title>路加福音 2:8–16｜聖誕朗讀</title>
 <script>
-try { const p=JSON.parse(localStorage.getItem('lf-temp-luke-reading-v1')||'{}'); if(['light','dark','auto'].includes(p.theme)) document.documentElement.dataset.theme=p.theme; if(Number.isFinite(p.scale)) document.documentElement.style.setProperty('--scale',Math.min(2,Math.max(.7,p.scale))); } catch(e){}
+try { const p=JSON.parse(localStorage.getItem('lf-temp-luke-reading-v1')||'{}'); if(['light','dark','auto'].includes(p.theme)) document.documentElement.dataset.theme=p.theme; const desktop=matchMedia('(min-width: 768px) and (any-pointer: fine), (min-width: 1024px) and (any-hover: hover)').matches; const scale=desktop?p.desktopScaleV2:p.scale; if(Number.isFinite(scale)) document.documentElement.style.setProperty('--scale',Math.min(2,Math.max(.7,scale))); } catch(e){}
 </script>
 <style>
 @font-face{font-family:Bpmf;src:url('../../fonts/BpmfGenSenRounded-R.ttf') format('truetype');font-display:swap;font-weight:400}
@@ -101,7 +102,7 @@ html[data-theme=dark] #readingShow2{--stage-pause:#f3bd81}
 #readingShow2 .stage-block.praise .stage-line{margin:0;white-space:nowrap}
 @media(max-width:600px){#readingShow2{padding-inline:clamp(8px,2.3vw,14px)}}
 /* Desktop reading defaults: slightly larger than QT, without changing touch layouts. */
-@media screen and (min-width:1024px) and (hover:hover) and (pointer:fine){
+@media screen and (min-width:768px) and (any-pointer:fine), screen and (min-width:1024px) and (any-hover:hover){
   #readingZh{font-size:calc(26px * var(--scale));line-height:1.85}
   #readingEn{font-size:calc(24px * var(--scale));line-height:1.65}
   #readingShow2 .stage-block[lang="zh-Hant-TW"]{font-size:calc(26px * var(--scale) * var(--stage-fit-zh))}
@@ -109,7 +110,8 @@ html[data-theme=dark] #readingShow2{--stage-pause:#f3bd81}
   #readingShow2 .stage-block.praise[lang="zh-Hant-TW"]{font-size:calc(26px * var(--scale) * var(--stage-fit-praise))}
   #readingShow2 .stage-block.english-message{font-size:calc(28px * var(--scale) * var(--stage-fit-message))}
 }
-@media print{.language-tabs{display:none}}
+.reading-build{font:11px/1.4 system-ui,sans-serif;color:var(--muted);text-align:right;margin:6px 4px 0}
+@media print{.language-tabs,.reading-build{display:none}}
 </style>
 <link rel="stylesheet" href="../../shared/engines/pinky-l/assistant.v1.css">
 </head>
@@ -118,7 +120,7 @@ html[data-theme=dark] #readingShow2{--stage-pause:#f3bd81}
 <div class="tools">
 <div class="group" role="group" aria-label="文字大小">
 <button id="smaller" type="button" aria-label="縮小文字">A−</button>
-<output id="size" aria-live="polite">100%</output>
+<output id="size" aria-live="polite" title="朗讀版次 1207.2">100%</output>
 <button id="larger" type="button" aria-label="放大文字">A＋</button>
 <button id="reset" type="button" aria-label="恢復自動適應字級">自動字級</button>
 </div>
@@ -249,15 +251,19 @@ Peace to all men and women on earth who please him.</p>
 <p lang="en" class="stage-block english-message"><span class="stage-line"><span class="read-cluster">Find Jesus</span>,</span>
 <span class="stage-line">and <span class="read-cluster">you will find the way</span>.</span></p></div>
 </article>
+<p class="reading-build" aria-label="朗讀頁版本">1207.2</p>
 </main>
 <script>
 (()=>{const root=document.documentElement,key='lf-temp-luke-reading-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
-let scale=Number.isFinite(saved.scale)?Math.min(2,Math.max(.7,saved.scale)):1;
+const desktopQuery=matchMedia('(min-width: 768px) and (any-pointer: fine), (min-width: 1024px) and (any-hover: hover)');
+const scaleKey=()=>desktopQuery.matches?'desktopScaleV2':'scale';
+const loadScale=()=>Number.isFinite(saved[scaleKey()])?Math.min(2,Math.max(.7,saved[scaleKey()])):1;
+let scale=loadScale();
 let theme=['light','dark','auto'].includes(saved.theme)?saved.theme:'auto';
 const smaller=document.getElementById('smaller'),larger=document.getElementById('larger'),size=document.getElementById('size'),modes=[...document.querySelectorAll('[data-mode]')];
-function render(){root.dataset.theme=theme;root.style.setProperty('--scale',scale);size.textContent=Math.round(scale*100)+'%';smaller.disabled=scale<=.7;larger.disabled=scale>=2;modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===theme)));try{localStorage.setItem(key,JSON.stringify({scale,theme}))}catch(e){}}
+function render(){root.dataset.theme=theme;root.style.setProperty('--scale',scale);size.textContent=Math.round(scale*100)+'%';smaller.disabled=scale<=.7;larger.disabled=scale>=2;modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===theme)));try{saved={...saved,[scaleKey()]:scale,theme};localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}
 function change(n){scale=Math.min(2,Math.max(.7,Math.round((scale+n)*10)/10));render()}
-smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click',()=>change(.1));document.getElementById('reset').addEventListener('click',()=>{scale=1;render()});modes.forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.mode;render()}));render();
+smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click',()=>change(.1));document.getElementById('reset').addEventListener('click',()=>{scale=1;render()});modes.forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.mode;render()}));desktopQuery.addEventListener('change',()=>{scale=loadScale();render()});render();
 })();
 </script>
 
