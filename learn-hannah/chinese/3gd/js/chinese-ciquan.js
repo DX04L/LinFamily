@@ -66,6 +66,7 @@
   }
   function answer(s, ok, rnd = Math.random) {
     const w = s.cur, t = s.words[w], n = Object.keys(s.words).length, used = s.hint, clean = ok && used === 0;
+    const prevBest = s.best, wasWeak = t.wrong > 0 || t.hints > 0;
     t.seen++; t.hints += used; t.last = clean ? 'clean' : 'help';
     if (!ok) { t.wrong++; t.fails++; t.clean = 0; } else { t.fails = 0; t.clean = clean ? t.clean + 1 : 0; }
     const minGap = n >= 3 ? 2 : 1, maxGap = Math.max(1, n - 1);
@@ -77,15 +78,25 @@
     gap = Math.max(clean ? minGap : 1, gap);
     t.due = s.turn + 1 + gap; s.turn++; s.tries++; s.prev = w; s.hint = 0; s.shown = false;
     if (clean) { s.streak++; s.best = Math.max(s.best, s.streak); } else s.streak = 0;
-    s.last = { ok, clean, used, gap, streak: s.streak, win: clean && s.streak % n === 0 };
+    s.last = { ok, clean, used, gap, streak: s.streak, win: clean && s.streak % n === 0, w, turn: s.turn,
+      mile: clean && s.streak % 5 === 0 && s.streak % n !== 0, best: clean && s.streak >= 3 && s.streak > prevBest && prevBest > 0,
+      mastered: clean && t.clean === 3, comeback: clean && wasWeak && t.clean === 1 };
     s.cur = pick(s, rnd);
     return s;
   }
+  const PRAISE = ['答對囉！', '寫得好！', '沒錯！', '太棒了！', '漂亮！', '你記住了！'];
+  const cheer = (n, k) => PRAISE[(n + k) % PRAISE.length];
   function feedback(r) {
     if (!r) return '';
-    if (!r.ok) return '這題先放一邊，很快會再出現。';
+    if (!r.ok) return '這題先放一邊，很快會再出現，下次一定可以。';
     if (r.used) return `答對囉！因為有看提示，連勝歸零；這題大約 ${r.gap} 題後會再出現，下次試試不要看提示。`;
-    return `答對囉！連勝 ${r.streak} 🎉` + (r.win ? '　🏆 全部圈詞都連勝了！' : '');
+    let m = `${cheer(r.streak, r.turn || 0)}連勝 ${r.streak} 🎉`;
+    if (r.comeback) m += '　💪 這題以前會卡住，這次自己寫對了！';
+    else if (r.mastered) m += '　⭐ 這個詞穩固了！';
+    if (r.best) m += '　🆕 新紀錄！';
+    if (r.win) m += '　🏆 全部圈詞都連勝了！';
+    else if (r.mile) m += `　🔥 ${r.streak} 連勝！`;
+    return m;
   }
 
   function mount(ctx) {
@@ -98,7 +109,7 @@
     const item = w => st.items.find(i => i.w === w);
     const blank = it => zy(it.sent).replace('[]', '<span class="ci-blank cq-blank">' + '＿'.repeat(Math.max(2, it.w.length)) + '</span>');
     const fill = it => zy(it.sent).replace('[]', '<b class="cq-fill">' + esc(it.w) + '</b>');
-    const css = '.cq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cq-chip{min-width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--main);font-weight:700;font-size:14px}.cq-chip.on{background:var(--main);color:#fff}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}html.dark .cq-chip.on{color:#111}.cq-sent{font-size:26px;line-height:2.2;margin:6px 0}.cq-fill{color:var(--ok,#2e7d32);border-bottom:3px solid currentColor}.cq-bar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.cq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cq-row .btn{flex:1;min-width:140px}.cq-ta{width:100%;min-height:120px;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--main);box-sizing:border-box;background:transparent;color:inherit}.cq-hint{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,180,0,.18)}';
+    const css = '.cq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cq-chip{min-width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--main);font-weight:700;font-size:14px}.cq-chip.on{background:var(--main);color:#fff}.cq-chip.star{background:#FFE08A;border-color:#E3B100;color:#222}.cq-cele{animation:cqIn .35s ease-out;border-color:#E3B100}.cq-cele.big{background:#FFF4C9;font-weight:700}.cq-pop{font-size:26px;letter-spacing:6px;animation:cqPop 1.2s ease-out}@keyframes cqIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes cqPop{0%{transform:translateY(8px) scale(.6);opacity:0}40%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.cq-cele,.cq-pop{animation:none}}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}html.dark .cq-chip.on{color:#111}.cq-sent{font-size:26px;line-height:2.2;margin:6px 0}.cq-fill{color:var(--ok,#2e7d32);border-bottom:3px solid currentColor}.cq-bar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.cq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cq-row .btn{flex:1;min-width:140px}.cq-ta{width:100%;min-height:120px;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--main);box-sizing:border-box;background:transparent;color:inherit}.cq-hint{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,180,0,.18)}';
     if (!document.getElementById('cqStyle')) { const s = document.createElement('style'); s.id = 'cqStyle'; s.textContent = css; document.head.appendChild(s); }
 
     async function generate(words) {
@@ -176,16 +187,16 @@
       setHead('圈詞練習');
       const it = item(s.cur); if (!it) { st.session = null; save(); return setup(); }
       const hs = hintsOf(it), shown = s.hint, n = st.items.length;
-      app.innerHTML = `<div class="card"><div class="cq-bar"><span>連勝 ${s.streak} / 目標 ${n}</span><span>本次最高 ${s.best}</span><span>歷史最高 ${st.bestEver}</span></div>
-      <div class="cq-chips" aria-label="每個詞上一次的狀況：✓沒看提示答對，！需要提示或寫錯，數字還沒出過">${st.items.map((x, i) => { const l = s.words[x.w].last; return `<span class="cq-chip ${l === 'clean' ? 'on' : l === 'help' ? 'warn' : ''}">${l === 'clean' ? '✓' : l === 'help' ? '！' : i + 1}</span>`; }).join('')}</div></div>
-      ${s.last && !s.shown ? `<div class="cq-hint" role="status">${esc(feedback(s.last))}</div>` : ''}
+      app.innerHTML = `<div class="card"><div class="cq-bar"><span class="cq-streak">🔥 連勝 ${s.streak} / 目標 ${n}</span><span>⭐ 穩固 ${st.items.filter(x => s.words[x.w].clean >= 3).length}/${n}</span><span>本次最高 ${s.best}</span><span>歷史最高 ${st.bestEver}</span></div>
+      <div class="cq-chips" aria-label="每個詞上一次的狀況：✓沒看提示答對，！需要提示或寫錯，數字還沒出過">${st.items.map((x, i) => { const l = s.words[x.w].last; const star = s.words[x.w].clean >= 3; return `<span class="cq-chip ${star ? 'star' : l === 'clean' ? 'on' : l === 'help' ? 'warn' : ''}">${star ? '⭐' : l === 'clean' ? '✓' : l === 'help' ? '！' : i + 1}</span>`; }).join('')}</div></div>
+      ${s.last && !s.shown ? `<div class="cq-hint${s.last.ok && !s.last.used ? ' cq-cele' + (s.last.win || s.last.best || s.last.mile ? ' big' : '') : ''}" role="status">${esc(feedback(s.last))}${s.last.win || s.last.best || s.last.mile ? '<div class="cq-pop" aria-hidden="true">🎉✨🎊⭐🎈</div>' : ''}</div>` : ''}
       <div class="card"><p class="muted">請把答案寫在紙上，不用打字。</p><p class="cq-sent zy">${s.shown ? fill(it) : blank(it)}</p>
       ${s.shown ? `<p class="cq-hint zy">${zy('意思：' + it.mean)}</p>` : hs.slice(0, shown).map(h => `<p class="cq-hint zy">${zy(h)}</p>`).join('')}
       ${!s.shown && shown >= 2 ? '<div class="cq-row"><button class="btn ghost" id="cqSay">🔊 聽這個詞怎麼唸</button></div>' : ''}
       <div class="cq-row">${s.shown ? '<button class="btn" id="cqOk">✔ 我寫對了</button><button class="btn ghost" id="cqNo">✘ 寫錯了</button>' : `<button class="btn ghost" id="cqHint" ${shown >= 3 ? 'disabled' : ''}>💡 給我提示（${shown}/3）</button><button class="btn" id="cqShow">我寫好了，看答案</button>`}</div></div>
       <div class="cq-row"><button class="btn ghost" id="cqExit">先離開（紀錄會保留）</button></div>`;
       const $ = q => app.querySelector(q);
-      if (s.shown) { const next = ok => { answer(s, ok); st.bestEver = Math.max(st.bestEver, s.best); save(); practice(); }; $('#cqOk').onclick = () => next(true); $('#cqNo').onclick = () => next(false); }
+      if (s.shown) { const next = ok => { const eb = st.bestEver; answer(s, ok); if (s.last.clean && s.streak >= 3 && s.streak > eb && eb > 0) s.last.best = true; st.bestEver = Math.max(st.bestEver, s.best); save(); practice(); }; $('#cqOk').onclick = () => next(true); $('#cqNo').onclick = () => next(false); }
       else { if ($('#cqSay')) $('#cqSay').onclick = () => { if (TTS && TTS.say) TTS.say(it.w, { rate: .8 }); else toast('這台裝置沒有語音。'); };
         $('#cqHint').onclick = () => { s.last = null; s.hint = Math.min(3, s.hint + 1); save(); practice(); }; $('#cqShow').onclick = () => { s.last = null; s.shown = true; save(); practice(); }; }
       $('#cqExit').onclick = () => { save(); setup(); };

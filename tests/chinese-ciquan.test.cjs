@@ -29,6 +29,13 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
  s=C.newSession(mk(8),rr);const hard=Object.keys(s.words)[0],cnt={};
  let ha=0;for(let i=0;i<600;i++){const w=s.cur;cnt[w]=(cnt[w]||0)+1;s.hint=0;C.answer(s,w!==hard||(++ha)%4===0,rr);}
  const others=Object.keys(s.words).filter(w=>w!==hard).map(w=>cnt[w]||0);assert.ok(cnt[hard]>Math.max(...others),'常錯的詞出現較多：'+cnt[hard]+' vs '+Math.max(...others));
+ // 獎勵：每 5 連勝里程碑、穩固（連續 3 次沒看提示）、逆轉（以前錯過這次自己寫對）、新紀錄
+ s=C.newSession(mk(12),rnd0);let ms=0;
+ for(let i=0;i<10;i++){C.answer(s,true,rnd0);if(s.last.mile)ms++;}
+ assert.equal(ms,2,'第5、10連勝各一次里程碑');assert.ok(C.feedback(s.last).includes('🔥'));
+ s=C.newSession(mk(3),rnd0);const w0=s.cur;C.answer(s,false,rnd0);let cb=false,ma=false,safe=0;
+ while(!(cb&&ma)&&safe++<200){const w=s.cur;C.answer(s,true,rnd0);if(w===w0&&s.last.comeback)cb=true;if(s.last.mastered)ma=true;}
+ assert.ok(cb,'逆轉回饋');assert.ok(ma,'穩固回饋');
  // 只有一個詞也不會當掉
  s=C.newSession(mk(1),rnd0);C.answer(s,true,rnd0);assert.equal(s.cur,'詞A');
  // 4. 伺服器出題檢查：洩漏答案、沒有 []、重複 [] 都剔除；解釋裡的詞被遮蔽
