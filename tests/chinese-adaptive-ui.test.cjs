@@ -8,28 +8,16 @@ const KEY='linfamily_learn_3gd_adaptive_v1_l08';
   for(const vp of [{width:390,height:844},{width:1280,height:900}]){
    const c=await b.newContext({viewport:vp,hasTouch:vp.width<500,isMobile:vp.width<500});
    await c.addInitScript(()=>{
-    const u={email:'darren710404@gmail.com',getIdToken:async()=>'test-only'};
+    const u={email:'darren710404@gmail.com',emailVerified:true,getIdToken:async()=>'test-only'};
     const auth=()=>({currentUser:u,setPersistence:()=>Promise.resolve(),onAuthStateChanged:fn=>queueMicrotask(()=>fn(u))});
-    auth.Auth={Persistence:{LOCAL:'local'}};window.firebase={apps:[{}],auth};
+    auth.Auth={Persistence:{LOCAL:'local'}};const doc=()=>({get:async()=>({exists:false,data:()=>({})}),set:async()=>{}}),fs=()=>({enablePersistence:()=>Promise.resolve(),collection:()=>({doc})});fs.FieldValue={serverTimestamp:()=>0,increment:n=>n};window.firebase={apps:[{}],auth,firestore:fs};
    });
    await c.route('**/*',r=>r.request().url().includes('/api/learn-coach')?r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,skill:'chars',direction:'ease',message:'Pinky 測試指引'})}):r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
    const page=await c.newPage();
    const url='http://127.0.0.1:8765/learn-hannah/chinese/3gd/';
    await page.goto(url+'#/l08');await page.getByText('簡單闖關',{exact:true}).waitFor();
-   const intro=page.locator('dialog[data-pinky-intro]');
-   await intro.waitFor({state:'visible'});
-   await intro.getByRole('button',{name:'下次再提醒',exact:true}).click();
-   await intro.waitFor({state:'detached'});
-   await page.reload();await intro.waitFor({state:'visible'});
-   assert.equal(await intro.getByRole('button').count(),2);
-   const originalUrl=page.url();
-   await intro.getByRole('button',{name:'我知道了',exact:true}).click();
-   await intro.waitFor({state:'detached'});
-   assert.equal(page.url(),originalUrl);
-   assert.equal(await page.locator('#explainDlg[open]').count(),0);
-   await page.reload();await page.getByText('簡單闖關',{exact:true}).waitFor();
-   assert.equal(await page.evaluate(()=>localStorage.getItem('pinky-l:onboarding:chinese:20261206-1')),'seen');
-   assert.equal(await intro.count(),0);
+   // 2026-12-06 起 Pinky-L 介紹視窗全域暫停（隱藏功能），確認不會彈出
+   assert.equal(await page.locator('dialog[data-pinky-intro]').count(),0);
 
    await page.getByText('高級闖關',{exact:true}).click();await page.locator('#qbox').waitFor();await page.locator('#backBtn').click();await page.getByText('簡單闖關',{exact:true}).waitFor();
    const zySeed=E.initial();zySeed.stages[3].current={id:'char-zy-店',order:null};
