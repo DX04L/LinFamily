@@ -40,7 +40,7 @@
       ? '<button class="sl-go" id="sl-main">' + G + '<span>繼續<small>' + esc(o.last) + '</small></span></button><button class="sl-sw" id="sl-sw">換別的帳號</button>'
       : '<button class="sl-go" id="sl-main">' + G + '<span>用 Google 登入</span></button>';
     g.innerHTML = '<div class="sl-w"><div class="sl-art">' + art + '</div><div class="sl-card"><h1>快樂小學堂</h1><p class="sub">國語・數學，一起練習！</p>' + warn + main + '<p class="sl-msg" id="sl-msg" role="status"></p><div class="sl-tags"><span>國語</span><span>數學</span><span>一～六年級</span></div></div></div>';
-    var msg = g.querySelector('#sl-msg');
+    var msg = g.querySelector('#sl-msg'); if (o.notice) msg.textContent = o.notice;
     function go(hint) { msg.textContent = ''; o.onGoogle(hint, function (t) { msg.textContent = t; }); }
     g.querySelector('#sl-main').onclick = function () { go(o.last || null); };
     var sw = g.querySelector('#sl-sw'); if (sw) sw.onclick = function () { go(null); };

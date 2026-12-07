@@ -16,7 +16,7 @@
   var resolveReady = function (v) { window.SchoolAuth._r(v); };
   window.SA_FAIL = function () { onBody(function () { gate('<p>登入元件載入失敗，請檢查網路後重新整理。</p>'); }); };
   function onBody(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
-  var timer = setTimeout(window.SA_FAIL, 12000);
+  var timer = setTimeout(window.SA_FAIL, 12000), denied = '';
 
   var have = window.firebase && firebase.auth && firebase.firestore;
   (have ? Promise.resolve() : load(V + 'firebase-app-compat.js').then(function () { return Promise.all([load(V + 'firebase-auth-compat.js'), load(V + 'firebase-firestore-compat.js')]); })).then(function () {
@@ -33,7 +33,8 @@
           var LK = 'linfamily_school_last', last = ''; try { last = localStorage.getItem(LK) || ''; } catch (_) {}
           var showLogin = function () {
             var g = document.getElementById('sa-gate') || (gate(''), document.getElementById('sa-gate'));
-            window.SchoolLogin.show(g, { last: last, onGoogle: function (hint, say) {
+            var notice = denied ? denied.replace(/</g, '') + ' 還沒有開通使用權限。請換別的帳號登入，或聯絡管理員開通。' : ''; denied = '';
+            window.SchoolLogin.show(g, { last: last, notice: notice, onGoogle: function (hint, say) {
               var pv = new firebase.auth.GoogleAuthProvider();
               if (hint) pv.setCustomParameters({ login_hint: hint }); else pv.setCustomParameters({ prompt: 'select_account' });   // 換帳號＝一定讓人選
               auth.signInWithPopup(pv).catch(function (e) {
@@ -42,18 +43,17 @@
               });
             } });
           };
-          if (window.SchoolLogin) showLogin(); else load(location.pathname.replace(/learn-hannah\/.*$/, 'learn-hannah/') + 'school/school-login.js?v=2').then(showLogin).catch(function () { gate('<p>請用 Google 帳號登入</p><button id="sa-in" ' + btn + '>用 Google 登入</button>'); document.getElementById('sa-in').onclick = function () { var pv = new firebase.auth.GoogleAuthProvider(); pv.setCustomParameters({ prompt: 'select_account' }); auth.signInWithPopup(pv); }; });
+          if (window.SchoolLogin) showLogin(); else load(location.pathname.replace(/learn-hannah\/.*$/, 'learn-hannah/') + 'school/school-login.js?v=3').then(showLogin).catch(function () { gate('<p>請用 Google 帳號登入</p><button id="sa-in" ' + btn + '>用 Google 登入</button>'); document.getElementById('sa-in').onclick = function () { var pv = new firebase.auth.GoogleAuthProvider(); pv.setCustomParameters({ prompt: 'select_account' }); auth.signInWithPopup(pv); }; });
           return;
         }
         var email = u.email.toLowerCase();
-        try { localStorage.setItem('linfamily_school_last', email); } catch (_) {}
         check(db, email).then(function (r) {
           if (!r) {
             root.classList.add('sa-lock');
-            gate('<p>' + email.replace(/</g, '&lt;') + ' 還沒有使用權限，請聯絡管理員開通。</p><button id="sa-out" ' + btn + '>換帳號</button>');
-            document.getElementById('sa-out').onclick = function () { auth.signOut(); };
+            denied = email; auth.signOut();   // 沒開通：馬上登出，回到登入頁顯示說明；下次一樣會出現帳號清單
             return;
           }
+          try { localStorage.setItem('linfamily_school_last', email); } catch (_) {}
           var g = document.getElementById('sa-gate'); if (g) g.remove();
           root.classList.remove('sa-lock');
           r.email = email; r.name = u.displayName || '';
