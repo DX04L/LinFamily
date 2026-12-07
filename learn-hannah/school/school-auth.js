@@ -31,7 +31,16 @@
         if (!u || !u.email) {
           root.classList.add('sa-lock');
           gate('<p>請用 Google 帳號登入</p><button id="sa-in" ' + btn + '>用 Google 登入</button>');
-          document.getElementById('sa-in').onclick = function () { auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { alert('登入沒有完成：' + (e && e.message || e)); }); };
+          var inBtn = document.getElementById('sa-in'), msg = document.createElement('p');
+          msg.style.cssText = 'color:var(--sub,#6B6B6B);font-size:15px;margin:14px 0 0;min-height:1.5em'; inBtn.parentNode.appendChild(msg);
+          inBtn.onclick = function () {
+            var pv = new firebase.auth.GoogleAuthProvider(); pv.setCustomParameters({ prompt: 'select_account' });   // 每次都讓人選帳號（會用不同帳號登入）
+            msg.textContent = '';
+            auth.signInWithPopup(pv).catch(function (e) {
+              var c = (e && e.code) || '';
+              msg.textContent = /popup-closed|cancelled-popup|user-cancelled/.test(c) ? '登入視窗已關閉或逾時，請再按一次「用 Google 登入」。' : /popup-blocked/.test(c) ? '瀏覽器擋住了登入視窗，請允許彈出視窗後再試。' : '登入沒有完成（' + (c || '未知原因') + '），請再按一次。';
+            });
+          };
           return;
         }
         var email = u.email.toLowerCase();
