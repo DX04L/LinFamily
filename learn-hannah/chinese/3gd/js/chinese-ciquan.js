@@ -56,6 +56,15 @@
     const h3 = [other ? `另一個有這個字的詞：「${other}」` : '', look.length ? `它不是「${look.join('」「')}」` : ''].filter(Boolean).join('；') || `${no}：先寫你覺得最像的，再對照答案。`;
     return [h1, h2, h3];
   }
+  // 作答記錄：每個詞的答對／看提示才對／答錯次數與錯誤率；錯得多的排上面。紅＝錯誤率 ≥40%，黃＝錯過或用過提示，綠＝都沒錯，灰＝還沒出過
+  function logRows(s, items) {
+    const rows = items.map(x => {
+      const t = (s && s.words && s.words[x.w]) || { seen: 0, wrong: 0, hints: 0 }, seen = t.seen || 0, wrong = t.wrong || 0, helped = Math.min(t.hc || 0, seen - wrong), right = Math.max(0, seen - wrong - helped);
+      const rate = seen ? wrong / seen : 0, level = !seen ? 'new' : (wrong > 0 && rate >= 0.4) ? 'red' : (wrong > 0 || (t.hints || 0) > 0) ? 'yellow' : 'green';
+      return { w: x.w, seen, right, helped, wrong, rate, hrate: seen ? (t.hints || 0) / seen : 0, level, chars: Object.entries(t.cf || {}).sort((a, b) => b[1] - a[1]) };
+    });
+    return rows.sort((a, b) => (b.seen > 0) - (a.seen > 0) || b.rate - a.rate || b.hrate - a.hrate || b.wrong - a.wrong || a.right - b.right);
+  }
   function hint3(w) { return `一共 ${w.length} 個字，第一個字是「${w[0]}」。`; }
   function hintsOf(it) { return [`意思：${it.mean}`, it.h2, hint3(it.w)]; }
   // 一輪的狀態：queue 是待答順序；錯的稍後再出（隔 3 題），全部 done 才結束
@@ -83,7 +92,7 @@
   function answer(s, ok, rnd = Math.random) {
     const w = s.cur, t = s.words[w], n = Object.keys(s.words).length, used = s.hint, clean = ok && used === 0;
     const prevBest = s.best, wasWeak = t.wrong > 0 || t.hints > 0;
-    t.seen++; t.hints += used; t.last = clean ? 'clean' : 'help';
+    t.seen++; t.hints += used; t.last = clean ? 'clean' : 'help'; if (ok && used) t.hc = (t.hc || 0) + 1;
     for (const h of s.hl || []) { if (h.k === 'w') t.hw = (t.hw || 0) + 1; else { const c = w[+h.k.slice(1)]; if (c) { t.cf = t.cf || {}; t.cf[c] = (t.cf[c] || 0) + 1; } } }
     if (!ok) { t.wrong++; t.fails++; t.clean = 0; } else { t.fails = 0; t.clean = clean ? t.clean + 1 : 0; }
     const minGap = n >= 3 ? 2 : 1, maxGap = Math.max(1, n - 1);
@@ -127,8 +136,13 @@
     const item = w => st.items.find(i => i.w === w);
     const blank = it => zy(it.sent).replace('[]', '<span class="ci-blank cq-blank">' + '＿'.repeat(Math.max(2, it.w.length)) + '</span>');
     const answerBig = it => { const zs = (it.zy || '').split(' ').filter(Boolean), cols = zs.length === it.w.length ? [...it.w].map((ch, i) => `<span class="cq-col"><b>${esc(ch)}</b><span class="zy">${zy(zs[i])}</span></span>`).join('') : `<span class="cq-col"><b>${esc(it.w)}</b>${zs.length ? '<span class="zy">' + zy(zs.join(' ')) + '</span>' : ''}</span>`; return `<div class="cq-ans" aria-label="正確答案">${cols}</div><p class="muted">拿紙上寫的字對照，每一個字都一樣才算寫對。</p>`; };
+    const logHTML = s => { const rows = logRows(s, st.items), weak = rows.filter(r => r.level === 'red' || r.level === 'yellow').map(r => r.w);
+      return `<details class="card cq-log" ${s.logOpen ? 'open' : ''}><summary>📒 作答記錄　<span class="muted">${weak.length ? '要加強 ' + weak.length + ' 個' : '目前沒有要加強的詞'}</span></summary>
+      ${weak.length ? `<p class="muted">最後要複習：${weak.map(esc).join('、')}</p>` : ''}
+      <div class="cq-logrows">${rows.map(r => `<div class="cq-logrow ${r.level}"><b class="cq-lw">${esc(r.w)}</b><span class="cq-ls">${r.seen ? `沒看提示答對 ${r.right}｜看提示才對 ${r.helped}｜答錯 ${r.wrong}｜錯誤率 ${Math.round(r.rate * 100)}%` : '還沒出過'}</span>${r.chars.length ? `<span class="cq-lc">✏️ 寫不出：${r.chars.map(([c, n]) => esc(c) + '×' + n).join('、')}</span>` : ''}<i class="cq-lbar"><u style="width:${Math.round(r.rate * 100)}%"></u></i></div>`).join('')}</div>
+      <p class="muted">紅＝錯誤率 40% 以上；黃＝錯過或用過提示；綠＝都沒錯。錯得多的排在上面。</p></details>`; };
     const fill = it => zy(it.sent).replace('[]', '<b class="cq-fill">' + esc(it.w) + '</b>');
-    const css = '.cq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cq-chip{min-width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--main);font-weight:700;font-size:14px}.cq-chip.on{background:var(--main);color:#fff}.cq-pick{display:flex;flex-direction:column;gap:6px;margin:8px 0}.cq-pick .muted{margin:0}.cq-ans{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0 4px;padding:14px 8px;border:2px dashed var(--main);border-radius:14px}.cq-col{display:inline-flex;flex-direction:column;align-items:center;min-width:54px}.cq-col b{font-size:56px;line-height:1.15;font-weight:700}.cq-col .zy{font-size:26px;line-height:1.2}.cq-chip.star{background:#FFE08A;border-color:#E3B100;color:#222}.cq-cele{animation:cqIn .35s ease-out;border-color:#E3B100}.cq-cele.big{background:#FFF4C9;font-weight:700}.cq-pop{font-size:26px;letter-spacing:6px;animation:cqPop 1.2s ease-out}@keyframes cqIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes cqPop{0%{transform:translateY(8px) scale(.6);opacity:0}40%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.cq-cele,.cq-pop{animation:none}}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}html.dark .cq-chip.on{color:#111}.cq-sent{font-size:26px;line-height:2.2;margin:6px 0}.cq-fill{color:var(--ok,#2e7d32);border-bottom:3px solid currentColor}.cq-bar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.cq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cq-row .btn{flex:1;min-width:140px}.cq-ta{width:100%;min-height:120px;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--main);box-sizing:border-box;background:transparent;color:inherit}.cq-hint{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,180,0,.18)}';
+    const css = '.cq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cq-chip{min-width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--main);font-weight:700;font-size:14px}.cq-chip.on{background:var(--main);color:#fff}.cq-log summary{cursor:pointer;font-weight:700}.cq-logrows{display:flex;flex-direction:column;gap:6px;margin:8px 0}.cq-logrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:8px 10px 10px;border-radius:10px;border-left:6px solid #bbb;background:rgba(127,127,127,.08);position:relative}.cq-logrow.red{border-left-color:#E5484D;background:rgba(229,72,77,.12)}.cq-logrow.yellow{border-left-color:#F5B800;background:rgba(245,184,0,.14)}.cq-logrow.green{border-left-color:#30A46C}.cq-lw{font-size:20px}.cq-ls,.cq-lc{font-size:13px}.cq-lbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent}.cq-lbar u{display:block;height:3px;background:#E5484D}.cq-pick{display:flex;flex-direction:column;gap:6px;margin:8px 0}.cq-pick .muted{margin:0}.cq-ans{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0 4px;padding:14px 8px;border:2px dashed var(--main);border-radius:14px}.cq-col{display:inline-flex;flex-direction:column;align-items:center;min-width:54px}.cq-col b{font-size:56px;line-height:1.15;font-weight:700}.cq-col .zy{font-size:26px;line-height:1.2}.cq-chip.star{background:#FFE08A;border-color:#E3B100;color:#222}.cq-cele{animation:cqIn .35s ease-out;border-color:#E3B100}.cq-cele.big{background:#FFF4C9;font-weight:700}.cq-pop{font-size:26px;letter-spacing:6px;animation:cqPop 1.2s ease-out}@keyframes cqIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes cqPop{0%{transform:translateY(8px) scale(.6);opacity:0}40%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.cq-cele,.cq-pop{animation:none}}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}html.dark .cq-chip.on{color:#111}.cq-sent{font-size:26px;line-height:2.2;margin:6px 0}.cq-fill{color:var(--ok,#2e7d32);border-bottom:3px solid currentColor}.cq-bar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.cq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cq-row .btn{flex:1;min-width:140px}.cq-ta{width:100%;min-height:120px;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--main);box-sizing:border-box;background:transparent;color:inherit}.cq-hint{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,180,0,.18)}';
     if (!document.getElementById('cqStyle')) { const s = document.createElement('style'); s.id = 'cqStyle'; s.textContent = css; document.head.appendChild(s); }
 
     async function generate(words) {
@@ -216,12 +230,14 @@
       ${s.shown ? `<p class="cq-hint zy">${zy('意思：' + it.mean)}</p>` : hl.map(h => `<p class="cq-hint zy">${zy(hText(h))}</p>`).join('') + chooser}
       ${!s.shown && shown >= 2 ? '<div class="cq-row"><button class="btn ghost" id="cqSay">🔊 聽這個詞怎麼唸</button></div>' : ''}
       <div class="cq-row">${s.shown ? '<button class="btn" id="cqOk">✔ 我寫對了</button><button class="btn ghost" id="cqNo">✘ 寫錯了</button>' : `<button class="btn ghost" id="cqHint" ${shown >= 4 ? 'disabled' : ''}>💡 ${s.pick ? '先不看' : '給我提示'}（${shown}/4）</button><button class="btn" id="cqShow">我寫好了，看答案</button>`}</div></div>
+      ${logHTML(s)}
       <div class="cq-row"><button class="btn ghost" id="cqExit">先離開（紀錄會保留）</button></div>`;
       const $ = q => app.querySelector(q);
       if (s.shown) { const next = ok => { const eb = st.bestEver; answer(s, ok); if (s.last.clean && s.streak >= 3 && s.streak > eb && eb > 0) s.last.best = true; st.bestEver = Math.max(st.bestEver, s.best); save(); practice(); }; $('#cqOk').onclick = () => next(true); $('#cqNo').onclick = () => next(false); }
       else { if ($('#cqSay')) $('#cqSay').onclick = () => { if (TTS && TTS.say) TTS.say(it.w, { rate: .8 }); else toast('這台裝置沒有語音。'); };
         $('#cqHint').onclick = () => { s.last = null; s.pick = !s.pick; save(); practice(); };
         app.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { const k = b.dataset.k; hl.push({ k, lvl: hl.filter(h => h.k === k).length }); s.hint = hl.length; s.pick = false; s.last = null; save(); practice(); }; }); $('#cqShow').onclick = () => { s.last = null; s.shown = true; save(); practice(); }; }
+      const lg = app.querySelector('.cq-log'); if (lg) lg.addEventListener('toggle', () => { s.logOpen = lg.open; });
       $('#cqExit').onclick = () => { save(); setup(); };
     }
 
@@ -235,5 +251,5 @@
       else if (w === 'local') sync.push(st);
     });
   }
-  return { charHints, cleanZy, parseWords, buildPrompt, validateItems, fromLesson, hintsOf, hint3, newSession, pick, answer, feedback, mount };
+  return { logRows, charHints, cleanZy, parseWords, buildPrompt, validateItems, fromLesson, hintsOf, hint3, newSession, pick, answer, feedback, mount };
 });

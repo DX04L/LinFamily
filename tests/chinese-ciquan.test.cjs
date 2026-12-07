@@ -65,6 +65,13 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
   const g=C.charHints({chars:[]},{w:'醫生'},0);assert.equal(g.length,3);for(const x of g)assert.ok(!x.includes('醫'));
   const q=C.newSession([{w:'理髮店'},{w:'商店'}],rnd0);const w=q.cur;q.hl=[{k:'c2',lvl:0},{k:'w',lvl:0}];q.hint=2;C.answer(q,true,rnd0);
   assert.equal(q.words[w].cf['店'],1);assert.equal(q.words[w].hw,1);assert.deepEqual(q.hl,[]);}
+ // 作答記錄：錯得多的排上面，紅／黃／綠／灰分級，沒出過的墊底
+ {const its=mk(5),q=C.newSession(its,rnd0);const name=['詞A','詞B','詞C','詞D','詞E'];
+  const set=(w,o)=>Object.assign(q.words[w],o);
+  set('詞A',{seen:4,wrong:3,hints:2,hc:0});set('詞B',{seen:4,wrong:1,hints:0,hc:0});set('詞C',{seen:5,wrong:0,hints:2,hc:2});set('詞D',{seen:3,wrong:0,hints:0,hc:0});
+  const r=C.logRows(q,its);assert.deepEqual(r.map(x=>x.w),['詞A','詞B','詞C','詞D','詞E']);
+  assert.deepEqual(r.map(x=>x.level),['red','yellow','yellow','green','new']);assert.equal(r[0].right,1);assert.equal(r[2].helped,2);assert.equal(Math.round(r[0].rate*100),75);
+  const s2=C.newSession(mk(2),rnd0);const w=s2.cur;s2.hint=1;s2.hl=[{k:'w',lvl:0}];C.answer(s2,true,rnd0);assert.equal(s2.words[w].hc,1,'看提示才對有記');}
  // 只有一個詞也不會當掉
  s=C.newSession(mk(1),rnd0);C.answer(s,true,rnd0);assert.equal(s.cur,'詞A');
  // 4. 伺服器出題檢查：洩漏答案、沒有 []、重複 [] 都剔除；解釋裡的詞被遮蔽
@@ -112,6 +119,9 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    // 提示最多 4 次：可選「想不到哪個詞」或「第 N 個字不會寫」，且都不出現完整答案
    await hint('w');await hint('c0');await hint('c0');await hint('c1');
    assert.equal(await page.locator('#cqHint').isDisabled(),true);assert.equal(await page.locator('.cq-hint').count(),4);
+   // 作答記錄：預設收合、可展開；有「要加強」的詞；行數＝詞數
+   assert.equal(await page.locator('.cq-log').count(),1);await page.locator('.cq-log summary').click();assert.equal(await page.locator('.cq-logrow').count(),3);assert.ok((await page.locator('.cq-log').innerText()).includes('錯誤率'));
+   assert.ok((await page.locator('.cq-logrow.yellow, .cq-logrow.red').count())>=1,'用過提示的詞標黃或紅');
    // 全部沒看提示答對：連勝＝詞數，並祝賀；之後仍繼續出題（沒有完成畫面）
    for(let i=0;i<3;i++){
     if(await page.locator('#cqShow').count()===0)break;
