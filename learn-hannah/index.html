@@ -4,13 +4,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4E8B7E">
 <title>快樂小學堂</title>
 <link rel="icon" type="image/svg+xml" href="school/icon.svg">
+<link rel="manifest" href="manifest.json">
+<script src="../shared/pwa/pwa-install.v1.js?v=1"></script>
 <link rel="apple-touch-icon" href="chinese/3gd/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('linfamily_theme');var d=localStorage.getItem('linfamily_learn_paper') === '0' && t === 'dark';var h=document.documentElement;h.classList.toggle('dark',d);if(!d&&localStorage.getItem('linfamily_learn_paper')!=='0')h.classList.add('paper')}catch(e){}</script>
-<link rel="stylesheet" href="school/school.css?v=5">
+<link rel="stylesheet" href="school/school.css?v=6">
 <script src="school/school-help.js?v=4"></script>
 <script src="school/school-shared.js?v=7" data-share="learn-hannah/"></script>
 </head><body>
-<header class="s-top"><span class="s-brand"><img src="school/icon.svg" alt="">快樂小學堂</span><span class="top-r"></span>
+<header class="s-top"><span class="s-brand"><img src="school/icon.svg" alt="">快樂小學堂</span><span class="top-r"><button type="button" id="installBtn" class="s-install" hidden><span aria-hidden="true">📲</span> 安裝</button></span>
 <button class="gear" id="gear" aria-label="設定" title="設定" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div class="menu" id="menu" hidden role="menu">
   <div class="who" id="who"></div>
@@ -49,7 +51,7 @@
     list.forEach(function(a){var e=document.createElement('a');e.className='app';e.href=a.href;e.innerHTML='<img src="'+a.img+'" alt=""><span>'+a.n+'</span>'+(a.ed?'<small>'+a.ed+'</small>':'');apps.appendChild(e)});
   }
   paint();
-  if(window.SchoolHelp){SchoolHelp.fab();var hi=document.getElementById('helpIt');if(hi)hi.onclick=function(){SchoolHelp.open()};if(window.SchoolAuth&&SchoolAuth.ready)SchoolAuth.ready.then(function(u){SchoolHelp.autoOpen(u&&u.email)})}
+  if(window.ClcPwaInstall)ClcPwaInstall.mount({button:'#installBtn',appName:'快樂小學堂',storageKey:'linfamily_learn_installed'});if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});if(window.SchoolHelp){SchoolHelp.fab();var hi=document.getElementById('helpIt');if(hi)hi.onclick=function(){SchoolHelp.open()};if(window.SchoolAuth&&SchoolAuth.ready)SchoolAuth.ready.then(function(u){SchoolHelp.autoOpen(u&&u.email)})}
   // 齒輪選單
   var gear=document.getElementById('gear'),menu=document.getElementById('menu');
   function open(v){menu.hidden=!v;gear.setAttribute('aria-expanded',v)}
