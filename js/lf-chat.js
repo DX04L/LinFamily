@@ -644,8 +644,7 @@
       try {
         await db.collection('lf_chat_messages').add(d); setTimeout(toBottom, 50);
         if (window.CLCPush) window.CLCPush.notify('chat_new', { name: prof(me.uid).name, text: d.text || (d.img ? '傳送了照片' : d.stk ? '傳送了貼圖' : '傳送了訊息') }) // 推播（shared/push/）
-          .then(r => { if (!isSuper() || !r) return; const w = r.why || {}; // 只給 Superuser 看的發送結果（除錯用）
-            toast(r.ok ? `推播：送出 ${r.sent}/${r.total}（訂閱 ${r.subs}，自己 ${w.self || 0}，舊金鑰 ${w.oldKey || 0}，不在名單 ${w.notInList || 0}，關閉 ${w.off || 0}${r.fails && r.fails.length ? '，錯誤 ' + r.fails[0] : ''}${r.skip ? '，' + r.skip : ''}）` : '推播失敗：' + (r.error || '')); });
+          .then(r => { if (r && !r.ok) console.warn('推播失敗', r.error); }).catch(e => console.warn('推播失敗', e));
         return true;
       }
       catch (e) { toast('傳送失敗：' + ((e && e.code) || e)); console.warn(e); return false; }
