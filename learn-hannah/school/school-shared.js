@@ -4,6 +4,8 @@
 (function () {
   var me = document.currentScript, ORIGIN = 'https://linfamily.pages.dev/';
   var root = document.documentElement;
+  // LINE／FB／IG 內建瀏覽器：自動改用手機預設瀏覽器開啟（共用 open-external.js，跳不出去會顯示提示條）
+  if (/\bLine\/|FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent)) { var oe = document.createElement('script'); oe.src = 'https://clc-dx04.pages.dev/open-external.js?v=1'; document.head.appendChild(oe); }
   // 先鎖住畫面，等 school-auth.js 確認有權限再放行（避免閃出內容）
   var st = document.createElement('style');
   st.textContent = 'html.sa-lock body>*:not(#sa-gate){display:none!important}#themeBtn,#mathTheme,#zyBtn{display:none!important}.g3-share{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--main,#4E8B7E);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.g3-share:hover{background:var(--main-soft,#DCEBE6)}.g3-share svg{width:22px;height:22px}';

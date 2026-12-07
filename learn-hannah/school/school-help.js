@@ -26,6 +26,7 @@
     '.sh-fab.zy{font-family:' + ZYF + ';font-size:20px;line-height:1.5}' +
     '.sh-fab:active{transform:translateY(4px);box-shadow:0 1px 0 #D9A21E,0 3px 8px rgba(0,0,0,.25)}' +
     '.sh-fab i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff;font:700 26px/1 ' + PLAIN + ';font-style:normal;color:#E4572E}' +
+    '@media(max-width:600px){.sh-fab{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:44px;padding:0 14px 0 6px;border-radius:22px;font-size:15px;gap:6px;box-shadow:0 3px 0 #D9A21E,0 5px 12px rgba(0,0,0,.25)}.sh-fab.zy{font-size:15px}.sh-fab i{width:32px;height:32px;font-size:20px}body.sh-has-fab{padding-bottom:72px}}' +
     'body.sh-has-fab{padding-bottom:96px}';
   function zyOn() { try { return localStorage.getItem('linfamily_learn_zy') !== 'off' && !document.documentElement.classList.contains('nozy'); } catch (e) { return true; } }
   function t(s) { return s.replace(/\{(\d)\}/g, function (m, n) { return String.fromCodePoint(0xE01E0 + Number(n)); }); }
