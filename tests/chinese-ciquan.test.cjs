@@ -57,6 +57,14 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
   const v2=C.validateItems(['甲乙'],'[{"w":"甲乙","sent":"我喜歡[]。","mean":"解釋","h2":"線索","zy":"<img>"}]');assert.equal(v2.items[0].zy,undefined);
   const bk=require('../learn-hannah/chinese/3gd/lessons/ciquan-bank.json').words;for(const w of Object.keys(bk))assert.equal((bk[w].zy||'').split(' ').length,w.length,w+' 注音字數');
   assert.equal(C.fromLesson({w:'醫生',zy:['ㄧ','ㄕㄥ'],sent:'[]',mean:'m'}).zy,'ㄧ ㄕㄥ');}
+ // 「字不會寫」提示：唸法／部首筆畫／其他詞，不直接寫出那個字；選哪個字、哪一類都記下來
+ {const L={chars:[{c:'店',zy:'ㄉㄧㄢˋ',rad:'广',total:8,words:['理髮店','商店'],look:['點','占','站']}],rads:{},strokes:{},ci:[]};
+  const it={w:'理髮店',zy:'ㄌㄧˇ ㄈㄚˇ ㄉㄧㄢˋ'};const h=C.charHints(L,it,2);
+  assert.ok(h[0].includes('ㄉㄧㄢˋ')&&h[0].includes('第 3 個字'));assert.ok(h[1].includes('广')&&h[1].includes('8 畫'));assert.ok(h[2].includes('商＿')&&h[2].includes('點'));
+  for(const x of h)assert.ok(!x.includes('店'),'不能直接寫出那個字：'+x);
+  const g=C.charHints({chars:[]},{w:'醫生'},0);assert.equal(g.length,3);for(const x of g)assert.ok(!x.includes('醫'));
+  const q=C.newSession([{w:'理髮店'},{w:'商店'}],rnd0);const w=q.cur;q.hl=[{k:'c2',lvl:0},{k:'w',lvl:0}];q.hint=2;C.answer(q,true,rnd0);
+  assert.equal(q.words[w].cf['店'],1);assert.equal(q.words[w].hw,1);assert.deepEqual(q.hl,[]);}
  // 只有一個詞也不會當掉
  s=C.newSession(mk(1),rnd0);C.answer(s,true,rnd0);assert.equal(s.cur,'詞A');
  // 4. 伺服器出題檢查：洩漏答案、沒有 []、重複 [] 都剔除；解釋裡的詞被遮蔽
@@ -97,12 +105,13 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    await page.locator('.cq-sent').waitFor();assert.equal(aiCalls,1,'只有課文外的詞才問 AI');
    assert.equal(await page.locator('.cq-chip').count(),3);
    // 語音按鈕：第 2 層提示才出現，不自動播放
-   assert.equal(await page.locator('#cqSay').count(),0);await page.locator('#cqHint').click();assert.equal(await page.locator('#cqSay').count(),0);await page.locator('#cqHint').click();assert.equal(await page.locator('#cqSay').count(),1);
+   const hint=async k=>{await page.locator('#cqHint').click();await page.locator('[data-k="'+k+'"]').click();};
+   assert.equal(await page.locator('#cqSay').count(),0);await hint('w');assert.equal(await page.locator('#cqSay').count(),0);await hint('w');assert.equal(await page.locator('#cqSay').count(),1);
    await page.locator('#cqShow').click();assert.ok(await page.locator('.cq-ans .cq-col b').count()>=1,'看答案時有放大的正確答案');assert.ok((await page.locator('.cq-col b').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)))>=40);await page.locator('#cqOk').click();
    assert.equal(await page.locator('.cq-chip.on').count(),0,'看提示答對：不是 ✓');assert.equal(await page.locator('.cq-chip.warn').count(),1);assert.ok((await page.locator('.cq-hint').first().innerText()).includes('連勝歸零'));
-   // 提示最多 3 層，且不出現完整答案
-   await page.locator('#cqHint').click();await page.locator('#cqHint').click();await page.locator('#cqHint').click();
-   assert.equal(await page.locator('#cqHint').isDisabled(),true);assert.equal(await page.locator('.cq-hint').count(),3);
+   // 提示最多 4 次：可選「想不到哪個詞」或「第 N 個字不會寫」，且都不出現完整答案
+   await hint('w');await hint('c0');await hint('c0');await hint('c1');
+   assert.equal(await page.locator('#cqHint').isDisabled(),true);assert.equal(await page.locator('.cq-hint').count(),4);
    // 全部沒看提示答對：連勝＝詞數，並祝賀；之後仍繼續出題（沒有完成畫面）
    for(let i=0;i<3;i++){
     if(await page.locator('#cqShow').count()===0)break;

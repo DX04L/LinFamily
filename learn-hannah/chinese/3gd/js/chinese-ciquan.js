@@ -42,6 +42,20 @@
     }
     return { items, problems, parseError: '' };
   }
+  // 「某個字不會寫」的三層提示：①唸法 ②部首與筆畫 ③別的詞／容易混淆的字。絕不直接寫出那個字。
+  function charHints(L, it, i) {
+    const w = it.w, ch = w[i], n = w.length, zs = (it.zy || '').split(' ').filter(Boolean), z = zs.length === n ? zs[i] : '';
+    const ent = ((L && L.chars) || []).find(c => c.c === ch), rad = (ent && ent.rad) || ((L && L.rads) || {})[ch], total = (ent && ent.total) || ((L && L.strokes) || {})[ch];
+    const no = n === 1 ? '這個字' : `第 ${i + 1} 個字`;
+    const h1 = z ? `${no}唸「${z}」。` : `${no}：這個詞一共 ${n} 個字，它在第 ${i + 1} 個。`;
+    const bits = [rad ? `部首是「${rad}」` : '', total ? `一共 ${total} 畫` : ''].filter(Boolean);
+    const h2 = bits.length ? `${no}${bits.join('，')}。` : `${no}：想想它左邊、右邊（或上面、下面）各是哪個部件，一塊一塊拼起來。`;
+    const other = ((ent && ent.words) || []).filter(x => x !== w && x.includes(ch)).map(x => x.split(ch).join('＿'))[0]
+      || ((L && L.ci) || []).map(c => plain(c.w)).filter(x => x !== w && x.includes(ch)).map(x => x.split(ch).join('＿'))[0] || '';
+    const look = ((ent && ent.look) || []).filter(x => x !== ch);
+    const h3 = [other ? `另一個有這個字的詞：「${other}」` : '', look.length ? `它不是「${look.join('」「')}」` : ''].filter(Boolean).join('；') || `${no}：先寫你覺得最像的，再對照答案。`;
+    return [h1, h2, h3];
+  }
   function hint3(w) { return `一共 ${w.length} 個字，第一個字是「${w[0]}」。`; }
   function hintsOf(it) { return [`意思：${it.mean}`, it.h2, hint3(it.w)]; }
   // 一輪的狀態：queue 是待答順序；錯的稍後再出（隔 3 題），全部 done 才結束
@@ -50,7 +64,7 @@
   //  排題：每個詞有「最早可再出現的回合」due。剛答完的詞往後排：
   //    沒看提示寫對 → 約隔一輪（詞數題）再出，越穩隔越久；看 1／2／3 個提示 → 隔 5／4／3 題；寫錯 → 隔 2 題，連錯 2 次以上 → 隔 1 題。
   //  到期的詞用「錯誤率＋提示用量」加權隨機抽：常錯、常要提示的更常出；沒出過的詞優先。不會連續出同一個詞。
-  const GAP_HINT = { 1: 5, 2: 4, 3: 3 };
+  const GAP_HINT = { 1: 5, 2: 4, 3: 3, 4: 3 };
   function pick(s, rnd = Math.random) {
     const names = Object.keys(s.words); if (!names.length) return '';
     const others = names.length > 1 ? names.filter(w => w !== s.prev) : names;
@@ -63,13 +77,14 @@
   }
   function newSession(items, rnd = Math.random) {
     const words = {}; items.forEach(i => { words[i.w] = { seen: 0, wrong: 0, hints: 0, fails: 0, clean: 0, due: 0, last: '' }; });
-    const s = { turn: 0, words, prev: '', cur: '', streak: 0, best: 0, tries: 0, hint: 0, shown: false, last: null };
+    const s = { turn: 0, words, prev: '', cur: '', streak: 0, best: 0, tries: 0, hint: 0, hl: [], pick: false, shown: false, last: null };
     s.cur = pick(s, rnd); return s;
   }
   function answer(s, ok, rnd = Math.random) {
     const w = s.cur, t = s.words[w], n = Object.keys(s.words).length, used = s.hint, clean = ok && used === 0;
     const prevBest = s.best, wasWeak = t.wrong > 0 || t.hints > 0;
     t.seen++; t.hints += used; t.last = clean ? 'clean' : 'help';
+    for (const h of s.hl || []) { if (h.k === 'w') t.hw = (t.hw || 0) + 1; else { const c = w[+h.k.slice(1)]; if (c) { t.cf = t.cf || {}; t.cf[c] = (t.cf[c] || 0) + 1; } } }
     if (!ok) { t.wrong++; t.fails++; t.clean = 0; } else { t.fails = 0; t.clean = clean ? t.clean + 1 : 0; }
     const minGap = n >= 3 ? 2 : 1, maxGap = Math.max(1, n - 1);
     let gap;
@@ -78,7 +93,7 @@
     else gap = n + Math.min(t.clean - 1, 3);
     if (!clean) gap = Math.min(gap, maxGap);
     gap = Math.max(clean ? minGap : 1, gap);
-    t.due = s.turn + 1 + gap; s.turn++; s.tries++; s.prev = w; s.hint = 0; s.shown = false;
+    t.due = s.turn + 1 + gap; s.turn++; s.tries++; s.prev = w; s.hint = 0; s.hl = []; s.pick = false; s.shown = false;
     if (clean) { s.streak++; s.best = Math.max(s.best, s.streak); } else s.streak = 0;
     s.last = { ok, clean, used, gap, streak: s.streak, win: clean && s.streak % n === 0, w, turn: s.turn,
       mile: clean && s.streak % 5 === 0 && s.streak % n !== 0, best: clean && s.streak >= 3 && s.streak > prevBest && prevBest > 0,
@@ -113,7 +128,7 @@
     const blank = it => zy(it.sent).replace('[]', '<span class="ci-blank cq-blank">' + '＿'.repeat(Math.max(2, it.w.length)) + '</span>');
     const answerBig = it => { const zs = (it.zy || '').split(' ').filter(Boolean), cols = zs.length === it.w.length ? [...it.w].map((ch, i) => `<span class="cq-col"><b>${esc(ch)}</b><span class="zy">${zy(zs[i])}</span></span>`).join('') : `<span class="cq-col"><b>${esc(it.w)}</b>${zs.length ? '<span class="zy">' + zy(zs.join(' ')) + '</span>' : ''}</span>`; return `<div class="cq-ans" aria-label="正確答案">${cols}</div><p class="muted">拿紙上寫的字對照，每一個字都一樣才算寫對。</p>`; };
     const fill = it => zy(it.sent).replace('[]', '<b class="cq-fill">' + esc(it.w) + '</b>');
-    const css = '.cq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cq-chip{min-width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--main);font-weight:700;font-size:14px}.cq-chip.on{background:var(--main);color:#fff}.cq-ans{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0 4px;padding:14px 8px;border:2px dashed var(--main);border-radius:14px}.cq-col{display:inline-flex;flex-direction:column;align-items:center;min-width:54px}.cq-col b{font-size:56px;line-height:1.15;font-weight:700}.cq-col .zy{font-size:26px;line-height:1.2}.cq-chip.star{background:#FFE08A;border-color:#E3B100;color:#222}.cq-cele{animation:cqIn .35s ease-out;border-color:#E3B100}.cq-cele.big{background:#FFF4C9;font-weight:700}.cq-pop{font-size:26px;letter-spacing:6px;animation:cqPop 1.2s ease-out}@keyframes cqIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes cqPop{0%{transform:translateY(8px) scale(.6);opacity:0}40%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.cq-cele,.cq-pop{animation:none}}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}html.dark .cq-chip.on{color:#111}.cq-sent{font-size:26px;line-height:2.2;margin:6px 0}.cq-fill{color:var(--ok,#2e7d32);border-bottom:3px solid currentColor}.cq-bar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.cq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cq-row .btn{flex:1;min-width:140px}.cq-ta{width:100%;min-height:120px;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--main);box-sizing:border-box;background:transparent;color:inherit}.cq-hint{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,180,0,.18)}';
+    const css = '.cq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cq-chip{min-width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--main);font-weight:700;font-size:14px}.cq-chip.on{background:var(--main);color:#fff}.cq-pick{display:flex;flex-direction:column;gap:6px;margin:8px 0}.cq-pick .muted{margin:0}.cq-ans{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0 4px;padding:14px 8px;border:2px dashed var(--main);border-radius:14px}.cq-col{display:inline-flex;flex-direction:column;align-items:center;min-width:54px}.cq-col b{font-size:56px;line-height:1.15;font-weight:700}.cq-col .zy{font-size:26px;line-height:1.2}.cq-chip.star{background:#FFE08A;border-color:#E3B100;color:#222}.cq-cele{animation:cqIn .35s ease-out;border-color:#E3B100}.cq-cele.big{background:#FFF4C9;font-weight:700}.cq-pop{font-size:26px;letter-spacing:6px;animation:cqPop 1.2s ease-out}@keyframes cqIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes cqPop{0%{transform:translateY(8px) scale(.6);opacity:0}40%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.cq-cele,.cq-pop{animation:none}}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}html.dark .cq-chip.on{color:#111}.cq-sent{font-size:26px;line-height:2.2;margin:6px 0}.cq-fill{color:var(--ok,#2e7d32);border-bottom:3px solid currentColor}.cq-bar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.cq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cq-row .btn{flex:1;min-width:140px}.cq-ta{width:100%;min-height:120px;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--main);box-sizing:border-box;background:transparent;color:inherit}.cq-hint{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,180,0,.18)}';
     if (!document.getElementById('cqStyle')) { const s = document.createElement('style'); s.id = 'cqStyle'; s.textContent = css; document.head.appendChild(s); }
 
     async function generate(words) {
@@ -190,20 +205,23 @@
       const s = st.session; if (!s) return setup();
       setHead('圈詞練習');
       const it = item(s.cur); if (!it) { st.session = null; save(); return setup(); }
-      const hs = hintsOf(it), shown = s.hint, n = st.items.length;
+      const hs = hintsOf(it), hl = s.hl || (s.hl = []), shown = hl.length, n = st.items.length;
+      const hText = h => h.k === 'w' ? hs[h.lvl] : charHints(L, it, +h.k.slice(1))[h.lvl], NUM = ['一', '二', '三', '四', '五', '六', '七', '八'];
+      const chooser = s.pick ? `<div class="cq-pick"><p class="muted">卡在哪裡？</p><button class="btn ghost" data-k="w" ${hl.filter(h => h.k === 'w').length >= 3 ? 'disabled' : ''}>🤔 想不到是哪個詞</button>${[...it.w].map((c, i) => `<button class="btn ghost" data-k="c${i}" ${hl.filter(h => h.k === 'c' + i).length >= 3 ? 'disabled' : ''}>✏️ ${it.w.length === 1 ? '這個字' : '第' + (NUM[i] || i + 1) + '個字'}不會寫</button>`).join('')}</div>` : '';
       app.innerHTML = `<div class="card"><div class="cq-bar"><span class="cq-streak">🔥 連勝 ${s.streak} / 目標 ${n}</span><span>⭐ 穩固 ${st.items.filter(x => s.words[x.w].clean >= 3).length}/${n}</span><span>本次最高 ${s.best}</span><span>歷史最高 ${st.bestEver}</span></div>
       <div class="cq-chips" aria-label="每個詞上一次的狀況：✓沒看提示答對，！需要提示或寫錯，數字還沒出過">${st.items.map((x, i) => { const l = s.words[x.w].last; const star = s.words[x.w].clean >= 3; return `<span class="cq-chip ${star ? 'star' : l === 'clean' ? 'on' : l === 'help' ? 'warn' : ''}">${star ? '⭐' : l === 'clean' ? '✓' : l === 'help' ? '！' : i + 1}</span>`; }).join('')}</div></div>
       ${s.last && !s.shown ? `<div class="cq-hint${s.last.ok && !s.last.used ? ' cq-cele' + (s.last.win || s.last.best || s.last.mile ? ' big' : '') : ''}" role="status">${esc(feedback(s.last))}${s.last.win || s.last.best || s.last.mile ? '<div class="cq-pop" aria-hidden="true">🎉✨🎊⭐🎈</div>' : ''}</div>` : ''}
       <div class="card"><p class="muted">請把答案寫在紙上，不用打字。</p><p class="cq-sent zy">${s.shown ? fill(it) : blank(it)}</p>
       ${s.shown ? answerBig(it) : ''}
-      ${s.shown ? `<p class="cq-hint zy">${zy('意思：' + it.mean)}</p>` : hs.slice(0, shown).map(h => `<p class="cq-hint zy">${zy(h)}</p>`).join('')}
+      ${s.shown ? `<p class="cq-hint zy">${zy('意思：' + it.mean)}</p>` : hl.map(h => `<p class="cq-hint zy">${zy(hText(h))}</p>`).join('') + chooser}
       ${!s.shown && shown >= 2 ? '<div class="cq-row"><button class="btn ghost" id="cqSay">🔊 聽這個詞怎麼唸</button></div>' : ''}
-      <div class="cq-row">${s.shown ? '<button class="btn" id="cqOk">✔ 我寫對了</button><button class="btn ghost" id="cqNo">✘ 寫錯了</button>' : `<button class="btn ghost" id="cqHint" ${shown >= 3 ? 'disabled' : ''}>💡 給我提示（${shown}/3）</button><button class="btn" id="cqShow">我寫好了，看答案</button>`}</div></div>
+      <div class="cq-row">${s.shown ? '<button class="btn" id="cqOk">✔ 我寫對了</button><button class="btn ghost" id="cqNo">✘ 寫錯了</button>' : `<button class="btn ghost" id="cqHint" ${shown >= 4 ? 'disabled' : ''}>💡 ${s.pick ? '先不看' : '給我提示'}（${shown}/4）</button><button class="btn" id="cqShow">我寫好了，看答案</button>`}</div></div>
       <div class="cq-row"><button class="btn ghost" id="cqExit">先離開（紀錄會保留）</button></div>`;
       const $ = q => app.querySelector(q);
       if (s.shown) { const next = ok => { const eb = st.bestEver; answer(s, ok); if (s.last.clean && s.streak >= 3 && s.streak > eb && eb > 0) s.last.best = true; st.bestEver = Math.max(st.bestEver, s.best); save(); practice(); }; $('#cqOk').onclick = () => next(true); $('#cqNo').onclick = () => next(false); }
       else { if ($('#cqSay')) $('#cqSay').onclick = () => { if (TTS && TTS.say) TTS.say(it.w, { rate: .8 }); else toast('這台裝置沒有語音。'); };
-        $('#cqHint').onclick = () => { s.last = null; s.hint = Math.min(3, s.hint + 1); save(); practice(); }; $('#cqShow').onclick = () => { s.last = null; s.shown = true; save(); practice(); }; }
+        $('#cqHint').onclick = () => { s.last = null; s.pick = !s.pick; save(); practice(); };
+        app.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { const k = b.dataset.k; hl.push({ k, lvl: hl.filter(h => h.k === k).length }); s.hint = hl.length; s.pick = false; s.last = null; save(); practice(); }; }); $('#cqShow').onclick = () => { s.last = null; s.shown = true; save(); practice(); }; }
       $('#cqExit').onclick = () => { save(); setup(); };
     }
 
@@ -217,5 +235,5 @@
       else if (w === 'local') sync.push(st);
     });
   }
-  return { cleanZy, parseWords, buildPrompt, validateItems, fromLesson, hintsOf, hint3, newSession, pick, answer, feedback, mount };
+  return { charHints, cleanZy, parseWords, buildPrompt, validateItems, fromLesson, hintsOf, hint3, newSession, pick, answer, feedback, mount };
 });
