@@ -179,13 +179,20 @@
       }catch{if(target&&app.contains(target))target.textContent='AI 暫時無法連線，仍可正常練習。先看題目提示，再試一次。';}
     }
     function home(){
-      setHead(`第${L.no}課`);
+      setHead(`三年級國語｜第${L.no}課`);
       const earned=[1,2,3].filter(n=>state.stages[n].earned).length;
-      app.innerHTML=`<div class="hero"><p>第${L.no}課</p><h2 class="zy">${zy(L.title)}</h2><p>${esc(L.author)}</p><div style="font-size:32px;letter-spacing:.25em" aria-label="${earned} 顆星">${stars()}</div><p>${earned===3?'知識闖關完成！仍可練習書寫與語文表達。':'知識闖關・三個難度自由選擇'}</p></div>
-      <div class="units"><a class="unit" href="${href('read')}"><span class="ic">📖</span><span><b>${L.readingMode?'課文導讀':'課文朗讀'}</b><small>${readDone?'已讀完，可重讀':L.readingMode?'摘要朗讀，可搭配課本':'先讀課文，可自由跳過'}</small></span></a>
-      ${[1,2,3].map(n=>{let s=state.stages[n];return `<a class="unit ${s.earned?'done':''}" href="${href('challenge/'+n)}"><span class="ic">${s.earned?'⭐':['','🌱','🚀','🏆'][n]}</span><span><b>${LEVEL[n]}闖關</b><small>${s.n}/50・${'❤️'.repeat(s.hearts)}${'♡'.repeat(3-s.hearts)}</small></span></a>`;}).join('')}
-      <a class="unit" href="${href('handwriting')}"><span class="ic">✍️</span><span><b>生字書寫</b><small>描字、默寫、自我對照；不扣愛心</small></span></a>
-      <a class="unit" href="${href('expression')}"><span class="ic">💬</span><span><b>語文表達</b><small>造句、課文大意、延伸討論；AI 引導不計分</small></span></a></div>
+      const hh=h=>'💖'.repeat(h)+'🤍'.repeat(3-h);   // 版型與數學單元首頁一致（math/js/unit-runtime.js homeView）
+      app.innerHTML=`<div class="hero"><p>國小國語 3 上</p><h2 class="zy">${zy(L.title)}</h2><p>${esc(L.author)}・三大星星・三個階段各 50 題・共 150 題</p></div>
+      <div class="card"><b style="color:var(--main)">📖 先學習・${L.readingMode?'課文導讀':'課文朗讀'}</b><p style="margin:8px 0 12px">${readDone?'已讀完，可重讀。':L.readingMode?'摘要朗讀，可搭配課本。':'先讀課文，可自由跳過。'}</p><a class="btn" href="${href('read')}" style="width:100%">閱讀課文</a><p class="muted" style="margin:10px 0 0;font-size:15px">已經熟悉了？也可以直接選下方關卡。</p></div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:40px;letter-spacing:8px;color:#e4a522" aria-label="已獲得 ${earned} 顆大星星">${stars()}</div>
+        <h3 style="margin:4px 0">${earned===3?'🏆 課文全部完成！':'已獲得 '+earned+' / 3 顆大星星'}</h3>
+        <p class="muted" style="margin:4px 0">三關自由選擇，不限順序；各關進度獨立保存。</p>
+      </div>
+      <div class="units" style="grid-template-columns:1fr">
+      ${[1,2,3].map(n=>{let s=state.stages[n];return `<a class="unit ${s.earned?'done':''}" href="${href('challenge/'+n)}" aria-label="${LEVEL[n]}，${s.earned?'已完成':s.n+' / 50 題'}"><span class="ic" style="font-size:28px">${s.earned?'⭐':'☆'}</span><span class="ut"><b>${LEVEL[n]}</b><small>${s.earned?'已過關・大星星已保留':['','認讀字詞與課文內容','詞語運用與理解','句子、表達與推理'][n]+'・'+hh(s.hearts)}</small></span><span class="muted">${s.earned?'50/50':s.n+'/50'}</span></a>`;}).join('')}
+      <a class="unit" href="${href('handwriting')}"><span class="ic">✍️</span><span class="ut"><b>生字書寫</b><small>描字、默寫、自我對照；不扣愛心</small></span></a>
+      <a class="unit" href="${href('expression')}"><span class="ic">💬</span><span class="ut"><b>語文表達</b><small>造句、課文大意、延伸討論；AI 引導不計分</small></span></a></div>
       ${oldProgress?'<p class="muted">舊版紀錄保留；新版 50 題星星制另起進度。</p>':''}
       <div class="card"><b>我的學習方向</b>${skillSummary(all,state).map(x=>`<p style="margin:6px 0">${labels[x.skill]}：${x.n?`${x.n-x.wrong}/${x.n} 次答對`:'尚未練習'}</p>`).join('')}${coachBlock()}<button class="btn ghost" id="coachAsk">請 Pinky 幫我分析</button></div>`;
       $('#coachAsk').onclick=()=>ai('coach',{},$('#eduCoach'),true);
