@@ -3,7 +3,7 @@
 入口：https://linfamily.pages.dev/learn-hannah/chinese/3gd/ ｜ 第八課 #/l08、第九課 #/l09、第十一課 #/l11、第十二課 #/l12
 
 ## 2026-12-07｜圈詞練習（bonus 單元）
-每課首頁「⭕ 圈詞練習」：輸入圈詞→出題（課文詞用課文資料；`lessons/ciquan-bank.json` 為 Claude 代出的題庫；其他詞走 `/api/learn-ciquan`，或家長用自己的 AI 貼回）→紙上寫→自己對照。一次就寫對且沒看提示才得 1 分，不影響星星愛心。AI 呼叫走共用 `functions/_lib/ai-gateway.js`。測試：`tests/chinese-ciquan.test.cjs`、`tests/ai-endpoints.test.mjs`。
+每課首頁「⭕ 圈詞練習」：輸入圈詞→出題（課文詞用課文資料；`lessons/ciquan-bank.json` 為 Claude 代出的題庫；其他詞走 `/api/learn-ciquan`，或家長用自己的 AI 貼回）→紙上寫→自己對照。沒有「完成」：持續出題（間隔重複），連勝（沒看提示一次寫對）是紀錄，目標＝詞數，有獎勵互動；不影響星星愛心。紀錄跟著帳號：雲端文件 `school_ciquan/{email}`（`js/chinese-ciquan-sync.js`，最後寫入勝出；規則在 `firestore.rules`，**需在 Firebase 主控台發佈**），內含每個詞的答錯／提示次數，供模擬考挑錯題。AI 呼叫走共用 `functions/_lib/ai-gateway.js`。測試：`tests/chinese-ciquan.test.cjs`、`tests/ai-endpoints.test.mjs`。
 
 ## 20261205f｜獨立既有考古題庫與 v1.4 命題家族整合
 先讀 [共用 README](../../README.md) 與 [Core AI Education Engine 最新正本第9、10節](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)。四課各自的 [獨立來源題庫](question-bank/README.md) 實際接入出題：101筆來源考點／等價代表題、148筆具 parentId 的衍生題，並保留上一版20個命題家族、40道代表與衍生題、原1088個補充題。合計1377個可評分模板（310、356、354、357）。
