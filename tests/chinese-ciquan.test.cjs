@@ -7,14 +7,14 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
  // 2. 提示：三層，第三層不含完整詞語
  const it=C.fromLesson({w:'理髮店',zy:['ㄌㄧˇ','ㄈㄚˇ','ㄉㄧㄢˋ'],mean:'剪頭髮的地方',sent:'旁邊有一家[]。'});
  const h=C.hintsOf(it);assert.equal(h.length,3);assert.ok(h[1].startsWith('注音：'));assert.ok(!h[2].includes('理髮店'));assert.ok(h[2].includes('3 個字'));
- // 3. 出題流程：只有「一次答對、沒看提示」才計分；看提示或寫錯過再答對只打勾；錯的隔 3 題再出
+ // 3. 規則：沒看提示寫對才打勾；看提示（含聽語音）寫對也要再出；寫錯再出；一次就寫對才 +1 分
  const items=['a1','a2','a3','a4','a5'].map(w=>({w}));const s=C.newSession(items,()=>0);
- C.answer(s,true);assert.equal(s.score,1);assert.equal(C.feedback(s.last),'答對囉！+1 分 🎉');
- s.hint=2;C.answer(s,true);assert.equal(s.score,1,'看提示答對不計分');assert.equal(s.streak,0);assert.equal(s.done.length,2);assert.ok(C.feedback(s.last).includes('不要看提示'));
- const bad=s.queue[0];C.answer(s,false);assert.equal(s.streak,0);assert.equal(s.queue.length,3);assert.equal(s.queue[s.queue.length-1],bad,'剩不到 3 題時，錯的放最後');assert.ok(C.feedback(s.last).includes('再出'));
- let guard=0;while(s.queue[0]!==bad&&guard++<9)C.answer(s,true);assert.equal(s.queue[0],bad);
- C.answer(s,true);assert.equal(s.last.scored,false,'寫錯過的題之後答對也不計分');assert.ok(C.feedback(s.last).includes('寫錯過'));
- guard=0;while(!C.finished(s)&&guard++<50)C.answer(s,true);assert.ok(C.finished(s));assert.equal(s.done.length,5);assert.ok(s.score<5);
+ const w1=s.queue[0];C.answer(s,true);assert.deepEqual([s.score,s.done.length],[1,1]);assert.ok(C.feedback(s.last).includes('+1 分'));
+ const w2=s.queue[0];s.hint=2;C.answer(s,true);assert.deepEqual([s.score,s.done.length,s.streak],[1,1,0],'看提示答對：不打勾、不計分');assert.ok(C.feedback(s.last).includes('還不能打勾'));assert.ok(s.queue.includes(w2),'看過提示的詞會再出');
+ const w3=s.queue[0];C.answer(s,false);assert.ok(s.queue.includes(w3));assert.equal(s.done.length,1);assert.ok(C.feedback(s.last).includes('再出'));
+ let guard=0;while(s.queue[0]!==w2&&guard++<9)C.answer(s,true);assert.equal(s.queue[0],w2);
+ C.answer(s,true);assert.ok(s.done.includes(w2),'沒看提示就寫對，打勾');assert.equal(s.last.scored,false,'但之前看過提示，不加分');
+ guard=0;while(!C.finished(s)&&guard++<50)C.answer(s,true);assert.ok(C.finished(s));assert.equal(s.done.length,5);assert.ok(s.score<5);assert.ok(w1);
  // 4. 伺服器出題檢查：洩漏答案、沒有 []、重複 [] 都剔除；解釋裡的詞被遮蔽
  const {cleanItems}=await import('../functions/api/learn-ciquan.js');
  const r=cleanItems(['圍巾','眼鏡','近視眼','失誤'],[
@@ -52,9 +52,12 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    await page.locator('#cqText').fill('理髮店、圍巾、測試詞');await page.locator('#cqGo').click();
    await page.locator('.cq-sent').waitFor();assert.equal(aiCalls,1,'只有課文外的詞才問 AI');
    assert.equal(await page.locator('.cq-chip').count(),3);
+   // 語音按鈕：第 2 層提示才出現，不自動播放
+   assert.equal(await page.locator('#cqSay').count(),0);await page.locator('#cqHint').click();assert.equal(await page.locator('#cqSay').count(),0);await page.locator('#cqHint').click();assert.equal(await page.locator('#cqSay').count(),1);
+   await page.locator('#cqShow').click();await page.locator('#cqOk').click();
+   assert.equal(await page.locator('.cq-chip.on').count(),0,'看提示答對不打勾');assert.ok((await page.locator('.cq-hint').first().innerText()).includes('還不能打勾'));
    // 提示最多 3 層，且不出現完整答案；全部答對才結束
    for(let i=0;i<3;i++){
-    const t=await page.locator('.cq-sent').innerText();
     await page.locator('#cqHint').click();await page.locator('#cqHint').click();await page.locator('#cqHint').click();
     assert.equal(await page.locator('#cqHint').isDisabled(),true);
     assert.equal(await page.locator('.cq-hint').count(),3);
@@ -66,7 +69,7 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    while(await page.locator('#cqShow').count()){await page.locator('#cqShow').click();await page.locator('#cqOk').click();}
    await page.getByText('全部打勾了！').waitFor();
    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('linfamily_learn_3gd_ciquan_v1_l08')));
-   assert.equal(saved.session.done.length,3);assert.equal(saved.session.score,0,'三題都看過提示或寫錯過，都不計分');
+   assert.equal(saved.session.done.length,3);assert.equal(saved.session.score,0,'每題都看過提示或寫錯過，都不加分');
    // 不影響原本星愛心進度
    assert.equal(await page.evaluate(()=>localStorage.getItem('linfamily_learn_3gd_adaptive_v1_l08')),null);
    // 重新整理後仍在（本機保存），可再練一次

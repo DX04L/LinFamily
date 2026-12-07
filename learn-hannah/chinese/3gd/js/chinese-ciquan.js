@@ -1,6 +1,6 @@
 /* 圈詞練習（獨立於星星／愛心之外的 bonus）。
  * 流程：輸入圈詞 → 出題（課文內建的詞用課文資料；其他詞請 AI 一次出好）→ 孩子把答案寫在紙上 →
- * 按「看答案」自己對照 → 對了打勾、錯了稍後再出 → 全部打勾為止。一次就寫對且沒看提示才得 1 分並累計連續；看提示或寫錯過再答對只打勾不計分。不影響星星愛心。
+ * 按「看答案」自己對照 → 對了打勾、錯了稍後再出 → 全部打勾為止。沒看提示寫對才打勾（打勾的詞不再出）；看提示或寫錯的詞會再出；一次就寫對且沒看提示另得 1 分。不影響星星愛心。
  * 提示三層：①詞義 ②線索（課文詞＝注音；AI 詞＝AI 線索）③字數與第一個字（仍不給完整答案）。 */
 (function (factory) { const api = factory(); if (typeof module === 'object' && module.exports) module.exports = api; else window.LearnCiquan = api; })(function () {
   'use strict';
@@ -43,27 +43,33 @@
   function hint3(w) { return `一共 ${w.length} 個字，第一個字是「${w[0]}」。`; }
   function hintsOf(it) { return [`意思：${it.mean}`, it.h2, hint3(it.w)]; }
   // 一輪的狀態：queue 是待答順序；錯的稍後再出（隔 3 題），全部 done 才結束
-  // 計分規則：只有「一次就答對、沒看提示」才得 1 分並累計連續；看了提示或之前寫錯過，答對只打勾、不計分
-  function newSession(items, rnd = Math.random) { return { queue: mix(items.map(i => i.w), rnd), done: [], missed: [], score: 0, streak: 0, best: 0, tries: 0, hint: 0, shown: false, last: null }; }
+  // 規則：
+  //  ✓ 打勾（這個詞不再出）＝這次沒看提示就寫對。看了提示（含聽語音）即使寫對也不打勾，等一下會再出；寫錯也會再出。
+  //  +1 分＝一次就寫對、沒看提示（沒寫錯過）。分數只用來看「連續得分」，打勾才決定何時結束。
+  function newSession(items, rnd = Math.random) { return { queue: mix(items.map(i => i.w), rnd), done: [], missed: [], helped: [], score: 0, streak: 0, best: 0, tries: 0, hint: 0, shown: false, last: null }; }
   function answer(s, ok) {
-    const w = s.queue.shift(), usedHint = s.hint > 0, wasMissed = s.missed.includes(w);
+    const w = s.queue.shift(), usedHint = s.hint > 0, wasMissed = s.missed.includes(w), ticked = ok && !usedHint, scored = ticked && !wasMissed && !s.helped.includes(w);
     s.tries++; s.hint = 0; s.shown = false;
-    const scored = ok && !usedHint && !wasMissed;
-    if (ok) { s.done.push(w); if (scored) { s.score++; s.streak++; s.best = Math.max(s.best, s.streak); } else s.streak = 0; }
-    else { if (!wasMissed) s.missed.push(w); s.queue.splice(Math.min(s.queue.length, 3), 0, w); s.streak = 0; }
-    s.last = { ok, scored, usedHint, wasMissed };
+    if (ticked) { s.done.push(w); if (scored) { s.score++; s.streak++; s.best = Math.max(s.best, s.streak); } else s.streak = 0; }
+    else {
+      if (!ok && !wasMissed) s.missed.push(w);
+      if (ok && usedHint && !s.helped.includes(w)) s.helped.push(w);
+      s.queue.splice(Math.min(s.queue.length, 3), 0, w); s.streak = 0;
+    }
+    s.last = { ok, ticked, scored, usedHint, wasMissed };
     return s;
   }
   function feedback(r) {
     if (!r) return '';
     if (!r.ok) return '這題先放一邊，等一下會再出一次。';
-    if (r.scored) return '答對囉！+1 分 🎉';
-    return r.usedHint ? '答對囉！這題有看提示，不計分，下次試試不要看提示喔。' : '答對囉！這題之前寫錯過，不計分，下次一次就寫對吧。';
+    if (r.usedHint) return '答對囉！這題有看提示，所以還不能打勾，等一下會再出現，下次試試不要看提示喔。';
+    if (r.scored) return '答對囉！+1 分，打勾 🎉';
+    return '答對囉！打勾了（這題之前寫錯或看過提示，不加分）。';
   }
   const finished = s => s.queue.length === 0;
 
   function mount(ctx) {
-    const { L, app, head, zy, esc, toast } = ctx, key = 'linfamily_learn_3gd_ciquan_v1_' + L.id;
+    const { L, app, head, zy, esc, toast, TTS } = ctx, key = 'linfamily_learn_3gd_ciquan_v1_' + L.id;
     let st = { text: '', items: [], session: null, bestEver: 0, ai: { date: '', n: 0 } };
     try { const r = JSON.parse(localStorage.getItem(key)); if (r && Array.isArray(r.items)) st = { ...st, ...r }; } catch (e) {}
     const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { toast('本機儲存失敗，請先不要關閉頁面。'); } };
@@ -151,16 +157,18 @@
       setHead('圈詞練習');
       const it = item(s.queue[0]); if (!it) { s.queue.shift(); save(); return practice(); }
       const hs = hintsOf(it), shown = s.hint;
-      app.innerHTML = `<div class="card"><div class="cq-bar"><span>已打勾 ${s.done.length} / ${st.items.length}</span><span>得分 ${s.score}</span><span>連續得分 ${s.streak}</span><span>最高 ${s.best}</span></div>
+      app.innerHTML = `<div class="card"><div class="cq-bar"><span>已打勾 ${s.done.length} / ${st.items.length}</span><span>連續得分 ${s.streak}</span><span>最高 ${s.best}</span></div>
       <div class="cq-chips" aria-label="進度">${st.items.map((x, i) => `<span class="cq-chip ${s.done.includes(x.w) ? 'on' : ''}">${s.done.includes(x.w) ? '✓' : i + 1}</span>`).join('')}</div></div>
       ${s.last && !s.shown ? `<div class="cq-hint" role="status">${esc(feedback(s.last))}</div>` : ''}
       <div class="card"><p class="muted">請把答案寫在紙上，不用打字。</p><p class="cq-sent zy">${s.shown ? fill(it) : blank(it)}</p>
       ${s.shown ? `<p class="cq-hint zy">${zy('意思：' + it.mean)}</p>` : hs.slice(0, shown).map(h => `<p class="cq-hint zy">${zy(h)}</p>`).join('')}
+      ${!s.shown && shown >= 2 ? '<div class="cq-row"><button class="btn ghost" id="cqSay">🔊 聽這個詞怎麼唸</button></div>' : ''}
       <div class="cq-row">${s.shown ? '<button class="btn" id="cqOk">✔ 我寫對了</button><button class="btn ghost" id="cqNo">✘ 寫錯了，等一下再出</button>' : `<button class="btn ghost" id="cqHint" ${shown >= 3 ? 'disabled' : ''}>💡 給我提示（${shown}/3）</button><button class="btn" id="cqShow">我寫好了，看答案</button>`}</div></div>
       <div class="cq-row"><button class="btn ghost" id="cqExit">先離開（進度會保留）</button></div>`;
       const $ = q => app.querySelector(q);
       if (s.shown) { $('#cqOk').onclick = () => { answer(s, true); st.bestEver = Math.max(st.bestEver, s.best); save(); practice(); }; $('#cqNo').onclick = () => { answer(s, false); save(); practice(); }; }
-      else { $('#cqHint').onclick = () => { s.last = null; s.hint = Math.min(3, s.hint + 1); save(); practice(); }; $('#cqShow').onclick = () => { s.last = null; s.shown = true; save(); practice(); }; }
+      else { if ($('#cqSay')) $('#cqSay').onclick = () => { if (TTS && TTS.say) TTS.say(it.w, { rate: .8 }); else toast('這台裝置沒有語音。'); };
+        $('#cqHint').onclick = () => { s.last = null; s.hint = Math.min(3, s.hint + 1); save(); practice(); }; $('#cqShow').onclick = () => { s.last = null; s.shown = true; save(); practice(); }; }
       $('#cqExit').onclick = () => { save(); setup(); };
     }
 
