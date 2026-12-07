@@ -12,4 +12,5 @@
 |---|---|---|
 | 登入、One Tap、GIS、FedCM、signInWithPopup、origin_mismatch | [LF-000001](core-ai/records/LF-000001-no-one-tap.md) | 已決定不用 One Tap，用 Firebase popup；要推翻先說明理由 |
 | 注音、拼音、Bpmf、字型、ruby、破音字、`fonts/` | [LF-000002](core-ai/records/LF-000002-zhuyin-shared-font.md) | 一律用共用字型 `fonts/BpmfGenSenRounded-R.ttf`，不自己發明 |
+| Gemini、generativelanguage、GEMINI_API_KEY、呼叫 AI、金鑰、模型名單、`functions/api/` | [LF-000003](core-ai/records/LF-000003-ai-gateway.md) | 呼叫 AI 一律走 `functions/_lib/ai-gateway.js` 的 `callAI`，不自己 fetch 供應商 |
 <!-- /core-ai:triggers -->

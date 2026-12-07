@@ -1,0 +1,17 @@
+name: ai-gateway
+on:
+  push:
+    paths: ['functions/**', 'tests/ai-endpoints.test.mjs', '.github/workflows/ai-gateway.yml']
+  pull_request:
+    paths: ['functions/**', 'tests/ai-endpoints.test.mjs', '.github/workflows/ai-gateway.yml']
+jobs:
+  endpoints:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          for f in functions/api/*.js functions/_lib/*.js; do node --input-type=module -e "import('./$f').catch(e=>{console.error('$f',e.message);process.exit(1)})"; done
+          node tests/ai-endpoints.test.mjs

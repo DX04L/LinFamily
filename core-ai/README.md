@@ -5,5 +5,6 @@
 ## 紀錄清單
 - `LF-000001` 登入不用 One Tap／GIS／FedCM，用 Firebase Google popup｜active｜[紀錄](records/LF-000001-no-one-tap.md)
 - `LF-000002` 注音一律用 repo 共用字型庫，不自創｜active｜[紀錄](records/LF-000002-zhuyin-shared-font.md)
+- `LF-000003` 呼叫 AI 一律走共用 ai-gateway，不自己 fetch 供應商｜active｜[紀錄](records/LF-000003-ai-gateway.md)
 
-現況：決定紀錄 2 筆（上限 12）；特別提醒（reminder）1 筆（上限 5）。
+現況：決定紀錄 3 筆（上限 12）；特別提醒（reminder）2 筆（上限 5）。

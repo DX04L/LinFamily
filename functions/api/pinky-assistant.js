@@ -1,6 +1,7 @@
 // Learn Hannah | authenticated, bounded Gemini guidance. No score/heart changes.
 const FB_PROJECT='linfamily-31cb6';
 const SUPER=['darren710404@gmail.com','darren.lin@twclc.org'];
+import { isAIConfigured } from '../_lib/ai-gateway.js';
 import { PINKY_PERSONA } from '../_lib/pinky-persona.js';
 import { generateReadingReply, transcribeReadingAudio } from '../_lib/reading-ai.js';
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
@@ -46,7 +47,7 @@ export async function onRequestPost({request,env}){
       const fields=(await a.json()).fields||{};
       if(fields.active?.booleanValue===false||!['admin','viewer','user'].includes(fields.role?.stringValue))return json({ok:false,error:'not_member'},403);
     }
-    if(!env.GEMINI_API_KEY && (!env.READING_AI_PROVIDER || env.READING_AI_PROVIDER==='gemini'))return json({ok:false,error:'not_configured'},503);
+    if(!isAIConfigured(env))return json({ok:false,error:'not_configured'},503);
     if(env.LEARN_COACH_LIMITER){const hit=await env.LEARN_COACH_LIMITER.limit({key:claims.sub});if(!hit.success)return json({ok:false,error:'rate_limit'},429);}
     if(p.mode==='transcribe'){
       if(!['audio/webm','audio/ogg','audio/m4a'].includes(p.mime)||typeof p.audio!=='string'||p.audio.length>1000000||!p.audio.length||!/^[A-Za-z0-9+/]+={0,2}$/.test(p.audio))return json({ok:false,error:'bad_request'},400);
