@@ -15,6 +15,30 @@ service cloud.firestore {
     }
     function isAdmin() { return isSuper() || (isMember() && memberDoc().data.role == 'admin'); }
 
+    // ---- 快樂小學堂（learn-hannah）----
+    // school_users/{email}：role student|guardian|admin、active、name；school_stats/{email}：每個題型答對／答錯彙總；school_backup/{email}：本機進度備份
+    function schoolDoc() { return get(/databases/$(database)/documents/school_users/$(myEmail())); }
+    function inSchool() { return signedIn() && exists(/databases/$(database)/documents/school_users/$(myEmail())) && schoolDoc().data.get('active', true) == true; }
+    function schoolRole() { return schoolDoc().data.get('role', 'student'); }
+    function isSchoolAdmin() { return isSuper() || (inSchool() && schoolRole() == 'admin'); }
+    function canStudy() { return isSuper() || inSchool() || isMember(); }
+    match /school_users/{email} {
+      allow get: if signedIn() && (myEmail() == email || isSchoolAdmin());
+      allow list, delete: if isSchoolAdmin();
+      allow create, update: if isSchoolAdmin() && email == email.lower() && !(email in supers())
+        && request.resource.data.keys().hasOnly(['role', 'active', 'name', 'updatedAt', 'forceLogoutAt'])
+        && request.resource.data.role in ['student', 'guardian', 'admin']
+        && request.resource.data.active is bool;
+    }
+    match /school_stats/{email} {
+      allow get, create, update: if signedIn() && myEmail() == email && canStudy();
+      allow get, list: if isSchoolAdmin() || (inSchool() && schoolRole() == 'guardian');
+    }
+    match /school_backup/{email} {
+      allow get, create, update: if signedIn() && myEmail() == email && canStudy();
+      allow get: if isSchoolAdmin();
+    }
+
     // 權限名單：自己可讀自己的；只有 Superuser 可列出、新增、修改（含強制登出 forceLogoutAt）、刪除
     function validAccountName(data) {
       return data.keys().hasOnly(['name'])

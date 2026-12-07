@@ -3,7 +3,7 @@ importScripts('./shared/push/push-sw.v1.js?v=2'); // 推播通知＋圖示紅點
 
 installOfflineNavigation({
   title: 'LinFamily',
-  version: '2',
+  version: '3',
   family: true,
   assets: [
     'js/vendor/firebase-app-compat.10.8.0.js',

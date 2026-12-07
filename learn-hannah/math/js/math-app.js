@@ -94,8 +94,10 @@
     syncZy();
   };
   syncZy();
-  $('#backBtn').onclick = () => { location.hash = '#/'; };
-  function head(title, back) { $('#title').textContent = title; document.title = title + '｜三年級數學'; $('#backBtn').hidden = !back; }
+  // 單元首頁的返回 → 數學課程清單；單元裡面的畫面 → 單元首頁
+  const UP = /\.html$/.test(location.pathname) ? './' : '../';
+  $('#backBtn').onclick = () => { if (!location.hash.replace(/^#\/?/, '')) { location.href = UP; return; } location.hash = '#/'; };
+  function head(title, back) { $('#title').textContent = title; document.title = title + '｜三年級數學'; $('#backBtn').hidden = false; }
   $('#setBtn').onclick = () => settingsDialog();
 
   // ---------- 進度與 AI 學習診斷狀態 ----------
@@ -1504,6 +1506,7 @@
   }
 
   function handleAnswer(p, q, isCorrect, aiDiagText, clean) {
+    try{window.SchoolStats&&SchoolStats.log({k:q.skill||q.key||q.id,ok:!!isCorrect})}catch(_){}
     p.bugSkipStreak=0;
     p.totalAnswered++;
     p.blockAttempts++;

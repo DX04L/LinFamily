@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>快樂小學堂・名單管理</title>
+  <link rel="icon" type="image/svg+xml" href="school/icon.svg">
+  <meta name="theme-color" content="#202328" id="metaThemeColor">
+  <script>
+    (function () {
+      var v = null; try { v = localStorage.getItem('linfamily_theme'); } catch (_) {}
+      var dark = v ? v === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('metaThemeColor').setAttribute('content', dark ? '#202328' : '#FBFBFC');
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/admin/admin.v1.css?v=8">
+  <style>html, body { margin:0; }</style>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="../shared/admin/admin.v1.js?v=6"></script>
+</head>
+<body>
+  <div id="lfAdmin"></div>
+  <script>
+  (function () {
+    const firebaseConfig = { apiKey: "AIzaSyBPcURIjgwtEVi_nTaZT569e_nwJb4IsUs", authDomain: "linfamily-31cb6.firebaseapp.com", projectId: "linfamily-31cb6", storageBucket: "linfamily-31cb6.firebasestorage.app", messagingSenderId: "299667187224", appId: "1:299667187224:web:8df32264698caad761c56d" };
+    let auth = null, db = null;
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth(); db = firebase.firestore();
+      db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+      auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+    } catch (err) { console.warn('Firebase 無法啟動', err); }
+    const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
+    const now = () => firebase.firestore.FieldValue.serverTimestamp();
+    const users = () => db.collection('school_users');
+    const ROLES = ['student', 'guardian', 'admin'];
+
+    const ui = LFAdmin.mount(document.getElementById('lfAdmin'), {
+      brand: 'LF', title: '快樂小學堂・名單', backHref: './', themeKey: 'linfamily_theme',
+      categories: [{
+        id: 'users', icon: '👤', title: '可使用的人', type: 'users',
+        desc: '名單裡的人才能進快樂小學堂。學生：練習並看自己的紀錄；老師／家長：另外可看學生的統計；管理員：可管理這份名單。新增者要用同一個 Google Email 登入。LinFamily 家人名單內的帳號不用另外新增。',
+        superusers: SUPERUSERS,
+        roles: [
+          { value: 'student', label: '學生（練習、看自己的紀錄）', short: '學生' },
+          { value: 'guardian', label: '老師／家長（可看學生統計）', short: '老師／家長' },
+          { value: 'admin', label: '管理員（可管理名單）', short: '管理員' }
+        ],
+        async load() {
+          const s = await users().get();
+          const list = s.docs.map(d => Object.assign({ email: d.id }, d.data()));
+          list.forEach(x => { if (!ROLES.includes(x.role)) x.role = 'student'; });
+          SUPERUSERS.forEach(e => { if (!list.some(x => x.email === e)) list.push({ email: e, name: '' }); });
+          return list;
+        },
+        async add(d) {
+          const ref = users().doc(d.email);
+          if ((await ref.get()).exists) throw new Error('這個帳號已在名單中');
+          await ref.set({ role: d.role, active: d.active, name: d.name || '', updatedAt: now() });
+        },
+        async update(email, p) {
+          if (SUPERUSERS.includes(email)) return;
+          await users().doc(email).update(Object.assign({}, p, { updatedAt: now() }));
+        },
+        remove: email => users().doc(email).delete(),
+        forceLogout: email => users().doc(email).update({ forceLogoutAt: now(), updatedAt: now() })
+      }]
+    });
+
+    if (!auth) return ui.setAccess(false, '登入服務尚未載入，請重新整理。');
+    auth.onAuthStateChanged(async u => {
+      if (!u || !u.email) return ui.setAccess(false, '請先回快樂小學堂登入。');
+      const email = u.email.toLowerCase();
+      let ok = SUPERUSERS.includes(email) && u.emailVerified;
+      if (!ok) { try { const d = await users().doc(email).get(); ok = d.exists && d.data().active !== false && d.data().role === 'admin'; } catch (_) {} }
+      ui.setAccess(ok, ok ? '' : '只有管理員可以管理名單。');
+    });
+  })();
+  </script>
+</body>
+</html>

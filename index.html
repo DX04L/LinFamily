@@ -714,7 +714,7 @@
     const CACHE_KEY = 'linfamily_apps_v2';
     const HANNAH = { id: 'hannah', name: "Hannah's Studio", url: 'HannahProjects/', icon: 'HannahProjects/apple-touch-icon.png', pos: 0 };
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/apple-touch-icon.png' };
-    const HANNAH_MATH = { id: 'hannah-math', name: 'Math', url: 'learn-hannah/math/', icon: 'learn-hannah/math/icon.svg', open: true };
+    const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
@@ -781,7 +781,7 @@
     function showApps() {
       const bank = globalApps.find(a => a.id === HANNAH_BANK.id);
       const showBank = myDesk && bank && !mySeen.includes(bank.id) && !hiddenFor(bank);
-      const items = showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps);
+      const items = swapRetired(showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps));
       apps = items.filter(a => !hiddenFor(a));
       if (!roleSettled && lastHome) apps = lastHome.items; // 還在確認登入：維持上次的主畫面
       if (role && user && deskEmail) try { lastHome = { email: deskEmail, items: apps }; localStorage.setItem(LAST_HOME_KEY, JSON.stringify(lastHome)); } catch (_) {}
@@ -919,9 +919,21 @@
     // 從 App 櫃刪除＝標記 deleted（保留 id），所有人主畫面上的那一格一起消失。
     const isYaSr = a => isOwnSite(a) && /clc-(ya|sr)-portal/.test(safeUrl(a.url));
     const isOpen = a => typeof a.open === 'boolean' ? a.open : !isOwnSite(a);
+    // 舊的 Math／國語已由 G3 Studies 取代：桌面上舊格一律不顯示，第一個舊格的位置換成 G3 Studies。
+    function isRetiredHannah(a) { return a.id === 'hannah-math' || a.id === 'hannah-g3' || /(?:^|\/)learn-hannah\/(?:math|chinese\/3gd|g3)\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')); }
+    function g3Live() { return globalApps.some(x => x.id === HANNAH_G3.id && !x.deleted); }
+    function swapRetired(list) {
+      if (!g3Live()) return list;
+      const old = list.filter(isRetiredHannah);
+      if (!old.length) return list;
+      const out = list.filter(a => !isRetiredHannah(a));
+      if (!out.some(a => a.id === HANNAH_G3.id)) out.push(Object.assign({}, HANNAH_G3, { pos: Math.min(...old.map(a => a.pos).filter(Number.isFinite)) }));
+      return out;
+    }
     function hiddenFor(a) {
       const g = globalApps.find(x => x.id === a.id);
       if (g && g.deleted) return true;
+      if (isRetiredHannah(a) && g3Live()) return true;
       if (isSuper()) return false;
       return g ? !isOpen(g) : isOwnSite(a);
     }
@@ -1107,11 +1119,11 @@
         items = withHannahBank(items);
         changed = true;
       }
-      // Math: cabinet seed only; preserve existing IDs, positions and user choices.
-      if (!seeded.has(HANNAH_MATH.id)) {
-        seeded.add(HANNAH_MATH.id);
-        if (!items.some(a => a.id === HANNAH_MATH.id || /(?:^|\/)learn-hannah\/math\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
-          items = withHannahBank(items, HANNAH_MATH);
+      // G3 Studies: one-time swap — replaces the old Math / 國語 tiles (same slot); never re-added after deletion.
+      if (!seeded.has(HANNAH_G3.id)) {
+        seeded.add(HANNAH_G3.id);
+        if (!items.some(a => a.id === HANNAH_G3.id || /(?:^|\/)learn-hannah\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
+          items = withHannahBank(items.map(a => isRetiredHannah(a) ? Object.assign({}, a, { deleted: true }) : a), HANNAH_G3);
         }
         changed = true;
       }
@@ -1630,10 +1642,10 @@
   <script src="js/lf-dump.js?v=20261206f" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
 
 <link rel="stylesheet" href="shared/engines/pinky-l/assistant.v1.css">
-<script src="https://clc-dx04.pages.dev/shared/widgets/assist/assist-bubble.v1.js?v=22" defer></script>
+<script src="https://clc-dx04.pages.dev/shared/widgets/assist/assist-bubble.v1.js?v=30" defer></script>
 <script src="shared/engines/pinky-l/assistant.v1.js" defer></script>
 <script src="shared/engines/pinky-l/onboarding.v1.js" defer></script>
 
-<script src="js/pinky-l-adapter.js?v=20261206-3" data-app="desktop" data-role="小秘書" data-page="lf-desktop" data-desktop="1" data-description="使用桌面 Pinky-L 選單，即可用文字或語音向小秘書提問。" defer></script>
+<script src="js/pinky-l-adapter.v2.js?v=1" data-app="desktop" data-role="小秘書" data-page="lf-desktop" data-desktop="1" data-description="使用桌面 Pinky-L 選單，即可用文字或語音向小秘書提問。" defer></script>
 </body>
 </html>

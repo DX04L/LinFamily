@@ -24,8 +24,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  window.LFPinkyHelper=helper;
  const welcome=()=>helper.open('Pinky-L '+role,'你好！我是 Pinky-L。'+(app==='math'?'我可以陪你理解數學觀念，提供思考線索。':app==='desktop'?'你可以用文字或語音問我問題。我目前不會代替你操作 App。':'你可以選取文字請我解釋、翻譯，或在這裡繼續提問。'));
  const open=()=>{const t=String(getSelection()||'').trim().slice(0,320);if(t){getSelection()?.removeAllRanges();helper.open(t)}else welcome()};
- const button=document.createElement('button');button.type='button';button.textContent='Pinky-L '+role;button.dataset.noLfMenu='';button.style.cssText='font:600 13px/1.2 system-ui,sans-serif;min-height:36px;padding:6px 10px;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;cursor:pointer';button.onclick=open;
- const target=script.dataset.button?document.querySelector(script.dataset.button):null;if(target)target.append(button);
+ // 不在頁面上放按鈕：只用選取文字／右鍵啟用，桌面的小秘書由 PINKY-L 頭像選單進入
  if(script.dataset.desktop==='1'&&window.CLCAssist){const ab=CLCAssist.get({key:'clc_assist'});ab.add({id:'pinky-ai',order:3,label:'Pinky-L '+role,icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',onSelect:welcome})}
  if(script.dataset.bridge==='1'){
   const allowed=new Set(['https://ai-ebook-reader-pilot.darren710404.workers.dev']);

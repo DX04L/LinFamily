@@ -48,10 +48,11 @@
     const home = new URL('./', location.href);
     const launchedFromHome = [home.href, new URL('index.html', home).href, new URL('index', home).href]
       .includes(document.referrer.split(/[?#]/)[0]);
-    if (launchedFromHome || !u || !['https://linfamily.pages.dev/QT/', 'https://clc-dx04.pages.dev/lf/QT/'].some(base => {
+    let isG3 = false; try { isG3 = /\/learn-hannah(?:\/|$)/.test(new URL(u).pathname); } catch (_) {} // 快樂小學堂整站不放左下 🏠
+    if (!isG3 && (launchedFromHome || !u || !['https://linfamily.pages.dev/QT/', 'https://clc-dx04.pages.dev/lf/QT/'].some(base => {
       const target = new URL(u);
       return [base, base.slice(0, -1), base + 'index.html', base + 'index'].includes(target.origin + target.pathname);
-    })) {
+    }))) {
       const script = document.createElement('script');
       script.src = 'https://clc-dx04.pages.dev/lf-back.js?v=20';
       script.dataset.home = './';
@@ -59,6 +60,6 @@
     }
   }
 </script>
-<script src="js/frame-refresh.js?v=4"></script><!-- 同源子頁下拉重新整理；外站保留標題列控制 -->
+<script src="js/frame-refresh.js?v=5"></script><!-- 同源子頁下拉重新整理；外站保留標題列控制 -->
 </body>
 </html>
