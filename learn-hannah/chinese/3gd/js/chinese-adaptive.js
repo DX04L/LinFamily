@@ -192,7 +192,8 @@
       <div class="units" style="grid-template-columns:1fr">
       ${[1,2,3].map(n=>{let s=state.stages[n];return `<a class="unit ${s.earned?'done':''}" href="${href('challenge/'+n)}" aria-label="${LEVEL[n]}，${s.earned?'已完成':s.n+' / 50 題'}"><span class="ic" style="font-size:28px">${s.earned?'⭐':'☆'}</span><span class="ut"><b>${LEVEL[n]}</b><small>${s.earned?'已過關・大星星已保留':['','認讀字詞與課文內容','詞語運用與理解','句子、表達與推理'][n]+'・'+hh(s.hearts)}</small></span><span class="muted">${s.earned?'50/50':s.n+'/50'}</span></a>`;}).join('')}
       <a class="unit" href="${href('handwriting')}"><span class="ic">✍️</span><span class="ut"><b>生字書寫</b><small>描字、默寫、自我對照；不扣愛心</small></span></a>
-      <a class="unit" href="${href('expression')}"><span class="ic">💬</span><span class="ut"><b>語文表達</b><small>造句、課文大意、延伸討論；AI 引導不計分</small></span></a></div>
+      <a class="unit" href="${href('expression')}"><span class="ic">💬</span><span class="ut"><b>語文表達</b><small>造句、課文大意、延伸討論；AI 引導不計分</small></span></a>
+      <a class="unit" href="${href('ciquan')}"><span class="ic">⭕</span><span class="ut"><b>圈詞練習</b><small>輸入圈詞、AI 出題、紙上寫；不計星星愛心</small></span></a></div>
       ${oldProgress?'<p class="muted">舊版紀錄保留；新版 50 題星星制另起進度。</p>':''}
       <div class="card"><b>我的學習方向</b>${skillSummary(all,state).map(x=>`<p style="margin:6px 0">${labels[x.skill]}：${x.n?`${x.n-x.wrong}/${x.n} 次答對`:'尚未練習'}</p>`).join('')}${coachBlock()}<button class="btn ghost" id="coachAsk">請 Pinky 幫我分析</button></div>`;
       $('#coachAsk').onclick=()=>ai('coach',{},$('#eduCoach'),true);
@@ -270,6 +271,7 @@
     if(parts[1]==='challenge')return challenge(+parts[2]);
     if(parts[1]==='handwriting')return handwriting();
     if(parts[1]==='expression')return expression();
+    if(parts[1]==='ciquan'&&window.LearnCiquan)return window.LearnCiquan.mount(ctx);
     return home();
   }
   return {pool,eligible,initial,next,answer,resolve,skillSummary,expressions,normalize,mount};

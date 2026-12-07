@@ -2,9 +2,9 @@ name: Learn Hannah Chinese adaptive regression
 on:
   push:
     branches: [main, 'learn-chinese-*']
-    paths: ['learn-hannah/chinese/3gd/**', 'functions/api/learn-coach.js', 'tests/chinese-adaptive*.test.cjs', '.github/workflows/chinese-adaptive.yml']
+    paths: ['learn-hannah/chinese/3gd/**', 'functions/api/learn-coach.js', 'functions/api/learn-ciquan.js', 'tests/chinese-*.test.cjs', '.github/workflows/chinese-adaptive.yml']
   pull_request:
-    paths: ['learn-hannah/chinese/3gd/**', 'functions/api/learn-coach.js', 'tests/chinese-adaptive*.test.cjs', '.github/workflows/chinese-adaptive.yml']
+    paths: ['learn-hannah/chinese/3gd/**', 'functions/api/learn-coach.js', 'functions/api/learn-ciquan.js', 'tests/chinese-*.test.cjs', '.github/workflows/chinese-adaptive.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +20,8 @@ jobs:
           node --check learn-hannah/chinese/3gd/js/learn-app.js
           node --check learn-hannah/chinese/3gd/js/chinese-adaptive.js
           node --input-type=module --check < functions/api/learn-coach.js
+          node --input-type=module --check < functions/api/learn-ciquan.js
+          node --check learn-hannah/chinese/3gd/js/chinese-ciquan.js
           node tests/chinese-adaptive.test.cjs
   browser:
     runs-on: ubuntu-24.04
@@ -32,3 +34,4 @@ jobs:
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/learn-server.log 2>&1 &
           node tests/chinese-adaptive-ui.test.cjs
+          node tests/chinese-ciquan.test.cjs
