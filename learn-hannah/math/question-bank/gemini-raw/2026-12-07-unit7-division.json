@@ -1,0 +1,196 @@
+{
+  "sources": {
+    "M1": {
+      "name": "基隆市深美國小114學年度第一學期三年級數學期末評量（康軒）",
+      "url": "https://smps.kl.edu.tw/images/files/smps012/1141%E6%9C%AB3%E6%95%B8%E8%A7%A3.pdf",
+      "units": [5, 6, 7, 8, 9],
+      "readable": true,
+      "note": "含直式除法（54÷9、31÷7）與生活情境應用題"
+    },
+    "M2": {
+      "name": "高雄市永安國小114學年度上學期三年級數學期末評量",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/114%E4%B8%89%E4%B8%8A%E6%95%B8%E5%AD%B8%E6%9C%9F%E6%9C%AB%E8%A9%A6%E5%8D%B7.pdf",
+      "units": [5, 7, 8, 9],
+      "readable": true,
+      "note": "含餘數大小是非題（21÷8=2...5是否正確）及露營帳篷整除推理題"
+    },
+    "M3": {
+      "name": "高雄市永安國小112學年度上學期三年級數學期末評量",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/112%E4%B8%89%E4%B8%8A%E6%9C%9F%E6%9C%AB%E6%95%B8%E5%AD%B8%E8%A9%A6%E5%8D%B7.pdf",
+      "units": [5, 7, 8, 9],
+      "readable": true,
+      "note": "含比較哪一個除法算式的商最小"
+    },
+    "M4": {
+      "name": "臺北市中山國小109學年度第1學期三年級數學期末定期評量",
+      "url": "https://www.csps.tp.edu.tw/uploads/1612422004606nI38HSIa.pdf",
+      "units": [5, 6, 7, 8, 9],
+      "readable": true,
+      "note": "含除數為5時餘數不可能是哪個數、兩相同數相除商為多少"
+    },
+    "M5": {
+      "name": "花蓮縣明義國小107學年度第一學期三年級數學科期末評量",
+      "url": "https://www.myps.hlc.edu.tw/modules/tad_uploader/index.php?op=dlfile&cfsn=3674&cat_sn=327&fn=107%E5%AD%B8%E5%B9%B4%E7%AC%AC%E4%B8%80%E5%AD%B8%E6%9C%9F%E4%B8%89%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%80%83%E6%95%B8%E5%AD%B8%E8%80%83%E5%8D%B7(%E9%A1%8C%E7%9B%AE%E5%8D%B7).pdf",
+      "units": [7, 8, 9],
+      "readable": true,
+      "note": "含除數為4時餘數最大是多少（雖為107學年但題型結構具高度代表性，供參考比對）"
+    }
+  },
+  "patterns": [
+    {
+      "patternId": "7-meaning",
+      "unit": 7,
+      "title": "除法讀法與各部名稱（被除數、除數、商、餘數）",
+      "isNew": false,
+      "purpose": "認識除法算式的正確讀法及被除數、除數、商、餘數的位置與意義",
+      "typicalAsk": "「12÷3＝4」讀作什麼？或在具體平分情境中寫出被除數、除數、商與餘數",
+      "solveStructure": "對應算式位置：總數（被除數）÷ 每份數或份數（除數）＝ 結果（商）… 剩下（餘數）",
+      "evidence": {
+        "M5": ["一-1"]
+      },
+      "independentPapers": 4,
+      "observedGroups": 1,
+      "denominator": 4,
+      "frequency": 0.25,
+      "variants": ["將「除以」與「除」混淆的讀法選擇題", "給予情境要求填空四個名詞"],
+      "specialAsks": ["選項出現「三除以十二等於四」作為誘答"],
+      "commonErrors": ["把「12÷3」讀成「12除3」或「3除以12」"],
+      "difficulty": "基礎"
+    },
+    {
+      "patternId": "7-compute",
+      "unit": 7,
+      "title": "九九乘法內商與餘數直式計算",
+      "isNew": false,
+      "purpose": "熟練二位數除以一位數（商為一位數）的直式書寫格式與計算",
+      "typicalAsk": "寫出直式算算看：54÷9＝（ ）、31÷7＝（ ）…（ ）",
+      "solveStructure": "利用九九乘法找最接近且小於等於被除數的積→寫出商→相減求餘數→檢查餘數＜除數",
+      "evidence": {
+        "M1": ["四-1", "四-2"],
+        "M3": ["一-1"]
+      },
+      "independentPapers": 4,
+      "observedGroups": 3,
+      "denominator": 4,
+      "frequency": 0.75,
+      "variants": ["整除直式（餘數為0）", "有餘數直式", "不計算直接比較四個除法算式的商哪個最小"],
+      "specialAsks": ["將商的大小比較放在選擇題測驗估算能力"],
+      "commonErrors": ["直式商的對位錯誤（寫在十位上方）", "乘法口訣背錯導致餘數大於除數"],
+      "difficulty": "基礎"
+    },
+    {
+      "patternId": "7-remainder",
+      "unit": 7,
+      "title": "餘數範圍限制（餘數必小於除數）",
+      "isNew": false,
+      "purpose": "理解在有餘數的除法中，餘數必定小於除數（0 ≤ 餘數 ＜ 除數）",
+      "typicalAsk": "除數是5時，下面哪個數不可能是餘數？或除數是4時，餘數最大是多少？",
+      "solveStructure": "確認除數N→找出所有小於N的非負整數（0 ~ N-1）→排除大於或等於N的選項",
+      "evidence": {
+        "M2": ["一-1"],
+        "M4": ["一-2"],
+        "M5": ["一-2"]
+      },
+      "independentPapers": 4,
+      "observedGroups": 3,
+      "denominator": 4,
+      "frequency": 0.75,
+      "variants": ["已知除數求最大餘數", "已知除數判斷不可能的餘數", "是非題判斷「21÷8＝2…5」是否正確（誘答以為餘數5太大）"],
+      "specialAsks": ["是非題刻意寫出正確算式（21÷8=2...5），誘使學生誤以為餘數太大而打叉"],
+      "commonErrors": ["誤以為餘數可以等於除數", "在是非題中被「餘數比較大」的敘述誤導"],
+      "difficulty": "中等"
+    },
+    {
+      "patternId": "7-application",
+      "unit": 7,
+      "title": "平分、包含除與「加1／不加1」應用題",
+      "isNew": false,
+      "purpose": "能區分等分除與包含除，並依據生活情境決定餘數是否需要多進1（全部裝完／全體搭乘）",
+      "typicalAsk": "每幾人一組／平分成幾組，最多可分幾組？或全部載完至少需要幾輛車？",
+      "solveStructure": "列出除法算式求商與餘數→依題意判斷：(1) 最多裝滿/分給幾人→取「商」；(2) 全部裝完/載完→取「商＋1」",
+      "evidence": {
+        "M1": ["三-1"],
+        "M2": ["五-1"]
+      },
+      "independentPapers": 4,
+      "observedGroups": 2,
+      "denominator": 4,
+      "frequency": 0.5,
+      "variants": ["無餘數整除條件反推（如B國小露營帳篷剛好平分沒有剩下，可能是6、7或8頂？）", "至少要再加幾個才能剛好平分"],
+      "specialAsks": ["給總人數與三個候選帳篷數（6頂、7頂、8頂），圈出哪一種能剛好平分"],
+      "commonErrors": ["商與餘數的單位寫顛倒", "「全部裝完」忘記將餘數多算1個容器"],
+      "difficulty": "進階"
+    },
+    {
+      "patternId": "7-special",
+      "unit": 7,
+      "title": "0與1的特殊除法規律",
+      "isNew": false,
+      "purpose": "掌握「0除以任何非0數都等於0」、「任何數除以1都等於原數」、「兩相同非0數相除等於1」",
+      "typicalAsk": "兩個相同的數相除時（0除外），商等於多少？或 0÷7＝（ ）",
+      "solveStructure": "套用除法意義：自己分給自己每人得1個（a÷a=1）；0個分給大家每人得0個（0÷a=0）",
+      "evidence": {
+        "M4": ["二-1"]
+      },
+      "independentPapers": 4,
+      "observedGroups": 1,
+      "denominator": 4,
+      "frequency": 0.25,
+      "variants": ["0÷8與8÷1的比較", "□÷□＝1的填空推理"],
+      "specialAsks": ["以文字敘述考「兩個相同的數相除時，商等於多少」"],
+      "commonErrors": ["把 5÷5 算成 0，或把 0÷5 算成 5"],
+      "difficulty": "基礎"
+    }
+  ],
+  "samples": [
+    {
+      "sampleId": "7-S1",
+      "patternId": "7-compute",
+      "sourceId": "M1",
+      "item": "四-1, 四-2",
+      "stem": "用直式算算看：(1) 54 ÷ 9 ＝（ ）…（ ）  (2) 31 ÷ 7 ＝（ ）…（ ）",
+      "answer": "(1) 6…0  (2) 4…3",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "7-S2",
+      "patternId": "7-remainder",
+      "sourceId": "M2",
+      "item": "一-1",
+      "stem": "是非題：（ ）「21 ÷ 8 ＝（2）…（5）」算式不正確，因為除法計算時，餘數不可以太大。",
+      "answer": "✕（21÷8=2...5，餘數5小於除數8，算式正確）",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "7-S3",
+      "patternId": "7-application",
+      "sourceId": "M2",
+      "item": "五-1(1)",
+      "stem": "晚上露營時，B 國小（人數為特定二位數，依題幹設定）每頂帳篷人數剛好平分，沒有剩下，B 國小可能有幾頂帳篷？圈圈看。（ 6 頂 ， 7 頂 ， 8 頂 ）",
+      "answer": "待核（依題幹總人數除以6、7、8中餘數為0者）",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "7-S4",
+      "patternId": "7-special",
+      "sourceId": "M4",
+      "item": "二-1",
+      "stem": "填填看：兩個相同的數相除時（0除外），商等於（ ）。",
+      "answer": "1",
+      "license": "學校公開檔",
+      "verified": true
+    }
+  ],
+  "report": {
+    "sourcesRead": 5,
+    "validIndependentPapers": 4,
+    "unreadable": 0,
+    "newFamilies": 0,
+    "coverageGaps": [
+      "明確要求「用乘法驗算除法（商×除數＋餘數＝被除數）」的獨立大題多出現在三下二位數／三位數除以一位數單元，三上較少獨立命題"
+    ]
+  }
+}

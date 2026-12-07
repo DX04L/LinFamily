@@ -1,0 +1,194 @@
+{
+  "sources": {
+    "M1": {
+      "name": "基隆市深美國小114學年度第一學期三年級數學期末評量（康軒）",
+      "url": "https://smps.kl.edu.tw/images/files/smps012/1141%E6%9C%AB3%E6%95%B8%E8%A7%A3.pdf",
+      "units": [5, 6, 7, 8, 9],
+      "readable": true,
+      "note": "含公升毫升複名數進位加法應用題（2公升20毫升＋1公升280毫升）"
+    },
+    "M2": {
+      "name": "高雄市博愛國小三年級數學科期末考（康軒）",
+      "url": "https://www.paps.kh.edu.tw/upload/322/104_52938/%E4%B8%89%E5%B9%B4%E7%B4%9A%E6%95%B8%E5%AD%B8%20(1)_6.pdf",
+      "units": [6, 8, 9],
+      "readable": true,
+      "note": "含1000ml量杯圖讀數、6007毫升與8公升80毫升單位換算"
+    },
+    "M3": {
+      "name": "高雄市博愛國小三年級數學評量卷（面積與容量）",
+      "url": "https://www.paps.kh.edu.tw/upload/322/104_52938/%E4%B8%89%E5%B9%B4%E7%B4%9A%E6%95%B8%E5%AD%B8%20(1)_2.pdf",
+      "units": [6, 8],
+      "readable": true,
+      "note": "含7公升700毫升與7070毫升大小比較、650ml+350ml等於1公升計算"
+    },
+    "M4": {
+      "name": "高雄市永安國小114學年度上學期三年級數學期末評量",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/114%E4%B8%89%E4%B8%8A%E6%95%B8%E5%AD%B8%E6%9C%9F%E6%9C%AB%E8%A9%A6%E5%8D%B7.pdf",
+      "units": [5, 7, 8, 9],
+      "readable": true,
+      "note": "含測量工具辨識是非題"
+    },
+    "M5": {
+      "name": "112上三年級數學期末考（Scribd公開預覽卷）",
+      "url": "https://www.scribd.com/document/1006641009/112%E4%B8%8A%E4%B8%89%E5%B9%B4%E7%B4%9A%E6%95%B8%E5%AD%B8%E6%9C%9F%E6%9C%AB%E8%80%83pdf2024011423541568680025",
+      "units": [7, 8, 9],
+      "readable": true,
+      "note": "含複名數加減算式：252毫升+2公升456毫升、1公升852毫升-576毫升"
+    }
+  },
+  "patterns": [
+    {
+      "patternId": "8-unit",
+      "unit": 8,
+      "title": "容量單位選擇與生活量感估測",
+      "isNew": false,
+      "purpose": "能根據生活容器大小選擇合適的單位（公升或毫升），並辨識測量工具",
+      "typicalAsk": "在（ ）裡填入公升或毫升：一瓶養樂多約100（ ）、浴缸裝滿水約200（ ）",
+      "solveStructure": "以1000毫升＝1公升（約一大瓶鮮奶或寶特瓶）為基準參照物→比它小用毫升，比它大用公升",
+      "evidence": {
+        "M4": ["一-3"]
+      },
+      "independentPapers": 5,
+      "observedGroups": 1,
+      "denominator": 5,
+      "frequency": 0.2,
+      "variants": ["常見飲料罐（鋁箔包、養樂多、家庭號鮮奶、水桶）單位填空", "測量工具對應是非題"],
+      "specialAsks": ["將重量單位（公斤/公克）與容量單位（公升/毫升）混出在同大題"],
+      "commonErrors": ["把「600毫升」的礦泉水誤填成「600公升」"],
+      "difficulty": "基礎"
+    },
+    {
+      "patternId": "8-convert",
+      "unit": 8,
+      "title": "公升與毫升單名數／複名數換算",
+      "isNew": false,
+      "purpose": "熟練 1 公升 ＝ 1000 毫升 的十進位換算，特別是十位或百位為 0 的補零情況",
+      "typicalAsk": "6007 毫升 ＝（ ）公升（ ）毫升；8 公升 80 毫升 ＝（ ）毫升",
+      "solveStructure": "千位數字即為「公升」數，末三位數字即為「毫升」數；反過來「公升×1000＋毫升」（不足三位需補0）",
+      "evidence": {
+        "M2": ["二-2(4)", "二-2(5)", "二-2(6)"]
+      },
+      "independentPapers": 5,
+      "observedGroups": 3,
+      "denominator": 5,
+      "frequency": 0.6,
+      "variants": ["含中間補零陷阱（如 8公升80毫升＝8080毫升）", "簡寫符號 ml 與 L 混合換算（如 900ml＝0.9L 或比較）"],
+      "specialAsks": ["連續三小題測試補零技巧（6007ml、8L80ml、900ml）"],
+      "commonErrors": ["將「8公升80毫升」少寫一個0變成「880毫升」或「8800毫升」"],
+      "difficulty": "基礎"
+    },
+    {
+      "patternId": "8-compare",
+      "unit": 8,
+      "title": "混合單位容量大小比較",
+      "isNew": false,
+      "purpose": "能將不同單位的容量統一換算為同單位後，填入＞、＜或＝",
+      "typicalAsk": "在（ ）裡填入＞、＜或＝：7 公升 700 毫升（ ）7070 毫升",
+      "solveStructure": "統一化為「毫升」（7公升700毫升＝7700毫升）→比較整數大小（7700＞7070）",
+      "evidence": {
+        "M3": ["三"]
+      },
+      "independentPapers": 5,
+      "observedGroups": 1,
+      "denominator": 5,
+      "frequency": 0.2,
+      "variants": ["兩個容器加總後再與另一容量比較（如 650ml + 350ml 與 1公升 比較）"],
+      "specialAsks": ["刻意使用數字相似的誘答組合（7公升700毫升 vs 7070毫升）"],
+      "commonErrors": ["未進行單位換算，直接只看數字「700 ＜ 7070」而填錯"],
+      "difficulty": "中等"
+    },
+    {
+      "patternId": "8-calc",
+      "unit": 8,
+      "title": "容量複名數加減計算與倒水應用題",
+      "isNew": false,
+      "purpose": "能執行「公升、毫升」二階複名數直式加減（含滿1000進1、借1當1000）並解決倒水問題",
+      "typicalAsk": "計算 252 毫升 ＋ 2 公升 456 毫升 ＝（ ）公升（ ）毫升；或 1 公升 852 毫升 － 576 毫升",
+      "solveStructure": "列「公升｜毫升」定位直式→毫升對齊毫升、公升對齊公升→滿1000毫升進1公升；不夠減時借1公升化為1000毫升再減",
+      "evidence": {
+        "M1": ["三-應用題"],
+        "M3": ["一-5"],
+        "M5": ["計算(3)", "計算(4)"]
+      },
+      "independentPapers": 5,
+      "observedGroups": 4,
+      "denominator": 5,
+      "frequency": 0.8,
+      "variants": ["單名數毫升相加滿1000進位成1公升（650ml+350ml=1L）", "兩瓶飲料倒在一起共多少、還差多少滿幾公升"],
+      "specialAsks": ["被加數只有毫升（252毫升），加數為複名數（2公升456毫升），測驗對位觀念"],
+      "commonErrors": ["直式未對齊位值（把252毫升對齊到公升下方）", "退位減法時誤把借1公升當作借100而非1000"],
+      "difficulty": "中等"
+    },
+    {
+      "patternId": "8-measure",
+      "unit": 8,
+      "title": "量杯刻度判讀與總水量加總",
+      "isNew": false,
+      "purpose": "能判讀1公升（1000ml）量杯上每一小格代表多少毫升（100ml或50ml），並加總多杯水量",
+      "typicalAsk": "看圖填填看，量杯裡共有多少水？（圖示一個裝滿1000ml的量杯與一個水位在刻度上的量杯）",
+      "solveStructure": "先看量杯最大刻度（如1000ml）並數出分成幾大格/小格→算出1格代表100ml→讀取水位高度→加總所有量杯水量",
+      "evidence": {
+        "M2": ["二-10(1)", "二-10(2)"]
+      },
+      "independentPapers": 5,
+      "observedGroups": 2,
+      "denominator": 5,
+      "frequency": 0.4,
+      "variants": ["1000ml量杯每格100ml", "500ml或100ml量杯每格10ml", "兩杯水倒進大容器後畫出水位線"],
+      "specialAsks": ["同時給兩個量杯（一杯滿杯1000ml、一杯部分刻度），要求寫出「幾公升幾毫升」或「幾毫升」"],
+      "commonErrors": ["未先確認1小格代表100ml還是50ml，直接數格數當作毫升數"],
+      "difficulty": "基礎"
+    }
+  ],
+  "samples": [
+    {
+      "sampleId": "8-S1",
+      "patternId": "8-convert",
+      "sourceId": "M2",
+      "item": "二-2(4), 二-2(5)",
+      "stem": "填填看：(4) 6007 毫升 ＝（ ）公升（ ）毫升  (5) 8 公升 80 毫升 ＝（ ）毫升",
+      "answer": "(4) 6 公升 7 毫升  (5) 8080 毫升",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "8-S2",
+      "patternId": "8-compare",
+      "sourceId": "M3",
+      "item": "三",
+      "stem": "在（ ）裡填入 ＞、＜ 或 ＝：7 公升 700 毫升（ ）7070 毫升",
+      "answer": "＞",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "8-S3",
+      "patternId": "8-calc",
+      "sourceId": "M5",
+      "item": "計算(3), 計算(4)",
+      "stem": "算算看：(3) 252 毫升 ＋ 2 公升 456 毫升 ＝（ ）公升（ ）毫升  (4) 1 公升 852 毫升 － 576 毫升 ＝（ ）公升（ ）毫升",
+      "answer": "(3) 2 公升 708 毫升  (4) 1 公升 276 毫升",
+      "license": "公開網頁可讀",
+      "verified": true
+    },
+    {
+      "sampleId": "8-S4",
+      "patternId": "8-calc",
+      "sourceId": "M1",
+      "item": "三-應用題",
+      "stem": "（飲料調配應用題）將 2 公升 20 毫升和 1 公升 280 毫升的飲料倒在一起，共有多少公升多少毫升？",
+      "answer": "2 公升 20 毫升 ＋ 1 公升 280 毫升 ＝ 3 公升 300 毫升",
+      "license": "學校公開檔",
+      "verified": true
+    }
+  ],
+  "report": {
+    "sourcesRead": 5,
+    "validIndependentPapers": 5,
+    "unreadable": 0,
+    "newFamilies": 0,
+    "coverageGaps": [
+      "基本五大命題家族（單位估測、換算、比較、複名數加減、量杯讀數）在各校考卷覆蓋率極為完整，無明顯課綱遺漏"
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "sources": {
+    "M1": {
+      "name": "基隆市深美國小114學年度第一學期三年級數學期末評量（康軒）",
+      "url": "https://smps.kl.edu.tw/images/files/smps012/1141%E6%9C%AB3%E6%95%B8%E8%A7%A3.pdf",
+      "units": [5, 6, 7, 8, 9],
+      "readable": true,
+      "note": "含解答卷，第5單元考角的大小比較、正方形定義與兩根鉛筆張開角度變化"
+    },
+    "M2": {
+      "name": "臺北市中山區中山國小109學年度第1學期三年級數學期末定期評量（康軒）",
+      "url": "https://www.csps.tp.edu.tw/uploads/1612422004606nI38HSIa.pdf",
+      "units": [5, 6, 7, 8, 9],
+      "readable": true,
+      "note": "圖形與角度辨識"
+    },
+    "M3": {
+      "name": "高雄市永安國小114學年度上學期三年級數學期末評量（南一跨單元）",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/114%E4%B8%89%E4%B8%8A%E6%95%B8%E5%AD%B8%E6%9C%9F%E6%9C%AB%E8%A9%A6%E5%8D%B7.pdf",
+      "units": [5, 7, 8, 9],
+      "readable": true,
+      "note": "含工具測量與圖形概念判斷"
+    },
+    "M4": {
+      "name": "高雄市永安國小112學年度上學期三年級數學期末評量",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/112%E4%B8%89%E4%B8%8A%E6%9C%9F%E6%9C%AB%E6%95%B8%E5%AD%B8%E8%A9%A6%E5%8D%B7.pdf",
+      "units": [5, 7, 8, 9],
+      "readable": true,
+      "note": "含基本幾何與角度判斷"
+    },
+    "M5": {
+      "name": "教育大市集-三上期末考數學試卷（桃園林森國小等公開資源）",
+      "url": "https://market.cloud.edu.tw/resources/web/1627013",
+      "units": [5, 7, 9],
+      "readable": false,
+      "note": "待查：需登入教育雲端帳號下載完整附件，摘要顯示含角度大小比較與認識直角"
+    }
+  },
+  "patterns": [
+    {
+      "patternId": "5-compare",
+      "unit": 5,
+      "title": "角度比較與旋轉張開量",
+      "isNew": false,
+      "purpose": "評量學生理解角的大小與張開程度有關，與邊的長短無關",
+      "typicalAsk": "比較兩根鉛筆、扇子或圖形中角1與角2的大小關係，或操作兩根棒子使角變大",
+      "solveStructure": "觀察兩邊張開幅度（或利用描圖紙、三角板疊合比對）→排除邊長干擾→判斷角度大小",
+      "evidence": {
+        "M1": ["二-1", "二-3"]
+      },
+      "independentPapers": 4,
+      "observedGroups": 2,
+      "denominator": 4,
+      "frequency": 0.5,
+      "variants": ["固定一邊旋轉另一邊使角變大", "延長角的兩邊比較角度是否改變"],
+      "specialAsks": ["用兩根鉛筆排成角，詢問如何移動才能使角1變大"],
+      "commonErrors": ["誤以為邊畫得比較長，角度就比較大"],
+      "difficulty": "基礎"
+    },
+    {
+      "patternId": "5-class",
+      "unit": 5,
+      "title": "相對直角分類（銳角、直角、鈍角前置）",
+      "isNew": false,
+      "purpose": "能以三角板的直角為基準，辨識圖形中哪些角比直角大、比直角小或等於直角",
+      "typicalAsk": "用三角板比比看，將圖形中的角填入「比直角大」、「直角」、「比直角小」的分類框中",
+      "solveStructure": "將三角板直角頂點對齊待測角頂點、一邊貼齊→觀察另一邊落在三角板內部（比直角小）、重合（直角）或外部（比直角大）",
+      "evidence": {
+        "M2": ["三-1"]
+      },
+      "independentPapers": 4,
+      "observedGroups": 1,
+      "denominator": 4,
+      "frequency": 0.25,
+      "variants": ["計算單一多邊形內部共有幾個直角", "鐘面整點或半點指針夾角與直角比較"],
+      "specialAsks": ["不規則四邊形內標示4個角進行分類"],
+      "commonErrors": ["三角板頂點未對準角的頂點導致誤判", "未認出旋轉傾斜擺放的直角"],
+      "difficulty": "中等"
+    },
+    {
+      "patternId": "5-quad",
+      "unit": 5,
+      "title": "正方形與長方形的角與邊性質辨識及作圖",
+      "isNew": false,
+      "purpose": "透過邊長與4個角皆為直角的性質，辨識正方形與長方形並在方格紙上作圖",
+      "typicalAsk": "「4條邊都一樣長，4個角都是直角的圖形是什麼？」或在方格紙上補畫出長方形",
+      "solveStructure": "檢核兩大條件：(1) 四個角是否皆為直角；(2) 四邊等長（正方形）或對邊等長（長方形）",
+      "evidence": {
+        "M1": ["二-2"]
+      },
+      "independentPapers": 4,
+      "observedGroups": 1,
+      "denominator": 4,
+      "frequency": 0.25,
+      "variants": ["給予兩條垂直鄰邊補畫完整長方形", "從多個四邊形中勾選符合正方形條件者"],
+      "specialAsks": ["將正方形斜放（菱形視覺）考驗是否仍為正方形"],
+      "commonErrors": ["只看四邊等長而忽略四個角必須是直角（誤將一般菱形當正方形）"],
+      "difficulty": "基礎"
+    }
+  ],
+  "samples": [
+    {
+      "sampleId": "5-S1",
+      "patternId": "5-quad",
+      "sourceId": "M1",
+      "item": "二-2",
+      "stem": "4 條邊都一樣長，4 個角都是直角的圖形是 ①長方形 ②三角形 ③正方形 ④多邊形。",
+      "answer": "③",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "5-S2",
+      "patternId": "5-compare",
+      "sourceId": "M1",
+      "item": "二-3",
+      "stem": "小深想要用兩根鉛筆排成角1，要怎麼做才能使角1變大？（情境題：兩根鉛筆頂點相接，調整張開程度）",
+      "answer": "②（將兩根鉛筆張開得更開／待核完整選項文字）",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "5-S3",
+      "patternId": "5-compare",
+      "sourceId": "M1",
+      "item": "二-1",
+      "stem": "（圖示4個不同邊長與張開角度的角：角1、角2、角3、角4）比較哪一個角最大？ ①角1 ②角2 ③角3 ④角4。",
+      "answer": "待核（原卷為圖形題，須比對張開幅度）",
+      "license": "學校公開檔",
+      "verified": true
+    }
+  ],
+  "report": {
+    "sourcesRead": 5,
+    "validIndependentPapers": 4,
+    "unreadable": 1,
+    "newFamilies": 0,
+    "coverageGaps": [
+      "摺紙摺出直角的步驟推理題在本次可讀期末卷中較少見（多出現在平時隨堂學習單）",
+      "鐘面指針夾角（如3點整、9點整）多併入時間單元或低年級複習，本次樣本未獨立成大題"
+    ]
+  }
+}

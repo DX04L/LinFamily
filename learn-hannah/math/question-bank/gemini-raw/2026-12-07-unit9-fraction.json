@@ -1,0 +1,194 @@
+{
+  "sources": {
+    "M1": {
+      "name": "基隆市深美國小114學年度第一學期三年級數學期末評量（康軒）",
+      "url": "https://smps.kl.edu.tw/images/files/smps012/1141%E6%9C%AB3%E6%95%B8%E8%A7%A3.pdf",
+      "units": [5, 6, 7, 8, 9],
+      "readable": true,
+      "note": "含同分母比較、分數國字寫法比較（十二分之五）、8個1/11與9/11比較、10/10=1"
+    },
+    "M2": {
+      "name": "高雄市永安國小111學年度上學期三年級數學期末評量",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/111%E4%B8%89%E4%B8%8A%E6%95%B8%E5%AD%B8%E6%9C%9F%E6%9C%AB%E8%A9%95%E9%87%8F%E8%A9%A6%E5%8D%B7.pdf",
+      "units": [5, 7, 8, 9],
+      "readable": true,
+      "note": "含等於1的分數辨識（5/5與8/8一樣大）、離散量/連續量等分（1個蘋果平分6片，2片是幾個蘋果）"
+    },
+    "M3": {
+      "name": "高雄市永安國小112學年度上學期三年級數學期末評量",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/112%E4%B8%89%E4%B8%8A%E6%9C%9F%E6%9C%AB%E6%95%B8%E5%AD%B8%E8%A9%A6%E5%8D%B7.pdf",
+      "units": [5, 7, 8, 9],
+      "readable": true,
+      "note": "含分數數詞序列填空（6/10、□、□、9/10、□）"
+    },
+    "M4": {
+      "name": "臺北市中山國小109學年度第1學期三年級數學期末定期評量",
+      "url": "https://www.csps.tp.edu.tw/uploads/1612422004606nI38HSIa.pdf",
+      "units": [5, 6, 7, 8, 9],
+      "readable": true,
+      "note": "含白吐司分數塗色畫畫看題"
+    },
+    "M5": {
+      "name": "臺北市中山國小108學年度第1學期三年級數學期末定期評量",
+      "url": "https://www.csps.tp.edu.tw/uploads/1580950219125xs0IDucL.pdf",
+      "units": [5, 6, 7, 8, 9],
+      "readable": true,
+      "note": "含「下面哪一圖形有平分呢？」基礎概念選擇題"
+    }
+  },
+  "patterns": [
+    {
+      "patternId": "9-symbol",
+      "unit": 9,
+      "title": "分數讀寫、分子分母意義與「1」的等值表示",
+      "isNew": false,
+      "purpose": "認識分數記法、分子與分母的位置意義，並理解分子與分母相同時等於1",
+      "typicalAsk": "「十二分之五」記作（ ）；或下面哪個分數和 5/5 一樣大？",
+      "solveStructure": "平分的總份數寫在分母（下方），取的份數寫在分子（上方）；當取的份數＝平分總份數時，等於1個完整整體",
+      "evidence": {
+        "M1": ["二-填填看", "二-4"],
+        "M2": ["一-3"]
+      },
+      "independentPapers": 5,
+      "observedGroups": 3,
+      "denominator": 5,
+      "frequency": 0.6,
+      "variants": ["國字讀法轉分數記法", "判斷哪個分數等於1（如 8/8＝1、10/10＝1）"],
+      "specialAsks": ["在大小比較題中直接出「10/10（ ）1」"],
+      "commonErrors": ["讀寫順序顛倒，把「十二分之五」寫成「12/5」"],
+      "difficulty": "基礎"
+    },
+    {
+      "patternId": "9-quantity",
+      "unit": 9,
+      "title": "連續量與離散量的「平分」與單位分數計數",
+      "isNew": false,
+      "purpose": "理解平分的先決條件（每份一樣大），並能以分數表示整體中的部分量",
+      "typicalAsk": "把1個蘋果平分成6等分，1等分是1片，2片是幾個蘋果？或塗色表示指定分數",
+      "solveStructure": "確認整體「1」平分成N份→每1份是 1/N 個→取M份即為 M/N 個",
+      "evidence": {
+        "M2": ["一-4"],
+        "M4": ["五-3"],
+        "M5": ["一-1"]
+      },
+      "independentPapers": 5,
+      "observedGroups": 3,
+      "denominator": 5,
+      "frequency": 0.6,
+      "variants": ["辨識未平分之圖形（大小塊不同不可用分數表示）", "在長條吐司或圓形圖上塗色表示幾分之幾", "區分「2片」與「2/6個蘋果」的單位差異"],
+      "specialAsks": ["將整數「3條吐司」與分數「幾分之幾條吐司」混合出在畫圖題中"],
+      "commonErrors": ["未注意到圖形沒有「平分」就直接數塗色塊數", "把「2片」誤答成「2個蘋果」"],
+      "difficulty": "中等"
+    },
+    {
+      "patternId": "9-sequence",
+      "unit": 9,
+      "title": "同分母分數數詞序列與數線定位",
+      "isNew": false,
+      "purpose": "能以單位分數（1/N）為計數單位進行累加，填補分數序列或數線刻度",
+      "typicalAsk": "按照順序填入分數：6/10 →（ ）→（ ）→ 9/10 →（ ）",
+      "solveStructure": "觀察分母固定（如10）→分子依序加1（6/10、7/10、8/10、9/10、10/10）",
+      "evidence": {
+        "M3": ["二-1"]
+      },
+      "independentPapers": 5,
+      "observedGroups": 1,
+      "denominator": 5,
+      "frequency": 0.2,
+      "variants": ["遞減分數序列（如 9/12、8/12、□）", "在0到1的數線上標示幾分之幾的位置", "最後一格寫成 10/10 或 1"],
+      "specialAsks": ["序列末端停在 10/10，測驗學生是否知道接著 9/10 後面是 10/10（或1）"],
+      "commonErrors": ["分母跟著一起加1（誤寫成 7/11）"],
+      "difficulty": "基礎"
+    },
+    {
+      "patternId": "9-compare",
+      "unit": 9,
+      "title": "同分母分數大小比較（含單位分數個數轉換）",
+      "isNew": false,
+      "purpose": "能比較同分母真分數的大小，並理解「M個 1/N」即為「M/N」",
+      "typicalAsk": "比比看，填入＞、＜或＝：9/11（ ）8 個 1/11",
+      "solveStructure": "將「8個 1/11」轉換為分數「8/11」→分母相同時比較分子大小（9＞8，故 9/11 ＞ 8/11）",
+      "evidence": {
+        "M1": ["二-比大小", "二-3"]
+      },
+      "independentPapers": 5,
+      "observedGroups": 2,
+      "denominator": 5,
+      "frequency": 0.4,
+      "variants": ["純數字同分母比較", "國字分數與阿拉伯數字分數混合比較（如 4/12 與 十二分之五）", "「M個 1/N」與「K/N」比較"],
+      "specialAsks": ["刻意把「8個 1/11」寫成文字敘述，考驗單位分數累加概念"],
+      "commonErrors": ["只看到分子「8」與「9」比較對，但遇到「1」與「10/10」比較時誤以為 10/10 比較大"],
+      "difficulty": "中等"
+    },
+    {
+      "patternId": "9-fold",
+      "unit": 9,
+      "title": "對摺等分與倍數分割推理",
+      "isNew": false,
+      "purpose": "理解色紙或繩子連續對摺時，份數呈現2倍、4倍、8倍變化的等分概念",
+      "typicalAsk": "一張正方形色紙對摺1次平分成2份，再對摺1次（共對摺2次）平分成幾份？每份是幾分之幾張？",
+      "solveStructure": "對摺1次→2份（1/2）；對摺2次→2×2＝4份（1/4）；對摺3次→4×2＝8份（1/8）",
+      "evidence": {},
+      "independentPapers": 5,
+      "observedGroups": 0,
+      "denominator": 5,
+      "frequency": 0.0,
+      "variants": ["對摺2次後塗色其中1份問占全體幾分之幾", "繩子對摺再對摺後剪開"],
+      "specialAsks": ["對摺3次分成8份的逆向推理"],
+      "commonErrors": ["誤以為對摺2次是分成2份，對摺3次是分成3份"],
+      "difficulty": "進階"
+    }
+  ],
+  "samples": [
+    {
+      "sampleId": "9-S1",
+      "patternId": "9-compare",
+      "sourceId": "M1",
+      "item": "二-3",
+      "stem": "比比看，在（ ）裡填入 ＞、＜ 或 ＝： 9/11 （ ） 8 個 1/11",
+      "answer": "＞",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "9-S2",
+      "patternId": "9-symbol",
+      "sourceId": "M2",
+      "item": "一-3",
+      "stem": "選擇題：下面哪個分數跟 5/5 一樣大？ ① 4/6 ② 6/7 ③ 8/8 ④ 6/9",
+      "answer": "③",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "9-S3",
+      "patternId": "9-quantity",
+      "sourceId": "M2",
+      "item": "一-4",
+      "stem": "選擇題：兆婷把 1 個蘋果平分成 6 等分，1 等分是 1 片，2 片是幾個蘋果？ ① 1 個 ② 2 個 ③ 1/6 個 ④ 2/6 個",
+      "answer": "④",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "9-S4",
+      "patternId": "9-sequence",
+      "sourceId": "M3",
+      "item": "二-1",
+      "stem": "按照順序填入分數： 6/10 →（ ）→（ ）→ 9/10 →（ ）",
+      "answer": "7/10、8/10、10/10（或 1）",
+      "license": "學校公開檔",
+      "verified": true
+    }
+  ],
+  "report": {
+    "sourcesRead": 5,
+    "validIndependentPapers": 5,
+    "unreadable": 0,
+    "newFamilies": 0,
+    "coverageGaps": [
+      "9-fold（色紙連續對摺2次、3次之倍數分割推理）在本批5份期末考卷中未直接出現，多見於平時實作單或期中/單元卷",
+      "以長度或容量單位表示分數的複合情境（如 1 公尺＝100 公分，1/10 公尺是幾公分）部分學校會移至三下或四上小數銜接單元測驗"
+    ]
+  }
+}

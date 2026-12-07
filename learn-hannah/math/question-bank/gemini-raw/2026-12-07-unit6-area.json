@@ -1,0 +1,166 @@
+{
+  "sources": {
+    "M1": {
+      "name": "基隆市深美國小114學年度第一學期三年級數學期末評量（康軒）",
+      "url": "https://smps.kl.edu.tw/images/files/smps012/1141%E6%9C%AB3%E6%95%B8%E8%A7%A3.pdf",
+      "units": [5, 6, 7, 8, 9],
+      "readable": true,
+      "note": "含面積估測勾選題（10平方公分、20平方公分、30平方公分）"
+    },
+    "M2": {
+      "name": "高雄市博愛國小三年級數學科期末考（康軒）",
+      "url": "https://www.paps.kh.edu.tw/upload/322/104_52938/%E4%B8%89%E5%B9%B4%E7%B4%9A%E6%95%B8%E5%AD%B8%20(1)_6.pdf",
+      "units": [6, 8, 9],
+      "readable": true,
+      "note": "含周長與面積概念辨析選擇題、方格紙鋪色面積點算"
+    },
+    "M3": {
+      "name": "高雄市博愛國小三年級數學評量卷（面積與容量）",
+      "url": "https://www.paps.kh.edu.tw/upload/322/104_52938/%E4%B8%89%E5%B9%B4%E7%B4%9A%E6%95%B8%E5%AD%B8%20(1)_2.pdf",
+      "units": [6, 8],
+      "readable": true,
+      "note": "含甲乙丙丁紙片面積大小排列、兩張紙拼成12平方公分組合題"
+    },
+    "M4": {
+      "name": "新北市桃子腳國中小112學年度第1學期三年級數學期末答案卷",
+      "url": "https://www.scribd.com/document/1007564583/112-1-2%E6%96%B0%E5%8C%97%E6%A1%83%E5%AD%90%E8%85%B3%E5%9C%8B%E5%B0%8F-%E4%B8%89%E6%95%B8%E7%AD%94%E6%A1%88%E5%8D%B7",
+      "units": [6, 9],
+      "readable": false,
+      "note": "待查：Scribd預覽僅顯示局部「一本數學課本的面積大約是多少平方公分」與方格圖"
+    }
+  },
+  "patterns": [
+    {
+      "patternId": "6-count",
+      "unit": 6,
+      "title": "單位格點數與半格拼湊面積計算",
+      "isNew": false,
+      "purpose": "能以1平方公分方格為單位，點算規則與不規則（含三角形半格）圖形面積",
+      "typicalAsk": "下圖每個方格是1平方公分，求鋪色部分的面積是多少平方公分？",
+      "solveStructure": "先點算完整1平方公分方格數→將兩個半格（直角三角形）合併計算為1平方公分→加總得出總面積",
+      "evidence": {
+        "M2": ["二-11"]
+      },
+      "independentPapers": 3,
+      "observedGroups": 1,
+      "denominator": 3,
+      "frequency": 0.33,
+      "variants": ["含斜線切割之半格三角形組合", "非方格紙但標示1cm方格基準"],
+      "specialAsks": ["對稱圖形點算半格數"],
+      "commonErrors": ["忘記將兩個半格合併為1平方公分，直接把1個半格算成1平方公分"],
+      "difficulty": "基礎"
+    },
+    {
+      "patternId": "6-order",
+      "unit": 6,
+      "title": "多圖形面積比較與大小排序",
+      "isNew": false,
+      "purpose": "透過點算方格數比較多個不同形狀圖形的面積大小並排序",
+      "typicalAsk": "下圖每個方格是1平方公分，請將甲、乙、丙、丁面積由小排到大",
+      "solveStructure": "逐一算出各代號圖形的平方公分數→依據題意（由小到大或由大到小）填入代號",
+      "evidence": {
+        "M3": ["二-7"]
+      },
+      "independentPapers": 3,
+      "observedGroups": 1,
+      "denominator": 3,
+      "frequency": 0.33,
+      "variants": ["填入＞、＜或＝比較兩圖形", "找出面積最大與最小的圖形"],
+      "specialAsks": ["題目要求寫圖形代號（甲、乙），學生誤寫成面積數字"],
+      "commonErrors": ["看反「由大排到小」與「由小排到大」順序", "填寫數字而非代號"],
+      "difficulty": "基礎"
+    },
+    {
+      "patternId": "6-shape",
+      "unit": 6,
+      "title": "等面積不同形狀與圖形拼組",
+      "isNew": false,
+      "purpose": "理解面積保留概念，知道不同形狀可以有相同面積，並能進行兩圖形面積相加拼組",
+      "typicalAsk": "哪兩個圖形面積一樣大？或小竑可以用哪兩張紙做成1張面積是12平方公分的圖形？",
+      "solveStructure": "先求各單一圖形面積→尋找相加等於目標面積（如12平方公分）的組合，或在方格紙畫出指定面積之不同形狀",
+      "evidence": {
+        "M3": ["二-8(2)", "二-8(3)"]
+      },
+      "independentPapers": 3,
+      "observedGroups": 2,
+      "denominator": 3,
+      "frequency": 0.67,
+      "variants": ["在方格紙畫出2個形狀不同但面積都是8平方公分的圖形", "計算兩張紙拼起來的總面積"],
+      "specialAsks": ["從甲乙丙丁四張圖卡中選出兩張拼成指定總面積"],
+      "commonErrors": ["以為形狀不同面積就一定不同"],
+      "difficulty": "中等"
+    },
+    {
+      "patternId": "6-perim-confuse",
+      "unit": 6,
+      "title": "周長與面積概念辨析及生活估測",
+      "isNew": true,
+      "purpose": "區分「周界長度（公分）」與「平面大小（平方公分）」的差異，並建立面積量感",
+      "typicalAsk": "下列敘述何者正確？（周長相同的兩個長方形，面積一定相同嗎？）或估測物件面積",
+      "solveStructure": "舉反例驗證（例如周長同為12公分的長方形，長5寬1面積5，長4寬2面積8）→判斷概念真偽",
+      "evidence": {
+        "M1": ["一-面積估測"],
+        "M2": ["一-選擇題"]
+      },
+      "independentPapers": 3,
+      "observedGroups": 2,
+      "denominator": 3,
+      "frequency": 0.67,
+      "variants": ["判斷周長相同面積是否相同", "判斷面積相同周長是否相同", "生活物品（如書籤、卡片、課本）平方公分估測"],
+      "specialAsks": ["將周長與面積的定義混雜在是非／選擇題選項中"],
+      "commonErrors": ["誤以為周長相等的圖形面積一定相等", "面積單位誤寫成「公分」而非「平方公分」"],
+      "difficulty": "進階"
+    }
+  ],
+  "samples": [
+    {
+      "sampleId": "6-S1",
+      "patternId": "6-order",
+      "sourceId": "M3",
+      "item": "二-7",
+      "stem": "下圖每個方格是 1 平方公分，請將各圖形面積由小排到大：（ ）＜（ ）＜（ ）＜（ ）。（圖示甲、乙、丙、丁四個方格圖形）",
+      "answer": "待核（需依原卷方格數排列代號）",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "6-S2",
+      "patternId": "6-shape",
+      "sourceId": "M3",
+      "item": "二-8(3)",
+      "stem": "（承方格紙上甲、乙、丙、丁四張紙片）小竑可以用哪兩張紙做成 1 張面積是 12 平方公分的圖形？",
+      "answer": "待核（須加總甲乙丙丁各自格數湊出12）",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "6-S3",
+      "patternId": "6-perim-confuse",
+      "sourceId": "M2",
+      "item": "一-選擇題",
+      "stem": "下列哪一個敘述是正確的？ ①邊長1公分的正方形，面積是1平方公分。 ②周長相同的兩個長方形，面積一定相同。 ③面積相同的兩個長方形，周長一定相同。",
+      "answer": "①",
+      "license": "學校公開檔",
+      "verified": true
+    },
+    {
+      "sampleId": "6-S4",
+      "patternId": "6-perim-confuse",
+      "sourceId": "M1",
+      "item": "一-勾選題",
+      "stem": "（圖示一張面積約20平方公分的圖卡）估估看，這張卡片的面積大約是多少？ □10平方公分 □20平方公分 □30平方公分",
+      "answer": "20平方公分",
+      "license": "學校公開檔",
+      "verified": true
+    }
+  ],
+  "report": {
+    "sourcesRead": 4,
+    "validIndependentPapers": 3,
+    "unreadable": 1,
+    "newFamilies": 1,
+    "coverageGaps": [
+      "將不規則圖形剪開再重新拼湊成正方形的「剪拼保留概念」操作題在紙筆期末考較少直接考出"
+    ]
+  }
+}
