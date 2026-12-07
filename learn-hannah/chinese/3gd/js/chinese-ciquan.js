@@ -16,6 +16,30 @@
   }
   // 課文內建圈詞 → 題目（已校對，不必問 AI）
   function fromLesson(c) { return { w: plain(c.w), sent: c.sent, mean: c.mean, h2: '注音：' + (c.zy || []).join(' '), src: 'lesson' }; }
+  // 家長用自己的 AI：產生提示詞、檢查貼回的結果（外部文字一律當不可信：只收固定欄位、限制長度、擋洩漏答案）
+  function buildPrompt(words) {
+    return `你是台灣國小三年級的國語老師，請幫小朋友出「圈詞」填空練習。小朋友會把答案寫在紙上，所以題目要讓他能想出那個詞。\n\n請為下面每個詞各出一題，只輸出 JSON 陣列，不要加任何說明，也不要用 Markdown 程式碼框。格式：\n[{"w":"詞語（照原樣）","sent":"一個適合三年級、生活化的短句，詞語的位置換成 [] （恰好一個 []，句中不可再出現該詞）","mean":"用小朋友聽得懂的話解釋詞義，不可含該詞本身","h2":"第二層線索：近義詞、情境，或這個詞某個字的部首或結構，但不可直接說出整個詞"}]\n\n規則：繁體中文（台灣用語）；每個詞一題、順序照清單；不要有個資或不適合兒童的內容。\n\n詞語清單：${words.join('、')}`;
+  }
+  function validateItems(words, raw) {
+    let txt = String(raw ?? '').trim().replace(/^```[a-z]*\s*|```\s*$/gi, '').trim();
+    const i = Math.min(...['[', '{'].map(c => { const k = txt.indexOf(c); return k < 0 ? 1e9 : k; })), j = Math.max(txt.lastIndexOf(']'), txt.lastIndexOf('}'));
+    if (i === 1e9 || j < i) return { items: [], problems: [], parseError: '看不到 JSON。請確認貼的是 AI 回的整段內容，格式是以 [ 開頭的清單。' };
+    let data; try { data = JSON.parse(txt.slice(i, j + 1)); } catch (e) { return { items: [], problems: [], parseError: 'JSON 格式有錯（可能被截斷或多了文字）。請請 AI 再輸出一次，並說「只輸出 JSON」。' }; }
+    const arr = Array.isArray(data) ? data : Array.isArray(data && data.items) ? data.items : null;
+    if (!arr) return { items: [], problems: [], parseError: '格式不對：需要一個題目清單。' };
+    const items = [], problems = [];
+    for (const w of words) {
+      const it = arr.find(x => x && x.w === w);
+      if (!it) { problems.push({ w, why: 'AI 沒有出這個詞的題' }); continue; }
+      const sent = String(it.sent ?? '').trim().slice(0, 80), mean = String(it.mean ?? '').trim().slice(0, 80), h2 = String(it.h2 ?? '').trim().slice(0, 80);
+      if ((sent.match(/\[\]/g) || []).length !== 1) { problems.push({ w, why: '句子要剛好有一個 []' }); continue; }
+      if (sent.replace('[]', '').includes(w)) { problems.push({ w, why: '句子裡直接寫出了答案' }); continue; }
+      if (!mean || !h2) { problems.push({ w, why: '缺少解釋或線索' }); continue; }
+      const mask = t => t.split(w).join('○'.repeat(w.length));
+      items.push({ w, sent, mean: mask(mean), h2: mask(h2), src: 'self' });
+    }
+    return { items, problems, parseError: '' };
+  }
   function hint3(w) { return `一共 ${w.length} 個字，第一個字是「${w[0]}」。`; }
   function hintsOf(it) { return [`意思：${it.mean}`, it.h2, hint3(it.w)]; }
   // 一輪的狀態：queue 是待答順序；錯的稍後再出（隔 3 題），全部 done 才結束
@@ -78,16 +102,37 @@
       <div class="card"><b>1. 輸入要練習的圈詞</b><p class="muted" style="margin:6px 0">用頓號、逗號、空白或換行分開；可以打字，也可以用鍵盤的語音輸入。最多 ${MAX} 個。</p>
       <textarea id="cqText" class="cq-ta" placeholder="例如：理髮店、圍巾、近視眼">${esc(st.text)}</textarea>
       <div class="cq-row"><button class="btn ghost" id="cqLesson">📚 帶入本課圈詞（${lessonWords.length} 個）</button><button class="btn" id="cqGo">出題</button></div><p id="cqMsg" class="muted" role="status"></p></div>
+      <details class="card" id="cqSelf"><summary><b>👨‍👩‍👧 家長：用自己的 AI 出題</b></summary>
+        <p class="muted" style="margin:8px 0">站上的 AI 出不了題時，可以用你自己的 AI（ChatGPT、Gemini、Claude 都可以）。題目只存在這台裝置。</p>
+        <ol style="margin:0 0 8px;padding-left:22px"><li>先在上面輸入圈詞。</li><li><button class="btn ghost" id="cqCopy" style="min-height:40px;padding:6px 14px">📋 複製提示詞</button></li><li>到你的 AI 貼上提示詞，等它回答。</li><li>把 AI 回的整段貼在下面。</li></ol>
+        <textarea id="cqPaste" class="cq-ta" placeholder="貼上 AI 回的內容（以 [ 開頭的清單）"></textarea>
+        <div class="cq-row"><button class="btn" id="cqCheck">檢查並開始</button></div><p id="cqSelfMsg" class="muted" role="status"></p></details>
       ${going ? `<div class="card"><b>上次練習還沒完成</b><p>已打勾 ${s.done.length} / ${st.items.length}，得分 ${s.score}。</p><div class="cq-row"><button class="btn" id="cqResume">繼續練習</button></div></div>` : ''}
       ${st.bestEver ? `<p class="muted">歷史最高連續得分：${st.bestEver} 個</p>` : ''}`;
       const ta = app.querySelector('#cqText'), msg = app.querySelector('#cqMsg');
       app.querySelector('#cqLesson').onclick = () => { ta.value = lessonWords.join('、'); };
       if (going) app.querySelector('#cqResume').onclick = practice;
+      const selfMsg = app.querySelector('#cqSelfMsg');
+      app.querySelector('#cqCopy').onclick = async () => {
+        const words = parseWords(ta.value); st.text = ta.value; if (!words.length) { selfMsg.textContent = '先在上面輸入至少一個詞。'; return; }
+        const txt = buildPrompt(words);
+        try { await navigator.clipboard.writeText(txt); selfMsg.textContent = '已複製！到你的 AI 貼上。'; }
+        catch (e) { const t = document.createElement('textarea'); t.value = txt; t.className = 'cq-ta'; selfMsg.textContent = '瀏覽器不讓我自動複製，請長按下面的文字全選後複製：'; selfMsg.after(t); t.select(); }
+      };
+      app.querySelector('#cqCheck').onclick = () => {
+        const words = parseWords(ta.value); st.text = ta.value; if (!words.length) { selfMsg.textContent = '先在上面輸入圈詞，再貼 AI 的回答。'; return; }
+        const r = validateItems(words, app.querySelector('#cqPaste').value);
+        if (r.parseError) { selfMsg.textContent = r.parseError; return; }
+        if (!r.items.length) { selfMsg.textContent = '沒有任何題目可用：' + r.problems.map(x => `「${x.w}」${x.why}`).join('；'); return; }
+        st.items = words.map(w => r.items.find(i => i.w === w)).filter(Boolean); st.session = newSession(st.items); save();
+        if (r.problems.length) toast('這幾個詞不能用，已略過：' + r.problems.map(x => `${x.w}（${x.why}）`).join('、'));
+        practice();
+      };
       app.querySelector('#cqGo').onclick = async e => {
         const words = parseWords(ta.value); st.text = ta.value;
         if (!words.length) { msg.textContent = '先輸入至少一個詞。'; return; }
         const items = [], need = [], bank = await loadBank();
-        for (const w of words) { const c = (L.ci || []).find(x => plain(x.w) === w), old = item(w), b = bank[w]; if (c) items.push(fromLesson(c)); else if (b) items.push({ w, sent: b.sent, mean: b.mean, h2: b.h2, src: 'bank' }); else if (old && old.src === 'ai') items.push(old); else need.push(w); }
+        for (const w of words) { const c = (L.ci || []).find(x => plain(x.w) === w), old = item(w), b = bank[w]; if (c) items.push(fromLesson(c)); else if (b) items.push({ w, sent: b.sent, mean: b.mean, h2: b.h2, src: 'bank' }); else if (old && (old.src === 'ai' || old.src === 'self')) items.push(old); else need.push(w); }
         e.target.disabled = true; msg.textContent = need.length ? 'AI 正在出題，約 5～15 秒…' : '';
         let miss = [];
         if (need.length) { try { const got = await generate(need); items.push(...got); miss = need.filter(w => !got.some(g => g.w === w)); } catch (err) { msg.textContent = err.message; e.target.disabled = false; save(); return; } }
@@ -128,5 +173,5 @@
     }
     setup();
   }
-  return { parseWords, fromLesson, hintsOf, hint3, newSession, answer, feedback, finished, mount };
+  return { parseWords, buildPrompt, validateItems, fromLesson, hintsOf, hint3, newSession, answer, feedback, finished, mount };
 });

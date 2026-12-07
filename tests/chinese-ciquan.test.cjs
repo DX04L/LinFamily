@@ -23,6 +23,15 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
   {w:'近視眼',sent:'[]和[]',mean:'x',h2:'y'},
   {w:'失誤',sent:'比賽時一個[]害他輸了。',mean:'不小心做錯',h2:''}]);
  assert.deepEqual(r.map(x=>x.w),['圍巾']);assert.equal(r[0].mean,'○○是保暖的布');
+ // 4b. 家長自備 AI：提示詞含詞語；貼回的內容（含程式碼框、前後多餘文字）可解析；壞題會被擋並說明原因
+ const P=C.buildPrompt(['圍巾','眼鏡']);assert.ok(P.includes('圍巾、眼鏡')&&P.includes('只輸出 JSON'));
+ const good='好的，以下是題目：\n```json\n[{"w":"圍巾","sent":"冬天我戴上[]。","mean":"圍巾是保暖的布","h2":"有「巾」字"},{"w":"眼鏡","sent":"他戴著眼鏡[]。","mean":"x","h2":"y"},{"w":"漏","sent":"沒有空格","mean":"x","h2":"y"}]\n```\n希望有幫助';
+ const v=C.validateItems(['圍巾','眼鏡','漏','缺'],good);
+ assert.deepEqual(v.items.map(x=>x.w),['圍巾']);assert.equal(v.items[0].mean,'○○是保暖的布');assert.equal(v.items[0].src,'self');
+ assert.deepEqual(v.problems.map(x=>x.w),['眼鏡','漏','缺']);assert.ok(v.problems[0].why.includes('答案'));
+ assert.ok(C.validateItems(['圍巾'],'今天天氣很好').parseError);assert.ok(C.validateItems(['圍巾'],'[{"w":').parseError);
+ assert.equal(C.validateItems(['圍巾'],'{"items":[{"w":"圍巾","sent":"戴[]","mean":"a","h2":"b"}]}').items.length,1);
+ assert.equal(C.validateItems(['圍巾'],'[{"w":"圍巾","sent":"<img src=x onerror=alert(1)>[]","mean":"a","h2":"b"}]').items[0].sent.length<=80,true);
  // 5. 瀏覽器：課內詞不需 AI；自訂詞走 /api/learn-ciquan；紙上寫→看答案→打勾
  const {chromium}=require('playwright');const b=await chromium.launch({headless:true});
  try{
@@ -63,6 +72,12 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    // 重新整理後仍在（本機保存），可再練一次
    await page.reload();await page.locator('#cqText').waitFor();
    assert.equal(await page.locator('#cqText').inputValue(),'理髮店、圍巾、測試詞');
+   // 家長自備 AI：貼回結果後直接開始練習，且不呼叫站上 AI
+   await page.goto(url+'#/l08/ciquan');await page.locator('#cqText').waitFor();aiCalls=0;
+   await page.evaluate(()=>localStorage.removeItem('linfamily_learn_3gd_ciquan_v1_l08'));await page.reload();await page.locator('#cqText').waitFor();
+   await page.locator('#cqText').fill('甲乙、丙丁');await page.locator('#cqSelf summary').click();
+   await page.locator('#cqPaste').fill('[{"w":"甲乙","sent":"我喜歡[]。","mean":"解釋","h2":"線索"},{"w":"丙丁","sent":"他有[]。","mean":"解釋二","h2":"線索二"}]');
+   await page.locator('#cqCheck').click();await page.locator('.cq-sent').waitFor();assert.equal(await page.locator('.cq-chip').count(),2);assert.equal(aiCalls,0);
    await c.close();
   }
  }finally{await b.close();}
