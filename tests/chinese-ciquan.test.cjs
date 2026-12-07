@@ -36,6 +36,21 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
  s=C.newSession(mk(3),rnd0);const w0=s.cur;C.answer(s,false,rnd0);let cb=false,ma=false,safe=0;
  while(!(cb&&ma)&&safe++<200){const w=s.cur;C.answer(s,true,rnd0);if(w===w0&&s.last.comeback)cb=true;if(s.last.mastered)ma=true;}
  assert.ok(cb,'逆轉回饋');assert.ok(ma,'穩固回饋');
+ // 雲端同步：誰新誰為準；沒登入不出錯；寫入合併成一份文件、離開頁面補寫
+ {const Y=require('../learn-hannah/chinese/3gd/js/chinese-ciquan-sync.js');
+  assert.equal(Y.choose({items:[1],at:5},{at:9}),'cloud');assert.equal(Y.choose({items:[1],at:9},{at:5}),'local');assert.equal(Y.choose({items:[1],at:5},{at:5}),'none');
+  assert.equal(Y.choose({items:[],at:0},{at:1}),'cloud');assert.equal(Y.choose({items:[1],at:3},null),'local');
+  const store={};const db={collection:c=>({doc:e=>({get:async()=>({exists:!!store[c+e],data:()=>store[c+e]}),set:async(d)=>{const o=store[c+e]||{};store[c+e]={lessons:{...(o.lessons||{}),...d.lessons}};}})})};
+  const auth={ready:Promise.resolve({email:'a@x.com'}),db};let fire;const tm=(f)=>{fire=f;return 1;};
+  const y=Y.create({lessonId:'l09',auth,setTimer:tm,clearTimer:()=>{}});
+  assert.equal(await y.pull(),null);
+  y.push({items:[{w:'醫生'}],at:100,bestEver:3});y.push({items:[{w:'醫生'}],at:200,bestEver:4});assert.ok(fire,'延遲合併寫');
+  assert.equal(await y.flush(),true);const got=await y.pull();assert.equal(got.at,200);assert.equal(got.st.bestEver,4);
+  const y2=Y.create({lessonId:'l08',auth,setTimer:tm,clearTimer:()=>{}});y2.push({items:[1],at:5});await y2.flush();
+  assert.ok(store['school_ciquana@x.com'].lessons.l09&&store['school_ciquana@x.com'].lessons.l08,'每課各一格，不互蓋');
+  const y3=Y.create({lessonId:'l09',auth:null});assert.equal(await y3.pull(),null);assert.equal(await y3.flush(),false);
+  const bad=Y.create({lessonId:'l09',auth:{ready:Promise.resolve({email:'a@x.com'}),db:{collection:()=>({doc:()=>({get:async()=>{throw new Error('x');},set:async()=>{throw new Error('x');}})})}},setTimer:tm,clearTimer:()=>{}});
+  assert.equal(await bad.pull(),null);bad.push({items:[1],at:1});assert.equal(await bad.flush(),false);}
  // 只有一個詞也不會當掉
  s=C.newSession(mk(1),rnd0);C.answer(s,true,rnd0);assert.equal(s.cur,'詞A');
  // 4. 伺服器出題檢查：洩漏答案、沒有 []、重複 [] 都剔除；解釋裡的詞被遮蔽
@@ -63,7 +78,7 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    await c.addInitScript(()=>{
     const u={email:'darren710404@gmail.com',emailVerified:true,getIdToken:async()=>'test-only'};
     const auth=()=>({currentUser:u,setPersistence:()=>Promise.resolve(),onAuthStateChanged:fn=>queueMicrotask(()=>fn(u))});
-    auth.Auth={Persistence:{LOCAL:'local'}};const doc=()=>({get:async()=>({exists:false,data:()=>({})}),set:async()=>{}}),fs=()=>({enablePersistence:()=>Promise.resolve(),collection:()=>({doc})});fs.FieldValue={serverTimestamp:()=>0,increment:n=>n};window.firebase={apps:[{}],auth,firestore:fs};
+    auth.Auth={Persistence:{LOCAL:'local'}};const fs=()=>({enablePersistence:()=>Promise.resolve(),collection:n=>({doc:()=>({get:async()=>{const cl=n==='school_ciquan'&&localStorage.getItem('__cloud');return cl?{exists:true,data:()=>JSON.parse(cl)}:{exists:false,data:()=>({})};},set:async()=>{}})})});fs.FieldValue={serverTimestamp:()=>0,increment:n=>n};window.firebase={apps:[{}],auth,firestore:fs};
    });
    let aiCalls=0;
    await c.route('**/*',async r=>{const u=r.request().url();
@@ -104,6 +119,11 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    await page.locator('#cqText').fill('甲乙、丙丁');await page.locator('#cqSelf summary').click();
    await page.locator('#cqPaste').fill('[{"w":"甲乙","sent":"我喜歡[]。","mean":"解釋","h2":"線索"},{"w":"丙丁","sent":"他有[]。","mean":"解釋二","h2":"線索二"}]');
    await page.locator('#cqCheck').click();await page.locator('.cq-sent').waitFor();assert.equal(await page.locator('.cq-chip').count(),2);assert.equal(aiCalls,0);
+   // 雲端較新：清掉本機後重新載入，會接上雲端的詞與進度（換裝置情境）
+   await page.evaluate(()=>{const st={text:'',items:[{w:'雲詞',sent:'我有[]。',mean:'m',h2:'h',src:'bank'}],bestEver:7,ai:{date:'',n:0},session:{turn:0,words:{雲詞:{seen:0,wrong:0,hints:0,fails:0,clean:0,due:0,last:''}},prev:'',cur:'雲詞',streak:0,best:2,tries:0,hint:0,shown:false,last:null}};
+    localStorage.setItem('__cloud',JSON.stringify({lessons:{l08:{at:9e12,st:JSON.stringify(st)}}}));localStorage.removeItem('linfamily_learn_3gd_ciquan_v1_l08');});
+   await page.reload();await page.getByText('繼續上次的練習').waitFor({timeout:8000});
+   assert.ok((await page.locator('#app, body').first().innerText()).includes('歷史最高連勝：7'),'帶入雲端的歷史最高');
    await c.close();
   }
  }finally{await b.close();}

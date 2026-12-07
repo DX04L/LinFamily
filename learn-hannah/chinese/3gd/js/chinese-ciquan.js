@@ -103,7 +103,8 @@
     const { L, app, head, zy, esc, toast, TTS } = ctx, key = 'linfamily_learn_3gd_ciquan_v1_' + L.id;
     let st = { text: '', items: [], session: null, bestEver: 0, ai: { date: '', n: 0 } };
     try { const r = JSON.parse(localStorage.getItem(key)); if (r && Array.isArray(r.items)) { st = { ...st, ...r }; if (st.session && !st.session.words) st.session = null; } } catch (e) {}
-    const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { toast('本機儲存失敗，請先不要關閉頁面。'); } };
+    const Sync = (typeof window !== 'undefined' && window.CiquanSync) || null, sync = Sync ? Sync.create({ lessonId: L.id }) : null, at0 = st.at || 0;
+    const save = () => { st.at = Date.now(); if (sync) sync.push(st); try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { toast('本機儲存失敗，請先不要關閉頁面。'); } };
     const back = () => { location.hash = '#/' + L.id; };
     const setHead = t => { head(t, true); const b = document.querySelector('#setBtn'); if (b) b.hidden = true; };
     const item = w => st.items.find(i => i.w === w);
@@ -203,6 +204,14 @@
     }
 
     setup();
+    // 登入後把雲端較新的紀錄接過來（只在這次還沒動過本機資料時，且停在設定頁才換畫面，不打斷練習）
+    if (sync) sync.pull().then(rec => {
+      if (!rec) { if (st.items.length) { st.at = st.at || Date.now(); sync.push(st); } return; }
+      if ((st.at || 0) !== at0) { sync.push(st); return; }
+      const w = Sync.choose(st, rec);
+      if (w === 'cloud') { st = { text: '', items: [], session: null, bestEver: 0, ai: { date: '', n: 0 }, ...rec.st, at: rec.at }; try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} if (app.querySelector('#cqCheck')) setup(); }
+      else if (w === 'local') sync.push(st);
+    });
   }
   return { parseWords, buildPrompt, validateItems, fromLesson, hintsOf, hint3, newSession, pick, answer, feedback, mount };
 });

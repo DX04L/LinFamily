@@ -16,7 +16,7 @@ service cloud.firestore {
     function isAdmin() { return isSuper() || (isMember() && memberDoc().data.role == 'admin'); }
 
     // ---- 快樂小學堂（learn-hannah）----
-    // school_users/{email}：role student|guardian|admin、active、name；school_stats/{email}：每個題型答對／答錯彙總；school_backup/{email}：本機進度備份
+    // school_users/{email}：role student|guardian|admin、active、name；school_stats/{email}：每個題型答對／答錯彙總；school_backup/{email}：本機進度備份；school_ciquan/{email}：圈詞練習紀錄
     function schoolDoc() { return get(/databases/$(database)/documents/school_users/$(myEmail())); }
     function inSchool() { return signedIn() && exists(/databases/$(database)/documents/school_users/$(myEmail())) && schoolDoc().data.get('active', true) == true; }
     function schoolRole() { return schoolDoc().data.get('role', 'student'); }
@@ -37,6 +37,11 @@ service cloud.firestore {
     match /school_stats/{email} {
       allow get, create, update: if signedIn() && myEmail() == email && canStudy();
       allow get, list: if isSchoolAdmin() || (inSchool() && schoolRole() == 'guardian');
+    }
+    // 圈詞練習紀錄（跟著帳號走，換裝置接續；內含每個詞的答錯／提示次數，模擬考會讀）
+    match /school_ciquan/{email} {
+      allow get, create, update: if signedIn() && myEmail() == email && canStudy();
+      allow get: if isSchoolAdmin();
     }
     match /school_backup/{email} {
       allow get, create, update: if signedIn() && myEmail() == email && canStudy();
