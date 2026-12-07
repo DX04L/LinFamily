@@ -89,6 +89,24 @@
     const s = { turn: 0, words, prev: '', cur: '', streak: 0, best: 0, tries: 0, hint: 0, hl: [], pick: false, shown: false, last: null };
     s.cur = pick(s, rnd); return s;
   }
+  // 重新出題／加詞：保留原本的詞和作答紀錄，把新的加進來（改來改去、漏掉都不會洗掉紀錄）。移除的詞紀錄收進 hist，之後加回來還在。
+  const blankStat = () => ({ seen: 0, wrong: 0, hints: 0, fails: 0, clean: 0, due: 0, last: '' });
+  function mergeItems(st, newItems, rnd = Math.random) {
+    const all = st.items.map(o => newItems.find(n => n.w === o.w) || o);
+    for (const n of newItems) if (!all.some(a => a.w === n.w)) all.push(n);
+    const s = st.session && st.session.words ? st.session : newSession(all, rnd); st.hist = st.hist || {};
+    for (const it of all) if (!s.words[it.w]) s.words[it.w] = { ...(st.hist[it.w] || blankStat()), due: s.turn };
+    st.items = all; st.session = s; if (!s.words[s.cur]) { s.cur = pick(s, rnd); s.hint = 0; s.hl = []; s.pick = false; s.shown = false; }
+    return st;
+  }
+  function removeItem(st, w, rnd = Math.random) {
+    st.hist = st.hist || {}; const s = st.session;
+    if (s && s.words && s.words[w]) { st.hist[w] = s.words[w]; delete s.words[w]; }
+    st.items = st.items.filter(i => i.w !== w);
+    if (!st.items.length) st.session = null;
+    else if (s && (s.cur === w || !s.words[s.cur])) { if (s.prev === w) s.prev = ''; s.cur = pick(s, rnd); s.hint = 0; s.hl = []; s.pick = false; s.shown = false; s.last = null; }
+    return st;
+  }
   function answer(s, ok, rnd = Math.random) {
     const w = s.cur, t = s.words[w], n = Object.keys(s.words).length, used = s.hint, clean = ok && used === 0;
     const prevBest = s.best, wasWeak = t.wrong > 0 || t.hints > 0;
@@ -146,7 +164,7 @@
       <p class="muted">紅＝錯誤率 40% 以上；黃＝錯過或用過提示；綠＝都沒錯。錯得多的排在上面。</p></details>`; };
     const hintHTML = t => /^注音：/.test(t) ? '注音：' + t.slice(3).split(' ').filter(Boolean).map(x => `<span class="cq-syl">${zy(x)}</span>`).join('') : zy(t);
     const fill = it => zy(it.sent).replace('[]', '<b class="cq-fill">' + esc(it.w) + '</b>');
-    const css = '.cq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cq-chip{min-width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--main);font-weight:700;font-size:14px}.cq-chip.on{background:var(--main);color:#fff}.cq-log summary{cursor:pointer;font-weight:700}.cq-logrows{display:flex;flex-direction:column;gap:6px;margin:8px 0}.cq-logrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:8px 10px 10px;border-radius:10px;border-left:6px solid #bbb;background:rgba(127,127,127,.08);position:relative}.cq-logrow.red{border-left-color:#E5484D;background:rgba(229,72,77,.12)}.cq-logrow.yellow{border-left-color:#F5B800;background:rgba(245,184,0,.14)}.cq-logrow.green{border-left-color:#30A46C}.cq-lw{font-size:24px}.cq-ls,.cq-lc{font-size:13px}.cq-lbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent}.cq-lbar u{display:block;height:3px;background:#E5484D}.cq-pick{display:flex;flex-direction:column;gap:6px;margin:8px 0}.cq-pick .muted{margin:0}.cq-col{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.cq-cz{font-size:30px;line-height:1.5;font-weight:700}.cq-cell{width:112px;height:112px;border:2px solid var(--main);border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(to right,transparent calc(33.3% - 1px),rgba(127,127,127,.4) calc(33.3% - 1px),rgba(127,127,127,.4) calc(33.3% + 1px),transparent calc(33.3% + 1px),transparent calc(66.6% - 1px),rgba(127,127,127,.4) calc(66.6% - 1px),rgba(127,127,127,.4) calc(66.6% + 1px),transparent calc(66.6% + 1px)),linear-gradient(to bottom,transparent calc(33.3% - 1px),rgba(127,127,127,.4) calc(33.3% - 1px),rgba(127,127,127,.4) calc(33.3% + 1px),transparent calc(33.3% + 1px),transparent calc(66.6% - 1px),rgba(127,127,127,.4) calc(66.6% - 1px),rgba(127,127,127,.4) calc(66.6% + 1px),transparent calc(66.6% + 1px))}.cq-cell b{font-size:84px;line-height:1;font-weight:900;font-family:var(--plain)}.cq-cell b.zy{font-size:60px;line-height:1.7;font-family:var(--zy)}@media(max-width:420px){.cq-cell{width:84px;height:84px}.cq-cell b{font-size:62px}.cq-cell b.zy{font-size:44px}.cq-cz{font-size:24px}}.cq-syl{display:inline-block;margin:0 10px;font-size:28px;line-height:1.6}.cq-pick .btn.zy{line-height:1.9;font-size:18px}.cq-lw{line-height:1.9}.cq-ans{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0 4px;padding:14px 8px;border:2px dashed var(--main);border-radius:14px}.cq-chip.star{background:#FFE08A;border-color:#E3B100;color:#222}.cq-cele{animation:cqIn .35s ease-out;border-color:#E3B100}.cq-cele.big{background:#FFF4C9;font-weight:700}.cq-pop{font-size:26px;letter-spacing:6px;animation:cqPop 1.2s ease-out}@keyframes cqIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes cqPop{0%{transform:translateY(8px) scale(.6);opacity:0}40%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.cq-cele,.cq-pop{animation:none}}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}html.dark .cq-chip.on{color:#111}.cq-sent{font-size:26px;line-height:2.2;margin:6px 0}.cq-fill{color:var(--ok,#2e7d32);border-bottom:3px solid currentColor}.cq-bar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.cq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cq-row .btn{flex:1;min-width:140px}.cq-ta{width:100%;min-height:120px;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--main);box-sizing:border-box;background:transparent;color:inherit}.cq-hint{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,180,0,.18);font-size:21px;line-height:2.1}';
+    const css = '.cq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cq-chip{min-width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--main);font-weight:700;font-size:14px}.cq-chip.on{background:var(--main);color:#fff}.cq-log summary{cursor:pointer;font-weight:700}.cq-logrows{display:flex;flex-direction:column;gap:6px;margin:8px 0}.cq-logrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:8px 10px 10px;border-radius:10px;border-left:6px solid #bbb;background:rgba(127,127,127,.08);position:relative}.cq-logrow.red{border-left-color:#E5484D;background:rgba(229,72,77,.12)}.cq-logrow.yellow{border-left-color:#F5B800;background:rgba(245,184,0,.14)}.cq-logrow.green{border-left-color:#30A46C}.cq-lw{font-size:24px}.cq-ls,.cq-lc{font-size:13px}.cq-lbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent}.cq-lbar u{display:block;height:3px;background:#E5484D}.cq-w{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 12px;border:2px solid var(--main);border-radius:20px;font-size:20px;line-height:1.9}.cq-x{border:0;background:transparent;min-width:36px;min-height:36px;font-size:16px;border-radius:18px}.cq-pick{display:flex;flex-direction:column;gap:6px;margin:8px 0}.cq-pick .muted{margin:0}.cq-col{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.cq-cz{font-size:30px;line-height:1.5;font-weight:700}.cq-cell{width:112px;height:112px;border:2px solid var(--main);border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(to right,transparent calc(33.3% - 1px),rgba(127,127,127,.4) calc(33.3% - 1px),rgba(127,127,127,.4) calc(33.3% + 1px),transparent calc(33.3% + 1px),transparent calc(66.6% - 1px),rgba(127,127,127,.4) calc(66.6% - 1px),rgba(127,127,127,.4) calc(66.6% + 1px),transparent calc(66.6% + 1px)),linear-gradient(to bottom,transparent calc(33.3% - 1px),rgba(127,127,127,.4) calc(33.3% - 1px),rgba(127,127,127,.4) calc(33.3% + 1px),transparent calc(33.3% + 1px),transparent calc(66.6% - 1px),rgba(127,127,127,.4) calc(66.6% - 1px),rgba(127,127,127,.4) calc(66.6% + 1px),transparent calc(66.6% + 1px))}.cq-cell b{font-size:84px;line-height:1;font-weight:900;font-family:var(--plain)}.cq-cell b.zy{font-size:60px;line-height:1.7;font-family:var(--zy)}@media(max-width:420px){.cq-cell{width:84px;height:84px}.cq-cell b{font-size:62px}.cq-cell b.zy{font-size:44px}.cq-cz{font-size:24px}}.cq-syl{display:inline-block;margin:0 10px;font-size:28px;line-height:1.6}.cq-pick .btn.zy{line-height:1.9;font-size:18px}.cq-lw{line-height:1.9}.cq-ans{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0 4px;padding:14px 8px;border:2px dashed var(--main);border-radius:14px}.cq-chip.star{background:#FFE08A;border-color:#E3B100;color:#222}.cq-cele{animation:cqIn .35s ease-out;border-color:#E3B100}.cq-cele.big{background:#FFF4C9;font-weight:700}.cq-pop{font-size:26px;letter-spacing:6px;animation:cqPop 1.2s ease-out}@keyframes cqIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes cqPop{0%{transform:translateY(8px) scale(.6);opacity:0}40%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.cq-cele,.cq-pop{animation:none}}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}html.dark .cq-chip.on{color:#111}.cq-sent{font-size:26px;line-height:2.2;margin:6px 0}.cq-fill{color:var(--ok,#2e7d32);border-bottom:3px solid currentColor}.cq-bar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.cq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cq-row .btn{flex:1;min-width:140px}.cq-ta{width:100%;min-height:120px;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--main);box-sizing:border-box;background:transparent;color:inherit}.cq-hint{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,180,0,.18);font-size:21px;line-height:2.1}';
     if (!document.getElementById('cqStyle')) { const s = document.createElement('style'); s.id = 'cqStyle'; s.textContent = css; document.head.appendChild(s); }
 
     async function generate(words) {
@@ -173,9 +191,10 @@
       setHead('圈詞練習');
       const lessonWords = (L.ci || []).map(c => plain(c.w)), s = st.session, going = !!(s && st.items.length && st.items.every(i => s.words[i.w]));
       app.innerHTML = `<div class="hero"><p>第${L.no}課・bonus</p><h2>⭕ 圈詞練習</h2><p>不計星星、不扣愛心，只是練習</p></div>
-      <div class="card"><b>1. 輸入要練習的圈詞</b><p class="muted" style="margin:6px 0">用頓號、逗號、空白或換行分開；可以打字，也可以用鍵盤的語音輸入。最多 ${MAX} 個。</p>
-      <textarea id="cqText" class="cq-ta" placeholder="例如：理髮店、圍巾、近視眼">${esc(st.text)}</textarea>
+      <div class="card"><b>1. 輸入要練習的圈詞</b><p class="muted" style="margin:6px 0">${st.items.length ? '輸入的詞會<b>加進</b>下面的清單，原本的詞和作答紀錄都保留。' : ''}用頓號、逗號、空白或換行分開；可以打字，也可以用鍵盤的語音輸入。最多 ${MAX} 個。</p>
+      <textarea id="cqText" class="cq-ta" placeholder="例如：理髮店、圍巾、近視眼"></textarea>
       <div class="cq-row"><button class="btn ghost" id="cqLesson">📚 帶入本課圈詞（${lessonWords.length} 個）</button><button class="btn" id="cqGo">出題</button></div><p id="cqMsg" class="muted" role="status"></p></div>
+      ${st.items.length ? `<div class="card"><b>目前的圈詞（${st.items.length}）</b><p class="muted" style="margin:6px 0">按 ✕ 只是移出清單，紀錄會留著，加回來還在。</p><div class="cq-chips">${st.items.map(i => `<span class="cq-w zy">${zy(i.w)}<button class="cq-x" data-rm="${esc(i.w)}" aria-label="移出 ${esc(i.w)}">✕</button></span>`).join('')}</div></div>` : ''}
       <details class="card" id="cqSelf"><summary><b>👨‍👩‍👧 家長：用自己的 AI 出題</b></summary>
         <p class="muted" style="margin:8px 0">站上的 AI 出不了題時，可以用你自己的 AI（ChatGPT、Gemini、Claude 都可以）。題目只存在這台裝置。</p>
         <ol style="margin:0 0 8px;padding-left:22px"><li>先在上面輸入圈詞。</li><li><button class="btn ghost" id="cqCopy" style="min-height:40px;padding:6px 14px">📋 複製提示詞</button></li><li>到你的 AI 貼上提示詞，等它回答。</li><li>把 AI 回的整段貼在下面。</li></ol>
@@ -185,9 +204,10 @@
       ${going ? logHTML(s) : ''}
       ${st.bestEver ? `<p class="muted">歷史最高連勝：${st.bestEver}</p>` : ''}`;
       const ta = app.querySelector('#cqText'), msg = app.querySelector('#cqMsg');
-      app.querySelector('#cqLesson').onclick = () => { ta.value = lessonWords.join('、'); };
+      app.querySelector('#cqLesson').onclick = () => { ta.value = lessonWords.filter(w => !item(w)).join('、'); };
+      app.querySelectorAll('[data-rm]').forEach(b => { b.onclick = () => { removeItem(st, b.dataset.rm); save(); setup(); }; });
       const lg = app.querySelector('.cq-log'); if (lg) lg.addEventListener('toggle', () => { s.logOpen = lg.open; });
-      if (going) { app.querySelector('#cqResume').onclick = practice; app.querySelector('#cqReset').onclick = () => { st.session = newSession(st.items); save(); practice(); }; }
+      if (going) { app.querySelector('#cqResume').onclick = practice; const rb = app.querySelector('#cqReset'); rb.onclick = () => { if (!rb.dataset.sure) { rb.dataset.sure = '1'; rb.textContent = '真的要清掉全部紀錄？再按一次'; return; } st.session = newSession(st.items); st.hist = {}; save(); practice(); }; }
       const selfMsg = app.querySelector('#cqSelfMsg');
       app.querySelector('#cqCopy').onclick = async () => {
         const words = parseWords(ta.value); st.text = ta.value; if (!words.length) { selfMsg.textContent = '先在上面輸入至少一個詞。'; return; }
@@ -200,22 +220,24 @@
         const r = validateItems(words, app.querySelector('#cqPaste').value);
         if (r.parseError) { selfMsg.textContent = r.parseError; return; }
         if (!r.items.length) { selfMsg.textContent = '沒有任何題目可用：' + r.problems.map(x => `「${x.w}」${x.why}`).join('；'); return; }
-        st.items = words.map(w => r.items.find(i => i.w === w)).filter(Boolean); st.session = newSession(st.items); save();
+        const add = words.map(w => r.items.find(i => i.w === w)).filter(Boolean); if (st.items.length + add.filter(a => !item(a.w)).length > MAX) { selfMsg.textContent = `最多 ${MAX} 個詞，請先把不用的詞移出清單。`; return; }
+        mergeItems(st, add); save();
         if (r.problems.length) toast('這幾個詞不能用，已略過：' + r.problems.map(x => `${x.w}（${x.why}）`).join('、'));
         practice();
       };
       app.querySelector('#cqGo').onclick = async e => {
         const words = parseWords(ta.value); st.text = ta.value;
         if (!words.length) { msg.textContent = '先輸入至少一個詞。'; return; }
+        const fresh = words.filter(w => !item(w) || item(w).src === 'lesson' || item(w).src === 'bank'); if (st.items.length + words.filter(w => !item(w)).length > MAX) { msg.textContent = `最多 ${MAX} 個詞，請先把不用的詞移出清單。`; return; }
+        if (!words.some(w => !item(w))) { msg.textContent = '這些詞已經在清單裡了，直接按「繼續練習」。'; return; }
         const items = [], need = [], bank = await loadBank();
-        for (const w of words) { const c = (L.ci || []).find(x => plain(x.w) === w), old = item(w), b = bank[w]; if (c) items.push(fromLesson(c)); else if (b) items.push({ w, sent: b.sent, mean: b.mean, h2: b.h2, ...(b.zy ? { zy: b.zy } : {}), src: 'bank' }); else if (old && (old.src === 'ai' || old.src === 'self')) items.push(old); else need.push(w); }
+        for (const w of words) { if (item(w)) continue; const c = (L.ci || []).find(x => plain(x.w) === w), b = bank[w]; if (c) items.push(fromLesson(c)); else if (b) items.push({ w, sent: b.sent, mean: b.mean, h2: b.h2, ...(b.zy ? { zy: b.zy } : {}), src: 'bank' }); else need.push(w); }
         e.target.disabled = true; msg.textContent = need.length ? 'AI 正在出題，約 5～15 秒…' : '';
         let miss = [];
         if (need.length) { try { const got = await generate(need); items.push(...got); miss = need.filter(w => !got.some(g => g.w === w)); } catch (err) { msg.textContent = err.message; e.target.disabled = false; save(); return; } }
         e.target.disabled = false;
-        st.items = words.map(w => items.find(i => i.w === w)).filter(Boolean);
-        if (!st.items.length) { msg.textContent = '這些詞 AI 沒有出成題，換個詞或稍後再試。'; save(); return; }
-        st.session = newSession(st.items); save();
+        if (!items.length) { msg.textContent = '這些詞 AI 沒有出成題，換個詞或稍後再試。'; save(); return; }
+        mergeItems(st, items); save();
         if (miss.length) toast('這幾個詞沒出成題，已略過：' + miss.join('、'));
         practice();
       };
@@ -255,5 +277,5 @@
       else if (w === 'local') sync.push(st);
     });
   }
-  return { logRows, charHints, cleanZy, parseWords, buildPrompt, validateItems, fromLesson, hintsOf, hint3, newSession, pick, answer, feedback, mount };
+  return { mergeItems, removeItem, logRows, charHints, cleanZy, parseWords, buildPrompt, validateItems, fromLesson, hintsOf, hint3, newSession, pick, answer, feedback, mount };
 });

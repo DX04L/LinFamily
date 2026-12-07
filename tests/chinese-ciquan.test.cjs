@@ -72,6 +72,14 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
   const r=C.logRows(q,its);assert.deepEqual(r.map(x=>x.w),['詞A','詞B','詞C','詞D','詞E']);
   assert.deepEqual(r.map(x=>x.level),['red','yellow','yellow','green','new']);assert.equal(r[0].right,1);assert.equal(r[2].helped,2);assert.equal(Math.round(r[0].rate*100),75);
   const s2=C.newSession(mk(2),rnd0);const w=s2.cur;s2.hint=1;s2.hl=[{k:'w',lvl:0}];C.answer(s2,true,rnd0);assert.equal(s2.words[w].hc,1,'看提示才對有記');}
+ // 重新出題／加詞：保留舊的詞和紀錄、加入新的；移除的詞紀錄留在 hist，加回來還在
+ {const st={items:mk(3),session:null,hist:{},bestEver:0};st.session=C.newSession(st.items,rnd0);
+  const w=st.items[0].w;st.session.words[w]=Object.assign(st.session.words[w],{seen:5,wrong:3,hints:2});st.session.best=4;st.session.turn=9;
+  C.mergeItems(st,[{w:'新詞'},{w:st.items[1].w,sent:'新句子[]'}],rnd0);
+  assert.equal(st.items.length,4);assert.equal(st.session.words[w].wrong,3,'舊紀錄還在');assert.equal(st.session.best,4,'本次最高還在');assert.ok(st.session.words['新詞']&&st.session.words['新詞'].seen===0);assert.equal(st.items[1].sent,'新句子[]','同詞用新題目');
+  C.removeItem(st,w,rnd0);assert.equal(st.items.length,3);assert.ok(!st.session.words[w]);assert.equal(st.hist[w].wrong,3);assert.notEqual(st.session.cur,w);
+  C.mergeItems(st,[{w}],rnd0);assert.equal(st.session.words[w].wrong,3,'加回來紀錄還在');
+  const st2={items:[{w:'甲'}],session:null,hist:{}};C.removeItem(st2,'甲',rnd0);assert.equal(st2.session,null);C.mergeItems(st2,[{w:'乙'}],rnd0);assert.equal(st2.items.length,1);assert.ok(st2.session.cur==='乙');}
  // 只有一個詞也不會當掉
  s=C.newSession(mk(1),rnd0);C.answer(s,true,rnd0);assert.equal(s.cur,'詞A');
  // 4. 伺服器出題檢查：洩漏答案、沒有 []、重複 [] 都剔除；解釋裡的詞被遮蔽
@@ -140,7 +148,10 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    assert.equal(await page.evaluate(()=>localStorage.getItem('linfamily_learn_3gd_adaptive_v1_l08')),null);
    // 重新整理後仍在（本機保存），可再練一次
    await page.reload();await page.locator('#cqText').waitFor();
-   assert.equal(await page.locator('#cqText').inputValue(),'理髮店、圍巾、測試詞');
+   assert.equal(await page.locator('.cq-w').count(),3,'重新整理後清單與紀錄還在');assert.equal(await page.locator('#cqText').inputValue(),'','輸入框是空的，輸入的詞會加進清單');
+   // 再加一個新詞：舊詞和紀錄保留（不呼叫 AI 的詞用本課／題庫）；移出再加回
+   await page.locator('[data-rm="圍巾"]').click();assert.equal(await page.locator('.cq-w').count(),2);
+   const hist=await page.evaluate(()=>JSON.parse(localStorage.getItem('linfamily_learn_3gd_ciquan_v1_l08')).hist);assert.ok(hist['圍巾'],'移出的詞紀錄留著');
    // 家長自備 AI：貼回結果後直接開始練習，且不呼叫站上 AI
    await page.goto(url+'#/l08/ciquan');await page.locator('#cqText').waitFor();aiCalls=0;
    await page.evaluate(()=>localStorage.removeItem('linfamily_learn_3gd_ciquan_v1_l08'));await page.reload();await page.locator('#cqText').waitFor();
