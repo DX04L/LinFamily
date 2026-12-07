@@ -7,14 +7,30 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
  // 2. 提示：三層，第三層不含完整詞語
  const it=C.fromLesson({w:'理髮店',zy:['ㄌㄧˇ','ㄈㄚˇ','ㄉㄧㄢˋ'],mean:'剪頭髮的地方',sent:'旁邊有一家[]。'});
  const h=C.hintsOf(it);assert.equal(h.length,3);assert.ok(h[1].startsWith('注音：'));assert.ok(!h[2].includes('理髮店'));assert.ok(h[2].includes('3 個字'));
- // 3. 規則：沒看提示寫對才打勾；看提示（含聽語音）寫對也要再出；寫錯再出；一次就寫對才 +1 分
- const items=['a1','a2','a3','a4','a5'].map(w=>({w}));const s=C.newSession(items,()=>0);
- const w1=s.queue[0];C.answer(s,true);assert.deepEqual([s.score,s.done.length],[1,1]);assert.ok(C.feedback(s.last).includes('+1 分'));
- const w2=s.queue[0];s.hint=2;C.answer(s,true);assert.deepEqual([s.score,s.done.length,s.streak],[1,1,0],'看提示答對：不打勾、不計分');assert.ok(C.feedback(s.last).includes('還不能打勾'));assert.ok(s.queue.includes(w2),'看過提示的詞會再出');
- const w3=s.queue[0];C.answer(s,false);assert.ok(s.queue.includes(w3));assert.equal(s.done.length,1);assert.ok(C.feedback(s.last).includes('再出'));
- let guard=0;while(s.queue[0]!==w2&&guard++<9)C.answer(s,true);assert.equal(s.queue[0],w2);
- C.answer(s,true);assert.ok(s.done.includes(w2),'沒看提示就寫對，打勾');assert.equal(s.last.scored,false,'但之前看過提示，不加分');
- guard=0;while(!C.finished(s)&&guard++<50)C.answer(s,true);assert.ok(C.finished(s));assert.equal(s.done.length,5);assert.ok(s.score<5);assert.ok(w1);
+ // 3. 排題：沒有完成；連勝只算「沒看提示一次寫對」；看提示／寫錯的詞較快再出，錯多的更常出
+ const mk=n=>Array.from({length:n},(_,i)=>({w:'詞'+String.fromCharCode(65+i)}));
+ const rnd0=()=>0;
+ let s=C.newSession(mk(10),rnd0);
+ const seq=[];for(let i=0;i<10;i++){seq.push(s.cur);C.answer(s,true,rnd0);}
+ assert.equal(new Set(seq).size,10,'第一輪每個詞各出一次');assert.equal(s.streak,10);assert.equal(s.best,10);assert.ok(C.feedback(s.last).includes('🏆'),'連勝＝詞數時祝賀');
+ // 之後不是結束，而是繼續出題；答對的詞隔約一輪才回來
+ const after=[];for(let i=0;i<5;i++){after.push(s.cur);C.answer(s,true,rnd0);}
+ assert.ok(s.cur,'不會結束');assert.equal(s.streak,15);
+ // 看提示：連勝歸零、仍繼續；提示越多回來越快（1個提示→隔5題，3個→隔3題，寫錯→隔2題）
+ const gapOf=(used,ok)=>{const q=C.newSession(mk(12),rnd0);for(let i=0;i<12;i++)C.answer(q,true,rnd0);const w=q.cur;q.hint=used;C.answer(q,ok,rnd0);return q.words[w].due-q.turn;};
+ assert.equal(gapOf(1,true),5);assert.equal(gapOf(2,true),4);assert.equal(gapOf(3,true),3);assert.equal(gapOf(0,false),2);
+ assert.ok(gapOf(0,true)>=12,'沒看提示寫對：約隔一輪');
+ s=C.newSession(mk(6),rnd0);s.hint=2;C.answer(s,true,rnd0);assert.equal(s.streak,0);assert.ok(C.feedback(s.last).includes('連勝歸零'));assert.equal(s.words[Object.keys(s.words)[0]].last,'help');
+ // 連錯：回來更快（隔 1 題），而且不會連續出同一個詞
+ s=C.newSession(mk(8),rnd0);const bad=s.cur;C.answer(s,false,rnd0);assert.notEqual(s.cur,bad);const d1=s.words[bad].due-s.turn;
+ while(s.cur!==bad&&s.turn<30)C.answer(s,true,rnd0);C.answer(s,false,rnd0);const d2=s.words[bad].due-s.turn;assert.ok(d2<d1,'連錯第二次回來更快');
+ // 錯得多的詞被抽到的次數比較多（加權）
+ const rr=(()=>{let x=7;return()=>{x=(x*16807)%2147483647;return x/2147483647;};})();
+ s=C.newSession(mk(8),rr);const hard=Object.keys(s.words)[0],cnt={};
+ let ha=0;for(let i=0;i<600;i++){const w=s.cur;cnt[w]=(cnt[w]||0)+1;s.hint=0;C.answer(s,w!==hard||(++ha)%4===0,rr);}
+ const others=Object.keys(s.words).filter(w=>w!==hard).map(w=>cnt[w]||0);assert.ok(cnt[hard]>Math.max(...others),'常錯的詞出現較多：'+cnt[hard]+' vs '+Math.max(...others));
+ // 只有一個詞也不會當掉
+ s=C.newSession(mk(1),rnd0);C.answer(s,true,rnd0);assert.equal(s.cur,'詞A');
  // 4. 伺服器出題檢查：洩漏答案、沒有 []、重複 [] 都剔除；解釋裡的詞被遮蔽
  const {cleanItems}=await import('../functions/api/learn-ciquan.js');
  const r=cleanItems(['圍巾','眼鏡','近視眼','失誤'],[
@@ -55,21 +71,21 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    // 語音按鈕：第 2 層提示才出現，不自動播放
    assert.equal(await page.locator('#cqSay').count(),0);await page.locator('#cqHint').click();assert.equal(await page.locator('#cqSay').count(),0);await page.locator('#cqHint').click();assert.equal(await page.locator('#cqSay').count(),1);
    await page.locator('#cqShow').click();await page.locator('#cqOk').click();
-   assert.equal(await page.locator('.cq-chip.on').count(),0,'看提示答對不打勾');assert.ok((await page.locator('.cq-hint').first().innerText()).includes('還不能打勾'));
-   // 提示最多 3 層，且不出現完整答案；全部答對才結束
+   assert.equal(await page.locator('.cq-chip.on').count(),0,'看提示答對：不是 ✓');assert.equal(await page.locator('.cq-chip.warn').count(),1);assert.ok((await page.locator('.cq-hint').first().innerText()).includes('連勝歸零'));
+   // 提示最多 3 層，且不出現完整答案
+   await page.locator('#cqHint').click();await page.locator('#cqHint').click();await page.locator('#cqHint').click();
+   assert.equal(await page.locator('#cqHint').isDisabled(),true);assert.equal(await page.locator('.cq-hint').count(),3);
+   // 全部沒看提示答對：連勝＝詞數，並祝賀；之後仍繼續出題（沒有完成畫面）
    for(let i=0;i<3;i++){
-    await page.locator('#cqHint').click();await page.locator('#cqHint').click();await page.locator('#cqHint').click();
-    assert.equal(await page.locator('#cqHint').isDisabled(),true);
-    assert.equal(await page.locator('.cq-hint').count(),3);
-    await page.locator('#cqShow').click();
-    if(i===0){await page.locator('#cqNo').click();continue;}
-    await page.locator('#cqOk').click();
+    if(await page.locator('#cqShow').count()===0)break;
+    await page.locator('#cqShow').click();await page.locator('#cqOk').click();
    }
-   // 第一題答錯後會再出現，直到全對
-   while(await page.locator('#cqShow').count()){await page.locator('#cqShow').click();await page.locator('#cqOk').click();}
-   await page.getByText('全部打勾了！').waitFor();
-   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('linfamily_learn_3gd_ciquan_v1_l08')));
-   assert.equal(saved.session.done.length,3);assert.equal(saved.session.score,0,'每題都看過提示或寫錯過，都不加分');
+   await page.locator('.cq-sent').waitFor();
+   let t0=await page.locator('.cq-bar').innerText();assert.ok(t0.includes('目標 3'));
+   for(let i=0;i<4;i++){await page.locator('#cqShow').click();await page.locator('#cqOk').click();}
+   assert.ok((await page.locator('.cq-bar').innerText()).includes('連勝 6 / 目標 3'),'連勝可以超過詞數，持續練習（沒有完成畫面）');
+      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('linfamily_learn_3gd_ciquan_v1_l08')));
+   assert.ok(saved.bestEver>=6&&saved.session.best>=6);
    // 不影響原本星愛心進度
    assert.equal(await page.evaluate(()=>localStorage.getItem('linfamily_learn_3gd_adaptive_v1_l08')),null);
    // 重新整理後仍在（本機保存），可再練一次
