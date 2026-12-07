@@ -6,7 +6,8 @@
 <link rel="icon" type="image/svg+xml" href="school/icon.svg">
 <link rel="apple-touch-icon" href="chinese/3gd/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('linfamily_theme');var d=localStorage.getItem('linfamily_learn_paper') === '0' && t === 'dark';var h=document.documentElement;h.classList.toggle('dark',d);if(!d&&localStorage.getItem('linfamily_learn_paper')!=='0')h.classList.add('paper')}catch(e){}</script>
-<link rel="stylesheet" href="school/school.css?v=3">
+<link rel="stylesheet" href="school/school.css?v=4">
+<script src="school/school-help.js?v=1" defer></script>
 <script src="school/school-shared.js?v=6" data-share="learn-hannah/"></script>
 </head><body>
 <header class="s-top"><span class="s-brand"><img src="school/icon.svg" alt="">快樂小學堂</span><span class="top-r"></span>
@@ -25,6 +26,7 @@
   <svg class="deco" viewBox="0 0 400 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><circle cx="340" cy="30" r="46" fill="#fff" fill-opacity=".12"/><circle cx="50" cy="180" r="60" fill="#fff" fill-opacity=".1"/><g fill="#F8D88B"><path d="M300 150l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/><circle cx="230" cy="26" r="4"/><circle cx="380" cy="100" r="3"/></g></svg>
   <div class="hero-in"><img class="hero-ic" src="school/icon.svg" alt=""><div><h1>快樂小學堂</h1><p>選年級，再選科目</p></div></div>
 </section>
+<button class="help-btn" id="help" type="button"><span aria-hidden="true">📖</span> 怎麼玩？使用說明</button>
 <h2 class="sec">年級</h2>
 <div class="grades" id="grades" role="group" aria-label="年級"></div>
 <h2 class="sec" id="gt"></h2>
@@ -47,6 +49,7 @@
     list.forEach(function(a){var e=document.createElement('a');e.className='app';e.href=a.href;e.innerHTML='<img src="'+a.img+'" alt=""><span>'+a.n+'</span>'+(a.ed?'<small>'+a.ed+'</small>':'');apps.appendChild(e)});
   }
   paint();
+  var hb=document.getElementById('help');if(hb)hb.onclick=function(){window.SchoolHelp&&SchoolHelp.open()};
   // 齒輪選單
   var gear=document.getElementById('gear'),menu=document.getElementById('menu');
   function open(v){menu.hidden=!v;gear.setAttribute('aria-expanded',v)}
