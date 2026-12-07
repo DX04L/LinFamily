@@ -114,7 +114,7 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    // 語音按鈕：第 2 層提示才出現，不自動播放
    const hint=async k=>{await page.locator('#cqHint').click();await page.locator('[data-k="'+k+'"]').click();};
    assert.equal(await page.locator('#cqSay').count(),0);await hint('w');assert.equal(await page.locator('#cqSay').count(),0);await hint('w');assert.equal(await page.locator('#cqSay').count(),1);
-   await page.locator('#cqShow').click();assert.equal(await page.locator('.cq-ans.zy .cq-aw').count(),1,'看答案時有放大的正確答案，用注音字體（每個字都有注音）');assert.ok((await page.locator('.cq-aw').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)))>=40);await page.locator('#cqOk').click();
+   await page.locator('#cqShow').click();assert.ok(await page.locator('.cq-ans .cq-cell').count()>=2,'看答案時每個字一格九宮格');assert.ok(await page.locator('.cq-cz, .cq-cell b.zy').count()>=2,'每個字都有注音（有資料就照資料，沒有就用注音字體）');assert.ok((await page.locator('.cq-cell b').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)))>=40);await page.locator('#cqOk').click();
    assert.equal(await page.locator('.cq-chip.on').count(),0,'看提示答對：不是 ✓');assert.equal(await page.locator('.cq-chip.warn').count(),1);assert.ok((await page.locator('.cq-hint').first().innerText()).includes('連勝歸零'));
    // 提示最多 4 次：可選「想不到哪個詞」或「第 N 個字不會寫」，且都不出現完整答案
    await hint('w');await hint('c0');await hint('c0');await hint('c1');
