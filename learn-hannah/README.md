@@ -25,7 +25,7 @@
 ## 後續待辦與提醒（先不做，已記錄）
 詳細待辦放在 Second Brain：`DX04L/ideas-incubator` 的 `linfamily/TODO.md`「🎒 快樂小學堂」區；下次進入這個專案時先讀那一區。
 - 學習進度改雲端為準、跟著帳號（目前仍是各裝置 localStorage＋每日備份，沒有還原）。
-- 課本版本選擇（南一／康軒／混合）：需先決定各版本是否有內容，目前只標示版本。
-- 數學題庫：待審 6 題代表題，審完把 `question-bank/pattern-bank.js` 的 `researchSamples` 接到出題。
+- 課本版本：每科目前只有一個版本（國語南一、數學康軒），不做選單，只標示；之後若有第二個版本再討論。
+- 數學題庫：不逐題核對原卷；依 `question-bank/pattern-bank.js` 的 `researchSamples` 題型建衍生模板，答案由程式計算並寫測試。
 - 老師／家長統計畫面、個人化模擬考出卷（規則見 core-AI `EDUCATION-ENGINE.md` §11）。
 - 數學單元首頁抽成共用套版（國語已照其版型寫）。
