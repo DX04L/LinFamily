@@ -51,6 +51,12 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
   const y3=Y.create({lessonId:'l09',auth:null});assert.equal(await y3.pull(),null);assert.equal(await y3.flush(),false);
   const bad=Y.create({lessonId:'l09',auth:{ready:Promise.resolve({email:'a@x.com'}),db:{collection:()=>({doc:()=>({get:async()=>{throw new Error('x');},set:async()=>{throw new Error('x');}})})}},setTimer:tm,clearTimer:()=>{}});
   assert.equal(await bad.pull(),null);bad.push({items:[1],at:1});assert.equal(await bad.flush(),false);}
+ // 注音：只收注音符號；題庫和課文詞的注音要有、字數對得上
+ assert.equal(C.cleanZy('ㄧ ㄕㄥ'),'ㄧ ㄕㄥ');assert.equal(C.cleanZy('<b>x</b>'),'');assert.equal(C.cleanZy('ㄍㄨㄞ ㄍㄨㄞ ˙ㄉㄜ'),'ㄍㄨㄞ ㄍㄨㄞ ˙ㄉㄜ');
+ {const v=C.validateItems(['甲乙'],'[{"w":"甲乙","sent":"我喜歡[]。","mean":"解釋","h2":"線索","zy":"ㄐㄧㄚˇ ㄧˇ"}]');assert.equal(v.items[0].zy,'ㄐㄧㄚˇ ㄧˇ');
+  const v2=C.validateItems(['甲乙'],'[{"w":"甲乙","sent":"我喜歡[]。","mean":"解釋","h2":"線索","zy":"<img>"}]');assert.equal(v2.items[0].zy,undefined);
+  const bk=require('../learn-hannah/chinese/3gd/lessons/ciquan-bank.json').words;for(const w of Object.keys(bk))assert.equal((bk[w].zy||'').split(' ').length,w.length,w+' 注音字數');
+  assert.equal(C.fromLesson({w:'醫生',zy:['ㄧ','ㄕㄥ'],sent:'[]',mean:'m'}).zy,'ㄧ ㄕㄥ');}
  // 只有一個詞也不會當掉
  s=C.newSession(mk(1),rnd0);C.answer(s,true,rnd0);assert.equal(s.cur,'詞A');
  // 4. 伺服器出題檢查：洩漏答案、沒有 []、重複 [] 都剔除；解釋裡的詞被遮蔽
@@ -92,7 +98,7 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    assert.equal(await page.locator('.cq-chip').count(),3);
    // 語音按鈕：第 2 層提示才出現，不自動播放
    assert.equal(await page.locator('#cqSay').count(),0);await page.locator('#cqHint').click();assert.equal(await page.locator('#cqSay').count(),0);await page.locator('#cqHint').click();assert.equal(await page.locator('#cqSay').count(),1);
-   await page.locator('#cqShow').click();await page.locator('#cqOk').click();
+   await page.locator('#cqShow').click();assert.ok(await page.locator('.cq-ans .cq-col b').count()>=1,'看答案時有放大的正確答案');assert.ok((await page.locator('.cq-col b').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)))>=40);await page.locator('#cqOk').click();
    assert.equal(await page.locator('.cq-chip.on').count(),0,'看提示答對：不是 ✓');assert.equal(await page.locator('.cq-chip.warn').count(),1);assert.ok((await page.locator('.cq-hint').first().innerText()).includes('連勝歸零'));
    // 提示最多 3 層，且不出現完整答案
    await page.locator('#cqHint').click();await page.locator('#cqHint').click();await page.locator('#cqHint').click();

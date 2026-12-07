@@ -15,11 +15,13 @@
     return out.slice(0, MAX);
   }
   // 課文內建圈詞 → 題目（已校對，不必問 AI）
-  function fromLesson(c) { return { w: plain(c.w), sent: c.sent, mean: c.mean, h2: '注音：' + (c.zy || []).join(' '), src: 'lesson' }; }
+  function fromLesson(c) { return { w: plain(c.w), sent: c.sent, mean: c.mean, h2: '注音：' + (c.zy || []).join(' '), zy: (c.zy || []).join(' '), src: 'lesson' }; }
   // 家長用自己的 AI：產生提示詞、檢查貼回的結果（外部文字一律當不可信：只收固定欄位、限制長度、擋洩漏答案）
   function buildPrompt(words) {
-    return `你是台灣國小三年級的國語老師，請幫小朋友出「圈詞」填空練習。小朋友會把答案寫在紙上，所以題目要讓他能想出那個詞。\n\n請為下面每個詞各出一題，只輸出 JSON 陣列，不要加任何說明，也不要用 Markdown 程式碼框。格式：\n[{"w":"詞語（照原樣）","sent":"一個適合三年級、生活化的短句，詞語的位置換成 [] （恰好一個 []，句中不可再出現該詞）","mean":"用小朋友聽得懂的話解釋詞義，不可含該詞本身","h2":"第二層線索：近義詞、情境，或這個詞某個字的部首或結構，但不可直接說出整個詞"}]\n\n規則：繁體中文（台灣用語）；每個詞一題、順序照清單；不要有個資或不適合兒童的內容。\n\n詞語清單：${words.join('、')}`;
+    return `你是台灣國小三年級的國語老師，請幫小朋友出「圈詞」填空練習。小朋友會把答案寫在紙上，所以題目要讓他能想出那個詞。\n\n請為下面每個詞各出一題，只輸出 JSON 陣列，不要加任何說明，也不要用 Markdown 程式碼框。格式：\n[{"w":"詞語（照原樣）","sent":"一個適合三年級、生活化的短句，詞語的位置換成 [] （恰好一個 []，句中不可再出現該詞）","mean":"用小朋友聽得懂的話解釋詞義，不可含該詞本身","h2":"第二層線索：近義詞、情境，或這個詞某個字的部首或結構，但不可直接說出整個詞","zy":"這個詞每個字的注音符號，字與字之間空一格，輕聲用 ˙ 放在前面，例如 ㄧ ㄕㄥ"}]\n\n規則：繁體中文（台灣用語）；每個詞一題、順序照清單；不要有個資或不適合兒童的內容。\n\n詞語清單：${words.join('、')}`;
   }
+  // 注音只收注音符號、聲調與空格（外部文字不可信）
+  const cleanZy = z => { const t = String(z ?? '').trim().replace(/\s+/g, ' ').slice(0, 60); return /^[ㄅ-ㄩ˙ˊˇˋˉ ]+$/.test(t) ? t : ''; };
   function validateItems(words, raw) {
     let txt = String(raw ?? '').trim().replace(/^```[a-z]*\s*|```\s*$/gi, '').trim();
     const i = Math.min(...['[', '{'].map(c => { const k = txt.indexOf(c); return k < 0 ? 1e9 : k; })), j = Math.max(txt.lastIndexOf(']'), txt.lastIndexOf('}'));
@@ -31,12 +33,12 @@
     for (const w of words) {
       const it = arr.find(x => x && x.w === w);
       if (!it) { problems.push({ w, why: 'AI 沒有出這個詞的題' }); continue; }
-      const sent = String(it.sent ?? '').trim().slice(0, 80), mean = String(it.mean ?? '').trim().slice(0, 80), h2 = String(it.h2 ?? '').trim().slice(0, 80);
+      const zy = cleanZy(it.zy), sent = String(it.sent ?? '').trim().slice(0, 80), mean = String(it.mean ?? '').trim().slice(0, 80), h2 = String(it.h2 ?? '').trim().slice(0, 80);
       if ((sent.match(/\[\]/g) || []).length !== 1) { problems.push({ w, why: '句子要剛好有一個 []' }); continue; }
       if (sent.replace('[]', '').includes(w)) { problems.push({ w, why: '句子裡直接寫出了答案' }); continue; }
       if (!mean || !h2) { problems.push({ w, why: '缺少解釋或線索' }); continue; }
       const mask = t => t.split(w).join('○'.repeat(w.length));
-      items.push({ w, sent, mean: mask(mean), h2: mask(h2), src: 'self' });
+      items.push({ w, sent, mean: mask(mean), h2: mask(h2), ...(zy ? { zy } : {}), src: 'self' });
     }
     return { items, problems, parseError: '' };
   }
@@ -109,8 +111,9 @@
     const setHead = t => { head(t, true); const b = document.querySelector('#setBtn'); if (b) b.hidden = true; };
     const item = w => st.items.find(i => i.w === w);
     const blank = it => zy(it.sent).replace('[]', '<span class="ci-blank cq-blank">' + '＿'.repeat(Math.max(2, it.w.length)) + '</span>');
+    const answerBig = it => { const zs = (it.zy || '').split(' ').filter(Boolean), cols = zs.length === it.w.length ? [...it.w].map((ch, i) => `<span class="cq-col"><b>${esc(ch)}</b><span class="zy">${zy(zs[i])}</span></span>`).join('') : `<span class="cq-col"><b>${esc(it.w)}</b>${zs.length ? '<span class="zy">' + zy(zs.join(' ')) + '</span>' : ''}</span>`; return `<div class="cq-ans" aria-label="正確答案">${cols}</div><p class="muted">拿紙上寫的字對照，每一個字都一樣才算寫對。</p>`; };
     const fill = it => zy(it.sent).replace('[]', '<b class="cq-fill">' + esc(it.w) + '</b>');
-    const css = '.cq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cq-chip{min-width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--main);font-weight:700;font-size:14px}.cq-chip.on{background:var(--main);color:#fff}.cq-chip.star{background:#FFE08A;border-color:#E3B100;color:#222}.cq-cele{animation:cqIn .35s ease-out;border-color:#E3B100}.cq-cele.big{background:#FFF4C9;font-weight:700}.cq-pop{font-size:26px;letter-spacing:6px;animation:cqPop 1.2s ease-out}@keyframes cqIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes cqPop{0%{transform:translateY(8px) scale(.6);opacity:0}40%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.cq-cele,.cq-pop{animation:none}}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}html.dark .cq-chip.on{color:#111}.cq-sent{font-size:26px;line-height:2.2;margin:6px 0}.cq-fill{color:var(--ok,#2e7d32);border-bottom:3px solid currentColor}.cq-bar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.cq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cq-row .btn{flex:1;min-width:140px}.cq-ta{width:100%;min-height:120px;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--main);box-sizing:border-box;background:transparent;color:inherit}.cq-hint{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,180,0,.18)}';
+    const css = '.cq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cq-chip{min-width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--main);font-weight:700;font-size:14px}.cq-chip.on{background:var(--main);color:#fff}.cq-ans{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0 4px;padding:14px 8px;border:2px dashed var(--main);border-radius:14px}.cq-col{display:inline-flex;flex-direction:column;align-items:center;min-width:54px}.cq-col b{font-size:56px;line-height:1.15;font-weight:700}.cq-col .zy{font-size:26px;line-height:1.2}.cq-chip.star{background:#FFE08A;border-color:#E3B100;color:#222}.cq-cele{animation:cqIn .35s ease-out;border-color:#E3B100}.cq-cele.big{background:#FFF4C9;font-weight:700}.cq-pop{font-size:26px;letter-spacing:6px;animation:cqPop 1.2s ease-out}@keyframes cqIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes cqPop{0%{transform:translateY(8px) scale(.6);opacity:0}40%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.cq-cele,.cq-pop{animation:none}}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}.cq-chip.warn{background:#F9C74F;border-color:#D9A21E;color:#222}html.dark .cq-chip.on{color:#111}.cq-sent{font-size:26px;line-height:2.2;margin:6px 0}.cq-fill{color:var(--ok,#2e7d32);border-bottom:3px solid currentColor}.cq-bar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.cq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cq-row .btn{flex:1;min-width:140px}.cq-ta{width:100%;min-height:120px;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--main);box-sizing:border-box;background:transparent;color:inherit}.cq-hint{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,180,0,.18)}';
     if (!document.getElementById('cqStyle')) { const s = document.createElement('style'); s.id = 'cqStyle'; s.textContent = css; document.head.appendChild(s); }
 
     async function generate(words) {
@@ -170,7 +173,7 @@
         const words = parseWords(ta.value); st.text = ta.value;
         if (!words.length) { msg.textContent = '先輸入至少一個詞。'; return; }
         const items = [], need = [], bank = await loadBank();
-        for (const w of words) { const c = (L.ci || []).find(x => plain(x.w) === w), old = item(w), b = bank[w]; if (c) items.push(fromLesson(c)); else if (b) items.push({ w, sent: b.sent, mean: b.mean, h2: b.h2, src: 'bank' }); else if (old && (old.src === 'ai' || old.src === 'self')) items.push(old); else need.push(w); }
+        for (const w of words) { const c = (L.ci || []).find(x => plain(x.w) === w), old = item(w), b = bank[w]; if (c) items.push(fromLesson(c)); else if (b) items.push({ w, sent: b.sent, mean: b.mean, h2: b.h2, ...(b.zy ? { zy: b.zy } : {}), src: 'bank' }); else if (old && (old.src === 'ai' || old.src === 'self')) items.push(old); else need.push(w); }
         e.target.disabled = true; msg.textContent = need.length ? 'AI 正在出題，約 5～15 秒…' : '';
         let miss = [];
         if (need.length) { try { const got = await generate(need); items.push(...got); miss = need.filter(w => !got.some(g => g.w === w)); } catch (err) { msg.textContent = err.message; e.target.disabled = false; save(); return; } }
@@ -192,6 +195,7 @@
       <div class="cq-chips" aria-label="每個詞上一次的狀況：✓沒看提示答對，！需要提示或寫錯，數字還沒出過">${st.items.map((x, i) => { const l = s.words[x.w].last; const star = s.words[x.w].clean >= 3; return `<span class="cq-chip ${star ? 'star' : l === 'clean' ? 'on' : l === 'help' ? 'warn' : ''}">${star ? '⭐' : l === 'clean' ? '✓' : l === 'help' ? '！' : i + 1}</span>`; }).join('')}</div></div>
       ${s.last && !s.shown ? `<div class="cq-hint${s.last.ok && !s.last.used ? ' cq-cele' + (s.last.win || s.last.best || s.last.mile ? ' big' : '') : ''}" role="status">${esc(feedback(s.last))}${s.last.win || s.last.best || s.last.mile ? '<div class="cq-pop" aria-hidden="true">🎉✨🎊⭐🎈</div>' : ''}</div>` : ''}
       <div class="card"><p class="muted">請把答案寫在紙上，不用打字。</p><p class="cq-sent zy">${s.shown ? fill(it) : blank(it)}</p>
+      ${s.shown ? answerBig(it) : ''}
       ${s.shown ? `<p class="cq-hint zy">${zy('意思：' + it.mean)}</p>` : hs.slice(0, shown).map(h => `<p class="cq-hint zy">${zy(h)}</p>`).join('')}
       ${!s.shown && shown >= 2 ? '<div class="cq-row"><button class="btn ghost" id="cqSay">🔊 聽這個詞怎麼唸</button></div>' : ''}
       <div class="cq-row">${s.shown ? '<button class="btn" id="cqOk">✔ 我寫對了</button><button class="btn ghost" id="cqNo">✘ 寫錯了</button>' : `<button class="btn ghost" id="cqHint" ${shown >= 3 ? 'disabled' : ''}>💡 給我提示（${shown}/3）</button><button class="btn" id="cqShow">我寫好了，看答案</button>`}</div></div>
@@ -213,5 +217,5 @@
       else if (w === 'local') sync.push(st);
     });
   }
-  return { parseWords, buildPrompt, validateItems, fromLesson, hintsOf, hint3, newSession, pick, answer, feedback, mount };
+  return { cleanZy, parseWords, buildPrompt, validateItems, fromLesson, hintsOf, hint3, newSession, pick, answer, feedback, mount };
 });
