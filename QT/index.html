@@ -274,6 +274,7 @@ html:has(#meditation[open]){overflow:hidden}
   <div id="retry-panel" hidden>
     <button class="action" id="retry-today" type="button">↻ 重新抓取今日內容</button>
     <p id="retry-status" role="status"></p>
+    <p><a href="https://github.com/DX04L/LinFamily/actions/workflows/daily_qt.yml" target="_blank" rel="noopener">備用：到 GitHub 按 Run workflow</a></p>
   </div>
   <div id="grown-up" class="content" hidden></div>
   <div id="kids" class="content" hidden></div>
@@ -646,7 +647,7 @@ async function retryToday() {
       method: 'POST', headers: {Authorization: 'Bearer ' + token},
     });
     if (!response.ok) {
-      status.textContent = response.status === 503 ? '補抓服務尚未設定。' : '無法啟動補抓，請稍後再試。';
+      status.textContent = (response.status === 503 ? '補抓服務尚未設定' : `無法啟動補抓（代碼 ${response.status}）`) + '，可改用下方手動執行。';
       return;
     }
     status.textContent = '已啟動補抓，等待今日內容更新…';
@@ -932,12 +933,13 @@ async function watchLinFamilyAuth() {
 
 async function readRecent(serverOnly = false) {
   const {collection, query, orderBy, limit, getDocs, getDocsFromServer, instance} = await getDatabase();
-  const snapshot = await (serverOnly ? getDocsFromServer : getDocs)(query(collection(instance, collectionName), orderBy('date', 'desc'), limit(7)));
+  const snapshot = await (serverOnly ? getDocsFromServer : getDocs)(query(collection(instance, collectionName), orderBy('date', 'desc'), limit(9)));
   const list = snapshot.docs.filter(doc => /^\d{4}-\d{2}-\d{2}$/.test(doc.id))
     .map(doc => {
       const data = doc.data();
       return {...data, date: doc.id, grownUpContent: data['grown-up_content'] ?? data.adult_content};
-    });
+    })
+    .filter(entry => entry.date <= taipeiDate()).slice(0, 7); // 預先匯入的明天先不顯示
   if (list.length) try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch {}
   return list;
 }
@@ -1031,8 +1033,8 @@ async function selectDate(date, animate = true, fallbackWithinWeek = false) {
   try {
     if (!recent.length) {
       const cached = cachedRecent();
-      if (cached.length) { recent = cached; refreshRecent(); }
-      else recent = await readRecentWithin(15000);
+      if (cached.some(entry => entry.date === taipeiDate())) { recent = cached; refreshRecent(); }
+      else recent = await readRecentWithin(cached.length ? 6000 : 15000).catch(error => { if (cached.length) return cached; throw error; });
     }
     if (id !== request) return;
     todayMissing = !recent.some(entry => entry.date === taipeiDate());

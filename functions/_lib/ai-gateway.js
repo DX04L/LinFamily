@@ -59,7 +59,8 @@ export async function callAI(env, o) {
   const out = { ok: false, value: null, text: '', model: '', why: '', errors: [], usage: { in: 0, out: 0 } };
   if (!prov) { out.why = 'provider'; return out; }
   if (!prov.keyOf(env)) { out.why = 'not_configured'; return out; }
-  const list = (env.AI_MODELS ? String(env.AI_MODELS).split(',').map(s => s.trim()).filter(Boolean) : null) || o.models || [];
+  // AI_MODELS 優先；全部失敗（打錯、下架）仍退回各功能自己的名單
+  const list = [...new Set([...String(env.AI_MODELS || '').split(',').map(s => s.trim()).filter(Boolean), ...(o.models || [])])];
   for (const model of list) {
     const ac = new AbortController(), timer = setTimeout(() => ac.abort(), o.timeoutMs || 10000);
     try {

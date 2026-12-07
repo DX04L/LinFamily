@@ -49,3 +49,14 @@ jobs:
           QT_RECHECK_DATE: ${{ inputs.recheck_date }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python QT/scripts/daily_qt.py
+
+      # 備援：先把明天的內容匯入，隔天排程延遲或漏跑時讀者仍看得到
+      - name: Prepare tomorrow
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        continue-on-error: true
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          QT_RETRY_IF_MISSING: 'true'
+          QT_YOUTUBE_ONLY: 'true'
+        run: QT_DATE=$(TZ=Asia/Taipei date -d tomorrow +%F) python QT/scripts/daily_qt.py

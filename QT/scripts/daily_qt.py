@@ -1,5 +1,6 @@
 import os
 import re
+import time
 import json
 import unicodedata
 import xml.etree.ElementTree as ET
@@ -21,6 +22,17 @@ if not firebase_admin._apps:
     cred = credentials.Certificate(cred_dict)
     firebase_admin.initialize_app(cred)
 db = firestore.client()
+
+def get_with_retry(url, attempts=3, **kwargs):
+    for attempt in range(1, attempts + 1):
+        try:
+            response = requests.get(url, **kwargs)
+            response.raise_for_status()
+            return response
+        except requests.RequestException:
+            if attempt == attempts:
+                raise
+            time.sleep(3 * attempt)
 
 # 66 卷聖經標準名稱對照表
 BOOK_MAP = {
@@ -144,8 +156,7 @@ def parse_reference_from_text(text: str):
 
 def fetch_duranno():
     try:
-        resp = requests.get("https://www.duranno.tw/livinglife/index.php/daily", headers=HEADERS, timeout=15)
-        resp.raise_for_status()
+        resp = get_with_retry("https://www.duranno.tw/livinglife/index.php/daily", headers=HEADERS, timeout=15)
         soup = BeautifulSoup(resp.text, "html.parser")
         field = soup.select_one(".range")
         if field is None:
@@ -172,9 +183,8 @@ def title_matches_date(title, target_date):
 def fetch_youtube(target_date=TODAY_STR):
     playlist_id = "PLUkEOfQnxIpEMVHWNpAh5LWxQJB1vZcOh"
     try:
-        response = requests.get("https://www.youtube.com/feeds/videos.xml",
-                                params={"playlist_id": playlist_id}, headers=HEADERS, timeout=15)
-        response.raise_for_status()
+        response = get_with_retry("https://www.youtube.com/feeds/videos.xml",
+                                  params={"playlist_id": playlist_id}, headers=HEADERS, timeout=15)
         root = ET.fromstring(response.content)
         ns = {"atom": "http://www.w3.org/2005/Atom"}
         entries = root.findall("atom:entry", ns)
@@ -334,10 +344,9 @@ def get_scripture_data(ref_info: dict):
     start, end = ref_info["start"], ref_info["end"]
     chapter_records = {}
     for chapter in range(start[0], end[0] + 1):
-        response = requests.get(fhl_url, params={
+        response = get_with_retry(fhl_url, params={
             "chineses": ref_info["chineses"], "chap": chapter, "version": "unv", "gb": 0,
         }, timeout=15)
-        response.raise_for_status()
         records = response.json().get("record", [])
         if not records or any(r["chineses"] != ref_info["chineses"] or r["chap"] != chapter for r in records):
             raise ValueError(f"信望愛未回傳指定書卷的第 {chapter} 章")
@@ -375,9 +384,7 @@ def get_scripture_data(ref_info: dict):
 
 # 4. 自動向 Google API 偵測目前帳號支援的模型，不寫死模型名稱
 def discover_gemini_models(api_key: str) -> list:
-    list_url = f"{GEMINI_API_ROOT}/models?key={api_key}"
-    resp = requests.get(list_url, timeout=20)
-    resp.raise_for_status()
+    resp = get_with_retry(f"{GEMINI_API_ROOT}/models", headers={"x-goog-api-key": api_key}, timeout=20)
     models = resp.json().get("models", [])
 
     candidates = []
@@ -432,7 +439,7 @@ def generate_ai_devotional(ref_info: dict, scripture: dict):
     fallback_adult = {
         "book_background": f"今日靈修進度為《{ref_info['reference']}》（{ref_info['eng_reference']}）。點擊下方按鈕可隨時與 AI 深入探討本段經文的歷史背景與神學意義。",
         "daily_context": "建議先完整閱讀上方和合本與 NIV 英文經文，並展開「查看前後文背景經文」掌握上下文脈絡。",
-        "key_exegesis": "請設定 GEMINI_API_KEY 後重新執行工作流程，系統將自動生成福音保守派釋經解析與學者著述註腳。",
+        "key_exegesis": "今天的解經導讀還在產生中，稍後會自動補上。",
         "theology_points": [
             {
                 "title": f"{ref_info['reference']} 歷史與神學背景",
@@ -581,13 +588,14 @@ def store_recent_devotional(database, data):
         if not data["kids_content"]["bible_story_ruby"]:
             if (previous.get("scripture", {}).get("reference") != data["scripture"]["reference"]
                     or not previous.get("kids_content", {}).get("bible_story_ruby")):
-                raise RuntimeError("兒童故事未生成，本次保留先前的每日資料。")
-            data.update(adult_content=previous["adult_content"], kids_content=previous["kids_content"])
+                print("::warning::AI 內容未生成，先寫入經文，下個排程再補導讀與故事。")
+            else:
+                data.update(adult_content=previous["adult_content"], kids_content=previous["kids_content"])
 
         dates = {snap.id for snap in collection.select([]).stream(transaction=transaction)
                  if re.fullmatch(r"\d{4}-\d{2}-\d{2}", snap.id)}
         dates.add(data["date"])
-        expired = sorted(dates, reverse=True)[7:]
+        expired = sorted((d for d in dates if d <= LOCAL_DATE), reverse=True)[7:]
         if data["date"] not in expired:
             transaction.set(entry, data)
         for date in expired:
@@ -628,6 +636,10 @@ def main():
     if check_missing and is_complete_devotional(existing):
         print(f"{TODAY_STR} 已有完整靈修，略過本次排程。")
         return
+    prefetch = TODAY_STR > LOCAL_DATE
+    if check_missing and prefetch and has_devotional_content(existing):
+        print(f"{TODAY_STR} 已預先匯入，略過。")
+        return
     print(f"開始執行 {TODAY_STR} 每日 QT 雙來源比對與經文排版...")
     source = fetch_and_verify_sources()
     ref_info = source["ref_info"]
@@ -657,7 +669,7 @@ def main():
 
     store_recent_devotional(db, doc_data)
     print(f"成功寫入 Firestore: devotionals/{TODAY_STR} ({scripture['reference']})")
-    if check_missing and not is_complete_devotional(doc_data):
+    if check_missing and not prefetch and not is_complete_devotional(doc_data):
         raise RuntimeError("當日靈修仍有缺漏，下個排程會再補跑。")
     if recheck_date := os.environ.get("QT_RECHECK_DATE"):
         recheck_video(recheck_date)
