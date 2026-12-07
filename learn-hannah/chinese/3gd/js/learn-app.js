@@ -352,11 +352,11 @@
 
   async function listView() {   // 版型與數學共用：school/course-list.js（新增課程只要改 lessons/index.json）
     head('三年級國語', false);
-    const list = await fetch('lessons/index.json?v=20261205f').then(r => r.json());
+    const list = await fetch('lessons/index.json?v=20261207j').then(r => r.json());
     SchoolCourseList.render(app, {
       icon: 'apple-touch-icon.png', title: '三年級國語', subtitle: '康軒版・選一課開始', term: '三年級上學期', meta: `康軒版・${list.length} 課`,
       courses: list.map(l => ({
-        href: `#/${l.id}`, name: zy(l.title), desc: `第${l.no}課`, art: String(l.no),
+        href: `#/${l.id}`, name: zy(l.title), desc: l.desc || `第${l.no}課`, art: l.art || String(l.no),
         progress: () => {
           const p = store.get(KEY(l.id), null), ad = store.get('linfamily_learn_3gd_adaptive_v1_' + l.id, null);
           if (ad) { const n = [1, 2, 3].filter(k => ad.stages?.[k]?.earned).length; return { stars: n, text: `通過 ${n} / 3 關`, pct: n / 3 * 100 }; }

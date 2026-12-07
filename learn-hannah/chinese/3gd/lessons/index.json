@@ -2,24 +2,32 @@
   {
     "id": "l08",
     "no": 8,
-    "title": "魔「髮」哥哥{1}"
+    "title": "魔「髮」哥哥{1}",
+    "art": "💇",
+    "desc": "第8課・看圖說故事、認識生字"
   },
   {
     "id": "l09",
     "no": 9,
     "title": "穿白袍的醫生伯伯{1}",
-    "adaptive": true
+    "adaptive": true,
+    "art": "🩺",
+    "desc": "第9課・課文閱讀、生字詞語、造句"
   },
   {
     "id": "l11",
     "no": 11,
     "title": "石虎的告白",
-    "adaptive": true
+    "adaptive": true,
+    "art": "🐆",
+    "desc": "第11課・課文閱讀、生字詞語、理解"
   },
   {
     "id": "l12",
     "no": 12,
     "title": "昆蟲的保命妙招",
-    "adaptive": true
+    "adaptive": true,
+    "art": "🐞",
+    "desc": "第12課・課文閱讀、生字詞語、理解"
   }
 ]
