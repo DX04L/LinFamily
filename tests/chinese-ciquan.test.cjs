@@ -119,9 +119,12 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
    // 提示最多 4 次：可選「想不到哪個詞」或「第 N 個字不會寫」，且都不出現完整答案
    await hint('w');await hint('c0');await hint('c0');await hint('c1');
    assert.equal(await page.locator('#cqHint').isDisabled(),true);assert.equal(await page.locator('.cq-hint').count(),4);
-   // 作答記錄：預設收合、可展開；有「要加強」的詞；行數＝詞數
+   // 作答記錄在「圈詞」這一層（離開練習後才看），不在練習畫面裡
+   assert.equal(await page.locator('.cq-log').count(),0,'練習中不顯示作答記錄');
+   await page.locator('#cqExit').click();await page.locator('#cqResume').waitFor();
    assert.equal(await page.locator('.cq-log').count(),1);await page.locator('.cq-log summary').click();assert.equal(await page.locator('.cq-logrow').count(),3);assert.ok((await page.locator('.cq-log').innerText()).includes('錯誤率'));
    assert.ok((await page.locator('.cq-logrow.yellow, .cq-logrow.red').count())>=1,'用過提示的詞標黃或紅');
+   await page.locator('#cqResume').click();await page.locator('.cq-sent').waitFor();
    // 全部沒看提示答對：連勝＝詞數，並祝賀；之後仍繼續出題（沒有完成畫面）
    for(let i=0;i<3;i++){
     if(await page.locator('#cqShow').count()===0)break;

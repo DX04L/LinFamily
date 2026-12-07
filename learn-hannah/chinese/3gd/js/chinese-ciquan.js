@@ -178,9 +178,11 @@
         <textarea id="cqPaste" class="cq-ta" placeholder="貼上 AI 回的內容（以 [ 開頭的清單）"></textarea>
         <div class="cq-row"><button class="btn" id="cqCheck">檢查並開始</button></div><p id="cqSelfMsg" class="muted" role="status"></p></details>
       ${going ? `<div class="card"><b>繼續上次的練習</b><p>${st.items.length} 個詞，目標連勝 ${st.items.length}；本次最高連勝 ${s.best}。</p><div class="cq-row"><button class="btn" id="cqResume">繼續練習</button><button class="btn ghost" id="cqReset">重新開始（紀錄清零）</button></div></div>` : ''}
+      ${going ? logHTML(s) : ''}
       ${st.bestEver ? `<p class="muted">歷史最高連勝：${st.bestEver}</p>` : ''}`;
       const ta = app.querySelector('#cqText'), msg = app.querySelector('#cqMsg');
       app.querySelector('#cqLesson').onclick = () => { ta.value = lessonWords.join('、'); };
+      const lg = app.querySelector('.cq-log'); if (lg) lg.addEventListener('toggle', () => { s.logOpen = lg.open; });
       if (going) { app.querySelector('#cqResume').onclick = practice; app.querySelector('#cqReset').onclick = () => { st.session = newSession(st.items); save(); practice(); }; }
       const selfMsg = app.querySelector('#cqSelfMsg');
       app.querySelector('#cqCopy').onclick = async () => {
@@ -230,14 +232,12 @@
       ${s.shown ? `<p class="cq-hint zy">${zy('意思：' + it.mean)}</p>` : hl.map(h => `<p class="cq-hint zy">${zy(hText(h))}</p>`).join('') + chooser}
       ${!s.shown && shown >= 2 ? '<div class="cq-row"><button class="btn ghost" id="cqSay">🔊 聽這個詞怎麼唸</button></div>' : ''}
       <div class="cq-row">${s.shown ? '<button class="btn" id="cqOk">✔ 我寫對了</button><button class="btn ghost" id="cqNo">✘ 寫錯了</button>' : `<button class="btn ghost" id="cqHint" ${shown >= 4 ? 'disabled' : ''}>💡 ${s.pick ? '先不看' : '給我提示'}（${shown}/4）</button><button class="btn" id="cqShow">我寫好了，看答案</button>`}</div></div>
-      ${logHTML(s)}
       <div class="cq-row"><button class="btn ghost" id="cqExit">先離開（紀錄會保留）</button></div>`;
       const $ = q => app.querySelector(q);
       if (s.shown) { const next = ok => { const eb = st.bestEver; answer(s, ok); if (s.last.clean && s.streak >= 3 && s.streak > eb && eb > 0) s.last.best = true; st.bestEver = Math.max(st.bestEver, s.best); save(); practice(); }; $('#cqOk').onclick = () => next(true); $('#cqNo').onclick = () => next(false); }
       else { if ($('#cqSay')) $('#cqSay').onclick = () => { if (TTS && TTS.say) TTS.say(it.w, { rate: .8 }); else toast('這台裝置沒有語音。'); };
         $('#cqHint').onclick = () => { s.last = null; s.pick = !s.pick; save(); practice(); };
         app.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { const k = b.dataset.k; hl.push({ k, lvl: hl.filter(h => h.k === k).length }); s.hint = hl.length; s.pick = false; s.last = null; save(); practice(); }; }); $('#cqShow').onclick = () => { s.last = null; s.shown = true; save(); practice(); }; }
-      const lg = app.querySelector('.cq-log'); if (lg) lg.addEventListener('toggle', () => { s.logOpen = lg.open; });
       $('#cqExit').onclick = () => { save(); setup(); };
     }
 
