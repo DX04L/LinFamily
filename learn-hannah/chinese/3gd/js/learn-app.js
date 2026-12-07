@@ -354,7 +354,7 @@
     head('三年級國語', false);
     const list = await fetch('lessons/index.json?v=20261207j').then(r => r.json());
     SchoolCourseList.render(app, {
-      icon: 'apple-touch-icon.png', title: '三年級國語', subtitle: '康軒版・選一課開始', term: '三年級上學期', meta: `康軒版・${list.length} 課`,
+      icon: 'apple-touch-icon.png', title: '三年級國語', subtitle: '南一版・選一課開始', note: '題目依南一版課本，並參考各校期末卷與課綱歸納。', term: '三年級上學期', meta: `南一版・${list.length} 課`,
       courses: list.map(l => ({
         href: `#/${l.id}`, name: zy(l.title), desc: l.desc || `第${l.no}課`, art: l.art || String(l.no),
         progress: () => {

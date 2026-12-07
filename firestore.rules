@@ -30,6 +30,10 @@ service cloud.firestore {
         && request.resource.data.role in ['student', 'guardian', 'admin']
         && request.resource.data.active is bool;
     }
+    // 超級管理者的名單文件只能存顯示姓名（角色與權限仍寫死在程式與規則）
+    match /school_users/{email} {
+      allow create, update: if isSuper() && email in supers() && request.resource.data.keys().hasOnly(['name', 'updatedAt']);
+    }
     match /school_stats/{email} {
       allow get, create, update: if signedIn() && myEmail() == email && canStudy();
       allow get, list: if isSchoolAdmin() || (inSchool() && schoolRole() == 'guardian');

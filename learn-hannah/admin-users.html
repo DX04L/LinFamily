@@ -62,7 +62,10 @@
           await ref.set({ role: d.role, active: d.active, name: d.name || '', updatedAt: now() });
         },
         async update(email, p) {
-          if (SUPERUSERS.includes(email)) return;
+          if (SUPERUSERS.includes(email)) {   // 超級管理者權限寫死，只存顯示姓名
+            await users().doc(email).set({ name: (p && p.name) || '', updatedAt: now() }, { merge: true });
+            return;
+          }
           await users().doc(email).update(Object.assign({}, p, { updatedAt: now() }));
         },
         remove: email => users().doc(email).delete(),

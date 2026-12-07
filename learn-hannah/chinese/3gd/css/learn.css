@@ -170,7 +170,7 @@ html.dark .toast { background: #EDEDED; color: #111; }
 .set-h { margin: 18px 0 8px; font-weight: 700; color: var(--sub); font-size: 15px; }
 .set-list { display: grid; gap: 6px; }
 .set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
-.set-row small { display: block; color: var(--sub); font-size: 13px; }
+.set-row small { display: block; color: var(--sub); font-size: 14px; }
 .seg { display: inline-flex; border: 1.5px solid var(--main); border-radius: 12px; overflow: hidden; flex: none; }
 .seg button { width: 46px; height: 44px; border: 0; background: transparent; color: var(--main); font-size: 17px; font-weight: 700; }
 .seg button + button { border-left: 1.5px solid var(--main); }

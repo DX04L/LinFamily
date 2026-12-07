@@ -1,7 +1,7 @@
 /* 快樂小學堂｜共用課程清單（所有科目的「首頁」都用這個，介面一律一致）
    用法：SchoolCourseList.render(container, {
      icon:'icon.svg', title:'三年級數學', subtitle:'康軒版・選一個單元開始', term:'三年級上學期', meta:'康軒版・5 個單元',
-     courses:[{ href, name, desc, art:'<svg…>'或文字, progress(): {stars:0-3, text:'0 / 150 題', pct:0-100} }]
+     note:'題目取材說明（選填）', courses:[{ href, name, desc, art:'<svg…>'或文字, progress(): {stars:0-3, text:'0 / 150 題', pct:0-100} }]
    });  進度變動（pageshow／storage）時會自動重畫進度。 */
 (function () {
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -11,7 +11,7 @@
       return '<a class="course-card" href="' + esc(c.href) + '" data-i="' + i + '"><div class="course-art">' + art + '</div><div><h3 class="zy">' + c.name + '</h3>' + (c.desc ? '<p class="description">' + esc(c.desc) + '</p>' : '') +
         '<div class="course-status"><span class="course-stars">☆☆☆</span><span class="course-count"></span></div><div class="course-progress"><i></i></div></div><span class="course-chevron" aria-hidden="true">›</span></a>';
     }).join('');
-    root.innerHTML = '<div class="sc-hero">' + (cfg.icon ? '<img src="' + esc(cfg.icon) + '" alt="">' : '') + '<div><h2>' + esc(cfg.title) + '</h2><p>' + esc(cfg.subtitle || '') + '</p></div></div>' +
+    root.innerHTML = '<div class="sc-hero">' + (cfg.icon ? '<img src="' + esc(cfg.icon) + '" alt="">' : '') + '<div><h2>' + esc(cfg.title) + '</h2><p>' + esc(cfg.subtitle || '') + '</p></div></div>' + (cfg.note ? '<p class="sc-note">' + esc(cfg.note) + '</p>' : '') +
       '<section><div class="course-heading"><h2>' + esc(cfg.term || '') + '</h2><small>' + esc(cfg.meta || '') + '</small></div><div class="course-list">' + cards + '</div></section>';
     function paint() {
       [].forEach.call(root.querySelectorAll('.course-card'), function (el) {
