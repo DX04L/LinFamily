@@ -15,3 +15,9 @@
 - 後台：`admin-users.html`（學生／老師家長／管理員）。主題只有白色、黑色、紙張，在首頁齒輪選。
 - 作答彙總：`school_stats/{email}.patterns`（每題型 r／w 次數）；本機進度每天備份 `school_backup/{email}`。出題比例見 Core AI Education Engine 第11節。
 - Firestore 規則已寫進 `firestore.rules`，**需到 Firebase Console 發布**。
+
+## 共用課程清單套版（每一科、每一課都用同一個版型）
+- 各科首頁（三年級數學、三年級國語、之後的自然…）**一律用** `school/course-list.js`＋`school/course-list.css`，畫面是：標題＋學期＋條列課程卡片（圖示、課名、說明、星星、進度條）。**不要各科自己寫清單畫面。**
+- 用法：`SchoolCourseList.render(容器, { icon, title, subtitle, term, meta, courses:[{ href, name, desc, art, progress() }] })`；`progress()` 回傳 `{ stars:0~3, text:'0 / 150 題', pct:0~100 }`，頁面回到前景或 storage 變動時自動重畫。
+- 新增一課：數學在 `math/index.html` 的 `C` 清單加一筆（href、課名、說明、圖示、進度 key）；國語只要在 `chinese/3gd/lessons/index.json` 加一筆。新增科目：複製數學首頁，把 `title`、`courses` 換掉，並在 `index.html`（快樂小學堂首頁）的 `SUBJECTS` 加一格。
+- 各單元頁的標頭一律：左上 ‹（單元首頁→課程清單；單元內頁→單元首頁；課程清單→快樂小學堂首頁）＋標題；不放分享、注音、顏色鈕（都在首頁齒輪）。

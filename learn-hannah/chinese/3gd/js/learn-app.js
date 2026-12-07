@@ -350,15 +350,20 @@
     } catch (e) { console.error(e); app.innerHTML = '<p class="muted">找不到這一課。</p>'; }
   }
 
-  async function listView() {
+  async function listView() {   // 版型與數學共用：school/course-list.js（新增課程只要改 lessons/index.json）
     head('三年級國語', false);
     const list = await fetch('lessons/index.json?v=20261205f').then(r => r.json());
-    app.innerHTML = `<div class="hero"><h2>📚 三年級國語</h2><p>選一課開始</p></div><div class="units">${list.map(l => {
-      const p = store.get(KEY(l.id), null);
-      const adaptive=store.get('linfamily_learn_3gd_adaptive_v1_'+l.id,null);
-      const complete=adaptive ? [1,2,3].every(n=>adaptive.stages?.[n]?.earned) : l.id!=='l08'&&p?.done;
-      return `<a class="unit" href="#/${l.id}" style="text-decoration:none;color:inherit"><span class="ic">${l.no}</span><span><b class="zy">${zy(l.title)}</b><small>第${l.no}課${complete ? '・✅ 完成' : ''}</small></span></a>`;
-    }).join('')}</div>`;
+    SchoolCourseList.render(app, {
+      icon: 'apple-touch-icon.png', title: '三年級國語', subtitle: '康軒版・選一課開始', term: '三年級上學期', meta: `康軒版・${list.length} 課`,
+      courses: list.map(l => ({
+        href: `#/${l.id}`, name: zy(l.title), desc: `第${l.no}課`, art: String(l.no),
+        progress: () => {
+          const p = store.get(KEY(l.id), null), ad = store.get('linfamily_learn_3gd_adaptive_v1_' + l.id, null);
+          if (ad) { const n = [1, 2, 3].filter(k => ad.stages?.[k]?.earned).length; return { stars: n, text: `通過 ${n} / 3 關`, pct: n / 3 * 100 }; }
+          const d = !!p?.done; return { stars: d ? 3 : 0, text: d ? '已完成' : '尚未完成', pct: d ? 100 : 0 };
+        }
+      }))
+    });
   }
 
   function lessonView(L) {
