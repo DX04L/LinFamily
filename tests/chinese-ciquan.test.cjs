@@ -68,3 +68,13 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
  }finally{await b.close();}
  console.log('ciquan ok');
 })().catch(e=>{console.error(e);process.exit(1)});
+// 事先出好的題庫（ciquan-bank.json）：每筆都要合格，才不會洩漏答案
+(async()=>{
+ const {cleanItems}=await import('../functions/api/learn-ciquan.js');
+ const bank=require('../learn-hannah/chinese/3gd/lessons/ciquan-bank.json').words;
+ const ws=Object.keys(bank);
+ const ok=cleanItems(ws,ws.map(w=>({w,...bank[w]})));
+ assert.deepEqual(ok.map(x=>x.w),ws,'題庫有不合格的題：'+ws.filter(w=>!ok.some(x=>x.w===w)).join('、'));
+ for(const x of ok)assert.deepEqual([x.mean,x.h2],[bank[x.w].mean,bank[x.w].h2],x.w+' 的解釋或線索含詞本身');
+ console.log('bank ok ('+ws.length+')');
+})().catch(e=>{console.error(e);process.exit(1)});

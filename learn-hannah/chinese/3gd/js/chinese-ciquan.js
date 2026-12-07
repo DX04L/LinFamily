@@ -61,9 +61,15 @@
       const token = await user.getIdToken(), prefix = /^\/lf(\/|$)/.test(location.pathname) ? '/lf' : '';
       const r = await fetch(prefix + '/api/learn-ciquan', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ lesson: L.id, words }), signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error(r.status === 503 ? 'AI 還沒設定好（缺 GEMINI_API_KEY）。' : 'AI 暫時無法出題，稍後再試。');
+      if (!r.ok || !j.ok) {
+        const why = { quota: 'AI 的用量額度用完了（Gemini 回 429）。', key: 'AI 金鑰有問題或沒有權限（Gemini 回 400/401/403）。', model: 'AI 模型名稱不存在（Gemini 回 404）。', timeout: 'AI 回應太久，逾時了，少放幾個詞再試。', bad_output: 'AI 回的題目格式不對或洩漏答案，被擋掉了，再按一次出題。', service: 'AI 服務暫時出錯，稍後再試。' }[j.why];
+        throw new Error(r.status === 503 ? 'AI 還沒設定好（Cloudflare 缺 GEMINI_API_KEY）。' : r.status === 403 || r.status === 401 ? '登入驗證沒過（不在使用名單，或登入過期，請重新登入）。' : r.status === 429 ? '操作太頻繁，請稍後再試。' : why || 'AI 暫時無法出題，稍後再試。');
+      }
       return j.items.map(i => ({ ...i, src: 'ai' }));
     }
+
+    let bankP = null;
+    const loadBank = () => bankP || (bankP = fetch('lessons/ciquan-bank.json?v=20261207o').then(r => r.ok ? r.json() : {}).then(j => j.words || {}).catch(() => ({})));
 
     function setup() {
       setHead('圈詞練習');
@@ -80,8 +86,8 @@
       app.querySelector('#cqGo').onclick = async e => {
         const words = parseWords(ta.value); st.text = ta.value;
         if (!words.length) { msg.textContent = '先輸入至少一個詞。'; return; }
-        const items = [], need = [];
-        for (const w of words) { const c = (L.ci || []).find(x => plain(x.w) === w), old = item(w); if (c) items.push(fromLesson(c)); else if (old && old.src === 'ai') items.push(old); else need.push(w); }
+        const items = [], need = [], bank = await loadBank();
+        for (const w of words) { const c = (L.ci || []).find(x => plain(x.w) === w), old = item(w), b = bank[w]; if (c) items.push(fromLesson(c)); else if (b) items.push({ w, sent: b.sent, mean: b.mean, h2: b.h2, src: 'bank' }); else if (old && old.src === 'ai') items.push(old); else need.push(w); }
         e.target.disabled = true; msg.textContent = need.length ? 'AI 正在出題，約 5～15 秒…' : '';
         let miss = [];
         if (need.length) { try { const got = await generate(need); items.push(...got); miss = need.filter(w => !got.some(g => g.w === w)); } catch (err) { msg.textContent = err.message; e.target.disabled = false; save(); return; } }

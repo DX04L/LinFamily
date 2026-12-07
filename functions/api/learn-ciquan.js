@@ -43,16 +43,18 @@ export async function onRequestPost({request,env}){
     if(!words.length)return json({ok:false},400);
     const sys='你是台灣國小三年級的國語老師，幫小朋友出「圈詞」填空練習。小朋友會把答案寫在紙上，所以題目要讓他能想出那個詞。輸入是詞語清單，請每個詞各出一題，只輸出 JSON：{"items":[{"w":"詞語原樣","sent":"一個適合三年級、生活化的短句，詞語的位置換成 [] （恰好一個 []，句中不可再出現該詞）","mean":"用小朋友聽得懂的話解釋詞義，不可含該詞本身","h2":"第二層線索：例如近義詞、情境、這個詞的某個字的部首或結構，但不可直接說出整個詞"}]}。用繁體中文（台灣用語）。不要出現個資或不適合兒童的內容。';
     const body=JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:JSON.stringify({lesson:String(p.lesson||'').slice(0,8),words})}]}],generationConfig:{temperature:.5,maxOutputTokens:3000,responseMimeType:'application/json'}});
+    let why='unknown';
     for(const model of MODELS){
       try{
         const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),20000);
         let rr;try{rr=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body,signal:ac.signal});}finally{clearTimeout(timer);}
-        if(!rr.ok)continue;
+        if(!rr.ok){why=rr.status===429?'quota':[400,401,403].includes(rr.status)?'key':rr.status===404?'model':'service';continue;}
         const j=await rr.json(),txt=(j.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('');
         const items=cleanItems(words,JSON.parse(txt).items);
         if(items.length)return json({ok:true,items,missing:words.filter(w=>!items.some(i=>i.w===w))});
-      }catch{}
+        why='bad_output';
+      }catch(e){why=e&&e.name==='AbortError'?'timeout':(why==='unknown'?'bad_output':why);}
     }
-    return json({ok:false,error:'unavailable'},502);
+    return json({ok:false,error:'unavailable',why},502);
   }catch{return json({ok:false},502);}
 }
