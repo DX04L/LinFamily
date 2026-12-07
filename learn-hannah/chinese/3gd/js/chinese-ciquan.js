@@ -69,7 +69,7 @@
     }
 
     let bankP = null;
-    const loadBank = () => bankP || (bankP = fetch('lessons/ciquan-bank.json?v=20261207o').then(r => r.ok ? r.json() : {}).then(j => j.words || {}).catch(() => ({})));
+    const loadBank = () => bankP || (bankP = fetch('lessons/ciquan-bank.json?v=20261207p').then(r => r.ok ? r.json() : {}).then(j => j.words || {}).catch(() => ({})));
 
     function setup() {
       setHead('圈詞練習');
