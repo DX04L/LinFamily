@@ -332,6 +332,7 @@
   async function route() {
     TTS.stop();
     const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (window.SchoolHelp) { SchoolHelp.fab(); SchoolHelp.show(!p.length); }   // 使用說明按鈕只在課程清單頁顯示，做題畫面不放
     try {
       if (!p.length) { curL = null; return listView(); }
       const L = curL = await loadLesson(p[0]);
