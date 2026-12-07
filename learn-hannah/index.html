@@ -5,7 +5,7 @@
 <title>快樂小學堂</title>
 <link rel="icon" type="image/svg+xml" href="school/icon.svg">
 <link rel="apple-touch-icon" href="chinese/3gd/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem('linfamily_theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;var h=document.documentElement;h.classList.toggle('dark',d);if(!d&&localStorage.getItem('linfamily_learn_paper')==='1')h.classList.add('paper')}catch(e){}</script>
+<script>try{var t=localStorage.getItem('linfamily_theme');var d=localStorage.getItem('linfamily_learn_paper') === '0' && t === 'dark';var h=document.documentElement;h.classList.toggle('dark',d);if(!d&&localStorage.getItem('linfamily_learn_paper')!=='0')h.classList.add('paper')}catch(e){}</script>
 <link rel="stylesheet" href="school/school.css?v=3">
 <script src="school/school-shared.js?v=5" data-share="learn-hannah/"></script>
 </head><body>
