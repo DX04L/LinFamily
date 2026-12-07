@@ -21,3 +21,11 @@
 - 用法：`SchoolCourseList.render(容器, { icon, title, subtitle, term, meta, courses:[{ href, name, desc, art, progress() }] })`；`progress()` 回傳 `{ stars:0~3, text:'0 / 150 題', pct:0~100 }`，頁面回到前景或 storage 變動時自動重畫。
 - 新增一課：數學在 `math/index.html` 的 `C` 清單加一筆（href、課名、說明、圖示、進度 key）；國語只要在 `chinese/3gd/lessons/index.json` 加一筆。新增科目：複製數學首頁，把 `title`、`courses` 換掉，並在 `index.html`（快樂小學堂首頁）的 `SUBJECTS` 加一格。
 - 各單元頁的標頭一律：左上 ‹（單元首頁→課程清單；單元內頁→單元首頁；課程清單→快樂小學堂首頁）＋標題；不放分享、注音、顏色鈕（都在首頁齒輪）。
+
+## 後續待辦與提醒（先不做，已記錄）
+詳細待辦放在 Second Brain：`DX04L/ideas-incubator` 的 `linfamily/TODO.md`「🎒 快樂小學堂」區；下次進入這個專案時先讀那一區。
+- 學習進度改雲端為準、跟著帳號（目前仍是各裝置 localStorage＋每日備份，沒有還原）。
+- 課本版本選擇（南一／康軒／混合）：需先決定各版本是否有內容，目前只標示版本。
+- 數學題庫：待審 6 題代表題，審完把 `question-bank/pattern-bank.js` 的 `researchSamples` 接到出題。
+- 老師／家長統計畫面、個人化模擬考出卷（規則見 core-AI `EDUCATION-ENGINE.md` §11）。
+- 數學單元首頁抽成共用套版（國語已照其版型寫）。
