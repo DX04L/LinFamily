@@ -80,6 +80,13 @@ const C=require('../learn-hannah/chinese/3gd/js/chinese-ciquan.js');
   C.removeItem(st,w,rnd0);assert.equal(st.items.length,3);assert.ok(!st.session.words[w]);assert.equal(st.hist[w].wrong,3);assert.notEqual(st.session.cur,w);
   C.mergeItems(st,[{w}],rnd0);assert.equal(st.session.words[w].wrong,3,'加回來紀錄還在');
   const st2={items:[{w:'甲'}],session:null,hist:{}};C.removeItem(st2,'甲',rnd0);assert.equal(st2.session,null);C.mergeItems(st2,[{w:'乙'}],rnd0);assert.equal(st2.items.length,1);assert.ok(st2.session.cur==='乙');}
+ // 鼓勵動畫：依情況決定規模；不擋操作；沒有就空字串
+ {const F=require('../learn-hannah/chinese/3gd/js/chinese-ciquan-fx.js');
+  assert.equal(F.kind(null),'');assert.equal(F.kind({ok:true,used:0,streak:1}),'small');assert.equal(F.kind({ok:true,used:0,streak:5,mile:true}),'big');assert.equal(F.kind({ok:true,used:0,win:true}),'win');
+  assert.equal(F.kind({ok:true,used:1}),'soft');assert.equal(F.kind({ok:false}),'soft');assert.equal(F.kind({ok:true,used:0,comeback:true}),'big');
+  const h=F.html({ok:true,used:0,streak:5,mile:true});assert.ok(h.includes('cqfx-big')&&h.includes('cqfx-bird')&&h.includes('5 連勝')&&h.includes('cqfx-p'));
+  assert.ok(F.html({ok:true,used:0,win:true}).split('cqfx-fly').length>=4,'大獎三隻小鳥');assert.equal(F.html(null),'');
+  assert.ok(F.css.includes('pointer-events:none')&&F.css.includes('prefers-reduced-motion'));}
  // 只有一個詞也不會當掉
  s=C.newSession(mk(1),rnd0);C.answer(s,true,rnd0);assert.equal(s.cur,'詞A');
  // 4. 伺服器出題檢查：洩漏答案、沒有 []、重複 [] 都剔除；解釋裡的詞被遮蔽

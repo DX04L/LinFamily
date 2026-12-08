@@ -147,6 +147,7 @@
     const { L, app, head, zy, esc, toast, TTS } = ctx, key = 'linfamily_learn_3gd_ciquan_v1_' + L.id;
     let st = { text: '', items: [], session: null, bestEver: 0, ai: { date: '', n: 0 } };
     try { const r = JSON.parse(localStorage.getItem(key)); if (r && Array.isArray(r.items)) { st = { ...st, ...r }; if (st.session && !st.session.words) st.session = null; } } catch (e) {}
+    const Fx = (typeof window !== 'undefined' && window.CiquanFx) || null; if (Fx) Fx.install();
     const Sync = (typeof window !== 'undefined' && window.CiquanSync) || null, sync = Sync ? Sync.create({ lessonId: L.id }) : null, at0 = st.at || 0;
     const save = () => { st.at = Date.now(); if (sync) sync.push(st); try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { toast('本機儲存失敗，請先不要關閉頁面。'); } };
     const back = () => { location.hash = '#/' + L.id; };
@@ -252,7 +253,7 @@
       const chooser = s.pick ? `<div class="cq-pick"><p class="muted">卡在哪裡？</p><button class="btn ghost zy" data-k="w" ${hl.filter(h => h.k === 'w').length >= 3 ? 'disabled' : ''}>🤔 想不到是哪個詞</button>${[...it.w].map((c, i) => `<button class="btn ghost zy" data-k="c${i}" ${hl.filter(h => h.k === 'c' + i).length >= 3 ? 'disabled' : ''}>✏️ ${it.w.length === 1 ? '這個字' : '第' + (NUM[i] || i + 1) + '個字'}不會寫</button>`).join('')}</div>` : '';
       app.innerHTML = `<div class="card"><div class="cq-bar"><span class="cq-streak">🔥 連勝 ${s.streak} / 目標 ${n}</span><span>⭐ 穩固 ${st.items.filter(x => s.words[x.w].clean >= 3).length}/${n}</span><span>本次最高 ${s.best}</span><span>歷史最高 ${st.bestEver}</span></div>
       <div class="cq-chips" aria-label="每個詞上一次的狀況：✓沒看提示答對，！需要提示或寫錯，數字還沒出過">${st.items.map((x, i) => { const l = s.words[x.w].last; const star = s.words[x.w].clean >= 3; return `<span class="cq-chip ${star ? 'star' : l === 'clean' ? 'on' : l === 'help' ? 'warn' : ''}">${star ? '⭐' : l === 'clean' ? '✓' : l === 'help' ? '！' : i + 1}</span>`; }).join('')}</div></div>
-      ${s.last && !s.shown ? `<div class="zy cq-hint${s.last.ok && !s.last.used ? ' cq-cele' + (s.last.win || s.last.best || s.last.mile ? ' big' : '') : ''}" role="status">${zy(feedback(s.last))}${s.last.win || s.last.best || s.last.mile ? '<div class="cq-pop" aria-hidden="true">🎉✨🎊⭐🎈</div>' : ''}</div>` : ''}
+      ${s.last && !s.shown ? (Fx && Fx.kind(s.last) === 'soft' ? `<div class="zy cq-hint" role="status">${zy(feedback(s.last))}</div>` : '') + (Fx ? Fx.html(s.last, zy) : '') : ''}
       <div class="card"><p class="muted">請把答案寫在紙上，不用打字。</p><p class="cq-sent zy">${s.shown ? fill(it) : blank(it)}</p>
       ${s.shown ? answerBig(it) : ''}
       ${s.shown ? `<p class="cq-hint zy">${zy('意思：' + it.mean)}</p>` : hl.map(h => `<p class="cq-hint zy">${hintHTML(hText(h))}</p>`).join('') + chooser}
