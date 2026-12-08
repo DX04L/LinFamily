@@ -5,13 +5,14 @@ import { onRequestPost as ciquan } from '../functions/api/learn-ciquan.js';
 import { onRequest as pinky } from '../functions/api/pinky.js';
 import { generateReadingReply, transcribeReadingAudio } from '../functions/_lib/reading-ai.js';
 const real = globalThis.fetch;
+let who = 'darren710404@gmail.com', listed = 'any';
 let gemini = []; const calls = [];
 const resp = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json' } });
 const gem = text => resp({ candidates: [{ content: { parts: [{ text }] } }], usageMetadata: { promptTokenCount: 5, candidatesTokenCount: 7 } });
 globalThis.fetch = async (url, init) => {
   url = String(url);
-  if (url.includes('identitytoolkit')) return resp({ users: [{ email: 'darren710404@gmail.com', emailVerified: true, localId: 'u1' }] });
-  if (url.includes('firestore.googleapis.com')) return resp({ fields: {}, documents: [] });
+  if (url.includes('identitytoolkit')) return resp({ users: [{ email: who, emailVerified: true, localId: 'u1' }] });
+  if (url.includes('firestore.googleapis.com')) return listed && url.includes('/' + listed + '/') ? resp({ fields: {}, documents: [] }) : listed === 'any' ? resp({ fields: {}, documents: [] }) : resp({ error: 'nf' }, 404);
   if (url.includes('generativelanguage')) { calls.push(url.split('models/')[1].split(':')[0]); const n = gemini.shift(); if (n === 'abort') { const e = new Error('x'); e.name = 'AbortError'; throw e; } return n || resp({ error: { message: 'none' } }, 500); }
   throw new Error('unexpected fetch ' + url);
 };
@@ -27,6 +28,16 @@ assert.equal(r.status, 200); assert.equal(r.json.ok, true); assert.equal(r.json.
 assert.equal(calls.length, 3);
 reset(); r = await body(await coach({ request: req({ kind: 'coach', lesson: 'l08' }), env })); assert.deepEqual([r.status, r.json.ok, r.json.error], [502, false, 'unavailable']);
 r = await body(await coach({ request: req({ kind: 'coach' }), env: {} })); assert.deepEqual([r.status, r.json.error], [503, 'not_configured']);
+
+// ── learn-coach 的名單：學生只在 school_users 也能用；完全不在名單 403；AI 失敗時回報原因代碼
+who = 'kid@example.com'; listed = 'school_users';
+reset(gem('{"message":"加油"}')); r = await body(await coach({ request: req({ kind: 'coach', lesson: 'l08' }), env })); assert.equal(r.status, 200); assert.equal(r.json.ok, true);
+listed = 'admin_users';
+reset(gem('{"message":"加油"}')); r = await body(await coach({ request: req({ kind: 'coach', lesson: 'l08' }), env })); assert.equal(r.status, 200);
+listed = 'none'; reset(); r = await body(await coach({ request: req({ kind: 'coach', lesson: 'l08' }), env })); assert.deepEqual([r.status, r.json.why], [403, 'forbidden']);
+who = 'darren710404@gmail.com'; listed = 'any';
+reset(resp({}, 429), resp({}, 429), resp({}, 429)); r = await body(await coach({ request: req({ kind: 'coach', lesson: 'l08' }), env })); assert.deepEqual([r.status, r.json.why], [502, 'quota']);
+reset(resp({}, 403), resp({}, 403), resp({}, 403)); r = await body(await coach({ request: req({ kind: 'coach', lesson: 'l08' }), env })); assert.equal(r.json.why, 'key');
 
 // ── learn-ciquan
 const items = '{"items":[{"w":"圍巾","sent":"冬天我戴上[]。","mean":"圍巾保暖","h2":"有巾字"}]}';

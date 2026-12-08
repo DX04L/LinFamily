@@ -16,10 +16,15 @@ export async function onRequestPost({request,env}){
     const user=(await r.json()).users?.[0],email=user?.email?.toLowerCase();
     if(!email||user.emailVerified!==true||user.disabled===true)return json({ok:false},403);
     if(!SUPER.includes(email)){
-      const a=await fetch('https://firestore.googleapis.com/v1/projects/'+FB_PROJECT+'/databases/(default)/documents/admin_users/'+encodeURIComponent(email),{headers:{Authorization:'Bearer '+token}});
-      if(!a.ok||(await a.json()).fields?.active?.booleanValue===false)return json({ok:false},403);
+      // 學堂名單（school_users）或站台名單（admin_users）任一個在名單內、且沒停用就可以（和圈詞出題同一個規則；學生帳號只在 school_users）
+      let ok=false;
+      for(const c of ['school_users','admin_users']){
+        const a=await fetch('https://firestore.googleapis.com/v1/projects/'+FB_PROJECT+'/databases/(default)/documents/'+c+'/'+encodeURIComponent(email),{headers:{Authorization:'Bearer '+token}});
+        if(a.ok&&(await a.json()).fields?.active?.booleanValue!==false){ok=true;break;}
+      }
+      if(!ok)return json({ok:false,why:'forbidden'},403);
     }
-    if(!isAIConfigured(env))return json({ok:false,error:'not_configured'},503);
+    if(!isAIConfigured(env))return json({ok:false,error:'not_configured',why:'not_configured'},503);
     // Optional Cloudflare rate-limit binding; do not require a new paid resource.
     if(env.LEARN_COACH_LIMITER){const hit=await env.LEARN_COACH_LIMITER.limit({key:user.localId||email});if(!hit.success)return json({ok:false},429);}
     if(Number(request.headers.get('Content-Length')||0)>10000)return json({ok:false},413);
@@ -38,6 +43,6 @@ export async function onRequestPost({request,env}){
     const ai=await callAI(env,{task:'learn-coach',system:sys,user:JSON.stringify(data),json:true,temperature:.45,maxOutputTokens:600,timeoutMs:4200,models:MODELS,
       accept:t=>{const x=JSON.parse(t);return typeof x.message==='string'&&x.message.trim()?x:null;}});
     if(ai.ok){const result=ai.value;return json({ok:true,message:result.message.trim().slice(0,350),skill:SKILLS.includes(result.skill)?result.skill:'',direction:['ease','steady','challenge'].includes(result.direction)?result.direction:'steady',model:ai.model});}
-    return json({ok:false,error:'unavailable'},502);
+    return json({ok:false,error:'unavailable',why:ai.why||'unknown'},502);
   }catch{return json({ok:false},502);}
 }

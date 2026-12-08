@@ -1,6 +1,8 @@
 /* EDU-ENGINE-001 | Chinese adapter v1: deterministic assessment + bounded AI guidance */
 (function(factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else window.LearnChineseAdaptive=api;})(function factory(){
   'use strict';
+  const WHY={quota:'原因：AI 額度暫時用完。',key:'原因：AI 金鑰有問題（請爸爸檢查）。',not_configured:'原因：站上還沒設定 AI 金鑰。',timeout:'原因：AI 回應太慢。',model:'原因：AI 模型名稱失效。',service:'原因：AI 服務忙線中。',bad_output:'原因：AI 回的格式不對。',forbidden:'原因：這個帳號不在學堂名單裡（請爸爸確認）。',http401:'原因：登入過期了，請重新登入。',http403:'原因：這個帳號沒有使用權限（請爸爸確認）。',http429:'原因：按太快了，稍等一下。'};
+  const aiWhy=w=>WHY[w]||'';
   const LEVEL=['','簡單','中級','高級'], LIMIT=50, SKILLS={sec:'課文理解',idea:'歸納大意',chars:'生字字形',ci:'圈詞詞義',poly:'一字多音',pun:'諧音',split:'拆詞',doctor:'句子醫生',make:'句型造句'};
   const clean=s=>String(s??'').replace(/\{\d\}/g,'');
   const uniq=a=>[...new Set(a)];
@@ -169,14 +171,14 @@
       try{
         const token=await user.getIdToken(), prefix=/^\/lf(\/|$)/.test(location.pathname)?'/lf':'';
         const r=await fetch(prefix+'/api/learn-coach',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({kind,lesson:L.id,skills:skillSummary(all,state),...extra}),signal:AbortSignal.timeout(15000)});
-        const j=await r.json();if(!r.ok||!j.ok||typeof j.message!=='string')throw Error('unavailable');
+        const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok||typeof j.message!=='string'){const e=Error('unavailable');e.why=j.why||j.error||('http'+r.status);throw e;}
         if(kind==='coach'){
           state.coach=j.message.slice(0,350);
           if(extra.stage&&eligible(all,extra.stage).some(q=>q.skill===j.skill)&&!state.stages[extra.stage].earned)state.stages[extra.stage].bias={skill:j.skill,direction:['ease','steady','challenge'].includes(j.direction)?j.direction:'steady',remaining:3};
           save();
         }
         if(target&&app.contains(target))target.textContent=j.message;
-      }catch{if(target&&app.contains(target))target.textContent='AI 暫時無法連線，仍可正常練習。先看題目提示，再試一次。';}
+      }catch(e){if(target&&app.contains(target))target.textContent='AI 暫時無法連線，仍可正常練習。'+aiWhy(e&&e.why)+'先看題目提示，再試一次。';}
     }
     function home(){
       setHead(`三年級國語｜第${L.no}課`);
