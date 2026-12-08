@@ -1,6 +1,7 @@
 /* LF frame gestures: same-origin child content, with explicit controls for cross-origin sites. */
 (function(){
  const frame=document.querySelector('iframe'),bar=document.querySelector('header');if(!frame||!bar)return;
+ const showBar=()=>{if(!bar.dataset.off)bar.hidden=false};
  const threshold=85;let active=null,loading=false,child=null,detach=()=>{},savedHidden=bar.hidden;
  const ind=document.createElement('div');ind.setAttribute('aria-hidden','true');ind.textContent='↻';ind.style.cssText='position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:2147483600;width:36px;height:36px;margin-left:-18px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 Arial;background:#fff;color:#0f766e;box-shadow:0 2px 10px #0003;opacity:0;transform:translateY(-50px);pointer-events:none';document.body.append(ind);
  function hide(){active=null;ind.style.opacity='0';ind.style.transform='translateY(-50px)'}
@@ -14,7 +15,7 @@
  target.addEventListener('touchstart',start,{passive:true});target.addEventListener('touchmove',move,{passive:false});target.addEventListener('touchend',end,{passive:false});target.addEventListener('touchcancel',hide,{passive:true});return()=>{target.removeEventListener('touchstart',start);target.removeEventListener('touchmove',move);target.removeEventListener('touchend',end);target.removeEventListener('touchcancel',hide)}}
  bind(bar,document,true);
  const refresh=document.createElement('button');refresh.type='button';refresh.textContent='↻';refresh.setAttribute('aria-label','重新整理目前網頁');refresh.addEventListener('click',reload);bar.append(refresh);
- function attach(){detach();hide();let doc;try{doc=frame.contentDocument;if(!doc){bar.hidden=false;return}if(!doc.body||doc.location.href==='about:blank')return;if(doc.location.origin!==location.origin)throw Error('cross-origin')}catch(e){bar.hidden=false;return}
+ function attach(){detach();hide();let doc;try{doc=frame.contentDocument;if(!doc){showBar();return}if(!doc.body||doc.location.href==='about:blank')return;if(doc.location.origin!==location.origin)throw Error('cross-origin')}catch(e){showBar();return}
  bar.hidden=savedHidden;
  const href=doc.location.href;document.body.dataset.lfShareUrl=href;const ext=document.getElementById('ext');if(ext)ext.href=href;
  const scripts=[...doc.scripts].map(s=>s.src);
@@ -26,6 +27,6 @@
  }
  frame.addEventListener('load',attach);
  // A hidden header cannot provide controls for a cross-origin iframe.
- try{if(new URL(frame.src,location.href).origin!==location.origin)bar.hidden=false}catch(e){}
+ try{if(new URL(frame.src,location.href).origin!==location.origin)showBar()}catch(e){}
  if(frame.contentDocument?.readyState==='complete')attach();
 })();
