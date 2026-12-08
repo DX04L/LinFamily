@@ -36,15 +36,19 @@
     // layout=app：LF 子 App，或 App 設定選了「站內開啟」的網站 → 不放「連結／↗」黑條，左下 🏠 回首頁。
     // 詩歌系統任何入口都不放標題列（Darren 2026-12-08）。它是別的網域，要加 data-off 讓 frame-refresh.js 不要又顯示回來。
     const target = new URL(u);
-    const hymn = /(^|\.)hymn-system\.pages\.dev$/.test(target.hostname) || /\/hymn-lyrics(\.html)?$/.test(target.pathname);
+    // 詩歌系統改走 DX 的 /hymn/ 入口，登入才帶得進去（舊的 App 網址不用手動改）。分享連結仍用原網址。
+    let load = u;
+    if (target.hostname === 'hymn-system.pages.dev') load = 'https://clc-dx04.pages.dev/hymn' + target.pathname + target.search + target.hash;
+    const hymn = /(^|\.)hymn-system\.pages\.dev$/.test(target.hostname) || /\/hymn-lyrics(\.html)?$/.test(target.pathname)
+      || (target.hostname === 'clc-dx04.pages.dev' && /^\/hymn(\/|$)/.test(target.pathname));
     if (hymn) document.querySelector('header').dataset.off = '1';
     if (hymn || p.get('layout') === 'app') {
       document.querySelector('header').hidden = true;
     }
     document.getElementById('t').textContent = document.title = (p.get('n') || new URL(u).hostname).slice(0, 30);
     document.body.dataset.lfShareUrl = u;
-    document.getElementById('f').src = u;
-    document.getElementById('ext').href = u; // 框內打不開時，按 ↗ 直接開啟
+    document.getElementById('f').src = load;
+    document.getElementById('ext').href = load; // 框內打不開時，按 ↗ 直接開啟
   }
 </script>
 <script>
