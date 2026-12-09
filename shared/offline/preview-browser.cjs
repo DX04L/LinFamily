@@ -71,6 +71,18 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
     }
     throw Error('No public chart fixture at mounted Hymn System');
   });
+  // Exercise the deployed shared binary adapter in the actual mounted origin.
+  // Synthetic chart image only; the real A4 renderer is separately tested in Hymn CI.
+  await page.evaluate(async()=>{
+    const scope=new URL('../',location.href);
+    const canvas=document.createElement('canvas');canvas.width=794;canvas.height=1123;
+    const g=canvas.getContext('2d');g.fillStyle='white';g.fillRect(0,0,794,1123);g.fillStyle='black';g.font='32px sans-serif';g.fillText('A4 fixture: | F | Gm | C |',40,100);
+    const image=await new Promise((ok,no)=>canvas.toBlob(b=>b?ok(b):no(Error('fixture encode')),'image/jpeg',.88));
+    const store=CLCOfflinePages.createPageSnapshotStore(scope.href,'chord-a4');
+    await store.save({id:'mounted-a4-fixture',title:'A4 掛載驗收範本',pages:[image]});
+    const sibling=CLCOfflinePages.createPageSnapshotStore(new URL('../../ya/',scope).href,'chord-a4');
+    if((await sibling.read()).length!==0)throw Error('binary snapshot scope leak');
+  });
   // Every mounted cache coexists in a single browser profile; parent must never delete child cache.
   assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return ['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'].every(p=>keys.includes('clc-offline-'+p+'-5-integration'));}),true);
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
@@ -99,6 +111,12 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
   await page.getByRole('button',{name:'移除此和弦譜'}).click();
   await page.getByText('尚未儲存任何和弦譜').waitFor();
   console.log('PASS mounted public original-key chord snapshot after physical network cut');
+  await page.locator('#a4List summary').click();
+  await page.waitForFunction(()=>{const img=document.querySelector('#a4List img');return img?.complete&&img.naturalWidth===794&&img.naturalHeight===1123});
+  await page.getByRole('button',{name:'移除此 A4 譜面'}).click();
+  await page.getByText('尚未儲存 A4 譜面').waitFor();
+  console.log('PASS actual mounted A4 JPEG snapshot decoding, scope isolation and removal while disconnected');
+
 
 
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});assert.match(await page.locator('#readingTitle').innerText(),/路加福音|Luke/);
