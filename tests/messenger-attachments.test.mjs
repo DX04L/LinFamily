@@ -40,3 +40,13 @@ test('verified recall removes blob and blocks late retry',async()=>{
   const f=fixture(),go=(...a)=>handleAttachment(f.req(...a),f.env,f.fetcher);
   await go('upload');f.recall();assert.equal((await (await go('cleanup')).json()).removed,1);assert.equal(f.state.get('used'),0);assert.equal((await go('upload')).status,410);
 });
+
+test('cleanup cursor advances past a full batch of live records',async()=>{
+  const f=fixture(100),go=(...a)=>handleAttachment(f.req(...a),f.env,f.fetcher);
+  await go('upload');await go('confirm');
+  // A different ID whose status cannot be confirmed must not be removed.
+  await go('upload',id2);
+  const summary=await (await go('cleanup')).json();
+  assert.equal(summary.checked,2);assert.equal(summary.removed,0);assert.equal(f.state.get('used'),6);
+  const again=await (await go('cleanup')).json();assert.equal(again.checked,2);
+});
