@@ -23,3 +23,5 @@ jobs:
         run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/browser.cjs
       - name: Check LF iframe navigation wait isolation
         run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/entry-shell.browser.cjs
+      - name: Verify school authorized offline review using synthetic account fixtures
+        run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/school-review.browser.cjs

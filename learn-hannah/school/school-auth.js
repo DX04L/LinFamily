@@ -28,8 +28,10 @@
     // Explicit offline preparation: never authorize from Firestore's persistent cache.
     window.SchoolAuth.verifyOfflineAccess = async function () {
       var u=auth.currentUser;if(!u||!u.email||!u.emailVerified)return null;
-      await u.getIdToken(true);
-      var decision=await check(db,u.email.toLowerCase(),true);
+      var decision;try { await u.getIdToken(true); decision=await check(db,u.email.toLowerCase(),true); } catch(e) {
+        if(/permission-denied|unauthenticated|user-disabled|user-token-expired|invalid-user-token/.test(e?.code||''))return null;
+        throw e;
+      }
       if(!decision||auth.currentUser?.uid!==u.uid)return null;
       return {uid:u.uid,emailVerified:true,verifiedAt:Date.now()};
     };
