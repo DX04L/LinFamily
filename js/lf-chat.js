@@ -510,12 +510,18 @@
         const title = form.elements.title, body = form.elements.body, pinned = form.elements.pinned, save = form.querySelector('[type=submit]'), msg = form.querySelector('[role=status]');
         title.value = n?.title || ''; body.value = n?.body || seed; pinned.checked = !!n?.pinned;
         title.readOnly = body.readOnly = !editable; pinned.disabled = !editable; save.hidden = !editable;
-        msg.textContent = scope === 'family' ? '家庭成員皆可閱讀；只有作者可修改或刪除。' : '個人記事，其他家庭成員無法閱讀。';
+        const scopeControl = !n ? h('<label>記事範圍<select name="scope"><option value="private">個人</option><option value="family">家庭共用</option></select></label>') : null;
+        if (scopeControl) { form.prepend(scopeControl); scopeControl.querySelector('select').value = scope; }
+        const chosenScope = () => n?.scope || scopeControl.querySelector('select').value;
+        const describeScope = () => { msg.textContent = chosenScope() === 'family' ? '家庭成員皆可閱讀；只有作者可修改或刪除。' : '個人記事，其他家庭成員無法閱讀。'; };
+        if (scopeControl) scopeControl.querySelector('select').onchange = describeScope;
+        describeScope();
         form.querySelector('[data-back]').onclick = refresh;
         let busy = false;
-        const lock = on => { busy = on; save.disabled = on; title.readOnly = body.readOnly = on || !editable; pinned.disabled = on || !editable; form.querySelector('[data-back]').disabled = on; };
+        const lock = on => { busy = on; save.disabled = on; title.readOnly = body.readOnly = on || !editable; pinned.disabled = on || !editable; if (scopeControl) scopeControl.querySelector('select').disabled = on; form.querySelector('[data-back]').disabled = on; };
         form.onsubmit = async e => {
           e.preventDefault(); if (!current() || busy || !editable || !title.value.trim()) return;
+          const targetScope = chosenScope();
           const patch = {title:title.value.trim(),body:body.value,pinned:pinned.checked,updatedAt:FV.serverTimestamp()};
           lock(true);
           try {
@@ -524,8 +530,8 @@
               if (!latest.exists || noteMillis(latest.data()) !== noteMillis(n)) throw Error('記事已在另一裝置修改，請返回重新載入。');
               tx.update(ref,patch);
             });
-            else await col.add({...patch,owner:uid,scope,createdAt:FV.serverTimestamp()});
-            if (current() && content.contains(form)) await refresh();
+            else await col.add({...patch,owner:uid,scope:targetScope,createdAt:FV.serverTimestamp()});
+            if (current() && content.contains(form)) { scope = targetScope; await refresh(); }
           } catch(e) { if (current() && content.contains(form)) { msg.textContent = e?.code === 'permission-denied' ? '沒有寫入權限，請確認 Firebase 規則已發布。' : '儲存失敗：' + (e?.message || '請重試'); lock(false); } }
         };
         if (n && editable) {
@@ -666,10 +672,38 @@
     list.addEventListener('load', () => { if (stick) toBottom(); }, true); // 照片載入後高度變了，仍停在最新
     const nearBottom = () => list.scrollHeight - list.scrollTop - list.clientHeight < 80;
     const toBottom = () => { list.scrollTop = list.scrollHeight; };
+    function safeChatUrl(raw) {
+      try {
+        const u = new URL(raw);
+        return ['https:','http:'].includes(u.protocol) && !u.username && !u.password && u.hostname ? u : null;
+      } catch (_) { return null; }
+    }
     function textHtml(m) {
-      let s = esc(m.text || '').replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
-      (m.mentions || []).forEach(uid => { const n = esc('@' + prof(uid).name); s = s.split(n).join(`<span class="lfc-ment">${n}</span>`); });
-      s = s.replace(/@pinky/gi, x => `<span class="lfc-ment">${x}</span>`);
+      const text = String(m.text || ''), links = /https?:\/\/[^\s<>"']+/gi;
+      const names = (m.mentions || []).map(uid => '@' + prof(uid).name).filter(n => n.length > 1);
+      const highlight = raw => {
+        let out = esc(raw);
+        names.forEach(n => { const safe = esc(n); out = out.split(safe).join('<span class="lfc-ment">' + safe + '</span>'); });
+        return out.replace(/@pinky/gi,x=>'<span class="lfc-ment">' + x + '</span>');
+      };
+      let s = '', offset = 0, first = null;
+      for (const match of text.matchAll(links)) {
+        s += highlight(text.slice(offset,match.index));
+        const raw = match[0].replace(/[.,!?;:，。！？、；：）】》]+$/u,'');
+        const u = safeChatUrl(raw);
+        if (u) {
+          s += '<a href="' + esc(u.href) + '" target="_blank" rel="noopener noreferrer">' + esc(raw) + '</a>';
+          if (!first) first = u;
+        } else s += highlight(raw);
+        s += highlight(match[0].slice(raw.length));
+        offset = match.index + match[0].length;
+      }
+      s += highlight(text.slice(offset));
+      // No third-party metadata/image requests on chat render: private URLs stay private.
+      if (first) {
+        const host = first.host, path = first.pathname === '/' ? '' : first.pathname.slice(0,150);
+        s += '<a class="lfc-link-card" href="' + esc(first.href) + '" target="_blank" rel="noopener noreferrer"><strong>' + esc(host) + '</strong><small>' + esc(path || '開啟網站') + '</small><span>↗ 開啟連結</span></a>';
+      }
       return s;
     }
     function readCount(m) { let n = 0; for (const uid in reads) if (uid !== me.uid && reads[uid] >= m.t) n++; return n; }
