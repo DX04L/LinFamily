@@ -17,6 +17,14 @@
       "type": "school-exam",
       "read": "paired-page-image",
       "locator": "p2 三10"
+    },
+    {
+      "sourceId": "paired-21f93a0792105686",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 114,
+      "locator": "p2 題5"
     }
   ],
   "items": [
@@ -152,6 +160,40 @@
         }
       ],
       "verification": "matched paper and answer page-image, newly authored equivalent practice"
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "林中一棵枯死的樹仍然直立，另一棵枯樹倒在地面上。按照它們的位置，分別是哪兩種枯木？",
+        "opts": [
+          "立木、倒木",
+          "倒木、立木",
+          "立木、立木",
+          "倒木、倒木"
+        ],
+        "a": 0,
+        "ex": "仍站立的是立木，已經倒下的是倒木。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l11-deadwood-position",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-21f93a0792105686",
+          "year": 114,
+          "locator": "p2 題5",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-21f93a0792105686",
+          "locator": "p2 題5"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
     }
   ]
 }

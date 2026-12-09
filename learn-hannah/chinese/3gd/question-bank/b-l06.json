@@ -16,6 +16,14 @@
     {
       "name": "111課程計畫",
       "url": "https://www.cp.ptc.edu.tw/storage/134761/134761_111_C-3_3A.pdf"
+    },
+    {
+      "sourceId": "paired-22b15df29d6c3e5a",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 114,
+      "locator": "p2 題4"
     }
   ],
   "items": [
@@ -180,6 +188,40 @@
         "ex": "一種遍及一定範圍的情況"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "小安試飛紙飛機失敗了幾次，哪個行動最符合勇敢面對挑戰的精神？",
+        "opts": [
+          "觀察問題、調整做法，再試一次",
+          "因為失敗而不再嘗試",
+          "把失敗全部怪在同學身上",
+          "只挑一定成功的事情做"
+        ],
+        "a": 0,
+        "ex": "從失敗找出改善方法，繼續嘗試，才能學習與進步。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l06-face-challenge",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-22b15df29d6c3e5a",
+          "year": 114,
+          "locator": "p2 題4",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-22b15df29d6c3e5a",
+          "locator": "p2 題4"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
     }
   ]
 }

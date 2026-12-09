@@ -29,6 +29,14 @@
       "type": "school-exam",
       "read": "text",
       "locator": "四2"
+    },
+    {
+      "sourceId": "paired-21f93a0792105686",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 114,
+      "locator": "p2 題2"
     }
   ],
   "items": [
@@ -164,6 +172,40 @@
         }
       ],
       "verification": "text-derived; official answers and full paper review pending"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "下列哪一句不只描寫景物，也表達了說話者的感受？",
+        "opts": [
+          "望著彩色魚群，我驚喜不已。",
+          "魚群游過岩石旁。",
+          "海水清澈，可以看見沙地。",
+          "兩隻小魚躲在珊瑚後面。"
+        ],
+        "a": 0,
+        "ex": "「驚喜不已」是說話者的心情，其餘主要是客觀景物。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l08-feeling-description",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-21f93a0792105686",
+          "year": 114,
+          "locator": "p2 題2",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-21f93a0792105686",
+          "locator": "p2 題2"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
     }
   ]
 }

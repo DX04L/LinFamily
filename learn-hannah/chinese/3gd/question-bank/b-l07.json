@@ -29,6 +29,14 @@
       "type": "school-exam",
       "read": "text",
       "locator": "二1"
+    },
+    {
+      "sourceId": "paired-21f93a0792105686",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 114,
+      "locator": "p2 題1"
     }
   ],
   "items": [
@@ -164,6 +172,40 @@
         }
       ],
       "verification": "text-derived; original paper remains partially reviewed"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "夕陽下的鹽池呈現橘、紫、金黃色，把鹽田想像成調色盤，主要是為了表現什麼？",
+        "opts": [
+          "鹽田呈現多彩的美麗畫面",
+          "鹽工正在使用顏料作畫",
+          "每個鹽池的形狀完全相同",
+          "鹽田裡放著畫畫的工具"
+        ],
+        "a": 0,
+        "ex": "調色盤的比喻讓人聯想到豐富的色彩。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l07-palette-metaphor",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-21f93a0792105686",
+          "year": 114,
+          "locator": "p2 題1",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-21f93a0792105686",
+          "locator": "p2 題1"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
     }
   ]
 }

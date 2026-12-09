@@ -28,6 +28,14 @@
       "url": "https://wordwall.net/resource/32532205",
       "examYear": null,
       "sourceType": "practice"
+    },
+    {
+      "sourceId": "paired-21f93a0792105686",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 114,
+      "locator": "p2 題3"
     }
   ],
   "items": [
@@ -138,6 +146,40 @@
         "ex": "老街文化與工藝體驗"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "走進古色古香的老街，遊客說自己彷彿穿越了時光。這句話想表達什麼？",
+        "opts": [
+          "古老的景物讓人有回到過去的感覺",
+          "遊客真的搭上了時光機",
+          "老街所有房屋都是新建的",
+          "遊客突然忘記了現在的時間"
+        ],
+        "a": 0,
+        "ex": "「穿越時光」是形容老街讓人感受到昔日風貌，不是真的回到過去。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l09-time-tunnel",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-21f93a0792105686",
+          "year": 114,
+          "locator": "p2 題3",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-21f93a0792105686",
+          "locator": "p2 題3"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
     }
   ]
 }

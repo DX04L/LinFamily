@@ -16,6 +16,14 @@
     {
       "name": "2022生字目錄",
       "url": "https://file.go100.com.tw/20220224/20220224-table-class.pdf"
+    },
+    {
+      "sourceId": "paired-22b15df29d6c3e5a",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 114,
+      "locator": "p3 題16"
     }
   ],
   "items": [
@@ -180,6 +188,40 @@
         "ex": "胡說八道"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "兩人輪流用相反詞表演相聲，觀眾笑聲不斷。哪一種結局最符合這種表演的目的？",
+        "opts": [
+          "兩人共同展現語言趣味，不必分出輸贏",
+          "一定要由觀眾選出勝負",
+          "答得最快的人才算成功",
+          "只有說出相同意思才有趣"
+        ],
+        "a": 0,
+        "ex": "相聲重視語言的趣味和表演效果，不必像競賽一樣分出勝負。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l05-comedy-goal",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-22b15df29d6c3e5a",
+          "year": 114,
+          "locator": "p3 題16",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-22b15df29d6c3e5a",
+          "locator": "p3 題16"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
     }
   ]
 }
