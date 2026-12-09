@@ -158,7 +158,9 @@ service cloud.firestore {
         && request.resource.data.ts == request.time;
       // 本人可收回；其他人只能改自己的表情回應
       allow update: if chatMember() && (
-        (resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.ts == resource.data.ts && (request.resource.data.get('attachment',null) == resource.data.get('attachment',null) || (request.resource.data.get('unsent',false) == true && !('attachment' in request.resource.data))))
+        (resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.ts == resource.data.ts
+          && (!resource.data.get('unsent',false) || request.resource.data.get('unsent',false) == true)
+          && (request.resource.data.get('attachment',null) == resource.data.get('attachment',null) || (request.resource.data.get('unsent',false) == true && !('attachment' in request.resource.data))))
         || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reacts']));
       allow delete: if isSuper();
     }
