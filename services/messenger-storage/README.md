@@ -1,0 +1,5 @@
+# Messenger attachment pilot (not deployed)
+
+Separate private R2 bucket; do not bind the Quick Drop bucket or use its 30-day lifecycle. Bind MESSENGER_QUOTA to MessengerQuota in an explicitly deployed internal DO Worker, MESSENGER_FILES to its own private bucket, and an explicit account-reviewed MESSENGER_MAX_BYTES. Pages MESSENGER_STORAGE_ENABLED defaults off; only turn on after storage budget, production Firestore rules, access revocation, cleanup, and device tests. No public R2 endpoint, ticket or Worker route. 8 MiB audio / 20 MiB other per-file pilot limits. Actual media format playback varies by browser.
+
+Uploads reserve quota before writing, retries with the same ID/content are idempotent; failed uploads and abandoned/recalled messages retain reservation until a verified cleanup process is built. Download checks the live message and member permissions each time. Existing downloaded copies cannot be revoked. The pilot does not implement automatic garbage collection, retention, account quota verification or production provisioning; therefore do not enable it for real family data yet. Test against mocks and emulator only.
