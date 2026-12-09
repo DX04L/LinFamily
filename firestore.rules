@@ -43,6 +43,24 @@ service cloud.firestore {
       allow get, create, update: if signedIn() && myEmail() == email && canStudy();
       allow get: if isSchoolAdmin();
     }
+    // Family-imported questions: private to the signed-in account. No public corpus promotion.
+    match /school_personal_questions/{email}/items/{id} {
+      allow read, delete: if signedIn() && myEmail() == email && canStudy();
+      allow create, update: if signedIn() && myEmail() == email && canStudy()
+        && request.resource.data.keys().hasOnly(['subject','term','lesson','q','opts','a','ex','skill','level','reportedWrong','sourceDate','source','id','createdAt'])
+        && request.resource.data.id == id
+        && request.resource.data.subject in ['chinese','math']
+        && request.resource.data.term in ['a','b']
+        && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 50
+        && request.resource.data.q is string && request.resource.data.q.size() > 0 && request.resource.data.q.size() <= 1500
+        && request.resource.data.opts is list && request.resource.data.opts.size() >= 2 && request.resource.data.opts.size() <= 6
+        && request.resource.data.a is int && request.resource.data.a >= 0 && request.resource.data.a < request.resource.data.opts.size()
+        && request.resource.data.ex is string && request.resource.data.ex.size() > 0 && request.resource.data.ex.size() <= 1000
+        && request.resource.data.skill is string && request.resource.data.skill.size() <= 80
+        && request.resource.data.level in [1,2,3] && request.resource.data.reportedWrong is bool
+        && request.resource.data.sourceDate is string && request.resource.data.sourceDate.size() <= 10
+        && request.resource.data.source == 'family-import' && request.resource.data.createdAt is int;
+    }
     match /school_backup/{email} {
       allow get, create, update: if signedIn() && myEmail() == email && canStudy();
       allow get: if isSchoolAdmin();
