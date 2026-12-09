@@ -104,3 +104,18 @@ test('multi-choice and event responses enforce allowed values and deadline',asyn
   const invalid={...poll('a'),endsAt:Timestamp.fromMillis(Date.now()-1000)};
   await assertFails(setDoc(itemRef(a,'DDDDDDDDDDDDDDDDDDDD'),invalid));
 });
+
+test('named albums share references with family but only owner can edit',async()=>{
+  const path=db=>doc(db,'lf_family_albums','album-test');
+  const payload={owner:'a',title:'Synthetic album',photoIds:['message1','message2'],createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+  await assertSucceeds(setDoc(path(a),payload));
+  await assertSucceeds(getDoc(path(b)));
+  for(const db of [outsider,inactive,unverified,anon])await assertFails(getDoc(path(db)));
+  await assertFails(updateDoc(path(b),{title:'forged',updatedAt:serverTimestamp()}));
+  await assertFails(updateDoc(path(a),{owner:'b',updatedAt:serverTimestamp()}));
+  await assertFails(updateDoc(path(a),{photoIds:['a','a'],updatedAt:serverTimestamp()}));
+  await assertFails(updateDoc(path(a),{photoIds:Array.from({length:101},(_,i)=>'x'+i),updatedAt:serverTimestamp()}));
+  await assertSucceeds(updateDoc(path(a),{title:'Renamed',photoIds:['message2'],updatedAt:serverTimestamp()}));
+  await assertFails(deleteDoc(path(b)));
+  await assertSucceeds(deleteDoc(path(a)));
+});
