@@ -373,3 +373,15 @@ html.dark .lfc-top { background:rgba(0,0,0,.22); border-bottom-color:rgba(255,25
 .lf-collab-options { display:grid; gap:8px; }
 .lf-collab-meta,.lf-collab-desc { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
 .lf-collab-meta { color:var(--muted); font-size:12px; }
+
+.lf-album-shell { display:grid; gap:12px; }
+.lf-album-shell .lf-family-actions { flex-wrap:wrap; }
+.lf-album-shell .lf-family-actions button { flex:1 1 100px; width:auto; min-height:44px; }
+.lf-album-shell [aria-pressed="true"] { background:var(--pine);color:white; }
+.lf-album-months { display:grid; gap:10px; max-height:50vh; overflow:auto; }
+.lf-album-months h4 { margin:8px 0; font-size:13px; color:var(--muted); }
+.lf-album-cell { position:relative; min-width:0; }
+.lf-album-cell button { width:100%; }
+.lf-album-cell label { position:absolute; top:3px; right:3px; background:var(--surface); border-radius:50%; padding:5px; min-width:28px; min-height:28px; display:grid; place-items:center; }
+.lf-album-cell input { width:18px;height:18px; }
+.lf-album-tools { margin:8px 0; }
