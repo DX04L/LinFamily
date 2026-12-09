@@ -1,12 +1,43 @@
 /* Shared parent challenge UI. Inline, never covers the question; one approval per question. */
 (function(){
  'use strict';
- const errors={login:'請重新登入。',service_not_configured:'家長核准服務尚未啟用。',permission_or_service:'沒有設定權限，或服務尚未啟用。',invalid:'請輸入六位數字密碼。',wrong_pin:'密碼不正確，請爸爸媽媽再試一次。',not_set:'尚未設定家長密碼，請家長到管理後台設定。',rate_limited:'嘗試次數過多，請稍後再試。',unavailable:'暫時無法驗證，題目仍保留。'};
+ // L1 learning-operation PIN: Firestore is the source of truth; browser compares.
+ const errors={login:'請重新登入。',permission:'沒有設定或讀取權限，請聯絡管理員。',invalid:'請輸入六位數字密碼。',wrong_pin:'密碼不正確，請爸爸媽媽再試一次。',not_set:'尚未設定家長密碼，請家長到管理後台設定。',unavailable:'暫時無法讀取家長設定，題目仍保留。'};
+ const enc=new TextEncoder(),emailOf=s=>String(s||'').trim().toLowerCase();
+ const validEmail=s=>s.length<=254&&/^[^\s/@]+@[^\s/@]+\.[^\s/@]+$/.test(s);
+ const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
+ async function digest(email,pin,salt){
+  const key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:100000,salt:enc.encode('school-challenge-v2:'+email+':'+salt)},key,256));
+ }
+ const fail=error=>({ok:false,error,message:errors[error]||errors.unavailable});
  async function request(p){
-  try{const user=window.firebase&&firebase.auth().currentUser;if(!user)throw Error('login');
-   const token=await user.getIdToken(),res=await fetch('/api/learn-challenge',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(p)});
-   const result=await res.json();if(firebase.auth().currentUser?.uid!==user.uid)return {ok:false,message:errors.login};return result.ok?result:{ok:false,message:errors[result.error]||errors.unavailable};
-  }catch(e){return {ok:false,message:errors[e.message]||errors.unavailable};}
+  try{
+   const user=window.firebase&&firebase.auth().currentUser,auth=window.SchoolAuth;
+   if(!user||!auth) return fail('login');
+   const who=await auth.ready,email=emailOf(user.email);
+   if(!who||who.email!==email||firebase.auth().currentUser?.uid!==user.uid)return fail('login');
+   if(!p||!['set','verify'].includes(p.action)||!/^\d{6}$/.test(p.pin||''))return fail('invalid');
+   const student=p.action==='verify'?email:emailOf(p.student);
+   if(!validEmail(student))return fail('invalid');
+   if(p.action==='set'&&!(who.isAdmin||who.role==='guardian'))return fail('permission');
+   const ref=auth.db.collection('school_challenge_pins').doc(student);
+   const snap=await ref.get({source:'server'}),record=snap.exists?snap.data():null;
+   if(firebase.auth().currentUser?.uid!==user.uid)return fail('login');
+   if(p.action==='verify'){
+    if(!record||!(/^[a-f0-9]{32}$/.test(record.salt||'')&&/^[a-f0-9]{64}$/.test(record.verifier||'')))return fail('not_set');
+    const hash=await digest(student,p.pin,record.salt);
+    if(firebase.auth().currentUser?.uid!==user.uid)return fail('login');
+    return hash===record.verifier?{ok:true}:fail('wrong_pin');
+   }
+   const guardian=who.isAdmin&&p.guardian!==undefined?emailOf(p.guardian):record?.guardian||'';
+   if(guardian&&!validEmail(guardian))return fail('invalid');
+   if(!who.isAdmin&&guardian!==email)return fail('permission');
+   const salt=hex(crypto.getRandomValues(new Uint8Array(16))),verifier=await digest(student,p.pin,salt);
+   if(firebase.auth().currentUser?.uid!==user.uid)return fail('login');
+   await ref.set({guardian,salt,verifier});
+   return firebase.auth().currentUser?.uid===user.uid?{ok:true}:fail('login');
+  }catch(e){return fail(e.code==='permission-denied'?'permission':'unavailable');}
  }
  function open(anchor,onApprove,options){
   options=options||{};if(!anchor||!anchor.isConnected||anchor.querySelector('.parent-challenge'))return;

@@ -52,5 +52,5 @@
 ## 家長核准題目挑戰（2026-12-09）
 - 家長或管理員可在齒輪→家長密碼設定六位數 PIN；管理員將學生登入帳號與 guardian 帳號配對。家長核准區內嵌題目下方，不遮蔽題面，不自動打開鍵盤。密碼錯誤、取消、斷線皆不跳題。
 - 數學（共用 runtime、角度、面積）恢復該題前愛心、弱點及難度，不加連勝；原免密碼免費跳題改為核准。國語先核准再登記本次作答，跳題用同級替補，無替補則排除計分；舊次已接受的作答不回溯。兩科模擬考排除核准題的分母及錯題統計，全跳不顯示分數。圈詞手寫保留當下畫布快照供家長看（不傳至伺服器）。
-- 必要部署：Cloudflare Pages Functions 設定隨機至少32字元的 secret LEARN_CHALLENGE_SECRET（不可寫入 repo）及 LEARN_CHALLENGE_LIMITER rate limiting binding（建議每登入帳號每60秒最多5次），發布 firestore.rules 的 school_challenge_pins 規則（須保留現有線上其他規則），再測試正式站。PIN verifier 為服務端 HMAC 加鹽；不可在未配置時放行。家長與學生使用不同登入帳號；不宣稱本地學習進度本身具防篡改安全性。
+- 2026-12-09 修訂（L1 低風險教學 PIN）：Firebase `school_challenge_pins/{email}` 為唯一正本，儲存加鹽 PBKDF2 雜湊，網站端比對；不另建驗證 API、Cloudflare Secret、限流服務或額外登入，不使用 LocalStorage 保存密碼。每次驗證讀取 Firebase 最新設定，斷線不核准。只需既有 Firestore 新集合基本讀寫規則一次發布，學生唯讀、管理員或已指派家長可改。不是正式成績防篡改機制。通用原則見 [Core AI 適度開發](https://github.com/DX04L/core-AI/blob/main/dev-guidelines/02-architecture.md)。
 - 驗收必須包含手機/平板橫直向、錯 PIN/取消、最後一顆愛心/零愛心、國語多題型和手寫、模擬考全部跳過、學生禁止重設、未指派家長禁止設定、離線及跨帳號。此分支在部署與端到端驗收前不得直接合併正式站。
