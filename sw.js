@@ -5,7 +5,7 @@ installOfflineNavigation({
   title: 'LinFamily',
   version: '4-pilot',
   exclude: ['dx', 'games', 'sg-discussion'],
-  publicReading: [{path:'offline/',kind:'page'}],
+  publicReading: [{path:'offline/',kind:'page'}, {path:'family/temp/',kind:'page'}],
   family: true,
   assets: [
     'js/vendor/firebase-app-compat.10.8.0.js',

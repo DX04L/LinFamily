@@ -4,7 +4,8 @@
 
 # Christmas reading HTML: always revalidate so rehearsals receive the latest version.
 /family/temp/
-  Cache-Control: no-cache, max-age=0, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
+  X-CLC-Offline-Public: 1
 /family/temp/index.html
   Cache-Control: no-cache, max-age=0, must-revalidate
 

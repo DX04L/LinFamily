@@ -1,0 +1,2 @@
+## Public reader pilot
+LF `family/temp/` is an existing open App with static scripture text and inline reader styling. The pilot permits the text HTML only; audio/AI and remote dependencies are not included. Online revalidation is retained; original reader content is unchanged. Do not promote the branch before browser/preview verification and before the upcoming Christmas performance. All protected/dynamic App data remains disabled.

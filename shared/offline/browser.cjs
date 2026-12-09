@@ -9,13 +9,13 @@ let denied=false,cut=false;
 const server=http.createServer(async(req,res)=>{
  try{
  const u=new URL(req.url,'http://localhost'),rel=u.pathname.replace(/^\/dx\/sr\//,'/').slice(1);
- if(rel==='offline/'&&cut){req.socket.destroy();return}
+ if(['offline/','family/temp/'].includes(rel)&&cut){req.socket.destroy();return}
  if(rel==='offline/'&&denied){res.writeHead(403,{'cache-control':'no-store'});res.end('Forbidden');return}
  const file=path.resolve(root,rel.endsWith('/')?rel+'index.html':rel);
  if(!file.startsWith(root+path.sep)){res.writeHead(404);res.end();return}
  const body=await fs.readFile(file);
  const headers={'content-type':mime[path.extname(file)]||'application/octet-stream','cache-control':'no-cache'};
- if(rel==='offline/'){headers['x-clc-offline-public']='1';headers['cache-control']='public, max-age=0'}
+ if(['offline/','family/temp/'].includes(rel)){headers['x-clc-offline-public']='1';headers['cache-control']='public, max-age=0'}
  res.writeHead(200,headers);res.end(body);
  }catch(e){res.writeHead(404);res.end()}
 });
@@ -31,7 +31,12 @@ const server=http.createServer(async(req,res)=>{
   await page.goto(url);await page.getByRole('button',{name:'儲存／更新此頁'}).click();
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await page.reload();await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('已儲存副本'));
+  const reader=origin+base+'family/temp/';
+  await page.goto(reader,{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
   cut=true;await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
+  await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
+  assert.match(await page.locator('#readingTitle').innerText(),/路加福音|Luke/);
+  await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
   assert.match(await page.locator('h1').innerText(),/離線閱讀/);
   const miss=await page.goto(url+'?not-approved=1');assert.equal(miss.status(),503);
