@@ -592,7 +592,7 @@ const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,
   // ---------- 題型渲染引擎（自主選擇保命愛心） ----------
 
   // Local-only bug reports: exact generated data and a self-contained visual snapshot.
-  const BUG_KEY='linfamily_math_'+UNIT.slug+'_bug_reports_v1', FREE_BUG_SKIPS=2;
+  const BUG_KEY='linfamily_math_'+UNIT.slug+'_bug_reports_v1';
   function bugReports(){const list=store.get(BUG_KEY,[]);return Array.isArray(list)?list:[];}
   function snapshotQuestion(box){
     const clone=box.cloneNode(true), src=[box,...box.querySelectorAll('*')], dst=[clone,...clone.querySelectorAll('*')];
@@ -646,7 +646,7 @@ const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,
   }
 
   function renderQuestion(q, box, p, onComplete) {
-    let wrongTries = 0, completed = false, reported=false;
+    let wrongTries = 0, completed = false, reported=false, lastAnswer;
     const before={hearts:p.hearts,diffScore:p.diffScore,errors:p.mastery.errors,skill:q.skill,weak:p.weakStats[q.skill]===undefined?undefined:JSON.parse(JSON.stringify(p.weakStats[q.skill]))};
     box.innerHTML = `
       <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
@@ -656,32 +656,31 @@ const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,
       ${q.media ? `<div class="svg-stage">${q.media}</div>` : ''}
       <div id="qa"></div>
       <div id="hintBox"></div>
-      <div class="row end" style="margin-top:10px"><button class="btn ghost" id="bugReportBtn" style="font-size:14px;min-height:40px;padding:6px 12px">⚑ 題目有問題</button></div>
+      <div class="row end" style="margin-top:10px"><button class="btn ghost" id="bugReportBtn" style="font-size:14px;min-height:40px;padding:6px 12px">⚑ 我要挑戰這題</button></div>
     `;
     $('#readQBtn').onclick = () => TTS.say(q.q.replace(/[【】]/g, ''));
 
     const qa = $('#qa'), hintBox = $('#hintBox'), reportBtn=$('#bugReportBtn');
     reportBtn.onclick=()=>{
-      if(reported)return;
-      let report;
-      try{report=captureReport(q,p,box);}catch(_){toast('無法保存題目，請再試一次');return;}
-      if(!persistReport(report)){toast('回報儲存空間不足，請先到設定匯出並清理回報。');return;}
-      reported=true;reportBtn.disabled=true;reportBtn.textContent='已回報';
-      addPngIfPossible(report);
-      if(completed){toast('已保存題目回報');return;}
-      if((p.bugSkipStreak||0)>=FREE_BUG_SKIPS){
-        toast('已記錄問題。連續回報兩題了，請先試著作答或請大人幫忙。');return;
-      }
-      completed=true;
-      restoreReportedQuestion(p,before);
-      p.bugSkipStreak=(p.bugSkipStreak||0)+1;
-      saveProg(p);TTS.stop();playView(q.level);
-      toast('已記錄題目，不計分、不扣愛心，換一題同難度。');
+      if(reported||completed)return;
+      if(!window.SchoolChallenge){toast('家長核准服務載入中，請再試一次。');return;}
+      const oldQa=qa.inert,oldHint=hintBox.inert;
+      SchoolChallenge.open(box,()=>{
+        if(completed||reported||!box.isConnected)return;
+        let report;
+        try{report=captureReport(q,p,box);}catch(_){}
+        if(report){report.parentApproved=true;if(persistReport(report))addPngIfPossible(report);else toast('回報空間不足，本題仍可跳過。');}
+        reported=true;completed=true;
+        restoreReportedQuestion(p,before);
+        saveProg(p);TTS.stop();playView(q.level);
+        toast('家長已核准：本題不計分、不扣愛心。');
+      },{answer:lastAnswer,onOpen:()=>{qa.inert=true;hintBox.inert=true;},onClose:()=>{qa.inert=oldQa;hintBox.inert=oldHint;}});
     };
 
     function handleAttempt(ok, userInputForDiag) {
       if (completed) return false;
       if(p.pendingHeart)return true;
+      lastAnswer=q.type==='choice'&&Number.isInteger(userInputForDiag)?q.opts[userInputForDiag]:Array.isArray(userInputForDiag)?userInputForDiag.join('、'):userInputForDiag;
       if (ok) {
         completed = true; hintBox.innerHTML = '';
         onComplete(true, '', wrongTries===0); return false;
@@ -697,8 +696,10 @@ const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,
         hintBox.innerHTML='';onComplete(false,diagMsg,false);
       };
       if(p.hearts<=0){
-        reset('三顆愛心已用完，這次答錯必須歸零。恢復三顆愛心，下一輪降低難度。');
-        return false;
+        qa.inert=true;saveProg(p);refreshChallengeHUD(p);
+        hintBox.innerHTML='<div class="fb hint"><b>愛心已用完</b><p>如果題目有問題，可以先請爸爸媽媽核准挑戰；否則接受判定並重新開始。</p><button class="btn" id="acceptReset">接受判定，重新開始</button></div>';
+        hintBox.querySelector('#acceptReset').onclick=()=>{if(!completed)reset('三顆愛心已用完，這次答錯必須歸零。恢復三顆愛心，下一輪降低難度。');};
+        return true;
       }
       saveProg(p);refreshChallengeHUD(p);qa.inert=true;
       const hint=wrongTries===1?q.hint1:q.hint2;

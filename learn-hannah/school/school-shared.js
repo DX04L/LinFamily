@@ -17,6 +17,7 @@
     var s = document.createElement('script'); s.src = me.src.replace(/school-shared\.js.*$/, 'school-auth.js?v=6'); s.onerror = function () { window.SA_FAIL && window.SA_FAIL(); };
     document.head.appendChild(s);
   }
+  if(me){var challenge=document.createElement('script');challenge.src=me.src.replace(/school-shared\.js.*$/, 'parent-challenge.js?v=2');document.head.appendChild(challenge);}
   var path = me && me.getAttribute('data-share');
   if (!path) return;
   var I_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';

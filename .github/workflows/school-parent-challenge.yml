@@ -1,0 +1,25 @@
+name: School parent challenge checks
+on:
+  push:
+    branches: ['feature/school-parent-challenge-20261209']
+  pull_request:
+    paths:
+      - 'learn-hannah/**'
+      - 'firestore.rules'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check learn-hannah/school/parent-challenge.js
+          node --check learn-hannah/school/school-shared.js
+          node --check learn-hannah/school/exam-app.js
+          node --check learn-hannah/math/js/unit-runtime.js
+          node --check learn-hannah/math/js/math-app.js
+          node --check learn-hannah/math/area/math-app.js
+          node --check learn-hannah/chinese/3gd/js/learn-app.js
+          node learn-hannah/school/test-parent-challenge.mjs
