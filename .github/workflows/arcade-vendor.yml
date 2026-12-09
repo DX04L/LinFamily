@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test games/shared/arcade/*.test.cjs
+      - run: node --test games/shared/arcade/*.test.cjs games/donkey-kong/engine.test.cjs
       - name: Verify fixed source and game integration
         run: |
           node <<'JS'
