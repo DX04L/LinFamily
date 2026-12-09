@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   const app = $('#app');
   const UNIT=window.MATH_LESSON;
-  const APP_VER = UNIT.id===31?'20261209v1':'20261205v4';
+  const APP_VER = UNIT.id>=31?'20261209v2':'20261205v4';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY=UNIT.storeKey||'linfamily_learn_math_3a_u'+UNIT.id+'_v1';
@@ -484,7 +484,7 @@ const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,
   }
 
   function handleAnswer(p, q, isCorrect, aiDiagText, clean) {
-    try{window.SchoolStats&&SchoolStats.log({k:q.skill||q.key||q.id,ok:!!isCorrect})}catch(_){}
+    try{window.SchoolStats&&SchoolStats.log({k:q.parentPatternId||q.skill||q.key||q.id,ok:!!isCorrect})}catch(_){}
     p.bugSkipStreak=0;
     p.totalAnswered++;
     p.blockAttempts++;

@@ -1,7 +1,7 @@
 (async function examApp(){
 'use strict';
 const root=document.getElementById('exam'),sub=new URLSearchParams(location.search).get('subject')==='math'?'math':'chinese',E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const officialLessons=sub==='math'?[['angle','五、角','a',5],['area','六、面積','a',6],['division','七、除法','a',7],['capacity','八、公升和毫升','a',8],['fraction','九、分數','a',9],['fraction-add','一、分數的加減（試行）','b',31]]:[['l08','第8課 魔髮哥哥','a'],['l09','第9課 穿白袍的醫生伯伯','a'],['l11','第11課 石虎的告白','a'],['l12','第12課 昆蟲的保命妙招','a']];
+const officialLessons=sub==='math'?[['angle','五、角','a',5],['area','六、面積','a',6],['division','七、除法','a',7],['capacity','八、公升和毫升','a',8],['fraction','九、分數','a',9],['fraction-add','一、分數的加減（試行）','b',31],['b-division','二、除法（試行）','b',32],['b-pattern','三、尋找規律（試行）','b',33],['b-weight','四、公斤和公克（試行）','b',34]]:[['l08','第8課 魔髮哥哥','a'],['l09','第9課 穿白袍的醫生伯伯','a'],['l11','第11課 石虎的告白','a'],['l12','第12課 昆蟲的保命妙招','a']];
 document.querySelector('header a').href=sub==='math'?'../math/':'../chinese/3gd/';
 const auth=await SchoolAuth.ready;if(!auth?.email)return;
 const db=SchoolAuth.db,ref=db.collection('school_stats').doc(auth.email);
@@ -20,6 +20,7 @@ return out;
 }
 const patterns=window.MATH_PATTERN_BANK.patterns;
 function math(l){let [id,name,term,u]=l,out=[];const mk=(p,skill,q,yes,no,ex)=>{let opts=[String(yes),...new Set(no.map(String).filter(x=>x!==String(yes)))];if(opts.length<2)return;let f=patterns.find(x=>x.patternId===p);out.push(attach({id:id+'-'+out.length,lesson:id,family:p,q,opts,a:0,ex,freq:f?.frequency||1},'math__'+id+'__'+p,'math__'+id+'__'+skill));};
+if(u>=32&&u<=34){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of Midterm3BBank(u-30,lv)){let q=b.build();if(q.type==='choice'){mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex);}else if(q.type==='number'){mk(q.parentPatternId,b.skill,q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex);}}return out;}
 if(u===31){for(let i=0;i<10;i++)for(let lv=1;lv<=5;lv++)for(const b of FractionAddBank(lv)){let q=b.build();mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,i)=>i!==q.a),q.ex);}return out;}
 for(let i=0;i<60;i++){let a=R(2,12),b=R(2,12),d=R(3,12),n=R(1,d-1),k=R(2,9);
 if(u===5){mk('5-compare','compare','兩個角張開程度相同，第一個角的邊長 '+a+' 公分，第二個角的邊長 '+b+' 公分。哪個角較大？','一樣大',['第一個','第二個'],'角大小與邊長無關。');mk('5-quad','shape','四邊都是 '+a+' 公分、四個角都是直角的圖形是？','正方形',['三角形','圓形','一般菱形'],'四邊等長且四角直角。');}
