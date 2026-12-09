@@ -13,7 +13,7 @@ function paperChoice(root,opt){
     const grid=node('div',null,'edu-paper-options');root.append(grid);
     let locked=false;
     for(const i of orderOf(opt.opts.length,opt.order)){
-      const b=button(opt.opts[i],()=>{if(locked)return;locked=true;const ok=i===opt.a;b.classList.add(ok?'ok':'bad');grid.querySelectorAll('button').forEach(x=>x.disabled=true);opt.onAnswer(ok,opt.opts[i]);},'opt plain');
+      const b=button(opt.opts[i],()=>{if(locked)return;locked=true;const ok=i===opt.a;b.classList.add(ok?'ok':'bad');grid.querySelectorAll('button').forEach(x=>x.disabled=true);const again=opt.onAnswer(ok,opt.opts[i]);if(!ok&&again===true){locked=false;grid.querySelectorAll('button').forEach(x=>x.disabled=x.classList.contains('bad'));}},'opt plain');
       b.dataset.i=String(i);grid.append(b);
     }
   },'btn'));
@@ -30,7 +30,7 @@ function expression(root,opt){
  const upload=node('input');upload.type='file';upload.accept='image/*';upload.setAttribute('capture','environment');upload.hidden=true;
  const preview=node('img');preview.alt='待辨識的造句照片';preview.hidden=true;
  let photo=null,gen=0,busy=false;
- const read=button('辨識照片',async()=>{if(!photo||busy)return;if(!confirm('只傳送這張造句照片辨識文字，請先確認沒有姓名、臉部或其他私人資料。'))return;const g=gen,d=photo;busy=true;read.disabled=true;status.textContent='正在辨識照片…';try{const t=await transcribe(opt.lesson,d);if(gen===g&&root.isConnected)set(t);}catch(e){if(gen===g)status.textContent=e.message;}finally{busy=false;if(gen===g)read.disabled=!photo;}},'btn');
+ const read=button('辨識照片',async()=>{if(!photo||busy)return;if(!confirm('只傳送這張造句照片辨識文字，請先確認沒有姓名、臉部或其他私人資料。'))return;const g=gen,d=photo;busy=true;read.disabled=true;status.textContent='正在辨識照片…';try{const t=await transcribe(opt.lesson,d);if(gen===g&&root.isConnected)set(t);}catch(e){if(gen===g)status.textContent=e.message;}finally{busy=false;read.disabled=!photo;}},'btn');
  read.hidden=true;
  const clear=button('移除照片',()=>{gen++;photo=null;upload.value='';preview.removeAttribute('src');preview.hidden=true;read.hidden=true;clear.hidden=true;status.textContent='';});clear.hidden=true;
  upload.onchange=async()=>{const g=++gen;photo=null;read.hidden=true;preview.hidden=true;preview.removeAttribute('src');clear.hidden=false;try{if(!upload.files[0])return;const d=await photoData(upload.files[0]);if(gen!==g||!root.isConnected)return;photo=d;preview.src=d;preview.hidden=false;read.hidden=false;read.disabled=busy;status.textContent='請確認照片只有你的句子，再按辨識。';}catch(e){if(gen===g)status.textContent=e.message;}};

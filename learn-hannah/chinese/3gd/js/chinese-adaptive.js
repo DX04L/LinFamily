@@ -77,7 +77,7 @@
       }
     }
     return out.map(q=>{
-      if(q.t==='fix'&&q.write){const opts=paperOptions(L,{a:q.write});return opts.length>=2?{...q,opts,fa:0,write:undefined,big:true,plain:true}:q;}
+      if(q.t==='fix'&&q.write){const opts=paperOptions(L,{a:q.write,wrong:q.a});return opts.length>=2?{...q,opts,fa:0,write:undefined,big:true,plain:true}:q;}
       if(q.t==='fix')return {...q,plain:true,big:true};
       if(q.t==='choice'&&(q.skill==='chars'||q.skill==='doctor'||q.opts.every(x=>normalize(x).length===1)))return {...q,big:true,optsPlain:true};
       if(q.t==='typed'&&!q.numeric)return {...q,paperOpts:paperOptions(L,q)};
@@ -159,7 +159,8 @@
     const a=normalize(q.a);if(!a)return [];
     const chars=L.chars||[],ci=L.ci||[], c=chars.find(x=>x.c===a);
     const similar=c?.look||[];
-    const distractors=a.length===1?[...similar,...chars.map(x=>x.c)]:ci.map(x=>x.w).filter(x=>normalize(x).length===a.length);
+    const wrong=Array.isArray(q.wrong)?q.wrong:[];
+    const distractors=a.length===1?[...wrong,...similar,...chars.map(x=>x.c)]:ci.map(x=>x.w).filter(x=>normalize(x).length===a.length);
     return uniq([a,...distractors.map(normalize).filter(x=>x&&x!==a&&x.length===a.length)]).slice(0,4);
   }
   function recallFix(w,i){
@@ -212,10 +213,12 @@
       ${[1,2,3].map(n=>{let s=state.stages[n];return `<a class="unit ${s.earned?'done':''}" href="${href('challenge/'+n)}" aria-label="${LEVEL[n]}，${s.earned?'已完成':s.n+' / 50 題'}"><span class="ic" style="font-size:28px">${s.earned?'⭐':'☆'}</span><span class="ut"><b>${LEVEL[n]}</b><small>${s.earned?'已過關・大星星已保留':['','認讀字詞與課文內容','詞語運用與理解','句子、表達與推理'][n]+'・'+hh(s.hearts)}</small></span><span class="muted">${s.earned?'50/50':s.n+'/50'}</span></a>`;}).join('')}
       <a class="unit" href="${href('handwriting')}"><span class="ic">✍️</span><span class="ut"><b>生字書寫</b><small>描字、默寫、自我對照；不扣愛心</small></span></a>
       <a class="unit" href="${href('expression')}"><span class="ic">💬</span><span class="ut"><b>語文表達</b><small>造句、課文大意、延伸討論；拍照、手寫、語音；不計分</small></span></a>
+      <a class="unit" href="${href('sentence')}"><span class="ic">📝</span><span class="ut"><b>造句練習</b><small>指定詞語或自選詞語・紙上拍照、手寫、語音</small></span></a>
       <a class="unit" href="${href('ciquan')}"><span class="ic">⭕</span><span class="ut"><b>圈詞練習</b><small>輸入圈詞、AI 出題、紙上寫；不計星星愛心</small></span></a></div>
       ${oldProgress?'<p class="muted">舊版紀錄保留；新版 50 題星星制另起進度。</p>':''}
       <div class="card"><b>我的學習方向</b>${skillSummary(all,state).map(x=>`<p style="margin:6px 0">${labels[x.skill]}：${x.n?`${x.n-x.wrong}/${x.n} 次答對`:'尚未練習'}</p>`).join('')}${coachBlock()}<button class="btn ghost" id="coachAsk">請 Pinky 幫我分析</button></div>`;
       $('#coachAsk').onclick=()=>ai('coach',{},$('#eduCoach'),true);
+      if(state.attempts?.length){const details=document.createElement('details');details.className='card';const summary=document.createElement('summary');summary.textContent='最近客觀題作答紀錄（本機）';details.append(summary);const list=document.createElement('div');details.append(list);details.addEventListener('toggle',()=>{if(!details.open)return;list.replaceChildren();for(const x of state.attempts.slice(-12).reverse()){const p=document.createElement('p');p.textContent=new Date(x.at).toLocaleString('zh-TW')+'｜'+x.id+'｜選：'+x.selected+'｜正解：'+x.expected+'｜'+(x.ok?'答對':'需複習');list.append(p);}});app.append(details);}
       if(state.reports.length){const btn=document.createElement('button');btn.className='btn ghost';btn.textContent='匯出題目回報 ('+state.reports.length+')';btn.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state.reports,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=L.id+'-question-reports.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};app.append(btn);}
     }
     function report(q,lv){
@@ -284,9 +287,9 @@
       }
       draw();
     }
-    function expression(){
-      setHead('語文表達');
-      const qs=expressions(L);
+    function expression(sentenceOnly=false){
+      setHead(sentenceOnly?'造句練習':'語文表達');
+      const qs=expressions(L).filter(q=>!sentenceOnly||q.skill==='make');
       app.innerHTML=`<p class="muted">造句時，重點是意思、用詞和句子完整。可以先在紙上寫再拍照、平板手寫或說出來。先確認辨識的文字，再請 Pinky 給建議。不扣星星或愛心。</p><div class="card"><b>自選詞語造句</b><input class="ans plain" id="sentenceWord" placeholder="輸入想練習的詞語或句型"><div id="sentenceCustom"></div></div>${qs.map((q,i)=>`<div class="card"><p class="q zy">${zy(q.q)}</p><div data-expression="${i}"></div>${q.hint?`<p class="muted zy">${zy(q.hint)}</p>`:''}<div class="row" style="flex-wrap:wrap"><button class="btn" data-ai="${i}">請 AI 給建議</button>${q.sample?`<button class="btn ghost" data-sample="${i}">參考句子</button>`:''}</div><p data-result="${i}" role="status"></p></div>`).join('')}`;
       const custom=$('#sentenceWord');custom.value=state.drafts['custom-word']||'';
       custom.oninput=()=>{state.drafts['custom-word']=custom.value;save();};
@@ -299,6 +302,7 @@
     if(parts[1]==='challenge')return challenge(+parts[2]);
     if(parts[1]==='handwriting')return handwriting();
     if(parts[1]==='expression')return expression();
+    if(parts[1]==='sentence')return expression(true);
     if(parts[1]==='ciquan'&&window.LearnCiquan)return window.LearnCiquan.mount(ctx);
     return home();
   }
