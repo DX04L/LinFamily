@@ -108,7 +108,7 @@ function create({db,feature,getUser,getSession,send,toast}){
     const status=document.createElement('p');status.setAttribute('role','status');status.textContent='載入媒體…';
     const close=document.createElement('button');close.type='button';close.className='lfc-gbtn';close.textContent='關閉播放';close.onclick=stopMedia;
     panel.append(status,close);anchor.after(panel);
-    const m={id,panel,controller:new AbortController(),url:'',player:null};mediaSession=m;
+    const m={id,mime,panel,controller:new AbortController(),url:'',player:null};mediaSession=m;
     const active=()=>mediaSession===m&&panel.isConnected&&getUser()?.uid===user.uid&&getSession()===session;
     try{
       const r=await request('download',id,{signal:m.controller.signal},user);
@@ -127,7 +127,14 @@ function create({db,feature,getUser,getSession,send,toast}){
     }catch(e){if(active())status.textContent=e.message;}
     finally{if(mediaSession===m&&!active())stopMedia();}
   }
-  return {open,download,play,stopMedia};
+  function reconcileMedia(root){
+    if(!mediaSession)return;
+    const m=mediaSession,anchor=[...root.querySelectorAll('[data-play-attachment]')].find(b=>b.dataset.playAttachment===m.id&&b.dataset.mime===m.mime);
+    if(!anchor){stopMedia();return;}
+    // Preserve playback position across ordinary message-list refreshes.
+    if(anchor.nextElementSibling!==m.panel)anchor.after(m.panel);
+  }
+  return {open,download,play,stopMedia,reconcileMedia};
 }
 g.LFMessengerAttachments={create};
 })(window);
