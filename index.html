@@ -1175,6 +1175,17 @@
         }
         changed = true;
       }
+      // Retro arcade: cabinet additions only; preserve existing positions and user removals.
+      for (const [id, name] of [['pac-man','Pac-Man 小精靈'],['brick-breaker','Brick Breaker 打磚塊']]) {
+        const url = 'games/' + id + '/';
+        if (seeded.has(id)) continue;
+        seeded.add(id);
+        if (!items.some(a => a.id === id || String(a.url || '').replace(/\/$/,'').endsWith('/' + url.replace(/\/$/,'')) || a.url === url)) {
+          const occupied = new Set(items.map(a => a.pos)); let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ id, name, url, icon: url + 'icon.svg', open: true, pos });
+        }
+        changed = true;
+      }
       return { items, seed: changed || !Array.isArray(d.seeded) || d.seeded.length !== seeded.size, seeded: Array.from(seeded) };
     }
     function seedIfNeeded() {
