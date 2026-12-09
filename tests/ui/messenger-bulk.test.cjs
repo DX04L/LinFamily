@@ -222,3 +222,19 @@ test('video preview only recognizes exact public HTTPS YouTube host and ID',()=>
   const src=fs.readFileSync('js/lf-messenger-preview.js','utf8');
   assert.match(src,/load\.onclick=async/);assert.match(src,/不會傳送其他聊天內容/);
 });
+
+test('calendar lead and foreground event reminder respect opt-in, time and session',async()=>{
+  const c=vm.createContext({window:{},Date});vm.runInContext(fs.readFileSync('js/lf-family-collab.js','utf8'),c);
+  const api=c.window.LFFamilyCollab,now=Date.UTC(2026,11,9,10,0),mk=(id,ms,extra={})=>({id,kind:'event',eventAt:{toMillis:()=>ms},title:id,...extra});
+  const events=[mk('soon',now+5*60000),mk('later',now+31*60000),mk('past',now-1),mk('archived',now+1000,{archived:true}),mk('poll',now+1000,{kind:'poll'})];
+  assert.deepEqual(Array.from(api.dueEvents(events,now,30,new Set())).map(x=>x.id),['soon']);
+  assert.match(api.icsText(events[0],'fixture',now,10),/TRIGGER:-PT10M/);assert.doesNotMatch(api.icsText(events[0],'fixture',now,0),/VALARM/);
+  let user={uid:'a'},session=1,visible=true,reads=0,alerts=[],prefs=new Map(),resolve;
+  const reminder=api.createReminder({getUser:()=>user,getSession:()=>session,getVisible:()=>visible,read:async()=>{reads++;return events;},notify:s=>alerts.push(s),storage:{getItem:k=>prefs.get(k),setItem:(k,v)=>prefs.set(k,v)},clock:()=>now,schedule:()=>1,cancel:()=>{}});
+  reminder.sync();await reminder.check();assert.equal(reads,0);
+  assert.equal(reminder.setEnabled(true),true);await new Promise(r=>setImmediate(r));assert.equal(alerts.length,1);await reminder.check();assert.equal(alerts.length,1);
+  visible=false;reminder.sync();await reminder.check();assert.equal(alerts.length,1);
+  visible=true;user={uid:'b'};session++;reminder.sync();await reminder.check();assert.equal(alerts.length,1);assert.equal(reminder.preference(),false);
+  const pending=api.createReminder({getUser:()=>user,getSession:()=>session,getVisible:()=>visible,read:()=>new Promise(r=>resolve=r),notify:s=>alerts.push(s),storage:{getItem:()=> '1'},clock:()=>now,schedule:()=>1,cancel:()=>{}});
+  pending.sync();user={uid:'c'};session++;pending.stop();resolve(events);await new Promise(r=>setImmediate(r));assert.equal(alerts.length,1);
+});
