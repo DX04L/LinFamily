@@ -23,6 +23,7 @@
 </head>
 <body>
   <div id="lfAdmin"></div>
+  <a href="school/parent-settings.html" id="parentPinLink" hidden style="margin:16px;padding:12px;border:1px solid currentColor;border-radius:10px;text-align:center;color:inherit">🔒 家長密碼與學生授權</a>
   <script>
   (function () {
     const firebaseConfig = { apiKey: "AIzaSyBPcURIjgwtEVi_nTaZT569e_nwJb4IsUs", authDomain: "linfamily-31cb6.firebaseapp.com", projectId: "linfamily-31cb6", storageBucket: "linfamily-31cb6.firebasestorage.app", messagingSenderId: "299667187224", appId: "1:299667187224:web:8df32264698caad761c56d" };
@@ -80,6 +81,7 @@
       let ok = SUPERUSERS.includes(email) && u.emailVerified;
       if (!ok) { try { const d = await users().doc(email).get(); ok = d.exists && d.data().active !== false && d.data().role === 'admin'; } catch (_) {} }
       ui.setAccess(ok, ok ? '' : '只有管理員可以管理名單。');
+      document.getElementById('parentPinLink').hidden=!ok;
     });
   })();
   </script>
