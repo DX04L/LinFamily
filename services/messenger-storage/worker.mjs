@@ -9,7 +9,7 @@ export class MessengerQuota {
     const {MESSENGER_FILES:bucket,MESSENGER_MAX_BYTES:cap}=this.env;
     const limit=Number(cap);if(!bucket||!Number.isSafeInteger(limit)||limit<1)return json({ok:false,error:'disabled'},503);
     const uid=req.headers.get('X-Owner'),id=req.headers.get('X-Message');
-    let raw;try{raw=JSON.parse(req.headers.get('X-Meta')||'null');}catch{return json({ok:false,error:'metadata'},400);}
+    let raw;try{raw=JSON.parse(decodeURIComponent(req.headers.get('X-Meta')||'null'));}catch{return json({ok:false,error:'metadata'},400);}
     const meta=raw&&attachmentMeta(raw.name,raw.mime,raw.size);
     if(!uid||uid.length>128||!/^[A-Za-z0-9]{20}$/.test(id||'')||!meta)return json({ok:false,error:'metadata'},400);
     const key='msg:'+id,objectKey='attachments/'+id,existing=await this.storage.get(key),op=new URL(req.url).pathname;
