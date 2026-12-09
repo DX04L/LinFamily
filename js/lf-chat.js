@@ -731,7 +731,7 @@
         let body;
         if (m.img) body = `<div class="lfc-bub lfc-media"><img class="lfc-photo" src="${m.img}" alt="照片"></div>`;
         else if (m.stk) { body = `<div class="lfc-bub lfc-media lfc-stkbub"><div class="lfc-stk">${sticker(m.stk)}</div></div>`; }
-        else body = `<div class="lfc-bub">${m.replyTo ? `<div class="lfc-quote" data-go="${esc(m.replyTo.id)}">${esc(m.replyTo.name)}：${esc(m.replyTo.text)}</div>` : ''}${textHtml(m)}${m.attachment?.id===m.id ? `<button type="button" class="lfc-item-link" data-attachment="${esc(m.id)}">下載附件</button>` : ''}${typeof m.itemId === 'string' && /^[A-Za-z0-9]{20}$/.test(m.itemId) ? `<button type="button" class="lfc-item-link" data-family-item="${esc(m.itemId)}">查看投票／活動</button>` : ''}</div>`;
+        else body = `<div class="lfc-bub">${m.replyTo ? `<div class="lfc-quote" data-go="${esc(m.replyTo.id)}">${esc(m.replyTo.name)}：${esc(m.replyTo.text)}</div>` : ''}${textHtml(m)}${m.attachment?.id===m.id ? `<button type="button" class="lfc-item-link" data-attachment="${esc(m.id)}">下載附件</button>${/^(audio|video)\//.test(m.attachment.mime||'') ? `<button type="button" class="lfc-item-link" data-play-attachment="${esc(m.id)}" data-mime="${esc(m.attachment.mime)}">播放${m.attachment.mime.startsWith('audio/')?'語音':'影片'}</button>` : ''}` : ''}${typeof m.itemId === 'string' && /^[A-Za-z0-9]{20}$/.test(m.itemId) ? `<button type="button" class="lfc-item-link" data-family-item="${esc(m.itemId)}">查看投票／活動</button>` : ''}</div>`;
         const rc = {}; Object.values(m.reacts || {}).forEach(e => rc[e] = (rc[e] || 0) + 1);
         const myE = (m.reacts || {})[me.uid];
         const reacts = Object.keys(rc).length ? `<div class="lfc-reacts">${Object.keys(rc).map(e => `<span data-emo="${e}" class="${e === myE ? 'mine' : ''}">${e}${rc[e] > 1 ? ' ' + rc[e] : ''}</span>`).join('')}</div>` : '';
@@ -742,6 +742,7 @@
           ${mine ? '' : bot ? `<span class="lfc-av lfc-bot" data-at="PINKY-L" aria-label="PINKY-L">${face(p.av)}</span>` : `<button class="lfc-av" data-uid="${esc(m.uid)}" aria-label="${esc(p.name)}">${face(p.av)}</button>`}
           <div class="lfc-col">${mine ? '' : `<button class="lfc-name" data-at="${esc(p.name)}" title="@${esc(p.name)}">${esc(p.name)}</button>`}<div class="lfc-line">${body}${meta}</div>${reacts}</div></div>`));
       });
+      attachmentPilot?.stopMedia();
       list.replaceChildren(frag); if (findQ) findMark();
       if (bulkMode) paintBulk();
       if (firstOpen && visible) {
@@ -1475,6 +1476,7 @@
       if (bulkMode) { const row = e.target.closest('.lfc-row'); if (row) { e.preventDefault(); e.stopPropagation(); if (!bulkBusy && bulkEligible(msgs.find(m => m.id === row.dataset.id))) { const id = row.dataset.id; bulkIds.has(id) ? bulkIds.delete(id) : bulkIds.add(id); paintBulk(); } } return; }
       const nm = e.target.closest('.lfc-name[data-at]'); if (nm) return insertAt(nm.dataset.at); // 點名字直接 @
       const av = e.target.closest('.lfc-av'); if (av) return av.dataset.uid ? profile(av.dataset.uid) : av.dataset.at ? insertAt(av.dataset.at) : undefined;
+      const playAtt = e.target.closest('[data-play-attachment]'); if(playAtt)return attachmentPilot?.play(playAtt.dataset.playAttachment,playAtt.dataset.mime,playAtt);
       const att = e.target.closest('[data-attachment]'); if(att)return attachmentPilot?.download(att.dataset.attachment);
       const item = e.target.closest('[data-family-item]'); if (item) return familyCollab ? familyCollab.open(null,item.dataset.familyItem) : toast('家庭協作模組未載入');
       const q = e.target.closest('[data-go]'); if (q) return go(q.dataset.go);
@@ -1784,6 +1786,7 @@
         $('lfcClearAll').hidden = !isSuper();
         if (was !== (me && me.uid)) {
           // Never let a pending write or draft affect another signed-in session.
+          attachmentPilot?.stopMedia();
           ++chatSession; sendingText = null; replyInFlight.clear(); input.value = ''; setReply(null); grow(); sendIcon();
           exitBulk();
           if (closeOverlay) closeOverlay(false);
