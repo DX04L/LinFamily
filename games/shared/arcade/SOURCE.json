@@ -12,9 +12,9 @@
   "rollback_lf_main": "00af1766464eb4b10d849a9acd810fa6aa81c2a8",
   "extensions": {
     "supergame": {
-      "revision": "f02d515d09711e56c6f8af924022c206a9709af1",
+      "revision": "56252f0baeb3d571ceeb89938053b8ac991c8948",
       "files": {
-        "supergame.v1.js": "35fe213f8c24e2acbd404d1a498c6bb86d287f3b",
+        "supergame.v1.js": "3ba6feb14d41c59944678467669195af61af8a03",
         "supergame.test.cjs": "ab84899099d1eaeb9861f74dc08b9c642dd71f30"
       }
     }

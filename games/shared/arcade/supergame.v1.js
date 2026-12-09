@@ -4,7 +4,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const odd=n=>Math.max(13,Math.floor((n-1)/2)*2+1);
 function mazeSize(w,h){const tile=clamp(Math.min(w/21,h/23),10,24);return {cols:odd(Math.min(81,w/tile)),rows:odd(Math.min(61,h/tile))}}
 function maze(w,h){const {cols,rows}=mazeSize(w,h),tunnel=Math.floor(rows/2),map=Array.from({length:rows},(_,y)=>Array.from({length:cols},(_,x)=>+(y===0||y===rows-1||((x===0||x===cols-1)&&y!==tunnel))));
-for(let y=2;y<rows-2;y+=4)for(let x=2;x<cols-2;x+=4)for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++)if(y+dy!==tunnel)map[y+dy][x+dx]=1;
+for(let y=2;y<rows-2;y+=4)for(let x=2;x<cols-2;x+=4)for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++)if(y+dy!==tunnel&&y+dy<rows-2&&x+dx<cols-2)map[y+dy][x+dx]=1;
 const corners=[[1,1],[cols-2,1],[cols-2,rows-2],[1,rows-2]],player=[Math.floor(cols/2),rows-2],ghosts=[[1,tunnel],[cols-2,tunnel],...corners.slice(0,2)];
 if(cols*rows>850)ghosts.push(...corners.slice(2));if(cols*rows>1500)ghosts.push([Math.floor(cols/2),tunnel]);
 for(const [x,y] of [player,...ghosts,...corners])map[y][x]=0;

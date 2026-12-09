@@ -1,7 +1,7 @@
 /* LF arcade adapter and original pixel-inspired artwork. */
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('game'),g=canvas.getContext('2d'),E=KongEngine;
-const superMode=ArcadeSuper.active(location.search),modeId=superMode?'donkey-kong-super':'donkey-kong',bestKey='lf-arcade-'+modeId+'-best';let dimensions={w:480,h:560},modeControl;
+const superMode=ArcadeSuper.active(location.search),modeId=superMode?'donkey-kong-super':'donkey-kong',bestKey='lf-arcade-'+modeId+'-best';document.body.dataset.supergame=superMode?'on':'off';let dimensions={w:480,h:560},modeControl;
 let state='ready',score=0,best=0,lives=3,level=1,world=E.create(),arcade,last=0,scale=1,dpr=1;
 const held=new Set(),keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump'};
 try{best=Number(localStorage.getItem(bestKey))||0}catch{}
