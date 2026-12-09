@@ -1,0 +1,93 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "l02",
+  "curriculum": "南一三上",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
+  "sources": [
+    {
+      "name": "教育百科112生字詞彙表（版本需複核）",
+      "url": "https://pedia.cloud.edu.tw/Bookmark/Textword?category=%E5%9C%8B%E8%AA%9E&degree=3&year=112_1"
+    },
+    {
+      "name": "114安和國小三上期中，私人原卷庫",
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "type": "school-exam",
+      "read": "text"
+    }
+  ],
+  "items": [
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "有些同學對新公約開心，有些同學擔心，最合理的原因？",
+        "opts": [
+          "每個人對能否做到的信心不同",
+          "大家都不認識老師",
+          "教室沒有窗戶",
+          "公約不能討論"
+        ],
+        "a": 0,
+        "ex": "每個人對能否做到的信心不同"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-2-0",
+      "skill": "idea",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "班級公約最重要的作用？",
+        "opts": [
+          "讓全班有共同的生活規則",
+          "只讓一個人方便",
+          "取消所有活動",
+          "讓同學互相比輸贏"
+        ],
+        "a": 0,
+        "ex": "讓全班有共同的生活規則"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「開斑會」的錯字應改成？",
+        "opts": [
+          "班",
+          "般",
+          "搬",
+          "斑"
+        ],
+        "a": 0,
+        "ex": "班"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-1-0",
+      "skill": "poly",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「提出問題」的「提」讀作？",
+        "opts": [
+          "ㄊㄧˊ",
+          "ㄉㄧ",
+          "ㄊㄧˋ",
+          "ㄊㄧˇ"
+        ],
+        "a": 0,
+        "ex": "ㄊㄧˊ"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

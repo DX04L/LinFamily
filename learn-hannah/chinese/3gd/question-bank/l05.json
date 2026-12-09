@@ -1,0 +1,93 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "l05",
+  "curriculum": "南一三上",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
+  "sources": [
+    {
+      "name": "教育百科112生字詞彙表（版本需複核）",
+      "url": "https://pedia.cloud.edu.tw/Bookmark/Textword?category=%E5%9C%8B%E8%AA%9E&degree=3&year=112_1"
+    },
+    {
+      "name": "114安和國小三上期中，私人原卷庫",
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "type": "school-exam",
+      "read": "text"
+    }
+  ],
+  "items": [
+    {
+      "id": "idea-1-0",
+      "skill": "idea",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "這個主題最重要的學習是？",
+        "opts": [
+          "辨識怒氣並冷靜處理",
+          "生氣就大聲責罵",
+          "只要不說話就不必處理",
+          "遇到問題就逃避"
+        ],
+        "a": 0,
+        "ex": "辨識怒氣並冷靜處理"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-2-0",
+      "skill": "poly",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「吐氣」與「嘔吐」的「吐」依序讀作？",
+        "opts": [
+          "ㄊㄨˇ、ㄊㄨˋ",
+          "ㄊㄨˋ、ㄊㄨˇ",
+          "ㄊㄨˊ、ㄊㄨˊ",
+          "ㄊㄨ、ㄊㄨ"
+        ],
+        "a": 0,
+        "ex": "ㄊㄨˇ、ㄊㄨˋ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個做法有助於控制怒氣？",
+        "opts": [
+          "先深呼吸再說出原因",
+          "把東西摔在地上",
+          "故意推同學",
+          "立刻大聲吼叫"
+        ],
+        "a": 0,
+        "ex": "先深呼吸再說出原因"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-1-0",
+      "skill": "split",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪個詞描述的心情與另外三個不同？",
+        "opts": [
+          "怒氣沖天",
+          "眉開眼笑",
+          "心花怒放",
+          "歡天喜地"
+        ],
+        "a": 0,
+        "ex": "怒氣沖天"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

@@ -8,7 +8,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261209-final2';
+  const APP_VER = '20261209-full3';
   const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
@@ -246,7 +246,7 @@
       const get=async path=>{const r=await fetch(path+'?v='+APP_VER);if(!r.ok)throw Error('Load failed: '+path);return r.json();};
       const L=await get('lessons/'+id+'.json');
       if(['l08','l09','l11','l12'].includes(id))L.examBank=await get('question-bank/'+id+'.json');
-      if(L.term==='b'){const b=await get('question-bank/'+id+'.json');if(b.schema!=='edu-practice-bank-v1'||b.lesson!==id)throw Error('Invalid practice bank');L.practiceBank=b;}
+      if(L.term==='b'||L.researchPilot){const b=await get('question-bank/'+id+'.json');if(b.schema!=='edu-practice-bank-v1'||b.lesson!==id)throw Error('Invalid practice bank');L.practiceBank=b;}
       return L;
     })().catch(e=>{delete cache[id];throw e;});
     return cache[id];

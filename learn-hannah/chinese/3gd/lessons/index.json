@@ -1,5 +1,68 @@
 [
   {
+    "id": "l01",
+    "no": 1,
+    "title": "你好，新朋友",
+    "adaptive": true,
+    "term": "a",
+    "art": "🤝",
+    "desc": "認識朋友、想像與擬人・研究試行"
+  },
+  {
+    "id": "l02",
+    "no": 2,
+    "title": "我們的約定",
+    "adaptive": true,
+    "term": "a",
+    "art": "📋",
+    "desc": "班級公約、情緒、因果・研究試行"
+  },
+  {
+    "id": "l03",
+    "no": 3,
+    "title": "下課十分鐘",
+    "adaptive": true,
+    "term": "a",
+    "art": "🔔",
+    "desc": "時間、活動、聲音與詞語・研究試行"
+  },
+  {
+    "id": "l04",
+    "no": 4,
+    "title": "一顆黑點",
+    "adaptive": true,
+    "term": "a",
+    "art": "⚫",
+    "desc": "新課主題、觀察角度、優點・研究試行"
+  },
+  {
+    "id": "l05",
+    "no": 5,
+    "title": "火大了",
+    "adaptive": true,
+    "term": "a",
+    "art": "🔥",
+    "desc": "情緒辨識、比喻、情緒管理・研究試行"
+  },
+  {
+    "id": "l06",
+    "no": 6,
+    "title": "我該怎麼辦？",
+    "adaptive": true,
+    "term": "a",
+    "art": "💬",
+    "desc": "犯錯、道歉、因果與解決問題・研究試行"
+  },
+  {
+    "id": "l07",
+    "no": 7,
+    "title": "最年輕的奶奶",
+    "adaptive": true,
+    "term": "a",
+    "art": "👵",
+    "desc": "人物描寫、比喻、年輕心態・研究試行"
+  },
+  {
     "id": "l08",
     "no": 8,
     "title": "魔「髮」哥哥{1}",
@@ -13,6 +76,15 @@
     "adaptive": true,
     "art": "🩺",
     "desc": "第9課・課文閱讀、生字詞語、造句"
+  },
+  {
+    "id": "l10",
+    "no": 10,
+    "title": "唉呀！誤會大了",
+    "adaptive": true,
+    "term": "a",
+    "art": "🐻‍❄️",
+    "desc": "動物知識、事實與印象、推論・研究試行"
   },
   {
     "id": "l11",

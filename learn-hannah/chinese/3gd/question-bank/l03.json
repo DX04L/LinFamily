@@ -1,0 +1,93 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "l03",
+  "curriculum": "南一三上",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
+  "sources": [
+    {
+      "name": "教育百科112生字詞彙表（版本需複核）",
+      "url": "https://pedia.cloud.edu.tw/Bookmark/Textword?category=%E5%9C%8B%E8%AA%9E&degree=3&year=112_1"
+    },
+    {
+      "name": "114安和國小三上期中，私人原卷庫",
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "type": "school-exam",
+      "read": "text"
+    }
+  ],
+  "items": [
+    {
+      "id": "idea-1-0",
+      "skill": "idea",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "下課十分鐘應如何運用？",
+        "opts": [
+          "選擇有興趣且安全的活動",
+          "只准所有人做同一件事",
+          "上課鐘響也不用回教室",
+          "一定要不停奔跑"
+        ],
+        "a": 0,
+        "ex": "選擇有興趣且安全的活動"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個行動最能表現盡責？",
+        "opts": [
+          "鐘響後收好遊戲用品回教室",
+          "把球丟在走廊",
+          "故意拖延上課時間",
+          "忘了自己的工作"
+        ],
+        "a": 0,
+        "ex": "鐘響後收好遊戲用品回教室"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「熱鬧」的相反情境是？",
+        "opts": [
+          "冷清",
+          "歡樂",
+          "擁擠",
+          "喧鬧"
+        ],
+        "a": 0,
+        "ex": "冷清"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-1-0",
+      "skill": "pun",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪句主要使用聽覺描寫？",
+        "opts": [
+          "操場傳來一陣歡呼聲。",
+          "花朵是紅色的。",
+          "陽光很溫暖。",
+          "草莓很香甜。"
+        ],
+        "a": 0,
+        "ex": "操場傳來一陣歡呼聲。"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

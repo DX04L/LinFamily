@@ -1,0 +1,93 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "l06",
+  "curriculum": "南一三上",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
+  "sources": [
+    {
+      "name": "教育百科112生字詞彙表（版本需複核）",
+      "url": "https://pedia.cloud.edu.tw/Bookmark/Textword?category=%E5%9C%8B%E8%AA%9E&degree=3&year=112_1"
+    },
+    {
+      "name": "114安和國小三上期中，私人原卷庫",
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "type": "school-exam",
+      "read": "text"
+    }
+  ],
+  "items": [
+    {
+      "id": "idea-1-0",
+      "skill": "idea",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "不小心弄壞朋友做的作品時，最負責任的做法？",
+        "opts": [
+          "承認錯誤、道歉並想辦法修好",
+          "偷偷把作品藏起來",
+          "責怪旁邊的人",
+          "假裝沒有看見"
+        ],
+        "a": 0,
+        "ex": "承認錯誤、道歉並想辦法修好"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "人物雙手抱胸、皺眉，最可能表達什麼？",
+        "opts": [
+          "不高興",
+          "非常想睡",
+          "正在吃飯",
+          "很想唱歌"
+        ],
+        "a": 0,
+        "ex": "不高興"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪組字的用法正確？",
+        "opts": [
+          "布幕、羨慕",
+          "布慕、羨幕",
+          "布墓、羨幕",
+          "布幕、羨墓"
+        ],
+        "a": 0,
+        "ex": "布幕、羨慕"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-1-0",
+      "skill": "make",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪句是合理的道歉？",
+        "opts": [
+          "對不起，我不小心打翻了水，我會擦乾。",
+          "反正不是我的事。",
+          "你不准生氣。",
+          "我故意不告訴你。"
+        ],
+        "a": 0,
+        "ex": "對不起，我不小心打翻了水，我會擦乾。"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

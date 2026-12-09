@@ -1,0 +1,93 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "l07",
+  "curriculum": "南一三上",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
+  "sources": [
+    {
+      "name": "教育百科112生字詞彙表（版本需複核）",
+      "url": "https://pedia.cloud.edu.tw/Bookmark/Textword?category=%E5%9C%8B%E8%AA%9E&degree=3&year=112_1"
+    },
+    {
+      "name": "114安和國小三上期末，私人原卷庫",
+      "sourceId": "archive-114-c-a-final-anhe",
+      "type": "school-exam",
+      "read": "text"
+    }
+  ],
+  "items": [
+    {
+      "id": "idea-1-0",
+      "skill": "idea",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「最年輕」用來形容奶奶，較可能指什麼？",
+        "opts": [
+          "樂於學習和保持活力的心態",
+          "出生的年份最晚",
+          "一定沒有任何皺紋",
+          "比所有孩子年紀小"
+        ],
+        "a": 0,
+        "ex": "樂於學習和保持活力的心態"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-2-0",
+      "skill": "poly",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「背書包」和「手背」的「背」依序讀作？",
+        "opts": [
+          "ㄅㄟ、ㄅㄟˋ",
+          "ㄅㄟˋ、ㄅㄟ",
+          "ㄅㄟˇ、ㄅㄟˇ",
+          "ㄅㄟˊ、ㄅㄟˊ"
+        ],
+        "a": 0,
+        "ex": "ㄅㄟ、ㄅㄟˋ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "把手背的斑點和皺紋聯想成星座，主要表現什麼？",
+        "opts": [
+          "豐富的想像與親切的觀察",
+          "計算年齡",
+          "醫療診斷",
+          "批評奶奶"
+        ],
+        "a": 0,
+        "ex": "豐富的想像與親切的觀察"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-1-0",
+      "skill": "doctor",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪個句子用字正確？",
+        "opts": [
+          "凡是答應的事，她都認真完成。",
+          "凡事都做得好，所以凡是是名詞。",
+          "她的手上有班點。",
+          "奶奶很仔係。"
+        ],
+        "a": 0,
+        "ex": "凡是答應的事，她都認真完成。"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}
