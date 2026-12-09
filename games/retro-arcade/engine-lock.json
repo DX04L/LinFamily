@@ -1,23 +1,25 @@
 {
   "repository": "DX04L/shared-engines",
-  "revision": "11d6f6dfe9826e1d3459849fe2bdaff3f431d010",
+  "revision": "8dd27fdfe40b667025c255a2db27de1b60c6d3a7",
   "source": "games-engine",
   "files": {
-    "catalog.v1.js": "1fc6b687d1d7f2beaeb3b6b5c645296d758f09db",
+    "catalog.v1.js": "ddd6cc429045f88b495b0c559be0804020489b63",
     "core.v1.js": "32e64e9b1eb373e8e850baa1f38ad1a42c090a0c",
-    "viewport.v1.js": "25a6649881dae41ce8eb27f54d4cf00df082a934",
+    "viewport.v1.js": "82bbafb6cd467125a5d26953069da94e06a0aefa",
     "input.v1.js": "5afe6fa74e5c060f0210686af13cccafe1662b6f",
-    "runtime.v1.js": "70897864129861722143f94ef50b2d4a5e71ae81",
-    "shooter.v1.js": "9fe6205c5de55cbdcbc5c95a8d0d737c1d7ad1d4",
+    "runtime.v1.js": "6f5973a45a054be359669d0033681e8d4ed443cc",
+    "shooter.v1.js": "459a5e335fdf87e2e854e0d381b2957fbfe5a2b8",
     "blocks.v1.js": "efbfff88e22e82f5e0e8ba846ce9450cc8b794a2",
     "physics.v1.js": "b7181c1395eea1b227523f585f5360ada08fc700",
     "grid.v1.js": "ae97648372bd77617ad3f83a8e11004f6965b3a8",
-    "platform.v1.js": "72fdbae17c05d84bd94a9d999437396470af7cbc",
-    "kong.v1.js": "c60eefb3ca59351304032cab3e68b38fa22ed751",
+    "platform.v1.js": "672a0c71d6e58c4a12bc4a6c0907b7195308da0d",
+    "kong.v1.js": "d0aa2cd3b0603aaf486bdfd56bad99da4b31dcef",
     "scoreboard.v1.js": "d53ffea74270cfb4dc1f214a2104b103b2212e24",
     "firebase-adapter.v1.js": "d93c66354e2d44169ad4235fb9c26d5a9b6755a5",
     "supergame.v1.js": "3ba6feb14d41c59944678467669195af61af8a03",
     "arcade-ui.v1.css": "d7e04e5cfc0a654e757731ea4ccf3fdf9037cc19",
-    "engine.test.cjs": "d550ddaec07f2e56cee2c6426090970a7ceb62da"
+    "engine.test.cjs": "5edb416396621232af52fb4211aa3c99c8720b05",
+    "pacman.v1.js": "8872f5cdfcb0c54820a016f43b6c64a4964d131b",
+    "mario.v1.js": "296f2a8b68adefbcb78339818f854efac2621442"
   }
 }

@@ -4,9 +4,9 @@ function mount({game,mode='original',cloudAdapter=null,storagePrefix='lf-retro-'
 const $=id=>document.getElementById(id),stage=$('stage'),canvas=$('game'),ctx=canvas.getContext('2d'),engine=GamesEngine.registry[game.engine];
 let state,phase='ready',input,board,frame=0,acc=0,last=0,world,prevHUD='',best=0,bestKey='';
 const original=mode==='original';document.body.dataset.mode=mode;document.body.dataset.engine=game.engine;document.body.dataset.game=game.id;
-$('game-title').textContent=game.name;$('game-subtitle').textContent=game.zh;$('mode-label').textContent=original?'ORIGINAL':'HIGH RES / SUPERGAME';$('hint').textContent=game.hint+(engine.actions.includes('action')?' · '+(engine.actionLabel||'動作')+'：'+(original?'A':'空白鍵／觸控'):'');$('mode-switch').textContent=original?'High Res':'Original';
+$('game-title').textContent=game.name;$('game-subtitle').textContent=game.zh;$('mode-label').textContent=original?'ORIGINAL':'HIGH RES / SUPERGAME';$('hint').textContent=game.hint+(engine.actions.includes('action')?' · '+(game.id==='burger-time'?'胡椒':engine.actionLabel||'動作')+'：'+(original?'A':'空白鍵／觸控'):'');$('mode-switch').textContent=original?'High Res':'Original';
 document.title=game.name+' · Retro Arcade';
-const labels={left:'←',right:'→',up:'↑',down:'↓',action:engine.actionLabel||'A',alt:'B'};if(engine.upLabel)labels.up=engine.upLabel;if(engine.downLabel)labels.down=engine.downLabel;
+const labels={left:'←',right:'→',up:'↑',down:'↓',action:game.id==='burger-time'?'胡椒':engine.actionLabel||'A',alt:'B'};if(engine.upLabel)labels.up=engine.upLabel;if(engine.downLabel)labels.down=engine.downLabel;
 for(const b of document.querySelectorAll('[data-action]')){const a=b.dataset.action;b.hidden=!engine.actions.includes(a);b.textContent=original&&a==='action'?'A':original&&a==='alt'?'B':labels[a];b.setAttribute('aria-label',labels[a]);b.title=labels[a];}
 if(game.id==='qbert'){for(const [a,l] of Object.entries({left:'↖',right:'↘',up:'↗',down:'↙'}))document.querySelector('[data-action="'+a+'"]').textContent=l}
 function size(){return {w:Math.max(1,stage.clientWidth),h:Math.max(1,stage.clientHeight)}}
