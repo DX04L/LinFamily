@@ -285,7 +285,7 @@
   }
 
   // ---------- SVG 幾何繪圖引擎 ----------
-const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,l)).concat(window.MATH_PATTERN_BUILDERS(UNIT.id,l));
+const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,l)).concat(window.MATH_PATTERN_BUILDERS(UNIT.id,l)).concat(window.MATH_PAIRED_BUILDERS?.(UNIT.id,l)||[]);
   
   function diversifyQuestion(q,p){
     const history=p.presentationHistory||(p.presentationHistory={});

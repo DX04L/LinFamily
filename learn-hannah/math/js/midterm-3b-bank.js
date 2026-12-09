@@ -31,7 +31,7 @@ function midtermBank(unit,level){
  add('tare','calc',()=>{let fruit=R(1200,7500),box=R(100,650),gross=fruit+box;return number('水果連盒重 '+Math.floor(gross/1000)+' 公斤 '+gross%1000+' 公克，空盒重 '+box+' 公克，水果淨重幾公克？',fruit,'總重扣掉空盒重量。','calc')});
   add('unit','unit',()=>{let x=[['一袋米','公斤'],['一顆雞蛋','公克'],['一本薄筆記本','公克'],['一個裝滿書的書包','公斤']][R(0,3)];return choice(x[0]+' 的重量，通常用哪個單位較方便？',x[1],['公斤','公克','公升','公分'].filter(v=>v!==x[1]),'公斤適合較重物品，公克適合較輕物品。','unit')});
   add('convert','convert',()=>{let k=R(1,9),g=R(1,999);return number(k+' 公斤 '+g+' 公克等於幾公克？',k*1000+g,'1 公斤＝1000 公克。','convert')});
-  add('reverse','convert',()=>{let k=R(1,9),g=R(0,999);return choice(k*1000+g+' 公克＝？',k+' 公斤 '+g+' 公克',[k+1+' 公斤 '+g+' 公克',g+' 公斤 '+k+' 公克',k+' 公公斤 '+(g+1)+' 公克'],'每 1000 公克換 1 公斤。','convert')});
+  add('reverse','convert',()=>{let k=R(1,9),g=R(0,999);return choice(k*1000+g+' 公克＝？',k+' 公斤 '+g+' 公克',[k+1+' 公斤 '+g+' 公克',g+' 公斤 '+k+' 公克',k+' 公斤 '+(g+1)+' 公克'],'每 1000 公克換 1 公斤。','convert')});
   add('compare','compare',()=>{let a=R(1,5)*1000+R(0,999),b=a+R(-500,500);return choice(Math.floor(a/1000)+' 公斤 '+a%1000+' 公克 □ '+b+' 公克',a>b?'＞':a<b?'＜':'＝',['＞','＜','＝'],'先統一成公克：'+a+' 和 '+b+'。','compare')});
   add('sum','calc',()=>{let a=R(1,4)*1000+R(0,999),b=R(1,4)*1000+R(0,999);return number('兩袋米分別重 '+a+' 公克和 '+b+' 公克，合計幾公克？',a+b,'加法：'+a+'＋'+b+'＝'+(a+b),'calc')});
   add('diff','calc',()=>{let a=R(3,7)*1000+R(0,999),b=R(1,2)*1000+R(0,999);return number(Math.floor(a/1000)+' 公斤 '+a%1000+' 公克減去 '+Math.floor(b/1000)+' 公斤 '+b%1000+' 公克，剩幾公克？',a-b,'換成公克再相減：'+a+'－'+b+'＝'+(a-b),'calc')});
