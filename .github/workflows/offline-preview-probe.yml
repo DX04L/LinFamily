@@ -22,7 +22,7 @@ jobs:
                 code=$(curl -sS --max-time 12 -D "$RUNNER_TEMP/head" -o "$RUNNER_TEMP/body" -w '%{http_code}' "$host$route") || code=000
                 printf '%s ' "$code"
                 if [ "$route" = /sw.js ] && [ "$code" = 200 ]; then
-                  if grep -q '5-integration' "$RUNNER_TEMP/body"; then printf 'expected-version '; else printf 'other-version '; fi
+                  if grep -q '6-update' "$RUNNER_TEMP/body"; then printf 'expected-version '; else printf 'other-version '; fi
                 fi
                 grep -iE '^(server|content-type|cf-ray):' "$RUNNER_TEMP/head" | tr '\n' ' ' || true
                 echo
@@ -38,10 +38,10 @@ jobs:
         run: |
           set -euo pipefail
           host=https://integration-offline-entry-20.linfamily.pages.dev
-          for path in / /dx/ /dx/sr/ /dx/ya/; do
+          for path in / /dx/ /dx/sr/ /dx/ya/ /dx/hymn/; do
             echo "::group::${path}"
             curl -fsS --max-time 20 "$host${path}sw.js" -o "$RUNNER_TEMP/sw.js"
-            grep -q '5-integration' "$RUNNER_TEMP/sw.js"
+            grep -q '6-update' "$RUNNER_TEMP/sw.js"
             curl -fsS --max-time 20 -D "$RUNNER_TEMP/head" "$host${path}offline/" -o "$RUNNER_TEMP/guide"
             grep -iq '^x-clc-offline-public: 1' "$RUNNER_TEMP/head"
             grep -iq '^cache-control: public' "$RUNNER_TEMP/head"
@@ -62,6 +62,8 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/offline-pw" --no-save --package-lock=false playwright@1.56.1
           "$RUNNER_TEMP/offline-pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser service worker upgrade preserves public downloads
+        run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/release-upgrade.browser.cjs
       - name: Verify QT existing page save action and public content projection
         run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/qt-save.browser.cjs
       - name: Test actual HTTPS preview, nested workers and native sites without credentials
