@@ -30,6 +30,14 @@
       "read": "paired-visual",
       "year": 112,
       "locator": "p1 題14"
+    },
+    {
+      "sourceId": "paired-5ed602ac8716ee42",
+      "name": "111學年私人原卷配對",
+      "type": "school-exam",
+      "read": "same-binary-answer-section",
+      "year": 111,
+      "locator": "五4（同檔解答）"
     }
   ],
   "items": [
@@ -172,6 +180,40 @@
         }
       ],
       "verification": "Original variant based on visually inspected paired exam and marked answer; not an exact original or a full frequency."
+    },
+    {
+      "id": "pun-2-0",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「小鳥在枝頭唱歌，松鼠在樹上跳躍，蝴蝶在花間飛舞。」這句話主要使用哪種句式？",
+        "opts": [
+          "排比",
+          "設問",
+          "感嘆",
+          "反問"
+        ],
+        "a": 0,
+        "ex": "三個結構相近的分句並列，形成排比。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l06-parallel-clause",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-5ed602ac8716ee42",
+          "year": 111,
+          "locator": "五4（同檔解答）",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-5ed602ac8716ee42",
+          "locator": "五4（同檔解答）"
+        }
+      ],
+      "verification": "依111原卷及解答段落或答案影像的考法製作原創變體，不計完整頻率"
     }
   ]
 }

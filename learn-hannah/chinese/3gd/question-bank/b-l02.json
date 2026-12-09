@@ -31,6 +31,14 @@
       "read": "paired-text",
       "year": 112,
       "locator": "p1 題6"
+    },
+    {
+      "sourceId": "paired-73213ce12780e89e",
+      "name": "111學年私人原卷配對",
+      "type": "school-exam",
+      "read": "paired-visual",
+      "year": 111,
+      "locator": "p3 七8"
     }
   ],
   "items": [
@@ -254,6 +262,40 @@
         }
       ],
       "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "小朋友用鐵鉤推動鐵環時，聽到清脆的聲音。最可能是什麼造成的？",
+        "opts": [
+          "鐵環和鐵鉤互相碰觸",
+          "鐵環的顏色改變",
+          "鐵環變得比較重",
+          "鐵環靜止不動"
+        ],
+        "a": 0,
+        "ex": "金屬物件碰觸時可能發出聲音，這是從操作過程推論原因。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l02-sound-cause",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-73213ce12780e89e",
+          "year": 111,
+          "locator": "p3 七8",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-73213ce12780e89e",
+          "locator": "p3 七8"
+        }
+      ],
+      "verification": "依111原卷及解答段落或答案影像的考法製作原創變體，不計完整頻率"
     }
   ]
 }

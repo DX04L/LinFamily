@@ -39,6 +39,14 @@
       "read": "paired-text",
       "year": 112,
       "locator": "p1 題2"
+    },
+    {
+      "sourceId": "paired-73213ce12780e89e",
+      "name": "111學年私人原卷配對",
+      "type": "school-exam",
+      "read": "paired-visual",
+      "year": 111,
+      "locator": "p2 七4"
     }
   ],
   "items": [
@@ -254,6 +262,40 @@
         }
       ],
       "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "pun-2-0",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "童詩把天空的亮光寫成雲朵發出的電流，又把巨響寫成牠的吼聲。這兩個自然現象分別是什麼？",
+        "opts": [
+          "閃電、雷聲",
+          "彩虹、風聲",
+          "陽光、流水聲",
+          "雪花、鳥鳴"
+        ],
+        "a": 0,
+        "ex": "由瞬間亮光和天空的巨響推知閃電與雷聲。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l01-natural-phenomenon",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-73213ce12780e89e",
+          "year": 111,
+          "locator": "p2 七4",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-73213ce12780e89e",
+          "locator": "p2 七4"
+        }
+      ],
+      "verification": "依111原卷及解答段落或答案影像的考法製作原創變體，不計完整頻率"
     }
   ]
 }
