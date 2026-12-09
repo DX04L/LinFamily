@@ -1,0 +1,10 @@
+/* SuperGame prioritizes the playable stage over persistent desktop sidebars. */
+body[data-supergame="on"] main{grid-template:"header" auto "stats" auto "stage" minmax(0,1fr) "controls" auto / minmax(0,1fr);gap:4px}
+body[data-supergame="on"] #hint{display:none}
+body[data-supergame="on"] #stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-supergame="on"] #board-toggle{display:inline-block}
+body[data-supergame="on"] #board{display:none}
+body[data-supergame="on"].board-open #board{display:flex;position:fixed;inset:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));z-index:10}
+body[data-supergame="on"] #board-close{display:block}
+@media (pointer:fine){body[data-supergame="on"] main{grid-template:"header" auto "stats" auto "stage" minmax(0,1fr) / minmax(0,1fr)}body[data-supergame="on"] #controls{display:none}}
+@media (pointer:coarse) and (orientation:landscape){body[data-supergame="on"] main{grid-template:"header header" auto "stats stats" auto "stage controls" minmax(0,1fr) / minmax(0,1fr) 140px}}

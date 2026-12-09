@@ -1,0 +1,22 @@
+{
+  "repository": "DX04L/shared-engines",
+  "revision": "a6863b69bbed18afc61bcdd373c58e46f6eda4b1",
+  "source_path": "engines/arcade/",
+  "files": {
+    "arcade.v1.js": "d53ffea74270cfb4dc1f214a2104b103b2212e24",
+    "arcade.v1.css": "7bdd21295031c939d1de612fdbdac6037f64a9ec",
+    "firebase-adapter.v1.js": "d93c66354e2d44169ad4235fb9c26d5a9b6755a5",
+    "arcade.test.cjs": "41cd24c54452486d55333bf7d93640b48a923dac"
+  },
+  "local_adapter": "lf-adapter.js",
+  "rollback_lf_main": "00af1766464eb4b10d849a9acd810fa6aa81c2a8",
+  "extensions": {
+    "supergame": {
+      "revision": "56252f0baeb3d571ceeb89938053b8ac991c8948",
+      "files": {
+        "supergame.v1.js": "3ba6feb14d41c59944678467669195af61af8a03",
+        "supergame.test.cjs": "ab84899099d1eaeb9861f74dc08b9c642dd71f30"
+      }
+    }
+  }
+}

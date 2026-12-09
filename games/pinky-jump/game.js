@@ -225,6 +225,7 @@ function updateMusic() {
 // device shows the same world, scaled to fit. Taller screens just show more sky; shorter screens
 // shrink everything. MIN_WORLD_W keeps enough road visible ahead on narrow portrait phones.
 const WORLD_H = 800;
+const superMode=ArcadeSuper.active(location.search);let superControl;let superFrontier=0;
 const MIN_WORLD_W = 720;
 // Highest jump keeps the cat's head about half a cat below the HUD (cat ≈ 68 world px).
 const CAT_HEIGHT = 68;
@@ -297,13 +298,15 @@ const prevState = {valid:false, camY:0, px:0, py:0, dist:0, speed:0};
 function resizeCanvas() {
   prevState.valid = false;
   const screenW = canvas.clientWidth || window.innerWidth, screenH = canvas.clientHeight || window.innerHeight;
+  const priorGround=baseGroundY(),priorWidth=width;
   // Phones zoom in ×1.3 so the cat isn't tiny (rules stay in world units). In landscape the camera
   // follows the cat up near the top of a jump (Super Mario style).
   const phone = Math.min(screenW, screenH) < 600;
   viewZoom = phone ? 1.3 : 1;
-  viewScale = Math.min(screenW / MIN_WORLD_W, screenH / WORLD_H) * viewZoom;
+  viewScale = superMode?ArcadeSuper.runnerSize(screenW,screenH).scale:Math.min(screenW / MIN_WORLD_W, screenH / WORLD_H) * viewZoom;
   width = screenW / viewScale;
   height = screenH / viewScale;
+  if(superMode&&(gameState==='PLAYING'||gameState==='PAUSED')){const dy=baseGroundY()-priorGround;player.y+=dy;player.launchY+=dy;for(const item of [...obstacles,...coins,...particles])item.y+=dy; if(width>priorWidth)extendTerrainTo(terrainDistance+width+100)}
   dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = screenW * dpr;
   canvas.height = screenH * dpr;
@@ -939,8 +942,8 @@ function spawnDust(x, y, color, count = 6) {
 
 // Difficulty tiers by score (sizes grow, gaps shrink, fewer hearts later).
 function tier() { return score < 1500 ? 0 : score < 3000 ? 1 : 2; }
-function spawnEntity() {
-  const x = width + 60;
+function spawnEntity(at = width + 60) {
+  const x = at;
   const groundY = getGroundY(x);
   const r = Math.random();
   if (score > 200 && r < 0.20) {
@@ -1395,12 +1398,13 @@ function simulateFrame() {
     }
 
     // 生成障礙物
+    if(superMode){while(superFrontier<terrainDistance+width+160){spawnEntity(superFrontier-terrainDistance);superFrontier+=420-80*Math.min(1,score/3000)+Math.random()*260}}else{
     spawnTimer -= gameSpeed;
     if (spawnTimer <= 0) {
       spawnEntity();
       // Wider gaps early on, tightening until 3000 points.
       spawnTimer = 420 - 80 * Math.min(1, score / 3000) + Math.random() * 260;
-    }
+    }}
 
     // 更新障礙物與碰撞檢查
     const pBox = player.getHitbox();
@@ -1542,6 +1546,7 @@ function startGame(cheat) {
   particles = [];
   spawnTimer = 120;
   terrainDistance = 0;
+  superFrontier=380;
   cameraY = 0;
   terrainRoute = [[0,0],[900,0]];
   terrainPhase = Math.random()*Math.PI*2;
@@ -1558,6 +1563,7 @@ function startGame(cheat) {
 let gameOverAt = 0;
 function triggerGameOver() {
   gameState = 'GAMEOVER';
+  superControl?.update();
   gameOverAt = performance.now();
   syncPauseControl();
   player.hurt = true;
@@ -1569,7 +1575,7 @@ function triggerGameOver() {
   finalScoreEl.textContent = finalVal;
 
   // HI is the Firebase global score, never a device-local fallback.
-  const globalBest=window.pinkyArcade?.globalBest?.();
+  const globalBest=superMode?(superBoard.rows()[0]?.score||0):window.pinkyArcade?.globalBest?.();
   if(globalBest!==null && globalBest!==undefined && finalVal>globalBest) {
     newRecordBadge.classList.remove('hidden');
   } else {
@@ -1577,7 +1583,8 @@ function triggerGameOver() {
   }
 
   pinkyUI.screen('gameover');
-  window.pinkyArcade?.onGameOver(finalVal, runJumps.motion > 0 && runJumps.manual === 0, cheatRun);
+  window.pinkyArcade?.onGameOver(finalVal, runJumps.motion > 0 && runJumps.manual === 0, cheatRun||superMode);
+  if(superMode&&!cheatRun)showSuperBoard(finalVal);
 }
 
 const pauseControl = document.getElementById('pinky-pause');
@@ -1737,6 +1744,15 @@ restartBtn.addEventListener('click', startGame);
 
 // 初始化啟動
 resizeCanvas();
+const superBoard=ArcadeSuper.localBoard('pinky-jump',localStorage);
+const superButton=document.getElementById('pinky-super-mode'),superRank=document.getElementById('pinky-super-board');
+superControl=ArcadeSuper.bind(superButton,{enabled:superMode,canSwitch:()=>['START','GAMEOVER'].includes(gameState)&&!window.pinkyArcade?.isController()&&!document.querySelector('dialog[open]')});
+const superDialog=document.createElement('dialog');superDialog.style.cssText='width:min(90vw,360px);max-height:85dvh;overflow:auto;border:1px solid #e5a1bf;border-radius:16px;background:#fff0f7;color:#743956;padding:18px';document.body.append(superDialog);
+function showSuperBoard(points=0){superDialog.replaceChildren();const title=document.createElement('h2');title.textContent='SuperGame · 本機 TOP 10';superDialog.append(title);if(points>0){const form=document.createElement('form'),label=document.createElement('label'),input=document.createElement('input'),save=document.createElement('button');label.textContent='玩家暱稱 · '+points+' 分';input.maxLength=12;input.required=true;input.placeholder='暱稱';save.textContent='登記';save.type='submit';form.append(label,input,save);form.addEventListener('submit',e=>{e.preventDefault();superBoard.save(input.value,points);showSuperBoard()});superDialog.append(form)}const ol=document.createElement('ol');for(const row of superBoard.rows()){const li=document.createElement('li');li.textContent=row.name+' · '+row.score;ol.append(li)}superDialog.append(ol);const close=document.createElement('button');close.textContent='關閉';close.onclick=()=>superDialog.close();superDialog.append(close);if(!superDialog.open)superDialog.showModal()}
+superRank.hidden=!superMode;superRank.onclick=()=>{if(gameState==='PLAYING')setGamePaused(true);showSuperBoard()};
+if(superMode){document.getElementById('pinky-rank-btn').hidden=true;document.getElementById('pinky-hi-open').hidden=true;document.getElementById('pinky-rank-btn').style.display='none';document.getElementById('pinky-hi-open').style.display='none'}
+document.addEventListener('pinky-play-start',()=>superControl.update());superDialog.addEventListener('close',()=>superControl.update());superButton.addEventListener('pointerdown',()=>superControl.update());superControl.update();
+
 initScenery();
 player.reset();
 window.addEventListener('load', () => {

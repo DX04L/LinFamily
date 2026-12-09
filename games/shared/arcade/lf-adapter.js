@@ -1,0 +1,2 @@
+/* LinFamily site adapter; existing storage and Firestore collection names preserved. */
+window.LFArcadeOptions={storagePrefix:'lf-arcade-',cloudAdapter:window.ArcadeFirebase.create({config:{apiKey:'AIzaSyBPcURIjgwtEVi_nTaZT569e_nwJb4IsUs',authDomain:'linfamily-31cb6.firebaseapp.com',projectId:'linfamily-31cb6',appId:'1:299667187224:web:8df32264698caad761c56d'},appName:'lf-retro-arcade',collectionName:id=>'lf_arcade_'+id.replaceAll('-','_')+'_board'})};

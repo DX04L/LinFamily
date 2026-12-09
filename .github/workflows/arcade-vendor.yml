@@ -1,0 +1,31 @@
+name: Arcade vendor integration
+on:
+  push:
+    branches: [main, 'pilot/arcade-engine-v1']
+    paths: ['games/**','.github/workflows/arcade-vendor.yml']
+  pull_request:
+    paths: ['games/**','.github/workflows/arcade-vendor.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test games/shared/arcade/*.test.cjs games/donkey-kong/engine.test.cjs
+      - name: Verify fixed source and game integration
+        run: |
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),assert=require('assert');
+          const dir='games/shared/arcade/',lock=JSON.parse(fs.readFileSync(dir+'SOURCE.json'));
+          for(const [p,expected] of Object.entries({...lock.files,...lock.extensions.supergame.files})){const b=fs.readFileSync(dir+p);assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),expected,p)}
+          for(const id of ['pac-man','brick-breaker']){
+            const h=fs.readFileSync('games/'+id+'/index.html','utf8'),sw=fs.readFileSync('games/'+id+'/sw.js','utf8');
+            assert(h.includes('ArcadeEngine.init({...window.LFArcadeOptions,'));
+            assert(!h.includes('返回 LF'));new Function(h.match(/<script>([\s\S]*)<\/script>/)[1]);new Function(sw);
+            for(const f of ['arcade.v1.css','arcade.v1.js','firebase-adapter.v1.js','lf-adapter.js']){assert(h.includes('../shared/arcade/'+f+'?v=1'));assert(sw.includes('../shared/arcade/'+f+'?v=1'))}
+          }
+          JS
