@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  try{browser=await chromium.launch();const ctx=await browser.newContext();const origin='http://127.0.0.1:'+server.address().port;const pages=[];
  for(const base of ['/','/dx/ya/']){const page=await ctx.newPage();await page.goto(origin+base+'offline/');
   await page.evaluate(async()=>{const scope=new URL('../',location.href);await navigator.serviceWorker.register(new URL('sw.js',scope),{scope:scope.href,updateViaCache:'none'});await navigator.serviceWorker.ready;});
-  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);await page.reload();
+  await page.waitForFunction(expected=>navigator.serviceWorker.controller?.scriptURL===expected,origin+base+'sw.js');await page.reload();
   const key='clc-offline-'+base+'-5-integration',stamp=await page.evaluate(async k=>Number((await(await caches.open(k)).match(location.href))?.headers.get('x-clc-cached-at')),key);assert(stamp>0);
   await page.evaluate(()=>localStorage.setItem('update-fixture-text','downloaded content'));
   pages.push({base,page,key,stamp});
@@ -20,15 +20,21 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  version='update-b';
  for(const {base,page,key,stamp} of pages){
   await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration(location.href);const changed=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('controller change timeout')),20000);navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(t);resolve()},{once:true});});await reg.update();await changed;});
-  // Observe cache keys, active registration, timestamp and new program content together.
-  const handle=await page.waitForFunction(async({base,key})=>{
-    const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration(location.href);
-    const newKey='clc-offline-'+base+'-assets-update-b',oldKey='clc-offline-'+base+'-assets-update-a';
-    if(reg?.active?.state!=='activated'||!keys.includes(newKey)||keys.includes(oldKey))return false;
-    const response=await(await caches.open(key)).match(location.href),asset=await(await caches.open(newKey)).match(new URL('../asset.js',location.href).href);
-    return{keys,stamp:Number(response?.headers.get('x-clc-cached-at')),asset:await asset?.text(),text:localStorage.getItem('update-fixture-text')};
-  },{base,key},{timeout:20000});
-  const result=await handle.jsonValue();await handle.dispose();console.log('upgrade diagnostic',base,JSON.stringify(result.keys));
+  // Explicit polling returns a serializable observation; never treat a truthy JSHandle as evidence.
+  let result;
+  for(let attempt=0;attempt<100;attempt++){
+    result=await page.evaluate(async({base,key})=>{
+      const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration(location.href);
+      const newKey='clc-offline-'+base+'-assets-update-b',oldKey='clc-offline-'+base+'-assets-update-a';
+      const response=await(await caches.open(key)).match(location.href);
+      const asset=keys.includes(newKey)?await(await caches.open(newKey)).match(new URL('../asset.js',location.href).href):null;
+      return {ready:reg?.active?.state==='activated'&&keys.includes(newKey)&&!keys.includes(oldKey),keys,stamp:Number(response?.headers.get('x-clc-cached-at')),asset:await asset?.text(),text:localStorage.getItem('update-fixture-text')};
+    },{base,key});
+    if(result?.ready)break;
+    await new Promise(resolve=>setTimeout(resolve,200));
+  }
+  console.log('upgrade diagnostic',base,JSON.stringify(result));
+  assert.equal(result?.ready,true,'new worker activation and old asset cleanup');
   assert.equal(result.stamp,stamp);assert.equal(result.text,'downloaded content');assert.match(result.asset,/update-b/);assert(!result.keys.includes('clc-offline-'+base+'-assets-update-a'));assert(result.keys.includes('clc-offline-/dx/ya/-5-integration'));assert(result.keys.includes('clc-offline-/-5-integration'));
  }
  cut=true;await ctx.setOffline(true);
