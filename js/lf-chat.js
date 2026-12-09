@@ -395,6 +395,7 @@
     const feature = h('<dialog class="lf-dialog lf-family-feature" aria-labelledby="lfFamilyFeatureTitle"></dialog>');
     root.after(feature);
     const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,getSession:()=>chatSession,profile:prof,send,toast});
+    const familyAlbum = window.LFFamilyAlbum?.create({db,feature,h,getUser:()=>me,getSession:()=>chatSession,getPhotos:()=>chatPhotos(),isHidden:id=>hidden.has(id),loadOlder,historyEnd:()=>noMore,viewer,now:()=>FV.serverTimestamp()});
     let startedOutsideAlbum = false;
     function outsideAlbum(e) {
       if (!feature.hasAttribute('data-photo') || e.target !== feature) return false;
@@ -410,6 +411,7 @@
       if (id === 'quick-drop') { if (me) window.CLCQuickDrop?.open({site:'lf',getUser:()=>me}); return; }
       if (!me || feature.open) return;
       if (id === 'note') { openNotes(); return; }
+      if (id === 'photo' && familyAlbum) { setOptions(false); familyAlbum.open(); return; }
       if (id === 'poll' || id === 'event') { setOptions(false); if (familyCollab) familyCollab.open(id); else toast('家庭協作模組未載入'); return; }
       setOptions(false);
       const photo = id === 'photo';
@@ -1747,9 +1749,9 @@
         batch.commit().then(() => o.close(), () => toast('無法儲存頭像'));
       };
     }
-    function viewer(id, pinnedPhoto) {
+    function viewer(id, pinnedPhoto, albumPhotos) {
       const recent = chatPhotos();
-      const pics = pinnedPhoto && !recent.some(m => m.id === id) ? [pinnedPhoto] : recent;
+      const pics = Array.isArray(albumPhotos) ? albumPhotos : pinnedPhoto && !recent.some(m => m.id === id) ? [pinnedPhoto] : recent;
       const index = pics.findIndex(m => m.id === id);
       if (index < 0) return;
       let i = index;
@@ -1779,6 +1781,7 @@
           ++chatSession; sendingText = null; replyInFlight.clear(); input.value = ''; setReply(null); grow(); sendIcon();
           exitBulk();
           if (closeOverlay) closeOverlay(false);
+          document.querySelectorAll('.lfc-view').forEach(v=>v.remove());
           if (feature.open) feature.close();
           window.CLCQuickDrop?.close();
           setOptions(false);

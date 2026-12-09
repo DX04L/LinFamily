@@ -247,6 +247,22 @@ service cloud.firestore {
       }
     }
 
+    // Named family albums contain message IDs only; no duplicate image data.
+    match /lf_family_albums/{id} {
+      function validAlbum(d) {
+        return d.keys().hasOnly(['owner','title','photoIds','createdAt','updatedAt'])
+          && d.keys().hasAll(['owner','title','photoIds','createdAt','updatedAt'])
+          && d.owner is string && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.photoIds is list && d.photoIds.size() <= 100 && d.photoIds.toSet().size() == d.photoIds.size()
+          && d.createdAt is timestamp && d.updatedAt == request.time;
+      }
+      allow read: if chatMember();
+      allow create: if chatMember() && validAlbum(request.resource.data) && request.resource.data.owner == request.auth.uid && request.resource.data.createdAt == request.time;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid && validAlbum(request.resource.data)
+        && request.resource.data.owner == resource.data.owner && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if chatMember() && resource.data.owner == request.auth.uid;
+    }
+
     // 推播通知（shared/push/，各站共用）：金鑰公鑰、事件登錄表＝名單內的人可讀、Superuser 可改
     // push_subs＝各裝置的訂閱：本人建立／修改自己的；發送程式（/api/push）用發訊者的憑證讀取，並刪除已失效的訂閱
     match /push_config/{site} {

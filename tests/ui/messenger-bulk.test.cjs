@@ -188,3 +188,26 @@ test('family collaboration counts multi-choice responses once and respects deadl
   assert.match(ics,/DTSTART:20261210T040000Z/);assert.match(ics,/SUMMARY:test\\; hello\\nworld/);assert.match(ics,/TRIGGER:-PT30M/);
   assert.match(js,/data-family-item/);assert.match(js,/familyCollab\.open\(null,item\.dataset\.familyItem\)/);
 });
+
+test('album grouping excludes recalled or unsafe photos and preserves unique references',()=>{
+  const c=vm.createContext({window:{},Date});vm.runInContext(fs.readFileSync('js/lf-family-album.js','utf8'),c);
+  const api=c.window.LFFamilyAlbum;
+  const photo=(id,t,img='data:image/jpeg;base64,YQ==',unsent=false)=>({id,t,img,unsent});
+  const list=[photo('a',new Date(2026,11,9).getTime()),photo('b',new Date(2026,10,1).getTime()),photo('c',new Date(2026,11,10).getTime()),photo('x',1,'https://example.test/private'),photo('z',1,undefined,true)];
+  const groups=api.groupPhotos(list);
+  assert.deepEqual(Array.from(groups).map(x=>[x[0],Array.from(x[1]).map(y=>y.id)]),[['2026 年 12 月',['c','a']],['2026 年 11 月',['b']]]);
+  assert.deepEqual(Array.from(api.combineIds(['a','b'],['b','c','bad/path'])),['a','b','c']);
+  assert.equal(api.safePhoto(photo('bad',1,'data:image/svg+xml;base64,YQ==')),false);
+  const src=fs.readFileSync('js/lf-family-album.js','utf8');
+  assert.match(src,/get\(\{source:'server'\}\)/);assert.match(src,/vendor\/jszip\/jszip-3\.10\.2\.min\.js/);
+  assert.doesNotMatch(src,/https?:\/\/cdn/);
+});
+test('vendored zip generates a real archive from synthetic bytes',async()=>{
+  const Zip=require('../../vendor/jszip/jszip-3.10.2.min.js');
+  assert.equal(Zip.version,'3.10.2');const zip=new Zip();
+  zip.file('photo.jpg','YQ==',{base64:true});
+  const bytes=await zip.generateAsync({type:'nodebuffer',compression:'STORE'});
+  assert.equal(bytes.readUInt32LE(0),0x04034b50);
+  const loaded=await Zip.loadAsync(bytes);
+  assert.equal(await loaded.file('photo.jpg').async('string'),'a');
+});
