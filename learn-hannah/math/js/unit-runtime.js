@@ -7,7 +7,7 @@
   const APP_VER = '20261205v4';
   const GOAL = 50;
   const MAX_HEARTS = 3;
-  const STORE_KEY='linfamily_learn_math_3a_u'+UNIT.id+'_v1';
+  const STORE_KEY=UNIT.storeKey||'linfamily_learn_math_3a_u'+UNIT.id+'_v1';
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -417,7 +417,7 @@ const collectBuilders=l=>UNIT.bank(l).concat(window.MATH_AUDIT_BUILDERS(UNIT.id,
     const p=getProg(),st=stageInfo(p),weak=analyzeWeakness(p);
     const n=starCount(p),pct=Math.min(100,Math.round(p.streak/GOAL*100));
     app.innerHTML=`
-      <div class="hero"><p>國小數學 3 上單元卷</p><h2>${esc(UNIT.name)}</h2><p>三大星星・三個階段各 50 題・共 150 題</p></div>
+      <div class="hero"><p>國小數學 ${UNIT.term||'3 上'}單元卷</p><h2>${esc(UNIT.name)}</h2><p>三大星星・三個階段各 50 題・共 150 題</p></div>
       ${window.MATH_REVIEW?.home(UNIT.id)||'<div class="card"><button class="btn" id="conceptBtn" style="width:100%">📖 本課重點</button></div>'}
       <div class="card" style="text-align:center">
         <div style="font-size:40px;letter-spacing:8px;color:#e4a522" aria-label="已獲得 ${n} 顆大星星">${stageStars(p)}</div>

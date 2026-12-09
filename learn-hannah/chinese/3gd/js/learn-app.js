@@ -687,7 +687,7 @@
   // ---------- 題型 ----------
   // 每個題型呼叫 ctl.submit(ok, { hint, reveal })：答錯時回傳 true＝可以再試（題型自己恢復可作答）
   function renderQ(L, q, box, done) {
-    const _done = done; done = r => { try { window.SchoolStats && SchoolStats.log({ k: q.t || q.id, ok: !!(r && r.ok) }); } catch (_) {} _done(r); };
+    const _done = done; done = r => { try { window.SchoolStats && SchoolStats.log({ k: q.familyId || q.parentId || q.id || q.t, ok: !!(r && r.ok) }); } catch (_) {} _done(r); };
     const cls = q.plain ? 'plain' : 'zy';
     box.innerHTML = `<p class="q ${cls}">${zy(q.q)}</p><div id="qa"></div><div id="hint"></div>`;
     const qa = box.querySelector('#qa'), hint = box.querySelector('#hint');

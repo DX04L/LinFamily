@@ -1,0 +1,3 @@
+# 三下第一課 最美的模樣：研究未完成，尚未發行課程
+114 南一課程計畫 https://www.maiyajiaoan.com/wiki/18049.html；教師資源目錄 https://sites.google.com/cies.tn.edu.tw/slyuyu106/教學速記/國語/南一三下；導讀 https://likethinking.com/blog/educating-beyond-textbooks-the-most-beautiful-form 。可確認雲朵的聯想與想像、字詞句、閱讀理解。
+考卷索引 https://melances.com/grade3/ ，南一三下期中與第一次段考資料夾未能讀取原卷。https://www.testking.tw/unit/3c-2-nan 無法打開實際第一課題目。不得將目錄視為已分析題目，不得自行編造真題、頻率、生字表。待取得可讀同版考卷後建立來源矩陣、衍生與現有 adaptive runtime。
