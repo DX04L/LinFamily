@@ -42,14 +42,18 @@ jobs:
                grep -q 'Retro arcade' /tmp/lf.html &&
                curl -fsSL --max-time 12 https://linfamily.pages.dev/games/pac-man/ -o /tmp/pac.html &&
                grep -q 'Pac-Man' /tmp/pac.html &&
-               grep -q 'arcade-shared.js?v=2' /tmp/pac.html &&
+               grep -q 'shared/arcade/arcade.v1.js?v=1' /tmp/pac.html &&
                curl -fsSL --max-time 12 https://linfamily.pages.dev/games/brick-breaker/ -o /tmp/brick.html &&
                grep -q 'Brick Breaker' /tmp/brick.html &&
-               grep -q 'arcade-shared.js?v=2' /tmp/brick.html &&
-               curl -fsSL --max-time 12 'https://linfamily.pages.dev/games/arcade-shared.js?v=2' -o /tmp/arcade.js &&
-               grep -q 'LFArcade' /tmp/arcade.js &&
-               curl -fsSL --max-time 12 'https://linfamily.pages.dev/games/arcade-shared.css?v=2' -o /tmp/arcade.css &&
+               grep -q 'shared/arcade/arcade.v1.js?v=1' /tmp/brick.html &&
+               curl -fsSL --max-time 12 'https://linfamily.pages.dev/games/shared/arcade/arcade.v1.js?v=1' -o /tmp/arcade.js &&
+               grep -q 'ArcadeEngine' /tmp/arcade.js &&
+               curl -fsSL --max-time 12 'https://linfamily.pages.dev/games/shared/arcade/arcade.v1.css?v=1' -o /tmp/arcade.css &&
                grep -q 'board-open' /tmp/arcade.css &&
+               curl -fsSL --max-time 12 'https://linfamily.pages.dev/games/shared/arcade/lf-adapter.js?v=1' -o /tmp/lf-adapter.js &&
+               grep -q 'LFArcadeOptions' /tmp/lf-adapter.js &&
+               curl -fsSL --max-time 12 'https://linfamily.pages.dev/games/shared/arcade/firebase-adapter.v1.js?v=1' -o /tmp/firebase-adapter.js &&
+               grep -q 'ArcadeFirebase' /tmp/firebase-adapter.js &&
                curl -fsSL --max-time 12 https://linfamily.pages.dev/games/pac-man/icon.svg -o /tmp/pac.svg &&
                grep -q '<svg' /tmp/pac.svg &&
                curl -fsSL --max-time 12 https://linfamily.pages.dev/games/brick-breaker/icon.svg -o /tmp/brick.svg &&
