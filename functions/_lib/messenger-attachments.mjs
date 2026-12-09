@@ -50,6 +50,16 @@ export async function handleAttachment(request,env,fetcher=fetch){
     return json({ok:true,removed,retained,failed,checked:items.length});
   }
   if(!ID.test(id))return json({ok:false,error:'id'},400);
+  if(op==='discard'&&request.method==='POST'){
+    // A durable client transaction has marked this ID as abandoned. The create rule
+    // rejects a late message write, so an unknown upload cannot be deleted mid-send.
+    const marker='https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents/lf_attachment_abandoned/'+encodeURIComponent(uid)+'/items/'+id;
+    const [mark,check]=await Promise.all([fetcher(marker,{headers}),fetcher(ROOT+'/'+id,{headers})]);
+    if(!mark.ok||check.status!==404)return json({ok:false,error:'not abandoned'},409);
+    const fields=(await mark.json()).fields||{};
+    if(fields.owner?.stringValue!==uid)return json({ok:false,error:'owner'},403);
+    return stub.fetch(new Request('https://internal/cleanup',{method:'POST',headers:{'X-Message':id,'X-Owner':uid}}));
+  }
   if(op==='upload'&&request.method==='POST'){
     const size=Number(request.headers.get('Content-Length')||request.headers.get('X-Attachment-Size'));
     let name;try{name=decodeURIComponent(request.headers.get('X-Attachment-Name')||'');}catch{return json({ok:false,error:'name'},400);}
