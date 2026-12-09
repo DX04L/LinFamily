@@ -53,3 +53,4 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/learn-server.log 2>&1 &
           node tests/chinese-adaptive-ui.test.cjs
           node tests/chinese-ciquan.test.cjs
+          node tests/school-exam-ui.test.cjs
