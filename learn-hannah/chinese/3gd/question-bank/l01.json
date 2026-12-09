@@ -14,6 +14,14 @@
       "sourceId": "archive-114-c-a-mid-anhe",
       "type": "school-exam",
       "read": "text"
+    },
+    {
+      "sourceId": "paired-7d103f04070d3fd44",
+      "name": "112學年私人原卷配對",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p1 三1–4"
     }
   ],
   "items": [
@@ -88,6 +96,40 @@
         "ex": "開朗"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-2-1",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "小溪一路發出叮咚聲。哪一句最適合把這個自然景象想像成人的動作？",
+        "opts": [
+          "小溪一路唱著歌。",
+          "小溪流過山谷。",
+          "小溪的水很清。",
+          "小溪旁有石頭。"
+        ],
+        "a": 0,
+        "ex": "把流水聲想像成唱歌，是擬人化的描寫。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l01-nature-imagery",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-7d103f04070d3fd44",
+          "year": 112,
+          "locator": "p1 三1–4",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-7d103f04070d3fd44",
+          "locator": "p1 三1–4"
+        }
+      ],
+      "verification": "原卷與答卷文字比對後之原創等價練習；非原卷轉載及完整頻率"
     }
   ]
 }

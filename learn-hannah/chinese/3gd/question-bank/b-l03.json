@@ -37,6 +37,14 @@
       "type": "school-exam",
       "read": "paired-page-image",
       "locator": "p3 五2"
+    },
+    {
+      "sourceId": "paired-8d627709e57dd41b",
+      "name": "112學年私人原卷配對",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p2 三12"
     }
   ],
   "items": [
@@ -276,6 +284,40 @@
         }
       ],
       "verification": "matched paper and answer page-image, newly authored equivalent practice"
+    },
+    {
+      "id": "pun-2-0",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "把淡黃色、透亮的愛玉凍形容成寶石，主要是因為兩者的哪個共同特點？",
+        "opts": [
+          "色澤及透亮的外觀",
+          "都由岩石雕刻而成",
+          "都非常堅硬",
+          "都不能食用"
+        ],
+        "a": 0,
+        "ex": "比喻取兩者相似的外觀，不代表愛玉具有寶石的全部特性。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l03-transparent-metaphor",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-8d627709e57dd41b",
+          "year": 112,
+          "locator": "p2 三12",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-8d627709e57dd41b",
+          "locator": "p2 三12"
+        }
+      ],
+      "verification": "原卷與答卷文字比對後之原創等價練習；非原卷轉載及完整頻率"
     }
   ]
 }

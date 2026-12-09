@@ -24,6 +24,14 @@
       "read": "paired-text",
       "year": 114,
       "locator": "p3 題16"
+    },
+    {
+      "sourceId": "paired-8d627709e57dd41b",
+      "name": "112學年私人原卷配對",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p3 三24"
     }
   ],
   "items": [
@@ -222,6 +230,40 @@
         }
       ],
       "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "甲認真地說明規則，乙故意用相反的話開玩笑。這兩人的語氣有何不同？",
+        "opts": [
+          "甲較正經，乙較逗趣。",
+          "兩人都在生氣。",
+          "甲較逗趣，乙較正經。",
+          "兩人都十分害怕。"
+        ],
+        "a": 0,
+        "ex": "從角色說話的方式判斷語氣，反差也可以創造幽默效果。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l05-dialogue-tone",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-8d627709e57dd41b",
+          "year": 112,
+          "locator": "p3 三24",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-8d627709e57dd41b",
+          "locator": "p3 三24"
+        }
+      ],
+      "verification": "原卷與答卷文字比對後之原創等價練習；非原卷轉載及完整頻率"
     }
   ]
 }
