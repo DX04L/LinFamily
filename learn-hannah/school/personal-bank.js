@@ -5,7 +5,7 @@ function validate(q,catalog){
  const question=trim(q.q,1500),opts=Array.isArray(q.opts)?q.opts.map(x=>trim(x,350)):[];
  if(!question||opts.length<2||opts.length>6||opts.some(x=>!x)||new Set(opts).size!==opts.length||!Number.isInteger(q.a)||q.a<0||q.a>=opts.length)return null;
  const ex=trim(q.ex,1000);if(!ex)return null;
- return {subject:q.subject,term:q.term,lesson:q.lesson,q:question,opts,a:q.a,ex,skill:trim(q.skill,80),level:[1,2,3].includes(q.level)?q.level:2,reportedWrong:q.reportedWrong===true,sourceDate:/^\d{4}-\d{2}-\d{2}$/.test(q.sourceDate||"")?q.sourceDate:"",source:"family-import"};
+ return {subject:q.subject,term:q.term,lesson:q.lesson,q:question,opts,a:q.a,ex,skill:trim(q.skill,80),level:[1,2,3].includes(q.level)?q.level:2,reportedWrong:q.reportedWrong===true,sourceDate:/^\d{4}-\d{2}-\d{2}$/.test(q.sourceDate||"")?q.sourceDate:"",source:"family-import",...(typeof ExamSourceRegistry!=='undefined'?ExamSourceRegistry.validate(q):{...(typeof q.sourceBatch==='string'&&/^[a-f0-9-]{36}$/.test(q.sourceBatch)?{sourceBatch:q.sourceBatch}:{}),...(typeof q.sourceFingerprint==='string'&&/^[a-f0-9]{64}$/.test(q.sourceFingerprint)?{sourceFingerprint:q.sourceFingerprint}:{}),...(['photo','text','manual'].includes(q.sourceKind)?{sourceKind:q.sourceKind}:{}),...(typeof q.sourceLabel==='string'?{sourceLabel:q.sourceLabel.trim().slice(0,80)}:{})})};
 }
 const valid=q=>validate(q,catalog);
 const key=email=>'linfamily_school_personal_v1_'+email;

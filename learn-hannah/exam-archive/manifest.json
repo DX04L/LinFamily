@@ -529,5 +529,14 @@
       "math-3b-final": 20
     },
     "notes": "檔案含解答、不同學校、年度、重複副本；不是270份獨立已分析試卷。私人Drive不公開。原檔下載允許性已檢查，版權及版本需逐卷核對。"
+  },
+  "incrementalAudit": {
+    "date": "2026-12-09",
+    "publicStatus": "research-status.json",
+    "fileLedger": "private core-AI education/archive/grade3-file-ledger.json",
+    "newTextAnalyses": 6,
+    "observations": 30,
+    "duplicateCandidates": 10,
+    "confirmedDuplicates": 0
   }
 }

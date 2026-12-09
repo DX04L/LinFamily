@@ -1,0 +1,17 @@
+{
+  "schema": "education-research-public-status-v1",
+  "updated": "2026-12-09",
+  "fileCount": 270,
+  "counts": {
+    "pending": 117,
+    "answer-review-pending": 124,
+    "partial-analysis": 6,
+    "prior-analysis-reuse": 8,
+    "read-blocked": 7,
+    "prior-evidence-candidate": 8
+  },
+  "duplicateCandidateFiles": 10,
+  "newTextAnalyses": 6,
+  "newObservations": 30,
+  "note": "非獨立考卷數量，尚無完整雜湊去重與答案核驗。"
+}
