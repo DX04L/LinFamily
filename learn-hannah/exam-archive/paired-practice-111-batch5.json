@@ -1,0 +1,52 @@
+{
+  "schema": "education-derived-evidence-v1",
+  "status": "partial selected source review",
+  "chinese": [
+    {
+      "sourceId": "paired-5ed602ac8716ee42",
+      "lesson": "l06",
+      "locator": "五4",
+      "kind": "same-binary-answer-section"
+    },
+    {
+      "sourceId": "paired-73213ce12780e89e",
+      "lesson": "b-l01",
+      "locator": "p2 七4",
+      "kind": "paired-visual"
+    },
+    {
+      "sourceId": "paired-73213ce12780e89e",
+      "lesson": "b-l02",
+      "locator": "p3 七8",
+      "kind": "paired-visual"
+    },
+    {
+      "sourceId": "paired-c4a38f10a1dfdc30",
+      "lesson": "b-l10",
+      "locator": "p2 六3",
+      "kind": "paired-visual"
+    }
+  ],
+  "math": [
+    {
+      "sourceId": "paired-a53737605c957701",
+      "unit": 7,
+      "locators": [
+        "二1(1)",
+        "二7",
+        "三1–2",
+        "四1、3、4"
+      ],
+      "status": "existing families full/ceil/remainder; do not duplicate existing builders or invent frequency"
+    },
+    {
+      "sourceId": "paired-a53737605c957701",
+      "unit": 34,
+      "locators": [
+        "三3–4",
+        "四2"
+      ],
+      "status": "old 111 first-semester weight, current second-semester skill reference only; excluded from same-term counts"
+    }
+  ]
+}
