@@ -13,3 +13,5 @@ test('exact public offline guide marked, query and unlisted route not marked',as
 test('cookie/private/no-store/error/non-HTML responses not made cacheable',async()=>{
  for(const r of [fixture({'set-cookie':'test=1'}),fixture({'cache-control':'private'}),fixture({'cache-control':'no-store'}),fixture({},403),fixture({'content-type':'application/json'})])assert.notEqual((await invoke('/offline/',r)).headers.get('x-clc-offline-public'),'1');
 });
+
+test('only exact existing static children Proverbs route can opt in, never school or arbitrary ebooks',async()=>{assert.equal((await invoke('/ebooks/kids-proverbs/',fixture())).headers.get('x-clc-offline-public'),'1');for(const p of ['/ebooks/kids-proverbs/?x=1','/ebooks/other/','/learn-hannah/','/learn-hannah/math/'])assert.notEqual((await invoke(p,fixture())).headers.get('x-clc-offline-public'),'1');assert.notEqual((await invoke('/ebooks/kids-proverbs/',fixture({'cache-control':'private'}))).headers.get('x-clc-offline-public'),'1');});
