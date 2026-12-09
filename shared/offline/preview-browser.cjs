@@ -92,6 +92,32 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
     const a4=CLCOfflinePages.createPageSnapshotStore(scope.href,'chord-a4');if((await a4.read()).some(d=>d.id==='mounted-ppt-fixture'))throw Error('collection leak');
     const sibling=CLCOfflinePages.createPageSnapshotStore(new URL('../../ya/',scope).href,'hymn-ppt');if((await sibling.read()).length)throw Error('scope leak');
   });
+  // QT reads public devotionals only, independently of private annotations.
+  // Use a credentialless REST read of one actual published date; no text logged.
+  const qtConfig=require('node:fs').readFileSync(require('node:path').resolve(__dirname,'../../QT/index.html'),'utf8');
+  const qtProject=qtConfig.match(/projectId:\s*"([^"]+)"/)?.[1],qtKey=qtConfig.match(/apiKey:\s*"([^"]+)"/)?.[1];
+  if(!qtProject||!qtKey)throw Error('QT public client config unavailable');
+  function decode(v){if('stringValue' in v)return v.stringValue;if('integerValue' in v)return Number(v.integerValue);if('doubleValue' in v)return v.doubleValue;if('booleanValue' in v)return v.booleanValue;if('mapValue' in v)return Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,val])=>[k,decode(val)]));if('arrayValue' in v)return(v.arrayValue.values||[]).map(decode);return null}
+  let qtPublic=null;
+  for(let i=0;i<7;i++){
+    const date=new Date(Date.now()+8*3600000-i*86400000).toISOString().slice(0,10);
+    const endpoint='https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(qtProject)+'/databases/(default)/documents/devotionals/'+date+'?key='+encodeURIComponent(qtKey);
+    const r=await fetch(endpoint,{headers:{Referer:origin+'/QT/'},signal:AbortSignal.timeout(15000)});
+    if(r.status===404)continue;
+    if(!r.ok)throw Error('QT anonymous public Firestore HTTP '+r.status);
+    const d=await r.json();qtPublic={...Object.fromEntries(Object.entries(d.fields||{}).map(([k,val])=>[k,decode(val)])),date};break;
+  }
+  assert(qtPublic,'No published QT fixture');
+  const qtResponse=await page.goto(origin+'/QT/offline/',{waitUntil:'domcontentloaded'});assert.equal(qtResponse.status(),200);assert.equal((await qtResponse.allHeaders())['x-clc-offline-public'],'1');
+  await page.addScriptTag({url:origin+'/QT/offline-adapter.js?v=1'});
+  const qtSaved=await page.evaluate(entry=>{
+    const doc=CLCQTOffline.project(entry);if(!doc)throw Error('Public QT exceeds projection bounds or invalid data');
+    const store=CLCOfflineText.createTextSnapshotStore(localStorage,new URL('../../',location.href).href,'qt-public');
+    store.save(doc);return {title:doc.title,length:doc.text.length};
+  },qtPublic);
+  await page.getByRole('button',{name:'儲存／更新此頁'}).click();
+  await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('已儲存副本'));
+  console.log('PASS actual public QT devotional projection and reader preparation (no content logged)');
   // Every mounted cache coexists in a single browser profile; parent must never delete child cache.
   assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return ['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'].every(p=>keys.includes('clc-offline-'+p+'-5-integration'));}),true);
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
@@ -134,6 +160,13 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
 
 
 
+  await page.goto(origin+'/QT/offline/',{waitUntil:'domcontentloaded'});
+  await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
+  await page.locator('#qtSavedList summary').filter({hasText:qtSaved.title}).waitFor();
+  assert.equal(await page.locator('#qtSavedList .text').evaluate(e=>e.textContent.length),qtSaved.length);
+  await page.getByRole('button',{name:'移除此篇'}).click();
+  await page.getByText('尚未儲存靈修').waitFor();
+  console.log('PASS deployed QT public content offline read and removal after physical network cut');
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});assert.match(await page.locator('#readingTitle').innerText(),/路加福音|Luke/);
   await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
   await page.goto(origin+'/dx/ya/offline/?not-approved=1',{waitUntil:'domcontentloaded'}).then(r=>assert.equal(r.status(),503));
