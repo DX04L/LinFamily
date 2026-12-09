@@ -1,0 +1,45 @@
+{
+  "schema": "education-derived-evidence-v1",
+  "status": "selected source review, not full-paper frequency",
+  "chinese": [
+    {
+      "lesson": "b-l08",
+      "sourceId": "paired-533cd48d7a286d4c",
+      "locator": "三12",
+      "tag": "classify-equipment"
+    },
+    {
+      "lesson": "b-l11",
+      "sourceId": "paired-533cd48d7a286d4c",
+      "locator": "三11",
+      "tag": "example-word"
+    },
+    {
+      "lesson": "b-l12",
+      "sourceId": "paired-533cd48d7a286d4c",
+      "locator": "三6",
+      "tag": "question-opening"
+    }
+  ],
+  "math": [
+    {
+      "unit": 36,
+      "sourceId": "paired-b3085763b77c5762",
+      "locator": "六1",
+      "template": "inscribed-circle"
+    },
+    {
+      "unit": 38,
+      "sourceId": "paired-827f4bd8732b7834",
+      "locator": "三6",
+      "template": "start-time",
+      "scope": "舊版期中，現行期末能力參考，不計同學期頻率"
+    },
+    {
+      "unit": 39,
+      "sourceId": "paired-b3085763b77c5762",
+      "locator": "五1(3)",
+      "template": "cross-table-missing"
+    }
+  ]
+}

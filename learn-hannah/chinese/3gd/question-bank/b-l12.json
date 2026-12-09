@@ -17,6 +17,14 @@
       "type": "school-exam",
       "read": "text",
       "locator": "四8"
+    },
+    {
+      "sourceId": "paired-533cd48d7a286d4c",
+      "name": "111學年私人原卷配對",
+      "type": "school-exam",
+      "read": "same-binary-answer-section",
+      "year": 111,
+      "locator": "三6"
     }
   ],
   "items": [
@@ -152,6 +160,40 @@
         }
       ],
       "verification": "text-derived; official answers and full paper review pending"
+    },
+    {
+      "id": "pun-2-0",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「你曾經在炎熱的午後走進騎樓嗎？」作者用這個問題開頭，最可能有什麼作用？",
+        "opts": [
+          "引起讀者注意，帶入生活經驗",
+          "表示故事已經結束",
+          "列出所有騎樓的尺寸",
+          "證明所有人都住在騎樓"
+        ],
+        "a": 0,
+        "ex": "問句能引發讀者思考，連結文章主題與生活。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l12-question-opening",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-533cd48d7a286d4c",
+          "year": 111,
+          "locator": "三6",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-533cd48d7a286d4c",
+          "locator": "三6"
+        }
+      ],
+      "verification": "同檔題面與解答段落核對後之原創等價題，不計獨立完整卷頻率"
     }
   ]
 }

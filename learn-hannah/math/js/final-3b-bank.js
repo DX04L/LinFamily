@@ -14,6 +14,7 @@ function finalBank(unit,level){
  add('order','compare',()=>{let a=R(1,80),b=a+R(1,9),c=b+R(1,9);return choice('把 '+[N(b),N(c),N(a)].join('、')+' 由小到大排列。',[N(a),N(b),N(c)].join('、'),[[N(c),N(b),N(a)].join('、'),[N(b),N(a),N(c)].join('、')],'先比較整數，再比較十分位。','compare')});
  }
  if(unit===6){
+ add('inscribed-circle','parts',()=>{let r=R(2,15);return number('在邊長 '+(2*r)+' 公分的正方形紙上，以正方形中心為圓心畫最大的圓，半徑是多少公分？',r,'最大的圓直徑等於正方形邊長，半徑是直徑的一半。','parts')});
  add('radius','parts',()=>{let r=R(1,15);return number('圓的半徑 '+r+' 公分，直徑是幾公分？',2*r,'直徑＝半徑×2。','parts')});
  add('diameter','parts',()=>{let r=R(1,15);return number('圓的直徑 '+2*r+' 公分，半徑是幾公分？',r,'半徑＝直徑÷2。','parts')});
  add('center','parts',()=>choice('圓心到圓周的線段叫什麼？','半徑',['直徑','圓周','圓心'],'一端在圓心、另一端在圓周。','parts'));
@@ -30,6 +31,7 @@ function finalBank(unit,level){
  add('group','apply',()=>{let a=R(2,9),b=R(10,99);return number('有 '+a*b+' 張貼紙，每袋放 '+a+' 張，可以裝滿幾袋？',b,'總數除以每袋數量。','apply')});
  }
  if(unit===8){
+ add('start-time','elapsed',()=>{let h=R(10,19),m=R(0,59),d=R(65,115),z=h*60+m-d,f=x=>Math.floor(x/60)+' 時 '+x%60+' 分';return choice('用24時制表示，活動在 '+f(h*60+m)+' 結束，共進行 '+d+' 分鐘，何時開始？',f(z),[f(z+60),f(z-1),f(z+1)],'結束時刻減去活動時間，得到開始時刻。','elapsed')});
  add('day','clock',()=>{let h=R(1,11);return number('下午 '+h+' 時，用24時制表示是幾時？',h+12,'下午1至11時加12。','clock')});
  add('convert','convert',()=>{let h=R(1,6),m=R(0,59);return number(h+' 小時 '+m+' 分＝幾分？',60*h+m,'1小時＝60分。','convert')});
  add('seconds','convert',()=>{let m=R(1,9),s=R(0,59);return number(m+' 分 '+s+' 秒＝幾秒？',60*m+s,'1分＝60秒。','convert')});
@@ -38,6 +40,7 @@ function finalBank(unit,level){
  add('midnight','clock',()=>choice('一天共有多少小時？','24',['12','60','100'],'一天24小時。','clock'));
  }
  if(unit===9){
+ add('cross-table-missing','table',()=>{let a=R(8,18),b=R(1,5),c=R(1,5),d=R(1,5),sum=a+b+c+d;return number('全班 '+sum+' 人。國語、數學都及格 '+a+' 人；只有國語及格 '+b+' 人；只有數學及格 '+c+' 人。兩科都不及格有幾人？',d,'四類互不重複，以總人數扣除其他三類。','table')});
  const row=()=>Array.from({length:4},()=>R(3,30)), names=['蘋果','香蕉','橘子','芭樂'],fmt=a=>names.map((n,i)=>n+'：'+a[i]+' 個').join('；');
  add('read','read',()=>{let a=row(),i=R(0,3);return number('水果數量表：'+fmt(a)+'。'+names[i]+' 有幾個？',a[i],'找出該水果對應數量。','read')});
  add('total','apply',()=>{let a=row();return number('水果數量表：'+fmt(a)+'。合計幾個？',a.reduce((s,x)=>s+x,0),'加總四項。','apply')});

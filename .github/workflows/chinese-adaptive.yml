@@ -27,6 +27,7 @@ jobs:
           node tests/math-3a-missing.test.cjs
           node tests/math-3a-visual-practice.test.cjs
           node tests/math-112-paired-batch4.test.cjs
+          node tests/math-111-paired-batch6.test.cjs
           node tests/chinese-3b-midterm.test.cjs
           node tests/math-3b-midterm.test.cjs
           node tests/chinese-3b-final.test.cjs

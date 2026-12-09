@@ -33,6 +33,14 @@
       "type": "school-exam",
       "read": "paired-visual",
       "locator": "五1–4"
+    },
+    {
+      "sourceId": "paired-533cd48d7a286d4c",
+      "name": "111學年私人原卷配對",
+      "type": "school-exam",
+      "read": "same-binary-answer-section",
+      "year": 111,
+      "locator": "三11"
     }
   ],
   "items": [
@@ -236,6 +244,40 @@
         }
       ],
       "verification": "Original variant based on visually inspected paired exam and marked answer; not a full frequency."
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「森林裡有許多動物，□□松鼠、山羌和鳥類。」空格填入哪個詞最合適？",
+        "opts": [
+          "譬如",
+          "假如",
+          "因此",
+          "不過"
+        ],
+        "a": 0,
+        "ex": "譬如用來舉例，後面接具體例子。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l11-example-word",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-533cd48d7a286d4c",
+          "year": 111,
+          "locator": "三11",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-533cd48d7a286d4c",
+          "locator": "三11"
+        }
+      ],
+      "verification": "同檔題面與解答段落核對後之原創等價題，不計獨立完整卷頻率"
     }
   ]
 }

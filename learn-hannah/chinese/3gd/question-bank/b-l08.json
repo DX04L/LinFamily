@@ -37,6 +37,14 @@
       "read": "paired-text",
       "year": 114,
       "locator": "p2 題2"
+    },
+    {
+      "sourceId": "paired-533cd48d7a286d4c",
+      "name": "111學年私人原卷配對",
+      "type": "school-exam",
+      "read": "same-binary-answer-section",
+      "year": 111,
+      "locator": "三12"
     }
   ],
   "items": [
@@ -206,6 +214,40 @@
         }
       ],
       "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "下列哪個是潛水時使用的裝備，而不是海洋生物？",
+        "opts": [
+          "蛙鞋",
+          "海馬",
+          "小丑魚",
+          "海龜"
+        ],
+        "a": 0,
+        "ex": "蛙鞋是幫助游泳的裝備，其他三種都是生物。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l08-classify-equipment",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-533cd48d7a286d4c",
+          "year": 111,
+          "locator": "三12",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-533cd48d7a286d4c",
+          "locator": "三12"
+        }
+      ],
+      "verification": "同檔題面與解答段落核對後之原創等價題，不計獨立完整卷頻率"
     }
   ]
 }
