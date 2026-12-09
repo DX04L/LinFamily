@@ -121,6 +121,8 @@
             <button type="button" data-feature="photo">Photo</button>
             <button type="button" data-feature="note">Notes</button>
             <button type="button" id="lfcMembers">成員</button>
+            <button type="button" data-feature="poll">家庭投票</button>
+            <button type="button" data-feature="event">家庭活動</button>
             <button type="button" id="lfcClearAll" hidden>清空所有對話</button>
           </div>
         </div>
@@ -392,6 +394,7 @@
     let note = '';
     const feature = h('<dialog class="lf-dialog lf-family-feature" aria-labelledby="lfFamilyFeatureTitle"></dialog>');
     root.after(feature);
+    const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,getSession:()=>chatSession,profile:prof,send,toast});
     let startedOutsideAlbum = false;
     function outsideAlbum(e) {
       if (!feature.hasAttribute('data-photo') || e.target !== feature) return false;
@@ -407,6 +410,7 @@
       if (id === 'quick-drop') { if (me) window.CLCQuickDrop?.open({site:'lf',getUser:()=>me}); return; }
       if (!me || feature.open) return;
       if (id === 'note') { openNotes(); return; }
+      if (id === 'poll' || id === 'event') { setOptions(false); if (familyCollab) familyCollab.open(id); else toast('家庭協作模組未載入'); return; }
       setOptions(false);
       const photo = id === 'photo';
       feature.toggleAttribute('data-photo', photo);
@@ -724,7 +728,7 @@
         let body;
         if (m.img) body = `<div class="lfc-bub lfc-media"><img class="lfc-photo" src="${m.img}" alt="照片"></div>`;
         else if (m.stk) { body = `<div class="lfc-bub lfc-media lfc-stkbub"><div class="lfc-stk">${sticker(m.stk)}</div></div>`; }
-        else body = `<div class="lfc-bub">${m.replyTo ? `<div class="lfc-quote" data-go="${esc(m.replyTo.id)}">${esc(m.replyTo.name)}：${esc(m.replyTo.text)}</div>` : ''}${textHtml(m)}</div>`;
+        else body = `<div class="lfc-bub">${m.replyTo ? `<div class="lfc-quote" data-go="${esc(m.replyTo.id)}">${esc(m.replyTo.name)}：${esc(m.replyTo.text)}</div>` : ''}${textHtml(m)}${typeof m.itemId === 'string' && /^[A-Za-z0-9]{20}$/.test(m.itemId) ? `<button type="button" class="lfc-item-link" data-family-item="${esc(m.itemId)}">查看投票／活動</button>` : ''}</div>`;
         const rc = {}; Object.values(m.reacts || {}).forEach(e => rc[e] = (rc[e] || 0) + 1);
         const myE = (m.reacts || {})[me.uid];
         const reacts = Object.keys(rc).length ? `<div class="lfc-reacts">${Object.keys(rc).map(e => `<span data-emo="${e}" class="${e === myE ? 'mine' : ''}">${e}${rc[e] > 1 ? ' ' + rc[e] : ''}</span>`).join('')}</div>` : '';
@@ -1464,6 +1468,7 @@
       if (bulkMode) { const row = e.target.closest('.lfc-row'); if (row) { e.preventDefault(); e.stopPropagation(); if (!bulkBusy && bulkEligible(msgs.find(m => m.id === row.dataset.id))) { const id = row.dataset.id; bulkIds.has(id) ? bulkIds.delete(id) : bulkIds.add(id); paintBulk(); } } return; }
       const nm = e.target.closest('.lfc-name[data-at]'); if (nm) return insertAt(nm.dataset.at); // 點名字直接 @
       const av = e.target.closest('.lfc-av'); if (av) return av.dataset.uid ? profile(av.dataset.uid) : av.dataset.at ? insertAt(av.dataset.at) : undefined;
+      const item = e.target.closest('[data-family-item]'); if (item) return familyCollab ? familyCollab.open(null,item.dataset.familyItem) : toast('家庭協作模組未載入');
       const q = e.target.closest('[data-go]'); if (q) return go(q.dataset.go);
       const ph = e.target.closest('.lfc-photo'); if (ph) return viewer(ph.closest('.lfc-row').dataset.id);
       const em = e.target.closest('[data-emo]'); if (em) return react(em.closest('.lfc-row').dataset.id, em.dataset.emo);
