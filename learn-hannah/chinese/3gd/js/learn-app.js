@@ -352,6 +352,12 @@
     } catch (e) { console.error(e); app.innerHTML = '<p class="muted">找不到這一課。</p>'; }
   }
 
+  function lessonCardName(l) {
+    const no = Number(l.no);
+    const nums = ['','一','二','三','四','五','六','七','八','九','十','十一','十二'];
+    return (Number.isInteger(no) && no > 0 ? `第${nums[no] || no}課｜` : '') + zy(l.title);
+  }
+
   async function listView(returnTerm) {   // 版型與數學共用：school/course-list.js（新增課程只要改 lessons/index.json）
     head('三年級國語', false);
     const all = await fetch('lessons/index.json?v='+APP_VER).then(r => r.json());
@@ -359,7 +365,7 @@
     SchoolCourseList.render(app, {
       icon: 'apple-touch-icon.png', title: '三年級國語', subtitle: '南一版・選一課開始', note: '題目依南一版課本，並參考各校期末卷與課綱歸納。', term: '三年級上學期', meta: `南一版・${list.length} 課`,
       courses: list.map(l => ({
-        href: `#/${l.id}`, name: zy(l.title), desc: l.desc || `第${l.no}課`, art: l.art || String(l.no),
+        href: `#/${l.id}`, name: lessonCardName(l), desc: l.desc || `第${l.no}課`, art: l.art || String(l.no),
         progress: () => {
           const p = store.get(KEY(l.id), null), ad = store.get('linfamily_learn_3gd_adaptive_v1_' + l.id, null);
           if (ad) { const n = [1, 2, 3].filter(k => ad.stages?.[k]?.earned).length; return { stars: n, text: `通過 ${n} / 3 關`, pct: n / 3 * 100 }; }
@@ -368,7 +374,7 @@
       }))
     });
     const lower=document.createElement('div');app.appendChild(lower);const listB=all.filter(l=>l.term==='b');
-    SchoolCourseList.render(lower,{title:'三年級國語',subtitle:'南一版・全學期研究試行',term:'三年級下學期',meta:'南一版・'+listB.length+' 課',note:'導讀、生字、詞語與原創練習已建；正式近年考卷與最新習寫圈詞待核。',courses:listB.map(l=>({href:'#/'+l.id,name:zy(l.title),desc:l.desc,art:l.art,progress:()=>{const ad=store.get('linfamily_learn_3gd_adaptive_v1_'+l.id,null);const n=[1,2,3].filter(k=>ad?.stages?.[k]?.earned).length;return{stars:n,text:'通過 '+n+' / 3 關',pct:n/3*100};}}))});
+    SchoolCourseList.render(lower,{title:'三年級國語',subtitle:'南一版・全學期研究試行',term:'三年級下學期',meta:'南一版・'+listB.length+' 課',note:'導讀、生字、詞語與原創練習已建；正式近年考卷與最新習寫圈詞待核。',courses:listB.map(l=>({href:'#/'+l.id,name: lessonCardName(l),desc:l.desc,art:l.art,progress:()=>{const ad=store.get('linfamily_learn_3gd_adaptive_v1_'+l.id,null);const n=[1,2,3].filter(k=>ad?.stages?.[k]?.earned).length;return{stars:n,text:'通過 '+n+' / 3 關',pct:n/3*100};}}))});
     // Back navigation restores the semester containing the lesson just visited.
     if(returnTerm==='a'||returnTerm==='b'){const terms=app.querySelectorAll('.course-term');if(terms[returnTerm==='b'?1:0])terms[returnTerm==='b'?1:0].open=true;}
   }
