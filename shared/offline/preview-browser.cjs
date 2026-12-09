@@ -19,7 +19,7 @@ proxy.on('connect',(req,client,head)=>{
 function cut(v){disconnected=v;if(v)for(const socket of sockets)socket.destroy();}
 
 const host=p=>'https://'+alias+'.'+p+'.pages.dev';
-const paths=['/','/dx/','/dx/sr/','/dx/ya/'];
+const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
 (async()=>{await new Promise(resolve=>proxy.listen(0,'127.0.0.1',resolve));const browser=await chromium.launch({proxy:{server:'http://127.0.0.1:'+proxy.address().port}});try{
   const context=await browser.newContext();const page=await context.newPage();page.setDefaultTimeout(25000);
   const origin=host('linfamily');
@@ -33,6 +33,7 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/'];
     console.log('PASS actual scope '+base);
   }
   for(const path of paths)await save(origin+path);
+  await page.goto(origin+'/dx/ya/offline/',{waitUntil:'domcontentloaded'});
   // Actual public hymn endpoint + shared snapshot store, without login or user data.
   const savedHymn=await page.evaluate(async()=>{
     const scope=new URL('../',location.href);
@@ -48,8 +49,16 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/'];
     throw Error('No readable public hymn fixture');
   });
   console.log('PASS actual public hymn endpoint and shared snapshot save (no lyrics logged)');
+  // Independent Hymn System mount uses the same shared engine and its own app scope.
+  await page.goto(origin+'/dx/hymn/offline/',{waitUntil:'domcontentloaded'});
+  const hymnApp=await page.evaluate(async()=>{
+    const scope=new URL('../',location.href);const store=CLCOfflineText.createTextSnapshotStore(localStorage,scope.href,'hymns');
+    const q=async p=>{const r=await fetch(new URL(p,scope),{credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+    for(const x of ((await q('api/hymn-suggest?q='+encodeURIComponent('恩典'))).items||[]).filter(x=>/^[a-f0-9]{24}$/.test(x.id)&&!x.lyricsMissing).slice(0,5)){const d=await q('api/hymn-search?source=1&id='+encodeURIComponent(x.id));if(d.found&&d.title&&d.lyrics?.trim()){store.save({id:x.id,title:d.title,text:d.lyrics});return {title:d.title,length:d.lyrics.length}}}
+    throw Error('No eligible Hymn System public fixture');
+  });
   // Every mounted cache coexists in a single browser profile; parent must never delete child cache.
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return ['/','/dx/','/dx/sr/','/dx/ya/'].every(p=>keys.includes('clc-offline-'+p+'-5-integration'));}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return ['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'].every(p=>keys.includes('clc-offline-'+p+'-5-integration'));}),true);
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
   console.log('PASS actual reader online');
   cut(true);await context.setOffline(true);
@@ -65,6 +74,13 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/'];
   await page.getByRole('button',{name:'移除此首'}).click();
   await page.getByText('尚未儲存任何詩歌').waitFor();
   console.log('PASS actual mounted hymn offline text and deletion while disconnected');
+  await page.goto(origin+'/dx/hymn/offline/',{waitUntil:'domcontentloaded'});
+  await page.getByText(hymnApp.title,{exact:true}).click();
+  assert.equal(await page.locator('#hymnSavedList details > div').evaluate(e=>e.textContent.length),hymnApp.length);
+  await page.getByRole('button',{name:'移除此首'}).click();
+  await page.getByText('尚未儲存任何詩歌').waitFor();
+  console.log('PASS independent Hymn System mounted offline snapshot and isolation from old YA');
+
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});assert.match(await page.locator('#readingTitle').innerText(),/路加福音|Luke/);
   await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
   await page.goto(origin+'/dx/ya/offline/?not-approved=1',{waitUntil:'domcontentloaded'}).then(r=>assert.equal(r.status(),503));
