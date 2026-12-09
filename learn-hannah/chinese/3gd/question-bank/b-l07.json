@@ -22,6 +22,13 @@
       "url": "https://wordwall.net/resource/32491134",
       "examYear": null,
       "sourceType": "practice"
+    },
+    {
+      "sourceId": "inc-112-c-b-final-anhe",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "二1"
     }
   ],
   "items": [
@@ -132,6 +139,31 @@
         "ex": "景物、勞動與想像的連結"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-2-0",
+      "skill": "doctor",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "節慶期間街上人很多，哪個詞寫法正確？",
+        "opts": [
+          "擁擠",
+          "擁齊",
+          "擁濟",
+          "擁劑"
+        ],
+        "a": 0,
+        "ex": "擁擠表示人或物聚得很密。擠是手部。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-112-c-b-final-anhe",
+          "locator": "二1"
+        }
+      ],
+      "verification": "text-derived; original paper remains partially reviewed"
     }
   ]
 }

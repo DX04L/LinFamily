@@ -23,6 +23,13 @@
       "type": "school-exam",
       "read": "text",
       "locator": "五7、七3"
+    },
+    {
+      "sourceId": "inc-112-c-b-mid-anhe",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "二3"
     }
   ],
   "items": [
@@ -212,6 +219,31 @@
         }
       ],
       "verification": "text-derived; official answers and full paper review pending"
+    },
+    {
+      "id": "doctor-2-0",
+      "skill": "doctor",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "做愛玉要把乾燥的籽放進布袋，然後在水中做什麼？",
+        "opts": [
+          "輕輕搓洗",
+          "輕輕磋洗",
+          "輕輕蹉洗",
+          "輕輕嗟洗"
+        ],
+        "a": 0,
+        "ex": "用手反覆揉擦的動作是搓洗，搓是手部。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-112-c-b-mid-anhe",
+          "locator": "二3"
+        }
+      ],
+      "verification": "text-derived; original paper remains partially reviewed"
     }
   ]
 }

@@ -3,15 +3,20 @@
   "updated": "2026-12-09",
   "fileCount": 270,
   "counts": {
-    "pending": 117,
-    "answer-review-pending": 124,
-    "partial-analysis": 6,
+    "pending": 112,
+    "answer-review-pending": 119,
+    "partial-analysis": 10,
+    "read-blocked": 9,
+    "duplicate-text-confirmed": 1,
     "prior-analysis-reuse": 8,
-    "read-blocked": 7,
-    "prior-evidence-candidate": 8
+    "prior-evidence-candidate": 8,
+    "answer-partial-review": 3
   },
   "duplicateCandidateFiles": 10,
-  "newTextAnalyses": 6,
-  "newObservations": 30,
-  "note": "非獨立考卷數量，尚無完整雜湊去重與答案核驗。"
+  "newTextAnalyses": 10,
+  "newObservations": 51,
+  "note": "非獨立考卷數量，尚無完整雜湊去重與答案核驗。",
+  "confirmedTextDuplicateFiles": 1,
+  "answerPairCandidates": 96,
+  "partialAnswerReviews": 3
 }

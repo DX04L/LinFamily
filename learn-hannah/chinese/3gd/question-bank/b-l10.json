@@ -16,6 +16,13 @@
       "url": "https://wordwall.net/resource/33521390",
       "examYear": null,
       "sourceType": "practice"
+    },
+    {
+      "sourceId": "inc-112-c-b-final-anhe",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "二4"
     }
   ],
   "items": [
@@ -126,6 +133,31 @@
         "ex": "流動的水反覆作用在地面"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-2-0",
+      "skill": "doctor",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "形容食物含有較多鹽分，應使用哪個字？",
+        "opts": [
+          "鹹",
+          "減",
+          "喊",
+          "感"
+        ],
+        "a": 0,
+        "ex": "鹹表示有鹽的味道，與減少的減不同。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-112-c-b-final-anhe",
+          "locator": "二4"
+        }
+      ],
+      "verification": "text-derived; original paper remains partially reviewed"
     }
   ]
 }

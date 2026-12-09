@@ -16,6 +16,13 @@
     {
       "name": "2022生字目錄",
       "url": "https://file.go100.com.tw/20220126/20220126-table-class.pdf"
+    },
+    {
+      "sourceId": "inc-112-c-b-mid-anhe",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "三3"
     }
   ],
   "items": [
@@ -180,6 +187,31 @@
         "ex": "跑得飛快"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-2-0",
+      "skill": "doctor",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪一個詞使用了正確的「慕」字？",
+        "opts": [
+          "仰慕",
+          "布慕",
+          "螢慕",
+          "開慕"
+        ],
+        "a": 0,
+        "ex": "仰慕是敬仰；布幕、螢幕、開幕使用幕。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-112-c-b-mid-anhe",
+          "locator": "三3"
+        }
+      ],
+      "verification": "text-derived; original paper remains partially reviewed"
     }
   ]
 }
