@@ -1,0 +1,49 @@
+name: LF Retro Arcade regression
+on:
+  push:
+    branches: [main]
+    paths: ['games/retro-arcade/**', 'index.html', 'firestore.rules', '.github/workflows/retro-arcade.yml']
+  pull_request:
+    paths: ['games/retro-arcade/**', 'index.html', 'firestore.rules', '.github/workflows/retro-arcade.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node games/retro-arcade/engine/engine.test.cjs
+      - run: |
+          for f in games/retro-arcade/engine/*.js games/retro-arcade/host.js games/retro-arcade/hub.js games/retro-arcade/sw.js; do node --check "$f"; done
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix /tmp/retro-tests playwright@1.48.2
+          node /tmp/retro-tests/node_modules/playwright/cli.js install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/retro-http.log 2>&1 &
+          NODE_PATH=/tmp/retro-tests/node_modules node games/retro-arcade/browser.test.cjs
+  production:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          set -eu
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if curl -fsSL --max-time 10 https://linfamily.pages.dev/ | grep -q 'Retro Arcade 經典街機' && curl -fsSL --max-time 10 https://linfamily.pages.dev/games/retro-arcade/ | grep -q 'HIGH RES / SUPERGAME' && curl -fsSL --max-time 10 https://linfamily.pages.dev/games/retro-arcade/play.html | grep -q 'kong.v1.js' && curl -fsSL --max-time 10 https://linfamily.pages.dev/games/retro-arcade/engine/kong.v1.js | grep -q 'first barrel stage'; then
+              echo 'Retro Arcade production assets verified'; exit 0
+            fi
+            sleep 12
+          done
+          exit 1

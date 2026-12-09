@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict');const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');const c=vm.createContext({console});
+for(const f of ['core','catalog','viewport','shooter','blocks','physics','grid','platform','kong'])vm.runInContext(fs.readFileSync(path.join(__dirname,f+'.v1.js'),'utf8'),c);
+const E=c.GamesEngine,V=c.GameViewport,C=c.GamesCatalog;assert.equal(C.length,14);
+const ctx=new Proxy({}, {get:(o,k)=>o[k]||(()=>{}),set:(o,k,v)=>(o[k]=v,true)});let count=0;
+for(const game of C){for(const mode of ['original','super'])for(const screen of [[360,640],[844,390],[1280,720]]){const w=V.world(game,mode,...screen),a=E.registry[game.engine],s=a.create(game.id,w.w,w.h,42);assert.ok(a);for(let i=0;i<1800&&!s.event;i++){a.step(s,1/60,{left:i%160<40,right:i%160>=80&&i%160<120,up:i%120<30,down:i%120>90,action:true,pressed:{action:i%20===0,up:i%30===0}});if(i%120===0)a.draw(ctx,s);assert.ok(Number.isFinite(s.score)&&s.lives>=0)}a.draw(ctx,s);const r=V.resolution(mode,...screen,2,w);assert.ok(r.cw<=screen[0]&&r.ch<=screen[1]&&r.pw>0);count++}}
+let k=E.registry.kong.create('donkey-kong',336,448,1);assert.equal(k.n,6);let b=E.registry.blocks.create('tetris',320,480,1);assert.equal(b.cols,10);assert.equal(b.rows,20);
+assert.notEqual(V.storageKey('tetris','original',320,480),V.storageKey('tetris','super',640,480));console.log(count+' game/mode/viewport simulation cases passed');

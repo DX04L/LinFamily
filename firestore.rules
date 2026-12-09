@@ -524,6 +524,18 @@ service cloud.firestore {
       allow delete: if isSuper();
     }
 
+    // Retro Arcade mode/size boards. Guard all access with an exact game-id allowlist.
+    function retroArcadeBoard(board) {
+      return board.matches('lf_retro_(pac_man|donkey_kong|brick_breaker|space_invaders|galaga|frogger|asteroids|mario_bros|dig_dug|qbert|centipede|burger_time|pole_position|tetris)_(original|super_[0-9]{3,4}x[0-9]{3,4})_board');
+    }
+    match /{board}/{entry} {
+      allow get: if retroArcadeBoard(board);
+      allow list: if retroArcadeBoard(board) && request.query.limit != null && request.query.limit <= 10;
+      allow create: if retroArcadeBoard(board) && arcadeEntry(entry);
+      allow update: if retroArcadeBoard(board) && arcadeEntry(entry) && resource.data.owner == request.auth.uid && request.resource.data.score > resource.data.score;
+      allow delete: if retroArcadeBoard(board) && isSuper();
+    }
+
     // ── Old Pinky Jump Top 10 (replaced by the boards above; kept for the super user's merge).
     match /pinky_jump_scores/{entry} {
       allow get: if true;
