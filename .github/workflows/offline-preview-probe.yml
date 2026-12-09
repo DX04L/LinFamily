@@ -15,7 +15,7 @@ jobs:
         run: |
           set -u
           for project in linfamily clc-dx04 clc-sr-portal clc-ya-portal; do
-            for alias in lf-mount integration-offline-entry-20261209; do
+            for alias in lf-mount integration-offline-entry-20; do
               host="https://$alias.$project.pages.dev"
               for route in / /sw.js; do
                 printf '%s ' "$host$route"
@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          host=https://integration-offline-entry-20261209.linfamily.pages.dev
+          host=https://integration-offline-entry-20.linfamily.pages.dev
           for path in / /dx/ /dx/sr/ /dx/ya/; do
             echo "::group::${path}"
             curl -fsS --max-time 20 "$host${path}sw.js" -o "$RUNNER_TEMP/sw.js"

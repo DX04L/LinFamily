@@ -3,7 +3,8 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../..');
-const alias='integration-offline-entry-20261209';
+// Actual Cloudflare alias reported by the deployment bot.
+const alias='integration-offline-entry-20';
 const host=alias+'.linfamily.pages.dev';
 const upstream=alias+'.clc-dx04.pages.dev';
 const prefix='/dx/sr';
