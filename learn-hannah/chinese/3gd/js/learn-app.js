@@ -8,7 +8,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261209-paired6';
+  const APP_VER = '20261209-parent1';
   const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
@@ -627,7 +627,24 @@
   // 一輪題目：第一次就答對才算這題過；答錯的題目排到這一輪最後再考一次（不算分）
   // 一輪結束：第一次答對的題數夠（5 題對 4 題）＝拿一顆星；3 顆星升一級；高級 3 顆星＝單元完成
   function finish(L, p, u, q, r) {
-    const s = p.units[u.id], rd = s.round, st = s.stats[q.id] || (s.stats[q.id] = { n: 0, ok: 0 });
+    const s = p.units[u.id], rd = s.round;
+    if(r.skipped){
+      rd.skipped=rd.skipped||[];rd.skipped.push(q.id);rd.queue=rd.queue.filter(id=>id!==q.id);
+      if(!(q.id in rd.first)){
+        const replacement=bank(L,u.id,s.lv).find(x=>!rd.queue.includes(x.id)&&!(x.id in rd.first)&&!rd.skipped.includes(x.id));
+        if(replacement)rd.queue.push(replacement.id);
+        else rd.size=Math.max(0,rd.size-1);
+      }
+      // Never award a star for skipped-only work; settle the round using only actual answers.
+      if(!rd.queue.length){
+        const good=Object.values(rd.first).filter(Boolean).length;
+        if(rd.size>0&&good>=needFor(rd.size)){s.stars[s.lv]=Math.min(3,s.stars[s.lv]+1);if(s.stars[s.lv]>=3){if(s.lv<3)s.lv++;else s.done=true;}}
+        s.round=null;
+      }
+      save(L,p);toast('家長已核准：本題不計分。');
+      return s.done?unitDone(L,u):unitView(L,u.id);
+    }
+    const st = s.stats[q.id] || (s.stats[q.id] = { n: 0, ok: 0 });
     const firstOk = !!(r.ok && r.first);
     rd.queue.shift();
     if (!(q.id in rd.first)) { rd.first[q.id] = firstOk; st.n++; if (firstOk) st.ok++; if (!firstOk) { rd.queue.push(q.id); rd.again[q.id] = 1; } }
@@ -699,24 +716,34 @@
   // ---------- 題型 ----------
   // 每個題型呼叫 ctl.submit(ok, { hint, reveal })：答錯時回傳 true＝可以再試（題型自己恢復可作答）
   function renderQ(L, q, box, done) {
-    const _done = done; done = r => { try { window.SchoolStats && SchoolStats.log({ k: q.familyId || q.parentId || q.id || q.t, ok: !!(r && r.ok) }); } catch (_) {} _done(r); };
+    const _done = done; done = r => { try { !r.skipped && window.SchoolStats && SchoolStats.log({ k: q.familyId || q.parentId || q.id || q.t, ok: !!(r && r.ok) }); } catch (_) {} _done(r); };
     const cls = q.plain ? 'plain' : 'zy';
-    box.innerHTML = `<p class="q ${cls}">${zy(q.q)}</p><div id="qa"></div><div id="hint"></div>`;
+    box.innerHTML = `<p class="q ${cls}">${zy(q.q)}</p><div id="qa"></div><div id="hint"></div><div class="row end" style="margin-top:10px"><button class="btn ghost" id="challengeQuestion">⚑ 我要挑戰這題</button></div>`;
     const qa = box.querySelector('#qa'), hint = box.querySelector('#hint');
-    let tries = 0, over = false;
+    let tries = 0, over = false, pending=false, lastAnswer;
+    const challengeBtn=box.querySelector('#challengeQuestion');
+    challengeBtn.onclick=()=>{
+      if(over)return;
+      if(!window.SchoolChallenge){toast('家長核准服務載入中，請再試一次。');return;}
+      const oldQa=qa.inert,oldHint=hint.inert;
+      SchoolChallenge.open(box,()=>{if(over||!box.isConnected)return;over=true;done({skipped:true});},
+        {answer:lastAnswer,onOpen:()=>{qa.inert=true;hint.inert=true;},onClose:()=>{qa.inert=oldQa;hint.inert=oldHint;}});
+    };
     const ctl = {
       L, hinted: false,
       submit(ok, extra) {
-        if (over) return false;
+        if (over||pending) return false;
         tries++;
-        if (ok) { over = true; hint.innerHTML = ''; done({ ok: true, first: tries === 1 && !ctl.hinted, show: extra && extra.good }); return false; }
+        if(!ok){const items=[...qa.querySelectorAll('textarea,input:not([type=button]),.bad,.sel,.filled,.used')];lastAnswer=items.map(x=>x.value||x.textContent.trim()).filter(Boolean).join('、')||undefined;}
+        if (ok) { over = true; challengeBtn.disabled=true; hint.innerHTML = ''; done({ ok: true, first: tries === 1 && !ctl.hinted, show: extra && extra.good }); return false; }
         if (!q._singleAttempt && tries < MAXTRY) {
           hint.innerHTML = `<div class="fb hint"><b>💡 再想想</b>${hintFor(L, q, tries, extra)}<div class="row end"><button class="btn ghost" type="button">知道了</button></div></div>`;
           hint.querySelector('.fb.hint .btn').onclick = () => { hint.innerHTML = ''; };
           return true;
         }
-        over = true; hint.innerHTML = '';
-        done({ ok: false, first: false, show: extra && extra.reveal });
+        pending=true;
+        hint.innerHTML='<div class="fb bad"><b>這題尚未答對</b><p>如果題目或判分有問題，可以請爸爸媽媽核准挑戰。</p><button class="btn" type="button">接受判定，繼續</button></div>';
+        hint.querySelector('button').onclick=()=>{if(over)return;over=true;challengeBtn.disabled=true;hint.innerHTML='';done({ok:false,first:false,show:extra&&extra.reveal});};
         return false;
       }
     };
