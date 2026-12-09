@@ -34,6 +34,964 @@ service cloud.firestore {
     match /school_users/{email} {
       allow create, update: if isSuper() && email in supers() && request.resource.data.keys().hasOnly(['name', 'updatedAt']);
     }
+    // Per-student parent challenge PIN verifier; no plaintext. Student cannot reset it.
+    match /school_challenge_pins/{email} {
+      allow get: if signedIn() && (isSchoolAdmin() || (myEmail() == email && canStudy()) ||
+        (inSchool() && schoolRole() == 'guardian' && resource.data.guardian == myEmail()));
+      allow create, update: if signedIn() && email == email.lower()
+        && request.resource.data.keys().hasOnly(['guardian','salt','verifier'])
+        && request.resource.data.guardian is string && request.resource.data.guardian.size() <= 254
+        && request.resource.data.salt is string && request.resource.data.salt.matches('^[a-f0-9]{32}
+      allow get, create, update: if signedIn() && myEmail() == email && canStudy();
+      allow get, list: if isSchoolAdmin() || (inSchool() && schoolRole() == 'guardian');
+    }
+    // 圈詞練習紀錄（跟著帳號走，換裝置接續；內含每個詞的答錯／提示次數，模擬考會讀）
+    match /school_ciquan/{email} {
+      allow get, create, update: if signedIn() && myEmail() == email && canStudy();
+      allow get: if isSchoolAdmin();
+    }
+    // Family-imported questions: private to the signed-in account. No public corpus promotion.
+    match /school_personal_questions/{email}/items/{id} {
+      allow read, delete: if signedIn() && myEmail() == email && canStudy();
+      allow create, update: if signedIn() && myEmail() == email && canStudy()
+        && request.resource.data.keys().hasOnly(['subject','term','lesson','q','opts','a','ex','skill','level','reportedWrong','sourceDate','source','id','createdAt','sourceBatch','sourceFingerprint','sourceKind','sourceLabel'])
+        && request.resource.data.id == id
+        && request.resource.data.subject in ['chinese','math']
+        && request.resource.data.term in ['a','b']
+        && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 50
+        && request.resource.data.q is string && request.resource.data.q.size() > 0 && request.resource.data.q.size() <= 1500
+        && request.resource.data.opts is list && request.resource.data.opts.size() >= 2 && request.resource.data.opts.size() <= 6
+        && request.resource.data.a is int && request.resource.data.a >= 0 && request.resource.data.a < request.resource.data.opts.size()
+        && request.resource.data.ex is string && request.resource.data.ex.size() > 0 && request.resource.data.ex.size() <= 1000
+        && request.resource.data.skill is string && request.resource.data.skill.size() <= 80
+        && request.resource.data.level in [1,2,3] && request.resource.data.reportedWrong is bool
+        && request.resource.data.sourceDate is string && request.resource.data.sourceDate.size() <= 10
+        && request.resource.data.source == 'family-import' && request.resource.data.createdAt is int
+        && (!('sourceBatch' in request.resource.data) || (request.resource.data.sourceBatch is string && request.resource.data.sourceBatch.matches('^[a-f0-9-]{36}$')))
+        && (!('sourceFingerprint' in request.resource.data) || (request.resource.data.sourceFingerprint is string && request.resource.data.sourceFingerprint.matches('^[a-f0-9]{64}$')))
+        && (!('sourceKind' in request.resource.data) || request.resource.data.sourceKind in ['photo','text','manual'])
+        && (!('sourceLabel' in request.resource.data) || (request.resource.data.sourceLabel is string && request.resource.data.sourceLabel.size() <= 80));
+    }
+    match /school_backup/{email} {
+      allow get, create, update: if signedIn() && myEmail() == email && canStudy();
+      allow get: if isSchoolAdmin();
+    }
+
+    // 權限名單：自己可讀自己的；只有 Superuser 可列出、新增、修改（含強制登出 forceLogoutAt）、刪除
+    function validAccountName(data) {
+      return data.keys().hasOnly(['name'])
+        && data.name is string && data.name.size() <= 100;
+    }
+
+    // Editable name is stored independently of the account's permissions.
+    match /admin_user_names/{email} {
+      allow list: if isSuper();
+      allow get: if isSuper()
+        || (signedIn() && myEmail() == email && (isSuper() || isMember()));
+      allow create: if email == email.lower() && validAccountName(request.resource.data)
+        && (email in supers() || existsAfter(/databases/$(database)/documents/admin_users/$(email)))
+        && (isSuper() || (signedIn() && myEmail() == email && (isSuper() || isMember())
+          && request.auth.token.firebase.sign_in_provider == 'google.com'
+          && request.resource.data.name == request.auth.token.get('name', '')
+          && request.resource.data.name.size() > 0));
+      allow update: if isSuper() && validAccountName(request.resource.data);
+      allow delete: if isSuper();
+    }
+
+    match /admin_users/{email} {
+      allow get: if signedIn() && (myEmail() == email || isSuper());
+      allow list, delete: if isSuper();
+      allow create, update: if isSuper()
+        && email == email.lower()
+        && !(email in supers())
+        && request.resource.data.keys().hasOnly(['role', 'active', 'updatedAt', 'forceLogoutAt'])
+        && request.resource.data.role in ['admin', 'viewer', 'user']
+        && request.resource.data.active is bool;
+    }
+
+    // 設定：apps（App 櫃＝全部 App）、security（休眠與自動登出）。大家可讀（沒登入也要讀）；只有 Superuser 可改
+    match /linfamily_settings/{doc} {
+      allow read: if true;
+      allow write: if isSuper();
+    }
+
+    // 個人桌面（主畫面排列、背景主題）：只有本人（且在名單內）可讀寫；Superuser 可讀寫全部
+    match /linfamily_desktops/{email} {
+      allow read, write: if isSuper() || (isMember() && myEmail() == email);
+    }
+
+    // 共用桌面（shared/desktop）：users/{uid}/desktop/{home|desktop|phone}（home＝卡片清單，另兩個＝排列），只有本人可讀寫
+    match /users/{uid}/desktop/{device} {
+      // uid＝'darren'：Darren 兩個 Superuser 帳號共用的一份
+      allow read, write: if signedIn() && device in ['home', 'desktop', 'phone']
+        && ((request.auth.uid == uid && (isSuper() || isMember())) || (isSuper() && uid == 'darren'));
+    }
+    // 音樂播放器清單：users/{uid}/music/playlists 一份文件（lists、current、updatedAt），只有本人可讀寫
+    match /users/{uid}/music/{docId} {
+      allow read, write: if signedIn() && docId == 'playlists' && request.auth.uid == uid && (isSuper() || isMember());
+    }
+    // 音樂播放器「家人共用」清單：每份清單一個文件（可多份）。所有 LF 會員都能看、新增、改名、改內容；
+    // 建立者（createdBy）不能被改掉；刪除只限建立者或 Superuser。原本那份 family 只有 Superuser 能刪。
+    match /music_shared/{listId} {
+      allow read: if signedIn() && (isSuper() || isMember());
+      allow create: if signedIn() && (isSuper() || isMember())
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.items is list;
+      allow update: if signedIn() && (isSuper() || isMember())
+        && request.resource.data.get('createdBy', '') == resource.data.get('createdBy', '')
+        && request.resource.data.name is string && request.resource.data.items is list;
+      allow delete: if signedIn() && (isSuper() || (isMember() && listId != 'family' && resource.data.get('createdBy', '') == request.auth.uid));
+    }
+    // 桌面待辦（同 DX 格式，每筆一份文件；文件 id 前面 ~area-…~ ＝屬於哪個待辦區域），只有本人可讀寫
+    match /users/{uid}/todos/{todoId} {
+      allow read, delete: if signedIn() && ((request.auth.uid == uid && (isSuper() || isMember())) || (isSuper() && uid == 'darren'));
+      allow create, update: if signedIn() && ((request.auth.uid == uid && (isSuper() || isMember())) || (isSuper() && uid == 'darren'))
+        && request.resource.data.keys().hasOnly(['title', 'due', 'time', 'tag', 'done', 'doneAt', 'createdAt', 'updatedAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.done is bool;
+    }
+
+    // 家庭留言板（Family 分頁）：名單內的人都能看、能發言
+    function chatMember() { return isSuper() || isMember(); }
+    match /lf_chat_messages/{id} {
+      allow read: if chatMember();
+      allow create: if chatMember() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'ts', 'text', 'img', 'stk', 'replyTo', 'mentions', 'bot', 'itemId'])
+        && (!('itemId' in request.resource.data) || (request.resource.data.itemId is string && request.resource.data.itemId.matches('^[A-Za-z0-9]{20}$') && exists(/databases/$(database)/documents/lf_family_items/$(request.resource.data.itemId))))
+        && (!('bot' in request.resource.data) || request.resource.data.bot == 'pinky')
+        && request.resource.data.ts == request.time;
+      // 本人可收回；其他人只能改自己的表情回應
+      allow update: if chatMember() && (
+        (resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.ts == resource.data.ts)
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reacts']));
+      allow delete: if isSuper();
+    }
+    match /lf_chat_profiles/{uid} {
+      allow read: if chatMember();
+      allow write: if chatMember() && request.auth.uid == uid;
+      // 兩個 Superuser 共用「我的帳號」：Superuser 可改另一個 Superuser 帳號的名稱、頭像（email 不能改）
+      allow update: if isSuper() && resource.data.email in supers() && request.resource.data.email == resource.data.email;
+    }
+    match /lf_chat_reads/{uid} {
+      allow read: if chatMember();
+      allow write: if chatMember() && request.auth.uid == uid;
+    }
+    match /lf_chat_phones/{uid} {
+      allow read: if chatMember();
+      allow write: if isSuper();
+    }
+    match /lf_chat_meta/{doc} {
+      allow read, write: if chatMember();
+    }
+
+    // Family notes: separate private and explicitly shared documents. Legacy familyNote remains unchanged.
+    match /lf_family_notes/{id} {
+      function validNote(d) {
+        return d.keys().hasOnly(['owner','scope','title','body','pinned','createdAt','updatedAt'])
+          && d.keys().hasAll(['owner','scope','title','body','pinned','createdAt','updatedAt'])
+          && d.owner is string && d.scope in ['private','family']
+          && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.body is string && d.body.size() <= 10000
+          && d.pinned is bool && d.createdAt is timestamp && d.updatedAt == request.time;
+      }
+      allow read: if chatMember() && (resource.data.owner == request.auth.uid || resource.data.scope == 'family');
+      allow create: if chatMember() && validNote(request.resource.data)
+        && request.resource.data.owner == request.auth.uid && request.resource.data.createdAt == request.time;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid
+        && validNote(request.resource.data) && request.resource.data.owner == resource.data.owner
+        && request.resource.data.scope == resource.data.scope && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if chatMember() && resource.data.owner == request.auth.uid;
+    }
+
+    // Polls/events are family-visible. Immutable question/options/time; one response per member.
+    match /lf_family_items/{itemId} {
+      function validOptions(o) {
+        return o is list && o.size() >= 2 && o.size() <= 6 && o.toSet().size() == o.size()
+          && o[0] is string && o[0].size() > 0 && o[0].size() <= 100
+          && o[1] is string && o[1].size() > 0 && o[1].size() <= 100
+          && (o.size() < 3 || (o[2] is string && o[2].size() > 0 && o[2].size() <= 100))
+          && (o.size() < 4 || (o[3] is string && o[3].size() > 0 && o[3].size() <= 100))
+          && (o.size() < 5 || (o[4] is string && o[4].size() > 0 && o[4].size() <= 100))
+          && (o.size() < 6 || (o[5] is string && o[5].size() > 0 && o[5].size() <= 100));
+      }
+      function validItem(d) {
+        return d.keys().hasAll(['owner','kind','title','description','location','options','multi','endsAt','eventAt','pinned','closed','archived','createdAt','updatedAt'])
+          && d.keys().hasOnly(['owner','kind','title','description','location','options','multi','endsAt','eventAt','pinned','closed','archived','createdAt','updatedAt'])
+          && d.owner is string && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.description is string && d.description.size() <= 2000 && d.location is string && d.location.size() <= 200
+          && d.multi is bool && d.pinned is bool && d.closed is bool && d.archived is bool
+          && d.createdAt == request.time && d.updatedAt == request.time
+          && ((d.kind == 'poll' && validOptions(d.options) && d.endsAt is timestamp && d.endsAt > request.time && d.eventAt == null && d.location == '')
+            || (d.kind == 'event' && d.options == [] && d.multi == false && d.endsAt == null && d.eventAt is timestamp && d.eventAt > request.time));
+      }
+      allow read: if chatMember();
+      allow create: if chatMember() && validItem(request.resource.data) && request.resource.data.owner == request.auth.uid
+        && request.resource.data.closed == false && request.resource.data.archived == false;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pinned','closed','archived','updatedAt'])
+        && request.resource.data.pinned is bool && request.resource.data.closed is bool && request.resource.data.archived is bool
+        && (!resource.data.closed || request.resource.data.closed)
+        && (!resource.data.archived || request.resource.data.archived)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false; // archive preserves historical chat links and avoids orphan responses
+      match /responses/{uid} {
+        function item() { return get(/databases/$(database)/documents/lf_family_items/$(itemId)).data; }
+        function stillOpen(i) {
+          return i.closed == false && i.archived == false
+            && ((i.kind == 'poll' && i.endsAt > request.time) || (i.kind == 'event' && i.eventAt > request.time));
+        }
+        function validResponse(d,i) {
+          return stillOpen(i) && d.keys().hasAll(['choices','updatedAt']) && d.keys().hasOnly(['choices','updatedAt'])
+            && d.updatedAt == request.time && d.choices is list && d.choices.size() >= 1 && d.choices.toSet().size() == d.choices.size()
+            && ((i.kind == 'poll' && d.choices.hasOnly(i.options) && (i.multi || d.choices.size() == 1))
+              || (i.kind == 'event' && d.choices.size() == 1 && d.choices.hasOnly(['yes','maybe','no'])));
+        }
+        allow read: if chatMember();
+        allow create, update: if chatMember() && request.auth.uid == uid && validResponse(request.resource.data,item());
+        allow delete: if chatMember() && request.auth.uid == uid && stillOpen(item());
+      }
+    }
+
+    // Named family albums contain message IDs only; no duplicate image data.
+    match /lf_family_albums/{id} {
+      function validAlbum(d) {
+        return d.keys().hasOnly(['owner','title','photoIds','createdAt','updatedAt'])
+          && d.keys().hasAll(['owner','title','photoIds','createdAt','updatedAt'])
+          && d.owner is string && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.photoIds is list && d.photoIds.size() <= 100 && d.photoIds.toSet().size() == d.photoIds.size()
+          && d.createdAt is timestamp && d.updatedAt == request.time;
+      }
+      allow read: if chatMember();
+      allow create: if chatMember() && validAlbum(request.resource.data) && request.resource.data.owner == request.auth.uid && request.resource.data.createdAt == request.time;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid && validAlbum(request.resource.data)
+        && request.resource.data.owner == resource.data.owner && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if chatMember() && resource.data.owner == request.auth.uid;
+    }
+
+    // 推播通知（shared/push/，各站共用）：金鑰公鑰、事件登錄表＝名單內的人可讀、Superuser 可改
+    // push_subs＝各裝置的訂閱：本人建立／修改自己的；發送程式（/api/push）用發訊者的憑證讀取，並刪除已失效的訂閱
+    match /push_config/{site} {
+      allow read: if chatMember();
+      allow write: if isSuper();
+    }
+    match /push_events/{id} {
+      allow read: if chatMember();
+      allow write: if isSuper();
+    }
+    // push_prefs＝每人「收哪些項目」（跟著帳號，各裝置同步）；文件 ID＝{站}_{email}
+    match /push_prefs/{id} {
+      allow read: if chatMember();
+      allow create, update: if chatMember() && request.resource.data.email == myEmail() && id == request.resource.data.site + '_' + myEmail();
+    }
+    match /push_subs/{id} {
+      allow read, delete: if chatMember();
+      allow create: if chatMember() && request.resource.data.uid == request.auth.uid && request.resource.data.email == myEmail();
+      allow update: if chatMember() && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid && request.resource.data.email == myEmail();
+    }
+
+    // Hannah's Studio 作品：大家可看；Superuser、Admin 可新增、修改、刪除
+    match /hannah_artworks/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Daily QT 每日靈修：大家可讀（免登入）；只有 Superuser 或後端自動化腳本可寫入
+    match /devotionals/{date} {
+      allow read: if true;
+      allow write: if isSuper();
+    }
+
+    // QT reading preferences: one private document per Firebase user.
+    match /qt_preferences/{uid} {
+      function ownsPreferences() {
+        return signedIn() && request.auth.uid == uid;
+      }
+      function validPreferences() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['showEnglish']) && data.keys().hasOnly(['showEnglish'])
+          && data.showEnglish is bool;
+      }
+      allow get: if ownsPreferences();
+      allow create, update: if ownsPreferences() && validPreferences();
+    }
+
+    // QT marks are private to the UID in the path. Each document holds one mark.
+    match /qt_readers/{uid}/annotations/{annotationId} {
+      function ownsAnnotations() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function validAnnotation() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['entry', 'payload'])
+          && data.keys().hasOnly(['entry', 'payload'])
+          && data.entry is string && data.entry.size() > 0 && data.entry.size() <= 240
+          && data.payload is string && data.payload.size() > 0 && data.payload.size() <= 40000
+          && annotationId.matches('[0-9a-f-]{36}');
+      }
+      allow get, list: if ownsAnnotations();
+      allow create: if ownsAnnotations() && validAnnotation();
+      allow update: if ownsAnnotations() && validAnnotation()
+        && request.resource.data.entry == resource.data.entry;
+    }
+
+    // 小組牧養教材：所有人可讀取；僅後端 Python 腳本 (Admin SDK) 或 Superuser 可寫入與刪除過期教材
+    match /sg_discussions/{date} {
+      allow read: if true;
+      allow write: if isSuper();
+    }
+
+    // 小組教材個人反白與註記：僅登入本人可讀寫與刪除自己的標記
+    match /sg_readers/{uid}/annotations/{annotationId} {
+      function ownsSgAnnotations() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function validSgAnnotation() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['entry', 'payload'])
+          && data.keys().hasOnly(['entry', 'payload'])
+          && data.entry is string && data.entry.size() > 0 && data.entry.size() <= 300
+          && data.payload is string && data.payload.size() > 0 && data.payload.size() <= 40000
+          && annotationId.matches('[0-9a-f-]{36}');
+      }
+      allow get, list: if ownsSgAnnotations();
+      allow create: if ownsSgAnnotations() && validSgAnnotation();
+      allow update: if ownsSgAnnotations() && validSgAnnotation()
+        && request.resource.data.entry == resource.data.entry;
+      allow delete: if ownsSgAnnotations();
+    }
+
+    // Pinky Jump mobile controller: separate anonymous access only for this room.
+    // One-hour rooms, non-listable; controller can send commands, host can publish phase.
+    match /pinky_jump_rooms/{room} {
+      function validCode() { return room.matches('[A-HJ-NP-Z2-9]{6}'); }
+      function fresh() {
+        return resource.data.createdAt is timestamp
+          && resource.data.createdAt > request.time - duration.value(1, 'h');
+      }
+      allow get: if request.auth != null && validCode() && fresh();
+      allow list, delete: if false;
+      allow create: if request.auth != null && validCode()
+        && request.resource.data.keys().hasOnly([
+          'host','controller','action','seq','power','playerName',
+          'phase','runScore','createdAt','updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'host','controller','action','seq','power','playerName',
+          'phase','runScore','createdAt','updatedAt'
+        ])
+        && request.resource.data.host == request.auth.uid
+        && request.resource.data.controller == ''
+        && request.resource.data.action == 'waiting'
+        && request.resource.data.seq == 0
+        && request.resource.data.power == 0
+        && request.resource.data.playerName == ''
+        && request.resource.data.phase == 'ready'
+        && request.resource.data.runScore == 0
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && validCode() && fresh()
+        && (
+          // Host can only report game phase/score. Cannot impersonate controller.
+          (resource.data.host == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'phase','runScore','updatedAt'
+            ])
+            && request.resource.data.phase in [
+              'ready','playing','gameover','record','record_error','submitted'
+            ]
+            && request.resource.data.runScore is int
+            && request.resource.data.runScore >= 0
+            && request.resource.data.runScore <= 9999999
+            && request.resource.data.updatedAt == request.time)
+          ||
+          // First matching phone may claim the room; only that UID can send later.
+          // A room idle for 60s can be claimed by another phone (e.g. the old one was closed).
+          ((resource.data.controller == '' ||
+              resource.data.controller == request.auth.uid ||
+              resource.data.updatedAt < request.time - duration.value(60, 's'))
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'controller','action','seq','power','playerName','updatedAt'
+            ])
+            && (request.resource.data.controller == request.auth.uid
+              // The current phone may release the room when it leaves.
+              || (resource.data.controller == request.auth.uid
+                && request.resource.data.controller == ''
+                && request.resource.data.action == 'leave'))
+            && request.resource.data.seq is int
+            && request.resource.data.seq == resource.data.seq + 1
+            && request.resource.data.action in [
+              'ready','start','jump','submit','skip','leave'
+            ]
+            && request.resource.data.power is number
+            && request.resource.data.power >= 0
+            && request.resource.data.power <= 1
+            && request.resource.data.playerName is string
+            && request.resource.data.playerName.size() <= 12
+            && request.resource.data.updatedAt == request.time)
+        );
+
+      // WebRTC signaling (pinky-rtc.js): the paired phone writes the offer, the game host writes the answer.
+      match /rtc/{side} {
+        function roomDoc() { return get(/databases/$(database)/documents/pinky_jump_rooms/$(room)).data; }
+        allow get: if request.auth != null && validCode()
+          && (roomDoc().host == request.auth.uid || roomDoc().controller == request.auth.uid);
+        allow list, delete: if false;
+        allow create, update: if request.auth != null && validCode()
+          && ((side == 'offer' && roomDoc().controller == request.auth.uid && request.resource.data.by == request.auth.uid)
+            || (side == 'answer' && roomDoc().host == request.auth.uid))
+          && request.resource.data.keys().hasOnly(['sdp','by','nonce','at'])
+          && request.resource.data.sdp is string && request.resource.data.sdp.size() <= 20000
+          && request.resource.data.by is string && request.resource.data.by.size() <= 128
+          && request.resource.data.nonce is string && request.resource.data.nonce.size() <= 32
+          && request.resource.data.at == request.time;
+      }
+    }
+
+
+    // ── Pinky Jump leaderboards: one entry per name (doc id = lowercased name), best score kept.
+    // Word list mirrors games/pinky-jump/name-filter.js.
+    function pinkySquash(key) {
+      return key.replace('[\\s._\\-]', '').replace('0', 'o').replace('1', 'i').replace('3', 'e')
+        .replace('4', 'a').replace('5', 's').replace('@', 'a').replace('\\$', 's');
+    }
+    function pinkyBlocked(key) {
+      let k = pinkySquash(key);
+      return k.matches('.*(fuck|fuk|fck|phuck|shit|bitch|biatch|cunt|pussy|asshole|bastard|slut|whore|nigger|nigga|faggot|retard|porn|penis|vagina|boob|tits|dildo|hitler|nazi|motherf|wtf|stfu|nmsl|wcnm|cnm|tmd|nmd|mlgb|sohai|幹你|幹妳|干你|干妳|幹林|幹拎|操你|操妳|肏|靠北|靠杯|靠腰|靠么|雞掰|机掰|鸡掰|雞巴|鸡巴|机巴|屌|婊|賤|贱|妓|淫|屄|傻逼|傻屄|煞筆|傻b|白癡|白痴|智障|腦殘|脑残|弱智|去死|死全家|王八|混蛋|垃圾|廢物|废物|他媽|他妈|你媽|你妈|媽的|妈的|尼瑪|尼玛|草泥馬|草泥马|幹恁|三小|屁眼|陰莖|阴茎|陰道|阴道|色情|做愛|做爱|性交|強姦|强奸|強暴|强暴|希特勒|納粹|纳粹|畜生|畜牲|人渣|狗娘|賤人|贱人|滾蛋|滚蛋).*') || k in ['sb', '2b', 'kys', 'fu', 'ass', 'fag', 'sex', 'cum', 'dick', 'cock', 'rape', 'dicks', 'cocks'];
+    }
+    function pinkyEntry(key) {
+      let d = request.resource.data;
+      return request.auth != null
+        && d.keys().hasOnly(['name','key','score','motion','owner','updatedAt'])
+        && d.keys().hasAll(['name','key','score','motion','owner','updatedAt'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 12
+        && !d.name.matches('.*[/\\\\].*')
+        && d.key == key && d.name.lower() == key && key != 'pinky'
+        && !pinkyBlocked(key)
+        && d.score is int && d.score >= 1 && d.score <= 9999999
+        && d.motion is bool
+        && d.owner == request.auth.uid
+        && d.updatedAt == request.time;
+    }
+    function pinkyKeepsBest() {
+      return request.resource.data.score > resource.data.score
+        || (request.resource.data.score == resource.data.score
+          && request.resource.data.motion == resource.data.motion);
+    }
+    match /pinky_jump_board/{key} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 100;
+      allow create: if pinkyEntry(key);
+      allow update: if pinkyEntry(key) && pinkyKeepsBest();
+      allow delete: if isSuper();
+    }
+    match /pinky_jump_motion_board/{key} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 10;
+      allow create: if pinkyEntry(key) && request.resource.data.motion == true;
+      allow update: if pinkyEntry(key) && request.resource.data.motion == true && pinkyKeepsBest();
+      allow delete: if isSuper();
+    }
+
+    // ── Old Pinky Jump Top 10 (replaced by the boards above; kept for the super user's merge).
+    match /pinky_jump_scores/{entry} {
+      allow get: if true;
+      allow list: if isSuper() || (request.query.limit != null && request.query.limit <= 10);
+      allow update, delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name','score','owner','createdAt'])
+        && request.resource.data.keys().hasAll(['name','score','owner','createdAt'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 12
+        && request.resource.data.score is int
+        && request.resource.data.score >= 1
+        && request.resource.data.score <= 9999999
+        && request.resource.data.createdAt == request.time;
+    }
+  }
+}
+)
+        && request.resource.data.verifier is string && request.resource.data.verifier.matches('^[a-f0-9]{64}
+      allow get, create, update: if signedIn() && myEmail() == email && canStudy();
+      allow get, list: if isSchoolAdmin() || (inSchool() && schoolRole() == 'guardian');
+    }
+    // 圈詞練習紀錄（跟著帳號走，換裝置接續；內含每個詞的答錯／提示次數，模擬考會讀）
+    match /school_ciquan/{email} {
+      allow get, create, update: if signedIn() && myEmail() == email && canStudy();
+      allow get: if isSchoolAdmin();
+    }
+    // Family-imported questions: private to the signed-in account. No public corpus promotion.
+    match /school_personal_questions/{email}/items/{id} {
+      allow read, delete: if signedIn() && myEmail() == email && canStudy();
+      allow create, update: if signedIn() && myEmail() == email && canStudy()
+        && request.resource.data.keys().hasOnly(['subject','term','lesson','q','opts','a','ex','skill','level','reportedWrong','sourceDate','source','id','createdAt','sourceBatch','sourceFingerprint','sourceKind','sourceLabel'])
+        && request.resource.data.id == id
+        && request.resource.data.subject in ['chinese','math']
+        && request.resource.data.term in ['a','b']
+        && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 50
+        && request.resource.data.q is string && request.resource.data.q.size() > 0 && request.resource.data.q.size() <= 1500
+        && request.resource.data.opts is list && request.resource.data.opts.size() >= 2 && request.resource.data.opts.size() <= 6
+        && request.resource.data.a is int && request.resource.data.a >= 0 && request.resource.data.a < request.resource.data.opts.size()
+        && request.resource.data.ex is string && request.resource.data.ex.size() > 0 && request.resource.data.ex.size() <= 1000
+        && request.resource.data.skill is string && request.resource.data.skill.size() <= 80
+        && request.resource.data.level in [1,2,3] && request.resource.data.reportedWrong is bool
+        && request.resource.data.sourceDate is string && request.resource.data.sourceDate.size() <= 10
+        && request.resource.data.source == 'family-import' && request.resource.data.createdAt is int
+        && (!('sourceBatch' in request.resource.data) || (request.resource.data.sourceBatch is string && request.resource.data.sourceBatch.matches('^[a-f0-9-]{36}$')))
+        && (!('sourceFingerprint' in request.resource.data) || (request.resource.data.sourceFingerprint is string && request.resource.data.sourceFingerprint.matches('^[a-f0-9]{64}$')))
+        && (!('sourceKind' in request.resource.data) || request.resource.data.sourceKind in ['photo','text','manual'])
+        && (!('sourceLabel' in request.resource.data) || (request.resource.data.sourceLabel is string && request.resource.data.sourceLabel.size() <= 80));
+    }
+    match /school_backup/{email} {
+      allow get, create, update: if signedIn() && myEmail() == email && canStudy();
+      allow get: if isSchoolAdmin();
+    }
+
+    // 權限名單：自己可讀自己的；只有 Superuser 可列出、新增、修改（含強制登出 forceLogoutAt）、刪除
+    function validAccountName(data) {
+      return data.keys().hasOnly(['name'])
+        && data.name is string && data.name.size() <= 100;
+    }
+
+    // Editable name is stored independently of the account's permissions.
+    match /admin_user_names/{email} {
+      allow list: if isSuper();
+      allow get: if isSuper()
+        || (signedIn() && myEmail() == email && (isSuper() || isMember()));
+      allow create: if email == email.lower() && validAccountName(request.resource.data)
+        && (email in supers() || existsAfter(/databases/$(database)/documents/admin_users/$(email)))
+        && (isSuper() || (signedIn() && myEmail() == email && (isSuper() || isMember())
+          && request.auth.token.firebase.sign_in_provider == 'google.com'
+          && request.resource.data.name == request.auth.token.get('name', '')
+          && request.resource.data.name.size() > 0));
+      allow update: if isSuper() && validAccountName(request.resource.data);
+      allow delete: if isSuper();
+    }
+
+    match /admin_users/{email} {
+      allow get: if signedIn() && (myEmail() == email || isSuper());
+      allow list, delete: if isSuper();
+      allow create, update: if isSuper()
+        && email == email.lower()
+        && !(email in supers())
+        && request.resource.data.keys().hasOnly(['role', 'active', 'updatedAt', 'forceLogoutAt'])
+        && request.resource.data.role in ['admin', 'viewer', 'user']
+        && request.resource.data.active is bool;
+    }
+
+    // 設定：apps（App 櫃＝全部 App）、security（休眠與自動登出）。大家可讀（沒登入也要讀）；只有 Superuser 可改
+    match /linfamily_settings/{doc} {
+      allow read: if true;
+      allow write: if isSuper();
+    }
+
+    // 個人桌面（主畫面排列、背景主題）：只有本人（且在名單內）可讀寫；Superuser 可讀寫全部
+    match /linfamily_desktops/{email} {
+      allow read, write: if isSuper() || (isMember() && myEmail() == email);
+    }
+
+    // 共用桌面（shared/desktop）：users/{uid}/desktop/{home|desktop|phone}（home＝卡片清單，另兩個＝排列），只有本人可讀寫
+    match /users/{uid}/desktop/{device} {
+      // uid＝'darren'：Darren 兩個 Superuser 帳號共用的一份
+      allow read, write: if signedIn() && device in ['home', 'desktop', 'phone']
+        && ((request.auth.uid == uid && (isSuper() || isMember())) || (isSuper() && uid == 'darren'));
+    }
+    // 音樂播放器清單：users/{uid}/music/playlists 一份文件（lists、current、updatedAt），只有本人可讀寫
+    match /users/{uid}/music/{docId} {
+      allow read, write: if signedIn() && docId == 'playlists' && request.auth.uid == uid && (isSuper() || isMember());
+    }
+    // 音樂播放器「家人共用」清單：每份清單一個文件（可多份）。所有 LF 會員都能看、新增、改名、改內容；
+    // 建立者（createdBy）不能被改掉；刪除只限建立者或 Superuser。原本那份 family 只有 Superuser 能刪。
+    match /music_shared/{listId} {
+      allow read: if signedIn() && (isSuper() || isMember());
+      allow create: if signedIn() && (isSuper() || isMember())
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.items is list;
+      allow update: if signedIn() && (isSuper() || isMember())
+        && request.resource.data.get('createdBy', '') == resource.data.get('createdBy', '')
+        && request.resource.data.name is string && request.resource.data.items is list;
+      allow delete: if signedIn() && (isSuper() || (isMember() && listId != 'family' && resource.data.get('createdBy', '') == request.auth.uid));
+    }
+    // 桌面待辦（同 DX 格式，每筆一份文件；文件 id 前面 ~area-…~ ＝屬於哪個待辦區域），只有本人可讀寫
+    match /users/{uid}/todos/{todoId} {
+      allow read, delete: if signedIn() && ((request.auth.uid == uid && (isSuper() || isMember())) || (isSuper() && uid == 'darren'));
+      allow create, update: if signedIn() && ((request.auth.uid == uid && (isSuper() || isMember())) || (isSuper() && uid == 'darren'))
+        && request.resource.data.keys().hasOnly(['title', 'due', 'time', 'tag', 'done', 'doneAt', 'createdAt', 'updatedAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.done is bool;
+    }
+
+    // 家庭留言板（Family 分頁）：名單內的人都能看、能發言
+    function chatMember() { return isSuper() || isMember(); }
+    match /lf_chat_messages/{id} {
+      allow read: if chatMember();
+      allow create: if chatMember() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'ts', 'text', 'img', 'stk', 'replyTo', 'mentions', 'bot', 'itemId'])
+        && (!('itemId' in request.resource.data) || (request.resource.data.itemId is string && request.resource.data.itemId.matches('^[A-Za-z0-9]{20}$') && exists(/databases/$(database)/documents/lf_family_items/$(request.resource.data.itemId))))
+        && (!('bot' in request.resource.data) || request.resource.data.bot == 'pinky')
+        && request.resource.data.ts == request.time;
+      // 本人可收回；其他人只能改自己的表情回應
+      allow update: if chatMember() && (
+        (resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.ts == resource.data.ts)
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reacts']));
+      allow delete: if isSuper();
+    }
+    match /lf_chat_profiles/{uid} {
+      allow read: if chatMember();
+      allow write: if chatMember() && request.auth.uid == uid;
+      // 兩個 Superuser 共用「我的帳號」：Superuser 可改另一個 Superuser 帳號的名稱、頭像（email 不能改）
+      allow update: if isSuper() && resource.data.email in supers() && request.resource.data.email == resource.data.email;
+    }
+    match /lf_chat_reads/{uid} {
+      allow read: if chatMember();
+      allow write: if chatMember() && request.auth.uid == uid;
+    }
+    match /lf_chat_phones/{uid} {
+      allow read: if chatMember();
+      allow write: if isSuper();
+    }
+    match /lf_chat_meta/{doc} {
+      allow read, write: if chatMember();
+    }
+
+    // Family notes: separate private and explicitly shared documents. Legacy familyNote remains unchanged.
+    match /lf_family_notes/{id} {
+      function validNote(d) {
+        return d.keys().hasOnly(['owner','scope','title','body','pinned','createdAt','updatedAt'])
+          && d.keys().hasAll(['owner','scope','title','body','pinned','createdAt','updatedAt'])
+          && d.owner is string && d.scope in ['private','family']
+          && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.body is string && d.body.size() <= 10000
+          && d.pinned is bool && d.createdAt is timestamp && d.updatedAt == request.time;
+      }
+      allow read: if chatMember() && (resource.data.owner == request.auth.uid || resource.data.scope == 'family');
+      allow create: if chatMember() && validNote(request.resource.data)
+        && request.resource.data.owner == request.auth.uid && request.resource.data.createdAt == request.time;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid
+        && validNote(request.resource.data) && request.resource.data.owner == resource.data.owner
+        && request.resource.data.scope == resource.data.scope && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if chatMember() && resource.data.owner == request.auth.uid;
+    }
+
+    // Polls/events are family-visible. Immutable question/options/time; one response per member.
+    match /lf_family_items/{itemId} {
+      function validOptions(o) {
+        return o is list && o.size() >= 2 && o.size() <= 6 && o.toSet().size() == o.size()
+          && o[0] is string && o[0].size() > 0 && o[0].size() <= 100
+          && o[1] is string && o[1].size() > 0 && o[1].size() <= 100
+          && (o.size() < 3 || (o[2] is string && o[2].size() > 0 && o[2].size() <= 100))
+          && (o.size() < 4 || (o[3] is string && o[3].size() > 0 && o[3].size() <= 100))
+          && (o.size() < 5 || (o[4] is string && o[4].size() > 0 && o[4].size() <= 100))
+          && (o.size() < 6 || (o[5] is string && o[5].size() > 0 && o[5].size() <= 100));
+      }
+      function validItem(d) {
+        return d.keys().hasAll(['owner','kind','title','description','location','options','multi','endsAt','eventAt','pinned','closed','archived','createdAt','updatedAt'])
+          && d.keys().hasOnly(['owner','kind','title','description','location','options','multi','endsAt','eventAt','pinned','closed','archived','createdAt','updatedAt'])
+          && d.owner is string && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.description is string && d.description.size() <= 2000 && d.location is string && d.location.size() <= 200
+          && d.multi is bool && d.pinned is bool && d.closed is bool && d.archived is bool
+          && d.createdAt == request.time && d.updatedAt == request.time
+          && ((d.kind == 'poll' && validOptions(d.options) && d.endsAt is timestamp && d.endsAt > request.time && d.eventAt == null && d.location == '')
+            || (d.kind == 'event' && d.options == [] && d.multi == false && d.endsAt == null && d.eventAt is timestamp && d.eventAt > request.time));
+      }
+      allow read: if chatMember();
+      allow create: if chatMember() && validItem(request.resource.data) && request.resource.data.owner == request.auth.uid
+        && request.resource.data.closed == false && request.resource.data.archived == false;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pinned','closed','archived','updatedAt'])
+        && request.resource.data.pinned is bool && request.resource.data.closed is bool && request.resource.data.archived is bool
+        && (!resource.data.closed || request.resource.data.closed)
+        && (!resource.data.archived || request.resource.data.archived)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false; // archive preserves historical chat links and avoids orphan responses
+      match /responses/{uid} {
+        function item() { return get(/databases/$(database)/documents/lf_family_items/$(itemId)).data; }
+        function stillOpen(i) {
+          return i.closed == false && i.archived == false
+            && ((i.kind == 'poll' && i.endsAt > request.time) || (i.kind == 'event' && i.eventAt > request.time));
+        }
+        function validResponse(d,i) {
+          return stillOpen(i) && d.keys().hasAll(['choices','updatedAt']) && d.keys().hasOnly(['choices','updatedAt'])
+            && d.updatedAt == request.time && d.choices is list && d.choices.size() >= 1 && d.choices.toSet().size() == d.choices.size()
+            && ((i.kind == 'poll' && d.choices.hasOnly(i.options) && (i.multi || d.choices.size() == 1))
+              || (i.kind == 'event' && d.choices.size() == 1 && d.choices.hasOnly(['yes','maybe','no'])));
+        }
+        allow read: if chatMember();
+        allow create, update: if chatMember() && request.auth.uid == uid && validResponse(request.resource.data,item());
+        allow delete: if chatMember() && request.auth.uid == uid && stillOpen(item());
+      }
+    }
+
+    // Named family albums contain message IDs only; no duplicate image data.
+    match /lf_family_albums/{id} {
+      function validAlbum(d) {
+        return d.keys().hasOnly(['owner','title','photoIds','createdAt','updatedAt'])
+          && d.keys().hasAll(['owner','title','photoIds','createdAt','updatedAt'])
+          && d.owner is string && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.photoIds is list && d.photoIds.size() <= 100 && d.photoIds.toSet().size() == d.photoIds.size()
+          && d.createdAt is timestamp && d.updatedAt == request.time;
+      }
+      allow read: if chatMember();
+      allow create: if chatMember() && validAlbum(request.resource.data) && request.resource.data.owner == request.auth.uid && request.resource.data.createdAt == request.time;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid && validAlbum(request.resource.data)
+        && request.resource.data.owner == resource.data.owner && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if chatMember() && resource.data.owner == request.auth.uid;
+    }
+
+    // 推播通知（shared/push/，各站共用）：金鑰公鑰、事件登錄表＝名單內的人可讀、Superuser 可改
+    // push_subs＝各裝置的訂閱：本人建立／修改自己的；發送程式（/api/push）用發訊者的憑證讀取，並刪除已失效的訂閱
+    match /push_config/{site} {
+      allow read: if chatMember();
+      allow write: if isSuper();
+    }
+    match /push_events/{id} {
+      allow read: if chatMember();
+      allow write: if isSuper();
+    }
+    // push_prefs＝每人「收哪些項目」（跟著帳號，各裝置同步）；文件 ID＝{站}_{email}
+    match /push_prefs/{id} {
+      allow read: if chatMember();
+      allow create, update: if chatMember() && request.resource.data.email == myEmail() && id == request.resource.data.site + '_' + myEmail();
+    }
+    match /push_subs/{id} {
+      allow read, delete: if chatMember();
+      allow create: if chatMember() && request.resource.data.uid == request.auth.uid && request.resource.data.email == myEmail();
+      allow update: if chatMember() && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid && request.resource.data.email == myEmail();
+    }
+
+    // Hannah's Studio 作品：大家可看；Superuser、Admin 可新增、修改、刪除
+    match /hannah_artworks/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Daily QT 每日靈修：大家可讀（免登入）；只有 Superuser 或後端自動化腳本可寫入
+    match /devotionals/{date} {
+      allow read: if true;
+      allow write: if isSuper();
+    }
+
+    // QT reading preferences: one private document per Firebase user.
+    match /qt_preferences/{uid} {
+      function ownsPreferences() {
+        return signedIn() && request.auth.uid == uid;
+      }
+      function validPreferences() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['showEnglish']) && data.keys().hasOnly(['showEnglish'])
+          && data.showEnglish is bool;
+      }
+      allow get: if ownsPreferences();
+      allow create, update: if ownsPreferences() && validPreferences();
+    }
+
+    // QT marks are private to the UID in the path. Each document holds one mark.
+    match /qt_readers/{uid}/annotations/{annotationId} {
+      function ownsAnnotations() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function validAnnotation() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['entry', 'payload'])
+          && data.keys().hasOnly(['entry', 'payload'])
+          && data.entry is string && data.entry.size() > 0 && data.entry.size() <= 240
+          && data.payload is string && data.payload.size() > 0 && data.payload.size() <= 40000
+          && annotationId.matches('[0-9a-f-]{36}');
+      }
+      allow get, list: if ownsAnnotations();
+      allow create: if ownsAnnotations() && validAnnotation();
+      allow update: if ownsAnnotations() && validAnnotation()
+        && request.resource.data.entry == resource.data.entry;
+    }
+
+    // 小組牧養教材：所有人可讀取；僅後端 Python 腳本 (Admin SDK) 或 Superuser 可寫入與刪除過期教材
+    match /sg_discussions/{date} {
+      allow read: if true;
+      allow write: if isSuper();
+    }
+
+    // 小組教材個人反白與註記：僅登入本人可讀寫與刪除自己的標記
+    match /sg_readers/{uid}/annotations/{annotationId} {
+      function ownsSgAnnotations() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function validSgAnnotation() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['entry', 'payload'])
+          && data.keys().hasOnly(['entry', 'payload'])
+          && data.entry is string && data.entry.size() > 0 && data.entry.size() <= 300
+          && data.payload is string && data.payload.size() > 0 && data.payload.size() <= 40000
+          && annotationId.matches('[0-9a-f-]{36}');
+      }
+      allow get, list: if ownsSgAnnotations();
+      allow create: if ownsSgAnnotations() && validSgAnnotation();
+      allow update: if ownsSgAnnotations() && validSgAnnotation()
+        && request.resource.data.entry == resource.data.entry;
+      allow delete: if ownsSgAnnotations();
+    }
+
+    // Pinky Jump mobile controller: separate anonymous access only for this room.
+    // One-hour rooms, non-listable; controller can send commands, host can publish phase.
+    match /pinky_jump_rooms/{room} {
+      function validCode() { return room.matches('[A-HJ-NP-Z2-9]{6}'); }
+      function fresh() {
+        return resource.data.createdAt is timestamp
+          && resource.data.createdAt > request.time - duration.value(1, 'h');
+      }
+      allow get: if request.auth != null && validCode() && fresh();
+      allow list, delete: if false;
+      allow create: if request.auth != null && validCode()
+        && request.resource.data.keys().hasOnly([
+          'host','controller','action','seq','power','playerName',
+          'phase','runScore','createdAt','updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'host','controller','action','seq','power','playerName',
+          'phase','runScore','createdAt','updatedAt'
+        ])
+        && request.resource.data.host == request.auth.uid
+        && request.resource.data.controller == ''
+        && request.resource.data.action == 'waiting'
+        && request.resource.data.seq == 0
+        && request.resource.data.power == 0
+        && request.resource.data.playerName == ''
+        && request.resource.data.phase == 'ready'
+        && request.resource.data.runScore == 0
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && validCode() && fresh()
+        && (
+          // Host can only report game phase/score. Cannot impersonate controller.
+          (resource.data.host == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'phase','runScore','updatedAt'
+            ])
+            && request.resource.data.phase in [
+              'ready','playing','gameover','record','record_error','submitted'
+            ]
+            && request.resource.data.runScore is int
+            && request.resource.data.runScore >= 0
+            && request.resource.data.runScore <= 9999999
+            && request.resource.data.updatedAt == request.time)
+          ||
+          // First matching phone may claim the room; only that UID can send later.
+          // A room idle for 60s can be claimed by another phone (e.g. the old one was closed).
+          ((resource.data.controller == '' ||
+              resource.data.controller == request.auth.uid ||
+              resource.data.updatedAt < request.time - duration.value(60, 's'))
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'controller','action','seq','power','playerName','updatedAt'
+            ])
+            && (request.resource.data.controller == request.auth.uid
+              // The current phone may release the room when it leaves.
+              || (resource.data.controller == request.auth.uid
+                && request.resource.data.controller == ''
+                && request.resource.data.action == 'leave'))
+            && request.resource.data.seq is int
+            && request.resource.data.seq == resource.data.seq + 1
+            && request.resource.data.action in [
+              'ready','start','jump','submit','skip','leave'
+            ]
+            && request.resource.data.power is number
+            && request.resource.data.power >= 0
+            && request.resource.data.power <= 1
+            && request.resource.data.playerName is string
+            && request.resource.data.playerName.size() <= 12
+            && request.resource.data.updatedAt == request.time)
+        );
+
+      // WebRTC signaling (pinky-rtc.js): the paired phone writes the offer, the game host writes the answer.
+      match /rtc/{side} {
+        function roomDoc() { return get(/databases/$(database)/documents/pinky_jump_rooms/$(room)).data; }
+        allow get: if request.auth != null && validCode()
+          && (roomDoc().host == request.auth.uid || roomDoc().controller == request.auth.uid);
+        allow list, delete: if false;
+        allow create, update: if request.auth != null && validCode()
+          && ((side == 'offer' && roomDoc().controller == request.auth.uid && request.resource.data.by == request.auth.uid)
+            || (side == 'answer' && roomDoc().host == request.auth.uid))
+          && request.resource.data.keys().hasOnly(['sdp','by','nonce','at'])
+          && request.resource.data.sdp is string && request.resource.data.sdp.size() <= 20000
+          && request.resource.data.by is string && request.resource.data.by.size() <= 128
+          && request.resource.data.nonce is string && request.resource.data.nonce.size() <= 32
+          && request.resource.data.at == request.time;
+      }
+    }
+
+
+    // ── Pinky Jump leaderboards: one entry per name (doc id = lowercased name), best score kept.
+    // Word list mirrors games/pinky-jump/name-filter.js.
+    function pinkySquash(key) {
+      return key.replace('[\\s._\\-]', '').replace('0', 'o').replace('1', 'i').replace('3', 'e')
+        .replace('4', 'a').replace('5', 's').replace('@', 'a').replace('\\$', 's');
+    }
+    function pinkyBlocked(key) {
+      let k = pinkySquash(key);
+      return k.matches('.*(fuck|fuk|fck|phuck|shit|bitch|biatch|cunt|pussy|asshole|bastard|slut|whore|nigger|nigga|faggot|retard|porn|penis|vagina|boob|tits|dildo|hitler|nazi|motherf|wtf|stfu|nmsl|wcnm|cnm|tmd|nmd|mlgb|sohai|幹你|幹妳|干你|干妳|幹林|幹拎|操你|操妳|肏|靠北|靠杯|靠腰|靠么|雞掰|机掰|鸡掰|雞巴|鸡巴|机巴|屌|婊|賤|贱|妓|淫|屄|傻逼|傻屄|煞筆|傻b|白癡|白痴|智障|腦殘|脑残|弱智|去死|死全家|王八|混蛋|垃圾|廢物|废物|他媽|他妈|你媽|你妈|媽的|妈的|尼瑪|尼玛|草泥馬|草泥马|幹恁|三小|屁眼|陰莖|阴茎|陰道|阴道|色情|做愛|做爱|性交|強姦|强奸|強暴|强暴|希特勒|納粹|纳粹|畜生|畜牲|人渣|狗娘|賤人|贱人|滾蛋|滚蛋).*') || k in ['sb', '2b', 'kys', 'fu', 'ass', 'fag', 'sex', 'cum', 'dick', 'cock', 'rape', 'dicks', 'cocks'];
+    }
+    function pinkyEntry(key) {
+      let d = request.resource.data;
+      return request.auth != null
+        && d.keys().hasOnly(['name','key','score','motion','owner','updatedAt'])
+        && d.keys().hasAll(['name','key','score','motion','owner','updatedAt'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 12
+        && !d.name.matches('.*[/\\\\].*')
+        && d.key == key && d.name.lower() == key && key != 'pinky'
+        && !pinkyBlocked(key)
+        && d.score is int && d.score >= 1 && d.score <= 9999999
+        && d.motion is bool
+        && d.owner == request.auth.uid
+        && d.updatedAt == request.time;
+    }
+    function pinkyKeepsBest() {
+      return request.resource.data.score > resource.data.score
+        || (request.resource.data.score == resource.data.score
+          && request.resource.data.motion == resource.data.motion);
+    }
+    match /pinky_jump_board/{key} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 100;
+      allow create: if pinkyEntry(key);
+      allow update: if pinkyEntry(key) && pinkyKeepsBest();
+      allow delete: if isSuper();
+    }
+    match /pinky_jump_motion_board/{key} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 10;
+      allow create: if pinkyEntry(key) && request.resource.data.motion == true;
+      allow update: if pinkyEntry(key) && request.resource.data.motion == true && pinkyKeepsBest();
+      allow delete: if isSuper();
+    }
+
+    // ── Old Pinky Jump Top 10 (replaced by the boards above; kept for the super user's merge).
+    match /pinky_jump_scores/{entry} {
+      allow get: if true;
+      allow list: if isSuper() || (request.query.limit != null && request.query.limit <= 10);
+      allow update, delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name','score','owner','createdAt'])
+        && request.resource.data.keys().hasAll(['name','score','owner','createdAt'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 12
+        && request.resource.data.score is int
+        && request.resource.data.score >= 1
+        && request.resource.data.score <= 9999999
+        && request.resource.data.createdAt == request.time;
+    }
+  }
+}
+)
+        && (isSchoolAdmin() || (inSchool() && schoolRole() == 'guardian'
+          && resource.data.guardian == myEmail() && request.resource.data.guardian == myEmail()));
+    }
     match /school_stats/{email} {
       allow get, create, update: if signedIn() && myEmail() == email && canStudy();
       allow get, list: if isSchoolAdmin() || (inSchool() && schoolRole() == 'guardian');
