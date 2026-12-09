@@ -57,9 +57,9 @@
 
 - 已決定採用私有 Cloudflare R2，不使用 Google Drive 作為此功能的後端。
 - Quick Drop 暫存箱規劃總容量硬上限 5 GB（5,000,000,000 bytes），由後端強制執行；R2 Standard 每月免費儲存額度 10 GB-month 為帳號共用，規劃保留另外 5 GB 給未來功能，並非額外獨立免費配額。新增 R2 功能前須盤點整個帳號的實際用量及計費額度，避免超額。
-- 第一版僅限 L1，沿用既有登入與 Popup，不新增 iframe；支援跨裝置上傳、下載、刪除，預定使用 R2 Lifecycle Rules 自動清理滿 7 天的檔案。單檔上限沿用先前建議 2 GB，實作時驗證大型檔案直傳及權限、並行容量控制。
+- Quick Drop 沿用既有登入與 Popup，不新增 iframe；LF／DX 共用。一般 Files／Notes 保存 30 天，由 Worker 控制到期清理，Keep 置頂並跳過到期及批次清除，取消 Keep 後重新起算 30 天。單檔上限 2 GB；縮圖計入 5 GB。R2 不應有獨立刪除已完成物件的 Lifecycle Rule，否則 Keep 無法保證保留。
 - 開發優先重用既有元件，採最小 GitHub Actions／Playwright 回歸測試；正常運作不呼叫 AI API。
-- 狀態：規格已決定，尚未建立 Bucket、實作或部署；5 GB 為規劃保留量，非已驗證的實際剩餘容量。
+- 狀態（2026-12-09）：v8 DX PR #112 已合併 main（33ade5ee），Worker 部署與隔離 API／瀏覽器測試成功；LF 引用已升至 v8（b4b21bc1）。Pages 正式資源與 iOS／Android 實機待驗收。R2 lifecycle 唯讀查核因既有 Token 權限不足（10000）需 Darren 在個人 Cloudflare 主控台確認。詳細規格見 [Quick Drop README](https://github.com/CLC-Darren/clc-dx04/tree/main/shared/widgets/quick-drop)。5 GB 是程式配額，非帳號實際剩餘容量。
 
 ## Learn Hannah｜教育引擎（2026-12-04）
 - [Math 三上・五、角 v12 實作與交接](learn-hannah/math/README.md)：三個自由選擇難度，每關 50 題、三愛心，獨立進度與大星星；91 種動態模板、精熟／自適應、選項與標籤變換、Bug Report。
