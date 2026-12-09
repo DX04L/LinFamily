@@ -20,13 +20,19 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  version='update-b';
  for(const {base,page,key,stamp} of pages){
   await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration(location.href);const changed=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('controller change timeout')),20000);navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(t);resolve()},{once:true});});await reg.update();await changed;});
-  // controllerchange can precede completion of the activate event's asynchronous cleanup.
-  await page.waitForFunction(async base=>{const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration(location.href);return reg?.active?.state==='activated'&&keys.includes('clc-offline-'+base+'-assets-update-b')&&!keys.includes('clc-offline-'+base+'-assets-update-a');},base,{timeout:20000}).catch(async e=>{console.error('upgrade cache diagnostic',base,await page.evaluate(async()=>({keys:await caches.keys(),state:(await navigator.serviceWorker.getRegistration(location.href))?.active?.state})));throw e});
-  const result=await page.evaluate(async({base,key})=>{const keys=await caches.keys(),cache=await caches.open(key),response=await cache.match(location.href);return{keys,stamp:Number(response?.headers.get('x-clc-cached-at')),asset:await(await(await caches.open('clc-offline-'+base+'-assets-update-b')).match(new URL('../asset.js',location.href).href))?.text(),text:localStorage.getItem('update-fixture-text')}},{base,key});
+  // Observe cache keys, active registration, timestamp and new program content together.
+  const handle=await page.waitForFunction(async({base,key})=>{
+    const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration(location.href);
+    const newKey='clc-offline-'+base+'-assets-update-b',oldKey='clc-offline-'+base+'-assets-update-a';
+    if(reg?.active?.state!=='activated'||!keys.includes(newKey)||keys.includes(oldKey))return false;
+    const response=await(await caches.open(key)).match(location.href),asset=await(await caches.open(newKey)).match(new URL('../asset.js',location.href).href);
+    return{keys,stamp:Number(response?.headers.get('x-clc-cached-at')),asset:await asset?.text(),text:localStorage.getItem('update-fixture-text')};
+  },{base,key},{timeout:20000});
+  const result=await handle.jsonValue();await handle.dispose();console.log('upgrade diagnostic',base,JSON.stringify(result.keys));
   assert.equal(result.stamp,stamp);assert.equal(result.text,'downloaded content');assert.match(result.asset,/update-b/);assert(!result.keys.includes('clc-offline-'+base+'-assets-update-a'));assert(result.keys.includes('clc-offline-/dx/ya/-5-integration'));assert(result.keys.includes('clc-offline-/-5-integration'));
  }
  cut=true;await ctx.setOffline(true);
- for(const {base,page} of pages){const res=await page.reload({waitUntil:'domcontentloaded'});assert.equal(res.status(),200);assert(res.fromServiceWorker());await page.getByText('Saved reading page',{exact:true}).waitFor();await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();console.log('PASS actual worker upgrade retains downloaded page and timestamp, updated code assets, scope '+base)}
+ for(const {base,page} of pages){const res=await page.reload({waitUntil:'domcontentloaded'});assert.equal(res.status(),200);assert(res.fromServiceWorker());await page.getByText('Saved reading page',{exact:true}).waitFor();await page.addScriptTag({url:origin+base+'asset.js'});assert.equal(await page.evaluate(()=>window.assetVersion),'update-b');await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();console.log('PASS actual worker upgrade retains downloaded page and timestamp, updated code assets, scope '+base)}
  await ctx.close();
  }finally{if(browser)await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

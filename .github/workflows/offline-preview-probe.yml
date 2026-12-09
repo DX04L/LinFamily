@@ -65,6 +65,8 @@ jobs:
       - name: Browser service worker upgrade preserves public downloads
         run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/release-upgrade.browser.cjs
       - name: Verify QT existing page save action and public content projection
+        if: ${{ !cancelled() }}
         run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/qt-save.browser.cjs
       - name: Test actual HTTPS preview, nested workers and native sites without credentials
+        if: ${{ !cancelled() }}
         run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/preview-browser.cjs
