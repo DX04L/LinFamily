@@ -167,22 +167,26 @@
     .lf-open input:checked::after { left:18px; }
     .lf-open span { min-width:2.2em; }
     .lf-row-menu { position:fixed; }
-    dialog.lf-dialog.lf-pin { width:min(320px, 92vw); text-align:center; }
-    .lf-pin form.lf-pin-form { padding:18px 20px 20px; gap:10px; }
-    .lf-pin h3 { margin:0; } .lf-pin p { margin:0; }
-    .lf-pin-head { position:relative; padding:0 32px; }
-    .lf-pin-close { position:absolute; top:-5px; right:-6px; width:34px; height:34px; border:0; border-radius:50%; background:var(--btn); color:var(--text); font-size:22px; cursor:pointer; }
-    .lf-pin-dots { display:flex; justify-content:center; align-items:center; gap:6px; min-height:35px; }
-    .lf-pin-dots i { width:11px; height:11px; flex:0 0 11px; border:1.5px solid var(--muted, var(--text)); border-radius:50%; box-sizing:border-box; }
+    dialog.lf-dialog.lf-pin { width:min(306px, 92vw); text-align:center; border:1px solid var(--border); border-radius:30px; }
+    .lf-pin form.lf-pin-form { padding:23px 20px 24px; gap:8px; }
+    .lf-pin h3 { margin:0; font-size:19px; font-weight:600; letter-spacing:.02em; } .lf-pin p { margin:0; }
+    .lf-pin-head { position:relative; display:flex; flex-direction:column; align-items:center; gap:9px; padding:0 32px; }
+    .lf-pin-lock { width:27px; height:27px; color:var(--muted); }
+    .lf-pin-close { position:absolute; top:-8px; right:-5px; width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:50%; background:transparent; color:var(--muted); cursor:pointer; }
+    .lf-pin-close svg { width:17px; height:17px; }
+    .lf-pin-hint { font-size:13px; color:var(--muted); }
+    .lf-pin-dots { display:flex; justify-content:center; align-items:center; gap:8px; min-height:28px; margin-top:6px; }
+    .lf-pin-dots i { width:9px; height:9px; flex:0 0 9px; border:1.3px solid var(--muted); border-radius:50%; box-sizing:border-box; }
     .lf-pin-dots i.filled { background:var(--text); border-color:var(--text); }
-    .lf-pin-status { min-height:18px; color:#E0525E; font-size:13px; }
-    .lf-pin-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
-    .lf-pin-grid button { min-height:54px; height:clamp(48px, 8dvh, 68px); border:1px solid var(--border); border-radius:18px; background:var(--btn); color:var(--text); font:500 27px/1 system-ui,sans-serif; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
-    .lf-pin-grid button:active { background:var(--btn-h); transform:scale(.97); }
-    .lf-pin-grid button:focus-visible, .lf-pin-close:focus-visible { outline:2px solid var(--pine); outline-offset:2px; }
-    .lf-pin-grid button.lf-pin-action { font-size:15px; font-weight:600; }
-    .lf-pin-grid button.lf-primary { background:var(--pine); color:#fff; border-color:transparent; }
-    @media (max-height:520px) { .lf-pin form.lf-pin-form { padding:12px 16px; gap:5px; } .lf-pin-grid { gap:5px; } .lf-pin-grid button { min-height:44px; height:44px; } }
+    .lf-pin-status { min-height:18px; color:#E0525E; font-size:12px; }
+    .lf-pin-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); justify-items:center; gap:10px 13px; width:min(100%,236px); margin:auto; }
+    .lf-pin-grid button { width:100%; max-width:68px; aspect-ratio:1; min-width:44px; min-height:44px; display:grid; place-items:center; padding:0; border:1px solid var(--border); border-radius:50%; background:var(--btn); color:var(--text); font:400 28px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; font-variant-numeric:tabular-nums; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:background .15s,transform .12s; }
+    .lf-pin-grid button:active, .lf-pin-close:active { background:var(--btn-h); transform:scale(.94); }
+    .lf-pin-grid button:focus-visible, .lf-pin-close:focus-visible { outline:2px solid var(--muted); outline-offset:2px; }
+    .lf-pin-grid button.lf-pin-action { background:transparent; border-color:transparent; color:var(--muted); }
+    .lf-pin-grid button.lf-pin-action svg { width:24px; height:24px; }
+    @media (max-height:560px) { .lf-pin form.lf-pin-form { padding:12px 16px; gap:4px; } .lf-pin-head { gap:4px; } .lf-pin-lock { width:20px; height:20px; } .lf-pin-dots { min-height:22px; margin-top:0; } .lf-pin-grid { gap:6px 12px; width:min(100%,190px); } .lf-pin-grid button { max-width:50px; font-size:23px; } }
+    @media (prefers-reduced-motion:reduce) { .lf-pin-grid button { transition:none; } }
     .lf-all-row button:disabled { background:var(--btn-h); color:inherit; opacity:.7; cursor:default; }
 
     /* App 格子：手機 4 欄、平板 6 欄、電腦 8 欄 */
@@ -1456,9 +1460,9 @@
       }
       const d = document.createElement('dialog'); d.className = 'lf-dialog lf-pin';
       d.setAttribute('aria-labelledby', 'lfPinTitle'); d.tabIndex = -1;
-      d.innerHTML = '<form class="lf-pin-form" method="dialog"><div class="lf-pin-head"><h3 id="lfPinTitle">🔒 App 櫃</h3><button class="lf-pin-close" type="button" aria-label="取消" data-pin-cancel>×</button></div><p>請輸入管理密碼</p><div class="lf-pin-dots" role="status" aria-label="尚未輸入密碼"></div><p class="lf-pin-status" role="alert"></p><div class="lf-pin-grid">' +
+      d.innerHTML = '<form class="lf-pin-form" method="dialog"><div class="lf-pin-head"><svg class="lf-pin-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><h3 id="lfPinTitle">App 櫃</h3><button class="lf-pin-close" type="button" aria-label="取消" data-pin-cancel><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="lf-pin-hint">請輸入密碼</p><div class="lf-pin-dots" role="status" aria-label="尚未輸入密碼"></div><p class="lf-pin-status" role="alert"></p><div class="lf-pin-grid">' +
         Array.from({length:9}, (_,i) => '<button type="button" data-digit="' + (i+1) + '">' + (i+1) + '</button>').join('') +
-        '<button type="button" class="lf-pin-action" data-pin-delete aria-label="刪除上一碼">⌫ 刪除</button><button type="button" data-digit="0">0</button><button type="submit" class="lf-pin-action lf-primary">送出</button></div></form>';
+        '<button type="button" class="lf-pin-action" data-pin-delete aria-label="刪除上一碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-7-7z"/><path d="m12 9 6 6m0-6-6 6"/></svg></button><button type="button" data-digit="0">0</button><button type="submit" class="lf-pin-action" aria-label="送出"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div></form>';
       document.body.append(d);
       const dots = d.querySelector('.lf-pin-dots'), err = d.querySelector('.lf-pin-status');
       const limit = Math.min(12, cfg.pin.length);
