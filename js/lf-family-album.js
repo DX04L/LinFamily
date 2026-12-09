@@ -148,6 +148,7 @@
           summary.textContent=(album?album.title+'｜':'')+visible.length+' 張照片；已選 '+selected.size+' 張（每批最多 30 張）'+(!album&&!historyEnd()?'｜還有更早歷史':'');
           for(const b of [download,createAlbum,addToAlbum,remove])b.disabled=busy||!selected.size;
           older.disabled=busy||historyEnd();
+          grid.querySelectorAll('input[type=checkbox]').forEach(c=>c.disabled=busy);
         };
         tools.append(download);if(!album){tools.append(createAlbum,addToAlbum,older)}else{
           tools.append(button('返回相簿',()=>{if(!busy)showAlbums()}));
