@@ -2,14 +2,14 @@
 <html lang="zh-TW" class="dark lf-pending">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/dashboard-widgets.v1.css?v=1">
+  <link rel="stylesheet" href="./shared/desktop/dashboard-widgets.v1.css?v=1">
   <link rel="stylesheet" href="css/lf-todos.css?v=14">
-  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/dashboard-todos.v1.css?v=1">
+  <link rel="stylesheet" href="./shared/desktop/dashboard-todos.v1.css?v=1">
   <link rel="stylesheet" href="css/lf-chat.css?v=35">
-  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desktop.v1.css?v=20">
-  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desktop-tokens.v1.css?v=1">
-  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.css?v=2">
-  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/toolbar/toolbar.v1.css?v=1">
+  <link rel="stylesheet" href="./shared/desktop/desktop.v1.css?v=20">
+  <link rel="stylesheet" href="./shared/desktop/desktop-tokens.v1.css?v=1">
+  <link rel="stylesheet" href="./shared/desktop/desk-cards.v1.css?v=2">
+  <link rel="stylesheet" href="./shared/toolbar/toolbar.v1.css?v=1">
   <script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script>
   <script>
     (function lfAppHeight() { // iPhone 主畫面 App 才用：高度＝整個螢幕（直式取長邊、橫式取短邊）
@@ -462,10 +462,10 @@
     </div>
   </dialog>
 
-  <script src="https://clc-dx04.pages.dev/shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
-  <script src="https://clc-dx04.pages.dev/shared/desktop/desktop.v1.js?v=38"></script>
+  <script src="./shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
+  <script src="./shared/desktop/desktop.v1.js?v=38"></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/app-entries.v1.js?v=10"></script>
-  <script src="https://clc-dx04.pages.dev/shared/desktop/app-cabinet.v1.js?v=1"></script>
+  <script src="./shared/desktop/app-cabinet.v1.js?v=3"></script>
   <script src="https://clc-dx04.pages.dev/shared/platform/platform-ui.v1.js?v=1" data-platform-site="lf"></script>
   <script>
     // 開發準則：確認／操作用的彈出視窗一次只能有一個。開新的對話框時，自動關掉其他對話框和留言板的彈窗。
@@ -481,14 +481,14 @@
       };
     })();
   </script>
-  <script src="https://clc-dx04.pages.dev/shared/toolbar/toolbar.v1.js?v=1"></script>
+  <script src="./shared/toolbar/toolbar.v1.js?v=1"></script>
   <script src="https://clc-dx04.pages.dev/shared/upload/clc-icon-upload.v1.js?v=1"></script>
-  <script src="https://clc-dx04.pages.dev/shared/dialog/dialog-keyboard.v1.js?v=2"></script><!-- 對話框避開鍵盤（平板） -->
+  <script src="./shared/dialog/dialog-keyboard.v1.js?v=2"></script><!-- 對話框避開鍵盤（平板） -->
   <script src="js/lf-menu.js?v=11"></script>
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
-  <script src="https://clc-dx04.pages.dev/shared/desktop/dashboard-todos.v1.js?v=1"></script>
-  <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=4"></script>
+  <script src="./shared/desktop/dashboard-todos.v1.js?v=1"></script>
+  <script src="./shared/desktop/desk-cards.v1.js?v=4"></script>
   <script src="https://clc-dx04.pages.dev/shared/widgets/quick-drop/quick-drop.v1.js?v=7"></script>
   <script src="js/lf-chat.js?v=54"></script>
   <script src="shared/push/push.v1.js?v=7"></script>
@@ -961,6 +961,7 @@
         const u = destination, sub = host.match(/^clc-(ya|sr)-portal\.pages\.dev$/);
         const own = sub ? new URL('https://clc-dx04.pages.dev/' + sub[1] + u.pathname + u.search + u.hash) : u; // YA、SR 走 DX04 底下的 /ya、/sr
         own.searchParams.set('lfhome', location.href.split('#')[0]);
+        if (window.CLCPath && window.CLCPath.mount) { const m = new URL(window.CLCPath.local(own.href)); return m.pathname + m.search + m.hash; } // LF 網域：DX、YA、SR 開在同網域 /dx/（2026-12-06 平台搬遷）
         return own.origin === location.origin ? own.pathname + own.search + own.hash : own.href; // 同網域（LinFamily 在 DX04 的 /lf/ 底下）不會出現瀏覽器那一列
       }
       if (!isExternal(url)) return url;

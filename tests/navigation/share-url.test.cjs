@@ -14,8 +14,8 @@ const cases = [
   ['native QT', LF + '/QT/', LF + '/QT/'],
   ['proxy QT', DX + '/lf/QT/', LF + '/QT/'],
   ['proxy QT no trailing slash', DX + '/lf/QT', LF + '/QT'],
-  ['LF home direct exception', LF + '/', DX + '/lf/'],
-  ['LF home alias', DX + '/lf/index.html', DX + '/lf/'],
+  ['LF home shares LF origin', LF + '/', LF + '/'],
+  ['LF home alias', DX + '/lf/index.html', LF + '/'],
   ['Hannah', DX + '/lf/HannahProjects/?mode=a#part', LF + '/HannahProjects/?mode=a#part'],
   ['YA', DX + '/ya/venue?day=1#t', YA + '/venue?day=1#t'],
   ['SR', DX + '/sr/sr-serve/?year=2026&lfhome=x#t', SR + '/sr-serve/?year=2026#t'],
@@ -56,4 +56,19 @@ test('LF menu uses explicit app URL, resolver and safe offline fallback', () => 
   assert.equal(get(DX+'/lf/QT/', undefined, false), LF+'/QT/');
   assert.equal(get(shell(DX+'/lf/QT/'), undefined, false), null);
   assert.match(source, /const url = shareUrl\(\);\s*if \(!url\)/);
+});
+
+test('LF-origin /dx/ mount resolves to native DX/YA/SR URLs', () => {
+  const m = [
+    [LF + '/dx/', DX + '/'],
+    [LF + '/dx', DX + '/'],
+    [LF + '/dx/?lfhome=x', DX + '/'],
+    [LF + '/dx/ya/venue?day=1#t', YA + '/venue?day=1#t'],
+    [LF + '/dx/sr/sr-serve/?lfhome=x', SR + '/sr-serve/'],
+    [LF + '/dx/sites/?site=ya&lfhome=x', YA + '/'],
+    [LF + '/dx/admin-users', DX + '/admin-users'],
+    [LF + '/dxfoo/', LF + '/dxfoo/'],
+    [LF + '/QT/', LF + '/QT/']
+  ];
+  for (const [input, want] of m) assert.equal(resolve(input, LF + '/'), want, input);
 });
