@@ -23,6 +23,10 @@
       "name": "offline-desktop-policy.v1.js",
       "localPath": "js/offline-desktop-policy.js",
       "sha": "07424de10f2d5f2424d73c84f0e2a3d8b5e3ceaf"
+    },
+    {
+      "name": "text-snapshots.v1.js",
+      "sha": "b5d8e7884830905421ef0d9faed9f20a1829b17c"
     }
   ]
 }

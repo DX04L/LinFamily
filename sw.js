@@ -5,7 +5,7 @@ installOfflineNavigation({
   title: 'LinFamily',
   version: '5-integration',
   exclude: ['dx', 'games', 'sg-discussion'],
-  publicReading: [{path:'offline/',kind:'page',label:'離線閱讀說明'}, {path:'family/temp/',kind:'page',label:'聖誕朗讀（文字）'}],
+  publicReading: [{path:'offline/',kind:'page',label:'離線閱讀說明'}, {path:'family/temp/',kind:'page',label:'聖誕朗讀（文字）'}, {path:'QT/offline/',kind:'page',label:'每日靈修（公開離線）'}],
   family: true,
   assets: [
     'js/vendor/firebase-app-compat.10.8.0.js',
