@@ -3,6 +3,7 @@ function finalBank(unit,level){
  const choice=(q,a,no,ex,s)=>({type:'choice',q,opts:[String(a),...new Set(no.map(String).filter(x=>x!==String(a)))],a:0,ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3b-u'+unit+'-'+s});
  const number=(q,ans,ex,s)=>({type:'number',q,ans,fieldLabels:['答案'],ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3b-u'+unit+'-'+s});
  if(unit===5){
+ add('discrete-tenths-difference','calc',()=>{let a=R(1,4),b=R(a+1,10-a),c=10-a-b;return number('一盒有10顆糖果，其中草莓口味 '+a+' 顆、葡萄口味 '+b+' 顆，其餘 '+c+' 顆是橘子口味。葡萄口味比草莓口味多幾盒？（用小數表示）',(b-a)/10,'一顆是0.1盒，先求相差的顆數再換成小數。','calc')});
  add('plus','calc',()=>{let a=R(11,150),b=R(1,90);return number(N(a)+' ＋ '+N(b)+' ＝？',(a+b)/10,'小數點對齊，逐位相加。','calc')});
  add('minus','calc',()=>{let a=R(20,250),b=R(1,a-1);return number(N(a)+' － '+N(b)+' ＝？',(a-b)/10,'小數點對齊，必要時借位。','calc')});
  add('length','convert',()=>{let a=R(1,90),b=R(1,9);return number(a+' 公分 '+b+' 毫米＝幾公分？',a+b/10,'1毫米＝0.1公分。','convert')});
@@ -19,7 +20,7 @@ function finalBank(unit,level){
  add('diameter','parts',()=>{let r=R(1,15);return number('圓的直徑 '+2*r+' 公分，半徑是幾公分？',r,'半徑＝直徑÷2。','parts')});
  add('center','parts',()=>choice('圓心到圓周的線段叫什麼？','半徑',['直徑','圓周','圓心'],'一端在圓心、另一端在圓周。','parts'));
  add('compass','compass',()=>{let r=R(2,12);return number('要畫半徑 '+r+' 公分的圓，圓規兩腳應張開幾公分？',r,'兩腳間距就是半徑。','compass')});
- add('compare','compare',()=>{let r=R(2,8),d=2*r+R(1,6);return choice('甲圓半徑 '+r+' 公分，乙圓直徑 '+d+' 公分，哪個圓較大？','乙',['甲','一樣大'],'甲直徑是 '+2*r+' 公分，再與乙比較。','compare')});
+ add('compare','compare',()=>{let r=R(2,8),d=2*r+R(-2,3);return choice('甲圓半徑 '+r+' 公分，乙圓直徑 '+d+' 公分，比較兩圓大小。',2*r>d?'甲':2*r<d?'乙':'一樣大',['甲','乙','一樣大'],'甲直徑是 '+2*r+' 公分，再與乙比較。','compare')});
  add('property','parts',()=>choice('同一個圓的所有半徑長度如何？','相同',['都不同','只有水平線相同'],'同一圓的半徑等長。','parts'));
  }
  if(unit===7){
@@ -40,6 +41,7 @@ function finalBank(unit,level){
  add('midnight','clock',()=>choice('一天共有多少小時？','24',['12','60','100'],'一天24小時。','clock'));
  }
  if(unit===9){
+ add('price-list-change','apply',()=>{let a=R(15,40),b=R(15,40),c=R(10,30),money=a+b+c+R(1,50);return number('價目表：豆漿 '+a+' 元、飯糰 '+b+' 元、饅頭 '+c+' 元。各買一份，付 '+money+' 元，應找回多少元？',money-a-b-c,'先加總價目表中三項，再從付款扣掉。','apply')});
  add('cross-table-missing','table',()=>{let a=R(8,18),b=R(1,5),c=R(1,5),d=R(1,5),sum=a+b+c+d;return number('全班 '+sum+' 人。國語、數學都及格 '+a+' 人；只有國語及格 '+b+' 人；只有數學及格 '+c+' 人。兩科都不及格有幾人？',d,'四類互不重複，以總人數扣除其他三類。','table')});
  const row=()=>Array.from({length:4},()=>R(3,30)), names=['蘋果','香蕉','橘子','芭樂'],fmt=a=>names.map((n,i)=>n+'：'+a[i]+' 個').join('；');
  add('read','read',()=>{let a=row(),i=R(0,3);return number('水果數量表：'+fmt(a)+'。'+names[i]+' 有幾個？',a[i],'找出該水果對應數量。','read')});

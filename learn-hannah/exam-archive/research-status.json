@@ -3,10 +3,10 @@
   "updated": "2026-12-09",
   "fileCount": 270,
   "counts": {
-    "pending": 72,
-    "answer-review-pending": 77,
-    "partial-analysis": 52,
-    "answer-partial-review": 45,
+    "pending": 68,
+    "answer-review-pending": 73,
+    "partial-analysis": 56,
+    "answer-partial-review": 49,
     "duplicate-binary-confirmed": 5,
     "prior-analysis-reuse": 8,
     "prior-evidence-candidate": 8,
@@ -14,9 +14,9 @@
   },
   "newTextAnalyses": 10,
   "newObservations": 51,
-  "note": "已完成95份不同內容文字試卷的特定模式檢索；新增28道數學三方核對、41道國語配對標答（1處疑義排除），另有一份掃描原卷及答案全頁影像檢查，映射9道題（1道舊版課文排除）。新增15道國語延伸練習及5組數學動態題型。非逐題全面驗收。 本輪112學年度4組題卷與答案追加影像核對，19筆課別考法，4道國語原創延伸題；一組同檔內含解答附頁，未重複計數。 追加4組數學動態題型與4000次獨立驗算測試（待CI完成）。 本批另核對112學年4組考卷及答案、18筆課別考法，新增4道國語及5組數學衍生題。前批CI通過，本批待驗收。 追加111學年4組原卷與答案之22筆課別考法，4道國語原創變體；同檔解答只計一來源，舊課序重量僅作跨學期能力參考。合計本輪8組、40筆，仍屬部分研究。 本批111學年4組題卷、答案部分研究19筆；新增3道國語及3組數學。舊學期時間及重量僅跨課能力參考，未計同學期頻率。",
+  "note": "已完成95份不同內容文字試卷的特定模式檢索；新增28道數學三方核對、41道國語配對標答（1處疑義排除），另有一份掃描原卷及答案全頁影像檢查，映射9道題（1道舊版課文排除）。新增15道國語延伸練習及5組數學動態題型。非逐題全面驗收。 本輪112學年度4組題卷與答案追加影像核對，19筆課別考法，4道國語原創延伸題；一組同檔內含解答附頁，未重複計數。 追加4組數學動態題型與4000次獨立驗算測試（待CI完成）。 本批另核對112學年4組考卷及答案、18筆課別考法，新增4道國語及5組數學衍生題。前批CI通過，本批待驗收。 追加111學年4組原卷與答案之22筆課別考法，4道國語原創變體；同檔解答只計一來源，舊課序重量僅作跨學期能力參考。合計本輪8組、40筆，仍屬部分研究。 本批111學年4組題卷、答案部分研究19筆；新增3道國語及3組數學。舊學期時間及重量僅跨課能力參考，未計同學期頻率。 本輪另讀111與109學年4組試卷及答卷、10筆考法；3份109國語舊課文排除現行課別頻率，僅通用能力參考。數學新增2組模板，修正圓比較題答案偏差。",
   "answerPairCandidates": 101,
-  "partialAnswerReviews": 45,
+  "partialAnswerReviews": 49,
   "binaryAudit": {
     "fileCount": 270,
     "uniqueBinaryCount": 256,
@@ -61,11 +61,11 @@
     "provisionalPriority": "Recent-year weighting: four-year half-life, bounded priority, not a frequency estimate."
   },
   "latestBatch": {
-    "pairedPapers": 4,
-    "pairedAnswers": 4,
-    "observations": 19,
+    "pairedPapers": 8,
+    "pairedAnswers": 8,
+    "observations": 29,
     "chineseDerivedAdded": 3,
-    "mathBuildersAdded": 3,
-    "crossRoleResolved": 2
+    "mathBuildersAdded": 5,
+    "oldCurriculumPapers": 3
   }
 }
