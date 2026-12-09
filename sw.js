@@ -1,9 +1,10 @@
+// Public cache namespace remains 5-integration; program assets follow release version.
 importScripts('./shared/offline/public-reading.v1.js', './shared/offline/offline-navigation.v2.js');
 importScripts('./shared/push/push-sw.v1.js?v=2'); // 推播通知＋圖示紅點（各站共用）
 
 installOfflineNavigation({
   title: 'LinFamily',
-  version: '5-integration',
+  version: '6-update',
   exclude: ['dx', 'games', 'sg-discussion'],
   publicReading: [{path:'offline/',kind:'page',label:'離線閱讀說明'}, {path:'family/temp/',kind:'page',label:'聖誕朗讀（文字）'}, {path:'QT/offline/',kind:'page',label:'每日靈修（公開離線）'}],
   family: true,
