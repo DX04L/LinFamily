@@ -385,3 +385,8 @@ html.dark .lfc-top { background:rgba(0,0,0,.22); border-bottom-color:rgba(255,25
 .lf-album-cell label { position:absolute; top:3px; right:3px; background:var(--surface); border-radius:50%; padding:5px; min-width:28px; min-height:28px; display:grid; place-items:center; }
 .lf-album-cell input { width:18px;height:18px; }
 .lf-album-tools { margin:8px 0; }
+
+.lfc-att-media { display:grid; gap:6px; margin-top:8px; min-width:0; }
+.lfc-att-media audio,.lfc-att-media video { max-width:100%; width:100%; }
+.lfc-att-media p { font-size:12px; margin:0; }
+#lfFamilyFeature [data-progress] { width:100%; accent-color:var(--pine); }
