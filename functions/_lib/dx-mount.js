@@ -67,10 +67,10 @@ export function forwardHeaders(input, ownOrigin) {
 }
 
 // LF 網域自己的 HTML 頁（不在 /dx/ 底下）插入的入口程式：與 DX Worker 給 /lf/ 頁面插的同一組
-export const LF_HEAD_PREPEND = '<script src="/dx/shared/auth/vault.v1.js?v=20261206-mount1"></script>';
+export const LF_HEAD_PREPEND = '<script src="/dx/shared/auth/vault.v1.js?v=20261209-entryfix1"></script>';
 export const LF_HEAD_APPEND = '<script src="/dx/verse-wait.js?v=9"></script><script src="/dx/clc-site-enter.js?v=20261206-mount1"></script>' +
-  '<script src="/dx/clc-sso.js?v=20261206-mount1" data-clc-site="lf" defer></script>' +
-  '<script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script><script src="/dx/lf-back.js?v=20261206-mount1" defer></script>';
+  '<script src="/dx/clc-sso.js?v=20261209-entryfix1" data-clc-site="lf" defer></script>' +
+  '<script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script><script src="/dx/lf-back.js?v=20261209-entryfix1" defer></script>';
 
 export function shouldInjectLF(pathname, method, status, contentType) {
   if (method !== 'GET' || status !== 200 || !/text\/html/i.test(contentType || '')) return false;
