@@ -8,6 +8,13 @@ import { LF_HEAD_PREPEND, LF_HEAD_APPEND, shouldInjectLF } from './_lib/dx-mount
 export async function onRequest({ request, next }) {
   const res = await next();
   const url = new URL(request.url);
+  // Exact public read-only routes: no personal data or API responses.
+  if (request.method === 'GET' && !url.search && ['/offline/','/family/temp/'].includes(url.pathname) && res.status === 200 && /^text\/html\b/i.test(res.headers.get('content-type') || '') && !res.headers.has('set-cookie')) {
+    const out = new Response(res.body, res); out.headers.set('X-CLC-Offline-Public','1'); out.headers.set('Cache-Control','public, max-age=0, must-revalidate');
+    // Guide has no auth, no need to inject entrance scripts. Existing reader is unchanged online.
+    if (url.pathname === '/offline/') return out;
+    return typeof HTMLRewriter === 'undefined' ? out : new HTMLRewriter().on('head',{element(el){el.prepend(LF_HEAD_PREPEND,{html:true});el.append(LF_HEAD_APPEND,{html:true});}}).transform(out);
+  }
   if (typeof HTMLRewriter === 'undefined' || !shouldInjectLF(url.pathname, request.method, res.status, res.headers.get('content-type'))) return res;
   return new HTMLRewriter().on('head', {
     element(el) { el.prepend(LF_HEAD_PREPEND, { html: true }); el.append(LF_HEAD_APPEND, { html: true }); }
