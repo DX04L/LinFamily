@@ -119,3 +119,5 @@ test('named albums share references with family but only owner can edit',async()
   await assertFails(deleteDoc(path(b)));
   await assertSucceeds(deleteDoc(path(a)));
 });
+
+test('attachment metadata is message-scoped and immutable except recall',async()=>{const id='Z'.repeat(20),r=doc(a,'lf_chat_messages',id),base={uid:'a',ts:serverTimestamp(),text:'test',attachment:{id,name:'test.pdf',mime:'application/pdf',size:3}};await assertFails(setDoc(doc(a,'lf_chat_messages','Y'.repeat(20)),base));await assertFails(setDoc(r,{...base,attachment:{...base.attachment,size:20971521}}));await assertSucceeds(setDoc(r,base));await assertFails(updateDoc(r,{'attachment.name':'changed'}));await assertSucceeds(getDoc(doc(b,'lf_chat_messages',id)));await assertFails(getDoc(doc(outsider,'lf_chat_messages',id)));await assertFails(updateDoc(r,{attachment:null}));});
