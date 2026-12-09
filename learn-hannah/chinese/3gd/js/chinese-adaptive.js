@@ -16,9 +16,7 @@
       if(!['choice','order','match','circle','fix','zhuyin','typed'].includes(q.t))return;
       let a={...q,id:`${skill}-${lv}-${i}`,skill,level:+lv};
       if(L.term==='b'||L.researchPilot){const item=L.practiceBank?.items?.find(x=>x.id===a.id);if(item){a.practiceSource=true;const es=(item.pairedEvidence||[]).filter(x=>x.sourceId&&Number.isFinite(x.year)&&x.locator&&x.check==='paired-marked-key; original variant semantically reviewed');if(es.length&&item.parentPatternId){const seen=new Map();for(const x of es)seen.set(x.sourceId,Math.max(seen.get(x.sourceId)||0,x.year));a.pairedSource=true;a.parentPatternId=item.parentPatternId;a.familyId=item.parentPatternId;a.patternPriority=Math.min(2,[...seen.values()].reduce((n,y)=>n+.5*Math.pow(.5,Math.max(0,114-y)/4),0));a.pairedSources=es;}}}
-      if(a.t==='fix'&&a.write){
-        let c=L.chars.find(c=>c.c===a.write);a.opts=uniq([a.write,...a.a,...(c?.look||[])]).slice(0,4);a.fa=0;delete a.write;a.q=a.q.replace('寫出','選出');
-      }
+      if(a.t==='fix'&&a.write){a.q=a.q.replace('寫出','先在紙上寫出');}
       out.push(a);
     });
     for(const c of L.chars){
@@ -34,10 +32,10 @@
       const w=L.ci[i], other=L.ci.filter(x=>x.w!==w.w).map(x=>x.w);
       out.push(choice('ci-mean-'+i,'ci',1,`哪一個詞符合這個意思？${w.mean}`,w.w,((L.term==='b'||L.researchPilot)?other.slice(0,3):other.slice(i%8,i%8+3)),{ex:`${w.w}：${w.mean}`}));
       out.push(choice('ci-fill-'+i,'ci',2,`${w.contextOriginal?'依句意選出適合的語詞：':'依課文選出缺少的圈詞：'}${w.sent.replace('[]','＿＿')}`,w.w,((L.term==='b'||L.researchPilot)?other.slice(0,3):other.slice(i%8,i%8+3)),{ex:w.sent.replace('[]',w.w)}));
-      out.push({id:'ci-dict-'+i,skill:'ci',level:3,t:'typed',q:'聽一聽，輸入這個圈詞（請先確認輸入的字）。',audio:w.w,a:w.w,hint:w.mean,ex:w.sent.replace('[]',w.w)});
+      out.push({id:'ci-dict-'+i,skill:'ci',level:3,t:'typed',q:'聽一聽，先把這個圈詞寫在紙上。',audio:w.w,a:w.w,hint:w.mean,ex:w.sent.replace('[]',w.w)});
       if(w.wrong&&w.wrong.i>=0&&w.wrong.i<w.w.length){
         const bad=w.w.slice(0,w.wrong.i)+w.wrong.c+w.w.slice(w.wrong.i+1);
-        out.push({id:'ci-fix-'+i,skill:'ci',level:3,t:'typed',q:`改正這個圈詞的錯字：${bad}。請輸入完整詞語。`,a:w.w,hint:w.mean,ex:w.sent.replace('[]',w.w)});
+        out.push(recallFix(w,i));
       }
     }
     if(L.id==='l08'){
@@ -78,7 +76,13 @@
         }
       }
     }
-    return out.filter(q=>q.t!=='choice'||(q.opts.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length));
+    return out.map(q=>{
+      if(q.t==='fix'&&q.write){const opts=paperOptions(L,{a:q.write});return opts.length>=2?{...q,opts,fa:0,write:undefined,big:true,plain:true}:q;}
+      if(q.t==='fix')return {...q,plain:true,big:true};
+      if(q.t==='choice'&&(q.skill==='chars'||q.skill==='doctor'||q.opts.every(x=>normalize(x).length===1)))return {...q,big:true,optsPlain:true};
+      if(q.t==='typed'&&!q.numeric)return {...q,paperOpts:paperOptions(L,q)};
+      return q;
+    }).filter(q=>(q.t!=='choice'||(q.opts.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length))&&(q.t!=='typed'||q.numeric||q.paperOpts.length>=2)&&(q.t!=='fix'||!q.write));
   }
   function eligible(all,lv){return all.filter(q=>lv===1?q.level===1:lv===2?q.level<=2:q.level>=2||!all.some(x=>x.skill===q.skill&&x.level>=2));}
   function choose(all,s,stats,lv,r=Math.random){
@@ -109,9 +113,9 @@
   function next(all,state,lv,r=Math.random){
     const s=state.stages[lv];
     if(s.pending||s.earned)return null;
-    if(s.current){const q=all.find(q=>q.id===s.current.id);if(q)return {...q,_presentation:s.current.order};}
+    if(s.current){const q=all.find(q=>q.id===s.current.id);if(q){const count=q.opts?.length||q.paperOpts?.length||q.items?.length||q.right?.length||0;const old=s.current.order;if(count>1&&(!Array.isArray(old)||old.length!==count||new Set(old).size!==count||old.some(x=>!Number.isInteger(x)||x<0||x>=count)))s.current.order=mix(Array.from({length:count},(_,i)=>i),r);return {...q,_presentation:s.current.order};}}
     const q=choose(all,s,state.stats,lv,r);if(!q)return null;
-    const size=q.t==='choice'||q.t==='fix'&&q.opts?q.opts.length:q.t==='order'?q.items.length:q.t==='match'?q.right.length:0;
+    const size=q.t==='choice'||q.t==='fix'&&q.opts?q.opts.length:q.t==='typed'&&q.paperOpts?q.paperOpts.length:q.t==='order'?q.items.length:q.t==='match'?q.right.length:0;
     let order=null;
     if(size>1){
       order=mix(Array.from({length:size},(_,i)=>i),r);
@@ -149,7 +153,19 @@
     return Object.keys(SKILLS).map(skill=>{const qs=all.filter(q=>q.skill===skill), total=qs.reduce((t,q)=>{let a=state.stats[q.id]||{};return {n:t.n+(a.n||0),wrong:t.wrong+(a.wrong||0)};},{n:0,wrong:0});return {skill,...total};});
   }
   function expressions(L){return Object.entries(L.bank||{}).flatMap(([skill,levels])=>Object.entries(levels).flatMap(([lv,qs])=>qs.flatMap((q,i)=>q.t==='open'?[{...q,id:`${skill}-${lv}-${i}`,skill}]:[]))).concat((L.extend||[]).map((q,i)=>({id:'extend-'+i,skill:'make',q}))); }
-  const normalize=s=>String(s??'').normalize('NFKC').trim().replace(/\s+/g,'');
+  const normalize=s=>String(s??'').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF\uFE00-\uFE0F]|[\u{E0100}-\u{E01EF}]/gu,'').trim().replace(/\s+/g,'');
+  // Paper-first answer options: only source-backed lesson characters/words, no guessed answer.
+  function paperOptions(L,q){
+    const a=normalize(q.a);if(!a)return [];
+    const chars=L.chars||[],ci=L.ci||[], c=chars.find(x=>x.c===a);
+    const similar=c?.look||[];
+    const distractors=a.length===1?[...similar,...chars.map(x=>x.c)]:ci.map(x=>x.w).filter(x=>normalize(x).length===a.length);
+    return uniq([a,...distractors.map(normalize).filter(x=>x&&x!==a&&x.length===a.length)]).slice(0,4);
+  }
+  function recallFix(w,i){
+    const at=w.wrong.i, bad=w.w.slice(0,at)+w.wrong.c+w.w.slice(at+1);
+    return {id:'ci-fix-'+i,skill:'ci',level:3,t:'fix',plain:true,big:true,q:'找出這個圈詞的錯字，先在紙上改正。',tokens:[...bad].join('/'),a:[w.wrong.c],write:w.w[at],ex:w.sent.replace('[]',w.w),hint:w.mean};
+  }
   const liveStates=new Map();
   function mount(ctx){
     const {L,app,head,zy,esc,renderQ,celebrate,TTS,toast,readDone,oldProgress}=ctx;
@@ -195,7 +211,7 @@
       <div class="units" style="grid-template-columns:1fr">
       ${[1,2,3].map(n=>{let s=state.stages[n];return `<a class="unit ${s.earned?'done':''}" href="${href('challenge/'+n)}" aria-label="${LEVEL[n]}，${s.earned?'已完成':s.n+' / 50 題'}"><span class="ic" style="font-size:28px">${s.earned?'⭐':'☆'}</span><span class="ut"><b>${LEVEL[n]}</b><small>${s.earned?'已過關・大星星已保留':['','認讀字詞與課文內容','詞語運用與理解','句子、表達與推理'][n]+'・'+hh(s.hearts)}</small></span><span class="muted">${s.earned?'50/50':s.n+'/50'}</span></a>`;}).join('')}
       <a class="unit" href="${href('handwriting')}"><span class="ic">✍️</span><span class="ut"><b>生字書寫</b><small>描字、默寫、自我對照；不扣愛心</small></span></a>
-      <a class="unit" href="${href('expression')}"><span class="ic">💬</span><span class="ut"><b>語文表達</b><small>造句、課文大意、延伸討論；AI 引導不計分</small></span></a>
+      <a class="unit" href="${href('expression')}"><span class="ic">💬</span><span class="ut"><b>語文表達</b><small>造句、課文大意、延伸討論；拍照、手寫、語音；不計分</small></span></a>
       <a class="unit" href="${href('ciquan')}"><span class="ic">⭕</span><span class="ut"><b>圈詞練習</b><small>輸入圈詞、AI 出題、紙上寫；不計星星愛心</small></span></a></div>
       ${oldProgress?'<p class="muted">舊版紀錄保留；新版 50 題星星制另起進度。</p>':''}
       <div class="card"><b>我的學習方向</b>${skillSummary(all,state).map(x=>`<p style="margin:6px 0">${labels[x.skill]}：${x.n?`${x.n-x.wrong}/${x.n} 次答對`:'尚未練習'}</p>`).join('')}${coachBlock()}<button class="btn ghost" id="coachAsk">請 Pinky 幫我分析</button></div>`;
@@ -219,11 +235,17 @@
       app.innerHTML=`<div class="card">${header(lv)}<p class="muted" data-question-origin="${q.origin}">${esc(labels[q.skill])}${q.familyId?`・${q.pairedSource?'原卷配對延伸練習':q.origin==='past-exam-adapted'?'考古題改編':'考古題衍生'}`:''}</p><div id="qbox"></div><div id="fb"></div><div class="row end" style="margin-top:10px"><button class="btn ghost" id="report">題目有問題</button></div></div>`;
       $('#report').onclick=()=>{if(!confirm('回報這題有問題？'))return;report(q,lv);$('#report').disabled=true;if(!s.pending&&(s.reportStreak||0)<2){s.reportStreak=(s.reportStreak||0)+1;s.recent=[...s.recent,q.id].slice(-5);s.current=null;save();challenge(lv);} };
       if(pending)return feedback(lv,q);
-      const done=r=>{if(!answer(state,lv,q,!!r.ok))return;save();if(r.ok&&state.stages[lv].n%5===0)celebrate(state.stages[lv].earned);feedback(lv,q);};
-      if(q.t==='typed'){
+      const done=r=>{if(!answer(state,lv,q,!!r.ok))return;
+        if(r.selected!==undefined){state.attempts ||= [];state.attempts.push({at:new Date().toISOString(),lesson:L.id,id:q.id,stage:lv,selected:String(r.selected).slice(0,100),expected:q.t==='choice'?q.opts[q.a]:q.t==='fix'?q.opts?.[q.fa]||q.a:q.a,ok:!!r.ok});state.attempts=state.attempts.slice(-60);}
+        save();if(r.ok&&state.stages[lv].n%5===0)celebrate(state.stages[lv].earned);feedback(lv,q);};
+      if(q.t==='typed'&&!q.numeric){
+        const box=$('#qbox');box.innerHTML='<p class="q plain edu-char-question">'+esc(clean(q.q))+'</p><div id="paper-answer"></div>';
+        if(q.audio){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='🔊 聽圈詞';b.onclick=()=>TTS.say(q.audio,{rate:.8});box.insertBefore(b,box.lastChild);}
+        LearnChineseInput.paperChoice(box.querySelector('#paper-answer'),{opts:q.paperOpts,a:0,order:q._presentation,onAnswer:(ok,selected)=>{try{window.SchoolStats?.log({k:q.familyId||q.id,ok});}catch{}done({ok,selected});}});
+      }else if(q.t==='typed'){
         $('#qbox').innerHTML=`<p class="q ${q.plain?'plain':'zy'}">${zy(q.q)}</p>${q.audio?'<button class="btn ghost" id="listen">🔊 聽圈詞</button>':''}<input class="ans plain" style="width:100%;min-height:48px;font:inherit;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px" id="typed" ${q.numeric?'inputmode="numeric"':''} autocomplete="off" autocorrect="off" placeholder="確認文字後再送出"><div class="row end"><button class="btn" id="check">確認答案</button></div>`;
         if(q.audio)$('#listen').onclick=()=>TTS.say(q.audio,{rate:.8});
-        $('#check').onclick=()=>{const input=$('#typed');if(!normalize(input.value))return toast('請先輸入答案。');input.readOnly=true;$('#check').disabled=true;done({ok:normalize(input.value)===normalize(q.a)});};
+        $('#check').onclick=()=>{const input=$('#typed');if(!normalize(input.value))return toast('請先輸入答案。');input.readOnly=true;$('#check').disabled=true;const ok=normalize(input.value)===normalize(q.a);try{window.SchoolStats?.log({k:q.familyId||q.id,ok});}catch{}done({ok,selected:input.value});};
       }else renderQ(L,{...q,_singleAttempt:true},$('#qbox'),done);
     }
     function solution(q){
@@ -265,10 +287,13 @@
     function expression(){
       setHead('語文表達');
       const qs=expressions(L);
-      app.innerHTML=`<p class="muted">用平板內建手寫輸入法或鍵盤輸入。先確認文字，再請 AI 給建議；不影響闖關。</p>${qs.map((q,i)=>`<div class="card"><p class="q zy">${zy(q.q)}</p><textarea class="ans" data-draft="${i}" placeholder="寫下你的想法…">${esc(state.drafts[q.id]||'')}</textarea>${q.hint?`<p class="muted zy">${zy(q.hint)}</p>`:''}<div class="row" style="flex-wrap:wrap"><button class="btn" data-ai="${i}">請 AI 給建議</button>${q.sample?`<button class="btn ghost" data-sample="${i}">參考句子</button>`:''}</div><p data-result="${i}" role="status"></p><small>只在點 AI 時傳送本題與已確認文字；請勿輸入姓名、地址或其他私人資料。</small></div>`).join('')}`;
-      app.querySelectorAll('[data-draft]').forEach(t=>t.oninput=()=>{state.drafts[qs[+t.dataset.draft].id]=t.value;save();});
+      app.innerHTML=`<p class="muted">造句時，重點是意思、用詞和句子完整。可以先在紙上寫再拍照、平板手寫或說出來。先確認辨識的文字，再請 Pinky 給建議。不扣星星或愛心。</p><div class="card"><b>自選詞語造句</b><input class="ans plain" id="sentenceWord" placeholder="輸入想練習的詞語或句型"><div id="sentenceCustom"></div></div>${qs.map((q,i)=>`<div class="card"><p class="q zy">${zy(q.q)}</p><div data-expression="${i}"></div>${q.hint?`<p class="muted zy">${zy(q.hint)}</p>`:''}<div class="row" style="flex-wrap:wrap"><button class="btn" data-ai="${i}">請 AI 給建議</button>${q.sample?`<button class="btn ghost" data-sample="${i}">參考句子</button>`:''}</div><p data-result="${i}" role="status"></p></div>`).join('')}`;
+      const custom=$('#sentenceWord');custom.value=state.drafts['custom-word']||'';
+      custom.oninput=()=>{state.drafts['custom-word']=custom.value;save();};
+      LearnChineseInput.expression($('#sentenceCustom'),{value:state.drafts['custom-sentence']||'',onChange:v=>{state.drafts['custom-sentence']=v;save();},question:()=>('請用「'+custom.value.trim()+'」造句'),lesson:L.id,toast,onReview:async(v,target)=>{if(!custom.value.trim()){target.textContent='請先輸入想練習的詞語。';return;}await ai('expression',{question:'請用「'+custom.value.trim()+'」造句',answer:v},target,true);}});
+      qs.forEach((q,i)=>LearnChineseInput.expression(app.querySelector(`[data-expression="${i}"]`),{value:state.drafts[q.id]||'',draftIndex:i,onChange:v=>{state.drafts[q.id]=v;save();},question:()=>q.q,lesson:L.id,toast}));
       app.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sample;app.querySelector(`[data-result="${i}"]`).textContent=qs[i].sample;});
-      app.querySelectorAll('[data-ai]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.ai,q=qs[i],v=state.drafts[q.id]?.trim();if(!v)return toast('先輸入自己的答案。');if(v.length>500)return toast('請先把答案縮短到 500 字內。');if(!confirm('將本題與你確認的文字送給 AI 取得建議？請不要包含私人資料。'))return;b.disabled=true;await ai('expression',{question:q.q,reference:q.sample||'',answer:v},app.querySelector(`[data-result="${i}"]`),true);b.disabled=false;});
+      app.querySelectorAll('[data-ai]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.ai,q=qs[i],v=state.drafts[q.id]?.trim();if(!v)return toast('先輸入自己的答案。');if(v.length>500)return toast('請先把答案縮短到 500 字內。');if(!confirm('將本題與你確認的文字送給 AI 取得建議？請不要包含私人資料。'))return;b.disabled=true;try{await ai('expression',{question:q.q,reference:q.sample||'',answer:v},app.querySelector(`[data-result="${i}"]`),true);}finally{b.disabled=false;}});
     }
     const parts=ctx.parts;
     if(parts[1]==='challenge')return challenge(+parts[2]);
@@ -277,5 +302,5 @@
     if(parts[1]==='ciquan'&&window.LearnCiquan)return window.LearnCiquan.mount(ctx);
     return home();
   }
-  return {pool,eligible,initial,next,answer,resolve,skillSummary,expressions,normalize,mount};
+  return {pool,eligible,initial,next,answer,resolve,skillSummary,expressions,normalize,paperOptions,recallFix,mount};
 });

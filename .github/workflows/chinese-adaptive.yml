@@ -19,6 +19,8 @@ jobs:
       - run: |
           node --check learn-hannah/chinese/3gd/js/learn-app.js
           node --check learn-hannah/chinese/3gd/js/chinese-adaptive.js
+          node --check learn-hannah/chinese/3gd/js/chinese-input.js
+          node tests/chinese-paper-input.test.cjs
           node --input-type=module --check < functions/api/learn-coach.js
           node --input-type=module --check < functions/api/learn-ciquan.js
           node --check learn-hannah/chinese/3gd/js/chinese-ciquan.js
