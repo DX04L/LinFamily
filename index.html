@@ -2,14 +2,14 @@
 <html lang="zh-TW" class="dark lf-pending">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="./shared/desktop/dashboard-widgets.v1.css?v=1">
+  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/dashboard-widgets.v1.css?v=1">
   <link rel="stylesheet" href="css/lf-todos.css?v=14">
-  <link rel="stylesheet" href="./shared/desktop/dashboard-todos.v1.css?v=1">
-  <link rel="stylesheet" href="css/lf-chat.css?v=35">
-  <link rel="stylesheet" href="./shared/desktop/desktop.v1.css?v=20">
-  <link rel="stylesheet" href="./shared/desktop/desktop-tokens.v1.css?v=1">
-  <link rel="stylesheet" href="./shared/desktop/desk-cards.v1.css?v=2">
-  <link rel="stylesheet" href="./shared/toolbar/toolbar.v1.css?v=1">
+  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/dashboard-todos.v1.css?v=1">
+  <link rel="stylesheet" href="css/lf-chat.css?v=40">
+  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desktop.v1.css?v=20">
+  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desktop-tokens.v1.css?v=1">
+  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.css?v=2">
+  <link rel="stylesheet" href="https://clc-dx04.pages.dev/shared/toolbar/toolbar.v1.css?v=1">
   <script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script>
   <script>
     (function lfAppHeight() { // iPhone 主畫面 App 才用：高度＝整個螢幕（直式取長邊、橫式取短邊）
@@ -48,9 +48,8 @@
     })();
   </script>
 
-  <script src="https://clc-dx04.pages.dev/verse-wait.js?v=20261209-entry2" defer></script>
+  <script src="https://clc-dx04.pages.dev/verse-wait.js?v=2" defer></script>
   <script src="js/firebase-config.js?v=1" defer></script>
-  <script src="js/offline-desktop-policy.js?v=1" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js" defer></script>
@@ -168,12 +167,26 @@
     .lf-open input:checked::after { left:18px; }
     .lf-open span { min-width:2.2em; }
     .lf-row-menu { position:fixed; }
-    dialog.lf-dialog.lf-pin { width:min(300px, 90vw); text-align:center; } .lf-pin form { padding:20px; }
-    .lf-pin-btns .lf-primary { background:var(--pine); color:#fff; border:0; }
-    .lf-pin h3 { margin:0 0 4px; } .lf-pin p { margin:0 0 10px; }
-    .lf-pin input { -webkit-text-security:disc; text-security:disc; width:100%; height:44px; text-align:center; letter-spacing:.4em; font-size:20px; border-radius:12px; border:1px solid var(--border); background:var(--btn); }
-    .lf-pin-err { color:#E0525E; margin-top:8px !important; }
-    .lf-pin-btns { display:flex; gap:10px; margin-top:14px; } .lf-pin-btns button { flex:1; height:40px; border-radius:10px; border:1px solid var(--border); background:var(--btn); }
+    dialog.lf-dialog.lf-pin { width:min(306px, 92vw); text-align:center; border:1px solid var(--border); border-radius:30px; }
+    .lf-pin form.lf-pin-form { padding:23px 20px 24px; gap:8px; }
+    .lf-pin h3 { margin:0; font-size:19px; font-weight:600; letter-spacing:.02em; } .lf-pin p { margin:0; }
+    .lf-pin-head { position:relative; display:flex; flex-direction:column; align-items:center; gap:9px; padding:0 32px; }
+    .lf-pin-lock { width:27px; height:27px; color:var(--muted); }
+    .lf-pin-close { position:absolute; top:-8px; right:-5px; width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:50%; background:transparent; color:var(--muted); cursor:pointer; }
+    .lf-pin-close svg { width:17px; height:17px; }
+    .lf-pin-hint { font-size:13px; color:var(--muted); }
+    .lf-pin-dots { display:flex; justify-content:center; align-items:center; gap:8px; min-height:28px; margin-top:6px; }
+    .lf-pin-dots i { width:9px; height:9px; flex:0 0 9px; border:1.3px solid var(--muted); border-radius:50%; box-sizing:border-box; }
+    .lf-pin-dots i.filled { background:var(--text); border-color:var(--text); }
+    .lf-pin-status { min-height:18px; color:#E0525E; font-size:12px; }
+    .lf-pin-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); justify-items:center; gap:10px 13px; width:min(100%,236px); margin:auto; }
+    .lf-pin-grid button { width:100%; max-width:68px; aspect-ratio:1; min-width:44px; min-height:44px; display:grid; place-items:center; padding:0; border:1px solid var(--border); border-radius:50%; background:var(--btn); color:var(--text); font:400 28px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; font-variant-numeric:tabular-nums; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:background .15s,transform .12s; }
+    .lf-pin-grid button:active, .lf-pin-close:active { background:var(--btn-h); transform:scale(.94); }
+    .lf-pin-grid button:focus-visible, .lf-pin-close:focus-visible { outline:2px solid var(--muted); outline-offset:2px; }
+    .lf-pin-grid button.lf-pin-action { background:transparent; border-color:transparent; color:var(--muted); }
+    .lf-pin-grid button.lf-pin-action svg { width:24px; height:24px; }
+    @media (max-height:560px) { .lf-pin form.lf-pin-form { padding:12px 16px; gap:4px; } .lf-pin-head { gap:4px; } .lf-pin-lock { width:20px; height:20px; } .lf-pin-dots { min-height:22px; margin-top:0; } .lf-pin-grid { gap:6px 12px; width:min(100%,190px); } .lf-pin-grid button { max-width:50px; font-size:23px; } }
+    @media (prefers-reduced-motion:reduce) { .lf-pin-grid button { transition:none; } }
     .lf-all-row button:disabled { background:var(--btn-h); color:inherit; opacity:.7; cursor:default; }
 
     /* App 格子：手機 4 欄、平板 6 欄、電腦 8 欄 */
@@ -390,7 +403,6 @@
         <div id="lfMenuHead" class="lf-menu-head">管理員已登入</div>
         <button type="button" role="menuitem" data-act="switch">🔄 切換 Google 帳號</button>
         <button type="button" role="menuitem" data-act="account"><svg viewBox="-4 -4 72 72" width="1.25em" height="1.25em" aria-hidden="true" style="vertical-align:-0.3em"><path d="M14 22 L18 8 L26 18Z M50 22 L46 8 L38 18Z" fill="#e58aa8"/><ellipse cx="32" cy="35" rx="23" ry="21" fill="#f8c8d8" stroke="#e58aa8" stroke-opacity=".35" stroke-width="1.5"/><circle cx="25" cy="32" r="2.6" fill="#333"/><circle cx="39" cy="32" r="2.6" fill="#333"/><ellipse cx="32" cy="39" rx="2.4" ry="1.8" fill="#555"/><circle cx="19" cy="41" r="3" fill="#f39cb0" opacity=".6"/><circle cx="45" cy="41" r="3" fill="#f39cb0" opacity=".6"/></svg> 我的帳號</button>
-        <button type="button" role="menuitem" data-act="offline">↓ 離線閱讀</button>
         <button type="button" role="menuitem" data-act="theme">🎨 背景主題</button>
         <button type="button" role="menuitem" data-act="users" id="lfUsersItem" hidden>⚙️ 全站設定</button>
         <div class="lf-sep"></div>
@@ -464,10 +476,11 @@
     </div>
   </dialog>
 
-  <script src="./shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
-  <script src="./shared/desktop/desktop.v1.js?v=38"></script>
+  <script src="https://clc-dx04.pages.dev/shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
+  <script src="https://clc-dx04.pages.dev/shared/desktop/desktop.v1.js?v=38"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/scroll-chain.v1.js?v=1" defer></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/app-entries.v1.js?v=10"></script>
-  <script src="./shared/desktop/app-cabinet.v1.js?v=3"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/app-cabinet.v1.js?v=1"></script>
   <script src="https://clc-dx04.pages.dev/shared/platform/platform-ui.v1.js?v=1" data-platform-site="lf"></script>
   <script>
     // 開發準則：確認／操作用的彈出視窗一次只能有一個。開新的對話框時，自動關掉其他對話框和留言板的彈窗。
@@ -483,16 +496,19 @@
       };
     })();
   </script>
-  <script src="./shared/toolbar/toolbar.v1.js?v=1"></script>
+  <script src="https://clc-dx04.pages.dev/shared/toolbar/toolbar.v1.js?v=1"></script>
   <script src="https://clc-dx04.pages.dev/shared/upload/clc-icon-upload.v1.js?v=1"></script>
-  <script src="./shared/dialog/dialog-keyboard.v1.js?v=2"></script><!-- 對話框避開鍵盤（平板） -->
+  <script src="https://clc-dx04.pages.dev/shared/dialog/dialog-keyboard.v1.js?v=2"></script><!-- 對話框避開鍵盤（平板） -->
   <script src="js/lf-menu.js?v=11"></script>
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
-  <script src="./shared/desktop/dashboard-todos.v1.js?v=20261209-entry2"></script>
-  <script src="./shared/desktop/desk-cards.v1.js?v=4"></script>
-  <script src="https://clc-dx04.pages.dev/shared/widgets/quick-drop/quick-drop.v1.js?v=8"></script>
-  <script src="js/lf-chat.js?v=54"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/dashboard-todos.v1.js?v=1"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/desk-cards.v1.js?v=4"></script>
+  <script src="https://clc-dx04.pages.dev/shared/widgets/quick-drop/quick-drop.v1.js?v=9"></script>
+  <script src="js/lf-family-collab.js?v=2"></script>
+  <script src="js/lf-family-album.js?v=1"></script>
+  <script src="js/lf-messenger-preview.js?v=1"></script>
+  <script src="js/lf-chat.js?v=62"></script>
   <script src="shared/push/push.v1.js?v=7"></script>
   <script>
   window.addEventListener('DOMContentLoaded', function () {
@@ -525,9 +541,6 @@
 
     // ---------- 登入與權限 ----------
     let user = null, role = '', roleUnsub = null, slots = null;
-    let offlineRoleVerifiedAt = 0;
-    const clearOfflineDesk = uid => { try { window.CLCLFOfflineDesk?.clear(localStorage,uid); } catch (_) {} };
-    window.addEventListener('clc-entry-logout', () => { if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; });
     // 重新整理時，登入和權限還在確認（上面蓋著霧面經文）：底下先擺「這台裝置上次看到的主畫面」，
     // 不要先擺預設桌面，霧面底下看到的排列才會跟確認完一樣（2026-12-01）。
     const LAST_HOME_KEY = 'linfamily_home_last';
@@ -583,10 +596,7 @@
       window.isSuperuser = false;
       authReady = true;
       if (roleUnsub) { roleUnsub(); roleUnsub = null; }
-      const priorUid = user?.uid;
       user = u && u.email && u.emailVerified ? u : null;
-      offlineRoleVerifiedAt = 0;
-      if (priorUid && priorUid !== user?.uid) clearOfflineDesk(priorUid);
       if (!user) return applyRole('');
       const email = user.email.toLowerCase();
       const signedInUser = user;
@@ -605,27 +615,17 @@
         }
       };
       let nameChecked = false;
-      if (SUPERUSERS.includes(email)) {
-        void fillGoogleName();
-        // Refresh token in the background. Never treat an offline local auth callback as fresh permission.
-        if (navigator.onLine) void signedInUser.getIdToken(true).then(() => {
-          if (user === signedInUser && role === 'superuser') { offlineRoleVerifiedAt = Date.now(); persistOfflineDesk(); }
-        }).catch(() => {});
-        return applyRole('superuser');
-      }
+      if (SUPERUSERS.includes(email)) { void fillGoogleName(); return applyRole('superuser'); }
       roleUnsub = db.collection('admin_users').doc(email).onSnapshot(snap => {
-        if (user !== signedInUser) return;
         const d = snap.exists ? snap.data() : null;
         // 強制登出（全站設定 → 權限管理）：記號時間比這台裝置登入的時間新 → 立刻登出
         let loginAt = 0; try { loginAt = Number(localStorage.getItem('linfamily_login_at') || 0); if (!loginAt) { loginAt = Date.now(); localStorage.setItem('linfamily_login_at', String(loginAt)); } } catch (_) {}
         if (d && d.forceLogoutAt && d.forceLogoutAt.toMillis && d.forceLogoutAt.toMillis() > loginAt) {
-          clearOfflineDesk(signedInUser.uid); offlineRoleVerifiedAt = 0;
           toast('管理員已將這個帳號登出'); (window.CLCSSO && window.CLCSSO.logoutAll ? window.CLCSSO.logoutAll() : Promise.resolve()).finally(() => auth.signOut()); return;
         }
         const nextRole = d && d.active !== false && ['admin', 'viewer', 'user'].includes(d.role) ? d.role : '';
-        if (!snap.metadata.fromCache && !snap.metadata.hasPendingWrites) {
-          offlineRoleVerifiedAt = nextRole ? Date.now() : 0;
-          if (!nextRole) clearOfflineDesk(signedInUser.uid);
+        if (!nextRole && !snap.metadata.fromCache) {
+          try { localStorage.removeItem('linfamily_offline_desktop_' + user.uid); } catch (_) {}
         }
         if (nextRole && !nameChecked && !snap.metadata.fromCache) { nameChecked = true; void fillGoogleName(); }
         applyRole(nextRole);
@@ -688,8 +688,7 @@
       const b = e.target.closest('button[data-act]'); if (!b) return;
       const act = b.dataset.act;
       setMenu(false);
-      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); if (window.CLCVault) window.CLCVault.logoutEntry(); /* LF 入口全部登出（DX、YA、SR 的保管箱一起清，2026-12-02） */ } }
-      else if (act === 'offline') location.href = 'offline/';
+      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); if (window.CLCVault) window.CLCVault.logoutEntry(); /* LF 入口全部登出（DX、YA、SR 的保管箱一起清，2026-12-02） */ } }
       else if (act === 'theme') {
         renderLook();
         renderColorMode();
@@ -735,6 +734,7 @@
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/apple-touch-icon.png' };
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
+    const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
@@ -804,17 +804,16 @@
       apps = items.filter(a => !hiddenFor(a));
       if (!roleSettled && lastHome) apps = lastHome.items; // 還在確認登入：維持上次的主畫面
       if (role && user && deskEmail) try { lastHome = { email: deskEmail, items: apps }; localStorage.setItem(LAST_HOME_KEY, JSON.stringify(lastHome)); } catch (_) {}
-      persistOfflineDesk();
+      if (role && user && entered) {
+        try {
+          const items = window.clcSlotGridNormalize(apps).map(a => {
+            const { href,newTab } = lfLink(a);
+            return { id:a.id,name:a.name,href,newTab,pos:a.pos };
+          });
+          localStorage.setItem('linfamily_offline_desktop_' + user.uid, JSON.stringify(items));
+        } catch (_) {}
+      }
       if (slots) { slots.render(); renderNews(); if (!$('panelAll').hidden) renderAll(); }
-    }
-    function persistOfflineDesk() {
-      if (!role || !user || !entered || !offlineRoleVerifiedAt || auth?.currentUser?.uid !== user.uid) return;
-      try {
-        const items = window.clcSlotGridNormalize(apps).map(a => {
-          const {href,newTab}=lfLink(a);return {id:a.id,name:a.name,href,newTab,pos:a.pos};
-        });
-        window.CLCLFOfflineDesk?.save(localStorage,user.uid,items,offlineRoleVerifiedAt);
-      } catch (_) {}
     }
     // 一次性：把個人帳號原本的卡片、待辦、排列搬到兩個帳號共用的 users/darren（做過會在 home 記 mergedFrom，不再做）
     let merging = false;
@@ -860,8 +859,7 @@
       if (email) {
         try { const c = JSON.parse(localStorage.getItem(deskKey()) || 'null'); if (Array.isArray(c)) myDesk = c; } catch (_) {}
         if (db) {
-          // If a same-account desk is already cached, refresh in place after the role gate.
-          const finish = finishDeskWait = Array.isArray(myDesk) ? (() => {}) : window.clcVerseWait?.();
+          const finish = finishDeskWait = window.clcVerseWait?.();
           deskUnsub = db.collection(DESK_COL).doc(email).onSnapshot(snap => {
             finish?.();
             const d = snap.exists ? snap.data() : null;
@@ -982,7 +980,6 @@
         const u = destination, sub = host.match(/^clc-(ya|sr)-portal\.pages\.dev$/);
         const own = sub ? new URL('https://clc-dx04.pages.dev/' + sub[1] + u.pathname + u.search + u.hash) : u; // YA、SR 走 DX04 底下的 /ya、/sr
         own.searchParams.set('lfhome', location.href.split('#')[0]);
-        if (window.CLCPath && window.CLCPath.mount) { const m = new URL(window.CLCPath.local(own.href)); return m.pathname + m.search + m.hash; } // LF 網域：DX、YA、SR 開在同網域 /dx/（2026-12-06 平台搬遷）
         return own.origin === location.origin ? own.pathname + own.search + own.hash : own.href; // 同網域（LinFamily 在 DX04 的 /lf/ 底下）不會出現瀏覽器那一列
       }
       if (!isExternal(url)) return url;
@@ -1158,6 +1155,20 @@
         }
         changed = true;
       }
+      // Hymn System: one-time publication to the LF cabinet for all authorized Family roles.
+      // Use its standalone URL; open.html routes to the existing Hymn proxy without opening DX itself.
+      if (!seeded.has(HYMN_SYSTEM.id)) {
+        seeded.add(HYMN_SYSTEM.id);
+        const existing = items.find(a => a.id === HYMN_SYSTEM.id || /^https:\/\/hymn-system\.pages\.dev(?:\/|$)/i.test(String(a.url || '')) || /^https:\/\/clc-dx04\.pages\.dev\/hymn(?:\/|$)/i.test(String(a.url || '')));
+        if (existing) {
+          items = items.map(a => a.id === existing.id ? { ...a, url: HYMN_SYSTEM.url, open: true, deleted: false, openMode: HYMN_SYSTEM.openMode, embeddable: true } : a);
+        } else {
+          const occupied = new Set(items.map(a => a.pos));
+          let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ ...HYMN_SYSTEM, pos });
+        }
+        changed = true;
+      }
       // Second Brain: owner-only cabinet seed; never overwrite existing entries or positions.
       if (!seeded.has(SECOND_BRAIN.id)) {
         seeded.add(SECOND_BRAIN.id);
@@ -1168,14 +1179,32 @@
         }
         changed = true;
       }
+      // Retro arcade: cabinet additions only; preserve existing positions and user removals.
+      for (const [id, name] of [['pac-man','Pac-Man 小精靈'],['brick-breaker','Brick Breaker 打磚塊'],['donkey-kong','Donkey Kong 大金剛']]) {
+        const url = 'games/' + id + '/';
+        if (seeded.has(id)) continue;
+        seeded.add(id);
+        if (!items.some(a => a.id === id || String(a.url || '').replace(/\/$/,'').endsWith('/' + url.replace(/\/$/,'')) || a.url === url)) {
+          const occupied = new Set(items.map(a => a.pos)); let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ id, name, url, icon: url + 'icon.svg', open: true, pos });
+        }
+        changed = true;
+      }
       return { items, seed: changed || !Array.isArray(d.seeded) || d.seeded.length !== seeded.size, seeded: Array.from(seeded) };
     }
     function seedIfNeeded() {
       if (!needsSeed || seeding || !isSuper()) return;
-      seeding = true; saveGlobal(globalApps).catch(err => console.warn('Hannah 預設寫入失敗', err)).finally(() => { seeding = false; });
+      seeding = true;
+      // Re-read in a transaction: never overwrite simultaneous App cabinet edits with a stale snapshot.
+      const ref = db.collection('linfamily_settings').doc('apps');
+      db.runTransaction(async tx => {
+        const snap = await tx.get(ref);
+        const r = fromCloud(snap.exists ? snap.data() : {});
+        if (r.seed) tx.set(ref, { items: r.items, seeded: r.seeded, hannahSeeded: true,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp(), updatedBy: user ? user.email : '' }, { merge: true });
+      }).catch(err => console.warn('App 櫃預設寫入失敗', err)).finally(() => { seeding = false; });
     }
-    // Global app settings refresh the rendered list without another full-screen lock.
-    const finishAppsWait = () => {};
+    const finishAppsWait = db && window.clcVerseWait?.();
     if (db) db.collection('linfamily_settings').doc('apps').onSnapshot(snap => {
       finishAppsWait?.();
       const r = fromCloud(snap.exists ? snap.data() : {});
@@ -1430,21 +1459,55 @@
         return;
       }
       const d = document.createElement('dialog'); d.className = 'lf-dialog lf-pin';
-      d.innerHTML = '<form method="dialog"><h3>🔒 App 櫃</h3><p>請輸入管理密碼</p><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="12"><p class="lf-pin-err" hidden>密碼不對</p><div class="lf-pin-btns"><button value="cancel" type="button">取消</button><button value="ok" class="lf-primary">確定</button></div></form>';
+      d.setAttribute('aria-labelledby', 'lfPinTitle'); d.tabIndex = -1;
+      d.innerHTML = '<form class="lf-pin-form" method="dialog"><div class="lf-pin-head"><svg class="lf-pin-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><h3 id="lfPinTitle">App 櫃</h3><button class="lf-pin-close" type="button" aria-label="取消" data-pin-cancel><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="lf-pin-hint">請輸入密碼</p><div class="lf-pin-dots" role="status" aria-label="尚未輸入密碼"></div><p class="lf-pin-status" role="alert"></p><div class="lf-pin-grid">' +
+        Array.from({length:9}, (_,i) => '<button type="button" data-digit="' + (i+1) + '">' + (i+1) + '</button>').join('') +
+        '<button type="button" class="lf-pin-action" data-pin-delete aria-label="刪除上一碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-7-7z"/><path d="m12 9 6 6m0-6-6 6"/></svg></button><button type="button" data-digit="0">0</button><button type="submit" class="lf-pin-action" aria-label="送出"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div></form>';
       document.body.append(d);
-      const input = d.querySelector('input'), err = d.querySelector('.lf-pin-err');
-      d.querySelector('[value=cancel]').addEventListener('click', () => d.close());
-      let verified = false;
-      d.querySelector('form').addEventListener('submit', e => {
-        if (input.value === cfg.pin) { verified = true; try { sessionStorage.setItem(CAB_KEY, String(Date.now())); } catch (_) {} return; }
-        e.preventDefault(); err.hidden = false; input.value = ''; input.focus();
+      const dots = d.querySelector('.lf-pin-dots'), err = d.querySelector('.lf-pin-status');
+      const limit = Math.min(12, cfg.pin.length);
+      let value = '', verified = false;
+      const validContext = () => fromUser === user && fromTab === curTab && isSuper() && $('lfWelcome').hidden;
+      function renderPin() {
+        dots.replaceChildren(...Array.from({length:limit}, (_,i) => {
+          const dot = document.createElement('i'); dot.classList.toggle('filled', i < value.length);
+          dot.setAttribute('aria-hidden', 'true'); return dot;
+        }));
+        dots.setAttribute('aria-label', '已輸入 ' + value.length + ' 碼');
+      }
+      function verifyPin(manual) {
+        if (verified) return;
+        if (!validContext()) { d.close(); return; }
+        if (value === cfg.pin) {
+          verified = true; value = '';
+          try { sessionStorage.setItem(CAB_KEY, String(Date.now())); } catch (_) {}
+          d.close(); return;
+        }
+        if (manual || value.length === limit) err.textContent = '密碼不對，請重新輸入或刪除';
+      }
+      function addDigit(digit) {
+        if (verified || value.length >= limit) return;
+        err.textContent = ''; value += digit; renderPin();
+        verifyPin(false);
+      }
+      function removeDigit() {
+        value = value.slice(0, -1); err.textContent = ''; renderPin();
+      }
+      d.querySelectorAll('[data-digit]').forEach(btn => btn.addEventListener('click', () => addDigit(btn.dataset.digit)));
+      d.querySelector('[data-pin-delete]').addEventListener('click', removeDigit);
+      d.querySelector('[data-pin-cancel]').addEventListener('click', () => d.close());
+      d.querySelector('form').addEventListener('submit', e => { e.preventDefault(); verifyPin(true); });
+      d.addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+        if (/^[0-9]$/.test(e.key)) { e.preventDefault(); addDigit(e.key); }
+        else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); removeDigit(); }
+        else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); verifyPin(true); }
       });
       d.addEventListener('close', () => {
-        d.remove();
-        pinPending = false;
-        if (verified && fromUser === user && isSuper() && cabUnlocked()) done();
-      });
-      d.showModal(); input.focus();
+        value = ''; d.remove(); pinPending = false;
+        if (verified && validContext() && cabUnlocked()) done();
+      }, { once:true });
+      renderPin(); d.showModal(); d.focus();
     }
     function renderNews() { tb.setDot('all', newApps().length > 0); if (window.lfChatApi && window.lfChatApi.refreshBadge) window.lfChatApi.refreshBadge(); } // 有新 App → Apps 分頁紅點
     function clearNews() { const n = newApps(); if (n.length) persist(withPos(), n.map(a => a.id)).catch(() => {}); } // 打開 Apps 就算看過
@@ -1660,7 +1723,7 @@
   });
   </script>
   <script src="js/lf-pull-refresh.js?v=20261206-2" defer></script>
-  <script src="js/lf-music.js?v=20261209-entry2" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
+  <script src="js/lf-music.js?v=20261206v57" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
   <script src="js/lf-dump.js?v=20261206f" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
 
 <link rel="stylesheet" href="shared/engines/pinky-l/assistant.v1.css">
