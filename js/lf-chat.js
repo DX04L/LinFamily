@@ -93,6 +93,8 @@
     const PAGE = 50; let older = [], noMore = false, loadingOlder = false;
     let msgs = [], members = {}, phones = {}, reads = {}, pin = null, myRead = 0, seenTs = 0, firstOpen = true, reply = null, menuOpen = false;
     let bulkMode = '', bulkBusy = false;
+    let chatSession = 0, sendingText = null;
+    const replyInFlight = new Set();
     const bulkIds = new Set(), oldListeners = new Map();
     const hidden = new Set(JSON.parse(localStorage.getItem('linfamily_chat_hidden') || '[]'));
     const isSuper = () => role === 'superuser';
@@ -639,21 +641,49 @@
     // ---------- 傳送 ----------
     async function send(data) {
       if (!me) return false;
-      const d = Object.assign({ uid: me.uid, ts: FV.serverTimestamp() }, data);
-      if (reply) { d.replyTo = reply; setReply(null); }
+      const session = chatSession, uid = me.uid, senderName = prof(uid).name;
+      const current = () => chatSession === session && me?.uid === uid;
+      const d = Object.assign({ uid, ts: FV.serverTimestamp() }, data);
+      const attached = reply && !replyInFlight.has(reply) ? reply : null;
+      if (attached) { d.replyTo = attached; replyInFlight.add(attached); }
       try {
-        await db.collection('lf_chat_messages').add(d); setTimeout(toBottom, 50);
-        if (window.CLCPush) window.CLCPush.notify('chat_new', { name: prof(me.uid).name, text: d.text || (d.img ? '傳送了照片' : d.stk ? '傳送了貼圖' : '傳送了訊息') }) // 推播（shared/push/）
-          .then(r => { if (r && !r.ok) console.warn('推播失敗', r.error); }).catch(e => console.warn('推播失敗', e));
-        return true;
+        await db.collection('lf_chat_messages').add(d);
+      } catch (e) {
+        if (current()) toast('傳送失敗：' + ((e && e.code) || e));
+        console.warn(e);
+        return false;
+      } finally {
+        if (attached) replyInFlight.delete(attached);
       }
-      catch (e) { toast('傳送失敗：' + ((e && e.code) || e)); console.warn(e); return false; }
+      // A successful write must never be reported as failed due to a notification error.
+      if (current()) {
+        if (attached && reply === attached) setReply(null);
+        setTimeout(() => { if (current()) toBottom(); }, 50);
+        try {
+          if (window.CLCPush) Promise.resolve(window.CLCPush.notify('chat_new', { name: senderName, text: d.text || (d.img ? '傳送了照片' : d.stk ? '傳送了貼圖' : '傳送了訊息') }))
+            .then(r => { if (r && !r.ok) console.warn('推播失敗', r.error); }).catch(e => console.warn('推播失敗', e));
+        } catch (e) { console.warn('推播失敗', e); }
+      }
+      return true;
     }
-    function sendText() {
-      const text = input.value.trim(); if (!text) return;
+    async function sendText() {
+      if (!me || sendingText) return false;
+      const draft = input.value, text = draft.trim(); if (!text) return false;
+      const token = {}, session = chatSession, uid = me.uid;
+      sendingText = token; sendIcon(); $('lfcSugg').hidden = true;
+      const current = () => chatSession === session && me?.uid === uid && sendingText === token;
       const mentions = Object.keys(members).filter(uid => text.includes('@' + members[uid].name));
-      input.value = ''; grow(); $('lfcSugg').hidden = true;
-      send(mentions.length ? { text, mentions } : { text }).then(ok => { if (ok && /@pinky/i.test(text)) askPinky(text); });
+      try {
+        const ok = await send(mentions.length ? { text, mentions } : { text });
+        if (current()) {
+          // Keep the draft on failure; never replace a newer draft edited while waiting.
+          if (ok && input.value === draft) { input.value = ''; grow(); }
+          if (ok && /@pinky/i.test(text)) askPinky(text);
+        }
+        return ok;
+      } finally {
+        if (current()) { sendingText = null; sendIcon(); }
+      }
     }
     // ---------- @PINKY-L AI 小幫手（打 @Pinky 舊寫法也會叫到）（只在聊天室裡回覆文字） ----------
     let pinkyBusy = false;
@@ -1171,7 +1201,7 @@
       start();
     }
     function grow() { input.style.height = 'auto'; input.style.height = Math.min(120, input.scrollHeight) + 'px'; }
-    function sendIcon() { const t = !!input.value.trim(), b = $('lfcSend'); if (b.dataset.t === String(t)) return; b.dataset.t = String(t); b.innerHTML = t ? IC.send : IC.mic; b.title = t ? '傳送' : '語音訊息'; b.classList.toggle('on', t); }
+    function sendIcon() { const t = !!input.value.trim(), b = $('lfcSend'); b.disabled = !!sendingText; if (b.dataset.t === String(t)) return; b.dataset.t = String(t); b.innerHTML = t ? IC.send : IC.mic; b.title = t ? '傳送' : '語音訊息'; b.classList.toggle('on', t); }
     input.addEventListener('input', () => { grow(); suggest(); sendIcon(); });
     input.addEventListener('focus', () => { $('lfcTools').hidden = true; $('lfcMore').hidden = false; });
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); sendText(); sendIcon(); } });
@@ -1546,6 +1576,8 @@
         const was = me && me.uid; me = r ? u : null; role = r || '';
         $('lfcClearAll').hidden = !isSuper();
         if (was !== (me && me.uid)) {
+          // Never let a pending write or draft affect another signed-in session.
+          ++chatSession; sendingText = null; replyInFlight.clear(); input.value = ''; setReply(null); grow(); sendIcon();
           exitBulk();
           if (feature.open) feature.close();
           window.CLCQuickDrop?.close();
