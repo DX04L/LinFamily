@@ -27,13 +27,13 @@
       out.push(choice('char-rad-'+c.c,'chars',1,`「${c.c}」的部首是什麼？`,c.rad,uniq(L.chars.map(x=>x.rad)).filter(x=>x!==c.rad).slice(0,3),{plain:true,ex:`部首：${c.rad}，部首外 ${c.rs} 畫。`}));
       out.push(choice('char-context-'+c.c,'chars',2,c.blank,c.c,wrong,{optsPlain:true,big:true,hint:`這個字的部首是「${c.rad}」。`,ex:`${words.join('、')}。`}));
       out.push({id:'char-strokes-'+c.c,skill:'chars',level:2,t:'typed',q:`「${c.c}」總共有幾畫？`,a:String(c.total),numeric:true,plain:true,hint:'試著在空中寫一次，一邊數筆畫。',ex:`${c.c}：${c.total} 畫。`});
-      out.push({id:'char-zy-'+c.c,skill:'chars',level:3,t:'zhuyin',plain:true,q:`組出「${c.c}」的注音。`,a:c.zy,hint:`想想「${words[0]}」怎麼唸。`});
+      out.push({id:'char-zy-'+c.c,skill:'chars',level:3,t:'zhuyin',plain:true,q:L.term==='b'?`組出「${words[0]}」中「${c.c}」的注音。`:`組出「${c.c}」的注音。`,a:c.zy,hint:`想想「${words[0]}」怎麼唸。`});
       out.push({id:'char-recall-'+c.c,skill:'chars',level:3,t:'typed',plain:true,q:`填入正確國字（${c.zy}）：${words[0].replace(c.c,'＿')}`,a:c.c,hint:`部首是「${c.rad}」。`,ex:words.join('、')});
     }
     for(let i=0;i<(L.ci||[]).length;i++){
       const w=L.ci[i], other=L.ci.filter(x=>x.w!==w.w).map(x=>x.w);
-      out.push(choice('ci-mean-'+i,'ci',1,`哪一個詞符合這個意思？${w.mean}`,w.w,other.slice(i%8,i%8+3),{ex:`${w.w}：${w.mean}`}));
-      out.push(choice('ci-fill-'+i,'ci',2,`${w.contextOriginal?'依句意選出適合的語詞：':'依課文選出缺少的圈詞：'}${w.sent.replace('[]','＿＿')}`,w.w,other.slice(i%8,i%8+3),{ex:w.sent.replace('[]',w.w)}));
+      out.push(choice('ci-mean-'+i,'ci',1,`哪一個詞符合這個意思？${w.mean}`,w.w,(L.term==='b'?other.slice(0,3):other.slice(i%8,i%8+3)),{ex:`${w.w}：${w.mean}`}));
+      out.push(choice('ci-fill-'+i,'ci',2,`${w.contextOriginal?'依句意選出適合的語詞：':'依課文選出缺少的圈詞：'}${w.sent.replace('[]','＿＿')}`,w.w,(L.term==='b'?other.slice(0,3):other.slice(i%8,i%8+3)),{ex:w.sent.replace('[]',w.w)}));
       out.push({id:'ci-dict-'+i,skill:'ci',level:3,t:'typed',q:'聽一聽，輸入這個圈詞（請先確認輸入的字）。',audio:w.w,a:w.w,hint:w.mean,ex:w.sent.replace('[]',w.w)});
       if(w.wrong&&w.wrong.i>=0&&w.wrong.i<w.w.length){
         const bad=w.w.slice(0,w.wrong.i)+w.wrong.c+w.w.slice(w.wrong.i+1);
