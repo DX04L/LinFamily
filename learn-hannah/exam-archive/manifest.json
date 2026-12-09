@@ -2,14 +2,17 @@
   "schema": "education-exam-archive-v1",
   "scope": {
     "grade": 3,
-    "term": 2,
     "subjects": [
       "chinese",
       "math"
+    ],
+    "terms": [
+      1,
+      2
     ]
   },
   "updated": "2026-12-09",
-  "storage": "index-only; original files not downloaded",
+  "storage": "private Google Drive archive verified 270 files; site repository metadata only",
   "sources": [
     {
       "id": "math-111-2-final-tianzhong",
@@ -347,6 +350,184 @@
       "units": [
         12
       ]
+    },
+    {
+      "id": "archive-114-c-a-mid-anhe",
+      "year": 114,
+      "subject": "chinese",
+      "term": 1,
+      "stage": "mid",
+      "units": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "school": "新北市安和國小",
+      "publisher": "南一（課名比對）",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-c-a-final-anhe",
+      "year": 114,
+      "subject": "chinese",
+      "term": 1,
+      "stage": "final",
+      "units": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "school": "新北市安和國小",
+      "publisher": "南一（課名比對）",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-c-b-mid-anhe",
+      "year": 114,
+      "subject": "chinese",
+      "term": 2,
+      "stage": "mid",
+      "units": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "school": "新北市安和國小",
+      "publisher": "南一（課名比對）",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-c-b-final-anhe",
+      "year": 114,
+      "subject": "chinese",
+      "term": 2,
+      "stage": "final",
+      "units": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "school": "新北市安和國小",
+      "publisher": "南一（課名比對）",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-m-a-mid-anhe",
+      "year": 114,
+      "subject": "math",
+      "term": 1,
+      "stage": "mid",
+      "units": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "school": "新北市安和國小",
+      "publisher": "康軒課程知識點比對",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-m-a-final-anhe",
+      "year": 114,
+      "subject": "math",
+      "term": 1,
+      "stage": "final",
+      "units": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "school": "新北市安和國小",
+      "publisher": "康軒課程知識點比對",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-m-b-mid-anhe",
+      "year": 114,
+      "subject": "math",
+      "term": 2,
+      "stage": "mid",
+      "units": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "school": "新北市安和國小",
+      "publisher": "康軒課程知識點比對",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-m-b-final-anhe",
+      "year": 114,
+      "subject": "math",
+      "term": 2,
+      "stage": "final",
+      "units": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "school": "新北市安和國小",
+      "publisher": "康軒課程知識點比對",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
     }
-  ]
+  ],
+  "archiveAudit": {
+    "checked": "2026-12-09",
+    "fileCount": 270,
+    "originalPreviousArchiveCopies": 52,
+    "newSourceCopies": 218,
+    "counts": {
+      "chinese-3a-mid": 42,
+      "chinese-3a-final": 52,
+      "chinese-3b-mid": 28,
+      "chinese-3b-final": 28,
+      "math-3a-mid": 40,
+      "math-3a-final": 30,
+      "math-3b-mid": 30,
+      "math-3b-final": 20
+    },
+    "notes": "檔案含解答、不同學校、年度、重複副本；不是270份獨立已分析試卷。私人Drive不公開。原檔下載允許性已檢查，版權及版本需逐卷核對。"
+  }
 }
