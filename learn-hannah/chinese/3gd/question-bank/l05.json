@@ -21,6 +21,13 @@
       "type": "school-exam",
       "read": "text",
       "locator": "五1、2"
+    },
+    {
+      "sourceId": "visual-114-c-a-mid-heshun",
+      "name": "臺南和順國小114學年度評量（私人原卷）",
+      "type": "school-exam",
+      "read": "paired-page-image",
+      "locator": "p1 三13"
     }
   ],
   "items": [
@@ -120,6 +127,31 @@
         }
       ],
       "verification": "text-derived; official answers and full paper review pending"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "小安找不到心愛的模型，正準備指責哥哥。哪個做法最能避免誤會？",
+        "opts": [
+          "先和哥哥一起找，必要時再請家人幫忙。",
+          "直接要求哥哥賠新的。",
+          "先把哥哥的玩具藏起來。",
+          "認定一定是哥哥拿走。"
+        ],
+        "a": 0,
+        "ex": "在沒有證據時先查明原因並求助，可以避免情緒造成的誤會。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "visual-114-c-a-mid-heshun",
+          "locator": "p1 三13"
+        }
+      ],
+      "verification": "matched paper and answer page-image, newly authored equivalent practice"
     }
   ]
 }

@@ -4,19 +4,19 @@
   "fileCount": 270,
   "counts": {
     "pending": 98,
-    "answer-review-pending": 118,
-    "partial-analysis": 22,
-    "answer-partial-review": 4,
+    "answer-review-pending": 113,
+    "partial-analysis": 26,
+    "answer-partial-review": 9,
     "duplicate-binary-confirmed": 5,
     "prior-analysis-reuse": 8,
-    "read-blocked": 7,
+    "read-blocked": 3,
     "prior-evidence-candidate": 8
   },
   "newTextAnalyses": 10,
   "newObservations": 51,
   "note": "原檔SHA256已全面比對；14個副本含5個同角色重複及9組試卷／答案同檔。29道純計算題通過題卷、答卷、獨立計算比對；影像及其餘題目仍待完整核對。",
   "answerPairCandidates": 101,
-  "partialAnswerReviews": 4,
+  "partialAnswerReviews": 9,
   "binaryAudit": {
     "fileCount": 270,
     "uniqueBinaryCount": 256,
@@ -32,7 +32,13 @@
     "verifiedMathExpressions": 29,
     "verifiedMathPaperCount": 9,
     "chinesePapersWithLiteralLessonMentions": 32,
-    "newVisualPaperReviews": 6,
-    "newVisualAnswerReviews": 1
+    "newVisualPaperReviews": 10,
+    "newVisualAnswerReviews": 6
+  },
+  "latestVisualBatch": {
+    "pairedPapers": 4,
+    "pairedAnswers": 4,
+    "answerOnly": 1,
+    "observations": 22
   }
 }

@@ -30,6 +30,13 @@
       "type": "school-exam",
       "read": "text",
       "locator": "二3"
+    },
+    {
+      "sourceId": "visual-114-c-b-mid-heshun",
+      "name": "臺南和順國小114學年度評量（私人原卷）",
+      "type": "school-exam",
+      "read": "paired-page-image",
+      "locator": "p3 五2"
     }
   ],
   "items": [
@@ -244,6 +251,31 @@
         }
       ],
       "verification": "text-derived; original paper remains partially reviewed"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "下列哪個改變和冰塊融化一樣，主要只是物質狀態改變？",
+        "opts": [
+          "水結成冰",
+          "紙燃燒成灰",
+          "鐵生鏽",
+          "雞蛋煮熟"
+        ],
+        "a": 0,
+        "ex": "水結冰與冰融化都是水的狀態改變；其餘涉及物質的變化。這是說明文跨文本延伸。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "visual-114-c-b-mid-heshun",
+          "locator": "p3 五2"
+        }
+      ],
+      "verification": "matched paper and answer page-image, newly authored equivalent practice"
     }
   ]
 }

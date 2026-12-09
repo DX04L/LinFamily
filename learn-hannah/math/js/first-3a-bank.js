@@ -1,5 +1,6 @@
 function firstBank(u,l){const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),B=[],add=(k,s,build)=>B.push({key:'3a-'+u+'-'+k+'-'+l,topic:s,skill:s,level:l,build}),num=(q,ans,ex,s)=>({type:'number',q,ans,fieldLabels:['答案'],ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3a-u'+u+'-'+s}),ch=(q,a,wrong,ex,s)=>({type:'choice',q,opts:[String(a),...new Set(wrong.map(String).filter(x=>x!==String(a)))],a:0,ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3a-u'+u+'-'+s});
 if(u===1){
+add('inverse-line','sequence',()=>{let s=R(1,50),k=R(1,9);return num('小動物沿數線往右移 '+k+' 格，停在 '+(s+k)+'，牠原本在哪個數？（每格1）',s,'由終點向左退回原本移動的格數。','sequence')});
 add('zero-min','compare',()=>{let a=R(1,3),b=R(4,6),c=R(7,9);return num('用 0、'+a+'、'+b+'、'+c+' 各一次排成最小的四位數。',1000*a+10*b+c,'千位不能是0；先放最小非零數，再放0，最後由小到大。','compare')});
 add('readzero','place',()=>{let a=R(1,9),d=R(1,9),n=a*1000+d;return ch('「'+n+'」的正確讀法是哪一個？',['','一','二','三','四','五','六','七','八','九'][a]+'千零'+['','一','二','三','四','五','六','七','八','九'][d],[a+'千'+d+'十',a+'百零'+d,a+'千'+d+'百'],'百位、十位都是0，讀一個零。','place')});
 add('place','place',()=>{let a=R(1000,9999),p=[1,10,100,1000][R(0,3)];return num(a+' 的'+({1:'個',10:'十',100:'百',1000:'千'}[p])+'位數字是多少？',Math.floor(a/p)%10,'依位值讀取數字。','place')});
@@ -28,6 +29,8 @@ add('compare','compare',()=>{let a=R(1,30),b=R(1,300);return ch(a+' 公分 □ '
 add('add','apply',()=>{let a=R(10,150),b=R(10,150);return num('兩段繩長 '+a+' 毫米、'+b+' 毫米，接起來共多少毫米（不重疊）？',a+b,'長度相加。','apply')});
 add('unit','measure',()=>ch('測量一張紙的厚度，哪個單位比較適合？','毫米',['公升','公斤','公里'],'短小長度適合用毫米。','measure'));}
 if(u===4){
+add('missing-digit','calc',()=>{let a=R(1,9),b=R(0,9),c=R(1,9),k=R(2,9),n=100*a+10*b+c;return num(a+'□'+c+' × '+k+' ＝ '+(n*k)+'，□中應填哪個數字？',b,'用乘積除以乘數得到原數，找出十位數字。','calc')});
+add('subtract-then-multiply','apply',()=>{let a=R(450,950),b=R(100,a-50),k=R(2,8);return num('每天收到 '+a+' 元，花掉 '+b+' 元，剩下全部存起來。'+k+' 天共存多少元？', (a-b)*k,'先求每天存多少，再乘天數。','apply')});
 add('three-factors','apply',()=>{let a=R(2,5),b=R(2,5),c=R(3,8);return num('有 '+a+' 個班，每班排 '+b+' 排，每排 '+c+' 人，共有多少人？',a*b*c,'先求一班的人數，再乘班級數。','apply')});
 add('budget','apply',()=>{let p=R(120,350),k=R(2,5),cash=p*k+R(1,200);return num('一盒文具 '+p+' 元，買 '+k+' 盒，付 '+cash+' 元，找回幾元？',cash-p*k,'先算總價，再從付款扣除。','apply')});
 add('product','calc',()=>{let a=R(l<3?10:100,l<3?99:999),b=R(2,9);return num(a+' × '+b+' ＝？',a*b,'從個位開始乘，滿十進位。','calc')});

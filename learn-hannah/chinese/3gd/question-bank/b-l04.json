@@ -20,6 +20,13 @@
     {
       "name": "111教學成果",
       "url": "https://sites.google.com/korrnell.hcc.edu.tw/111th-learning-outcomes/g3"
+    },
+    {
+      "sourceId": "visual-114-c-b-mid-heshun",
+      "name": "臺南和順國小114學年度評量（私人原卷）",
+      "type": "school-exam",
+      "read": "paired-page-image",
+      "locator": "p3 五1"
     }
   ],
   "items": [
@@ -166,6 +173,31 @@
         "ex": "思考"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-2-1",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "看到「河、湖、海」都有三點水，最合理的推論是什麼？",
+        "opts": [
+          "這些字的意思通常與水有關。",
+          "這些字都念同一個音。",
+          "這些字的筆畫一定相同。",
+          "這些字都只能用在人名。"
+        ],
+        "a": 0,
+        "ex": "形聲字的部件可以提供字義線索，但不能據此保證同音。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "visual-114-c-b-mid-heshun",
+          "locator": "p3 五1"
+        }
+      ],
+      "verification": "matched paper and answer page-image, newly authored equivalent practice"
     }
   ]
 }

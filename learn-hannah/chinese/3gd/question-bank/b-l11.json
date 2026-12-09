@@ -10,6 +10,13 @@
       "url": "https://wordwall.net/resource/32753700",
       "examYear": null,
       "sourceType": "practice"
+    },
+    {
+      "sourceId": "visual-114-c-b-final-heshun",
+      "name": "臺南和順國小114學年度評量（私人原卷）",
+      "type": "school-exam",
+      "read": "paired-page-image",
+      "locator": "p2 三10"
     }
   ],
   "items": [
@@ -120,6 +127,31 @@
         "ex": "不任意破壞具有生態功能的枯木"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-2-0",
+      "skill": "doctor",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「許多生物會利用枯木，例如甲蟲□真菌和鳥類。」空格最適合填哪個標點？",
+        "opts": [
+          "、",
+          "？",
+          "！",
+          "；"
+        ],
+        "a": 0,
+        "ex": "並列的名詞之間可用頓號。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "visual-114-c-b-final-heshun",
+          "locator": "p2 三10"
+        }
+      ],
+      "verification": "matched paper and answer page-image, newly authored equivalent practice"
     }
   ]
 }
