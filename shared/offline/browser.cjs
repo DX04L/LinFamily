@@ -29,8 +29,7 @@ const server=http.createServer(async(req,res)=>{
   const context=await browser.newContext();const page=await context.newPage();page.setDefaultTimeout(15000);
   const url=origin+base+'offline/';
   await page.goto(url);await page.getByRole('button',{name:'儲存／更新此頁'}).click();
-  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  await page.reload();await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('已儲存副本'));
+  await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('已儲存副本'));
   const reader=origin+base+'family/temp/';
   await page.goto(reader,{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
   cut=true;await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
@@ -39,7 +38,7 @@ const server=http.createServer(async(req,res)=>{
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
   assert.match(await page.locator('h1').innerText(),/離線閱讀/);
-  const miss=await page.goto(url+'?not-approved=1');assert.equal(miss.status(),503);
+  const miss=await page.goto(url+'?not-approved=1');assert.equal(miss.status(),503);assert.match(await page.locator('main').innerText(),/可離線閱讀/);
   cut=false;await context.setOffline(false);denied=true;
   const forbidden=await page.goto(url);assert.equal(forbidden.status(),403);
   denied=false;cut=true;await context.setOffline(true);
