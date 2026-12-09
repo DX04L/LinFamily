@@ -99,3 +99,43 @@ test('account transition resets composer state and send control reflects pending
   assert.match(js,/\+\+chatSession; sendingText = null; replyInFlight\.clear\(\); input\.value = ''; setReply\(null\); grow\(\); sendIcon\(\)/);
   assert.match(js,/b\.disabled = !!sendingText/);
 });
+
+function searchFixture(){
+  const nodes={},jumps=[],alerts=[];
+  const c=vm.createContext({me:{uid:'a'},chatSession:1,collapsed:false,noMore:false,msgs:[{id:'a',text:'hello',uid:'a'}],hidden:new Set(),
+    prof:()=>({name:'Family'}),list:{querySelectorAll:()=>[],querySelector:()=>null},CSS:{escape:x=>x},
+    $:id=>nodes[id]??(nodes[id]={}),go:id=>jumps.push(id),setCollapsed:()=>{},toast:m=>alerts.push(m),
+    loadOlder:async()=>{c.msgs.unshift({id:'b',text:'hello',uid:'a'});c.noMore=true;return 'end';}
+  });
+  const a=js.indexOf("    // 只在明確要求往更早搜尋"),b=js.indexOf("    function react(id, emo)",a);
+  assert.ok(a>=0&&b>a);vm.runInContext(js.slice(a,b),c);
+  return {c,nodes,jumps,alerts};
+}
+test('search moves through loaded matches then explicitly fetches older history',async()=>{
+  const f=searchFixture(),c=f.c;
+  let calls=0;const orig=c.loadOlder;c.loadOlder=async()=>{calls++;return orig()};
+  c.search(' HELLO ');assert.equal(calls,0);assert.match(f.nodes.lfcFindN.textContent,/繼續搜尋/);
+  await c.findStep(1);assert.deepEqual(f.jumps,['a']);assert.equal(calls,0);
+  await c.findStep(1);assert.deepEqual(f.jumps,['a','b']);assert.equal(calls,1);
+  assert.match(f.nodes.lfcFindN.textContent,/已載入全部歷史/);
+  await c.findStep(-1);assert.deepEqual(f.jumps,['a','b','a']);
+});
+test('search scans at most three pages and never claims partial results complete',async()=>{
+  const f=searchFixture(),c=f.c;let calls=0;
+  c.loadOlder=async()=>{calls++;return 'loaded'};
+  c.search('not found');await c.findStep(1);
+  assert.equal(calls,3);assert.match(f.nodes.lfcFindN.textContent,/繼續搜尋/);assert.deepEqual(f.jumps,[]);
+});
+test('query change prevents old async search from moving to previous results',async()=>{
+  const f=searchFixture(),c=f.c;let release;
+  c.loadOlder=()=>new Promise(r=>release=r);
+  c.search('older');const p=c.findStep(1);c.search('new');
+  c.msgs.unshift({id:'b',text:'older',uid:'a'});release('loaded');await p;
+  assert.deepEqual(f.jumps,[]);assert.match(f.nodes.lfcFindN.textContent,/目前沒有符合/);
+});
+test('history cursor includes document ID and cached results cannot assert completion',async()=>{
+  assert.match(js,/\.orderBy\(firebase\.firestore\.FieldPath\.documentId\(\), 'desc'\)\.startAfter\(oldest\.ts, oldest\.id\)/);
+  assert.match(js,/s\.docs\.length < PAGE && !s\.metadata\.fromCache && !s\.metadata\.hasPendingWrites/);
+  assert.match(js,/if \(!current\(\)\) return 'stale'/);
+  assert.match(js,/noMore = false; loadingOlder = false; search\(''\)/);
+});
