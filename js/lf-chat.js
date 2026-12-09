@@ -123,7 +123,7 @@
             <button type="button" id="lfcClearAll" hidden>清空所有對話</button>
           </div>
         </div>
-        <div class="lfc-findbar" id="lfcFindBar" hidden><span id="lfcFindN"></span><button id="lfcFindUp" title="上一則（較舊）">˄</button><button id="lfcFindDn" title="下一則（較新）">˅</button></div>
+        <div class="lfc-findbar" id="lfcFindBar" hidden><span id="lfcFindN" role="status" aria-live="polite"></span><button id="lfcFindUp" title="上一則／搜尋更早訊息">˄</button><button id="lfcFindDn" title="下一則（較新）">˅</button></div>
         <div class="lfc-pin" id="lfcPin" hidden>📢<span id="lfcPinText"></span><button id="lfcUnpin" title="取消公告">✕</button></div>
         <div class="lfc-list" id="lfcList"></div>
         <div class="lfc-reply" id="lfcReply" hidden>↩︎<span id="lfcReplyText"></span><button id="lfcReplyX">✕</button></div>
@@ -510,7 +510,7 @@
         if (!latest.length) older = []; // 全部清空
         else { const ids = new Set(latest.map(m => m.id)), first = latest[0].t; // 新訊息把舊的擠出監聽範圍：留在 older，不會從畫面消失
           older = older.concat(msgs.filter(m => !ids.has(m.id) && m.t < first)).filter((m, i, a) => a.findIndex(x => x.id === m.id) === i).sort((a, b) => a.t - b.t); }
-        if (s.docs.length < PAGE) noMore = true;
+        if (s.docs.length < PAGE && !s.metadata.fromCache && !s.metadata.hasPendingWrites) noMore = true;
         const latestIds = new Set(latest.map(m => m.id));
         older = older.filter(m => !latestIds.has(m.id));
         msgs = older.concat(latest);
@@ -612,17 +612,25 @@
       downBtn.hidden = !k; const b = downBtn.querySelector('b'); b.hidden = !k; b.textContent = k > 99 ? '99+' : k;
     }
     list.addEventListener('scroll', () => requestAnimationFrame(() => { downUpd(); if (list.scrollTop < 60) loadOlder(); }), { passive: true });
-    async function loadOlder() { // 捲到最上面：再讀更早的 PAGE 則
-      if (noMore || loadingOlder || !me || !msgs.length || !msgs[0].ts) return;
+    async function loadOlder() { // 捲到最上面或明確要求搜尋更早：逐頁載入
+      if (noMore) return 'end';
+      if (loadingOlder) return 'busy';
+      if (!me || !msgs.length || !msgs[0].ts) return 'unavailable';
+      const session = chatSession, uid = me.uid, oldest = msgs[0];
+      const current = () => chatSession === session && me?.uid === uid;
       loadingOlder = true;
       try {
-        const s = await db.collection('lf_chat_messages').orderBy('ts', 'desc').startAfter(msgs[0].ts).limit(PAGE).get();
-        if (s.docs.length < PAGE) noMore = true;
+        // Timestamp alone can skip messages sharing the page boundary timestamp.
+        const s = await db.collection('lf_chat_messages').orderBy('ts', 'desc')
+          .orderBy(firebase.firestore.FieldPath.documentId(), 'desc').startAfter(oldest.ts, oldest.id).limit(PAGE).get();
+        if (!current()) return 'stale';
+        if (s.docs.length < PAGE && !s.metadata.fromCache && !s.metadata.hasPendingWrites) noMore = true;
         const ids = new Set(msgs.map(m => m.id));
         const add = s.docs.map(d => Object.assign({ id: d.id }, d.data())).map(m => (m.t = ms(m.ts), m)).filter(m => !ids.has(m.id)).reverse();
         if (add.length) { const h = list.scrollHeight; older = add.concat(older); msgs = add.concat(msgs); watchOlder(); render(); list.scrollTop += list.scrollHeight - h; }
-      } catch (e) { console.warn('留言板', e); }
-      finally { loadingOlder = false; }
+        return noMore ? 'end' : add.length ? 'loaded' : 'unavailable';
+      } catch (e) { console.warn('留言板', e); return current() ? 'error' : 'stale'; }
+      finally { if (current()) loadingOlder = false; }
     }
 
     // Keep loaded historical messages in sync without reading unloaded history.
@@ -1330,20 +1338,47 @@
     $('lfcUnpin').onclick = () => confirmInChat('取消這則公告？', '取消公告', () => {
       db.collection('lf_chat_meta').doc('pin').set({ id: '' }).catch(() => toast('無法取消公告'));
     });
-    // 搜尋聊天內容（用分頁列的放大鏡）：打字時標出符合的訊息；Enter 跳到最新一則，再按 Enter 或 ˄ 往舊的找，˅ 往新的
-    let findQ = '', findHits = [], findI = -1;
+    // 只在明確要求往更早搜尋時讀取歷史；每次最多三頁，避免打字時大量讀取。
+    let findQ = '', findHits = [], findI = -1, findRun = null;
     function findMark() {
+      const selected = findHits[findI];
+      findHits = findQ ? msgs.filter(m => !m.unsent && !hidden.has(m.id) && ((m.text || '').toLowerCase().includes(findQ) || (m.bot === 'pinky' ? 'PINKY-L' : prof(m.uid).name).toLowerCase().includes(findQ))).map(m => m.id).reverse() : [];
+      findI = selected ? findHits.indexOf(selected) : -1;
       list.querySelectorAll('.lfc-qhit').forEach(r => r.classList.remove('lfc-qhit'));
       findHits.forEach(id => { const r = list.querySelector(`[data-id="${CSS.escape(id)}"]`); if (r) r.classList.add('lfc-qhit'); });
       $('lfcFindBar').hidden = !findQ;
-      $('lfcFindN').textContent = !findQ ? '' : !findHits.length ? '找不到符合的訊息' : findI < 0 ? findHits.length + ' 則符合，按 Enter 跳過去' : (findI + 1) + ' / ' + findHits.length;
+      const count = !findHits.length ? '目前沒有符合' : findI < 0 ? findHits.length + ' 則符合' : (findI + 1) + ' / ' + findHits.length;
+      $('lfcFindN').textContent = !findQ ? '' : findRun ? '搜尋更早訊息…' : count + (noMore ? '（已載入全部歷史）' : '（按 ˄ 繼續搜尋）');
+      $('lfcFindUp').disabled = !!findRun || (noMore && findI + 1 >= findHits.length);
+      $('lfcFindDn').disabled = !!findRun || findI <= 0;
     }
     function search(q) {
-      findQ = (q || '').toLowerCase(); findI = -1;
-      findHits = findQ ? msgs.filter(m => !m.unsent && !hidden.has(m.id) && ((m.text || '').toLowerCase().includes(findQ) || prof(m.uid).name.toLowerCase().includes(findQ))).map(m => m.id).reverse() : [];
+      const next = (q || '').trim().toLowerCase();
+      if (next !== findQ) { findQ = next; findHits = []; findI = -1; findRun = null; }
       findMark();
     }
-    function findStep(d) { if (!findHits.length) return; if (collapsed) setCollapsed(false); findI = Math.max(0, Math.min(findHits.length - 1, findI + d)); go(findHits[findI]); findMark(); }
+    async function findStep(d) {
+      if (!findQ || !me || findRun) return;
+      if (collapsed) setCollapsed(false);
+      findMark();
+      const jump = i => { findI = i; go(findHits[findI]); findMark(); };
+      if (d < 0) { if (findI > 0) jump(findI - 1); return; }
+      if (findI + 1 < findHits.length) { jump(findI + 1); return; }
+      if (noMore) return;
+      const token = {}, session = chatSession, uid = me.uid, q = findQ;
+      const current = () => findRun === token && chatSession === session && me?.uid === uid && findQ === q;
+      findRun = token; findMark();
+      try {
+        for (let n = 0; n < 3; n++) {
+          const status = await loadOlder();
+          if (!current()) return;
+          findMark();
+          if (findI + 1 < findHits.length) { jump(findI + 1); break; }
+          if (status === 'error' || status === 'unavailable') { toast('暫時無法讀取更早訊息，請再試一次'); break; }
+          if (status !== 'loaded' || noMore) break;
+        }
+      } finally { if (current()) { findRun = null; findMark(); } }
+    }
     $('lfcFindUp').onclick = () => findStep(1);
     $('lfcFindDn').onclick = () => findStep(-1);
 
@@ -1583,7 +1618,7 @@
           window.CLCQuickDrop?.close();
           setOptions(false);
           members = {};
-          msgs = []; older = []; noMore = false;
+          msgs = []; older = []; noMore = false; loadingOlder = false; search('');
           updatePhotoPreview();
           let cachedCollapsed = false;
           try { cachedCollapsed = !!me && localStorage.getItem(collapsedKey(me.uid)) === '1'; } catch (_) {}
