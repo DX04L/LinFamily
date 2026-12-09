@@ -29,5 +29,59 @@
     "adaptive": true,
     "art": "🐞",
     "desc": "第12課・課文閱讀、生字詞語、理解"
+  },
+  {
+    "id": "b-l01",
+    "no": 1,
+    "title": "最美的模樣",
+    "adaptive": true,
+    "term": "b",
+    "art": "☁️",
+    "desc": "童詩、量詞、聯想與短語・研究試行"
+  },
+  {
+    "id": "b-l02",
+    "no": 2,
+    "title": "玩玩具",
+    "adaptive": true,
+    "term": "b",
+    "art": "🪀",
+    "desc": "古今玩具、感官描寫、分號與字形辨析・研究試行"
+  },
+  {
+    "id": "b-l03",
+    "no": 3,
+    "title": "愛玉的變身術",
+    "adaptive": true,
+    "term": "b",
+    "art": "🍋",
+    "desc": "說明順序、手的動作、多感官、字形・研究試行"
+  },
+  {
+    "id": "b-l04",
+    "no": 4,
+    "title": "楊修猜字",
+    "adaptive": true,
+    "term": "b",
+    "art": "🧩",
+    "desc": "漢字拆合、字謎、多音字應、連貫句型・研究試行"
+  },
+  {
+    "id": "b-l05",
+    "no": 5,
+    "title": "唱反調",
+    "adaptive": true,
+    "term": "b",
+    "art": "🎭",
+    "desc": "劇本、相反詞、形近字、多音字、讓步句・研究試行"
+  },
+  {
+    "id": "b-l06",
+    "no": 6,
+    "title": "一飛沖天",
+    "adaptive": true,
+    "term": "b",
+    "art": "🚀",
+    "desc": "成語、因果故事、猴候字形、量詞・研究試行"
   }
 ]

@@ -15,6 +15,7 @@
     for(const [skill,levels] of Object.entries(L.bank||{}))for(const [lv,qs] of Object.entries(levels))qs.forEach((q,i)=>{
       if(!['choice','order','match','circle','fix','zhuyin','typed'].includes(q.t))return;
       let a={...q,id:`${skill}-${lv}-${i}`,skill,level:+lv};
+      if(L.term==='b'&&L.practiceBank?.items?.some(x=>x.id===a.id))a.practiceSource=true;
       if(a.t==='fix'&&a.write){
         let c=L.chars.find(c=>c.c===a.write);a.opts=uniq([a.write,...a.a,...(c?.look||[])]).slice(0,4);a.fa=0;delete a.write;a.q=a.q.replace('寫出','選出');
       }
@@ -184,7 +185,7 @@
       setHead(`三年級國語｜第${L.no}課`);
       const earned=[1,2,3].filter(n=>state.stages[n].earned).length;
       const hh=h=>'💖'.repeat(h)+'🤍'.repeat(3-h);   // 版型與數學單元首頁一致（math/js/unit-runtime.js homeView）
-      app.innerHTML=`<div class="hero"><p>國小國語 3 上</p><h2 class="zy">${zy(L.title)}</h2><p>${esc(L.author)}・三大星星・三個階段各 50 題・共 150 題</p></div>
+      app.innerHTML=`<div class="hero"><p>國小國語 ${L.term==='b'?'3 下・研究試行':'3 上'}</p><h2 class="zy">${zy(L.title)}</h2><p>${esc(L.author)}・三大星星・三個階段各 50 題・共 150 題</p></div>
       <div class="card"><b style="color:var(--main)">📖 先學習・${L.readingMode?'課文導讀':'課文朗讀'}</b><p style="margin:8px 0 12px">${readDone?'已讀完，可重讀。':L.readingMode?'摘要朗讀，可搭配課本。':'先讀課文，可自由跳過。'}</p><a class="btn" href="${href('read')}" style="width:100%">閱讀課文</a><p class="muted" style="margin:10px 0 0;font-size:15px">已經熟悉了？也可以直接選下方關卡。</p></div>
       <div class="card" style="text-align:center">
         <div style="font-size:40px;letter-spacing:8px;color:#e4a522" aria-label="已獲得 ${earned} 顆大星星">${stars()}</div>

@@ -1,0 +1,185 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l03",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "已讀同課評量重點三頁及114下詞義練習；正式段考卷仍缺",
+  "sources": [
+    {
+      "name": "114下語詞練習",
+      "url": "https://wordwall.net/resource/108398526"
+    },
+    {
+      "name": "2022同課評量重點",
+      "url": "https://www.top940.com/top940_images/fileN/CHNE0603NQ.pdf"
+    },
+    {
+      "name": "2025語文焦點",
+      "url": "https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html"
+    }
+  ],
+  "items": [
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "洗愛玉籽主要是為了讓什麼進入水裡？",
+        "opts": [
+          "果膠",
+          "沙粒",
+          "食鹽",
+          "冰塊"
+        ],
+        "a": 0,
+        "ex": "果膠"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個步驟應在搓洗布袋之前？",
+        "opts": [
+          "把愛玉籽裝入袋中綁好",
+          "把成品吃完",
+          "加入冰塊端上桌",
+          "把已凝結的愛玉倒掉"
+        ],
+        "a": 0,
+        "ex": "把愛玉籽裝入袋中綁好"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "說明愛玉製作過程時，最重要的是？",
+        "opts": [
+          "材料與步驟的先後順序",
+          "只說自己喜不喜歡",
+          "只描寫碗的顏色",
+          "只寫日期"
+        ],
+        "a": 0,
+        "ex": "材料與步驟的先後順序"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-1-0",
+      "skill": "pun",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「摸起來滑滑的」主要使用哪種感官？",
+        "opts": [
+          "觸覺",
+          "嗅覺",
+          "視覺",
+          "聽覺"
+        ],
+        "a": 0,
+        "ex": "觸覺"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪一個字與手部動作有關？",
+        "opts": [
+          "搓",
+          "糖",
+          "暑",
+          "凍"
+        ],
+        "a": 0,
+        "ex": "搓"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-3-0",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個句子正確表達步驟？",
+        "opts": [
+          "首先洗手，再準備材料。",
+          "再吃成品，首先洗材料。",
+          "首先昨天，再昨天。",
+          "首先沒有順序。"
+        ],
+        "a": 0,
+        "ex": "首先洗手，再準備材料。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-1-0",
+      "skill": "doctor",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪個詞語寫法正確？",
+        "opts": [
+          "果凍",
+          "果棟",
+          "果陳",
+          "果東"
+        ],
+        "a": 0,
+        "ex": "果凍"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-2-0",
+      "skill": "poly",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「或許」的「或」讀作？",
+        "opts": [
+          "ㄏㄨㄛˋ",
+          "ㄏㄨㄛˊ",
+          "ㄏㄨㄛˇ",
+          "ㄏㄨㄛ"
+        ],
+        "a": 0,
+        "ex": "ㄏㄨㄛˋ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個是「只要……就……」的合理條件句？",
+        "opts": [
+          "只要好好澆水，植物就比較容易生長。",
+          "只要下雨，就昨天。",
+          "只要一本書，就一支筆。",
+          "只要就。"
+        ],
+        "a": 0,
+        "ex": "只要好好澆水，植物就比較容易生長。"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

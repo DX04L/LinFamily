@@ -1,0 +1,185 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l06",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "課程焦點與字表已核；同版正式考卷及逐課測驗仍不足",
+  "sources": [
+    {
+      "name": "2025語文焦點",
+      "url": "https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html"
+    },
+    {
+      "name": "2022生字目錄",
+      "url": "https://file.go100.com.tw/20220224/20220224-table-class.pdf"
+    },
+    {
+      "name": "111課程計畫",
+      "url": "https://www.cp.ptc.edu.tw/storage/134761/134761_111_C-3_3A.pdf"
+    }
+  ],
+  "items": [
+    {
+      "id": "split-1-0",
+      "skill": "split",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「一飛沖天」作為成語，最接近哪個意思？",
+        "opts": [
+          "突然有很出色的表現",
+          "一直走路",
+          "不想嘗試",
+          "向下挖洞"
+        ],
+        "a": 0,
+        "ex": "突然有很出色的表現"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個情境最適合用「大展身手」？",
+        "opts": [
+          "廚藝比賽中展現拿手料理",
+          "安靜睡覺",
+          "忘記帶書",
+          "打翻水杯"
+        ],
+        "a": 0,
+        "ex": "廚藝比賽中展現拿手料理"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "chars-3-0",
+      "skill": "chars",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「猴子」的第一個字應該是？",
+        "opts": [
+          "猴",
+          "候",
+          "侯",
+          "喉"
+        ],
+        "a": 0,
+        "ex": "猴"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-1-0",
+      "skill": "make",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪個量詞使用正確？",
+        "opts": [
+          "一片笑聲",
+          "一枝笑聲",
+          "一顆笑聲",
+          "一隻笑聲"
+        ],
+        "a": 0,
+        "ex": "一片笑聲"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "故事的起因是指什麼？",
+        "opts": [
+          "事件為什麼開始",
+          "故事最後的頁碼",
+          "作者的姓名",
+          "角色的總數"
+        ],
+        "a": 0,
+        "ex": "事件為什麼開始"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "整理故事因果時，哪個順序較合理？",
+        "opts": [
+          "起因、經過、結果",
+          "結果、頁碼、作者",
+          "作者、結果、字數",
+          "任意排列"
+        ],
+        "a": 0,
+        "ex": "起因、經過、結果"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-1-0",
+      "skill": "doctor",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪個詞語寫法正確？",
+        "opts": [
+          "觀察",
+          "歡察",
+          "灌察",
+          "勸察"
+        ],
+        "a": 0,
+        "ex": "觀察"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-2-0",
+      "skill": "poly",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「觀察」的「觀」讀作？",
+        "opts": [
+          "ㄍㄨㄢ",
+          "ㄍㄨㄢˋ",
+          "ㄎㄨㄢ",
+          "ㄍㄨㄤ"
+        ],
+        "a": 0,
+        "ex": "ㄍㄨㄢ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「一片混亂」中的「片」主要表示什麼？",
+        "opts": [
+          "一種遍及一定範圍的情況",
+          "一個人的姓名",
+          "一張紙的厚度",
+          "物品的重量"
+        ],
+        "a": 0,
+        "ex": "一種遍及一定範圍的情況"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

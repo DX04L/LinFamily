@@ -86,7 +86,7 @@
   // ---- 作答統計：每個帳號每個題型的答對／答錯次數（彙總，不存逐題明細，省讀取量）----
   var pend = {}, n = 0, timerF = null;
   function sub() { var p = location.pathname; return /\/chinese\//.test(p) ? 'chinese' : /\/math\//.test(p) ? 'math' : 'other'; }
-  function lesson() { var m = location.pathname.match(/learn-hannah\/(?:math|chinese\/3gd)\/?([^\/]*)/); var h = (location.hash.match(/#\/(?:u\/)?([a-z]\d+)/i) || [])[1]; return (m && m[1] && m[1] !== 'index.html' ? m[1].replace(/\.html$/, '') : '') || h || 'home'; }
+  function lesson() { var m = location.pathname.match(/learn-hannah\/(?:math|chinese\/3gd)\/?([^\/]*)/); var h = (location.hash.match(/#\/(?:u\/)?((?:b-)?l\d+|[a-z]\d+)/i) || [])[1]; return (m && m[1] && m[1] !== 'index.html' ? m[1].replace(/\.html$/, '') : '') || h || 'home'; }
   function flush() {
     clearTimeout(timerF); timerF = null;
     var keys = Object.keys(pend); if (!keys.length || !window.SchoolAuth.user) return;

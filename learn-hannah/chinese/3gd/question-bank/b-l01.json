@@ -1,0 +1,167 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l01",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "課程焦點及字表核對；同版正式卷尚未讀到",
+  "sources": [
+    {
+      "name": "2026導讀",
+      "url": "https://likethinking.com/blog/educating-beyond-textbooks-the-most-beautiful-form"
+    },
+    {
+      "name": "2025語文焦點",
+      "url": "https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html"
+    },
+    {
+      "name": "2022生字目錄",
+      "url": "https://file.go100.com.tw/20220126/20220126-table-class.pdf"
+    }
+  ],
+  "items": [
+    {
+      "id": "pun-1-0",
+      "skill": "pun",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪句最能表現聯想？",
+        "opts": [
+          "白雲像一隻大白兔。",
+          "天上有雲。",
+          "今天是星期四。",
+          "窗戶關著。"
+        ],
+        "a": 0,
+        "ex": "白雲像一隻大白兔。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "量詞用得正確的是？",
+        "opts": [
+          "一首歌曲",
+          "一枝歌曲",
+          "一顆歌曲",
+          "一條歌曲"
+        ],
+        "a": 0,
+        "ex": "一首歌曲"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-3-0",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個短語是形容外形再接動作？",
+        "opts": [
+          "長長的尾巴輕輕擺動",
+          "尾巴",
+          "擺動",
+          "長長的"
+        ],
+        "a": 0,
+        "ex": "長長的尾巴輕輕擺動"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "讀童詩時，哪個方式最能發現作者的想像？",
+        "opts": [
+          "找出事物與聯想到的形象",
+          "只數每行幾個字",
+          "只看頁碼",
+          "只找作者名字"
+        ],
+        "a": 0,
+        "ex": "找出事物與聯想到的形象"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-2-0",
+      "skill": "idea",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個最適合做觀雲童詩的主題？",
+        "opts": [
+          "用想像觀察景物的變化",
+          "背誦乘法表",
+          "整理書包",
+          "查地圖"
+        ],
+        "a": 0,
+        "ex": "用想像觀察景物的變化"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個量詞需要修正？",
+        "opts": [
+          "一隻歌",
+          "一朵雲",
+          "一對翅膀",
+          "一張紙"
+        ],
+        "a": 0,
+        "ex": "一隻歌"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-1-0",
+      "skill": "poly",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「模型」的「模」讀作？",
+        "opts": [
+          "ㄇㄛˊ",
+          "ㄇㄨˊ",
+          "ㄇㄛˋ",
+          "ㄇㄛˇ"
+        ],
+        "a": 0,
+        "ex": "ㄇㄛˊ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「搗亂」中「亂」表示什麼？",
+        "opts": [
+          "沒有秩序",
+          "非常安靜",
+          "仔細整理",
+          "速度很快"
+        ],
+        "a": 0,
+        "ex": "沒有秩序"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

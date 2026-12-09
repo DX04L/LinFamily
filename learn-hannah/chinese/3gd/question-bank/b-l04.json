@@ -1,0 +1,171 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l04",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "同課語詞題可讀；未取得完整學校考卷",
+  "sources": [
+    {
+      "name": "同課語詞配對",
+      "url": "https://wordwall.net/resource/70356345"
+    },
+    {
+      "name": "2025語文焦點",
+      "url": "https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html"
+    },
+    {
+      "name": "2022生字目錄",
+      "url": "https://file.go100.com.tw/20220126/20220126-table-class.pdf"
+    },
+    {
+      "name": "111教學成果",
+      "url": "https://sites.google.com/korrnell.hcc.edu.tw/111th-learning-outcomes/g3"
+    }
+  ],
+  "items": [
+    {
+      "id": "split-1-0",
+      "skill": "split",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「門」內加上「口」組成哪個字？",
+        "opts": [
+          "問",
+          "聞",
+          "閃",
+          "閉"
+        ],
+        "a": 0,
+        "ex": "問"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「門」內加上「活」組成哪個字？",
+        "opts": [
+          "闊",
+          "閒",
+          "問",
+          "間"
+        ],
+        "a": 0,
+        "ex": "闊"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「木」和「昜」可以組成哪個字？",
+        "opts": [
+          "楊",
+          "揚",
+          "陽",
+          "場"
+        ],
+        "a": 0,
+        "ex": "楊"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-1-0",
+      "skill": "poly",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「應該」的「應」讀作？",
+        "opts": [
+          "ㄧㄥ",
+          "ㄧㄥˋ",
+          "ㄧㄥˊ",
+          "ㄧㄥˇ"
+        ],
+        "a": 0,
+        "ex": "ㄧㄥ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪句正確使用「一……便……」？",
+        "opts": [
+          "他一看見題目，便開始思考。",
+          "他一便昨天。",
+          "便一看見。",
+          "一朵便花。"
+        ],
+        "a": 0,
+        "ex": "他一看見題目，便開始思考。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "猜漢字謎時，最適合先做什麼？",
+        "opts": [
+          "觀察字的部件與提示",
+          "只看頁碼",
+          "隨便猜一個字",
+          "把所有字唸一遍"
+        ],
+        "a": 0,
+        "ex": "觀察字的部件與提示"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-1-0",
+      "skill": "idea",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "這類猜字故事主要展現什麼？",
+        "opts": [
+          "漢字的趣味與人物的智慧",
+          "重量的換算",
+          "怎樣畫圓",
+          "一天有幾小時"
+        ],
+        "a": 0,
+        "ex": "漢字的趣味與人物的智慧"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-2-0",
+      "skill": "doctor",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個詞語用字正確？",
+        "opts": [
+          "思考",
+          "恩考",
+          "司考",
+          "私考"
+        ],
+        "a": 0,
+        "ex": "思考"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

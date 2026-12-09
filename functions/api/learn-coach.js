@@ -33,9 +33,9 @@ export async function onRequestPost({request,env}){
     if(!['coach','expression'].includes(p.kind))return json({ok:false},400);
     const clip=(x,n)=>String(x??'').slice(0,n);
     const count=x=>Math.max(0,Math.min(100000,Math.floor(Number(x)||0)));
-    const lessons={l08:'南一三上第八課：魔髮哥哥',l09:'南一三上第九課：穿白袍的醫生伯伯',l11:'南一三上第十一課：石虎的告白',l12:'南一三上第十二課：昆蟲的保命妙招'};
+    const lessons={"b-l01":"南一三下第1課：最美的模樣","b-l02":"南一三下第2課：玩玩具","b-l03":"南一三下第3課：愛玉的變身術","b-l04":"南一三下第4課：楊修猜字","b-l05":"南一三下第5課：唱反調","b-l06":"南一三下第6課：一飛沖天",l08:'南一三上第八課：魔髮哥哥',l09:'南一三上第九課：穿白袍的醫生伯伯',l11:'南一三上第十一課：石虎的告白',l12:'南一三上第十二課：昆蟲的保命妙招'};
     const punLabels={l09:'聯想與修辭',l11:'自述與修辭',l12:'列舉與說明'};
-    const lesson=lessons[p.lesson]||lessons.l08;
+    const lesson=lessons[p.lesson];if(!lesson)return json({ok:false,error:'unknown_lesson'},400);
     const skills=(Array.isArray(p.skills)?p.skills:[]).slice(0,9).filter(x=>SKILLS.includes(x.skill)).map(x=>({skill:x.skill,label:x.skill==='pun'?(punLabels[p.lesson]||LABELS.pun):LABELS[x.skill],n:count(x.n),wrong:Math.min(count(x.n),count(x.wrong))}));
     const data=p.kind==='coach'?{kind:p.kind,lesson,skills,stage:[1,2,3].includes(p.stage)?p.stage:null,topic:SKILLS.includes(p.topic)?p.topic:null,correct:typeof p.correct==='boolean'?p.correct:null}:{kind:p.kind,lesson,question:clip(p.question,350),reference:clip(p.reference,350),answer:clip(p.answer,500)};
     if(p.kind==='expression'&&(!data.question||!data.answer))return json({ok:false},400);

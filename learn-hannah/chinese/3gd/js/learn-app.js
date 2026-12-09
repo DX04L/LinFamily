@@ -8,7 +8,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205f';
+  const APP_VER = '20261209b';
   const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
@@ -246,6 +246,7 @@
       const get=async path=>{const r=await fetch(path+'?v='+APP_VER);if(!r.ok)throw Error('Load failed: '+path);return r.json();};
       const L=await get('lessons/'+id+'.json');
       if(['l08','l09','l11','l12'].includes(id))L.examBank=await get('question-bank/'+id+'.json');
+      if(L.term==='b'){const b=await get('question-bank/'+id+'.json');if(b.schema!=='edu-practice-bank-v1'||b.lesson!==id)throw Error('Invalid practice bank');L.practiceBank=b;}
       return L;
     })().catch(e=>{delete cache[id];throw e;});
     return cache[id];
@@ -353,7 +354,8 @@
 
   async function listView() {   // 版型與數學共用：school/course-list.js（新增課程只要改 lessons/index.json）
     head('三年級國語', false);
-    const list = await fetch('lessons/index.json?v=20261207j').then(r => r.json());
+    const all = await fetch('lessons/index.json?v=20261209b').then(r => r.json());
+    const list=all.filter(l=>l.term!=='b');
     SchoolCourseList.render(app, {
       icon: 'apple-touch-icon.png', title: '三年級國語', subtitle: '南一版・選一課開始', note: '題目依南一版課本，並參考各校期末卷與課綱歸納。', term: '三年級上學期', meta: `南一版・${list.length} 課`,
       courses: list.map(l => ({
@@ -365,6 +367,8 @@
         }
       }))
     });
+    const lower=document.createElement('div');app.appendChild(lower);const listB=all.filter(l=>l.term==='b');
+    SchoolCourseList.render(lower,{title:'三年級國語',subtitle:'南一版・期中研究試行',term:'三年級下學期',meta:'南一版・'+listB.length+' 課',note:'導讀、生字、詞語與原創練習已建；正式近年考卷與最新習寫圈詞待核。',courses:listB.map(l=>({href:'#/'+l.id,name:zy(l.title),desc:l.desc,art:l.art,progress:()=>{const ad=store.get('linfamily_learn_3gd_adaptive_v1_'+l.id,null);const n=[1,2,3].filter(k=>ad?.stages?.[k]?.earned).length;return{stars:n,text:'通過 '+n+' / 3 關',pct:n/3*100};}}))});
   }
 
   function lessonView(L) {
