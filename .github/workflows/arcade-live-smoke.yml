@@ -5,6 +5,7 @@ on:
     paths:
       - 'games/pac-man/**'
       - 'games/brick-breaker/**'
+      - 'games/donkey-kong/**'
       - 'index.html'
       - '.github/workflows/arcade-live-smoke.yml'
   workflow_dispatch:
@@ -22,13 +23,17 @@ jobs:
           from pathlib import Path
           import json
           root = Path('index.html').read_text()
-          for slug in ('pac-man','brick-breaker'):
+          for slug in ('pac-man','brick-breaker','donkey-kong'):
               game = Path('games') / slug
               assert slug in root
               for file in ('index.html','icon.svg','manifest.webmanifest','sw.js'):
                   assert (game/file).is_file()
               assert json.loads((game/'manifest.webmanifest').read_text())['start_url'] == './'
           PY
+      - name: Donkey Kong engine smoke
+        run: |
+          node --check games/donkey-kong/game.js
+          node games/donkey-kong/engine.test.cjs
       - name: Verify Cloudflare production pages
         run: |
           set -eu
@@ -48,7 +53,13 @@ jobs:
                curl -fsSL --max-time 12 https://linfamily.pages.dev/games/pac-man/icon.svg -o /tmp/pac.svg &&
                grep -q '<svg' /tmp/pac.svg &&
                curl -fsSL --max-time 12 https://linfamily.pages.dev/games/brick-breaker/icon.svg -o /tmp/brick.svg &&
-               grep -q '<svg' /tmp/brick.svg; then
+               grep -q '<svg' /tmp/brick.svg &&
+               curl -fsSL --max-time 12 https://linfamily.pages.dev/games/donkey-kong/ -o /tmp/kong.html &&
+               grep -q 'Donkey Kong' /tmp/kong.html &&
+               grep -q 'engine.js?v=1' /tmp/kong.html &&
+               grep -q 'donkey-kong' /tmp/lf.html &&
+               curl -fsSL --max-time 12 https://linfamily.pages.dev/games/donkey-kong/icon.svg -o /tmp/kong.svg &&
+               grep -q '<svg' /tmp/kong.svg; then
               echo 'LF production game pages, icons and cabinet publication code verified'
               exit 0
             fi

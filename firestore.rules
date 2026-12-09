@@ -516,6 +516,14 @@ service cloud.firestore {
       allow delete: if isSuper();
     }
 
+    match /lf_arcade_donkey_kong_board/{entry} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 10;
+      allow create: if arcadeEntry(entry);
+      allow update: if arcadeEntry(entry) && resource.data.owner == request.auth.uid && request.resource.data.score > resource.data.score;
+      allow delete: if isSuper();
+    }
+
     // ── Old Pinky Jump Top 10 (replaced by the boards above; kept for the super user's merge).
     match /pinky_jump_scores/{entry} {
       allow get: if true;
