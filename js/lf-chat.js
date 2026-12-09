@@ -394,7 +394,7 @@
     let note = '';
     const feature = h('<dialog class="lf-dialog lf-family-feature" aria-labelledby="lfFamilyFeatureTitle"></dialog>');
     root.after(feature);
-    const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,getSession:()=>chatSession,profile:prof,send,toast});
+    const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,getSession:()=>chatSession,getVisible:()=>visible,reminderToast:opt.toast,profile:prof,send,toast});
     const messengerPreview = window.LFMessengerPreview?.create({getUser:()=>me,getSession:()=>chatSession,feature});
     const familyAlbum = window.LFFamilyAlbum?.create({db,feature,h,getUser:()=>me,getSession:()=>chatSession,getPhotos:()=>chatPhotos(),isHidden:id=>hidden.has(id),loadOlder,historyEnd:()=>noMore,viewer,now:()=>FV.serverTimestamp()});
     let startedOutsideAlbum = false;
@@ -1782,6 +1782,7 @@
         $('lfcClearAll').hidden = !isSuper();
         if (was !== (me && me.uid)) {
           // Never let a pending write or draft affect another signed-in session.
+          familyCollab?.stopReminder();
           ++chatSession; sendingText = null; replyInFlight.clear(); input.value = ''; setReply(null); grow(); sendIcon();
           exitBulk();
           if (closeOverlay) closeOverlay(false);
@@ -1804,6 +1805,7 @@
         }
         if (!me) { stop(); msgs = []; list.replaceChildren(); opt.tabDot && opt.tabDot(false); return; }
         if (was !== me.uid) start();
+        familyCollab?.syncReminder();
       },
       account() { if (me) avatarPicker(false); },
       refreshBadge() { lastBadge = -1; dot(); },
@@ -1812,7 +1814,7 @@
       search, findNext: () => findStep(1),
       prepareSwipe() { familyDesk.relayout(); fit(); },
       show(on) {
-        visible = on; dot(); document.body.classList.toggle('lf-tab-family', on);
+        visible = on; familyCollab?.syncReminder(); dot(); document.body.classList.toggle('lf-tab-family', on);
         if (!on) {
           if (!bulkBusy) exitBulk();
           if (feature.open) feature.close();
