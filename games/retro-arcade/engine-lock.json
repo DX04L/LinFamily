@@ -1,6 +1,6 @@
 {
   "repository": "DX04L/shared-engines",
-  "revision": "256920b167aae8003cefbff10d5f7dbd44aa719a",
+  "revision": "59b59a98dfad3a0d994ccd5a4c347b336201f57f",
   "source": "games-engine",
   "files": {
     "catalog.v1.js": "ddd6cc429045f88b495b0c559be0804020489b63",
@@ -21,7 +21,7 @@
     "engine.test.cjs": "affedcc247c96402e4761b71e8f662ace5258362",
     "pacman.v1.js": "d0da7d4c8e37f5544b6ab06a167806ed71bae2ce",
     "mario.v1.js": "6dd10707fd622d7878d64c34ffcbce604e5bad5b",
-    "adaptive-maze.v1.js": "47470639d15e65ed8a2ea61b3a0b83800d7482c8",
+    "adaptive-maze.v1.js": "daf3d617f93083a6b95ab71892b8dd11c0b6e0d2",
     "adaptive.test.cjs": "64c0f583b868086ed4b983df2bc33e4c9312a8aa",
     "qbert-adaptive.v1.js": "8b0fe34f823d60e10b6d84705473e4a1434f9591"
   }

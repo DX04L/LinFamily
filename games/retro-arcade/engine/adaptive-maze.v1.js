@@ -1,13 +1,13 @@
 /* Full-area connected Pac-Man maze. Randomized spanning tree + loops; never disconnected pellets. */
 (function(E){'use strict';
 const {base,rect,circle,damage,clamp}=E,D=[[1,0],[0,1],[-1,0],[0,-1]],KEY=['right','down','left','up'],C=['#ff425a','#ff9ece','#43d7ef','#ffb15d'];
-function create(id,w,h,seed){const s=base(id,w,h,seed);s.cols=Math.max(13,Math.floor(w/17)|1);s.rows=Math.max(13,Math.floor(h/17)|1);s.cellX=w/s.cols;s.cellY=h/s.rows;setup(s,true);return s}
+function create(id,w,h,seed){const s=base(id,w,h,seed);s.cols=Math.max(13,Math.floor(w/25)|1);s.rows=Math.max(13,Math.floor(h/25)|1);s.cellX=w/s.cols;s.cellY=h/s.rows;setup(s,true);return s}
 function setup(s,fresh){const c=s.cols,r=s.rows,idx=(x,y)=>y*c+x;
 if(fresh){const m=Array.from({length:r},()=>Array(c).fill(1)),stack=[[1,1]];m[1][1]=0;
 while(stack.length){const [x,y]=stack[stack.length-1],opts=D.map(([dx,dy])=>[x+2*dx,y+2*dy,dx,dy]).filter(([a,b])=>a>0&&b>0&&a<c-1&&b<r-1&&m[b][a]);if(!opts.length){stack.pop();continue}const[a,b,dx,dy]=opts[Math.floor(s.random()*opts.length)];m[y+dy][x+dx]=m[b][a]=0;stack.push([a,b])}
 // Remove a subset of separating walls to create loops and four-way intersections.
 for(let y=1;y<r-1;y++)for(let x=1;x<c-1;x++)if(m[y][x]&&((x%2===0)!==(y%2===0))&&((!m[y][x-1]&&!m[y][x+1])||(!m[y-1][x]&&!m[y+1][x]))&&s.random()<.32)m[y][x]=0;
-const tunnel=(Math.floor(r/2)|1);m[tunnel][0]=m[tunnel][c-1]=0;m[tunnel][1]=m[tunnel][c-2]=0;s.tunnel=tunnel;s.map=m;s.food=new Set();s.powerDots=new Set();s.fruits=new Map();
+const tunnel=(Math.floor(r/2)|1);m[tunnel][0]=m[tunnel][c-1]=0;m[tunnel][1]=m[tunnel][c-2]=0;s.tunnel=tunnel;s.map=m;s.wallPath=null;s.food=new Set();s.powerDots=new Set();s.fruits=new Map();
 for(let y=1;y<r-1;y++)for(let x=1;x<c-1;x++)if(!m[y][x])s.food.add(idx(x,y));
 const power=[[1,1],[c-2,1],[1,r-2],[c-2,r-2]];for(let y=5;y<r-4;y+=12)for(let x=5;x<c-4;x+=12)power.push([x|1,y|1]);for(const [x,y] of power){let k=idx(x,y);s.food.delete(k);s.powerDots.add(k)}
 const cells=[...s.food];for(let i=0;i<Math.min(12,Math.max(2,Math.floor(c*r/220)));i++){const k=cells[Math.floor(s.random()*cells.length)];if(k!==undefined)s.fruits.set(k,100+100*(i%3))}}
@@ -24,7 +24,7 @@ for(const a of s.ghosts)a.wait=Math.max(0,a.wait-dt);
 if(s.gClock<=0){s.gClock+=s.gi=s.power?.18:Math.max(.09,.14-s.level*.003);for(let i=0;i<s.ghosts.length;i++){const a=s.ghosts[i];if(a.wait>0)continue;let dirs=[0,1,2,3].filter(d=>dest(s,a,d));if(dirs.length>1)dirs=dirs.filter(d=>d!==(a.dir+2)%4);if(!dirs.length)continue;let tx=p.x,ty=p.y;if(i%4===1){tx+=D[p.dir][0]*4;ty+=D[p.dir][1]*4}if(i%4===2&&s.round%23<6){tx=s.cols-2;ty=1}const dist=d=>{const[x,y]=dest(s,a,d);return (x-tx)**2+(y-ty)**2};dirs.sort((a,b)=>(s.power?-1:1)*(dist(a)-dist(b)));const d=s.random()<.12?dirs[Math.floor(s.random()*dirs.length)]:dirs[0];move(a,dest(s,a,d),d)}if(collide(s))return}
 if(!s.food.size&&!s.powerDots.size){s.level++;setup(s,true)}}
 function draw(g,s){rect(g,0,0,s.w,s.h,'#000');const ux=s.cellX,uy=s.cellY,u=Math.min(ux,uy),pt=(x,y)=>[(x+.5)*ux,(y+.5)*uy],wall=(x,y)=>y<0||y>=s.rows||x<0||x>=s.cols||s.map[y][x];
-g.strokeStyle='#2855ef';g.lineWidth=Math.max(1.5,u*.13);g.lineJoin='round';g.beginPath();for(let y=0;y<s.rows;y++)for(let x=0;x<s.cols;x++){if(!wall(x,y))continue;let a=x*ux,b=y*uy;if(!wall(x-1,y)){g.moveTo(a+ux*.15,b);g.lineTo(a+ux*.15,b+uy)}if(!wall(x+1,y)){g.moveTo(a+ux*.85,b);g.lineTo(a+ux*.85,b+uy)}if(!wall(x,y-1)){g.moveTo(a,b+uy*.15);g.lineTo(a+ux,b+uy*.15)}if(!wall(x,y+1)){g.moveTo(a,b+uy*.85);g.lineTo(a+ux,b+uy*.85)}}g.stroke();
+g.strokeStyle='#2855ef';g.lineWidth=Math.max(1.5,u*.13);g.lineJoin='round';const cached=typeof Path2D!=='undefined';let path=cached?s.wallPath:null;if(!path){path=cached?new Path2D():g;if(!cached)g.beginPath();for(let y=0;y<s.rows;y++)for(let x=0;x<s.cols;x++){if(!wall(x,y))continue;let a=x*ux,b=y*uy;if(!wall(x-1,y)){path.moveTo(a+ux*.15,b);path.lineTo(a+ux*.15,b+uy)}if(!wall(x+1,y)){path.moveTo(a+ux*.85,b);path.lineTo(a+ux*.85,b+uy)}if(!wall(x,y-1)){path.moveTo(a,b+uy*.15);path.lineTo(a+ux,b+uy*.15)}if(!wall(x,y+1)){path.moveTo(a,b+uy*.85);path.lineTo(a+ux,b+uy*.85)}}if(cached)s.wallPath=path;}if(cached)g.stroke(path);else g.stroke();
 g.fillStyle='#ffdbab';g.beginPath();for(const k of s.food){const[x,y]=pt(k%s.cols,Math.floor(k/s.cols));g.moveTo(x+u*.085,y);g.arc(x,y,u*.085,0,Math.PI*2)}g.fill();
 if(Math.floor(s.t*5)%2===0)for(const k of s.powerDots)circle(g,...pt(k%s.cols,Math.floor(k/s.cols)),u*.25,'#ffe0b0');for(const [k,v] of s.fruits){const[x,y]=pt(k%s.cols,Math.floor(k/s.cols));circle(g,x-u*.13,y,u*.18,'#ff4d67');circle(g,x+u*.13,y,u*.18,'#ff4d67');rect(g,x,y-u*.34,2,u*.19,'#6bdc7e')}
 function visual(a,f){const x0=a.oldX??a.x,y0=a.oldY??a.y;let dx=a.x-x0;if(Math.abs(dx)>s.cols/2)dx-=Math.sign(dx)*s.cols;if(Math.abs(dx)>1||Math.abs(a.y-y0)>1)return pt(a.x,a.y);return pt(((x0+dx*f+.5)%s.cols+s.cols)%s.cols-.5,y0+(a.y-y0)*f)}

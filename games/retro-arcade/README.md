@@ -8,3 +8,5 @@ Cabinet v2: the one-time `retro-arcade-single-v2` migration marks the three lega
 
 ## Adaptive v2
 Only Original and Adaptive are user-visible. The existing `super` query alias and internal score namespace remain compatible; new links use `adaptive`. Original smooth motion and pixel art are separate concepts. Adaptive uses the stage aspect ratio, true maze/board generation and per-game expansion; desktop no touch controls, mobile retains them with swipe, drag, tap and opt-in device orientation. Scoreboard overlay frees stage space. Resize before start regenerates the world; during play a changed aspect ratio pauses and offers restarting to fill the new viewport or preserving the old run. Existing scores untouched. Pinned shared engine 256920b167aae8003cefbff10d5f7dbd44aa719a.
+
+Adaptive Pac-Man readable tile size + cached wall path: pinned 59b59a98dfad3a0d994ccd5a4c347b336201f57f.
