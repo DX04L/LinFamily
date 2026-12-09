@@ -83,6 +83,15 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
     const sibling=CLCOfflinePages.createPageSnapshotStore(new URL('../../ya/',scope).href,'chord-a4');
     if((await sibling.read()).length!==0)throw Error('binary snapshot scope leak');
   });
+  // Synthetic 16:9 snapshot exercises the actual deployed binary reader, not real song content.
+  await page.evaluate(async()=>{
+    const scope=new URL('../',location.href),canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;
+    const g=canvas.getContext('2d');g.fillStyle='#0a0c10';g.fillRect(0,0,1280,720);g.fillStyle='white';g.font='48px sans-serif';g.fillText('PPT fixture',40,100);
+    const image=await new Promise((ok,no)=>canvas.toBlob(b=>b?ok(b):no(Error('fixture encode')),'image/jpeg',.88));
+    const store=CLCOfflinePages.createPageSnapshotStore(scope.href,'hymn-ppt');await store.save({id:'mounted-ppt-fixture',title:'PPT 掛載驗收範本',pages:[image]});
+    const a4=CLCOfflinePages.createPageSnapshotStore(scope.href,'chord-a4');if((await a4.read()).some(d=>d.id==='mounted-ppt-fixture'))throw Error('collection leak');
+    const sibling=CLCOfflinePages.createPageSnapshotStore(new URL('../../ya/',scope).href,'hymn-ppt');if((await sibling.read()).length)throw Error('scope leak');
+  });
   // Every mounted cache coexists in a single browser profile; parent must never delete child cache.
   assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return ['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'].every(p=>keys.includes('clc-offline-'+p+'-5-integration'));}),true);
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
@@ -116,6 +125,12 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
   await page.getByRole('button',{name:'移除此 A4 譜面'}).click();
   await page.getByText('尚未儲存 A4 譜面').waitFor();
   console.log('PASS actual mounted A4 JPEG snapshot decoding, scope isolation and removal while disconnected');
+  await page.locator('#pptSavedList summary').click();
+  await page.waitForFunction(()=>{const img=document.querySelector('#pptSavedList img');return img?.complete&&img.naturalWidth===1280&&img.naturalHeight===720});
+  await page.getByRole('button',{name:'移除此 PPT 投影片'}).click();
+  await page.getByText('尚未儲存 PPT 投影片').waitFor();
+  console.log('PASS actual mounted 16:9 PPT JPEG snapshot decoding, collection isolation and removal while disconnected');
+
 
 
 
