@@ -8,7 +8,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205f';
+  const APP_VER = '20261209-paired6';
   const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
@@ -246,6 +246,7 @@
       const get=async path=>{const r=await fetch(path+'?v='+APP_VER);if(!r.ok)throw Error('Load failed: '+path);return r.json();};
       const L=await get('lessons/'+id+'.json');
       if(['l08','l09','l11','l12'].includes(id))L.examBank=await get('question-bank/'+id+'.json');
+      if(L.term==='b'||L.researchPilot){const b=await get('question-bank/'+id+'.json');if(b.schema!=='edu-practice-bank-v1'||b.lesson!==id)throw Error('Invalid practice bank');L.practiceBank=b;}
       return L;
     })().catch(e=>{delete cache[id];throw e;});
     return cache[id];
@@ -334,7 +335,7 @@
     const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (window.SchoolHelp) { SchoolHelp.fab(); SchoolHelp.show(!p.length); }   // 使用說明按鈕只在課程清單頁顯示，做題畫面不放
     try {
-      if (!p.length) { curL = null; return listView(); }
+      if (!p.length) { const previous=curL; curL = null; return listView(previous ? (previous.id.startsWith('b-')?'b':'a') : null); }
       const L = curL = await loadLesson(p[0]);
       if (p[1] === 'read') return readView(L);
       if ((L.id === 'l08' || L.adaptive) && window.LearnChineseAdaptive) {
@@ -351,13 +352,20 @@
     } catch (e) { console.error(e); app.innerHTML = '<p class="muted">找不到這一課。</p>'; }
   }
 
-  async function listView() {   // 版型與數學共用：school/course-list.js（新增課程只要改 lessons/index.json）
+  function lessonCardName(l) {
+    const no = Number(l.no);
+    const nums = ['','一','二','三','四','五','六','七','八','九','十','十一','十二'];
+    return (Number.isInteger(no) && no > 0 ? `第${nums[no] || no}課｜` : '') + zy(l.title);
+  }
+
+  async function listView(returnTerm) {   // 版型與數學共用：school/course-list.js（新增課程只要改 lessons/index.json）
     head('三年級國語', false);
-    const list = await fetch('lessons/index.json?v=20261207j').then(r => r.json());
+    const all = await fetch('lessons/index.json?v='+APP_VER).then(r => r.json());
+    const list=all.filter(l=>l.term!=='b');
     SchoolCourseList.render(app, {
       icon: 'apple-touch-icon.png', title: '三年級國語', subtitle: '南一版・選一課開始', note: '題目依南一版課本，並參考各校期末卷與課綱歸納。', term: '三年級上學期', meta: `南一版・${list.length} 課`,
       courses: list.map(l => ({
-        href: `#/${l.id}`, name: zy(l.title), desc: l.desc || `第${l.no}課`, art: l.art || String(l.no),
+        href: `#/${l.id}`, name: lessonCardName(l), desc: l.desc || `第${l.no}課`, art: l.art || String(l.no),
         progress: () => {
           const p = store.get(KEY(l.id), null), ad = store.get('linfamily_learn_3gd_adaptive_v1_' + l.id, null);
           if (ad) { const n = [1, 2, 3].filter(k => ad.stages?.[k]?.earned).length; return { stars: n, text: `通過 ${n} / 3 關`, pct: n / 3 * 100 }; }
@@ -365,6 +373,10 @@
         }
       }))
     });
+    const lower=document.createElement('div');app.appendChild(lower);const listB=all.filter(l=>l.term==='b');
+    SchoolCourseList.render(lower,{title:'三年級國語',subtitle:'南一版・全學期研究試行',term:'三年級下學期',meta:'南一版・'+listB.length+' 課',note:'導讀、生字、詞語與原創練習已建；正式近年考卷與最新習寫圈詞待核。',courses:listB.map(l=>({href:'#/'+l.id,name: lessonCardName(l),desc:l.desc,art:l.art,progress:()=>{const ad=store.get('linfamily_learn_3gd_adaptive_v1_'+l.id,null);const n=[1,2,3].filter(k=>ad?.stages?.[k]?.earned).length;return{stars:n,text:'通過 '+n+' / 3 關',pct:n/3*100};}}))});
+    // Back navigation restores the semester containing the lesson just visited.
+    if(returnTerm==='a'||returnTerm==='b'){const terms=app.querySelectorAll('.course-term');if(terms[returnTerm==='b'?1:0])terms[returnTerm==='b'?1:0].open=true;}
   }
 
   function lessonView(L) {
@@ -687,7 +699,7 @@
   // ---------- 題型 ----------
   // 每個題型呼叫 ctl.submit(ok, { hint, reveal })：答錯時回傳 true＝可以再試（題型自己恢復可作答）
   function renderQ(L, q, box, done) {
-    const _done = done; done = r => { try { window.SchoolStats && SchoolStats.log({ k: q.t || q.id, ok: !!(r && r.ok) }); } catch (_) {} _done(r); };
+    const _done = done; done = r => { try { window.SchoolStats && SchoolStats.log({ k: q.familyId || q.parentId || q.id || q.t, ok: !!(r && r.ok) }); } catch (_) {} _done(r); };
     const cls = q.plain ? 'plain' : 'zy';
     box.innerHTML = `<p class="q ${cls}">${zy(q.q)}</p><div id="qa"></div><div id="hint"></div>`;
     const qa = box.querySelector('#qa'), hint = box.querySelector('#hint');

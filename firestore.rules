@@ -43,6 +43,28 @@ service cloud.firestore {
       allow get, create, update: if signedIn() && myEmail() == email && canStudy();
       allow get: if isSchoolAdmin();
     }
+    // Family-imported questions: private to the signed-in account. No public corpus promotion.
+    match /school_personal_questions/{email}/items/{id} {
+      allow read, delete: if signedIn() && myEmail() == email && canStudy();
+      allow create, update: if signedIn() && myEmail() == email && canStudy()
+        && request.resource.data.keys().hasOnly(['subject','term','lesson','q','opts','a','ex','skill','level','reportedWrong','sourceDate','source','id','createdAt','sourceBatch','sourceFingerprint','sourceKind','sourceLabel'])
+        && request.resource.data.id == id
+        && request.resource.data.subject in ['chinese','math']
+        && request.resource.data.term in ['a','b']
+        && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 50
+        && request.resource.data.q is string && request.resource.data.q.size() > 0 && request.resource.data.q.size() <= 1500
+        && request.resource.data.opts is list && request.resource.data.opts.size() >= 2 && request.resource.data.opts.size() <= 6
+        && request.resource.data.a is int && request.resource.data.a >= 0 && request.resource.data.a < request.resource.data.opts.size()
+        && request.resource.data.ex is string && request.resource.data.ex.size() > 0 && request.resource.data.ex.size() <= 1000
+        && request.resource.data.skill is string && request.resource.data.skill.size() <= 80
+        && request.resource.data.level in [1,2,3] && request.resource.data.reportedWrong is bool
+        && request.resource.data.sourceDate is string && request.resource.data.sourceDate.size() <= 10
+        && request.resource.data.source == 'family-import' && request.resource.data.createdAt is int
+        && (!('sourceBatch' in request.resource.data) || (request.resource.data.sourceBatch is string && request.resource.data.sourceBatch.matches('^[a-f0-9-]{36}$')))
+        && (!('sourceFingerprint' in request.resource.data) || (request.resource.data.sourceFingerprint is string && request.resource.data.sourceFingerprint.matches('^[a-f0-9]{64}$')))
+        && (!('sourceKind' in request.resource.data) || request.resource.data.sourceKind in ['photo','text','manual'])
+        && (!('sourceLabel' in request.resource.data) || (request.resource.data.sourceLabel is string && request.resource.data.sourceLabel.size() <= 80));
+    }
     match /school_backup/{email} {
       allow get, create, update: if signedIn() && myEmail() == email && canStudy();
       allow get: if isSchoolAdmin();
@@ -129,7 +151,8 @@ service cloud.firestore {
     match /lf_chat_messages/{id} {
       allow read: if chatMember();
       allow create: if chatMember() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'ts', 'text', 'img', 'stk', 'replyTo', 'mentions', 'bot'])
+        && request.resource.data.keys().hasOnly(['uid', 'ts', 'text', 'img', 'stk', 'replyTo', 'mentions', 'bot', 'itemId'])
+        && (!('itemId' in request.resource.data) || (request.resource.data.itemId is string && request.resource.data.itemId.matches('^[A-Za-z0-9]{20}$') && exists(/databases/$(database)/documents/lf_family_items/$(request.resource.data.itemId))))
         && (!('bot' in request.resource.data) || request.resource.data.bot == 'pinky')
         && request.resource.data.ts == request.time;
       // 本人可收回；其他人只能改自己的表情回應
@@ -154,6 +177,90 @@ service cloud.firestore {
     }
     match /lf_chat_meta/{doc} {
       allow read, write: if chatMember();
+    }
+
+    // Family notes: separate private and explicitly shared documents. Legacy familyNote remains unchanged.
+    match /lf_family_notes/{id} {
+      function validNote(d) {
+        return d.keys().hasOnly(['owner','scope','title','body','pinned','createdAt','updatedAt'])
+          && d.keys().hasAll(['owner','scope','title','body','pinned','createdAt','updatedAt'])
+          && d.owner is string && d.scope in ['private','family']
+          && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.body is string && d.body.size() <= 10000
+          && d.pinned is bool && d.createdAt is timestamp && d.updatedAt == request.time;
+      }
+      allow read: if chatMember() && (resource.data.owner == request.auth.uid || resource.data.scope == 'family');
+      allow create: if chatMember() && validNote(request.resource.data)
+        && request.resource.data.owner == request.auth.uid && request.resource.data.createdAt == request.time;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid
+        && validNote(request.resource.data) && request.resource.data.owner == resource.data.owner
+        && request.resource.data.scope == resource.data.scope && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if chatMember() && resource.data.owner == request.auth.uid;
+    }
+
+    // Polls/events are family-visible. Immutable question/options/time; one response per member.
+    match /lf_family_items/{itemId} {
+      function validOptions(o) {
+        return o is list && o.size() >= 2 && o.size() <= 6 && o.toSet().size() == o.size()
+          && o[0] is string && o[0].size() > 0 && o[0].size() <= 100
+          && o[1] is string && o[1].size() > 0 && o[1].size() <= 100
+          && (o.size() < 3 || (o[2] is string && o[2].size() > 0 && o[2].size() <= 100))
+          && (o.size() < 4 || (o[3] is string && o[3].size() > 0 && o[3].size() <= 100))
+          && (o.size() < 5 || (o[4] is string && o[4].size() > 0 && o[4].size() <= 100))
+          && (o.size() < 6 || (o[5] is string && o[5].size() > 0 && o[5].size() <= 100));
+      }
+      function validItem(d) {
+        return d.keys().hasAll(['owner','kind','title','description','location','options','multi','endsAt','eventAt','pinned','closed','archived','createdAt','updatedAt'])
+          && d.keys().hasOnly(['owner','kind','title','description','location','options','multi','endsAt','eventAt','pinned','closed','archived','createdAt','updatedAt'])
+          && d.owner is string && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.description is string && d.description.size() <= 2000 && d.location is string && d.location.size() <= 200
+          && d.multi is bool && d.pinned is bool && d.closed is bool && d.archived is bool
+          && d.createdAt == request.time && d.updatedAt == request.time
+          && ((d.kind == 'poll' && validOptions(d.options) && d.endsAt is timestamp && d.endsAt > request.time && d.eventAt == null && d.location == '')
+            || (d.kind == 'event' && d.options == [] && d.multi == false && d.endsAt == null && d.eventAt is timestamp && d.eventAt > request.time));
+      }
+      allow read: if chatMember();
+      allow create: if chatMember() && validItem(request.resource.data) && request.resource.data.owner == request.auth.uid
+        && request.resource.data.closed == false && request.resource.data.archived == false;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pinned','closed','archived','updatedAt'])
+        && request.resource.data.pinned is bool && request.resource.data.closed is bool && request.resource.data.archived is bool
+        && (!resource.data.closed || request.resource.data.closed)
+        && (!resource.data.archived || request.resource.data.archived)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false; // archive preserves historical chat links and avoids orphan responses
+      match /responses/{uid} {
+        function item() { return get(/databases/$(database)/documents/lf_family_items/$(itemId)).data; }
+        function stillOpen(i) {
+          return i.closed == false && i.archived == false
+            && ((i.kind == 'poll' && i.endsAt > request.time) || (i.kind == 'event' && i.eventAt > request.time));
+        }
+        function validResponse(d,i) {
+          return stillOpen(i) && d.keys().hasAll(['choices','updatedAt']) && d.keys().hasOnly(['choices','updatedAt'])
+            && d.updatedAt == request.time && d.choices is list && d.choices.size() >= 1 && d.choices.toSet().size() == d.choices.size()
+            && ((i.kind == 'poll' && d.choices.hasOnly(i.options) && (i.multi || d.choices.size() == 1))
+              || (i.kind == 'event' && d.choices.size() == 1 && d.choices.hasOnly(['yes','maybe','no'])));
+        }
+        allow read: if chatMember();
+        allow create, update: if chatMember() && request.auth.uid == uid && validResponse(request.resource.data,item());
+        allow delete: if chatMember() && request.auth.uid == uid && stillOpen(item());
+      }
+    }
+
+    // Named family albums contain message IDs only; no duplicate image data.
+    match /lf_family_albums/{id} {
+      function validAlbum(d) {
+        return d.keys().hasOnly(['owner','title','photoIds','createdAt','updatedAt'])
+          && d.keys().hasAll(['owner','title','photoIds','createdAt','updatedAt'])
+          && d.owner is string && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.photoIds is list && d.photoIds.size() <= 100 && d.photoIds.toSet().size() == d.photoIds.size()
+          && d.createdAt is timestamp && d.updatedAt == request.time;
+      }
+      allow read: if chatMember();
+      allow create: if chatMember() && validAlbum(request.resource.data) && request.resource.data.owner == request.auth.uid && request.resource.data.createdAt == request.time;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid && validAlbum(request.resource.data)
+        && request.resource.data.owner == resource.data.owner && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if chatMember() && resource.data.owner == request.auth.uid;
     }
 
     // 推播通知（shared/push/，各站共用）：金鑰公鑰、事件登錄表＝名單內的人可讀、Superuser 可改
@@ -378,6 +485,42 @@ service cloud.firestore {
       allow list: if request.query.limit != null && request.query.limit <= 10;
       allow create: if pinkyEntry(key) && request.resource.data.motion == true;
       allow update: if pinkyEntry(key) && request.resource.data.motion == true && pinkyKeepsBest();
+      allow delete: if isSuper();
+    }
+
+    // LF retro arcade: isolated per-game boards, authenticated owner writes only.
+    function arcadeEntry(entry) {
+      let d = request.resource.data;
+      return request.auth != null
+        && d.keys().hasOnly(['name','key','score','owner','updatedAt'])
+        && d.keys().hasAll(['name','key','score','owner','updatedAt'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 12
+        && !d.name.matches('.*[/\\\\].*')
+        && d.key == d.name.lower() && entry == request.auth.uid + '_' + d.key
+        && !pinkyBlocked(d.key)
+        && d.score is int && d.score >= 1 && d.score <= 9999999
+        && d.owner == request.auth.uid && d.updatedAt == request.time;
+    }
+    match /lf_arcade_pac_man_board/{entry} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 10;
+      allow create: if arcadeEntry(entry);
+      allow update: if arcadeEntry(entry) && resource.data.owner == request.auth.uid && request.resource.data.score > resource.data.score;
+      allow delete: if isSuper();
+    }
+    match /lf_arcade_brick_breaker_board/{entry} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 10;
+      allow create: if arcadeEntry(entry);
+      allow update: if arcadeEntry(entry) && resource.data.owner == request.auth.uid && request.resource.data.score > resource.data.score;
+      allow delete: if isSuper();
+    }
+
+    match /lf_arcade_donkey_kong_board/{entry} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 10;
+      allow create: if arcadeEntry(entry);
+      allow update: if arcadeEntry(entry) && resource.data.owner == request.auth.uid && request.resource.data.score > resource.data.score;
       allow delete: if isSuper();
     }
 

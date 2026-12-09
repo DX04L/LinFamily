@@ -1,0 +1,177 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "l03",
+  "curriculum": "南一三上",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
+  "sources": [
+    {
+      "name": "教育百科112生字詞彙表（版本需複核）",
+      "url": "https://pedia.cloud.edu.tw/Bookmark/Textword?category=%E5%9C%8B%E8%AA%9E&degree=3&year=112_1"
+    },
+    {
+      "name": "114安和國小三上期中，私人原卷庫",
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "type": "school-exam",
+      "read": "text"
+    },
+    {
+      "sourceId": "paired-88939f5cb0973039",
+      "name": "私人原卷台帳影像配對來源",
+      "type": "school-exam",
+      "read": "paired-visual",
+      "year": 112,
+      "locator": "p1 題18"
+    },
+    {
+      "sourceId": "visual-112-c-a-mid-guangxing",
+      "name": "廣興國小112學年度評量（私人原卷台帳）",
+      "year": 112,
+      "type": "school-exam",
+      "read": "paired-visual",
+      "locator": "二1"
+    }
+  ],
+  "items": [
+    {
+      "id": "idea-1-0",
+      "skill": "idea",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "下課十分鐘應如何運用？",
+        "opts": [
+          "選擇有興趣且安全的活動",
+          "只准所有人做同一件事",
+          "上課鐘響也不用回教室",
+          "一定要不停奔跑"
+        ],
+        "a": 0,
+        "ex": "選擇有興趣且安全的活動"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個行動最能表現盡責？",
+        "opts": [
+          "鐘響後收好遊戲用品回教室",
+          "把球丟在走廊",
+          "故意拖延上課時間",
+          "忘了自己的工作"
+        ],
+        "a": 0,
+        "ex": "鐘響後收好遊戲用品回教室"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「熱鬧」的相反情境是？",
+        "opts": [
+          "冷清",
+          "歡樂",
+          "擁擠",
+          "喧鬧"
+        ],
+        "a": 0,
+        "ex": "冷清"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-1-0",
+      "skill": "pun",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪句主要使用聽覺描寫？",
+        "opts": [
+          "操場傳來一陣歡呼聲。",
+          "花朵是紅色的。",
+          "陽光很溫暖。",
+          "草莓很香甜。"
+        ],
+        "a": 0,
+        "ex": "操場傳來一陣歡呼聲。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "小華最期待下課和朋友一起踢足球。聽到下課鐘聲時，哪一種心情最不符合這個情境？",
+        "opts": [
+          "害怕",
+          "興奮",
+          "開心",
+          "迫不及待"
+        ],
+        "a": 0,
+        "ex": "期待喜愛的活動通常會讓人興奮、開心，而非害怕。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l03-break-feelings",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "year": 112,
+          "locator": "p1 題18",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "locator": "p1 題18"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not an exact original or a full frequency."
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "下課時，操場傳來鐘聲。哪個詞的字形正確？",
+        "opts": [
+          "鐘聲響起",
+          "鐘聲想起",
+          "鐘聲享起",
+          "鐘聲向起"
+        ],
+        "a": 0,
+        "ex": "聲音發出來用「響」，不是思考的「想」。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l03-homophone-correct",
+      "pairedEvidence": [
+        {
+          "sourceId": "visual-112-c-a-mid-guangxing",
+          "year": 112,
+          "locator": "二1",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "visual-112-c-a-mid-guangxing",
+          "locator": "二1"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not a full frequency."
+    }
+  ]
+}

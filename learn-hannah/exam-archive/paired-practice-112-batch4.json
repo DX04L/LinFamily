@@ -1,0 +1,38 @@
+{
+  "schema": "education-derived-evidence-v1",
+  "status": "selected source review; not full independent-paper frequency",
+  "math": [
+    {
+      "sourceId": "paired-e68cccc3a9883c306",
+      "unit": 1,
+      "locator": "p2 七4",
+      "template": "digit-range-difference",
+      "verification": "原卷文字；答案影像末端裁切，僅獨立驗算原理，不聲稱原題標答核對"
+    },
+    {
+      "sourceId": "paired-fc3c0345a867694c",
+      "unit": 32,
+      "locator": "p3 六2",
+      "template": "sum-then-divide"
+    },
+    {
+      "sourceId": "paired-fc3c0345a867694c",
+      "unit": 33,
+      "locator": "p1 二1",
+      "template": "repeat-count"
+    },
+    {
+      "sourceId": "paired-fc3c0345a867694c",
+      "unit": 34,
+      "locator": "p3 六3",
+      "template": "weight-two-boxes"
+    },
+    {
+      "sourceId": "paired-fc3c0345a867694c",
+      "unit": 31,
+      "locator": "p3 六4",
+      "template": "count-to-fraction"
+    }
+  ],
+  "chinese": 4
+}

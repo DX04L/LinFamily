@@ -14,7 +14,7 @@
   var _r; window.SchoolAuth = { ready: new Promise(function (r) { _r = r; }), _r: function (v) { _r(v); }, signOut: function () { return window.firebase ? firebase.auth().signOut() : Promise.resolve(); } };
   if (!me || me.getAttribute('data-gate') !== 'off') {
     root.classList.add('sa-lock');
-    var s = document.createElement('script'); s.src = me.src.replace(/school-shared\.js.*$/, 'school-auth.js?v=5'); s.onerror = function () { window.SA_FAIL && window.SA_FAIL(); };
+    var s = document.createElement('script'); s.src = me.src.replace(/school-shared\.js.*$/, 'school-auth.js?v=6'); s.onerror = function () { window.SA_FAIL && window.SA_FAIL(); };
     document.head.appendChild(s);
   }
   var path = me && me.getAttribute('data-share');

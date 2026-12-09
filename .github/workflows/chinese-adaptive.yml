@@ -2,9 +2,9 @@ name: Learn Hannah Chinese adaptive regression
 on:
   push:
     branches: [main, 'learn-chinese-*']
-    paths: ['learn-hannah/chinese/3gd/**', 'functions/api/learn-coach.js', 'functions/api/learn-ciquan.js', 'tests/chinese-*.test.cjs', '.github/workflows/chinese-adaptive.yml']
+    paths: ['learn-hannah/chinese/3gd/**', 'learn-hannah/math/**', 'learn-hannah/school/**', 'tests/math-*.test.cjs', 'functions/api/learn-coach.js', 'functions/api/learn-ciquan.js', 'tests/chinese-*.test.cjs', '.github/workflows/chinese-adaptive.yml']
   pull_request:
-    paths: ['learn-hannah/chinese/3gd/**', 'functions/api/learn-coach.js', 'functions/api/learn-ciquan.js', 'tests/chinese-*.test.cjs', '.github/workflows/chinese-adaptive.yml']
+    paths: ['learn-hannah/chinese/3gd/**', 'learn-hannah/math/**', 'learn-hannah/school/**', 'tests/math-*.test.cjs', 'functions/api/learn-coach.js', 'functions/api/learn-ciquan.js', 'tests/chinese-*.test.cjs', '.github/workflows/chinese-adaptive.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,22 @@ jobs:
           node --input-type=module --check < functions/api/learn-ciquan.js
           node --check learn-hannah/chinese/3gd/js/chinese-ciquan.js
           node tests/chinese-adaptive.test.cjs
+          node tests/chinese-3a-missing.test.cjs
+          node tests/math-3a-missing.test.cjs
+          node tests/math-3a-visual-practice.test.cjs
+          node tests/math-112-paired-batch4.test.cjs
+          node tests/math-111-paired-batch6.test.cjs
+          node tests/math-111-paired-batch7.test.cjs
+          node tests/chinese-3b-midterm.test.cjs
+          node tests/math-3b-midterm.test.cjs
+          node tests/chinese-3b-final.test.cjs
+          node tests/chinese-paired-evidence.test.cjs
+          node tests/math-3b-final.test.cjs
+          node tests/math-paired-evidence.test.cjs
+          node tests/school-exam.test.cjs
+          node tests/personal-bank.test.cjs
+          node --check learn-hannah/school/question-import.js
+          node tests/exam-source-registry.test.cjs
   browser:
     runs-on: ubuntu-24.04
     steps:

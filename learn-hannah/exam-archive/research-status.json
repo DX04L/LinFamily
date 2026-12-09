@@ -1,0 +1,87 @@
+{
+  "schema": "education-research-public-status-v1",
+  "updated": "2026-12-10",
+  "fileCount": 270,
+  "counts": {
+    "pending": 22,
+    "answer-review-pending": 52,
+    "partial-analysis": 102,
+    "answer-partial-review": 69,
+    "duplicate-binary-confirmed": 6,
+    "prior-analysis-reuse": 8,
+    "prior-evidence-candidate": 8,
+    "read-blocked": 3
+  },
+  "newTextAnalyses": 10,
+  "newObservations": 51,
+  "note": "已完成95份不同內容文字試卷的特定模式檢索；新增28道數學三方核對、41道國語配對標答（1處疑義排除），另有一份掃描原卷及答案全頁影像檢查，映射9道題（1道舊版課文排除）。新增15道國語延伸練習及5組數學動態題型。非逐題全面驗收。 本輪112學年度4組題卷與答案追加影像核對，19筆課別考法，4道國語原創延伸題；一組同檔內含解答附頁，未重複計數。 追加4組數學動態題型與4000次獨立驗算測試（待CI完成）。 本批另核對112學年4組考卷及答案、18筆課別考法，新增4道國語及5組數學衍生題。前批CI通過，本批待驗收。 追加111學年4組原卷與答案之22筆課別考法，4道國語原創變體；同檔解答只計一來源，舊課序重量僅作跨學期能力參考。合計本輪8組、40筆，仍屬部分研究。 本批111學年4組題卷、答案部分研究19筆；新增3道國語及3組數學。舊學期時間及重量僅跨課能力參考，未計同學期頻率。 本輪另讀111與109學年4組試卷及答卷、10筆考法；3份109國語舊課文排除現行課別頻率，僅通用能力參考。數學新增2組模板，修正圓比較題答案偏差。 接續興南國小109上期中及期末2份試卷：16組能力考法，期末1組題卷答案部分三方核對；期中僅自解，答案擷取亂碼待影像核對。舊年度暫列能力參考，不計正式頻率，未新增正式題庫。 續讀109學年度螺青數學三上期中、安和數學三上期末、四維國語三下期中，共3組試卷與答案、21組選定能力考法。螺青乘法一題與標答衝突，四維字形與改錯有疑義，保留待影像核對；舊課序僅能力參考，不計正式頻率，未新增正式題庫。 追加11頁視覺核對，螺青及興南數學原卷/答卷各一組，113三上中正與崇明國語學生批改掃描卷各一份；新增20組考法或圖形核對，確認螺青623×5標答錯誤、興南三6手寫答案格與直式不一致，排除錯答；學生批改卷不視為官方標答。未計正式頻率、未新增正式題庫。 12/10追加113三上南一國語期末掃描卷002/003/004/006，4份10頁、26組考法；學生批改卷非官方標答，006缺閱讀本文，不計正式頻率，尚未新增正式題庫。 12/10追加112和順國小三上國語期末原卷與答案卷各3頁、113南一國語001學生批改卷4頁，合計10頁、19組考法；選定標答完成核對，細部注音、部分題目及課程版本仍待核，未計正式頻率，尚未新增正式題庫。 12/10批次擴大至15份108–111康軒數學文字題、67組考法；勝利獨立標答、延平內附標答及重複檔已核，其餘獨立驗算，圖像與原答案待核；錯誤標答隔離、版本待驗、不計正式頻率、未新增正式題庫。 12/10再批次分析9份108–112南一國語文字卷，46組考法、7組答案對讀；2份原答案未核，舊版課序與擷取疑義保留，不計正式頻率，未新增正式題庫。 12/10完成其餘5份可擷取卷（4份舊Word及1份需補影像PDF），28組考法及4組答案對讀（1份學生批改卷）；尚未開始文字分析的可讀卷已清零，26份尚待影像；不計正式頻率。 12/10再完成4份掃描數學試卷及2份手寫答案的12頁影像檢視，20組考法；獨立驗算，非全卷定稿，不計正式頻率。",
+  "answerPairCandidates": 101,
+  "partialAnswerReviews": 69,
+  "binaryAudit": {
+    "fileCount": 270,
+    "uniqueBinaryCount": 256,
+    "duplicateCopies": 14,
+    "duplicateClusters": 14,
+    "filesByRole": {
+      "answer": 124,
+      "paper-candidate": 146
+    },
+    "filesByExtraction": {
+      "image-or-unreadable": 105,
+      "text-available": 165
+    },
+    "pairedPaperCandidates": 101,
+    "verifiedMathExpressions": 29,
+    "verifiedMathPaperCount": 9,
+    "mathConflicts": 0,
+    "chinesePapersWithLiteralLessonMentions": 32,
+    "scope": "binary fingerprint and text structural index; not a complete question-by-question analysis; scan pages and semantic answers require review",
+    "newVisualPaperReviews": 25,
+    "newVisualAnswerReviews": 12,
+    "sourceDriveFile": "https://drive.google.com/file/d/1EHo-h8a87JebovWDn_YMx1zHnoecfyeC/view",
+    "sameRoleDuplicateCopies": 5,
+    "crossRoleIdenticalClusters": 9,
+    "matchedFiles": 270,
+    "rule": "保留既有研究；檔案指紋與文字結構索引不是逐題分析；正式頻率仍須完整匹配同版與答案。"
+  },
+  "latestVisualBatch": {
+    "date": "2026-12-10",
+    "pairedPapers": 2,
+    "pairedAnswers": 2,
+    "newVisualPapers": 4,
+    "observations": 20,
+    "visualPages": 12,
+    "scope": "4份掃描數學題卷及2份手寫答案卷，逐頁目視及選題驗算；不計正式頻率",
+    "pages": 12,
+    "newVisualAnswers": 2
+  },
+  "pairedEvidenceAudit": {
+    "mathTextPapers": 49,
+    "chineseTextPapers": 46,
+    "mathNew": 28,
+    "mathMatchedPapers": 10,
+    "chineseMatched": 41,
+    "chineseMatchedPapers": 11,
+    "chineseExcluded": 1,
+    "mathSelfSolvedCandidates": 92,
+    "chineseUnmatched": 44,
+    "mathExtractionFalseConflicts": 2,
+    "newPartialPapers": 9,
+    "newPartialAnswers": 19,
+    "fullPaperCompletion": 0,
+    "chineseDerivedAdded": 30,
+    "mathBuildersAdded": 5,
+    "provisionalPriority": "Recent-year weighting: four-year half-life, bounded priority, not a frequency estimate."
+  },
+  "latestBatch": {
+    "date": "2026-12-10",
+    "pairedPapers": 2,
+    "pairedAnswers": 2,
+    "newVisualPapers": 4,
+    "observations": 20,
+    "visualPages": 12,
+    "scope": "4份掃描數學題卷及2份手寫答案卷，逐頁目視及選題驗算；不計正式頻率",
+    "chineseDerivedAdded": 0,
+    "mathBuildersAdded": 0
+  }
+}

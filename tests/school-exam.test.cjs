@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict');const {ratio,generate}=require('../learn-hannah/school/exam-engine.js');
+assert.equal(ratio(0,0),0);assert.equal(ratio(5,5),.5);assert.equal(ratio(6,4),.35);assert.equal(ratio(8,2),.35);assert.equal(ratio(9,1),.2);
+for(let run=0;run<100;run++){const pool=Array.from({length:40},(_,i)=>({id:String(i),q:'q'+i,lesson:i%2,opts:['yes','no'],a:0,statKey:'k'+i,stat:{r:1,w:2},freq:1}));const z=generate(pool,20);assert.equal(z.questions.length,20);assert.equal(z.weakCount,10);assert.equal(new Set(z.questions.map(q=>q.id)).size,20);assert.ok(z.questions.every(q=>q.opts[q.a]==='yes'));}
+const no=generate([{id:'a',q:'a',opts:['y','n'],a:0,lesson:'a',freq:1}],50);assert.equal(no.questions.length,1);assert.equal(no.ratio,0);assert.equal(no.weakCount,0);console.log('mock exam engine tests passed');

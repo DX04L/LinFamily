@@ -2,7 +2,7 @@
  const db=win.MATH_PATTERN_BANK, sample=db.samples, pMap=new Map();
  for(const p of db.patterns)for(const k of p.keys){let key=p.unit+":"+k;const a=pMap.get(key)||[];a.push(p);pMap.set(key,a);}
  win.MATH_PATTERN_MATCH=(u,k)=>pMap.get(u+":"+k)||[];
- win.MATH_PATTERN_WEIGHT=(u,k)=>{let p=win.MATH_PATTERN_MATCH(u,k);return p.length?1+Math.round(2*Math.max(...p.map(x=>x.frequency))):1;};
+ win.MATH_PATTERN_WEIGHT=(u,k)=>{let p=win.MATH_PATTERN_MATCH(u,k);return (p.length?1+Math.round(2*Math.max(...p.map(x=>x.frequency))):1)+Math.round(win.MATH_PAIRED_PRIORITY?.(u,k)||0);};
  win.MATH_PATTERN_BUILDERS=(u,l)=>{
   const B=[],R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
   const add=(key,level,skill,parentPatternId,sampleId,fn)=>{if(l===level)B.push({key:"pattern-"+key,topic:"pattern-"+key,skill,level,build:()=>({...fn(),parentPatternId,sampleId,source:sample[sampleId].sourceId+" "+sample[sampleId].item})});};

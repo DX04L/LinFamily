@@ -1,0 +1,69 @@
+name: LF arcade live smoke
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'games/pac-man/**'
+      - 'games/brick-breaker/**'
+      - 'games/donkey-kong/**'
+      - 'index.html'
+      - '.github/workflows/arcade-live-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check source and cabinet publication entries
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          root = Path('index.html').read_text()
+          for slug in ('pac-man','brick-breaker','donkey-kong'):
+              game = Path('games') / slug
+              assert slug in root
+              for file in ('index.html','icon.svg','manifest.webmanifest','sw.js'):
+                  assert (game/file).is_file()
+              assert json.loads((game/'manifest.webmanifest').read_text())['start_url'] == './'
+          PY
+      - name: Donkey Kong engine smoke
+        run: |
+          node --check games/donkey-kong/game.js
+          node games/donkey-kong/engine.test.cjs
+      - name: Verify Cloudflare production pages
+        run: |
+          set -eu
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsSL --max-time 12 https://linfamily.pages.dev/ -o /tmp/lf.html &&
+               grep -q 'Retro arcade' /tmp/lf.html &&
+               curl -fsSL --max-time 12 https://linfamily.pages.dev/games/pac-man/ -o /tmp/pac.html &&
+               grep -q 'Pac-Man' /tmp/pac.html &&
+               grep -q 'arcade-shared.js?v=2' /tmp/pac.html &&
+               curl -fsSL --max-time 12 https://linfamily.pages.dev/games/brick-breaker/ -o /tmp/brick.html &&
+               grep -q 'Brick Breaker' /tmp/brick.html &&
+               grep -q 'arcade-shared.js?v=2' /tmp/brick.html &&
+               curl -fsSL --max-time 12 'https://linfamily.pages.dev/games/arcade-shared.js?v=2' -o /tmp/arcade.js &&
+               grep -q 'LFArcade' /tmp/arcade.js &&
+               curl -fsSL --max-time 12 'https://linfamily.pages.dev/games/arcade-shared.css?v=2' -o /tmp/arcade.css &&
+               grep -q 'board-open' /tmp/arcade.css &&
+               curl -fsSL --max-time 12 https://linfamily.pages.dev/games/pac-man/icon.svg -o /tmp/pac.svg &&
+               grep -q '<svg' /tmp/pac.svg &&
+               curl -fsSL --max-time 12 https://linfamily.pages.dev/games/brick-breaker/icon.svg -o /tmp/brick.svg &&
+               grep -q '<svg' /tmp/brick.svg &&
+               curl -fsSL --max-time 12 https://linfamily.pages.dev/games/donkey-kong/ -o /tmp/kong.html &&
+               grep -q 'Donkey Kong' /tmp/kong.html &&
+               grep -q 'engine.js?v=1' /tmp/kong.html &&
+               grep -q 'donkey-kong' /tmp/lf.html &&
+               curl -fsSL --max-time 12 https://linfamily.pages.dev/games/donkey-kong/icon.svg -o /tmp/kong.svg &&
+               grep -q '<svg' /tmp/kong.svg; then
+              echo 'LF production game pages, icons and cabinet publication code verified'
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'Production verification failed; inspect Cloudflare deployment' >&2
+          exit 1

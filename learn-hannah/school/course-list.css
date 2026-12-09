@@ -5,3 +5,17 @@
 .course-art{width:66px;height:66px;display:grid;place-items:center;background:var(--main-soft);color:var(--main);border-radius:15px}.course-art svg{width:54px;height:54px}.course-card h3{font-size:21px;margin:0 0 4px}.course-card .description{font-size:15px;color:var(--sub);margin:0 0 9px;line-height:1.4}.course-chevron{color:var(--sub);font-size:25px;text-align:right}
 .course-status{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.course-stars{color:#d6a43c;letter-spacing:3px;font-size:19px;line-height:1}.course-count{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}.course-progress{height:5px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:7px}.course-progress i{display:block;height:100%;width:0;background:var(--main);border-radius:6px}
 @media(max-width:350px){.course-card{grid-template-columns:52px minmax(0,1fr) 14px;padding:12px;gap:9px}.course-art{width:52px;height:52px}.course-art svg{width:43px;height:43px}.course-card h3{font-size:19px}}
+
+/* 學期選單：原生 details/summary，預設收合，支援鍵盤及輔助技術。 */
+.course-term{margin:4px 0 16px}
+.course-term>.course-heading{display:flex;align-items:center;min-height:52px;margin:0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;list-style:none;color:var(--text)}
+.course-term>.course-heading::-webkit-details-marker{display:none}
+.course-term>.course-heading::marker{content:''}
+.course-term>.course-heading h2{flex:1;min-width:0}
+.course-term>.course-heading small{text-align:right}
+.course-term>.course-heading:focus-visible{outline:2px solid var(--main);outline-offset:3px}
+.course-term-chevron{width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);flex:none;margin:0 3px 4px 4px;transition:transform .15s}
+.course-term[open]>.course-heading .course-term-chevron{transform:rotate(225deg);margin-bottom:0}
+.course-term:not([open])>.course-list{display:none}
+.course-term[open]>.course-list{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.course-term-chevron{transition:none}}
