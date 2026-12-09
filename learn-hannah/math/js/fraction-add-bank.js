@@ -8,6 +8,7 @@ function fractionBank(level){
  add('remain','subtract',()=>{let d=R(4,20),a=R(1,d-1);return ch('1 － '+a+'/'+d+' ＝？',F(d-a,d),[F(a,d),F(d-a,d+1),F(d-a+1,d)],'1＝'+d+'/'+d+'，再減去 '+a+'/'+d+'。','subtract')});
  add('story','apply',()=>{let d=R(6,20),a=R(1,d-2),b=R(1,d-a);return ch('一張貼紙卡分成 '+d+' 格，上午貼了 '+a+' 格，下午又貼 '+b+' 格，共貼了幾張卡的份量？',F(a+b,d),[F(a,d),F(b,d),F(a+b,d*2)],'先將格數換成同分母分數，再相加。','apply')});
  add('story-sub','apply',()=>{let d=R(5,20),a=R(2,d-1),b=R(1,a-1);return ch('有 '+a+'/'+d+' 公升果汁，倒出 '+b+'/'+d+' 公升，還有多少公升？',F(a-b,d),[F(a,d),F(a-b,d*2),F(a-b+1,d)],'剩下的量用減法，分母不變。','apply')});
+ add('count-to-fraction','apply',()=>{let d=R(8,16),a=R(1,d-3),b=R(1,d-a-1);return ch('一盒有 '+d+' 個點心，妹妹吃了 '+a+'/'+d+' 盒，哥哥比妹妹多吃 '+b+' 個，哥哥吃了幾盒？',F(a+b,d),[F(a,d),F(b,d),F(a+b-1,d)],'每個是 '+1+'/'+d+' 盒，先把多吃的個數換成分數，再相加。','apply');});
  return B;
 }
 window.FractionAddBank=fractionBank;

@@ -5,6 +5,7 @@ function midtermBank(unit,level){
  const number=(q,ans,ex,skill)=>({type:'number',q,ans,fieldLabels:['答案'],ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3b-u'+unit+'-'+skill});
  const integer=(n,d)=>[Math.floor(n/d),n%d];
  if(unit===2){
+add('sum-then-divide','apply',()=>{let d=R(2,9),k=R(12,40),bonus=R(1,20),n=d*k-bonus;return number('原有 '+n+' 元，又收到 '+bonus+' 元，剛好買 '+d+' 本同價筆記本，每本多少元？',k,'先相加得到 '+(n+bonus)+' 元，再平均分成 '+d+' 份。','apply');});
  add('supply','apply',()=>{let d=R(2,8),k=R(12,45),delta=R(1,8),sup=k+delta;return number('有 '+d*k+' 人，每 '+d+' 人一組，每組需要一盒材料。準備 '+sup+' 盒，會多幾盒？',delta,'先除出組數 '+k+'，再用材料總數減組數。','apply')});
   const pair=()=>{let d=R(2,9),n=level===1?R(20,99):R(100,999);return [n,d,...integer(n,d)]};
   add('compute','compute',()=>{let [n,d,k,m]=pair();return choice(n+' ÷ '+d+' 的商和餘數？',k+' 餘 '+m,[k+1+' 餘 '+m,k+' 餘 '+(m+1),k-1+' 餘 '+m],d+' × '+k+' ＋ '+m+' ＝ '+n,'compute')});
@@ -17,6 +18,7 @@ function midtermBank(unit,level){
   add('estimate','estimate',()=>{let d=R(2,9),k=R(2,Math.floor(900/(d*10)))*10,n=d*k+R(-Math.floor(d*4),Math.floor(d*4));return choice(n+' ÷ '+d+' 的商最接近哪個數？',k,[k+10,k-10,k+20],'用接近的整十數估算，'+(d*k)+' ÷ '+d+' ＝ '+k,'estimate')});
  }
  if(unit===3){
+add('repeat-count','cycle',()=>{let n=R(4,7),seq=[];for(let i=1;i<=n;i++)for(let j=0;j<i;j++)seq.push(i);let index=seq.length-R(1,n);return number(seq.map((v,i)=>i===index?'□':v).join('、')+'，空格是多少？（數字幾就出現幾次）',n,'每個數出現和自身相同的次數。','cycle');});
  add('growing-diff','sequence',()=>{let start=R(0,8),d=R(1,5),s=[start];for(let i=0;i<5;i++)s.push(s[i]+d+i);return number(s.slice(0,5).join('、')+'、□，空格是多少？（相鄰數的差每次增加1）',s[5],'相鄰數的差依次增加1。','sequence')});
   const syms=['●','▲','■','◆','★','○'];
   add('repeat','cycle',()=>{let len=level<=2?3:4,start=R(0,syms.length-1),seq=Array.from({length:len},(_,i)=>syms[(start+i)%syms.length]),n=R(len+1,len*4);return choice(seq.join(' ')+'　'+seq.join(' ')+'　…第 '+n+' 個圖案？',seq[(n-1)%len],syms.filter(x=>x!==seq[(n-1)%len]).slice(0,3),'每 '+len+' 個重複，從第1個數起。','cycle')});
@@ -28,6 +30,7 @@ function midtermBank(unit,level){
   add('shape','apply',()=>{let n=R(3,9);return number('用火柴棒排一列相連的正方形，第一個用4根，以後每多一個加3根。排 '+n+' 個需要幾根？',4+(n-1)*3,'第一個4根，之後每個只加3根。','apply')});
  }
  if(unit===4){
+add('weight-two-boxes','calc',()=>{let a=R(1100,4500),d=R(100,950);return number('甲箱重 '+a+' 公克，乙箱比甲箱重 '+d+' 公克，兩箱共重多少公克？',2*a+d,'先求乙箱 '+(a+d)+' 公克，再加上甲箱。','calc');});
  add('tare','calc',()=>{let fruit=R(1200,7500),box=R(100,650),gross=fruit+box;return number('水果連盒重 '+Math.floor(gross/1000)+' 公斤 '+gross%1000+' 公克，空盒重 '+box+' 公克，水果淨重幾公克？',fruit,'總重扣掉空盒重量。','calc')});
   add('unit','unit',()=>{let x=[['一袋米','公斤'],['一顆雞蛋','公克'],['一本薄筆記本','公克'],['一個裝滿書的書包','公斤']][R(0,3)];return choice(x[0]+' 的重量，通常用哪個單位較方便？',x[1],['公斤','公克','公升','公分'].filter(v=>v!==x[1]),'公斤適合較重物品，公克適合較輕物品。','unit')});
   add('convert','convert',()=>{let k=R(1,9),g=R(1,999);return number(k+' 公斤 '+g+' 公克等於幾公克？',k*1000+g,'1 公斤＝1000 公克。','convert')});
