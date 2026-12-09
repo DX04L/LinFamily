@@ -1,8 +1,26 @@
 const {chromium}=require('playwright');const assert=require('node:assert/strict');
+const http=require('node:http');const net=require('node:net');
 const alias='integration-offline-entry-20';
+// A real network cut, not just Playwright's page network emulation.
+// CONNECT tunnels pass HTTPS through unchanged; no TLS interception or credentials.
+let disconnected=false;const sockets=new Set();
+const proxy=http.createServer((req,res)=>{res.writeHead(503);res.end();});
+function track(socket){sockets.add(socket);socket.on('close',()=>sockets.delete(socket));socket.on('error',()=>{});return socket;}
+proxy.on('connect',(req,client,head)=>{
+  track(client);const target=/^([a-z0-9.-]+):443$/i.exec(req.url);
+  if(disconnected||!target||!target[1].endsWith('.pages.dev')){client.destroy();return}
+  const upstream=track(net.connect(443,target[1],()=>{
+    if(disconnected){upstream.destroy();client.destroy();return}
+    client.write('HTTP/1.1 200 Connection Established\r\n\r\n');
+    if(head.length)upstream.write(head);upstream.pipe(client);client.pipe(upstream);
+  }));
+  upstream.on('error',()=>client.destroy());client.on('close',()=>upstream.destroy());
+});
+function cut(v){disconnected=v;if(v)for(const socket of sockets)socket.destroy();}
+
 const host=p=>'https://'+alias+'.'+p+'.pages.dev';
 const paths=['/','/dx/','/dx/sr/','/dx/ya/'];
-(async()=>{const browser=await chromium.launch();try{
+(async()=>{await new Promise(resolve=>proxy.listen(0,'127.0.0.1',resolve));const browser=await chromium.launch({proxy:{server:'http://127.0.0.1:'+proxy.address().port}});try{
   const context=await browser.newContext();const page=await context.newPage();page.setDefaultTimeout(25000);
   const origin=host('linfamily');
   async function save(base){
@@ -18,25 +36,27 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/'];
   // Every mounted cache coexists in a single browser profile; parent must never delete child cache.
   assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return ['/','/dx/','/dx/sr/','/dx/ya/'].every(p=>keys.includes('clc-offline-'+p+'-5-integration'));}),true);
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
-  await context.setOffline(true);
+  console.log('PASS actual reader online');
+  cut(true);await context.setOffline(true);
   for(const path of paths){
-    await page.goto(origin+path+'offline/',{waitUntil:'domcontentloaded'});
+    const result=await page.goto(origin+path+'offline/',{waitUntil:'domcontentloaded'});
+    console.log('offline navigation '+path+' status='+result.status()+' fromSW='+result.fromServiceWorker());
     await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
     console.log('PASS actual mounted offline reload '+path);
   }
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});assert.match(await page.locator('#readingTitle').innerText(),/路加福音|Luke/);
   await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
   await page.goto(origin+'/dx/ya/offline/?not-approved=1',{waitUntil:'domcontentloaded'}).then(r=>assert.equal(r.status(),503));
-  await context.setOffline(false);
+  cut(false);await context.setOffline(false);
   // Clearing one station's public snapshot must not affect other station caches.
   await page.goto(origin+'/dx/sr/offline/',{waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'清除本站公開離線副本'}).click();
   await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('尚無有效離線副本'));
-  await context.setOffline(true);
+  cut(true);await context.setOffline(true);
   const cleared=await page.reload({waitUntil:'domcontentloaded'});assert.equal(cleared.status(),503);
   await page.goto(origin+'/dx/ya/offline/',{waitUntil:'domcontentloaded'});await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
   console.log('PASS mounted scopes coexist and scoped clearing is isolated');
-  await context.close();
+  await context.close();cut(false);
   for(const p of ['clc-dx04','clc-sr-portal','clc-ya-portal']){
     // A new profile for each native origin, not the LF sandbox.
     const ctx=await browser.newContext();const tab=await ctx.newPage();tab.setDefaultTimeout(25000);
@@ -44,7 +64,7 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/'];
     await tab.getByRole('button',{name:'儲存／更新此頁'}).click();
     await tab.waitForFunction(()=>document.getElementById('status')?.textContent.includes('已儲存副本'));
     assert.equal(await tab.evaluate(()=>navigator.serviceWorker.controller?.scriptURL),base+'sw.js');
-    await ctx.setOffline(true);await tab.reload({waitUntil:'domcontentloaded'});await tab.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
-    await ctx.close();console.log('PASS native offline '+p);
+    cut(true);await ctx.setOffline(true);await tab.reload({waitUntil:'domcontentloaded'});await tab.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
+    await ctx.close();cut(false);console.log('PASS native offline '+p);
   }
-}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+}finally{await browser.close();cut(true);proxy.close()}})().catch(e=>{console.error(e);process.exitCode=1});
