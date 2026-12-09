@@ -33,6 +33,21 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/'];
     console.log('PASS actual scope '+base);
   }
   for(const path of paths)await save(origin+path);
+  // Actual public hymn endpoint + shared snapshot store, without login or user data.
+  const savedHymn=await page.evaluate(async()=>{
+    const scope=new URL('../',location.href);
+    const request=async path=>{const r=await fetch(new URL(path,scope),{credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('Public hymn endpoint HTTP '+r.status);return r.json()};
+    const suggestions=await request('api/hymn-suggest?q='+encodeURIComponent('恩典'));
+    for(const item of (suggestions.items||[]).filter(x=>/^[a-f0-9]{24}$/.test(x.id)&&!x.lyricsMissing).slice(0,5)){
+      const d=await request('api/hymn-search?source=1&id='+encodeURIComponent(item.id));
+      if(d.found!==true||!d.title||!d.lyrics?.trim())continue;
+      const store=CLCOfflineText.createTextSnapshotStore(localStorage,scope.href,'hymns');
+      store.save({id:item.id,title:d.title,text:d.lyrics});
+      return {id:item.id,title:d.title,length:d.lyrics.length};
+    }
+    throw Error('No readable public hymn fixture');
+  });
+  console.log('PASS actual public hymn endpoint and shared snapshot save (no lyrics logged)');
   // Every mounted cache coexists in a single browser profile; parent must never delete child cache.
   assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return ['/','/dx/','/dx/sr/','/dx/ya/'].every(p=>keys.includes('clc-offline-'+p+'-5-integration'));}),true);
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
@@ -44,6 +59,12 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/'];
     await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
     console.log('PASS actual mounted offline reload '+path);
   }
+  await page.goto(origin+'/dx/ya/offline/',{waitUntil:'domcontentloaded'});
+  await page.getByText(savedHymn.title,{exact:true}).click();
+  assert.equal(await page.locator('#hymnSavedList details > div').evaluate(e=>e.textContent.length),savedHymn.length);
+  await page.getByRole('button',{name:'移除此首'}).click();
+  await page.getByText('尚未儲存任何詩歌').waitFor();
+  console.log('PASS actual mounted hymn offline text and deletion while disconnected');
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});assert.match(await page.locator('#readingTitle').innerText(),/路加福音|Luke/);
   await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
   await page.goto(origin+'/dx/ya/offline/?not-approved=1',{waitUntil:'domcontentloaded'}).then(r=>assert.equal(r.status(),503));
