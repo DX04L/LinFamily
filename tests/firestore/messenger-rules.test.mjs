@@ -121,3 +121,10 @@ test('named albums share references with family but only owner can edit',async()
 });
 
 test('attachment metadata is message-scoped and immutable except recall',async()=>{const id='Z'.repeat(20),r=doc(a,'lf_chat_messages',id),base={uid:'a',ts:serverTimestamp(),text:'test',attachment:{id,name:'test.pdf',mime:'application/pdf',size:3}};await assertFails(setDoc(doc(a,'lf_chat_messages','Y'.repeat(20)),base));await assertFails(setDoc(r,{...base,attachment:{...base.attachment,size:20971521}}));await assertSucceeds(setDoc(r,base));await assertFails(updateDoc(r,{'attachment.name':'changed'}));await assertSucceeds(getDoc(doc(b,'lf_chat_messages',id)));await assertFails(getDoc(doc(outsider,'lf_chat_messages',id)));await assertFails(updateDoc(r,{attachment:null}));await assertSucceeds(updateDoc(r,{unsent:true,attachment:deleteField()}));await assertFails(updateDoc(r,{unsent:false}));await assertFails(updateDoc(r,{attachment:base.attachment}));});
+
+test('abandon marker is private, immutable and blocks late attachment creation',async()=>{
+ const id='Q'.repeat(20),mark=db=>doc(db,'lf_attachment_abandoned','a','items',id),message=db=>doc(db,'lf_chat_messages',id);
+ const data={owner:'a',createdAt:serverTimestamp()};
+ await assertFails(setDoc(mark(b),data));await assertSucceeds(setDoc(mark(a),data));await assertFails(getDoc(mark(b)));await assertFails(deleteDoc(mark(a)));
+ await assertFails(setDoc(message(a),{uid:'a',ts:serverTimestamp(),text:'late',attachment:{id,name:'test.pdf',mime:'application/pdf',size:3}}));
+});
