@@ -1,10 +1,12 @@
 name: Offline mounted preview probe
 on:
   push:
-    branches: ['integration/offline-entry-20261209']
+    branches: ['integration/offline-entry-20261209','integration/offline-release-20261210']
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  OFFLINE_PREVIEW_ALIAS: ${{ github.ref_name == 'integration/offline-release-20261210' && 'integration-offline-release' || 'integration-offline-entry-20' }}
 jobs:
   diagnose:
     runs-on: ubuntu-24.04
@@ -15,7 +17,7 @@ jobs:
         run: |
           set -u
           for project in linfamily clc-dx04 clc-sr-portal clc-ya-portal; do
-            for alias in lf-mount integration-offline-entry-20; do
+            for alias in lf-mount "$OFFLINE_PREVIEW_ALIAS"; do
               host="https://$alias.$project.pages.dev"
               for route in / /sw.js; do
                 printf '%s ' "$host$route"
@@ -37,11 +39,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          host=https://integration-offline-entry-20.linfamily.pages.dev
+          host=https://$OFFLINE_PREVIEW_ALIAS.linfamily.pages.dev
           for path in / /dx/ /dx/sr/ /dx/ya/ /dx/hymn/; do
             echo "::group::${path}"
             curl -fsS --max-time 20 "$host${path}sw.js" -o "$RUNNER_TEMP/sw.js"
-            grep -q '6-update' "$RUNNER_TEMP/sw.js"
+            version=6-update
+            if [ "$path" = / ] && [ "$OFFLINE_PREVIEW_ALIAS" = integration-offline-release ]; then version=7-school-review; fi
+            grep -Eq "version:[[:space:]]*['\"]$version['\"]" "$RUNNER_TEMP/sw.js"
             curl -fsS --max-time 20 -D "$RUNNER_TEMP/head" "$host${path}offline/" -o "$RUNNER_TEMP/guide"
             grep -iq '^x-clc-offline-public: 1' "$RUNNER_TEMP/head"
             grep -iq '^cache-control: public' "$RUNNER_TEMP/head"

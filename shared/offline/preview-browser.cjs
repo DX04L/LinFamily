@@ -1,6 +1,7 @@
 const {chromium}=require('playwright');const assert=require('node:assert/strict');
 const http=require('node:http');const net=require('node:net');
-const alias='integration-offline-entry-20';
+const alias=process.env.OFFLINE_PREVIEW_ALIAS||'integration-offline-entry-20';
+if(!['integration-offline-entry-20','integration-offline-release'].includes(alias))throw Error('Invalid preview alias');
 // A real network cut, not just Playwright's page network emulation.
 // CONNECT tunnels pass HTTPS through unchanged; no TLS interception or credentials.
 let disconnected=false;const sockets=new Set();
@@ -120,6 +121,12 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
   console.log('PASS actual public QT devotional projection and reader preparation (no content logged)');
   // Every mounted cache coexists in a single browser profile; parent must never delete child cache.
   assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return ['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'].every(p=>keys.includes('clc-offline-'+p+'-5-integration'));}),true);
+  if(alias==='integration-offline-release'){
+    const school=await page.goto(origin+'/learn-hannah/offline/',{waitUntil:'domcontentloaded'});assert.equal(school.status(),200);assert.equal((await school.allHeaders())['x-clc-offline-public'],'1');
+    assert.equal(await page.locator('#reviewList details').count(),0);
+    await page.getByRole('button',{name:'儲存／更新此頁'}).click();await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('已儲存副本'));
+    console.log('PASS deployed school offline shell prepared without account or content');
+  }
   const book=await page.goto(origin+'/ebooks/kids-proverbs/',{waitUntil:'domcontentloaded'});assert.equal(book.status(),200);assert.equal((await book.allHeaders())['x-clc-offline-public'],'1');
   await page.waitForFunction(()=>document.getElementById('loader')?.classList.contains('hidden'));
   await page.locator('#book-canvas').waitFor();assert.equal(await page.locator('#page-label').textContent(),'封面');
@@ -171,6 +178,12 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
   await page.getByRole('button',{name:'移除此篇'}).click();
   await page.getByText('尚未儲存靈修').waitFor();
   console.log('PASS deployed QT public content offline read and removal after physical network cut');
+  if(alias==='integration-offline-release'){
+    const shell=await page.goto(origin+'/learn-hannah/offline/',{waitUntil:'domcontentloaded'});assert.equal(shell.status(),200);assert(shell.fromServiceWorker());
+    await page.getByText('尚無有效離線教材',{exact:false}).waitFor();
+    assert.equal(await page.locator('#reviewList details').count(),0);
+    console.log('PASS physically disconnected deployed school shell remains locked without a verified account');
+  }
   const offlineBook=await page.goto(origin+'/ebooks/kids-proverbs/',{waitUntil:'domcontentloaded'});assert.equal(offlineBook.status(),200);assert(offlineBook.fromServiceWorker());
   await page.waitForFunction(()=>document.getElementById('loader')?.classList.contains('hidden'));
   await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
