@@ -57,6 +57,20 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
     for(const x of ((await q('api/hymn-suggest?q='+encodeURIComponent('恩典'))).items||[]).filter(x=>/^[a-f0-9]{24}$/.test(x.id)&&!x.lyricsMissing).slice(0,5)){const d=await q('api/hymn-search?source=1&id='+encodeURIComponent(x.id));if(d.found&&d.title&&d.lyrics?.trim()){store.save({id:x.id,title:d.title,text:d.lyrics});return {title:d.title,length:d.lyrics.length}}}
     throw Error('No eligible Hymn System public fixture');
   });
+  const hymnChart=await page.evaluate(async()=>{
+    const scope=new URL('../',location.href),store=CLCOfflineText.createTextSnapshotStore(localStorage,scope.href,'chords');
+    for(const title of ['神本為大','信心英雄','恩典']){
+      const list=await fetch(new URL('api/hymn-suggest?q='+encodeURIComponent(title),scope),{credentials:'omit',cache:'no-store'});
+      if(!list.ok)continue;
+      for(const x of ((await list.json()).items||[]).filter(x=>/^[a-f0-9]{24}$/.test(x.id)).slice(0,6)){
+        const r=await fetch(new URL('api/hymn-offline-chord?id='+x.id,scope),{credentials:'omit',cache:'no-store'});
+        if(!r.ok)continue;const d=await r.json();
+        if(!d.found||d.id!==x.id||!d.text?.trim())continue;
+        store.save({id:d.id,title:d.title,text:d.text});return {title:d.title,length:d.text.length};
+      }
+    }
+    throw Error('No public chart fixture at mounted Hymn System');
+  });
   // Every mounted cache coexists in a single browser profile; parent must never delete child cache.
   assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return ['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'].every(p=>keys.includes('clc-offline-'+p+'-5-integration'));}),true);
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
@@ -75,11 +89,17 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
   await page.getByText('尚未儲存任何詩歌').waitFor();
   console.log('PASS actual mounted hymn offline text and deletion while disconnected');
   await page.goto(origin+'/dx/hymn/offline/',{waitUntil:'domcontentloaded'});
-  await page.getByText(hymnApp.title,{exact:true}).click();
+  await page.locator('#hymnSavedList').getByText(hymnApp.title,{exact:true}).click();
   assert.equal(await page.locator('#hymnSavedList details > div').evaluate(e=>e.textContent.length),hymnApp.length);
   await page.getByRole('button',{name:'移除此首'}).click();
   await page.getByText('尚未儲存任何詩歌').waitFor();
   console.log('PASS independent Hymn System mounted offline snapshot and isolation from old YA');
+  await page.locator('#chordSavedList').getByText(hymnChart.title,{exact:true}).click();
+  assert.equal(await page.locator('#chordSavedList pre').evaluate(e=>e.textContent.length),hymnChart.length);
+  await page.getByRole('button',{name:'移除此和弦譜'}).click();
+  await page.getByText('尚未儲存任何和弦譜').waitFor();
+  console.log('PASS mounted public original-key chord snapshot after physical network cut');
+
 
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});assert.match(await page.locator('#readingTitle').innerText(),/路加福音|Luke/);
   await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
