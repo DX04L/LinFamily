@@ -37,8 +37,14 @@ jobs:
                grep -q 'Retro arcade' /tmp/lf.html &&
                curl -fsSL --max-time 12 https://linfamily.pages.dev/games/pac-man/ -o /tmp/pac.html &&
                grep -q 'Pac-Man' /tmp/pac.html &&
+               grep -q 'arcade-shared.js?v=2' /tmp/pac.html &&
                curl -fsSL --max-time 12 https://linfamily.pages.dev/games/brick-breaker/ -o /tmp/brick.html &&
                grep -q 'Brick Breaker' /tmp/brick.html &&
+               grep -q 'arcade-shared.js?v=2' /tmp/brick.html &&
+               curl -fsSL --max-time 12 'https://linfamily.pages.dev/games/arcade-shared.js?v=2' -o /tmp/arcade.js &&
+               grep -q 'LFArcade' /tmp/arcade.js &&
+               curl -fsSL --max-time 12 'https://linfamily.pages.dev/games/arcade-shared.css?v=2' -o /tmp/arcade.css &&
+               grep -q 'board-open' /tmp/arcade.css &&
                curl -fsSL --max-time 12 https://linfamily.pages.dev/games/pac-man/icon.svg -o /tmp/pac.svg &&
                grep -q '<svg' /tmp/pac.svg &&
                curl -fsSL --max-time 12 https://linfamily.pages.dev/games/brick-breaker/icon.svg -o /tmp/brick.svg &&

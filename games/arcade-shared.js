@@ -3,9 +3,8 @@ window.LFArcade = (()=>{'use strict';
 const $=id=>document.getElementById(id);
 function init({id,canvas,resize,onPause,onResume,isPlaying}){
  const stage=$('stage'), ctx=canvas.getContext('2d');
- let observed=false;
  function fit(){const w=Math.floor(stage.clientWidth),h=Math.floor(stage.clientHeight);if(w<1||h<1)return;resize(w,h,Math.min(3,window.devicePixelRatio||1),ctx)}
- if(window.ResizeObserver){new ResizeObserver(fit).observe(stage);observed=true}window.addEventListener('resize',fit);fit();
+ if(window.ResizeObserver){new ResizeObserver(fit).observe(stage)}window.addEventListener('resize',fit);fit();
  const full=$('fullscreen'); if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)full.hidden=true;
  full.addEventListener('click',async()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement){await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}}catch{}});
  function fullLabel(){full.setAttribute('aria-label',document.fullscreenElement||document.webkitFullscreenElement?'離開全螢幕':'全螢幕')}
@@ -26,7 +25,7 @@ function init({id,canvas,resize,onPause,onResume,isPlaying}){
  const dialog=$('score-dialog');function finish(score){if(score<1)return;record=score;$('record-score').textContent=String(score);try{$('player-name').value=localStorage.getItem(nameKey)||''}catch{}if(!dialog.open)dialog.showModal();$('player-name').focus()}
  $('score-form').addEventListener('submit',e=>{e.preventDefault();if(e.submitter?.id==='skip-score'){dialog.close();return}const name=clean($('player-name').value);if(!name){$('player-name').focus();return}submit(name,record);dialog.close()});
  function openBoard(){if(document.body.classList.contains('board-open'))return;pausedByBoard=isPlaying();if(pausedByBoard)onPause();document.body.classList.add('board-open');sync()}
- function closeBoard(){document.body.classList.remove('board-open');if(pausedByBoard&&matchMedia('(max-width:1000px), (orientation:portrait)').matches)onResume();pausedByBoard=false}
+ function closeBoard(){document.body.classList.remove('board-open');if(pausedByBoard)onResume();pausedByBoard=false} const wide=matchMedia('(min-width:1001px) and (orientation:landscape)');wide.addEventListener?.('change',e=>{if(e.matches&&document.body.classList.contains('board-open'))closeBoard()});
  $('board-toggle').onclick=openBoard;$('board-close').onclick=closeBoard;window.addEventListener('online',sync);window.addEventListener('offline',()=>{online=false;render()});render();sync();
  return {finish,fit,dialogOpen:()=>dialog.open||document.body.classList.contains('board-open')};
 }
