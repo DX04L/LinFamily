@@ -16,6 +16,13 @@
     {
       "name": "2025語文焦點",
       "url": "https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html"
+    },
+    {
+      "sourceId": "inc-113-c-b-mid-01",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "五7、七3"
     }
   ],
   "items": [
@@ -180,6 +187,31 @@
         "ex": "只要好好澆水，植物就比較容易生長。"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "喝了一口熱茶，舌尖感到微苦，雙手握著杯子覺得暖暖的。主要使用哪兩種感官？",
+        "opts": [
+          "味覺、觸覺",
+          "視覺、聽覺",
+          "嗅覺、聽覺",
+          "視覺、嗅覺"
+        ],
+        "a": 0,
+        "ex": "微苦屬味覺，溫暖屬觸覺。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-113-c-b-mid-01",
+          "locator": "五7、七3"
+        }
+      ],
+      "verification": "text-derived; official answers and full paper review pending"
     }
   ]
 }

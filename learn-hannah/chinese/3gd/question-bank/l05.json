@@ -14,6 +14,13 @@
       "sourceId": "archive-114-c-a-mid-anhe",
       "type": "school-exam",
       "read": "text"
+    },
+    {
+      "sourceId": "inc-112-c-a-mid-shengli",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "五1、2"
     }
   ],
   "items": [
@@ -88,6 +95,31 @@
         "ex": "怒氣沖天"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哥哥弄丟妹妹的拼圖，妹妹生氣地說「你可真是做了件好事！」她真正想表達什麼？",
+        "opts": [
+          "對哥哥的行為感到不滿。",
+          "稱讚哥哥樂於助人。",
+          "想邀哥哥去遊玩。",
+          "希望哥哥再弄丟一件物品。"
+        ],
+        "a": 0,
+        "ex": "依語境理解反語，不只看字面。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-112-c-a-mid-shengli",
+          "locator": "五1、2"
+        }
+      ],
+      "verification": "text-derived; official answers and full paper review pending"
     }
   ]
 }

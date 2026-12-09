@@ -14,6 +14,13 @@
       "sourceId": "archive-114-c-a-mid-anhe",
       "type": "school-exam",
       "read": "text"
+    },
+    {
+      "sourceId": "inc-112-c-a-mid-shengli",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "五5"
     }
   ],
   "items": [
@@ -88,6 +95,31 @@
         "ex": "ㄊㄧˊ"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "班上約定放學前收好桌面，有人高興也有人擔心。哪個解釋最合理？",
+        "opts": [
+          "規則能改善環境，但有些人擔心自己做不到。",
+          "所有人都覺得規則沒用。",
+          "全班都不需要遵守。",
+          "老師已取消約定。"
+        ],
+        "a": 0,
+        "ex": "從規則的好處及限制推想不同心情。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-112-c-a-mid-shengli",
+          "locator": "五5"
+        }
+      ],
+      "verification": "text-derived; official answers and full paper review pending"
     }
   ]
 }

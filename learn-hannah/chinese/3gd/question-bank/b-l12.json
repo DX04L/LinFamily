@@ -10,6 +10,13 @@
       "url": "https://wordwall.net/resource/56092415",
       "examYear": null,
       "sourceType": "practice"
+    },
+    {
+      "sourceId": "inc-113-c-b-final-01",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "四8"
     }
   ],
   "items": [
@@ -120,6 +127,31 @@
         "ex": "騎樓使人下雨時仍能沿街行走。"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-3-0",
+      "skill": "poly",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「疲累」和「累計」的累，讀音依序為何？",
+        "opts": [
+          "ㄌㄟˋ、ㄌㄟˇ",
+          "ㄌㄟˇ、ㄌㄟˋ",
+          "ㄌㄟˋ、ㄌㄟˋ",
+          "ㄌㄟˇ、ㄌㄟˇ"
+        ],
+        "a": 0,
+        "ex": "疲累是疲倦，累計是累積計算。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-113-c-b-final-01",
+          "locator": "四8"
+        }
+      ],
+      "verification": "text-derived; official answers and full paper review pending"
     }
   ]
 }

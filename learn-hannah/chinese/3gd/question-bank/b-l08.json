@@ -22,6 +22,13 @@
       "url": "https://wordwall.net/resource/32529746",
       "examYear": null,
       "sourceType": "practice"
+    },
+    {
+      "sourceId": "inc-113-c-b-final-01",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "四2"
     }
   ],
   "items": [
@@ -132,6 +139,31 @@
         "ex": "保持距離觀察珊瑚"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "下列哪個情境表現玩得很開心、捨不得離開？",
+        "opts": [
+          "我一直和朋友玩到公園要關門，才收拾回家。",
+          "我一到公園就想回家。",
+          "我因為很累而立刻離開。",
+          "我不喜歡那個地方。"
+        ],
+        "a": 0,
+        "ex": "從一直……才……及停留時間推想流連忘返的感受。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-113-c-b-final-01",
+          "locator": "四2"
+        }
+      ],
+      "verification": "text-derived; official answers and full paper review pending"
     }
   ]
 }
