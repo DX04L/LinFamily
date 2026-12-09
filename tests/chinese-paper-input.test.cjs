@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),A=require('../learn-hannah/chinese/3gd/js/chinese-adaptive.js'),I=require('../learn-hannah/chinese/3gd/js/chinese-input.js');
 for(const prefix of ['l','b-l'])for(let n=1;n<=12;n++){
  const id=prefix+String(n).padStart(2,'0'),L=require('../learn-hannah/chinese/3gd/lessons/'+id+'.json');
- const p=A.pool(L);for(const q of p){
+ const p=A.pool(L);for(let i=0;i<(L.ci||[]).length;i++)assert(p.some(q=>q.id==='ci-dict-'+i),id+' missing dictation '+i);for(const q of p){
   if(q.t==='typed'&&!q.numeric){assert(q.paperOpts.length>=2,id+q.id);assert.equal(q.paperOpts[0],A.normalize(q.a));assert.equal(new Set(q.paperOpts).size,q.paperOpts.length);}
   if(q.t==='fix'&&q.opts){assert(q.fa>=0&&q.fa<q.opts.length);assert(!q.write);}
  }

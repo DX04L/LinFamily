@@ -34,7 +34,6 @@
       out.push(choice('ci-fill-'+i,'ci',2,`${w.contextOriginal?'依句意選出適合的語詞：':'依課文選出缺少的圈詞：'}${w.sent.replace('[]','＿＿')}`,w.w,((L.term==='b'||L.researchPilot)?other.slice(0,3):other.slice(i%8,i%8+3)),{ex:w.sent.replace('[]',w.w)}));
       out.push({id:'ci-dict-'+i,skill:'ci',level:3,t:'typed',q:'聽一聽，先把這個圈詞寫在紙上。',audio:w.w,a:w.w,hint:w.mean,ex:w.sent.replace('[]',w.w)});
       if(w.wrong&&w.wrong.i>=0&&w.wrong.i<w.w.length){
-        const bad=w.w.slice(0,w.wrong.i)+w.wrong.c+w.w.slice(w.wrong.i+1);
         out.push(recallFix(w,i));
       }
     }
@@ -160,8 +159,12 @@
     const chars=L.chars||[],ci=L.ci||[], c=chars.find(x=>x.c===a);
     const similar=c?.look||[];
     const wrong=Array.isArray(q.wrong)?q.wrong:[];
-    const distractors=a.length===1?[...wrong,...similar,...chars.map(x=>x.c)]:ci.map(x=>x.w).filter(x=>normalize(x).length===a.length);
-    return uniq([a,...distractors.map(normalize).filter(x=>x&&x!==a&&x.length===a.length)]).slice(0,4);
+    const words=ci.map(x=>normalize(x.w)).filter(Boolean);
+    const known=ci.find(x=>normalize(x.w)===a),variants=[];
+    if(known?.wrong&&Number.isInteger(known.wrong.i)&&known.wrong.i>=0&&known.wrong.i<a.length)variants.push(a.slice(0,known.wrong.i)+known.wrong.c+a.slice(known.wrong.i+1));
+    if(a.length>1)for(let j=0;j<a.length;j++){const c=chars.find(x=>x.c===a[j]);for(const x of (c?.look||[]).slice(0,2))variants.push(a.slice(0,j)+x+a.slice(j+1));}
+    const distractors=a.length===1?[...wrong,...similar,...chars.map(x=>x.c)]:[...variants,...words.filter(x=>x.length===a.length),...words];
+    return uniq([a,...distractors.map(normalize).filter(x=>x&&x!==a&&(a.length!==1||x.length===1))]).slice(0,4);
   }
   function recallFix(w,i){
     const at=w.wrong.i, bad=w.w.slice(0,at)+w.wrong.c+w.w.slice(at+1);
