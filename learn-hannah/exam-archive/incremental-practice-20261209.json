@@ -1,0 +1,50 @@
+{
+  "status": "text-derived, not verified independent frequency",
+  "math": [
+    {
+      "source": "inc-113-m-a-mid-huaren",
+      "unit": 1,
+      "locator": "一1–3、三6–7",
+      "template": "readzero"
+    },
+    {
+      "source": "inc-113-m-a-mid-huaren",
+      "unit": 2,
+      "locator": "五1",
+      "template": "round-add"
+    },
+    {
+      "source": "inc-113-m-a-mid-huaren",
+      "unit": 3,
+      "locator": "八4",
+      "template": "overlap",
+      "note": "原圖未核，另作完整文字情境"
+    },
+    {
+      "source": "inc-113-m-a-mid-huaren",
+      "unit": 4,
+      "locator": "三5",
+      "template": "budget"
+    },
+    {
+      "source": "inc-112-m-b-mid-zhongzheng",
+      "unit": 2,
+      "locator": "一9",
+      "template": "supply"
+    },
+    {
+      "source": "inc-112-m-b-mid-zhongzheng",
+      "unit": 3,
+      "locator": "二13",
+      "template": "growing-diff"
+    },
+    {
+      "source": "inc-112-m-b-mid-zhongzheng",
+      "unit": 4,
+      "locator": "六6",
+      "template": "tare"
+    }
+  ],
+  "chinese": 6,
+  "note": "原創同能力變體，不是原卷轉載。"
+}

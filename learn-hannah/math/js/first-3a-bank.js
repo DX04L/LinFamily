@@ -1,5 +1,6 @@
 function firstBank(u,l){const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),B=[],add=(k,s,build)=>B.push({key:'3a-'+u+'-'+k+'-'+l,topic:s,skill:s,level:l,build}),num=(q,ans,ex,s)=>({type:'number',q,ans,fieldLabels:['答案'],ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3a-u'+u+'-'+s}),ch=(q,a,wrong,ex,s)=>({type:'choice',q,opts:[String(a),...new Set(wrong.map(String).filter(x=>x!==String(a)))],a:0,ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3a-u'+u+'-'+s});
 if(u===1){
+add('readzero','place',()=>{let a=R(1,9),d=R(1,9),n=a*1000+d;return ch('「'+n+'」的正確讀法是哪一個？',['','一','二','三','四','五','六','七','八','九'][a]+'千零'+['','一','二','三','四','五','六','七','八','九'][d],[a+'千'+d+'十',a+'百零'+d,a+'千'+d+'百'],'百位、十位都是0，讀一個零。','place')});
 add('place','place',()=>{let a=R(1000,9999),p=[1,10,100,1000][R(0,3)];return num(a+' 的'+({1:'個',10:'十',100:'百',1000:'千'}[p])+'位數字是多少？',Math.floor(a/p)%10,'依位值讀取數字。','place')});
 add('compose','place',()=>{let a=R(1,9),b=R(0,9),c=R(0,9),d=R(0,9);return num(a+' 個千、'+b+' 個百、'+c+' 個十、'+d+' 個一合起來是多少？',a*1000+b*100+c*10+d,'依位值相加。','place')});
 add('regroup','place',()=>{let a=R(10,90),b=R(0,9);return num(a+' 個百和 '+b+' 個十合起來是多少？',100*a+10*b,'每個百是100，每個十是10。','place')});
@@ -8,6 +9,7 @@ add('sequence','sequence',()=>{let a=R(2,8)*1000,b=l<3?100:10;return num(a+'、'
 add('line','sequence',()=>{let a=R(100,900)*10,b=10*R(1,5);return num('數線從 '+a+' 向右移 '+b+'，到達哪個數？',a+b,'向右表示增加。','sequence')});
 add('digits','compare',()=>{let d=[R(1,3),R(4,5),R(6,7),R(8,9)];return num('用 '+d.slice().reverse().join('、')+' 各一次排出最小四位數。',Number(d.join('')),'由小到大排列。','compare')});}
 if(u===2){
+add('round-add','calc',()=>{let a=R(2,7)*1000+R(1,49),b=R(1,2)*1000+R(1,49),s=Math.round((a+b)/1000)*1000;return ch('估算 '+a+'＋'+b+'，最接近哪個整千數？',s,[s-1000,s+1000,s+2000],'兩個數都接近整千數，先估算再相加。','calc')});
 add('plus','calc',()=>{let a=R(1000,4500),b=R(1000,4500);return num(a+' ＋ '+b+' ＝？',a+b,'位值對齊，逐位相加，滿十進一。','calc')});
 add('minus','calc',()=>{let a=R(4000,9999),b=R(1000,a-1);return num(a+' － '+b+' ＝？',a-b,'位值對齊，不夠減向前借一。','calc')});
 add('money','apply',()=>{let a=R(1200,8000),b=R(1000,a);return num('有 '+a+' 元，買物品花 '+b+' 元，還剩多少元？',a-b,'總金額減支出。','apply')});
@@ -15,6 +17,7 @@ add('total','apply',()=>{let a=R(1000,4000),b=R(1000,4000);return num('兩組各
 add('compare','apply',()=>{let a=R(1000,7000),b=R(100,2000);return num('甲有 '+a+' 張票，乙比甲多 '+b+' 張，乙有幾張？',a+b,'乙較多，使用加法。','apply')});
 add('inverse','inverse',()=>{let a=R(1000,4500),b=R(1000,4500);return num('□ ＋ '+a+' ＝ '+(a+b)+'，□是多少？',b,'用總數減去已知部分。','inverse')});}
 if(u===3){
+add('overlap','apply',()=>{let a=R(45,100),b=R(30,90),c=R(5,20);return num('兩條紙帶分別長 '+a+'、'+b+' 毫米，黏合時重疊 '+c+' 毫米，接好後共長幾毫米？',a+b-c,'兩段長度相加後扣掉重疊長度。','apply')});
 add('convert','convert',()=>{let a=R(1,30),b=R(0,9);return num(a+' 公分 '+b+' 毫米等於多少毫米？',10*a+b,'1公分＝10毫米。','convert')});
 add('reverse','convert',()=>{let a=R(1,30),b=R(0,9);return ch(10*a+b+' 毫米等於多少？',a+' 公分 '+b+' 毫米',[a+' 公分 '+(b+1)+' 毫米',(a+1)+' 公分 '+b+' 毫米',b+' 公分 '+a+' 毫米'],'每10毫米換成1公分。','convert')});
 add('ruler','measure',()=>{let a=R(1,30),b=a+R(1,80);return num('物品左端對準尺上 '+a+' 毫米，右端 '+b+' 毫米，長多少毫米？',b-a,'右端刻度減左端刻度。','measure')});
@@ -22,6 +25,7 @@ add('compare','compare',()=>{let a=R(1,30),b=R(1,300);return ch(a+' 公分 □ '
 add('add','apply',()=>{let a=R(10,150),b=R(10,150);return num('兩段繩長 '+a+' 毫米、'+b+' 毫米，接起來共多少毫米（不重疊）？',a+b,'長度相加。','apply')});
 add('unit','measure',()=>ch('測量一張紙的厚度，哪個單位比較適合？','毫米',['公升','公斤','公里'],'短小長度適合用毫米。','measure'));}
 if(u===4){
+add('budget','apply',()=>{let p=R(120,350),k=R(2,5),cash=p*k+R(1,200);return num('一盒文具 '+p+' 元，買 '+k+' 盒，付 '+cash+' 元，找回幾元？',cash-p*k,'先算總價，再從付款扣除。','apply')});
 add('product','calc',()=>{let a=R(l<3?10:100,l<3?99:999),b=R(2,9);return num(a+' × '+b+' ＝？',a*b,'從個位開始乘，滿十進位。','calc')});
 add('groups','apply',()=>{let a=R(12,99),b=R(2,9);return num('每盒有 '+a+' 個零件，'+b+' 盒共有多少個？',a*b,'每份量×份數。','apply')});
 add('twogroups','apply',()=>{let a=R(10,80),b=R(10,80),c=R(2,5),d=R(2,5);return num('甲種每袋 '+a+' 個，有 '+c+' 袋；乙種每袋 '+b+' 個，有 '+d+' 袋，共幾個？',a*c+b*d,'分別相乘，再相加。','apply')});
