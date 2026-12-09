@@ -178,6 +178,25 @@ service cloud.firestore {
       allow read, write: if chatMember();
     }
 
+    // Family notes: separate private and explicitly shared documents. Legacy familyNote remains unchanged.
+    match /lf_family_notes/{id} {
+      function validNote(d) {
+        return d.keys().hasOnly(['owner','scope','title','body','pinned','createdAt','updatedAt'])
+          && d.keys().hasAll(['owner','scope','title','body','pinned','createdAt','updatedAt'])
+          && d.owner is string && d.scope in ['private','family']
+          && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.body is string && d.body.size() <= 10000
+          && d.pinned is bool && d.createdAt is timestamp && d.updatedAt == request.time;
+      }
+      allow read: if chatMember() && (resource.data.owner == request.auth.uid || resource.data.scope == 'family');
+      allow create: if chatMember() && validNote(request.resource.data)
+        && request.resource.data.owner == request.auth.uid && request.resource.data.createdAt == request.time;
+      allow update: if chatMember() && resource.data.owner == request.auth.uid
+        && validNote(request.resource.data) && request.resource.data.owner == resource.data.owner
+        && request.resource.data.scope == resource.data.scope && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if chatMember() && resource.data.owner == request.auth.uid;
+    }
+
     // 推播通知（shared/push/，各站共用）：金鑰公鑰、事件登錄表＝名單內的人可讀、Superuser 可改
     // push_subs＝各裝置的訂閱：本人建立／修改自己的；發送程式（/api/push）用發訊者的憑證讀取，並刪除已失效的訂閱
     match /push_config/{site} {
