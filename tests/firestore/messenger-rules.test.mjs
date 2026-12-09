@@ -1,7 +1,7 @@
 import {test,before,after} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {initializeTestEnvironment,assertSucceeds,assertFails} from '@firebase/rules-unit-testing';
-import {collection,doc,setDoc,getDoc,getDocs,query,where,updateDoc,deleteDoc,serverTimestamp} from 'firebase/firestore';
+import {collection,doc,setDoc,getDoc,getDocs,query,where,updateDoc,deleteDoc,serverTimestamp,Timestamp} from 'firebase/firestore';
 let env,a,b,outsider,unverified,inactive,anon;
 const projectId='demo-lf-messenger';
 const user=(id,email,verified=true)=>env.authenticatedContext(id,{email,email_verified:verified}).firestore();
@@ -60,4 +60,47 @@ test('restored source fingerprints accept valid anchors and reject malformed val
   const qref=(id)=>doc(a,'school_personal_questions','a@example.test','items',id);
   await assertSucceeds(setDoc(qref('ok'),{...q,id:'ok'}));
   await assertFails(setDoc(qref('bad'),{...q,id:'bad',sourceFingerprint:'a'.repeat(64)+'x'}));
+});
+
+const future=()=>Timestamp.fromMillis(Date.now()+86400000);
+const poll=(owner,multi=false)=>({owner,kind:'poll',title:'Synthetic poll',description:'',location:'',options:['A','B'],multi,endsAt:future(),eventAt:null,pinned:false,closed:false,archived:false,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+const event=owner=>({owner,kind:'event',title:'Synthetic event',description:'',location:'Test',options:[],multi:false,endsAt:null,eventAt:future(),pinned:false,closed:false,archived:false,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+const itemRef=(db,id)=>doc(db,'lf_family_items',id);
+const response=(db,id,uid)=>doc(db,'lf_family_items',id,'responses',uid);
+const vote=choices=>({choices,updatedAt:serverTimestamp()});
+test('family poll single choice, membership, immutable options and one response per UID',async()=>{
+  const id='AAAAAAAAAAAAAAAAAAAA';
+  await assertSucceeds(setDoc(itemRef(a,id),poll('a')));
+  await assertSucceeds(getDoc(itemRef(b,id)));
+  for(const db of [outsider,unverified,inactive,anon])await assertFails(getDoc(itemRef(db,id)));
+  await assertFails(setDoc(response(b,id,'a'),vote(['A'])));
+  await assertFails(setDoc(response(b,id,'b'),vote(['A','B'])));
+  await assertFails(setDoc(response(b,id,'b'),vote(['C'])));
+  await assertSucceeds(setDoc(response(b,id,'b'),vote(['A'])));
+  await assertSucceeds(setDoc(response(b,id,'b'),vote(['B'])));
+  await assertSucceeds(getDoc(response(a,id,'b')));
+  await assertFails(updateDoc(itemRef(b,id),{closed:true,updatedAt:serverTimestamp()}));
+  await assertFails(updateDoc(itemRef(a,id),{options:['A','C'],updatedAt:serverTimestamp()}));
+  await assertSucceeds(updateDoc(itemRef(a,id),{closed:true,updatedAt:serverTimestamp()}));
+  await assertFails(setDoc(response(b,id,'b'),vote(['A'])));
+  await assertFails(deleteDoc(response(b,id,'b')));
+  await assertFails(updateDoc(itemRef(a,id),{closed:false,updatedAt:serverTimestamp()}));
+  await assertFails(deleteDoc(itemRef(a,id)));
+  await assertSucceeds(setDoc(doc(a,'lf_chat_messages','poll-link'),{uid:'a',ts:serverTimestamp(),text:'poll',itemId:id}));
+  await assertFails(setDoc(doc(a,'lf_chat_messages','bad-link'),{uid:'a',ts:serverTimestamp(),text:'poll',itemId:'ZZZZZZZZZZZZZZZZZZZZ'}));
+});
+test('multi-choice and event responses enforce allowed values and deadline',async()=>{
+  const p='BBBBBBBBBBBBBBBBBBBB',e='CCCCCCCCCCCCCCCCCCCC';
+  await assertSucceeds(setDoc(itemRef(a,p),poll('a',true)));
+  await assertSucceeds(setDoc(response(b,p,'b'),vote(['A','B'])));
+  await assertFails(setDoc(response(b,p,'b'),vote(['A','A'])));
+  await assertSucceeds(deleteDoc(response(b,p,'b')));
+  await assertSucceeds(setDoc(itemRef(a,e),event('a')));
+  await assertSucceeds(setDoc(response(b,e,'b'),vote(['yes'])));
+  await assertFails(setDoc(response(b,e,'b'),vote(['yes','no'])));
+  await assertFails(setDoc(response(b,e,'b'),vote(['A'])));
+  await assertSucceeds(updateDoc(itemRef(a,e),{archived:true,closed:true,updatedAt:serverTimestamp()}));
+  await assertFails(setDoc(response(b,e,'b'),vote(['maybe'])));
+  const invalid={...poll('a'),endsAt:Timestamp.fromMillis(Date.now()-1000)};
+  await assertFails(setDoc(itemRef(a,'DDDDDDDDDDDDDDDDDDDD'),invalid));
 });
