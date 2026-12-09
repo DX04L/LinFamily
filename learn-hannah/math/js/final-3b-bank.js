@@ -1,0 +1,49 @@
+function finalBank(unit,level){
+ const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),B=[],N=(x)=>String(x/10),add=(k,s,build)=>B.push({key:'3b-'+unit+'-'+k+'-'+level,topic:s,skill:s,level,build});
+ const choice=(q,a,no,ex,s)=>({type:'choice',q,opts:[String(a),...new Set(no.map(String).filter(x=>x!==String(a)))],a:0,ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3b-u'+unit+'-'+s});
+ const number=(q,ans,ex,s)=>({type:'number',q,ans,fieldLabels:['答案'],ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3b-u'+unit+'-'+s});
+ if(unit===5){
+ add('tenths','read',()=>{let n=R(1,level===1?9:99);return choice(n+' 個 0.1 合起來是多少？',N(n),[n,N(n+1),N(n+10)],'每10個0.1是1。','read')});
+ add('fraction','read',()=>{let n=R(1,9);return choice(n+'/10 用小數表示？',N(n),[n,N(10+n),N(10-n)],'十分之'+n+'是'+N(n),'read')});
+ add('place','place',()=>{let a=R(1,20),b=R(0,9);return number(N(a*10+b)+' 的十分位數字是多少？',b,'小數點右邊第一位是十分位。','place')});
+ add('compose','place',()=>{let a=R(1,20),b=R(1,level<3?9:29);return choice(a+' 個1和 '+b+' 個0.1，合起來是多少？',N(a*10+b),[N(a+b),N(a*10+b+10),N(a*10+b+1)],'先換算成十分之一再合併。','place')});
+ add('compare','compare',()=>{let a=R(1,99),b=R(1,99);return choice(N(a)+' □ '+N(b),a>b?'＞':a<b?'＜':'＝',['＞','＜','＝'],'先比整數位，再比十分位。','compare')});
+ add('order','compare',()=>{let a=R(1,80),b=a+R(1,9),c=b+R(1,9);return choice('把 '+[N(b),N(c),N(a)].join('、')+' 由小到大排列。',[N(a),N(b),N(c)].join('、'),[[N(c),N(b),N(a)].join('、'),[N(b),N(a),N(c)].join('、')],'先比較整數，再比較十分位。','compare')});
+ }
+ if(unit===6){
+ add('radius','parts',()=>{let r=R(1,15);return number('圓的半徑 '+r+' 公分，直徑是幾公分？',2*r,'直徑＝半徑×2。','parts')});
+ add('diameter','parts',()=>{let r=R(1,15);return number('圓的直徑 '+2*r+' 公分，半徑是幾公分？',r,'半徑＝直徑÷2。','parts')});
+ add('center','parts',()=>choice('圓心到圓周的線段叫什麼？','半徑',['直徑','圓周','圓心'],'一端在圓心、另一端在圓周。','parts'));
+ add('compass','compass',()=>{let r=R(2,12);return number('要畫半徑 '+r+' 公分的圓，圓規兩腳應張開幾公分？',r,'兩腳間距就是半徑。','compass')});
+ add('compare','compare',()=>{let r=R(2,8),d=2*r+R(1,6);return choice('甲圓半徑 '+r+' 公分，乙圓直徑 '+d+' 公分，哪個圓較大？','乙',['甲','一樣大'],'甲直徑是 '+2*r+' 公分，再與乙比較。','compare')});
+ add('property','parts',()=>choice('同一個圓的所有半徑長度如何？','相同',['都不同','只有水平線相同'],'同一圓的半徑等長。','parts'));
+ }
+ if(unit===7){
+ add('factor','factor',()=>{let a=R(2,9),b=R(2,level<3?12:99);return number(a+' × □ ＝ '+a*b,b,'用積除以已知的乘數。','factor')});
+ add('dividend','divide',()=>{let a=R(2,9),b=R(2,99);return number('□ ÷ '+a+' ＝ '+b+'（整除）',a*b,'被除數＝商×除數。','divide')});
+ add('divisor','divide',()=>{let a=R(2,9),b=R(2,99);return number(a*b+' ÷ □ ＝ '+b+'（整除）',a,'被除數÷商＝除數。','divide')});
+ add('inverse','inverse',()=>{let a=R(2,9),b=R(10,99);return choice('已知 '+a+' × '+b+' ＝ '+a*b+'，哪個算式正確？',a*b+' ÷ '+a+' ＝ '+b,[a*b+' ÷ '+a+' ＝ '+a,a+' ÷ '+a*b+' ＝ '+b,a*b+' × '+a+' ＝ '+b],'乘除互逆。','inverse')});
+ add('share','apply',()=>{let a=R(2,9),b=R(10,99);return number('有 '+a*b+' 本書平均分給 '+a+' 班，每班幾本？',b,'總數除以班數。','apply')});
+ add('group','apply',()=>{let a=R(2,9),b=R(10,99);return number('有 '+a*b+' 張貼紙，每袋放 '+a+' 張，可以裝滿幾袋？',b,'總數除以每袋數量。','apply')});
+ }
+ if(unit===8){
+ add('day','clock',()=>{let h=R(1,11);return number('下午 '+h+' 時，用24時制表示是幾時？',h+12,'下午1至11時加12。','clock')});
+ add('convert','convert',()=>{let h=R(1,6),m=R(0,59);return number(h+' 小時 '+m+' 分＝幾分？',60*h+m,'1小時＝60分。','convert')});
+ add('seconds','convert',()=>{let m=R(1,9),s=R(0,59);return number(m+' 分 '+s+' 秒＝幾秒？',60*m+s,'1分＝60秒。','convert')});
+ add('elapsed','elapsed',()=>{let h=R(7,17),m=R(0,59),d=R(15,120),z=h*60+m+d;return number('活動從 '+h+' 時 '+m+' 分到 '+Math.floor(z/60)+' 時 '+z%60+' 分，經過幾分？',d,'結束時刻減開始時刻。','elapsed')});
+ add('end','elapsed',()=>{let h=R(7,17),m=R(0,59),d=R(15,120),z=h*60+m+d,f=x=>Math.floor(x/60)+' 時 '+x%60+' 分';return choice('現在 '+f(h*60+m)+'，再過 '+d+' 分是何時？',f(z),[f(z+60),f(z-1),f(z+1)],'分鐘滿60要進1小時。','elapsed')});
+ add('midnight','clock',()=>choice('一天共有多少小時？','24',['12','60','100'],'一天24小時。','clock'));
+ }
+ if(unit===9){
+ const row=()=>Array.from({length:4},()=>R(3,30)), names=['蘋果','香蕉','橘子','芭樂'],fmt=a=>names.map((n,i)=>n+'：'+a[i]+' 個').join('；');
+ add('read','read',()=>{let a=row(),i=R(0,3);return number('水果數量表：'+fmt(a)+'。'+names[i]+' 有幾個？',a[i],'找出該水果對應數量。','read')});
+ add('total','apply',()=>{let a=row();return number('水果數量表：'+fmt(a)+'。合計幾個？',a.reduce((s,x)=>s+x,0),'加總四項。','apply')});
+ add('diff','apply',()=>{let a=row();return number('水果數量表：'+fmt(a)+'。最多與最少相差幾個？',Math.max(...a)-Math.min(...a),'最大值減最小值。','apply')});
+ add('two','read',()=>{let a=row(),b=row(),i=R(0,3);return number('甲班：'+fmt(a)+'。乙班：'+fmt(b)+'。乙班的'+names[i]+'有幾個？',b[i],'對準乙班與水果名稱。','read')});
+ add('twototal','apply',()=>{let a=row(),b=row(),i=R(0,3);return number('甲班：'+fmt(a)+'。乙班：'+fmt(b)+'。兩班的'+names[i]+'合計幾個？',a[i]+b[i],'將同一欄兩班數量相加。','apply')});
+ add('missing','table',()=>{let a=row(),i=R(0,3),s=a.reduce((x,y)=>x+y,0);return number('水果總共 '+s+' 個，其中'+names.map((n,j)=>n+'：'+(j===i?'□':a[j])+' 個').join('；')+'。□是多少？',a[i],'總數減去其他三項。','table')});
+ }
+ return B;
+}
+const FINAL_UNITS={"5":{"id":35,"slug":"b-decimal","name":"五、小數","desc":["一位小數","十分位與數的組成","小數大小比較"],"skills":{"read":"小數讀寫","place":"位值","compare":"比較"},"concept":[["一位小數","10個0.1合起來是1。"],["十分位","小數點右邊第一位。"],["比較","先比整數，再比十分位。"]]},"6":{"id":36,"slug":"b-circle","name":"六、圓","desc":["圓心、半徑、直徑","使用圓規","比較圓的大小"],"skills":{"parts":"圓的構造","compass":"圓規","compare":"比較"},"concept":[["半徑","圓心到圓周的線段。"],["直徑","通過圓心、兩端在圓周，為半徑兩倍。"],["圓規","兩腳距離等於半徑。"]]},"7":{"id":37,"slug":"b-multiply-divide","name":"七、乘法與除法","desc":["乘除關係","未知乘數與被乘數","未知除數與被除數"],"skills":{"factor":"乘法未知數","divide":"除法未知數","inverse":"乘除互逆","apply":"應用"},"concept":[["乘除互逆","已知乘積與一個因數，可用除法找另一個。"],["除法","整除時被除數＝除數×商。"],["應用","先判斷要求每份量或份數。"]]},"8":{"id":38,"slug":"b-time","name":"八、時間","desc":["一日24小時","時、分、秒","時分加減與經過時間"],"skills":{"clock":"時刻","convert":"單位換算","elapsed":"經過時間"},"concept":[["一天","一天24小時。"],["換算","1小時60分、1分60秒。"],["經過時間","結束時刻減開始時刻。"]]},"9":{"id":39,"slug":"b-statistics","name":"九、統計表","desc":["一維表格","二維表格","製表與應用"],"skills":{"read":"報讀","apply":"統計應用","table":"補全表格"},"concept":[["一維表格","找項目與對應數量。"],["二維表格","確認列與欄交會處。"],["合計","加總各項，缺項可由總數反推。"]]}};
+if(typeof module==='object'&&module.exports)module.exports={finalBank,FINAL_UNITS};else{window.Final3BBank=finalBank;const slug=location.pathname.split('/').filter(Boolean).filter(x=>x!=='index.html').pop();const entry=Object.entries(FINAL_UNITS).find(([n,u])=>u.slug===slug);if(entry){const [n,u]=entry;window.MATH_LESSON={...u,term:'3 下・研究試行',storeKey:'linfamily_learn_math_3b_u'+n+'_v1',bank:l=>finalBank(+n,l)};}}
