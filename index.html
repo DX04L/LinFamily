@@ -167,12 +167,22 @@
     .lf-open input:checked::after { left:18px; }
     .lf-open span { min-width:2.2em; }
     .lf-row-menu { position:fixed; }
-    dialog.lf-dialog.lf-pin { width:min(300px, 90vw); text-align:center; } .lf-pin form { padding:20px; }
-    .lf-pin-btns .lf-primary { background:var(--pine); color:#fff; border:0; }
-    .lf-pin h3 { margin:0 0 4px; } .lf-pin p { margin:0 0 10px; }
-    .lf-pin input { -webkit-text-security:disc; text-security:disc; width:100%; height:44px; text-align:center; letter-spacing:.4em; font-size:20px; border-radius:12px; border:1px solid var(--border); background:var(--btn); }
-    .lf-pin-err { color:#E0525E; margin-top:8px !important; }
-    .lf-pin-btns { display:flex; gap:10px; margin-top:14px; } .lf-pin-btns button { flex:1; height:40px; border-radius:10px; border:1px solid var(--border); background:var(--btn); }
+    dialog.lf-dialog.lf-pin { width:min(320px, 92vw); text-align:center; }
+    .lf-pin form.lf-pin-form { padding:18px 20px 20px; gap:10px; }
+    .lf-pin h3 { margin:0; } .lf-pin p { margin:0; }
+    .lf-pin-head { position:relative; padding:0 32px; }
+    .lf-pin-close { position:absolute; top:-5px; right:-6px; width:34px; height:34px; border:0; border-radius:50%; background:var(--btn); color:var(--text); font-size:22px; cursor:pointer; }
+    .lf-pin-dots { display:flex; justify-content:center; align-items:center; gap:6px; min-height:35px; }
+    .lf-pin-dots i { width:11px; height:11px; flex:0 0 11px; border:1.5px solid var(--muted, var(--text)); border-radius:50%; box-sizing:border-box; }
+    .lf-pin-dots i.filled { background:var(--text); border-color:var(--text); }
+    .lf-pin-status { min-height:18px; color:#E0525E; font-size:13px; }
+    .lf-pin-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .lf-pin-grid button { min-height:54px; height:clamp(48px, 8dvh, 68px); border:1px solid var(--border); border-radius:18px; background:var(--btn); color:var(--text); font:500 27px/1 system-ui,sans-serif; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+    .lf-pin-grid button:active { background:var(--btn-h); transform:scale(.97); }
+    .lf-pin-grid button:focus-visible, .lf-pin-close:focus-visible { outline:2px solid var(--pine); outline-offset:2px; }
+    .lf-pin-grid button.lf-pin-action { font-size:15px; font-weight:600; }
+    .lf-pin-grid button.lf-primary { background:var(--pine); color:#fff; border-color:transparent; }
+    @media (max-height:520px) { .lf-pin form.lf-pin-form { padding:12px 16px; gap:5px; } .lf-pin-grid { gap:5px; } .lf-pin-grid button { min-height:44px; height:44px; } }
     .lf-all-row button:disabled { background:var(--btn-h); color:inherit; opacity:.7; cursor:default; }
 
     /* App 格子：手機 4 欄、平板 6 欄、電腦 8 欄 */
@@ -1434,21 +1444,55 @@
         return;
       }
       const d = document.createElement('dialog'); d.className = 'lf-dialog lf-pin';
-      d.innerHTML = '<form method="dialog"><h3>🔒 App 櫃</h3><p>請輸入管理密碼</p><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="12"><p class="lf-pin-err" hidden>密碼不對</p><div class="lf-pin-btns"><button value="cancel" type="button">取消</button><button value="ok" class="lf-primary">確定</button></div></form>';
+      d.setAttribute('aria-labelledby', 'lfPinTitle'); d.tabIndex = -1;
+      d.innerHTML = '<form class="lf-pin-form" method="dialog"><div class="lf-pin-head"><h3 id="lfPinTitle">🔒 App 櫃</h3><button class="lf-pin-close" type="button" aria-label="取消" data-pin-cancel>×</button></div><p>請輸入管理密碼</p><div class="lf-pin-dots" role="status" aria-label="尚未輸入密碼"></div><p class="lf-pin-status" role="alert"></p><div class="lf-pin-grid">' +
+        Array.from({length:9}, (_,i) => '<button type="button" data-digit="' + (i+1) + '">' + (i+1) + '</button>').join('') +
+        '<button type="button" class="lf-pin-action" data-pin-delete aria-label="刪除上一碼">⌫ 刪除</button><button type="button" data-digit="0">0</button><button type="submit" class="lf-pin-action lf-primary">送出</button></div></form>';
       document.body.append(d);
-      const input = d.querySelector('input'), err = d.querySelector('.lf-pin-err');
-      d.querySelector('[value=cancel]').addEventListener('click', () => d.close());
-      let verified = false;
-      d.querySelector('form').addEventListener('submit', e => {
-        if (input.value === cfg.pin) { verified = true; try { sessionStorage.setItem(CAB_KEY, String(Date.now())); } catch (_) {} return; }
-        e.preventDefault(); err.hidden = false; input.value = ''; input.focus();
+      const dots = d.querySelector('.lf-pin-dots'), err = d.querySelector('.lf-pin-status');
+      const limit = Math.min(12, cfg.pin.length);
+      let value = '', verified = false;
+      const validContext = () => fromUser === user && fromTab === curTab && isSuper() && $('lfWelcome').hidden;
+      function renderPin() {
+        dots.replaceChildren(...Array.from({length:limit}, (_,i) => {
+          const dot = document.createElement('i'); dot.classList.toggle('filled', i < value.length);
+          dot.setAttribute('aria-hidden', 'true'); return dot;
+        }));
+        dots.setAttribute('aria-label', '已輸入 ' + value.length + ' 碼');
+      }
+      function verifyPin(manual) {
+        if (verified) return;
+        if (!validContext()) { d.close(); return; }
+        if (value === cfg.pin) {
+          verified = true; value = '';
+          try { sessionStorage.setItem(CAB_KEY, String(Date.now())); } catch (_) {}
+          d.close(); return;
+        }
+        if (manual || value.length === limit) err.textContent = '密碼不對，請重新輸入或刪除';
+      }
+      function addDigit(digit) {
+        if (verified || value.length >= limit) return;
+        err.textContent = ''; value += digit; renderPin();
+        verifyPin(false);
+      }
+      function removeDigit() {
+        value = value.slice(0, -1); err.textContent = ''; renderPin();
+      }
+      d.querySelectorAll('[data-digit]').forEach(btn => btn.addEventListener('click', () => addDigit(btn.dataset.digit)));
+      d.querySelector('[data-pin-delete]').addEventListener('click', removeDigit);
+      d.querySelector('[data-pin-cancel]').addEventListener('click', () => d.close());
+      d.querySelector('form').addEventListener('submit', e => { e.preventDefault(); verifyPin(true); });
+      d.addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+        if (/^[0-9]$/.test(e.key)) { e.preventDefault(); addDigit(e.key); }
+        else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); removeDigit(); }
+        else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); verifyPin(true); }
       });
       d.addEventListener('close', () => {
-        d.remove();
-        pinPending = false;
-        if (verified && fromUser === user && isSuper() && cabUnlocked()) done();
-      });
-      d.showModal(); input.focus();
+        value = ''; d.remove(); pinPending = false;
+        if (verified && validContext() && cabUnlocked()) done();
+      }, { once:true });
+      renderPin(); d.showModal(); d.focus();
     }
     function renderNews() { tb.setDot('all', newApps().length > 0); if (window.lfChatApi && window.lfChatApi.refreshBadge) window.lfChatApi.refreshBadge(); } // 有新 App → Apps 分頁紅點
     function clearNews() { const n = newApps(); if (n.length) persist(withPos(), n.map(a => a.id)).catch(() => {}); } // 打開 Apps 就算看過
