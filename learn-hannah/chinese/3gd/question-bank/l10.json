@@ -14,6 +14,20 @@
       "sourceId": "archive-114-c-a-final-anhe",
       "type": "school-exam",
       "read": "text"
+    },
+    {
+      "sourceId": "scan-114-c-a-final-001",
+      "name": "114三上期末掃描卷（私人原卷）",
+      "type": "school-exam",
+      "read": "page-image",
+      "locator": "p2 八"
+    },
+    {
+      "sourceId": "scan-114-c-a-final-006",
+      "name": "114三上期末掃描卷（私人原卷）",
+      "type": "school-exam",
+      "read": "page-image",
+      "locator": "p2 五4"
     }
   ],
   "items": [
@@ -88,6 +102,56 @@
         "ex": "原來牠的特徵和我想的不一樣！"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "北極熊在寒冷海域活動時，厚厚的脂肪層有什麼主要作用？",
+        "opts": [
+          "減少身體熱量散失。",
+          "使毛髮能發光。",
+          "讓皮膚產生海水。",
+          "讓牠只能住在陸地。"
+        ],
+        "a": 0,
+        "ex": "脂肪有隔熱效果，有助維持體溫。這是原卷北極熊閱讀題的原創同能力延伸。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "scan-114-c-a-final-001",
+          "locator": "p2 八"
+        }
+      ],
+      "verification": "visually observed assessment family; original alternative; marked student script not official answer"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "鯨魚浮到水面時噴出的氣體和水霧，和哪個生命活動有關？",
+        "opts": [
+          "呼吸",
+          "咀嚼",
+          "排卵",
+          "消化"
+        ],
+        "a": 0,
+        "ex": "鯨類用肺呼吸，從頭頂的呼吸孔呼氣時可能形成水霧。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "scan-114-c-a-final-006",
+          "locator": "p2 五4"
+        }
+      ],
+      "verification": "visually observed assessment family; original alternative; marked student script not official answer"
     }
   ]
 }

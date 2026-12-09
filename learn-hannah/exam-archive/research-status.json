@@ -3,20 +3,36 @@
   "updated": "2026-12-09",
   "fileCount": 270,
   "counts": {
-    "pending": 112,
-    "answer-review-pending": 119,
-    "partial-analysis": 10,
-    "read-blocked": 9,
-    "duplicate-text-confirmed": 1,
+    "pending": 98,
+    "answer-review-pending": 118,
+    "partial-analysis": 22,
+    "answer-partial-review": 4,
+    "duplicate-binary-confirmed": 5,
     "prior-analysis-reuse": 8,
-    "prior-evidence-candidate": 8,
-    "answer-partial-review": 3
+    "read-blocked": 7,
+    "prior-evidence-candidate": 8
   },
-  "duplicateCandidateFiles": 10,
   "newTextAnalyses": 10,
   "newObservations": 51,
-  "note": "非獨立考卷數量，尚無完整雜湊去重與答案核驗。",
-  "confirmedTextDuplicateFiles": 1,
-  "answerPairCandidates": 96,
-  "partialAnswerReviews": 3
+  "note": "原檔SHA256已全面比對；14個副本含5個同角色重複及9組試卷／答案同檔。29道純計算題通過題卷、答卷、獨立計算比對；影像及其餘題目仍待完整核對。",
+  "answerPairCandidates": 101,
+  "partialAnswerReviews": 4,
+  "binaryAudit": {
+    "fileCount": 270,
+    "uniqueBinaryCount": 256,
+    "duplicateCopies": 14,
+    "duplicateClusters": 14,
+    "sameRoleDuplicateCopies": 5,
+    "crossRoleIdenticalClusters": 9,
+    "filesByExtraction": {
+      "image-or-unreadable": 105,
+      "text-available": 165
+    },
+    "pairedPaperCandidates": 101,
+    "verifiedMathExpressions": 29,
+    "verifiedMathPaperCount": 9,
+    "chinesePapersWithLiteralLessonMentions": 32,
+    "newVisualPaperReviews": 6,
+    "newVisualAnswerReviews": 1
+  }
 }
