@@ -9,5 +9,14 @@
     "arcade.test.cjs": "41cd24c54452486d55333bf7d93640b48a923dac"
   },
   "local_adapter": "lf-adapter.js",
-  "rollback_lf_main": "00af1766464eb4b10d849a9acd810fa6aa81c2a8"
+  "rollback_lf_main": "00af1766464eb4b10d849a9acd810fa6aa81c2a8",
+  "extensions": {
+    "supergame": {
+      "revision": "f02d515d09711e56c6f8af924022c206a9709af1",
+      "files": {
+        "supergame.v1.js": "35fe213f8c24e2acbd404d1a498c6bb86d287f3b",
+        "supergame.test.cjs": "ab84899099d1eaeb9861f74dc08b9c642dd71f30"
+      }
+    }
+  }
 }
