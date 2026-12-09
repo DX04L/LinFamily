@@ -20,3 +20,7 @@
 /ebooks/kids-proverbs/
   X-CLC-Offline-Public: 1
   Cache-Control: public, max-age=0, must-revalidate
+
+/learn-hannah/offline/
+  X-CLC-Offline-Public: 1
+  Cache-Control: public, max-age=0, must-revalidate

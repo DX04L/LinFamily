@@ -1,6 +1,6 @@
 {
   "repository": "DX04L/shared-engines",
-  "revision": "6ad3ff76f18d3c7bc0c0c9784fdd3d49dcd75467",
+  "revision": "e64c1758e020ce8e10bd1a17551019c66f86d9f6",
   "status": "integration",
   "files": [
     {
@@ -31,6 +31,14 @@
     {
       "name": "release-lifecycle.test.cjs",
       "sha": "3051bc1667e944e861e41ca477052dd82d452bc8"
+    },
+    {
+      "name": "authorized-reading.v1.js",
+      "sha": "87ca9127cdeeb18819844d1b702f2219738f7095"
+    },
+    {
+      "name": "authorized-reading.test.cjs",
+      "sha": "911854ba08c6bd153ac1f95412112c5248cddbac"
     }
   ]
 }
