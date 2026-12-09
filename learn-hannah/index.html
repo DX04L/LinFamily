@@ -22,6 +22,7 @@
   <button class="it sw" id="zy" role="switch" aria-checked="true" type="button"><span>顯示注音</span><i class="knob"></i></button>
   <button class="it" id="helpIt" type="button">📖 使用說明</button>
   <a class="it" id="adm" href="admin-users.html" hidden>🛠 管理後台</a>
+  <a class="it" id="parentSettings" href="school/parent-settings.html" hidden>🔒 家長密碼</a>
   <button class="it" id="out">↩ 登出</button>
 </div>
 <main>
@@ -69,7 +70,7 @@
   function pz(){zyEl.setAttribute('aria-checked',zv()==='on');window.SchoolHelp&&SchoolHelp.sync()}
   zyEl.onclick=function(){try{localStorage.setItem('linfamily_learn_zy',zv()==='on'?'off':'on')}catch(x){}pz()};pz();
   document.getElementById('out').onclick=function(){window.SchoolAuth&&SchoolAuth.signOut()};
-  (window.SchoolAuth?SchoolAuth.ready:Promise.resolve(null)).then(function(u){if(!u)return;document.getElementById('who').textContent=(u.name?u.name+'・':'')+u.email;if(u.isAdmin)document.getElementById('adm').hidden=false});
+  (window.SchoolAuth?SchoolAuth.ready:Promise.resolve(null)).then(function(u){if(!u)return;document.getElementById('who').textContent=(u.name?u.name+'・':'')+u.email;if(u.isAdmin)document.getElementById('adm').hidden=false;if(u.isAdmin||u.role==='guardian')document.getElementById('parentSettings').hidden=false});
 })();
 </script>
 </body></html>
