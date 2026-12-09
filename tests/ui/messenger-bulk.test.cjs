@@ -150,7 +150,27 @@ test('notes visibility, sorting, search and legacy storage stay separate',()=>{
   assert.deepEqual(Array.from(c.visibleNotes(notes,'family','a')).map(x=>x.id),['c','d']);
   assert.deepEqual(Array.from(c.visibleNotes(notes,'family','a','DELTA')).map(x=>x.id),['d']);
   assert.match(js,/desktopDoc\(\)\.set\(\{ familyNote: area.value \}/);
-  assert.match(js,/col\.add\(\{\.\.\.patch,owner:uid,scope,createdAt:FV.serverTimestamp\(\)\}\)/);
+  assert.match(js,/col\.add\(\{\.\.\.patch,owner:uid,scope:targetScope,createdAt:FV.serverTimestamp\(\)\}\)/);
   assert.match(js,/n\.owner === uid/);
   assert.match(js,/openFeature\('legacy-note'\)/);
+});
+
+test('link cards are local and safely escaped without remote image requests',()=>{
+  const c=vm.createContext({URL,prof:()=>({name:'Family'})});
+  const esc=js.split('\n').find(l=>l.includes('const esc = v =>'));
+  assert.ok(esc);vm.runInContext(esc,c);
+  const a=js.indexOf('    function safeChatUrl'),b=js.indexOf('    function readCount',a);
+  vm.runInContext(js.slice(a,b),c);
+  const out=c.textHtml({text:'Hi @Family https://example.test/a?x=1&y=2. <script>alert(1)</script>',mentions:['b']});
+  assert.match(out,/lfc-link-card/);assert.match(out,/example\.test/);assert.match(out,/noopener noreferrer/);
+  assert.match(out,/&lt;script&gt;/);assert.doesNotMatch(out,/<script|<img/);assert.match(out,/x=1&amp;y=2/);
+  assert.equal(c.safeChatUrl('javascript:alert(1)'),null);
+  assert.equal(c.safeChatUrl('https://name:secret@example.test'),null);
+  assert.doesNotMatch(c.textHtml({text:'https://name:secret@example.test'}),/href=/);
+});
+test('full-site contact settings reuse Messenger phone collection',()=>{
+  const admin=fs.readFileSync('admin-users.html','utf8');
+  assert.match(admin,/id: 'family-contacts'/);
+  assert.match(admin,/db\.collection\('lf_chat_phones'\)\.doc\(c\.id\)\.set\(\{phone\}\)/);
+  assert.match(admin,/SUPERUSERS\.includes\(\(u\.email\|\|''\)\.toLowerCase\(\)\)/);
 });
