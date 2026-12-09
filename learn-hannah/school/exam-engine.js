@@ -15,7 +15,7 @@ function generate(pool,count,rng=Math.random,mode='mixed'){
  const stats=new Map();if(mode==='mixed')for(const q of a)if(q.statKey&&q.stat)stats.set(q.statKey,q.stat);
  let r=0,w=0;for(const s of stats.values()){r+=Number(s.r)||0;w+=Number(s.w)||0;}
  const p=mode==='mixed'?ratio(r,w):mode==='weak'?1:0,out=[],used=new Set();
- const common=a.filter(q=>q.common!==false),weak=a.filter(q=>wrongRate(q)>0);
+ const common=a.filter(q=>q.common!==false),weak=a.filter(q=>wrongRate(q)>0&&(mode!=='weak'||q.actualWrong===undefined||q.actualWrong>0));
  const types=new Set(common.map(family));
  const requested=Math.max(0,Math.floor(Number(count)||0));
  const limit=mode==='weak'?Math.min(requested,weak.length):mode==='coverage'?Math.min(common.length,Math.max(requested,types.size)):Math.min(requested,a.length);

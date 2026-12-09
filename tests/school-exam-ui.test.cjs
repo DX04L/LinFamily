@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await page.locator('#minutes').waitFor();assert.equal(await page.locator('#minutes').inputValue(),'40');assert.equal(await page.locator('[name=mode]').count(),4);
  await page.locator('[name=mode][value=weak]').check();await page.locator('#lessons input').first().check();await page.locator('#start').click();await page.getByText('這個範圍沒有已記錄的錯題').waitFor();
  await page.locator('[name=mode][value=predict]').check();await page.locator('#count').selectOption('10');await page.locator('#minutes').fill('1');await page.locator('#start').click();await page.locator('#exam-clock').waitFor();
- await page.locator('[name=answer]').first().check();await page.locator('#next').click();assert.match(await page.locator('#exam-clock').textContent(),/00:/);
+ await page.locator('[name=answer]').first().check();await page.locator('#next').click();assert.match(await page.locator('#exam-clock').textContent(),/^(01:00|00:[0-5][0-9])$/);
  const key='school_exam_v1_darren710404@gmail.com_'+subject;await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));s.active.deadline=Date.now()-1000;localStorage.setItem(k,JSON.stringify(s));},key);await page.reload();
  await page.getByText('時間到，自動交卷。',{exact:false}).waitFor();await page.locator('#history').click();await page.locator('.exam-history-item').first().click();await page.getByText('正確答案：',{exact:false}).first().waitFor();assert.equal(await page.locator('article.card').count(),10);
  await c.close();console.log('PASS exam UI '+subject);
