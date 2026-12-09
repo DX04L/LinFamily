@@ -36,6 +36,14 @@
       "read": "paired-text",
       "year": 112,
       "locator": "p2 題4"
+    },
+    {
+      "sourceId": "visual-112-c-a-mid-guangxing",
+      "name": "廣興國小112學年度評量（私人原卷台帳）",
+      "year": 112,
+      "type": "school-exam",
+      "read": "paired-visual",
+      "locator": "三2"
     }
   ],
   "items": [
@@ -194,6 +202,40 @@
         }
       ],
       "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "玩語詞接龍時，從「規定」開始，下一個詞的第一個字要是「定」。哪個詞接得正確？",
+        "opts": [
+          "定期",
+          "規則",
+          "約定",
+          "固定"
+        ],
+        "a": 0,
+        "ex": "前一個詞最後一字是「定」，下一個詞從「定」開始。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l02-word-chain",
+      "pairedEvidence": [
+        {
+          "sourceId": "visual-112-c-a-mid-guangxing",
+          "year": 112,
+          "locator": "三2",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "visual-112-c-a-mid-guangxing",
+          "locator": "三2"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not a full frequency."
     }
   ]
 }

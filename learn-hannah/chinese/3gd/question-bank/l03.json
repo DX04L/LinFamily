@@ -22,6 +22,14 @@
       "read": "paired-visual",
       "year": 112,
       "locator": "p1 題18"
+    },
+    {
+      "sourceId": "visual-112-c-a-mid-guangxing",
+      "name": "廣興國小112學年度評量（私人原卷台帳）",
+      "year": 112,
+      "type": "school-exam",
+      "read": "paired-visual",
+      "locator": "二1"
     }
   ],
   "items": [
@@ -130,6 +138,40 @@
         }
       ],
       "verification": "Original variant based on visually inspected paired exam and marked answer; not an exact original or a full frequency."
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "下課時，操場傳來鐘聲。哪個詞的字形正確？",
+        "opts": [
+          "鐘聲響起",
+          "鐘聲想起",
+          "鐘聲享起",
+          "鐘聲向起"
+        ],
+        "a": 0,
+        "ex": "聲音發出來用「響」，不是思考的「想」。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l03-homophone-correct",
+      "pairedEvidence": [
+        {
+          "sourceId": "visual-112-c-a-mid-guangxing",
+          "year": 112,
+          "locator": "二1",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "visual-112-c-a-mid-guangxing",
+          "locator": "二1"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not a full frequency."
     }
   ]
 }

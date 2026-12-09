@@ -23,6 +23,14 @@
       "type": "school-exam",
       "read": "text",
       "locator": "二4"
+    },
+    {
+      "sourceId": "visual-112-c-b-final-guangxing",
+      "name": "廣興國小112學年度評量（私人原卷台帳）",
+      "year": 112,
+      "type": "school-exam",
+      "read": "paired-visual",
+      "locator": "九1、四9"
     }
   ],
   "items": [
@@ -158,6 +166,40 @@
         }
       ],
       "verification": "text-derived; original paper remains partially reviewed"
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "一篇文章依序介紹水如何蒸發、凝結並形成雨水，主要目的為何？",
+        "opts": [
+          "說明自然現象，讓讀者獲得知識",
+          "描述一個虛構人物的冒險",
+          "記錄作者的一天心情",
+          "用押韻的句子抒發感受"
+        ],
+        "a": 0,
+        "ex": "說明文重在解釋事物、現象及其原理。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l10-expository-genre",
+      "pairedEvidence": [
+        {
+          "sourceId": "visual-112-c-b-final-guangxing",
+          "year": 112,
+          "locator": "九1、四9",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "visual-112-c-b-final-guangxing",
+          "locator": "九1、四9"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not a full frequency."
     }
   ]
 }

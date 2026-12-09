@@ -25,6 +25,14 @@
       "read": "paired-text",
       "year": 114,
       "locator": "p2 題5"
+    },
+    {
+      "sourceId": "visual-112-c-b-final-guangxing",
+      "name": "廣興國小112學年度評量（私人原卷台帳）",
+      "year": 112,
+      "type": "school-exam",
+      "read": "paired-visual",
+      "locator": "五1–4"
     }
   ],
   "items": [
@@ -194,6 +202,40 @@
         }
       ],
       "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-2-2",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "根據本課對枯木的分類，哪種枯木是長時間半埋在泥土中的？",
+        "opts": [
+          "沉木",
+          "立木",
+          "倒木",
+          "腐木"
+        ],
+        "a": 0,
+        "ex": "本課所稱沉木是長時間半埋於泥土中的枯木。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l11-four-deadwood",
+      "pairedEvidence": [
+        {
+          "sourceId": "visual-112-c-b-final-guangxing",
+          "year": 112,
+          "locator": "五1–4",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "visual-112-c-b-final-guangxing",
+          "locator": "五1–4"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not a full frequency."
     }
   ]
 }
