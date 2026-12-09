@@ -174,3 +174,17 @@ test('full-site contact settings reuse Messenger phone collection',()=>{
   assert.match(admin,/db\.collection\('lf_chat_phones'\)\.doc\(c\.id\)\.set\(\{phone\}\)/);
   assert.match(admin,/SUPERUSERS\.includes\(\(u\.email\|\|''\)\.toLowerCase\(\)\)/);
 });
+
+test('family collaboration counts multi-choice responses once and respects deadlines',()=>{
+  const c=vm.createContext({window:{},Date});vm.runInContext(fs.readFileSync('js/lf-family-collab.js','utf8'),c);
+  const api=c.window.LFFamilyCollab;
+  const totals=api.tally(['A','B'],[{choices:['A','A','B']},{choices:['A']}]);
+  assert.deepEqual(Array.from(totals).map(x=>[x.value,x.count]),[['A',2],['B',1]]);
+  assert.equal(api.isOpen({kind:'poll',closed:false,archived:false,endsAt:{toMillis:()=>100}},99),true);
+  assert.equal(api.isOpen({kind:'poll',closed:false,archived:false,endsAt:{toMillis:()=>100}},100),false);
+  assert.equal(api.isOpen({kind:'event',closed:true,eventAt:{toMillis:()=>100}},99),false);
+  assert.deepEqual(Array.from(api.choicesFrom(' A \n\n B ')),['A','B']);
+  const ics=api.icsText({title:'test; hello\nworld',description:'a,b',location:'place',eventAt:{toMillis:()=>Date.UTC(2026,11,10,4,0)}},'fixture',0);
+  assert.match(ics,/DTSTART:20261210T040000Z/);assert.match(ics,/SUMMARY:test\\; hello\\nworld/);assert.match(ics,/TRIGGER:-PT30M/);
+  assert.match(js,/data-family-item/);assert.match(js,/familyCollab\.open\(null,item\.dataset\.familyItem\)/);
+});
