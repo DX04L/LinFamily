@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: node games/retro-arcade/engine/engine.test.cjs
+      - run: node games/retro-arcade/engine/adaptive.test.cjs
       - run: node games/retro-arcade/cabinet.test.cjs
       - run: |
           for f in games/retro-arcade/engine/*.js games/retro-arcade/host.js games/retro-arcade/hub.js games/retro-arcade/sw.js; do node --check "$f"; done
@@ -42,7 +43,7 @@ jobs:
       - run: |
           set -eu
           for attempt in 1 2 3 4 5 6 7 8; do
-            if curl -fsSL --max-time 10 https://linfamily.pages.dev/ | grep -q 'Retro Arcade 經典街機' && curl -fsSL --max-time 10 https://linfamily.pages.dev/games/retro-arcade/ | grep -q 'HIGH RES / SUPERGAME' && curl -fsSL --max-time 10 https://linfamily.pages.dev/games/retro-arcade/play.html | grep -q 'kong.v1.js' && curl -fsSL --max-time 10 https://linfamily.pages.dev/games/retro-arcade/engine/kong.v1.js | grep -q 'first barrel stage'; then
+            if curl -fsSL --max-time 10 https://linfamily.pages.dev/ | grep -q 'Retro Arcade 經典街機' && curl -fsSL --max-time 10 https://linfamily.pages.dev/games/retro-arcade/ | grep -q '>Adaptive</button>' && curl -fsSL --max-time 10 https://linfamily.pages.dev/games/retro-arcade/play.html | grep -q 'kong.v1.js' && curl -fsSL --max-time 10 https://linfamily.pages.dev/games/retro-arcade/engine/kong.v1.js | grep -q 'first barrel stage' && curl -fsSL --max-time 10 https://linfamily.pages.dev/games/retro-arcade/engine/adaptive-maze.v1.js | grep -q 'connected Pac-Man maze'; then
               echo 'Retro Arcade production assets verified'; exit 0
             fi
             sleep 12

@@ -1,7 +1,7 @@
 /* Mario Bros. 1983-style single-screen platform play: pipes, underside bump, POW. */
 (function(E){'use strict';const {base,clamp,wrap,rect,circle,label,bg,damage,axis}=E;
-function create(id,w,h,seed){const s=base(id,w,h,seed);s.n=Math.max(4,Math.min(8,Math.floor(h/92)));s.p={x:w*.5,y:h-30,vy:0,ground:0,face:1};s.enemies=[];s.timer=.8;s.spawned=0;s.kills=0;s.pow=3;return s}
-function decks(s){let out=[{a:0,b:s.w,y:s.h-29,i:0}];for(let i=1;i<s.n;i++){let y=s.h-29-i*(s.h-98)/(s.n-1);if(i%2){out.push({a:0,b:s.w*.39,y,i});out.push({a:s.w*.61,b:s.w,y,i})}else out.push({a:s.w*.20,b:s.w*.80,y,i})}return out}
+function create(id,w,h,seed,mode){const s=base(id,w,h,seed);s.adaptive=mode?mode!=='original':w!==448||h!==416;s.n=s.adaptive?Math.max(3,Math.ceil((h-98)/96)+1):4;s.p={x:w*.5,y:h-30,vy:0,ground:0,face:1};s.enemies=[];s.timer=.8;s.spawned=0;s.kills=0;s.pow=3;return s}
+function decks(s){let out=[{a:0,b:s.w,y:s.h-29,i:0}];for(let i=1;i<s.n;i++){let y=s.h-29-i*(s.h-98)/(s.n-1);if(s.adaptive&&s.w>700){const n=Math.max(3,Math.round(s.w/240)),span=s.w/n;for(let j=0;j<n;j++){let a=j*span+(i%2?0:span*.25),b=Math.min(s.w,a+span*.70);if(b-a>25)out.push({a,b,y,i})}}else if(i%2){out.push({a:0,b:s.w*.39,y,i});out.push({a:s.w*.61,b:s.w,y,i})}else out.push({a:s.w*.20,b:s.w*.80,y,i})}return out}
 function reset(s){s.p={x:s.w*.5,y:s.h-29,vy:0,ground:0,face:1};s.inv=1.6}
 function step(s,dt,k){if(s.event)return;s.t+=dt;s.inv=Math.max(0,s.inv-dt);s.timer-=dt;const p=s.p,ds=decks(s),dx=axis(k,'left','right'),oldY=p.y,oldX=p.x;
 if(dx)p.face=dx;p.x=wrap(p.x+dx*165*dt,s.w);if(p.ground!==null&&k.pressed?.action){p.vy=-445;p.ground=null}
@@ -10,7 +10,7 @@ if(p.ground===null){p.vy+=780*dt;p.y+=p.vy*dt;
 if(p.vy<0){const hit=ds.find(d=>d.i>0&&oldY-24>=d.y+7&&p.y-24<=d.y+7&&p.x>=d.a-8&&p.x<=d.b+8);if(hit){p.y=hit.y+31;p.vy=35;for(const e of s.enemies)if(e.ground===hit.i&&Math.abs(e.x-p.x)<64){if(e.stun>0){e.stun=0;continue}e.hp--;if(e.hp<=0){e.stun=7;s.score+=50}else e.dir*=-1}}if(s.pow>0&&Math.abs(p.x-s.w*.5)<25&&oldY-24>=s.h-80&&p.y-24<s.h-80){s.pow--;p.vy=60;for(const e of s.enemies){e.hp=0;e.stun=e.stun?0:7}}}
 if(p.vy>=0){const d=ds.filter(d=>oldY<=d.y&&p.y>=d.y&&p.x>=d.a&&p.x<=d.b).sort((a,b)=>a.y-b.y)[0];if(d){p.y=d.y;p.vy=0;p.ground=d.i}}}
 if(p.y>s.h+20&&damage(s)&&!s.event)reset(s);
-const total=3+s.level*2;if(s.timer<=0&&s.spawned<total){const side=s.spawned%2,top=s.n-1,x=side?s.w-18:18,y=38;s.enemies.push({x,y,dir:side?-1:1,ground:null,vy:0,hp:s.level>2&&s.spawned%3===0?2:1,stun:0,type:s.level>2&&s.spawned%3===0?'crab':'shell'});s.spawned++;s.timer=Math.max(.9,2-s.level*.10)}
+const total=3+s.level*2+(s.adaptive?Math.floor(s.w*s.h/180000):0);if(s.timer<=0&&s.spawned<total){const side=s.spawned%2,top=s.n-1,x=side?s.w-18:18,y=38;s.enemies.push({x,y,dir:side?-1:1,ground:null,vy:0,hp:s.level>2&&s.spawned%3===0?2:1,stun:0,type:s.level>2&&s.spawned%3===0?'crab':'shell'});s.spawned++;s.timer=Math.max(.9,2-s.level*.10)}
 for(const e of s.enemies){if(e.stun>0){e.stun=Math.max(0,e.stun-dt);if(e.stun===0){e.hp=e.type==='crab'?2:1;e.dir*=-1}}
 const old=e.y;if(!e.stun)e.x=wrap(e.x+e.dir*(55+s.level*8)*dt,s.w);
 if(e.ground!==null&&!ds.some(d=>d.i===e.ground&&e.x>=d.a&&e.x<=d.b)){e.ground=null;e.vy=0}

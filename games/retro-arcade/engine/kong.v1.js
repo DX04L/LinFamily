@@ -2,12 +2,12 @@
    pixel artwork is drawn locally, without ROMs or extracted sprites. */
 (function(E){'use strict';
 const {base,clamp,axis,rect,label,circle,bg,damage}=E;
-function create(id,w,h,seed){
-const s=base(id,w,h,seed);s.n=Math.max(6,Math.min(12,Math.floor((h-42)/76)));s.gap=(h-120)/(s.n-1);s.slope=Math.min(17,s.gap*.23);s.barrels=[];s.spawn=1.7;s.bonus=5000;setup(s);return s}
+function create(id,w,h,seed,mode){
+const s=base(id,w,h,seed);s.adaptive=mode?mode!=='original':w!==336||h!==448;s.n=s.adaptive?Math.max(3,Math.round((h-120)/66)+1):6;s.gap=(h-120)/(s.n-1);s.slope=Math.min(17,s.gap*.23);s.barrels=[];s.spawn=1.7;s.bonus=5000;setup(s);return s}
 function span(s,i){if(i===s.n)return [s.w*.42,s.w*.72];if(i===0)return [4,s.w-4];return i%2?[4,s.w*.91]:[s.w*.09,s.w-4]}
 function surface(s,i,x){if(i===s.n)return 49;let [a,b]=span(s,i),y=s.h-25-i*s.gap;if(i===0)return y-s.slope*Math.max(0,(x-s.w*.45)/(s.w*.55));return y+(i%2?1:-1)*s.slope*((x-a)/(b-a)-.5)*2}
-function ladders(s,i){if(i===s.n-1)return [s.w*.59];let a=[s.w*(i%2?.19:.81)];if(i>0&&i<s.n-2)a.push(s.w*(i%2?.48:.61));return a}
-function setup(s){s.p={x:s.w*.095,y:surface(s,0,s.w*.095),floor:0,vy:0,climb:null,face:1,walk:0};s.barrels=[];s.spawn=1.7;s.bonus=5000;s.inv=0;s.hammer=0;s.hammers=[{i:2,x:s.w*.32},{i:Math.min(4,s.n-2),x:s.w*.68}]}
+function ladders(s,i){if(i===s.n-1)return [s.w*.59];let a=[s.w*(i%2?.19:.81)];if(i>0&&i<s.n-2)a.push(s.w*(i%2?.48:.61));if(s.adaptive&&s.w>650)for(let x=110;x<s.w-90;x+=220)if(!a.some(v=>Math.abs(v-x)<50))a.push(x);return a}
+function setup(s){s.p={x:s.w*.095,y:surface(s,0,s.w*.095),floor:0,vy:0,climb:null,face:1,walk:0};s.barrels=[];s.spawn=1.7;s.bonus=5000;s.inv=0;s.hammer=0;s.hammers=[{i:Math.min(2,s.n-2),x:s.w*.32},{i:Math.min(4,s.n-2),x:s.w*.68}];if(s.adaptive){s.bonus=Math.max(5000,s.n*850+Math.round(s.w*4));for(let i=5;i<s.n-1;i+=4)s.hammers.push({i,x:s.w*.5})}}
 function resetPlayer(s){s.p={x:s.w*.095,y:surface(s,0,s.w*.095),floor:0,vy:0,climb:null,face:1,walk:0};s.barrels=[];s.spawn=1.2}
 function step(s,dt,k){if(s.event)return;s.t+=dt;s.inv=Math.max(0,s.inv-dt);s.bonus=Math.max(0,s.bonus-dt*50);s.hammer=Math.max(0,(s.hammer||0)-dt);s.spawn-=dt;
 const p=s.p,dx=axis(k,'left','right'),dy=axis(k,'up','down'),oldX=p.x,oldY=p.y;
@@ -17,7 +17,7 @@ if(!p.climb){p.x=clamp(p.x+dx*112*dt,9,s.w-9);if(dx){p.face=dx;p.walk+=dt*9}if(p
 if(p.floor!==null){let[a,b]=span(s,p.floor);if(p.x<a||p.x>b){p.floor=null;p.vy=0}else p.y=surface(s,p.floor,p.x)}
 if(p.floor===null){p.vy+=690*dt;p.y+=p.vy*dt;if(p.vy>=0)for(let i=s.n;i>=0;i--){let[a,b]=span(s,i),y=surface(s,i,p.x);if(p.x>=a&&p.x<=b&&oldY<=surface(s,i,oldX)+2&&p.y>=y){p.floor=i;p.y=y;p.vy=0;break}}}}}
 for(const a of s.hammers)if(!a.used&&p.floor===a.i&&Math.abs(p.x-a.x)<15){a.used=true;s.hammer=6}
-if(p.y>s.h+20||s.bonus<=0){if(damage(s)&&!s.event){resetPlayer(s);s.bonus=5000}}
+if(p.y>s.h+20||s.bonus<=0){if(damage(s)&&!s.event){resetPlayer(s);s.bonus=s.adaptive?Math.max(5000,s.n*850+Math.round(s.w*4)):5000}}
 if(s.spawn<=0){const f=s.n-1,dir=f%2?1:-1,x=dir===1?s.w*.21:s.w*.79;s.barrels.push({x,y:surface(s,f,x)-8,floor:f,dir,vy:0,passed:false});s.spawn=Math.max(.9,2.6-s.level*.15)}
 for(const b of s.barrels){const prevY=b.y,prevX=b.x;if(b.floor!==null){b.x+=b.dir*(75+s.level*8)*dt;const[a,z]=span(s,b.floor);if(b.x<a||b.x>z){b.floor=null;b.vy=0}else b.y=surface(s,b.floor,b.x)-8}else{b.vy+=530*dt;b.y+=b.vy*dt;for(let i=s.n-1;i>=0;i--){let[a,z]=span(s,i),y=surface(s,i,b.x);if(b.x>=a&&b.x<=z&&prevY+8<=surface(s,i,prevX)+2&&b.y+8>=y){b.floor=i;b.y=y-8;b.dir=i%2?1:-1;b.vy=0;break}}}
 if(!b.passed&&p.floor===null&&!p.climb&&Math.abs(p.x-b.x)<13&&p.y<b.y-7&&p.y>b.y-75){b.passed=true;s.score+=100}

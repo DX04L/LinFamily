@@ -1,7 +1,7 @@
 (function(E){'use strict';const{base,clamp,hit,rect,circle,label,bg,damage,axis}=E;
-function create(id,w,h,seed){const s=base(id,w,h,seed);s.n=Math.max(5,Math.min(12,Math.floor(h/92)));s.ys=Array.from({length:s.n},(_,i)=>h-32-i*(h-102)/(s.n-1));s.p={x:w*.1,y:s.ys[0],floor:0,vy:0,climb:null,face:1};s.foes=[];s.spawn=0;s.ingredients=[];setup(s);return s}
+function create(id,w,h,seed,mode){const s=base(id,w,h,seed);s.adaptive=mode?mode!=='original':w!==420||h!==500;s.n=s.adaptive?Math.max(3,Math.round((h-102)/92)+1):5;s.ys=Array.from({length:s.n},(_,i)=>h-32-i*(h-102)/(s.n-1));s.p={x:w*.1,y:s.ys[0],floor:0,vy:0,climb:null,face:1};s.foes=[];s.spawn=0;s.ingredients=[];setup(s);return s}
 const span=(s,i)=>s.id==='burger-time'?[12,s.w-12,s.ys[i]]:[i%2?s.w*.12:0,i&&i%2===0?s.w*.88:s.w,s.ys[i]];
-const ladder=(s,i)=>s.w*(i%2?.23:.77);const ladders=(s,i)=>s.id==='burger-time'?[s.w*.18,s.w*.5,s.w*.82]:[ladder(s,i)];
+const ladder=(s,i)=>s.w*(i%2?.23:.77);const ladders=(s,i)=>s.id==='burger-time'?(s.adaptive?Array.from({length:Math.max(3,Math.round(s.w/150))},(_,j)=>(j+.5)*s.w/Math.max(3,Math.round(s.w/150))):[s.w*.18,s.w*.5,s.w*.82]):[ladder(s,i)];
 function setup(s){s.foes=[];s.ingredients=[];s.spawn=.5;s.kills=0;s.pow=0;s.pepper=5;s.p={x:s.w*.1,y:s.ys[0],floor:0,vy:0,climb:null,face:1};if(s.id==='burger-time')for(let i=1;i<s.n;i++)for(let j=0;j<Math.max(2,Math.floor(s.w/150));j++){let [left,right]=span(s,i),x=left+36+(right-left-72)*(j+1)/(Math.max(2,Math.floor(s.w/150))+1);s.ingredients.push({x,i,parts:[false,false,false],done:false})}}
 function step(s,dt,k){if(s.event)return;s.t+=dt;s.inv=Math.max(0,s.inv-dt);s.spawn-=dt;let p=s.p,dx=axis(k,'left','right'),dy=axis(k,'up','down'),old=p.y;
 if(p.climb!==null){let i=p.climb;p.x=p.ladderX??ladder(s,i);p.y+=dy*115*dt;p.vy=0;if(p.y<=s.ys[i+1]){p.y=s.ys[i+1];p.floor=i+1;p.climb=null}else if(p.y>=s.ys[i]){p.y=s.ys[i];p.floor=i;p.climb=null}}
