@@ -28,6 +28,14 @@
       "type": "school-exam",
       "read": "paired-page-image",
       "locator": "p1 三13"
+    },
+    {
+      "sourceId": "paired-88939f5cb0973039",
+      "name": "私人原卷台帳影像配對來源",
+      "type": "school-exam",
+      "read": "paired-visual",
+      "year": 112,
+      "locator": "p1 題15"
     }
   ],
   "items": [
@@ -152,6 +160,40 @@
         }
       ],
       "verification": "matched paper and answer page-image, newly authored equivalent practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "故事中的噴火龍因為無法控制怒火，最後反而傷害了自己。這個情節想提醒我們什麼？",
+        "opts": [
+          "生氣時應想辦法冷靜，不讓情緒傷害自己或別人",
+          "愈生氣就愈容易解決問題",
+          "所有事情都要用發脾氣處理",
+          "只要自己開心就不必顧慮他人"
+        ],
+        "a": 0,
+        "ex": "這個故事用誇張的後果，提醒讀者學習調節情緒。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l05-anger-consequence",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "year": 112,
+          "locator": "p1 題15",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "locator": "p1 題15"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not an exact original or a full frequency."
     }
   ]
 }

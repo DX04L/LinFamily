@@ -394,7 +394,8 @@
     let note = '';
     const feature = h('<dialog class="lf-dialog lf-family-feature" aria-labelledby="lfFamilyFeatureTitle"></dialog>');
     root.after(feature);
-    const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,getSession:()=>chatSession,profile:prof,send,toast});
+    const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,getSession:()=>chatSession,getVisible:()=>visible,reminderToast:opt.toast,profile:prof,send,toast});
+    const messengerPreview = window.LFMessengerPreview?.create({getUser:()=>me,getSession:()=>chatSession,feature});
     const attachmentPilot = window.LFMessengerAttachments?.create({db,feature,getUser:()=>me,getSession:()=>chatSession,send,toast});
     const familyAlbum = window.LFFamilyAlbum?.create({db,feature,h,getUser:()=>me,getSession:()=>chatSession,getPhotos:()=>chatPhotos(),isHidden:id=>hidden.has(id),loadOlder,historyEnd:()=>noMore,viewer,now:()=>FV.serverTimestamp()});
     let startedOutsideAlbum = false;
@@ -710,6 +711,8 @@
       if (first) {
         const host = first.host, path = first.pathname === '/' ? '' : first.pathname.slice(0,150);
         s += '<a class="lfc-link-card" href="' + esc(first.href) + '" target="_blank" rel="noopener noreferrer"><strong>' + esc(host) + '</strong><small>' + esc(path || '開啟網站') + '</small><span>↗ 開啟連結</span></a>';
+        const previewId = typeof window !== 'undefined' ? window.LFMessengerPreview?.videoId(first.href) : '';
+        if(previewId) s += '<button type="button" class="lfc-item-link" data-preview-video="'+esc(previewId)+'">查看影片預覽</button>';
       }
       return s;
     }
@@ -1477,6 +1480,7 @@
       const av = e.target.closest('.lfc-av'); if (av) return av.dataset.uid ? profile(av.dataset.uid) : av.dataset.at ? insertAt(av.dataset.at) : undefined;
       const playAtt = e.target.closest('[data-play-attachment]'); if(playAtt)return attachmentPilot?.play(playAtt.dataset.playAttachment,playAtt.dataset.mime,playAtt);
       const att = e.target.closest('[data-attachment]'); if(att)return attachmentPilot?.download(att.dataset.attachment);
+      const preview = e.target.closest('[data-preview-video]'); if(preview)return messengerPreview?.open(preview.dataset.previewVideo);
       const item = e.target.closest('[data-family-item]'); if (item) return familyCollab ? familyCollab.open(null,item.dataset.familyItem) : toast('家庭協作模組未載入');
       const q = e.target.closest('[data-go]'); if (q) return go(q.dataset.go);
       const ph = e.target.closest('.lfc-photo'); if (ph) return viewer(ph.closest('.lfc-row').dataset.id);
@@ -1786,6 +1790,7 @@
         if (was !== (me && me.uid)) {
           // Never let a pending write or draft affect another signed-in session.
           attachmentPilot?.stopMedia();
+          familyCollab?.stopReminder();
           ++chatSession; sendingText = null; replyInFlight.clear(); input.value = ''; setReply(null); grow(); sendIcon();
           exitBulk();
           if (closeOverlay) closeOverlay(false);
@@ -1808,6 +1813,7 @@
         }
         if (!me) { stop(); msgs = []; list.replaceChildren(); opt.tabDot && opt.tabDot(false); return; }
         if (was !== me.uid) start();
+        familyCollab?.syncReminder();
       },
       account() { if (me) avatarPicker(false); },
       refreshBadge() { lastBadge = -1; dot(); },
@@ -1816,8 +1822,9 @@
       search, findNext: () => findStep(1),
       prepareSwipe() { familyDesk.relayout(); fit(); },
       show(on) {
-        visible = on; dot(); document.body.classList.toggle('lf-tab-family', on);
+        visible = on; familyCollab?.syncReminder(); dot(); document.body.classList.toggle('lf-tab-family', on);
         if (!on) {
+          attachmentPilot?.stopMedia();
           if (!bulkBusy) exitBulk();
           if (feature.open) feature.close();
           window.CLCQuickDrop?.close();

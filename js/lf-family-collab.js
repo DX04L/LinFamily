@@ -10,17 +10,59 @@
   function tally(options, responses) {
     return options.map(value=>({value,count:responses.filter(r=>Array.isArray(r.choices)&&r.choices.includes(value)).length}));
   }
-  function icsText(item,id,now=Date.now()) {
+  const LEADS=[0,10,30,60];
+  function icsText(item,id,now=Date.now(),lead=30) {
     const escape = s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
     const utc = ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
     return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LinFamily//Family Events//ZH-TW','CALSCALE:GREGORIAN','BEGIN:VEVENT',
       'UID:'+id+'@linfamily.pages.dev','DTSTAMP:'+utc(now),'DTSTART:'+utc(stamp(item.eventAt)),
       'SUMMARY:'+escape(item.title),'DESCRIPTION:'+escape(item.description),'LOCATION:'+escape(item.location),
-      'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+escape(item.title),'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+      ...(LEADS.includes(lead)&&lead>0?['BEGIN:VALARM','TRIGGER:-PT'+lead+'M','ACTION:DISPLAY','DESCRIPTION:'+escape(item.title),'END:VALARM']:[]),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  }
+  // A foreground-only reminder: no private event data is persisted, no background
+  // push, no server credentials, and no extra service worker.
+  function dueEvents(items,now,lead,seen){
+    return items.filter(x=>x.kind==='event'&&!x.archived&&stamp(x.eventAt)>now&&stamp(x.eventAt)<=now+lead*60000&&!seen.has(x.id+'@'+stamp(x.eventAt))).sort((a,b)=>stamp(a.eventAt)-stamp(b.eventAt));
+  }
+  function createReminder({getUser,getSession,getVisible,read,notify,storage,clock=Date.now,schedule=setInterval,cancel=clearInterval}){
+    let timer=null,seen=new Set(),activeUser='',generation=0,running=false;
+    const key=uid=>'lf.family.reminder.'+uid;
+    const preference=()=>{try{return storage?.getItem(key(getUser()?.uid))==='1';}catch{return false;}};
+    const stop=()=>{if(timer!==null)cancel(timer);timer=null;generation++;running=false;};
+    async function check(){
+      const uid=getUser()?.uid,session=getSession(),g=generation;
+      if(!uid||!getVisible()||!preference()||running)return;
+      running=true;
+      try{
+        const now=clock(),items=await read(now,now+30*60000);
+        if(g!==generation||getUser()?.uid!==uid||getSession()!==session||!getVisible()||!preference())return;
+        for(const item of dueEvents(items,clock(),30,seen)){
+          seen.add(item.id+'@'+stamp(item.eventAt));
+          notify('家庭活動提醒：'+String(item.title||'活動')+'（即將開始）');
+        }
+      }catch(_){/* No stale/offline reminder; next foreground check can retry. */}
+      finally{if(g===generation)running=false;}
+    }
+    function sync(){
+      const uid=getUser()?.uid||'';
+      if(uid!==activeUser){stop();seen.clear();activeUser=uid;}
+      if(!uid||!getVisible()||!preference()){stop();return;}
+      if(timer===null){timer=schedule(check,60000);check();}
+    }
+    function setEnabled(on){
+      const uid=getUser()?.uid;if(!uid)return false;
+      try{storage?.setItem(key(uid),on?'1':'0');}catch{return false;}
+      sync();return preference()===on;
+    }
+    return {sync,stop,setEnabled,preference,check};
   }
   function create(opt) {
     const {db,feature,h,now,ts,getUser,getSession,profile,send,toast}=opt;
     const col=()=>db.collection('lf_family_items');
+    const reminder=createReminder({getUser,getSession,getVisible:()=>!!opt.getVisible?.()&&!document.hidden,
+      storage:global.localStorage,notify:opt.reminderToast||toast,
+      read:async(from,to)=>{const s=await col().where('eventAt','>',ts(from)).where('eventAt','<=',ts(to)).orderBy('eventAt').limit(50).get({source:'server'});return s.docs.map(d=>({...d.data(),id:d.id}));}});
+    document.addEventListener('visibilitychange',()=>reminder.sync());
     function open(kind, initialId) {
       const user=getUser(); if(!user||feature.open)return;
       const uid=user.uid,session=getSession();
@@ -42,6 +84,12 @@
         kind=k;const g=reset();heading.textContent=k==='poll'?'家庭投票':'家庭活動';
         const tools=h('<div class="lf-family-actions"></div>');
         tools.append(btn('＋ 新增',()=>showCreate(k),'lfc-pbtn'),btn('重新整理',()=>showList(k)));body.append(tools);
+        if(k==='event'){
+          const label=h('<label class="lf-note-pin"><input type="checkbox">家庭活動提醒（Family 頁面開啟時，提前 30 分鐘）</label>');
+          const input=label.querySelector('input');input.checked=reminder.preference();
+          input.onchange=()=>{if(!reminder.setEnabled(input.checked)){input.checked=reminder.preference();status.textContent='無法儲存此裝置的提醒設定。';}};
+          body.append(label);
+        }
         const rows=h('<div class="lf-note-list"></div>');body.append(rows);status.textContent='載入中…';
         col().where('kind','==',k).get().then(s=>{
           if(!active(g))return;status.textContent='';
@@ -89,7 +137,7 @@
         };
       }
       function showDetail(id) {
-        const g=reset();heading.textContent='載入中…';
+        const g=reset();heading.textContent='載入中…';let calendarLead=30;
         if(!/^[A-Za-z0-9]{20}$/.test(id)){status.textContent='無效的活動或投票連結。';return;}
         const ref=col().doc(id);let item=null,responses=[],selected=new Set(),dirty=false,busy=false,haveResponses=false;
         const top=h('<div class="lf-collab-detail"><p class="lf-collab-meta"></p><p class="lf-collab-desc"></p><div class="lf-collab-options"></div><p class="lf-note-status" data-summary></p><div class="lf-family-actions" data-actions></div><div class="lf-family-actions" data-owner></div></div>');
@@ -128,7 +176,8 @@
           const share=btn('分享至聊天',async()=>{if(busy)return;busy=true;paint();const ok=await send({text:(item.kind==='poll'?'投票：':'活動：')+item.title,itemId:id});if(active(g)){busy=false;paint();status.textContent=ok?'已分享':'分享失敗，可重試。';}});
           share.disabled=busy||item.archived;actions.append(share);
           if(item.kind==='event'){
-            const download=btn('加入行事曆',()=>{const blob=new Blob([icsText(item,id)],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='LinFamily-event.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);});
+            const select=h('<label>行事曆提醒 <select aria-label="行事曆提醒時間"><option value="0">不提醒</option><option value="10">提前 10 分鐘</option><option value="30">提前 30 分鐘</option><option value="60">提前 60 分鐘</option></select></label>');const lead=select.querySelector('select');lead.value=String(calendarLead);lead.onchange=()=>{calendarLead=Number(lead.value);};actions.append(select);
+            const download=btn('加入行事曆',()=>{const blob=new Blob([icsText(item,id,Date.now(),calendarLead)],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='LinFamily-event.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);});
             download.disabled=item.archived;actions.append(download);
           }
           if(mine&&!item.archived){
@@ -142,7 +191,7 @@
       }
       if(initialId)showDetail(initialId);else showList(kind);
     }
-    return {open};
+    return {open,syncReminder:reminder.sync,stopReminder:reminder.stop};
   }
-  global.LFFamilyCollab={create,isOpen,tally,choicesFrom,icsText};
+  global.LFFamilyCollab={create,isOpen,tally,choicesFrom,icsText,dueEvents,createReminder};
 })(window);

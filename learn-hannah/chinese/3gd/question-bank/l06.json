@@ -22,6 +22,14 @@
       "read": "paired-text",
       "year": 112,
       "locator": "p2 題5"
+    },
+    {
+      "sourceId": "paired-88939f5cb0973039",
+      "name": "私人原卷台帳影像配對來源",
+      "type": "school-exam",
+      "read": "paired-visual",
+      "year": 112,
+      "locator": "p1 題14"
     }
   ],
   "items": [
@@ -130,6 +138,40 @@
         }
       ],
       "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-2-2",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "小美不小心弄壞了同學的文具，哪一種做法最不適合？",
+        "opts": [
+          "假裝沒看見，讓別人承擔責任",
+          "主動向同學道歉",
+          "坦白說明事情的經過",
+          "想辦法補救自己的錯誤"
+        ],
+        "a": 0,
+        "ex": "犯錯後應勇於承認並負責補救，而不是逃避責任。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l06-accept-responsibility",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "year": 112,
+          "locator": "p1 題14",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "locator": "p1 題14"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not an exact original or a full frequency."
     }
   ]
 }

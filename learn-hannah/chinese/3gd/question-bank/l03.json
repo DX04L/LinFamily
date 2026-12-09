@@ -14,6 +14,22 @@
       "sourceId": "archive-114-c-a-mid-anhe",
       "type": "school-exam",
       "read": "text"
+    },
+    {
+      "sourceId": "paired-88939f5cb0973039",
+      "name": "私人原卷台帳影像配對來源",
+      "type": "school-exam",
+      "read": "paired-visual",
+      "year": 112,
+      "locator": "p1 題18"
+    },
+    {
+      "sourceId": "visual-112-c-a-mid-guangxing",
+      "name": "廣興國小112學年度評量（私人原卷台帳）",
+      "year": 112,
+      "type": "school-exam",
+      "read": "paired-visual",
+      "locator": "二1"
     }
   ],
   "items": [
@@ -88,6 +104,74 @@
         "ex": "操場傳來一陣歡呼聲。"
       },
       "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "小華最期待下課和朋友一起踢足球。聽到下課鐘聲時，哪一種心情最不符合這個情境？",
+        "opts": [
+          "害怕",
+          "興奮",
+          "開心",
+          "迫不及待"
+        ],
+        "a": 0,
+        "ex": "期待喜愛的活動通常會讓人興奮、開心，而非害怕。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l03-break-feelings",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "year": 112,
+          "locator": "p1 題18",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "locator": "p1 題18"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not an exact original or a full frequency."
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "下課時，操場傳來鐘聲。哪個詞的字形正確？",
+        "opts": [
+          "鐘聲響起",
+          "鐘聲想起",
+          "鐘聲享起",
+          "鐘聲向起"
+        ],
+        "a": 0,
+        "ex": "聲音發出來用「響」，不是思考的「想」。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l03-homophone-correct",
+      "pairedEvidence": [
+        {
+          "sourceId": "visual-112-c-a-mid-guangxing",
+          "year": 112,
+          "locator": "二1",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "visual-112-c-a-mid-guangxing",
+          "locator": "二1"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not a full frequency."
     }
   ]
 }

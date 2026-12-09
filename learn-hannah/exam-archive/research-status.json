@@ -3,10 +3,10 @@
   "updated": "2026-12-09",
   "fileCount": 270,
   "counts": {
-    "pending": 89,
-    "answer-review-pending": 94,
-    "partial-analysis": 35,
-    "answer-partial-review": 28,
+    "pending": 84,
+    "answer-review-pending": 89,
+    "partial-analysis": 40,
+    "answer-partial-review": 33,
     "duplicate-binary-confirmed": 5,
     "prior-analysis-reuse": 8,
     "prior-evidence-candidate": 8,
@@ -14,9 +14,9 @@
   },
   "newTextAnalyses": 10,
   "newObservations": 51,
-  "note": "已完成二進位去重及95份不同內容文字試卷的特定模式檢索；非逐題全面驗收。新增28道數學三方核對及41道國語配對標答（1處疑義排除）。",
+  "note": "已完成95份不同內容文字試卷的特定模式檢索；新增28道數學三方核對、41道國語配對標答（1處疑義排除），另有一份掃描原卷及答案全頁影像檢查，映射9道題（1道舊版課文排除）。新增15道國語延伸練習及5組數學動態題型。非逐題全面驗收。 本輪112學年度4組題卷與答案追加影像核對，19筆課別考法，4道國語原創延伸題；一組同檔內含解答附頁，未重複計數。 追加4組數學動態題型與4000次獨立驗算測試（待CI完成）。",
   "answerPairCandidates": 101,
-  "partialAnswerReviews": 28,
+  "partialAnswerReviews": 33,
   "binaryAudit": {
     "fileCount": 270,
     "uniqueBinaryCount": 256,
@@ -38,8 +38,9 @@
   "latestVisualBatch": {
     "pairedPapers": 4,
     "pairedAnswers": 4,
-    "answerOnly": 1,
-    "observations": 22
+    "observations": 19,
+    "crossRoleResolved": 1,
+    "newMathBuilders": 4
   },
   "pairedEvidenceAudit": {
     "mathTextPapers": 49,
@@ -54,6 +55,9 @@
     "mathExtractionFalseConflicts": 2,
     "newPartialPapers": 9,
     "newPartialAnswers": 19,
-    "fullPaperCompletion": 0
+    "fullPaperCompletion": 0,
+    "chineseDerivedAdded": 19,
+    "mathBuildersAdded": 5,
+    "provisionalPriority": "Recent-year weighting: four-year half-life, bounded priority, not a frequency estimate."
   }
 }

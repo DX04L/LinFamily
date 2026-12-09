@@ -1,5 +1,6 @@
 function firstBank(u,l){const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),B=[],add=(k,s,build)=>B.push({key:'3a-'+u+'-'+k+'-'+l,topic:s,skill:s,level:l,build}),num=(q,ans,ex,s)=>({type:'number',q,ans,fieldLabels:['答案'],ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3a-u'+u+'-'+s}),ch=(q,a,wrong,ex,s)=>({type:'choice',q,opts:[String(a),...new Set(wrong.map(String).filter(x=>x!==String(a)))],a:0,ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3a-u'+u+'-'+s});
 if(u===1){
+add('mixed-regroup','place',()=>{let a=R(1,6),b=R(10,19),c=R(1,9);return num(a+' 個千、'+b+' 個百和 '+c+' 個十合起來是多少？',a*1000+b*100+c*10,'10個百可以換成1個千，各位值合併。','place');});
 add('inverse-line','sequence',()=>{let s=R(1,50),k=R(1,9);return num('小動物沿數線往右移 '+k+' 格，停在 '+(s+k)+'，牠原本在哪個數？（每格1）',s,'由終點向左退回原本移動的格數。','sequence')});
 add('zero-min','compare',()=>{let a=R(1,3),b=R(4,6),c=R(7,9);return num('用 0、'+a+'、'+b+'、'+c+' 各一次排成最小的四位數。',1000*a+10*b+c,'千位不能是0；先放最小非零數，再放0，最後由小到大。','compare')});
 add('readzero','place',()=>{let a=R(1,9),d=R(1,9),n=a*1000+d;return ch('「'+n+'」的正確讀法是哪一個？',['','一','二','三','四','五','六','七','八','九'][a]+'千零'+['','一','二','三','四','五','六','七','八','九'][d],[a+'千'+d+'十',a+'百零'+d,a+'千'+d+'百'],'百位、十位都是0，讀一個零。','place')});
@@ -11,6 +12,7 @@ add('sequence','sequence',()=>{let a=R(2,8)*1000,b=l<3?100:10;return num(a+'、'
 add('line','sequence',()=>{let a=R(100,900)*10,b=10*R(1,5);return num('數線從 '+a+' 向右移 '+b+'，到達哪個數？',a+b,'向右表示增加。','sequence')});
 add('digits','compare',()=>{let d=[R(1,3),R(4,5),R(6,7),R(8,9)];return num('用 '+d.slice().reverse().join('、')+' 各一次排出最小四位數。',Number(d.join('')),'由小到大排列。','compare')});}
 if(u===2){
+add('enough-money','apply',()=>{let a=R(200,900),b=R(200,900),d=R(10,80)*(R(0,1)?1:-1),m=a+b+d;return ch('買兩樣物品分別要 '+a+' 元和 '+b+' 元，帶 '+m+' 元夠不夠？',d>=0?'夠':'不夠',['夠','不夠'],'先算總價 '+(a+b)+' 元，再與帶的錢比較。','apply');});
 add('original-price','apply',()=>{let p=R(1200,4500),d=R(100,1800);return num('商品特價 '+p+' 元，比原價便宜 '+d+' 元。原價是多少元？',p+d,'原價＝特價＋減少的金額。','apply')});
 add('round-add','calc',()=>{let a=R(2,7)*1000+R(1,49),b=R(1,2)*1000+R(1,49),s=Math.round((a+b)/1000)*1000;return ch('估算 '+a+'＋'+b+'，最接近哪個整千數？',s,[s-1000,s+1000,s+2000],'兩個數都接近整千數，先估算再相加。','calc')});
 add('plus','calc',()=>{let a=R(1000,4500),b=R(1000,4500);return num(a+' ＋ '+b+' ＝？',a+b,'位值對齊，逐位相加，滿十進一。','calc')});
@@ -29,6 +31,8 @@ add('compare','compare',()=>{let a=R(1,30),b=R(1,300);return ch(a+' 公分 □ '
 add('add','apply',()=>{let a=R(10,150),b=R(10,150);return num('兩段繩長 '+a+' 毫米、'+b+' 毫米，接起來共多少毫米（不重疊）？',a+b,'長度相加。','apply')});
 add('unit','measure',()=>ch('測量一張紙的厚度，哪個單位比較適合？','毫米',['公升','公斤','公里'],'短小長度適合用毫米。','measure'));}
 if(u===4){
+add('buy-get-free','apply',()=>{let p=R(100,250),k=R(2,4),g=R(1,3);return num('每包商品 '+p+' 元，店家每買 '+k+' 包送 1 包。要帶回 '+((k+1)*g)+' 包，按活動購買最少須付幾元？',p*k*g,'每組取得 '+(k+1)+' 包，只需支付 '+k+' 包的費用。','apply');});
+add('max-product-digits','calc',()=>{let a=R(1,3),b=R(4,6),c=R(7,9),k=R(2,8);return num('用 '+a+'、'+c+'、'+b+' 各一次排成一個三位數，再乘 '+k+'，最大的乘積是多少？',(100*c+10*b+a)*k,'乘數固定且為正數，先排出最大的三位數再相乘。','calc');});
 add('missing-digit','calc',()=>{let a=R(1,9),b=R(0,9),c=R(1,9),k=R(2,9),n=100*a+10*b+c;return num(a+'□'+c+' × '+k+' ＝ '+(n*k)+'，□中應填哪個數字？',b,'用乘積除以乘數得到原數，找出十位數字。','calc')});
 add('subtract-then-multiply','apply',()=>{let a=R(450,950),b=R(100,a-50),k=R(2,8);return num('每天收到 '+a+' 元，花掉 '+b+' 元，剩下全部存起來。'+k+' 天共存多少元？', (a-b)*k,'先求每天存多少，再乘天數。','apply')});
 add('three-factors','apply',()=>{let a=R(2,5),b=R(2,5),c=R(3,8);return num('有 '+a+' 個班，每班排 '+b+' 排，每排 '+c+' 人，共有多少人？',a*b*c,'先求一班的人數，再乘班級數。','apply')});
