@@ -7,3 +7,8 @@
   Cache-Control: no-cache, max-age=0, must-revalidate
 /family/temp/index.html
   Cache-Control: no-cache, max-age=0, must-revalidate
+
+# Offline pilot: only the self-contained public help page.
+/offline/
+  X-CLC-Offline-Public: 1
+  Cache-Control: public, max-age=0
