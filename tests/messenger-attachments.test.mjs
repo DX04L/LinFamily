@@ -11,10 +11,10 @@ function fixture(cap=6){
   const bucket={put:async(k,b)=>blobs.set(k,b),get:async k=>blobs.has(k)?{body:blobs.get(k)}:null,delete:async k=>blobs.delete(k)};
   const quota=new MessengerQuota({storage},{MESSENGER_FILES:bucket,MESSENGER_MAX_BYTES:String(cap)});
   const env={MESSENGER_STORAGE_ENABLED:'1',MESSENGER_QUOTA:{idFromName:x=>x,get:()=>quota}};
-  let member=true,recall=false,missing=false,wrongOwner=false;
-  const fetcher=async(url,{headers})=>{assert.equal(headers.Authorization,auth);if(!member)return new Response('',{status:403});if(url.endsWith('?pageSize=1'))return response();if(missing)return new Response('',{status:404});return response({uid:{stringValue:wrongOwner?'other':uid},unsent:{booleanValue:recall},attachment:{mapValue:{fields:{id:{stringValue:id},name:{stringValue:meta.name},mime:{stringValue:meta.mime},size:{integerValue:'3'}}}}});};
-  const req=(op,which=id,data='abc')=>new Request('https://test/api?op='+op+'&id='+which,{method:['upload','confirm','cleanup'].includes(op)?'POST':'GET',headers:{Authorization:auth,'X-Attachment-Name':encodeURIComponent(meta.name),'X-Attachment-Size':'3','Content-Type':meta.mime},...(op==='upload'?{body:data}:{})});
-  return {state,env,fetcher,req,quota,deny:()=>member=false,recall:()=>recall=true,missing:()=>missing=true,wrongOwner:()=>wrongOwner=true};
+  let member=true,recall=false,missing=false,wrongOwner=false,abandoned=false;
+  const fetcher=async(url,{headers})=>{assert.equal(headers.Authorization,auth);if(!member)return new Response('',{status:403});if(url.endsWith('?pageSize=1'))return response();if(url.includes('/lf_attachment_abandoned/'))return abandoned?response({owner:{stringValue:uid}}):new Response('',{status:404});if(missing)return new Response('',{status:404});return response({uid:{stringValue:wrongOwner?'other':uid},unsent:{booleanValue:recall},attachment:{mapValue:{fields:{id:{stringValue:id},name:{stringValue:meta.name},mime:{stringValue:meta.mime},size:{integerValue:'3'}}}}});};
+  const req=(op,which=id,data='abc')=>new Request('https://test/api?op='+op+'&id='+which,{method:['upload','confirm','cleanup','discard'].includes(op)?'POST':'GET',headers:{Authorization:auth,'X-Attachment-Name':encodeURIComponent(meta.name),'X-Attachment-Size':'3','Content-Type':meta.mime},...(op==='upload'?{body:data}:{})});
+  return {state,env,fetcher,req,quota,deny:()=>member=false,recall:()=>recall=true,missing:()=>missing=true,wrongOwner:()=>wrongOwner=true,abandon:()=>abandoned=true};
 }
 test('metadata rejects oversize and unsafe media types',()=>{assert.equal(attachmentMeta('x','text/html',1),null);assert.equal(attachmentMeta('x','audio/webm',9*1024*1024),null);assert.deepEqual(attachmentMeta(meta.name,meta.mime,3),meta);});
 test('disabled and unauthorized never access storage',async()=>{const f=fixture();assert.equal((await handleAttachment(f.req('upload'),{},f.fetcher)).status,503);f.deny();assert.equal((await handleAttachment(f.req('upload'),f.env,f.fetcher)).status,403);assert.equal(f.state.size,0);});
@@ -49,4 +49,10 @@ test('cleanup cursor advances past a full batch of live records',async()=>{
   const summary=await (await go('cleanup')).json();
   assert.equal(summary.checked,2);assert.equal(summary.removed,0);assert.equal(f.state.get('used'),6);
   const again=await (await go('cleanup')).json();assert.equal(again.checked,2);
+});
+
+test('explicit abandon requires a durable marker and missing message before deleting upload',async()=>{
+ const f=fixture(),go=(...a)=>handleAttachment(f.req(...a),f.env,f.fetcher);await go('upload');
+ f.missing();assert.equal((await go('discard')).status,409);assert.equal(f.state.get('used'),3);
+ f.abandon();assert.equal((await go('discard')).status,200);assert.equal(f.state.get('used'),0);assert.equal((await go('upload')).status,410);
 });
