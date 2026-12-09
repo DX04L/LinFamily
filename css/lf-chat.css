@@ -358,3 +358,8 @@ html.dark .lfc-top { background:rgba(0,0,0,.22); border-bottom-color:rgba(255,25
 .lf-note-pin { display:flex; gap:8px; align-items:center; }
 .lf-member-info { display:grid; gap:4px; min-width:0; overflow-wrap:anywhere; }
 .lf-note-editor [hidden] { display:none; }
+
+.lfc-link-card { display:grid; gap:3px; margin-top:8px; padding:9px 10px; border:1px solid currentColor; border-radius:10px; color:inherit; text-decoration:none; background:rgba(128,128,128,.08); min-width:0; overflow-wrap:anywhere; white-space:normal; }
+.lfc-link-card small { font-size:12px; opacity:.8; }
+.lfc-link-card span { font-size:12px; }
+.lf-note-editor select { width:100%; border:1px solid var(--border); background:var(--btn); color:var(--text); border-radius:10px; padding:9px; font:inherit; }
