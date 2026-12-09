@@ -38,7 +38,7 @@ export async function handleAttachment(request,env,fetcher=fetch){
     while(true){const {value,done}=await reader.read();if(done)break;total+=value.byteLength;if(total>size){await reader.cancel();return json({ok:false,error:'size'},400);}chunks.push(value);}
     if(total!==size)return json({ok:false,error:'size'},400);
     const bytes=new Uint8Array(total);let offset=0;for(const part of chunks){bytes.set(part,offset);offset+=part.byteLength;}
-    return stub.fetch(new Request('https://internal/upload',{method:'POST',headers:{'X-Owner':uid,'X-Message':id,'X-Meta':JSON.stringify(meta)},body:bytes}));
+    return stub.fetch(new Request('https://internal/upload',{method:'POST',headers:{'X-Owner':uid,'X-Message':id,'X-Meta':encodeURIComponent(JSON.stringify(meta))},body:bytes}));
   }
   if(op==='download'&&request.method==='GET'){
     const check=await fetcher(ROOT+'/'+id,{headers});
@@ -48,7 +48,7 @@ export async function handleAttachment(request,env,fetcher=fetch){
     if(fields.unsent?.booleanValue===true||a.id?.stringValue!==id||!fields.uid?.stringValue)return json({ok:false,error:'missing'},404);
     const meta=attachmentMeta(a.name?.stringValue,a.mime?.stringValue,Number(a.size?.integerValue));
     if(!meta)return json({ok:false,error:'metadata'},404);
-    return stub.fetch(new Request('https://internal/download',{headers:{'X-Owner':fields.uid.stringValue,'X-Message':id,'X-Meta':JSON.stringify(meta)}}));
+    return stub.fetch(new Request('https://internal/download',{headers:{'X-Owner':fields.uid.stringValue,'X-Message':id,'X-Meta':encodeURIComponent(JSON.stringify(meta))}}));
   }
   return json({ok:false,error:'method'},405);
 }
