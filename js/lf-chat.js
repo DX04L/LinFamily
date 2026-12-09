@@ -742,8 +742,7 @@
           ${mine ? '' : bot ? `<span class="lfc-av lfc-bot" data-at="PINKY-L" aria-label="PINKY-L">${face(p.av)}</span>` : `<button class="lfc-av" data-uid="${esc(m.uid)}" aria-label="${esc(p.name)}">${face(p.av)}</button>`}
           <div class="lfc-col">${mine ? '' : `<button class="lfc-name" data-at="${esc(p.name)}" title="@${esc(p.name)}">${esc(p.name)}</button>`}<div class="lfc-line">${body}${meta}</div>${reacts}</div></div>`));
       });
-      attachmentPilot?.stopMedia();
-      list.replaceChildren(frag); if (findQ) findMark();
+      list.replaceChildren(frag); attachmentPilot?.reconcileMedia(list); if (findQ) findMark();
       if (bulkMode) paintBulk();
       if (firstOpen && visible) {
         const mk = list.querySelector('#lfcUnreadMark');
