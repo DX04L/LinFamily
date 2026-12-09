@@ -139,3 +139,18 @@ test('history cursor includes document ID and cached results cannot assert compl
   assert.match(js,/if \(!current\(\)\) return 'stale'/);
   assert.match(js,/noMore = false; loadingOlder = false; search\(''\)/);
 });
+
+test('notes visibility, sorting, search and legacy storage stay separate',()=>{
+  const c=vm.createContext({});
+  const a=js.indexOf('    function noteMillis'), b=js.indexOf('    function openNotes',a);
+  assert.ok(a>=0&&b>a);vm.runInContext(js.slice(a,b),c);
+  const mk=(id,scope,owner,title,pinned,t)=>({id,scope,owner,title,body:'text',pinned,updatedAt:{toMillis:()=>t}});
+  const notes=[mk('a','private','a','alpha',false,2),mk('b','private','b','beta',true,3),mk('c','family','b','family',true,1),mk('d','family','a','delta',false,5)];
+  assert.deepEqual(Array.from(c.visibleNotes(notes,'private','a')).map(x=>x.id),['a']);
+  assert.deepEqual(Array.from(c.visibleNotes(notes,'family','a')).map(x=>x.id),['c','d']);
+  assert.deepEqual(Array.from(c.visibleNotes(notes,'family','a','DELTA')).map(x=>x.id),['d']);
+  assert.match(js,/desktopDoc\(\)\.set\(\{ familyNote: area.value \}/);
+  assert.match(js,/col\.add\(\{\.\.\.patch,owner:uid,scope,createdAt:FV.serverTimestamp\(\)\}\)/);
+  assert.match(js,/n\.owner === uid/);
+  assert.match(js,/openFeature\('legacy-note'\)/);
+});
