@@ -363,3 +363,13 @@ html.dark .lfc-top { background:rgba(0,0,0,.22); border-bottom-color:rgba(255,25
 .lfc-link-card small { font-size:12px; opacity:.8; }
 .lfc-link-card span { font-size:12px; }
 .lf-note-editor select { width:100%; border:1px solid var(--border); background:var(--btn); color:var(--text); border-radius:10px; padding:9px; font:inherit; }
+
+.lfc-item-link { display:block; width:100%; margin-top:8px; min-height:40px; border:1px solid currentColor; border-radius:10px; background:rgba(128,128,128,.08); color:inherit; cursor:pointer; }
+.lf-collab-shell,.lf-collab-detail { display:grid; gap:12px; }
+.lf-collab-shell .lf-family-actions { flex-wrap:wrap; }
+.lf-collab-shell .lf-family-actions button { flex:1 1 100px; width:auto; min-height:44px; }
+.lf-collab-choice { display:flex; align-items:center; gap:8px; min-height:44px; padding:8px; border:1px solid var(--border); border-radius:10px; }
+.lf-collab-choice span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.lf-collab-options { display:grid; gap:8px; }
+.lf-collab-meta,.lf-collab-desc { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.lf-collab-meta { color:var(--muted); font-size:12px; }
