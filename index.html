@@ -48,7 +48,7 @@
     })();
   </script>
 
-  <script src="https://clc-dx04.pages.dev/verse-wait.js?v=2" defer></script>
+  <script src="https://clc-dx04.pages.dev/verse-wait.js?v=20261209-entry2" defer></script>
   <script src="js/firebase-config.js?v=1" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
@@ -487,7 +487,7 @@
   <script src="js/lf-menu.js?v=11"></script>
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
-  <script src="./shared/desktop/dashboard-todos.v1.js?v=1"></script>
+  <script src="./shared/desktop/dashboard-todos.v1.js?v=20261209-entry2"></script>
   <script src="./shared/desktop/desk-cards.v1.js?v=4"></script>
   <script src="https://clc-dx04.pages.dev/shared/widgets/quick-drop/quick-drop.v1.js?v=8"></script>
   <script src="js/lf-chat.js?v=54"></script>
@@ -840,7 +840,8 @@
       if (email) {
         try { const c = JSON.parse(localStorage.getItem(deskKey()) || 'null'); if (Array.isArray(c)) myDesk = c; } catch (_) {}
         if (db) {
-          const finish = finishDeskWait = window.clcVerseWait?.();
+          // If a same-account desk is already cached, refresh in place after the role gate.
+          const finish = finishDeskWait = Array.isArray(myDesk) ? (() => {}) : window.clcVerseWait?.();
           deskUnsub = db.collection(DESK_COL).doc(email).onSnapshot(snap => {
             finish?.();
             const d = snap.exists ? snap.data() : null;
@@ -1153,7 +1154,8 @@
       if (!needsSeed || seeding || !isSuper()) return;
       seeding = true; saveGlobal(globalApps).catch(err => console.warn('Hannah 預設寫入失敗', err)).finally(() => { seeding = false; });
     }
-    const finishAppsWait = db && window.clcVerseWait?.();
+    // Global app settings refresh the rendered list without another full-screen lock.
+    const finishAppsWait = () => {};
     if (db) db.collection('linfamily_settings').doc('apps').onSnapshot(snap => {
       finishAppsWait?.();
       const r = fromCloud(snap.exists ? snap.data() : {});
@@ -1638,7 +1640,7 @@
   });
   </script>
   <script src="js/lf-pull-refresh.js?v=20261206-2" defer></script>
-  <script src="js/lf-music.js?v=20261206v57" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
+  <script src="js/lf-music.js?v=20261209-entry2" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
   <script src="js/lf-dump.js?v=20261206f" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
 
 <link rel="stylesheet" href="shared/engines/pinky-l/assistant.v1.css">
