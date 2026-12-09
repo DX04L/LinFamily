@@ -28,6 +28,22 @@
       "type": "school-exam",
       "read": "page-image",
       "locator": "p2 三10、13"
+    },
+    {
+      "sourceId": "paired-7da575bcbb8f8e29",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p2 題1"
+    },
+    {
+      "sourceId": "paired-2dd9babb99f37b2c",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p2 題4"
     }
   ],
   "items": [
@@ -152,6 +168,50 @@
         }
       ],
       "verification": "visually observed assessment family; original alternative; marked student script not official answer"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "奶奶把心愛的孫子女稱作「寶貝」，這個稱呼主要表達什麼？",
+        "opts": [
+          "對孩子的珍愛",
+          "孩子是金銀珠寶",
+          "孩子是一幅畫",
+          "奶奶在計算孩子的年齡"
+        ],
+        "a": 0,
+        "ex": "把珍視的人稱作寶貝，是情感的表達，不能只理解成財物。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l07-treasure-metaphor",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-7da575bcbb8f8e29",
+          "year": 112,
+          "locator": "p2 題1",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        },
+        {
+          "sourceId": "paired-2dd9babb99f37b2c",
+          "year": 112,
+          "locator": "p2 題4",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-7da575bcbb8f8e29",
+          "locator": "p2 題1"
+        },
+        {
+          "sourceId": "paired-2dd9babb99f37b2c",
+          "locator": "p2 題4"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
     }
   ]
 }

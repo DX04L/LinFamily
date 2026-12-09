@@ -27,6 +27,22 @@
       "type": "school-exam",
       "read": "paired-page-image",
       "locator": "p3 五1"
+    },
+    {
+      "sourceId": "paired-39d1a488b8e1b375",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p1 題10"
+    },
+    {
+      "sourceId": "paired-22b15df29d6c3e5a",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 114,
+      "locator": "p2 題3"
     }
   ],
   "items": [
@@ -198,6 +214,50 @@
         }
       ],
       "verification": "matched paper and answer page-image, newly authored equivalent practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "曹操命人修建大門，楊修解讀他的意思。根據這段人物互動，兩人的身分關係較接近哪一種？",
+        "opts": [
+          "發出指令的上司與協助執行的下屬",
+          "買東西的客人與店員",
+          "正在比賽的兩位選手",
+          "向老師學寫字的兩位同學"
+        ],
+        "a": 0,
+        "ex": "曹操是作出指示的人，楊修是理解並協助執行的下屬。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l04-role-relation",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-39d1a488b8e1b375",
+          "year": 112,
+          "locator": "p1 題10",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        },
+        {
+          "sourceId": "paired-22b15df29d6c3e5a",
+          "year": 114,
+          "locator": "p2 題3",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-39d1a488b8e1b375",
+          "locator": "p1 題10"
+        },
+        {
+          "sourceId": "paired-22b15df29d6c3e5a",
+          "locator": "p2 題3"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
     }
   ]
 }

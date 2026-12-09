@@ -28,6 +28,14 @@
       "type": "school-exam",
       "read": "text",
       "locator": "三11"
+    },
+    {
+      "sourceId": "paired-b2980ce02a41c6ad",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p2 題4"
     }
   ],
   "items": [
@@ -152,6 +160,40 @@
         }
       ],
       "verification": "text-derived; original paper remains partially reviewed"
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "班上有人把同學違反約定的事情寫成紙條交給老師。這種紙條在課文中被形容成什麼？",
+        "opts": [
+          "狀紙",
+          "獎狀",
+          "邀請函",
+          "賀卡"
+        ],
+        "a": 0,
+        "ex": "狀紙在這個課文情境中是告狀的紙條，不是獎狀。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l02-report-note",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-b2980ce02a41c6ad",
+          "year": 112,
+          "locator": "p2 題4",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-b2980ce02a41c6ad",
+          "locator": "p2 題4"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
     }
   ]
 }
