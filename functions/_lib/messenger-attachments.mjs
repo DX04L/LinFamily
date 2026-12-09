@@ -25,8 +25,31 @@ export async function handleAttachment(request,env,fetcher=fetch){
   if(!gate.ok)return json({ok:false,error:'member'},403);
   const uid=uidOf(token.slice(7));if(!uid)return json({ok:false,error:'auth'},401);
   if(op==='status'&&request.method==='GET')return json({ok:true});
-  if(!ID.test(id))return json({ok:false,error:'id'},400);
   const stub=env.MESSENGER_QUOTA.get(env.MESSENGER_QUOTA.idFromName('family-v1'));
+  // Bounded maintenance uses the caller's live authorization, never a stored ID token.
+  if(op==='quota'&&request.method==='GET')return stub.fetch(new Request('https://internal/quota'));
+  if(op==='cleanup'&&request.method==='POST'){
+    const candidates=await stub.fetch(new Request('https://internal/candidates'));
+    if(!candidates.ok)return candidates;
+    const {items=[]}=await candidates.json();let removed=0,retained=0,failed=0;
+    for(const item of items.slice(0,12)){
+      try{
+        const check=await fetcher(ROOT+'/'+item.id,{headers});
+        // Never infer deletion from a transient HTTP failure or an unconfirmed upload.
+        let eligible=check.status===404&&item.published===true;
+        if(check.ok){
+          const f=(await check.json()).fields||{};
+          eligible=f.uid?.stringValue===item.uid&&f.unsent?.booleanValue===true;
+        }
+        if(!eligible){retained++;continue;}
+        const result=await stub.fetch(new Request('https://internal/cleanup',{method:'POST',headers:{'X-Message':item.id,'X-Owner':item.uid}}));
+        if(result.ok){const d=await result.json();if(d.removed)removed++;else retained++;}
+        else failed++;
+      }catch{failed++;}
+    }
+    return json({ok:true,removed,retained,failed,checked:items.length});
+  }
+  if(!ID.test(id))return json({ok:false,error:'id'},400);
   if(op==='upload'&&request.method==='POST'){
     const size=Number(request.headers.get('Content-Length')||request.headers.get('X-Attachment-Size'));
     let name;try{name=decodeURIComponent(request.headers.get('X-Attachment-Name')||'');}catch{return json({ok:false,error:'name'},400);}
@@ -40,7 +63,7 @@ export async function handleAttachment(request,env,fetcher=fetch){
     const bytes=new Uint8Array(total);let offset=0;for(const part of chunks){bytes.set(part,offset);offset+=part.byteLength;}
     return stub.fetch(new Request('https://internal/upload',{method:'POST',headers:{'X-Owner':uid,'X-Message':id,'X-Meta':encodeURIComponent(JSON.stringify(meta))},body:bytes}));
   }
-  if(op==='download'&&request.method==='GET'){
+  if((op==='download'&&request.method==='GET')||(op==='confirm'&&request.method==='POST')){
     const check=await fetcher(ROOT+'/'+id,{headers});
     if(!check.ok)return json({ok:false,error:'missing'},404);
     const fields=(await check.json()).fields||{};
@@ -48,7 +71,8 @@ export async function handleAttachment(request,env,fetcher=fetch){
     if(fields.unsent?.booleanValue===true||a.id?.stringValue!==id||!fields.uid?.stringValue)return json({ok:false,error:'missing'},404);
     const meta=attachmentMeta(a.name?.stringValue,a.mime?.stringValue,Number(a.size?.integerValue));
     if(!meta)return json({ok:false,error:'metadata'},404);
-    return stub.fetch(new Request('https://internal/download',{headers:{'X-Owner':fields.uid.stringValue,'X-Message':id,'X-Meta':encodeURIComponent(JSON.stringify(meta))}}));
+    if(op==='confirm'&&fields.uid.stringValue!==uid)return json({ok:false,error:'owner'},403);
+    return stub.fetch(new Request('https://internal/'+op,{method:op==='confirm'?'POST':'GET',headers:{'X-Owner':fields.uid.stringValue,'X-Message':id,'X-Meta':encodeURIComponent(JSON.stringify(meta))}}));
   }
   return json({ok:false,error:'method'},405);
 }
