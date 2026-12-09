@@ -193,22 +193,12 @@
           "year": 112,
           "locator": "p2 題1",
           "check": "paired-marked-key; original variant semantically reviewed"
-        },
-        {
-          "sourceId": "paired-2dd9babb99f37b2c",
-          "year": 112,
-          "locator": "p2 題4",
-          "check": "paired-marked-key; original variant semantically reviewed"
         }
       ],
       "evidence": [
         {
           "sourceId": "paired-7da575bcbb8f8e29",
           "locator": "p2 題1"
-        },
-        {
-          "sourceId": "paired-2dd9babb99f37b2c",
-          "locator": "p2 題4"
         }
       ],
       "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."

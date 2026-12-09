@@ -15,7 +15,7 @@
     for(const [skill,levels] of Object.entries(L.bank||{}))for(const [lv,qs] of Object.entries(levels))qs.forEach((q,i)=>{
       if(!['choice','order','match','circle','fix','zhuyin','typed'].includes(q.t))return;
       let a={...q,id:`${skill}-${lv}-${i}`,skill,level:+lv};
-      if((L.term==='b'||L.researchPilot)&&L.practiceBank?.items?.some(x=>x.id===a.id))a.practiceSource=true;
+      if(L.term==='b'||L.researchPilot){const item=L.practiceBank?.items?.find(x=>x.id===a.id);if(item){a.practiceSource=true;const es=(item.pairedEvidence||[]).filter(x=>x.sourceId&&Number.isFinite(x.year)&&x.locator&&x.check==='paired-marked-key; original variant semantically reviewed');if(es.length&&item.parentPatternId){const seen=new Map();for(const x of es)seen.set(x.sourceId,Math.max(seen.get(x.sourceId)||0,x.year));a.pairedSource=true;a.parentPatternId=item.parentPatternId;a.familyId=item.parentPatternId;a.patternPriority=Math.min(2,[...seen.values()].reduce((n,y)=>n+.5*Math.pow(.5,Math.max(0,114-y)/4),0));a.pairedSources=es;}}}
       if(a.t==='fix'&&a.write){
         let c=L.chars.find(c=>c.c===a.write);a.opts=uniq([a.write,...a.a,...(c?.look||[])]).slice(0,4);a.fa=0;delete a.write;a.q=a.q.replace('寫出','選出');
       }
@@ -56,7 +56,7 @@
       high.forEach(([skill,q,a,opts],i)=>out.push(choice('l08-reason-'+i,skill,3,q,a,opts,{ex:a})));
     }
     // Original curriculum items are supplementary, never relabelled as past exams.
-    out=out.map(q=>({...q,origin:'supplementary',bankKind:'legacy'}));
+    out=out.map(q=>({...q,origin:q.pairedSource?'source-informed-practice':'supplementary',bankKind:q.pairedSource?'source-verified-variant':'legacy'}));
     for(const pattern of L.patternBank?.patterns||[]){
       const f=pattern.frequency||{}, priority=f.denominator>0?Math.min(2.5,2.5*f.observedPapers/f.denominator):0;
       for(const sample of pattern.samples||[]){
@@ -216,7 +216,7 @@
       let q=pending?all.find(x=>x.id===pending.id):next(all,state,lv);
       if(!q){app.innerHTML='<p>暫時找不到題目，請回課程。</p>';return;}
       save();
-      app.innerHTML=`<div class="card">${header(lv)}<p class="muted" data-question-origin="${q.origin}">${esc(labels[q.skill])}${q.familyId?`・${q.origin==='past-exam-adapted'?'考古題改編':'考古題衍生'}`:''}</p><div id="qbox"></div><div id="fb"></div><div class="row end" style="margin-top:10px"><button class="btn ghost" id="report">題目有問題</button></div></div>`;
+      app.innerHTML=`<div class="card">${header(lv)}<p class="muted" data-question-origin="${q.origin}">${esc(labels[q.skill])}${q.familyId?`・${q.pairedSource?'原卷配對延伸練習':q.origin==='past-exam-adapted'?'考古題改編':'考古題衍生'}`:''}</p><div id="qbox"></div><div id="fb"></div><div class="row end" style="margin-top:10px"><button class="btn ghost" id="report">題目有問題</button></div></div>`;
       $('#report').onclick=()=>{if(!confirm('回報這題有問題？'))return;report(q,lv);$('#report').disabled=true;if(!s.pending&&(s.reportStreak||0)<2){s.reportStreak=(s.reportStreak||0)+1;s.recent=[...s.recent,q.id].slice(-5);s.current=null;save();challenge(lv);} };
       if(pending)return feedback(lv,q);
       const done=r=>{if(!answer(state,lv,q,!!r.ok))return;save();if(r.ok&&state.stages[lv].n%5===0)celebrate(state.stages[lv].earned);feedback(lv,q);};
