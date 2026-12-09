@@ -50,6 +50,7 @@
 
   <script src="https://clc-dx04.pages.dev/verse-wait.js?v=20261209-entry2" defer></script>
   <script src="js/firebase-config.js?v=1" defer></script>
+  <script src="js/offline-desktop-policy.js?v=1" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js" defer></script>
@@ -524,6 +525,9 @@
 
     // ---------- 登入與權限 ----------
     let user = null, role = '', roleUnsub = null, slots = null;
+    let offlineRoleVerifiedAt = 0;
+    const clearOfflineDesk = uid => { try { window.CLCLFOfflineDesk?.clear(localStorage,uid); } catch (_) {} };
+    window.addEventListener('clc-entry-logout', () => { if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; });
     // 重新整理時，登入和權限還在確認（上面蓋著霧面經文）：底下先擺「這台裝置上次看到的主畫面」，
     // 不要先擺預設桌面，霧面底下看到的排列才會跟確認完一樣（2026-12-01）。
     const LAST_HOME_KEY = 'linfamily_home_last';
@@ -579,7 +583,10 @@
       window.isSuperuser = false;
       authReady = true;
       if (roleUnsub) { roleUnsub(); roleUnsub = null; }
+      const priorUid = user?.uid;
       user = u && u.email && u.emailVerified ? u : null;
+      offlineRoleVerifiedAt = 0;
+      if (priorUid && priorUid !== user?.uid) clearOfflineDesk(priorUid);
       if (!user) return applyRole('');
       const email = user.email.toLowerCase();
       const signedInUser = user;
@@ -598,17 +605,27 @@
         }
       };
       let nameChecked = false;
-      if (SUPERUSERS.includes(email)) { void fillGoogleName(); return applyRole('superuser'); }
+      if (SUPERUSERS.includes(email)) {
+        void fillGoogleName();
+        // Refresh token in the background. Never treat an offline local auth callback as fresh permission.
+        if (navigator.onLine) void signedInUser.getIdToken(true).then(() => {
+          if (user === signedInUser && role === 'superuser') { offlineRoleVerifiedAt = Date.now(); persistOfflineDesk(); }
+        }).catch(() => {});
+        return applyRole('superuser');
+      }
       roleUnsub = db.collection('admin_users').doc(email).onSnapshot(snap => {
+        if (user !== signedInUser) return;
         const d = snap.exists ? snap.data() : null;
         // 強制登出（全站設定 → 權限管理）：記號時間比這台裝置登入的時間新 → 立刻登出
         let loginAt = 0; try { loginAt = Number(localStorage.getItem('linfamily_login_at') || 0); if (!loginAt) { loginAt = Date.now(); localStorage.setItem('linfamily_login_at', String(loginAt)); } } catch (_) {}
         if (d && d.forceLogoutAt && d.forceLogoutAt.toMillis && d.forceLogoutAt.toMillis() > loginAt) {
+          clearOfflineDesk(signedInUser.uid); offlineRoleVerifiedAt = 0;
           toast('管理員已將這個帳號登出'); (window.CLCSSO && window.CLCSSO.logoutAll ? window.CLCSSO.logoutAll() : Promise.resolve()).finally(() => auth.signOut()); return;
         }
         const nextRole = d && d.active !== false && ['admin', 'viewer', 'user'].includes(d.role) ? d.role : '';
-        if (!nextRole && !snap.metadata.fromCache) {
-          try { localStorage.removeItem('linfamily_offline_desktop_' + user.uid); } catch (_) {}
+        if (!snap.metadata.fromCache && !snap.metadata.hasPendingWrites) {
+          offlineRoleVerifiedAt = nextRole ? Date.now() : 0;
+          if (!nextRole) clearOfflineDesk(signedInUser.uid);
         }
         if (nextRole && !nameChecked && !snap.metadata.fromCache) { nameChecked = true; void fillGoogleName(); }
         applyRole(nextRole);
@@ -671,7 +688,7 @@
       const b = e.target.closest('button[data-act]'); if (!b) return;
       const act = b.dataset.act;
       setMenu(false);
-      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); if (window.CLCVault) window.CLCVault.logoutEntry(); /* LF 入口全部登出（DX、YA、SR 的保管箱一起清，2026-12-02） */ } }
+      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); if (window.CLCVault) window.CLCVault.logoutEntry(); /* LF 入口全部登出（DX、YA、SR 的保管箱一起清，2026-12-02） */ } }
       else if (act === 'offline') location.href = 'offline/';
       else if (act === 'theme') {
         renderLook();
@@ -787,16 +804,17 @@
       apps = items.filter(a => !hiddenFor(a));
       if (!roleSettled && lastHome) apps = lastHome.items; // 還在確認登入：維持上次的主畫面
       if (role && user && deskEmail) try { lastHome = { email: deskEmail, items: apps }; localStorage.setItem(LAST_HOME_KEY, JSON.stringify(lastHome)); } catch (_) {}
-      if (role && user && entered) {
-        try {
-          const items = window.clcSlotGridNormalize(apps).map(a => {
-            const { href,newTab } = lfLink(a);
-            return { id:a.id,name:a.name,href,newTab,pos:a.pos };
-          });
-          localStorage.setItem('linfamily_offline_desktop_' + user.uid, JSON.stringify(items));
-        } catch (_) {}
-      }
+      persistOfflineDesk();
       if (slots) { slots.render(); renderNews(); if (!$('panelAll').hidden) renderAll(); }
+    }
+    function persistOfflineDesk() {
+      if (!role || !user || !entered || !offlineRoleVerifiedAt || auth?.currentUser?.uid !== user.uid) return;
+      try {
+        const items = window.clcSlotGridNormalize(apps).map(a => {
+          const {href,newTab}=lfLink(a);return {id:a.id,name:a.name,href,newTab,pos:a.pos};
+        });
+        window.CLCLFOfflineDesk?.save(localStorage,user.uid,items,offlineRoleVerifiedAt);
+      } catch (_) {}
     }
     // 一次性：把個人帳號原本的卡片、待辦、排列搬到兩個帳號共用的 users/darren（做過會在 home 記 mergedFrom，不再做）
     let merging = false;

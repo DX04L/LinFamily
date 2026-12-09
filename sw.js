@@ -11,6 +11,7 @@ installOfflineNavigation({
     'js/vendor/firebase-app-compat.10.8.0.js',
     'js/vendor/firebase-auth-compat.10.8.0.js',
     'js/firebase-config.js?v=1',
-    'js/offline-desktop.js?v=1'
+    'js/offline-desktop-policy.js?v=1',
+    'js/offline-desktop.js?v=2'
   ]
 });
