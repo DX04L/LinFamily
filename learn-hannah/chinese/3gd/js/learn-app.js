@@ -720,21 +720,21 @@
     const cls = q.plain ? 'plain' : 'zy';
     box.innerHTML = `<p class="q ${cls}">${zy(q.q)}</p><div id="qa"></div><div id="hint"></div><div class="row end" style="margin-top:10px"><button class="btn ghost" id="challengeQuestion">⚑ 我要挑戰這題</button></div>`;
     const qa = box.querySelector('#qa'), hint = box.querySelector('#hint');
-    let tries = 0, over = false, pending=false, lastAnswer;
+    let tries = 0, over = false, pending=false, lastAnswer,lastInk=[];
     const challengeBtn=box.querySelector('#challengeQuestion');
     challengeBtn.onclick=()=>{
       if(over)return;
       if(!window.SchoolChallenge){toast('家長核准服務載入中，請再試一次。');return;}
       const oldQa=qa.inert,oldHint=hint.inert;
       SchoolChallenge.open(box,()=>{if(over||!box.isConnected)return;over=true;done({skipped:true});},
-        {answer:lastAnswer,onOpen:()=>{qa.inert=true;hint.inert=true;},onClose:()=>{qa.inert=oldQa;hint.inert=oldHint;}});
+        {answer:lastAnswer,ink:lastInk,onOpen:()=>{qa.inert=true;hint.inert=true;},onClose:()=>{qa.inert=oldQa;hint.inert=oldHint;}});
     };
     const ctl = {
       L, hinted: false,
       submit(ok, extra) {
         if (over||pending) return false;
         tries++;
-        if(!ok){const items=[...qa.querySelectorAll('textarea,input:not([type=button]),.bad,.sel,.filled,.used')];lastAnswer=items.map(x=>x.value||x.textContent.trim()).filter(Boolean).join('、')||undefined;}
+        if(!ok){const items=[...qa.querySelectorAll('textarea,input:not([type=button]),.bad,.sel,.filled,.used')];lastAnswer=items.map(x=>x.value||x.textContent.trim()).filter(Boolean).join('、')||undefined;lastInk=[];for(const canvas of [...qa.querySelectorAll('canvas')].slice(0,8)){try{const img=canvas.toDataURL('image/png');if(img.length<500000)lastInk.push(img);}catch(_){}}}
         if (ok) { over = true; challengeBtn.disabled=true; hint.innerHTML = ''; done({ ok: true, first: tries === 1 && !ctl.hinted, show: extra && extra.good }); return false; }
         if (!q._singleAttempt && tries < MAXTRY) {
           hint.innerHTML = `<div class="fb hint"><b>💡 再想想</b>${hintFor(L, q, tries, extra)}<div class="row end"><button class="btn ghost" type="button">知道了</button></div></div>`;

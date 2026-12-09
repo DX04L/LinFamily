@@ -5,7 +5,7 @@
  async function request(p){
   try{const user=window.firebase&&firebase.auth().currentUser;if(!user)throw Error('login');
    const token=await user.getIdToken(),res=await fetch('/api/learn-challenge',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(p)});
-   const result=await res.json();return result.ok?result:{ok:false,message:errors[result.error]||errors.unavailable};
+   const result=await res.json();if(firebase.auth().currentUser?.uid!==user.uid)return {ok:false,message:errors.login};return result.ok?result:{ok:false,message:errors[result.error]||errors.unavailable};
   }catch(e){return {ok:false,message:errors[e.message]||errors.unavailable};}
  }
  function open(anchor,onApprove,options){
@@ -13,6 +13,7 @@
   const panel=document.createElement('section');panel.className='parent-challenge';panel.style.cssText='border:1px solid var(--line,#aab);border-radius:12px;margin:12px 0;padding:12px;display:grid;gap:8px;background:var(--card,transparent)';
   panel.innerHTML='<strong>請把平板拿給爸爸媽媽</strong><p style="margin:0">請家長先看上方題目與答案，確認題目或判分有問題，再輸入家長密碼。本題不計分、不扣分。</p><form style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label style="display:grid;gap:4px">家長密碼<input type="password" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required style="font:inherit;width:9em;padding:9px;border:1px solid var(--line,#aaa);border-radius:8px;color:inherit;background:var(--card,transparent)"></label><button type="submit" class="btn">核准跳過</button><button type="button" class="btn ghost">取消</button></form><p role="status" aria-live="polite" style="margin:0"></p>';
   if(options.answer!==undefined){const p=document.createElement('p');p.style.margin='0';p.textContent='孩子的作答：'+String(options.answer);panel.insertBefore(p,panel.querySelector('form'));}
+  if(Array.isArray(options.ink)&&options.ink.length){const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px';for(const src of options.ink){if(!src.startsWith('data:image/png;base64,'))continue;const img=document.createElement('img');img.src=src;img.alt='孩子送出的手寫答案';img.style.cssText='max-width:160px;max-height:160px;object-fit:contain;border:1px solid var(--line,#aaa);background:white';row.appendChild(img);}panel.insertBefore(row,panel.querySelector('form'));}
   anchor.appendChild(panel);const form=panel.querySelector('form'),input=form.querySelector('input'),submit=form.querySelector('[type=submit]'),cancel=form.querySelector('[type=button]'),msg=panel.querySelector('[role=status]');
   let closed=false,busy=false;const unlock=()=>{if(options.onClose)options.onClose();};const close=()=>{closed=true;panel.remove();unlock();};cancel.onclick=close;
   if(options.onOpen)options.onOpen();
