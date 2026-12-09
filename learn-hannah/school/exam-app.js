@@ -1,7 +1,7 @@
 (async function examApp(){
 'use strict';
 const root=document.getElementById('exam'),sub=new URLSearchParams(location.search).get('subject')==='math'?'math':'chinese',E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const officialLessons=sub==='math'?[['angle','五、角','a',5],['area','六、面積','a',6],['division','七、除法','a',7],['capacity','八、公升和毫升','a',8],['fraction','九、分數','a',9],['fraction-add','一、分數的加減（試行）','b',31],['b-division','二、除法（試行）','b',32],['b-pattern','三、尋找規律（試行）','b',33],['b-weight','四、公斤和公克（試行）','b',34],["b-decimal","五、小數（試行）","b",35],["b-circle","六、圓（試行）","b",36],["b-multiply-divide","七、乘法與除法（試行）","b",37],["b-time","八、時間（試行）","b",38],["b-statistics","九、統計表（試行）","b",39]]:[['l08','第8課 魔髮哥哥','a'],['l09','第9課 穿白袍的醫生伯伯','a'],['l11','第11課 石虎的告白','a'],['l12','第12課 昆蟲的保命妙招','a'],["b-l01","第1課 最美的模樣（試行）","b"],["b-l02","第2課 玩玩具（試行）","b"],["b-l03","第3課 愛玉的變身術（試行）","b"],["b-l04","第4課 楊修猜字（試行）","b"],["b-l05","第5課 唱反調（試行）","b"],["b-l06","第6課 一飛沖天（試行）","b"],["b-l07","第7課 井仔腳鹽田（試行）","b"],["b-l08","第8課 和魚一起游泳（試行）","b"],["b-l09","第9課 三峽老街樂藍染（試行）","b"],["b-l10","第10課 地球的眼淚（試行）","b"],["b-l11","第11課 枯木是大飯店（試行）","b"],["b-l12","第12課 騎樓（試行）","b"]];
+const officialLessons=sub==='math'?[["a-u1","一、10000以內的數（試行）","a",1],["a-u2","二、四位數的加減（試行）","a",2],["a-u3","三、毫米（試行）","a",3],["a-u4","四、乘法（試行）","a",4],['angle','五、角','a',5],['area','六、面積','a',6],['division','七、除法','a',7],['capacity','八、公升和毫升','a',8],['fraction','九、分數','a',9],['fraction-add','一、分數的加減（試行）','b',31],['b-division','二、除法（試行）','b',32],['b-pattern','三、尋找規律（試行）','b',33],['b-weight','四、公斤和公克（試行）','b',34],["b-decimal","五、小數（試行）","b",35],["b-circle","六、圓（試行）","b",36],["b-multiply-divide","七、乘法與除法（試行）","b",37],["b-time","八、時間（試行）","b",38],["b-statistics","九、統計表（試行）","b",39]]:[['l08','第8課 魔髮哥哥','a'],['l09','第9課 穿白袍的醫生伯伯','a'],['l11','第11課 石虎的告白','a'],['l12','第12課 昆蟲的保命妙招','a'],["b-l01","第1課 最美的模樣（試行）","b"],["b-l02","第2課 玩玩具（試行）","b"],["b-l03","第3課 愛玉的變身術（試行）","b"],["b-l04","第4課 楊修猜字（試行）","b"],["b-l05","第5課 唱反調（試行）","b"],["b-l06","第6課 一飛沖天（試行）","b"],["b-l07","第7課 井仔腳鹽田（試行）","b"],["b-l08","第8課 和魚一起游泳（試行）","b"],["b-l09","第9課 三峽老街樂藍染（試行）","b"],["b-l10","第10課 地球的眼淚（試行）","b"],["b-l11","第11課 枯木是大飯店（試行）","b"],["b-l12","第12課 騎樓（試行）","b"]];
 document.querySelector('header a').href=sub==='math'?'../math/':'../chinese/3gd/';
 const auth=await SchoolAuth.ready;if(!auth?.email)return;
 const db=SchoolAuth.db,ref=db.collection('school_stats').doc(auth.email);
@@ -9,7 +9,7 @@ const personal=await PersonalBank.load(auth);const owned=personal.items.filter(q
 let stats={},circle={},cloudOK=true;
 try{stats=(await ref.get()).data()?.patterns||{};}catch(e){cloudOK=false;}
 if(sub==='chinese')try{circle=(await db.collection('school_ciquan').doc(auth.email).get()).data()?.lessons||{};}catch(e){}
-function attach(q,key,alternate){let exact=stats[key];if(!exact&&alternate)exact=stats[alternate];return {...q,statKey:stats[key]?key:alternate||key,stat:exact};}
+function attach(q,key,alternate){let exact=stats[key];if(!exact&&alternate)exact=stats[alternate];return {...q,statKey:stats[key]?key:stats[alternate]?alternate:key,stat:exact};}
 const json=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(path);return r.json();};
 async function chinese(id){
 const bank=await json('../chinese/3gd/question-bank/'+id+'.json'),L=await json('../chinese/3gd/lessons/'+id+'.json'),out=[];
@@ -19,7 +19,8 @@ for(const c of L.ci||[]){const w=words[c.w];if(!w||!(w.wrong||w.hc||w.hints)||w.
 return out;
 }
 const patterns=window.MATH_PATTERN_BANK.patterns;
-function math(l){let [id,name,term,u]=l,out=[];const mk=(p,skill,q,yes,no,ex)=>{let opts=[String(yes),...new Set(no.map(String).filter(x=>x!==String(yes)))];if(opts.length<2)return;let f=patterns.find(x=>x.patternId===p);out.push(attach({id:id+'-'+out.length,lesson:id,family:p,q,opts,a:0,ex,freq:f?.frequency||1},'math__'+id+'__'+p,'math__'+id+'__'+skill));};
+function math(l){let [id,name,term,u]=l,out=[];const mk=(p,skill,q,yes,no,ex)=>{let opts=[String(yes),...new Set(no.map(String).filter(x=>x!==String(yes)))];if(opts.length<2)return;let f=patterns.find(x=>x.patternId===p);out.push(attach({id:id+'-'+out.length,lesson:id,family:p,q,opts,a:0,ex,freq:f?.frequency||0},'math__'+id+'__'+p,'math__'+id+'__'+skill));};
+if(u>=1&&u<=4){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of First3ABank(u,lv)){let q=b.build();if(q.type==='choice')mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex);else mk(q.parentPatternId,b.skill,q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex);}return out;}
 if(u>=35&&u<=39){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of Final3BBank(u-30,lv)){let q=b.build();if(q.type==='choice')mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex);else mk(q.parentPatternId,b.skill,q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex);}return out;}
 if(u>=32&&u<=34){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of Midterm3BBank(u-30,lv)){let q=b.build();if(q.type==='choice'){mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex);}else if(q.type==='number'){mk(q.parentPatternId,b.skill,q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex);}}return out;}
 if(u===31){for(let i=0;i<10;i++)for(let lv=1;lv<=5;lv++)for(const b of FractionAddBank(lv)){let q=b.build();mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,i)=>i!==q.a),q.ex);}return out;}
