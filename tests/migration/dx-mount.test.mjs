@@ -97,3 +97,14 @@ test('proxy: POST body forwarded', async () => {
   assert.equal(await r.res.text(), '{"a":1}');
   assert.equal(r.seen[0][1].headers.get('origin'), DX);
 });
+
+
+test('preview forwarded origin matches the selected DX preview; native injection is marked for legacy proxy', () => {
+  const prevLF = 'https://lf-mount.linfamily.pages.dev', prevDX = 'https://lf-mount.clc-dx04.pages.dev';
+  assert.equal(M.forwardHeaders({origin: prevLF}, prevLF, prevDX).get('origin'), prevDX);
+  assert.equal(M.forwardHeaders({origin: 'https://example.org'}, prevLF, prevDX).get('origin'), 'https://example.org');
+  for (const block of [M.LF_HEAD_PREPEND, M.LF_HEAD_APPEND]) {
+    assert.ok(block.includes('data-clc-lf-mount'));
+    assert.equal((block.match(/<script\b/g)||[]).length, (block.match(/<script data-clc-lf-mount\b/g)||[]).length);
+  }
+});

@@ -17,7 +17,7 @@ export async function onRequest({ request, env }) {
 
   const upstream = upstreamOrigin(env, url.hostname);
   const upstreamUrl = upstream + rest + url.search;
-  const init = { method: request.method, headers: forwardHeaders(request.headers, url.origin), redirect: 'manual' };
+  const init = { method: request.method, headers: forwardHeaders(request.headers, url.origin, upstream), redirect: 'manual' };
   if (request.method !== 'GET' && request.method !== 'HEAD') init.body = request.body;
   const res = await fetch(upstreamUrl, init);
 
