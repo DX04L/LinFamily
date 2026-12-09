@@ -30,7 +30,8 @@
       // Unwrap only known platform routes. Third-party query strings are opaque.
       if (key === 'lf' && home(path) && u.searchParams.has('app')) {
         const inner = parse(u.searchParams.get('app'));
-        if (!inner || inner.origin !== DX) return null; // LF shell only opens same-origin DX routes
+        // 舊 DX /lf/ 外殼仍只接受 DX；LF 原生外殼則接受同源非首頁路徑（含 /dx/…）。
+        if (!inner || (inner.origin !== DX && !(u.origin === hosts.lf && inner.origin === hosts.lf && !home(inner.pathname)))) return null;
         u = inner; continue;
       }
       if (key === 'lf' && open(path)) {

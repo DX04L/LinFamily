@@ -72,3 +72,15 @@ test('LF-origin /dx/ mount resolves to native DX/YA/SR URLs', () => {
   ];
   for (const [input, want] of m) assert.equal(resolve(input, LF + '/'), want, input);
 });
+
+
+test('native LF shell shares mounted apps and rejects unrelated origins', () => {
+  const mounted = url => LF + '/?app=' + encodeURIComponent(url);
+  assert.equal(resolve(mounted(LF+'/dx/ya/venue?day=1#t')), YA+'/venue?day=1#t');
+  assert.equal(resolve(mounted(LF+'/dx/sites/?site=sr')), SR+'/');
+  assert.equal(resolve(mounted(LF+'/QT/')), LF+'/QT/');
+  assert.equal(resolve(mounted(DX+'/lf/QT/')), LF+'/QT/');
+  assert.equal(resolve(mounted('https://example.org/')), null);
+  assert.equal(resolve(mounted(LF+'/')), null);
+  assert.equal(resolve(shell(LF+'/QT/')), null);
+});
