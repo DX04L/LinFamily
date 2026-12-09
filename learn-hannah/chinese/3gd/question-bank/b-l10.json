@@ -1,0 +1,131 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l10",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表",
+  "sources": [
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/33063433",
+      "examYear": null,
+      "sourceType": "practice"
+    },
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/33521390",
+      "examYear": null,
+      "sourceType": "practice"
+    }
+  ],
+  "items": [
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "水受熱形成水蒸氣的過程稱為？",
+        "opts": [
+          "蒸發",
+          "凝固",
+          "沉澱",
+          "燃燒"
+        ],
+        "a": 0,
+        "ex": "蒸發"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "水蒸氣遇冷變成小水滴是？",
+        "opts": [
+          "凝結",
+          "燃燒",
+          "發芽",
+          "結鹽"
+        ],
+        "a": 0,
+        "ex": "凝結"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "海水的鹹味和什麼過程有關？",
+        "opts": [
+          "河川帶入溶解物質與水分循環",
+          "魚每天灑鹽",
+          "海面吸收沙糖",
+          "海水不流動"
+        ],
+        "a": 0,
+        "ex": "河川帶入溶解物質與水分循環"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-1-0",
+      "skill": "pun",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "課名將地球與眼淚連結，主要是利用？",
+        "opts": [
+          "鹹味的相似",
+          "形狀完全相同",
+          "大小完全相同",
+          "兩者都是固體"
+        ],
+        "a": 0,
+        "ex": "鹹味的相似"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪一句是合理的因果句？",
+        "opts": [
+          "因為水蒸氣遇冷，所以可能形成水滴。",
+          "因為河水向前流，所以書包是紅色。",
+          "因為下雨，所以太陽不存在。",
+          "因為結冰，所以水都消失。"
+        ],
+        "a": 0,
+        "ex": "因為水蒸氣遇冷，所以可能形成水滴。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「沖刷」在河流的情境表示什麼？",
+        "opts": [
+          "流動的水反覆作用在地面",
+          "用鉛筆寫字",
+          "用火煮飯",
+          "把風裝入瓶中"
+        ],
+        "a": 0,
+        "ex": "流動的水反覆作用在地面"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

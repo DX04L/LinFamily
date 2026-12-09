@@ -1,0 +1,125 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l11",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表",
+  "sources": [
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32753700",
+      "examYear": null,
+      "sourceType": "practice"
+    }
+  ],
+  "items": [
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "枯木對森林生物的重要價值是？",
+        "opts": [
+          "提供棲息空間或養分",
+          "使全部昆蟲離開",
+          "阻止所有植物生長",
+          "變成海水"
+        ],
+        "a": 0,
+        "ex": "提供棲息空間或養分"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-2-0",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "課名把枯木比作飯店，兩者的相似點是？",
+        "opts": [
+          "都能提供居住空間",
+          "都有電梯",
+          "都有餐廳櫃臺",
+          "都用水泥建成"
+        ],
+        "a": 0,
+        "ex": "都能提供居住空間"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "觀察枯木後，讀者可能改變哪種想法？",
+        "opts": [
+          "枯死的樹仍可能有生態價值",
+          "所有老樹都沒有用途",
+          "森林只需要活樹",
+          "昆蟲不能住在木頭裡"
+        ],
+        "a": 0,
+        "ex": "枯死的樹仍可能有生態價值"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-1-0",
+      "skill": "split",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪個詞語最適合表示動物停留生活？",
+        "opts": [
+          "棲息",
+          "展示",
+          "沖刷",
+          "凝結"
+        ],
+        "a": 0,
+        "ex": "棲息"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "不同狀態的枯木為何可能吸引不同生物？",
+        "opts": [
+          "各生物需要的環境不同",
+          "所有生物只吃同一種食物",
+          "枯木都是一樣大",
+          "生物不能選擇環境"
+        ],
+        "a": 0,
+        "ex": "各生物需要的環境不同"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-3-0",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個是保護森林的合理行為？",
+        "opts": [
+          "不任意破壞具有生態功能的枯木",
+          "任意捕捉昆蟲",
+          "把垃圾塞入樹洞",
+          "把所有枯木搬回家"
+        ],
+        "a": 0,
+        "ex": "不任意破壞具有生態功能的枯木"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

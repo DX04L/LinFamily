@@ -1,0 +1,143 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l09",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "已讀同課文意／字音練習；115下完整生字及正式段考卷待核",
+  "sources": [
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32533039",
+      "examYear": null,
+      "sourceType": "practice"
+    },
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32531279",
+      "examYear": null,
+      "sourceType": "practice"
+    },
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32531465",
+      "examYear": null,
+      "sourceType": "practice"
+    },
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32532205",
+      "examYear": null,
+      "sourceType": "practice"
+    }
+  ],
+  "items": [
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "三峽老街的古典風貌主要來自什麼？",
+        "opts": [
+          "保留下來的歷史建築",
+          "大量新建摩天大樓",
+          "海底珊瑚",
+          "新建滑雪場"
+        ],
+        "a": 0,
+        "ex": "保留下來的歷史建築"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "綁紮布料後染色的作用是什麼？",
+        "opts": [
+          "讓部分布面保留不同深淺",
+          "把布變成金屬",
+          "把布變成食物",
+          "讓圖案完全消失"
+        ],
+        "a": 0,
+        "ex": "讓部分布面保留不同深淺"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「施展」和「展示」的差別？",
+        "opts": [
+          "前者發揮能力，後者陳列供觀賞",
+          "兩者都表示休息",
+          "兩者都指吃飯",
+          "前者是天氣"
+        ],
+        "a": 0,
+        "ex": "前者發揮能力，後者陳列供觀賞"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-1-0",
+      "skill": "pun",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "把打開染布前的感受比作等待結果公布，表示什麼？",
+        "opts": [
+          "期待又緊張",
+          "完全無聊",
+          "毫不關心",
+          "想睡覺"
+        ],
+        "a": 0,
+        "ex": "期待又緊張"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個句子依順序寫出工藝活動？",
+        "opts": [
+          "先綁布，再染色，最後展開欣賞。",
+          "先完成，才開始準備。",
+          "染色與順序無關。",
+          "只要寫日期即可。"
+        ],
+        "a": 0,
+        "ex": "先綁布，再染色，最後展開欣賞。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "這篇遊記主要讓讀者認識什麼？",
+        "opts": [
+          "老街文化與工藝體驗",
+          "海洋魚類",
+          "分數的大小",
+          "時鐘修理"
+        ],
+        "a": 0,
+        "ex": "老街文化與工藝體驗"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

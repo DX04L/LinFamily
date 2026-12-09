@@ -1,0 +1,125 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l12",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表",
+  "sources": [
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/56092415",
+      "examYear": null,
+      "sourceType": "practice"
+    }
+  ],
+  "items": [
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "騎樓的設計特別適合臺灣哪個氣候特色？",
+        "opts": [
+          "炎熱且常下雨",
+          "終年積雪",
+          "全年無雨",
+          "極地低溫"
+        ],
+        "a": 0,
+        "ex": "炎熱且常下雨"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個行為會妨礙騎樓的主要功能？",
+        "opts": [
+          "堆滿物品堵住人行通道",
+          "讓出通道",
+          "在下雨時短暫避雨",
+          "保持走道整潔"
+        ],
+        "a": 0,
+        "ex": "堆滿物品堵住人行通道"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "把柱子想像成門牙，是利用什麼方法？",
+        "opts": [
+          "比喻外形",
+          "計算數量",
+          "換算重量",
+          "推算時間"
+        ],
+        "a": 0,
+        "ex": "比喻外形"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-1-0",
+      "skill": "idea",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "介紹不同地區的騎樓最適合比較什麼？",
+        "opts": [
+          "柱子、拱廊、樓層和功能",
+          "所有人的身高",
+          "課本頁數",
+          "海水鹹度"
+        ],
+        "a": 0,
+        "ex": "柱子、拱廊、樓層和功能"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「遮風避雨」最接近什麼意思？",
+        "opts": [
+          "避免直接受到風雨",
+          "迎著風跑",
+          "追趕雨水",
+          "用火烘乾"
+        ],
+        "a": 0,
+        "ex": "避免直接受到風雨"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-3-0",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪句說明建築與生活的關係？",
+        "opts": [
+          "騎樓使人下雨時仍能沿街行走。",
+          "騎樓只會出現在書本裡。",
+          "所有騎樓都完全相同。",
+          "建築不會影響人的活動。"
+        ],
+        "a": 0,
+        "ex": "騎樓使人下雨時仍能沿街行走。"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}

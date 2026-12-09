@@ -25,6 +25,10 @@ jobs:
           node tests/chinese-adaptive.test.cjs
           node tests/chinese-3b-midterm.test.cjs
           node tests/math-3b-midterm.test.cjs
+          node tests/chinese-3b-final.test.cjs
+          node tests/math-3b-final.test.cjs
+          node tests/school-exam.test.cjs
+          node tests/personal-bank.test.cjs
   browser:
     runs-on: ubuntu-24.04
     steps:

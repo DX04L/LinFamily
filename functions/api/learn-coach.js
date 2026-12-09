@@ -33,7 +33,7 @@ export async function onRequestPost({request,env}){
     if(!['coach','expression'].includes(p.kind))return json({ok:false},400);
     const clip=(x,n)=>String(x??'').slice(0,n);
     const count=x=>Math.max(0,Math.min(100000,Math.floor(Number(x)||0)));
-    const lessons={"b-l01":"南一三下第1課：最美的模樣","b-l02":"南一三下第2課：玩玩具","b-l03":"南一三下第3課：愛玉的變身術","b-l04":"南一三下第4課：楊修猜字","b-l05":"南一三下第5課：唱反調","b-l06":"南一三下第6課：一飛沖天",l08:'南一三上第八課：魔髮哥哥',l09:'南一三上第九課：穿白袍的醫生伯伯',l11:'南一三上第十一課：石虎的告白',l12:'南一三上第十二課：昆蟲的保命妙招'};
+    const lessons={"b-l07":"南一三下第7課：井仔腳鹽田","b-l08":"南一三下第8課：和魚一起游泳","b-l09":"南一三下第9課：三峽老街樂藍染","b-l10":"南一三下第10課：地球的眼淚","b-l11":"南一三下第11課：枯木是大飯店","b-l12":"南一三下第12課：騎樓","b-l01":"南一三下第1課：最美的模樣","b-l02":"南一三下第2課：玩玩具","b-l03":"南一三下第3課：愛玉的變身術","b-l04":"南一三下第4課：楊修猜字","b-l05":"南一三下第5課：唱反調","b-l06":"南一三下第6課：一飛沖天",l08:'南一三上第八課：魔髮哥哥',l09:'南一三上第九課：穿白袍的醫生伯伯',l11:'南一三上第十一課：石虎的告白',l12:'南一三上第十二課：昆蟲的保命妙招'};
     const punLabels={l09:'聯想與修辭',l11:'自述與修辭',l12:'列舉與說明'};
     const lesson=lessons[p.lesson];if(!lesson)return json({ok:false,error:'unknown_lesson'},400);
     const skills=(Array.isArray(p.skills)?p.skills:[]).slice(0,9).filter(x=>SKILLS.includes(x.skill)).map(x=>({skill:x.skill,label:x.skill==='pun'?(punLabels[p.lesson]||LABELS.pun):LABELS[x.skill],n:count(x.n),wrong:Math.min(count(x.n),count(x.wrong))}));

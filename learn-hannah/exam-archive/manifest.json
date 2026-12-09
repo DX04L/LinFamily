@@ -1,0 +1,352 @@
+{
+  "schema": "education-exam-archive-v1",
+  "scope": {
+    "grade": 3,
+    "term": 2,
+    "subjects": [
+      "chinese",
+      "math"
+    ]
+  },
+  "updated": "2026-12-09",
+  "storage": "index-only; original files not downloaded",
+  "sources": [
+    {
+      "id": "math-111-2-final-tianzhong",
+      "year": 111,
+      "term": 2,
+      "subject": "math",
+      "publisher": "康軒",
+      "school": "田中國小",
+      "type": "school-exam",
+      "stage": "final",
+      "url": "https://www.maiyajiaoan.com/wiki/73533.html",
+      "access": "partial-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "chi-112-2-final-sheliao",
+      "year": 112,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "school": "社寮國小",
+      "type": "school-exam",
+      "stage": "final",
+      "url": "https://www.maiyajiaoan.com/wiki/29811.html",
+      "access": "partial-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": []
+    },
+    {
+      "id": "math-111-2-midterm-jilin",
+      "year": 111,
+      "term": 2,
+      "subject": "math",
+      "publisher": "康軒",
+      "school": "吉林國小",
+      "type": "school-exam",
+      "stage": "midterm",
+      "url": "https://www.maiyajiaoan.com/wiki/24466.html",
+      "access": "partial-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "math-112-2-midterm-tianzhong-nani",
+      "year": 112,
+      "term": 2,
+      "subject": "math",
+      "publisher": "南一",
+      "school": "田中國小",
+      "type": "school-exam",
+      "stage": "midterm",
+      "url": "https://www.maiyajiaoan.com/wiki/29578.html",
+      "access": "partial-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        2
+      ],
+      "mapping": "ability-only"
+    },
+    {
+      "id": "math-111-2-midterm-neian",
+      "year": 111,
+      "term": 2,
+      "subject": "math",
+      "publisher": "南一",
+      "school": "內安國小",
+      "type": "school-exam",
+      "stage": "midterm",
+      "url": "https://www.maiyajiaoan.com/wiki/27099.html",
+      "access": "partial-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        2
+      ],
+      "mapping": "ability-only"
+    },
+    {
+      "id": "melances-g3",
+      "year": null,
+      "term": 2,
+      "subject": "multiple",
+      "type": "index",
+      "url": "https://melances.com/grade3/",
+      "access": "index-only",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded"
+    },
+    {
+      "id": "testking-112-math",
+      "year": 112,
+      "term": 2,
+      "subject": "math",
+      "publisher": "康軒",
+      "type": "practice-index",
+      "url": "https://www.testking.tw/unit/3m-2-kan",
+      "access": "index-only",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded"
+    },
+    {
+      "id": "testking-chinese",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice-index",
+      "url": "https://www.testking.tw/unit/3c-2-nan",
+      "access": "index-only",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded"
+    },
+    {
+      "id": "wordwall-32489881",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32489881",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        7
+      ]
+    },
+    {
+      "id": "wordwall-32490959",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32490959",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        7
+      ]
+    },
+    {
+      "id": "wordwall-32491134",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32491134",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        7
+      ]
+    },
+    {
+      "id": "wordwall-32502704",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32502704",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        8
+      ]
+    },
+    {
+      "id": "wordwall-32503315",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32503315",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        8
+      ]
+    },
+    {
+      "id": "wordwall-32529746",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32529746",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        8
+      ]
+    },
+    {
+      "id": "wordwall-32533039",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32533039",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        9
+      ]
+    },
+    {
+      "id": "wordwall-32531279",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32531279",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        9
+      ]
+    },
+    {
+      "id": "wordwall-32531465",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32531465",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        9
+      ]
+    },
+    {
+      "id": "wordwall-32532205",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32532205",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        9
+      ]
+    },
+    {
+      "id": "wordwall-33063433",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/33063433",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        10
+      ]
+    },
+    {
+      "id": "wordwall-33521390",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/33521390",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        10
+      ]
+    },
+    {
+      "id": "wordwall-32753700",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32753700",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        11
+      ]
+    },
+    {
+      "id": "wordwall-56092415",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/56092415",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        12
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l07",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "已讀同課文意／字音練習；115下完整生字及正式段考卷待核",
+  "sources": [
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32489881",
+      "examYear": null,
+      "sourceType": "practice"
+    },
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32490959",
+      "examYear": null,
+      "sourceType": "practice"
+    },
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32491134",
+      "examYear": null,
+      "sourceType": "practice"
+    }
+  ],
+  "items": [
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "鹽田水面出現藍天的顏色，最合理的解釋？",
+        "opts": [
+          "水面映照天空",
+          "鹽是藍色",
+          "水中加入油漆",
+          "天空在水底"
+        ],
+        "a": 0,
+        "ex": "水面映照天空"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-2-0",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "把整齊排列的鹽堆想成棋子，主要利用什麼特徵？",
+        "opts": [
+          "顏色和排列形狀",
+          "氣味",
+          "味道",
+          "溫度"
+        ],
+        "a": 0,
+        "ex": "顏色和排列形狀"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一組意思相反？",
+        "opts": [
+          "雪白、漆黑",
+          "光亮、明亮",
+          "廣大、遼闊",
+          "攪拌、混合"
+        ],
+        "a": 0,
+        "ex": "雪白、漆黑"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-1-1",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "鹽工使用耙子的主要作用？",
+        "opts": [
+          "收攏鹽粒",
+          "觀察星星",
+          "測量時間",
+          "縫製衣服"
+        ],
+        "a": 0,
+        "ex": "收攏鹽粒"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪句最適合描寫夕陽下的鹽田？",
+        "opts": [
+          "水面染上橘紅色，鹽堆閃著光。",
+          "我把數字寫進作業。",
+          "明天要帶鉛筆。",
+          "天空沒有形狀。"
+        ],
+        "a": 0,
+        "ex": "水面染上橘紅色，鹽堆閃著光。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "這首詩最值得注意的閱讀重點？",
+        "opts": [
+          "景物、勞動與想像的連結",
+          "乘法計算",
+          "交通規則",
+          "書包整理"
+        ],
+        "a": 0,
+        "ex": "景物、勞動與想像的連結"
+      },
+      "origin": "source-informed-practice"
+    }
+  ]
+}
