@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: node games/retro-arcade/engine/engine.test.cjs
+      - run: node games/retro-arcade/cabinet.test.cjs
       - run: |
           for f in games/retro-arcade/engine/*.js games/retro-arcade/host.js games/retro-arcade/hub.js games/retro-arcade/sw.js; do node --check "$f"; done
   browser:

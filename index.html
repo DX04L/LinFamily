@@ -802,7 +802,7 @@
       const showBank = myDesk && bank && !mySeen.includes(bank.id) && !hiddenFor(bank);
       const items = swapArcade(swapRetired(showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps)));
       apps = items.filter(a => !hiddenFor(a));
-      if (!roleSettled && lastHome) apps = lastHome.items; // 還在確認登入：維持上次的主畫面
+      if (!roleSettled && lastHome) apps = swapArcade(lastHome.items); // 還在確認登入：維持上次的主畫面
       if (role && user && deskEmail) try { lastHome = { email: deskEmail, items: apps }; localStorage.setItem(LAST_HOME_KEY, JSON.stringify(lastHome)); } catch (_) {}
       if (role && user && entered) {
         try {
@@ -950,12 +950,13 @@
       return out;
     }
     function isArcadeLegacy(a) { return ['pac-man','brick-breaker','donkey-kong'].includes(a.id) || /(?:^|\/)games\/(?:pac-man|brick-breaker|donkey-kong)\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')); }
-    function retroApp() { return globalApps.find(a => !a.deleted && (a.id === 'retro-arcade' || /(?:^|\/)games\/retro-arcade\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || ''))) && (isSuper() || isOpen(a))); }
+    function isRetroArcade(a) { return a.id === 'retro-arcade' || /(?:^|\/)games\/retro-arcade\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')); }
+    function retroApp() { return globalApps.find(a => !a.deleted && isRetroArcade(a) && (isSuper() || isOpen(a))); }
     function swapArcade(list) {
-      const hub=retroApp(); if (!hub) return list;
+      const hub=retroApp();
       const old=list.filter(isArcadeLegacy); if (!old.length) return list;
       const out=list.filter(a=>!isArcadeLegacy(a));
-      if (!out.some(a=>a.id===hub.id)) {
+      if (hub && !out.some(a=>isRetroArcade(a))) {
         const used=new Set(out.map(a=>a.pos)), oldPos=old.map(a=>a.pos).filter(Number.isFinite).sort((a,b)=>a-b);
         let pos=oldPos.find(n=>!used.has(n)); if(pos===undefined){pos=0;while(used.has(pos))pos++;}
         out.push({...hub,pos});
@@ -963,14 +964,15 @@
       return out;
     }
     function hiddenFor(a) {
+      if (isArcadeLegacy(a)) return true;
       const g = globalApps.find(x => x.id === a.id);
       if (g && g.deleted) return true;
       if (isRetiredHannah(a) && g3Live()) return true;
       if (isSuper()) return false;
       return g ? !isOpen(g) : isOwnSite(a);
     }
-    apps = apps.filter(a => !isOwnSite(a)); // 權限確認前先不放 DX、YA、SR（確認是 Superuser 才出現），避免打開時先閃出來
-    if (lastHome) apps = lastHome.items; // 這台裝置上次的主畫面（已照那個帳號的權限篩過）
+    apps = swapArcade(apps.filter(a => !isOwnSite(a))); // 權限確認前先不放 DX、YA、SR（確認是 Superuser 才出現），避免打開時先閃出來
+    if (lastHome) apps = swapArcade(lastHome.items); // 這台裝置上次的主畫面（已照那個帳號的權限篩過）
     function tileHref(app) {
       const url = safeUrl(app.url); if (!url) return '#';
       let destination;
@@ -1192,17 +1194,26 @@
         }
         changed = true;
       }
-      // Retro arcade: single cabinet entry; keep original app records and existing scores.
-      for (const id of ['pac-man','brick-breaker','donkey-kong']) {
+      // Retro arcade: retire old cabinet records using the existing deleted flag (scores/files untouched).
+      for (const id of ['pac-man','brick-breaker','donkey-kong','retro-arcade']) {
         if (!seeded.has(id)) { seeded.add(id); changed = true; }
       }
-      if (!seeded.has('retro-arcade')) {
-        seeded.add('retro-arcade');
-        if (!items.some(a => a.id === 'retro-arcade' || /(?:^|\/)games\/retro-arcade\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
-          const occupied = new Set(items.map(a => a.pos)); let pos = 0; while (occupied.has(pos)) pos++;
-          items = items.concat({ id:'retro-arcade', name:'Retro Arcade 經典街機', url:'games/retro-arcade/', icon:'games/retro-arcade/icon.svg', open:true, pos });
+      if (!seeded.has('retro-arcade-single-v2')) {
+        seeded.add('retro-arcade-single-v2');
+        const hub = items.find(a => isRetroArcade(a) && !a.deleted && a.id === 'retro-arcade')
+          || items.find(a => isRetroArcade(a) && !a.deleted) || items.find(isRetroArcade);
+        if (hub) {
+          items = items.map(a => a === hub ? {...a,name:'Retro Arcade 經典街機',url:'games/retro-arcade/',icon:'games/retro-arcade/icon.svg',open:true,deleted:false} : isRetroArcade(a) ? {...a,deleted:true} : a);
+        } else {
+          const occupied = new Set(items.map(a => a.pos)); let pos=0; while(occupied.has(pos))pos++;
+          items=items.concat({id:'retro-arcade',name:'Retro Arcade 經典街機',url:'games/retro-arcade/',icon:'games/retro-arcade/icon.svg',open:true,pos});
         }
-        changed = true;
+        changed=true;
+      }
+      // Catch stale writes from old clients without reviving a deliberately deleted hub.
+      if (items.some(a => isArcadeLegacy(a) && !a.deleted)) {
+        items=items.map(a=>isArcadeLegacy(a)?{...a,deleted:true}:a);
+        changed=true;
       }
       return { items, seed: changed || !Array.isArray(d.seeded) || d.seeded.length !== seeded.size, seeded: Array.from(seeded) };
     }
@@ -1356,7 +1367,7 @@
     // DX publishes the common helper first; keep the original local behavior if unavailable.
     const onDesk = a => window.clcAppCabinet?.contains(apps,a.id) ?? apps.some(m => m.id === a.id);
     const locked = a => !isSuper() && !isOpen(a);
-    const newApps = () => role && myDesk ? globalApps.filter(a => !a.deleted && !(retroApp() && isArcadeLegacy(a)) && !mySeen.includes(a.id) && !onDesk(a) && !locked(a)) : [];
+    const newApps = () => role && myDesk ? globalApps.filter(a => !a.deleted && !isArcadeLegacy(a) && !mySeen.includes(a.id) && !onDesk(a) && !locked(a)) : [];
     async function addToDesk(a) {
       const base = withPos(); let pos = 0; while (base.some(m => m.pos === pos)) pos++;
       try { await persist(base.concat(Object.assign({}, a, { pos })), [a.id]); toast('已加到主畫面：' + a.name); }
@@ -1367,7 +1378,7 @@
       if (sup && curTab === 'all' && !cabUnlocked()) { tb.setTab('apps', true); if (curTab !== 'apps') onTab('apps'); return; } // 重新整理停在 Apps 也要密碼
       const q = curTab === 'all' ? tb.value() : '';
       const matches = a => window.clcAppCabinet?.matches(a,q) ?? (!q || [a.name,a.url].some(v=>String(v||'').toLowerCase().includes(q.toLowerCase())));
-      const list = role ? window.clcSlotGridNormalize(globalApps).filter(a => !a.deleted && !(retroApp() && isArcadeLegacy(a)) && (sup ? !isYaSr(a) : !onDesk(a) && isOpen(a)) && matches(a)).sort((a, b) => a.pos - b.pos) : [];
+      const list = role ? window.clcSlotGridNormalize(globalApps).filter(a => !a.deleted && !isArcadeLegacy(a) && (sup ? !isYaSr(a) : !onDesk(a) && isOpen(a)) && matches(a)).sort((a, b) => a.pos - b.pos) : [];
       $('lfAllNote').textContent = !role ? '登入後，還沒加到主畫面的 App 會列在這裡。' : sup ? 'App 櫃的全部 App。右邊開關＝是否開放給其他帳號；長按（電腦按右鍵）可從 App 櫃永久刪除。' : list.length ? '還沒加到主畫面的 App（從主畫面移除的也會回到這裡）。' : '全部 App 都在你的主畫面了。';
       if (role && q && !list.length) $('lfAllNote').textContent = '找不到符合的 App';
       window.clcAppCabinet?.closeMenu?.();
