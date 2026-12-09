@@ -720,6 +720,7 @@
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/apple-touch-icon.png' };
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
+    const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
@@ -1140,6 +1141,20 @@
         }
         changed = true;
       }
+      // Hymn System: one-time publication to the LF cabinet for all authorized Family roles.
+      // Use its standalone URL; open.html routes to the existing Hymn proxy without opening DX itself.
+      if (!seeded.has(HYMN_SYSTEM.id)) {
+        seeded.add(HYMN_SYSTEM.id);
+        const existing = items.find(a => a.id === HYMN_SYSTEM.id || /^https:\/\/hymn-system\.pages\.dev(?:\/|$)/i.test(String(a.url || '')) || /^https:\/\/clc-dx04\.pages\.dev\/hymn(?:\/|$)/i.test(String(a.url || '')));
+        if (existing) {
+          items = items.map(a => a.id === existing.id ? { ...a, url: HYMN_SYSTEM.url, open: true, deleted: false, openMode: HYMN_SYSTEM.openMode, embeddable: true } : a);
+        } else {
+          const occupied = new Set(items.map(a => a.pos));
+          let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ ...HYMN_SYSTEM, pos });
+        }
+        changed = true;
+      }
       // Second Brain: owner-only cabinet seed; never overwrite existing entries or positions.
       if (!seeded.has(SECOND_BRAIN.id)) {
         seeded.add(SECOND_BRAIN.id);
@@ -1154,7 +1169,15 @@
     }
     function seedIfNeeded() {
       if (!needsSeed || seeding || !isSuper()) return;
-      seeding = true; saveGlobal(globalApps).catch(err => console.warn('Hannah 預設寫入失敗', err)).finally(() => { seeding = false; });
+      seeding = true;
+      // Re-read in a transaction: never overwrite simultaneous App cabinet edits with a stale snapshot.
+      const ref = db.collection('linfamily_settings').doc('apps');
+      db.runTransaction(async tx => {
+        const snap = await tx.get(ref);
+        const r = fromCloud(snap.exists ? snap.data() : {});
+        if (r.seed) tx.set(ref, { items: r.items, seeded: r.seeded, hannahSeeded: true,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp(), updatedBy: user ? user.email : '' }, { merge: true });
+      }).catch(err => console.warn('App 櫃預設寫入失敗', err)).finally(() => { seeding = false; });
     }
     const finishAppsWait = db && window.clcVerseWait?.();
     if (db) db.collection('linfamily_settings').doc('apps').onSnapshot(snap => {
