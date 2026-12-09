@@ -211,3 +211,14 @@ test('vendored zip generates a real archive from synthetic bytes',async()=>{
   const loaded=await Zip.loadAsync(bytes);
   assert.equal(await loaded.file('photo.jpg').async('string'),'a');
 });
+
+test('video preview only recognizes exact public HTTPS YouTube host and ID',()=>{
+  const c=vm.createContext({window:{},URL});
+  vm.runInContext(fs.readFileSync('js/lf-messenger-preview.js','utf8'),c);
+  const id=c.window.LFMessengerPreview.videoId;
+  for(const url of ['https://youtu.be/Abcde12345_?si=private','https://www.youtube.com/watch?v=Abcde12345_&token=secret','https://youtube.com/shorts/Abcde12345_'])assert.equal(id(url),'Abcde12345_');
+  for(const url of ['https://youtube.com.evil.test/watch?v=Abcde12345_','https://name:pass@youtube.com/watch?v=Abcde12345_','http://youtu.be/Abcde12345_','https://youtu.be/Abcde12345_/extra','https://youtube.com:444/watch?v=Abcde12345_'])assert.equal(id(url),'');
+  assert.match(js,/data-preview-video/);
+  const src=fs.readFileSync('js/lf-messenger-preview.js','utf8');
+  assert.match(src,/load\.onclick=async/);assert.match(src,/不會傳送其他聊天內容/);
+});
