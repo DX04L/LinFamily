@@ -395,6 +395,7 @@
     const feature = h('<dialog class="lf-dialog lf-family-feature" aria-labelledby="lfFamilyFeatureTitle"></dialog>');
     root.after(feature);
     const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,getSession:()=>chatSession,profile:prof,send,toast});
+    const messengerPreview = window.LFMessengerPreview?.create({getUser:()=>me,getSession:()=>chatSession,feature});
     const familyAlbum = window.LFFamilyAlbum?.create({db,feature,h,getUser:()=>me,getSession:()=>chatSession,getPhotos:()=>chatPhotos(),isHidden:id=>hidden.has(id),loadOlder,historyEnd:()=>noMore,viewer,now:()=>FV.serverTimestamp()});
     let startedOutsideAlbum = false;
     function outsideAlbum(e) {
@@ -709,6 +710,8 @@
       if (first) {
         const host = first.host, path = first.pathname === '/' ? '' : first.pathname.slice(0,150);
         s += '<a class="lfc-link-card" href="' + esc(first.href) + '" target="_blank" rel="noopener noreferrer"><strong>' + esc(host) + '</strong><small>' + esc(path || '開啟網站') + '</small><span>↗ 開啟連結</span></a>';
+        const previewId = typeof window !== 'undefined' ? window.LFMessengerPreview?.videoId(first.href) : '';
+        if(previewId) s += '<button type="button" class="lfc-item-link" data-preview-video="'+esc(previewId)+'">查看影片預覽</button>';
       }
       return s;
     }
@@ -1470,6 +1473,7 @@
       if (bulkMode) { const row = e.target.closest('.lfc-row'); if (row) { e.preventDefault(); e.stopPropagation(); if (!bulkBusy && bulkEligible(msgs.find(m => m.id === row.dataset.id))) { const id = row.dataset.id; bulkIds.has(id) ? bulkIds.delete(id) : bulkIds.add(id); paintBulk(); } } return; }
       const nm = e.target.closest('.lfc-name[data-at]'); if (nm) return insertAt(nm.dataset.at); // 點名字直接 @
       const av = e.target.closest('.lfc-av'); if (av) return av.dataset.uid ? profile(av.dataset.uid) : av.dataset.at ? insertAt(av.dataset.at) : undefined;
+      const preview = e.target.closest('[data-preview-video]'); if(preview)return messengerPreview?.open(preview.dataset.previewVideo);
       const item = e.target.closest('[data-family-item]'); if (item) return familyCollab ? familyCollab.open(null,item.dataset.familyItem) : toast('家庭協作模組未載入');
       const q = e.target.closest('[data-go]'); if (q) return go(q.dataset.go);
       const ph = e.target.closest('.lfc-photo'); if (ph) return viewer(ph.closest('.lfc-row').dataset.id);
