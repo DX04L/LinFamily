@@ -38,6 +38,21 @@ service cloud.firestore {
       allow get, create, update: if signedIn() && myEmail() == email && canStudy();
       allow get, list: if isSchoolAdmin() || (inSchool() && schoolRole() == 'guardian');
     }
+    // Private timed exam snapshots, one document per completed paper; immutable, owner only.
+    match /school_exam_history/{email}/papers/{id} {
+      allow get, list: if signedIn() && myEmail() == email && canStudy();
+      allow create: if signedIn() && myEmail() == email && canStudy()
+        && request.resource.data.keys().hasOnly(['id','subject','mode','startedAt','finishedAt','deadline','elapsedSeconds','score','correct','total','questions'])
+        && request.resource.data.id == id
+        && request.resource.data.subject in ['chinese','math','science','society']
+        && request.resource.data.mode in ['mixed','predict','weak','coverage']
+        && request.resource.data.total is int && request.resource.data.total > 0 && request.resource.data.total <= 500
+        && request.resource.data.questions is list && request.resource.data.questions.size() == request.resource.data.total
+        && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 100
+        && request.resource.data.correct is int && request.resource.data.correct >= 0 && request.resource.data.correct <= request.resource.data.total
+        && request.resource.data.startedAt is int && request.resource.data.finishedAt is int && request.resource.data.deadline is int
+        && request.resource.data.elapsedSeconds is int && request.resource.data.elapsedSeconds >= 0 && request.resource.data.elapsedSeconds <= 10800;
+    }
     // 圈詞練習紀錄（跟著帳號走，換裝置接續；內含每個詞的答錯／提示次數，模擬考會讀）
     match /school_ciquan/{email} {
       allow get, create, update: if signedIn() && myEmail() == email && canStudy();
@@ -49,7 +64,7 @@ service cloud.firestore {
       allow create, update: if signedIn() && myEmail() == email && canStudy()
         && request.resource.data.keys().hasOnly(['subject','term','lesson','q','opts','a','ex','skill','level','reportedWrong','sourceDate','source','id','createdAt','sourceBatch','sourceFingerprint','sourceKind','sourceLabel'])
         && request.resource.data.id == id
-        && request.resource.data.subject in ['chinese','math']
+        && request.resource.data.subject in ['chinese','math','science','society']
         && request.resource.data.term in ['a','b']
         && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 50
         && request.resource.data.q is string && request.resource.data.q.size() > 0 && request.resource.data.q.size() <= 1500
@@ -522,6 +537,18 @@ service cloud.firestore {
       allow create: if arcadeEntry(entry);
       allow update: if arcadeEntry(entry) && resource.data.owner == request.auth.uid && request.resource.data.score > resource.data.score;
       allow delete: if isSuper();
+    }
+
+    // Retro Arcade mode/size boards. Guard all access with an exact game-id allowlist.
+    function retroArcadeBoard(board) {
+      return board.matches('lf_retro_(pac_man|donkey_kong|brick_breaker|space_invaders|galaga|frogger|asteroids|mario_bros|dig_dug|qbert|centipede|burger_time|pole_position|tetris)_(original|super_[0-9]{3,4}x[0-9]{3,4})_board');
+    }
+    match /{board}/{entry} {
+      allow get: if retroArcadeBoard(board);
+      allow list: if retroArcadeBoard(board) && request.query.limit != null && request.query.limit <= 10;
+      allow create: if retroArcadeBoard(board) && arcadeEntry(entry);
+      allow update: if retroArcadeBoard(board) && arcadeEntry(entry) && resource.data.owner == request.auth.uid && request.resource.data.score > resource.data.score;
+      allow delete: if retroArcadeBoard(board) && isSuper();
     }
 
     // ── Old Pinky Jump Top 10 (replaced by the boards above; kept for the super user's merge).

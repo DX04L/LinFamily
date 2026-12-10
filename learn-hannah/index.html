@@ -38,7 +38,7 @@
 (function(){
   var COLORS=['#4E8B7E','#4A7FB5','#D9708F','#8168C0','#E08B3C','#5E9A4A'];
   // 之後新增科目／年級只要改這張表
-  var SUBJECTS={3:[{n:'國語',ed:'南一版',href:'chinese/3gd/',img:'chinese/3gd/apple-touch-icon.png'},{n:'數學',ed:'康軒版',href:'math/',img:'math/icon.svg'}]};
+  var SUBJECTS={3:[{n:'國語',ed:'南一版',href:'chinese/3gd/',img:'chinese/3gd/apple-touch-icon.png'},{n:'數學',ed:'康軒版',href:'math/',img:'math/icon.svg'},{n:'自然',ed:'翰林版・試行',href:'school/subject.html?subject=science',img:'school/science.svg'},{n:'社會',ed:'康軒版・試行',href:'school/subject.html?subject=society',img:'school/society.svg'}]};
   var KEY='linfamily_school_grade',g=3;
   try{var s=+localStorage.getItem(KEY);if(s>=1&&s<=6)g=s}catch(e){}
   var gr=document.getElementById('grades'),apps=document.getElementById('apps'),gt=document.getElementById('gt');

@@ -191,7 +191,7 @@
     function setup() {
       setHead('圈詞練習');
       const lessonWords = (L.ci || []).map(c => plain(c.w)), s = st.session, going = !!(s && st.items.length && st.items.every(i => s.words[i.w]));
-      app.innerHTML = `<div class="hero"><p>第${L.no}課・bonus</p><h2>⭕ 圈詞練習</h2><p>不計星星、不扣愛心，只是練習</p></div>
+      app.innerHTML = `<div class="hero"><p>第${L.no}課・bonus</p><h2>⭕ 圈詞練習</h2><p>不計星星、不扣愛心，只是練習</p><a class="btn ghost" href="#/${L.id}/sentence">📝 去練習造句</a></div>
       <div class="card"><b>1. 輸入要練習的圈詞</b><p class="muted" style="margin:6px 0">${st.items.length ? '輸入的詞會<b>加進</b>下面的清單，原本的詞和作答紀錄都保留。' : ''}用頓號、逗號、空白或換行分開；可以打字，也可以用鍵盤的語音輸入。最多 ${MAX} 個。</p>
       <textarea id="cqText" class="cq-ta" placeholder="例如：理髮店、圍巾、近視眼"></textarea>
       <div class="cq-row"><button class="btn ghost" id="cqLesson">📚 帶入本課圈詞（${lessonWords.length} 個）</button><button class="btn" id="cqGo">出題</button></div><p id="cqMsg" class="muted" role="status"></p></div>

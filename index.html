@@ -480,7 +480,7 @@
 
   <script src="./shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
   <script src="./shared/desktop/desktop.v1.js?v=38"></script>
-  <script src="https://clc-dx04.pages.dev/shared/desktop/scroll-chain.v1.js?v=1" defer></script>
+  <script src="shared/desktop/scroll-chain.v2.js?v=2.0.0" data-scroll-chain-roots="#lfApps,#lfFamilyDesk" defer></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/app-entries.v1.js?v=10"></script>
   <script src="./shared/desktop/app-cabinet.v1.js?v=3"></script>
   <script src="https://clc-dx04.pages.dev/shared/platform/platform-ui.v1.js?v=1" data-platform-site="lf"></script>
@@ -754,7 +754,7 @@
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
-    const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
+    const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'inside', embeddable: true };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
     let apps = [HANNAH, Object.assign({}, DX04, { pos: 1 }), { ...HANNAH_BANK, pos: 2 }], needsSeed = false, seeding = false, seededList = ['hannah', 'dx04', 'hannah-bank'];
@@ -819,9 +819,9 @@
     function showApps() {
       const bank = globalApps.find(a => a.id === HANNAH_BANK.id);
       const showBank = myDesk && bank && !mySeen.includes(bank.id) && !hiddenFor(bank);
-      const items = swapRetired(showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps));
+      const items = swapArcade(swapRetired(showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps)));
       apps = items.filter(a => !hiddenFor(a));
-      if (!roleSettled && lastHome) apps = lastHome.items; // 還在確認登入：維持上次的主畫面
+      if (!roleSettled && lastHome) apps = swapArcade(lastHome.items); // 還在確認登入：維持上次的主畫面
       if (role && user && deskEmail) try { lastHome = { email: deskEmail, items: apps }; localStorage.setItem(LAST_HOME_KEY, JSON.stringify(lastHome)); } catch (_) {}
       persistOfflineDesk();
       if (slots) { slots.render(); renderNews(); if (!$('panelAll').hidden) renderAll(); }
@@ -970,15 +970,30 @@
       if (!out.some(a => a.id === HANNAH_G3.id)) out.push(Object.assign({}, HANNAH_G3, { pos: Math.min(...old.map(a => a.pos).filter(Number.isFinite)) }));
       return out;
     }
+    function isArcadeLegacy(a) { return ['pac-man','brick-breaker','donkey-kong'].includes(a.id) || /(?:^|\/)games\/(?:pac-man|brick-breaker|donkey-kong)\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')); }
+    function isRetroArcade(a) { return a.id === 'retro-arcade' || /(?:^|\/)games\/retro-arcade\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')); }
+    function retroApp() { return globalApps.find(a => !a.deleted && isRetroArcade(a) && (isSuper() || isOpen(a))); }
+    function swapArcade(list) {
+      const hub=retroApp();
+      const old=list.filter(isArcadeLegacy); if (!old.length) return list;
+      const out=list.filter(a=>!isArcadeLegacy(a));
+      if (hub && !out.some(a=>isRetroArcade(a))) {
+        const used=new Set(out.map(a=>a.pos)), oldPos=old.map(a=>a.pos).filter(Number.isFinite).sort((a,b)=>a-b);
+        let pos=oldPos.find(n=>!used.has(n)); if(pos===undefined){pos=0;while(used.has(pos))pos++;}
+        out.push({...hub,pos});
+      }
+      return out;
+    }
     function hiddenFor(a) {
+      if (isArcadeLegacy(a)) return true;
       const g = globalApps.find(x => x.id === a.id);
       if (g && g.deleted) return true;
       if (isRetiredHannah(a) && g3Live()) return true;
       if (isSuper()) return false;
       return g ? !isOpen(g) : isOwnSite(a);
     }
-    apps = apps.filter(a => !isOwnSite(a)); // 權限確認前先不放 DX、YA、SR（確認是 Superuser 才出現），避免打開時先閃出來
-    if (lastHome) apps = lastHome.items; // 這台裝置上次的主畫面（已照那個帳號的權限篩過）
+    apps = swapArcade(apps.filter(a => !isOwnSite(a))); // 權限確認前先不放 DX、YA、SR（確認是 Superuser 才出現），避免打開時先閃出來
+    if (lastHome) apps = swapArcade(lastHome.items); // 這台裝置上次的主畫面（已照那個帳號的權限篩過）
     function tileHref(app) {
       const url = safeUrl(app.url); if (!url) return '#';
       let destination;
@@ -1011,6 +1026,8 @@
     function lfLink(app) {
       const url = safeUrl(app.url);
       if (!url) return { href:'#', newTab:false };
+      // Second Brain uses LF Google sign-in via the fixed LF relay, including already-seeded records.
+      try { const sb=new URL(url,location.href); if(sb.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(sb.pathname)) return {href:'https://linfamily.pages.dev/open.html?'+new URLSearchParams({u:sb.href,n:app.name||'Second Brain',layout:'app'}),newTab:false}; } catch (_) {}
       const fallback = { href:tileHref(app), newTab:false };
       const shared = window.clcAppEntries;
       let destinationUrl = url;
@@ -1201,16 +1218,26 @@
         }
         changed = true;
       }
-      // Retro arcade: cabinet additions only; preserve existing positions and user removals.
-      for (const [id, name] of [['pac-man','Pac-Man 小精靈'],['brick-breaker','Brick Breaker 打磚塊'],['donkey-kong','Donkey Kong 大金剛']]) {
-        const url = 'games/' + id + '/';
-        if (seeded.has(id)) continue;
-        seeded.add(id);
-        if (!items.some(a => a.id === id || String(a.url || '').replace(/\/$/,'').endsWith('/' + url.replace(/\/$/,'')) || a.url === url)) {
-          const occupied = new Set(items.map(a => a.pos)); let pos = 0; while (occupied.has(pos)) pos++;
-          items = items.concat({ id, name, url, icon: url + 'icon.svg', open: true, pos });
+      // Retro arcade: retire old cabinet records using the existing deleted flag (scores/files untouched).
+      for (const id of ['pac-man','brick-breaker','donkey-kong','retro-arcade']) {
+        if (!seeded.has(id)) { seeded.add(id); changed = true; }
+      }
+      if (!seeded.has('retro-arcade-single-v2')) {
+        seeded.add('retro-arcade-single-v2');
+        const hub = items.find(a => isRetroArcade(a) && !a.deleted && a.id === 'retro-arcade')
+          || items.find(a => isRetroArcade(a) && !a.deleted) || items.find(isRetroArcade);
+        if (hub) {
+          items = items.map(a => a === hub ? {...a,name:'Retro Arcade 經典街機',url:'games/retro-arcade/',icon:'games/retro-arcade/icon.svg',open:true,deleted:false} : isRetroArcade(a) ? {...a,deleted:true} : a);
+        } else {
+          const occupied = new Set(items.map(a => a.pos)); let pos=0; while(occupied.has(pos))pos++;
+          items=items.concat({id:'retro-arcade',name:'Retro Arcade 經典街機',url:'games/retro-arcade/',icon:'games/retro-arcade/icon.svg',open:true,pos});
         }
-        changed = true;
+        changed=true;
+      }
+      // Catch stale writes from old clients without reviving a deliberately deleted hub.
+      if (items.some(a => isArcadeLegacy(a) && !a.deleted)) {
+        items=items.map(a=>isArcadeLegacy(a)?{...a,deleted:true}:a);
+        changed=true;
       }
       return { items, seed: changed || !Array.isArray(d.seeded) || d.seeded.length !== seeded.size, seeded: Array.from(seeded) };
     }
@@ -1365,7 +1392,7 @@
     // DX publishes the common helper first; keep the original local behavior if unavailable.
     const onDesk = a => window.clcAppCabinet?.contains(apps,a.id) ?? apps.some(m => m.id === a.id);
     const locked = a => !isSuper() && !isOpen(a);
-    const newApps = () => role && myDesk ? globalApps.filter(a => !a.deleted && !mySeen.includes(a.id) && !onDesk(a) && !locked(a)) : [];
+    const newApps = () => role && myDesk ? globalApps.filter(a => !a.deleted && !isArcadeLegacy(a) && !mySeen.includes(a.id) && !onDesk(a) && !locked(a)) : [];
     async function addToDesk(a) {
       const base = withPos(); let pos = 0; while (base.some(m => m.pos === pos)) pos++;
       try { await persist(base.concat(Object.assign({}, a, { pos })), [a.id]); toast('已加到主畫面：' + a.name); }
@@ -1376,7 +1403,7 @@
       if (sup && curTab === 'all' && !cabUnlocked()) { tb.setTab('apps', true); if (curTab !== 'apps') onTab('apps'); return; } // 重新整理停在 Apps 也要密碼
       const q = curTab === 'all' ? tb.value() : '';
       const matches = a => window.clcAppCabinet?.matches(a,q) ?? (!q || [a.name,a.url].some(v=>String(v||'').toLowerCase().includes(q.toLowerCase())));
-      const list = role ? window.clcSlotGridNormalize(globalApps).filter(a => !a.deleted && (sup ? !isYaSr(a) : !onDesk(a) && isOpen(a)) && matches(a)).sort((a, b) => a.pos - b.pos) : [];
+      const list = role ? window.clcSlotGridNormalize(globalApps).filter(a => !a.deleted && !isArcadeLegacy(a) && (sup ? !isYaSr(a) : !onDesk(a) && isOpen(a)) && matches(a)).sort((a, b) => a.pos - b.pos) : [];
       $('lfAllNote').textContent = !role ? '登入後，還沒加到主畫面的 App 會列在這裡。' : sup ? 'App 櫃的全部 App。右邊開關＝是否開放給其他帳號；長按（電腦按右鍵）可從 App 櫃永久刪除。' : list.length ? '還沒加到主畫面的 App（從主畫面移除的也會回到這裡）。' : '全部 App 都在你的主畫面了。';
       if (role && q && !list.length) $('lfAllNote').textContent = '找不到符合的 App';
       window.clcAppCabinet?.closeMenu?.();

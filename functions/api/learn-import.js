@@ -30,8 +30,9 @@ export async function onRequestPost({request,env}){
 
     const raw=await request.text();if(raw.length>1800000)return json({ok:false,error:'too_large'},413);
     let p;try{p=JSON.parse(raw);}catch{return json({ok:false},400);}
-    if(!['math','chinese'].includes(p.subject)||!['a','b'].includes(p.term))return json({ok:false},400);
+    if(!['math','chinese','science','society'].includes(p.subject)||!['a','b'].includes(p.term))return json({ok:false},400);
     const catalog={"chinese":{"a":[["l01","第1課"],["l02","第2課"],["l03","第3課"],["l04","第4課"],["l05","第5課"],["l06","第6課"],["l07","第7課"],["l08","魔髮哥哥"],["l09","穿白袍的醫生伯伯"],["l10","第10課"],["l11","石虎的告白"],["l12","昆蟲的保命妙招"]],"b":[["b-l01","第1課 最美的模樣"],["b-l02","第2課 玩玩具"],["b-l03","第3課 愛玉的變身術"],["b-l04","第4課 楊修猜字"],["b-l05","第5課 唱反調"],["b-l06","第6課 一飛沖天"],["b-l07","第7課 井仔腳鹽田"],["b-l08","第8課 和魚一起游泳"],["b-l09","第9課 三峽老街樂藍染"],["b-l10","第10課 地球的眼淚"],["b-l11","第11課 枯木是大飯店"],["b-l12","第12課 騎樓"]]},"math":{"a":[["a-u1","第1單元"],["a-u2","第2單元"],["a-u3","第3單元"],["a-u4","第4單元"],["angle","五、角"],["area","六、面積"],["division","七、除法"],["capacity","八、公升和毫升"],["fraction","九、分數"]],"b":[["fraction-add","一、分數的加減"],["b-division","二、除法"],["b-pattern","三、尋找規律"],["b-weight","四、公斤和公克"],["b-decimal","五、小數"],["b-circle","六、圓"],["b-multiply-divide","七、乘法與除法"],["b-time","八、時間"],["b-statistics","九、統計表"]]}};
+    Object.assign(catalog,{"science":{"a":[["sci-a-u1","第1單元 植物大發現"],["sci-a-u2","第2單元 磁鐵好好玩"],["sci-a-u3","第3單元 風與空氣"],["sci-a-u4","第4單元 奇妙的溶解"]],"b":[["sci-b-u1","第1單元 快樂小農夫"],["sci-b-u2","第2單元 千變萬化的水"],["sci-b-u3","第3單元 天氣停看聽"],["sci-b-u4","第4單元 動物王國"]]},"society":{"a":[["soc-a-u1","第1單元 我的家庭"],["soc-a-u2","第2單元 學習與成長"],["soc-a-u3","第3單元 班級與我"],["soc-a-u4","第4單元 學校與我"],["soc-a-project","主題探究與實作"]],"b":[["soc-b-u1","第1單元 我們居住的地方"],["soc-b-u2","第2單元 居住地方的風貌"],["soc-b-u3","第3單元 消費與生活"],["soc-b-u4","第4單元 消費與選擇"],["soc-b-u5","第5單元 家鄉的地名"],["soc-b-u6","第6單元 家鄉的故事"],["soc-b-project","主題探究與實作"]]}});
     const allowed=catalog[p.subject][p.term];
     if(!allowed.some(x=>x[0]===p.lesson))return json({ok:false},400);
     const text=typeof p.text==='string'?p.text.slice(0,6000):'';
