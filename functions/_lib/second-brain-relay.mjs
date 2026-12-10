@@ -10,7 +10,7 @@ const tokenOK=t=>typeof t==='string'&&t.length<3800&&/^[A-Za-z0-9_-]+\.[A-Za-z0-
 function getCookie(r){return (r.headers.get('cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(cookie+'='))?.slice(cookie.length+1)||''}
 function rewrite(html){
  // Known internal page and API paths only, never external links or arbitrary destinations.
- return html.replace(/(["'])(\/(?:api\/(?:catalog|document|management|architecture\/status)|management|architecture)?)(?=["' ?])/g,(m,q,p)=>q+prefix+p);
+ return html.replace(/(["'])(\/(?:api\/(?:catalog|document|management|architecture\/status)|management|architecture)?)(?=["' ?])/g,(m,q,p)=>q+'.'+p);
 }
 export async function relay(req,f=fetch){
  const u=new URL(req.url);

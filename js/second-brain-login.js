@@ -1,7 +1,7 @@
 // Loaded only by the Second Brain launcher, uses the existing LF Firebase project.
 (function(){
  'use strict';
- const f=document.getElementById('f'),base='/api/second-brain',status=document.createElement('p');
+ const f=document.getElementById('f'),base=new URL('api/second-brain',location.href).pathname,status=document.createElement('p');
  status.setAttribute('role','status');status.style.cssText='margin:16px;font-size:15px;color:inherit';status.textContent='正在確認 LinFamily 登入…';f.before(status);
  let auth=null,generation=0,lastToken='',loaded=false,busy=false;
  function fail(text){loaded=false;lastToken='';f.src='about:blank';f.hidden=true;status.hidden=false;status.textContent=text}
@@ -16,6 +16,6 @@
    if(!loaded){loaded=true;status.hidden=true;f.hidden=false;f.src=base+(window.__secondBrainPath||'/')}
   }catch(_){if(g===generation)fail('Second Brain 尚無法取得授權。請確認新版 Worker 已部署、Access 已切換，以及 Google 帳號有權限；可返回首頁後重試。')}
  }
- async function start(){try{if(!window.firebase){await script('https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js');await script('https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js')}await script('js/firebase-config.js?v=1');if(!firebase.apps.length)firebase.initializeApp(lfFirebaseConfig);auth=firebase.auth();auth.onIdTokenChanged(sync);setInterval(()=>{if(!busy&&auth.currentUser){busy=true;sync(auth.currentUser).finally(()=>busy=false)}},300000)}catch(_){fail('無法取得 LinFamily Google 登入，請返回首頁。')}}
+ async function start(){try{if(!window.firebase){await script('https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js');await script('https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js')}await script('js/firebase-config.js?v=1');if(!firebase.apps.length)firebase.initializeApp(lfFirebaseConfig);auth=firebase.auth();await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);if(auth.authStateReady)await auth.authStateReady();auth.onIdTokenChanged(sync);setInterval(()=>{if(!busy&&auth.currentUser){busy=true;sync(auth.currentUser).finally(()=>busy=false)}},300000)}catch(_){fail('無法取得 LinFamily Google 登入，請返回首頁。')}}
  start();
 })();

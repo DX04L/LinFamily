@@ -1005,7 +1005,7 @@
       const url = safeUrl(app.url);
       if (!url) return { href:'#', newTab:false };
       // Second Brain uses LF Google sign-in via the fixed LF relay, including already-seeded records.
-      try { const sb=new URL(url,location.href); if(sb.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(sb.pathname)) return {href:'https://linfamily.pages.dev/open.html?'+new URLSearchParams({u:sb.href,n:app.name||'Second Brain',layout:'app'}),newTab:false}; } catch (_) {}
+      try { const sb=new URL(url,location.href); if(sb.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(sb.pathname)) return {href:new URL('open.html',location.href).href+'?'+new URLSearchParams({u:sb.href,n:app.name||'Second Brain',layout:'app'}),newTab:false}; } catch (_) {}
       const fallback = { href:tileHref(app), newTab:false };
       const shared = window.clcAppEntries;
       let destinationUrl = url;
