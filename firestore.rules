@@ -44,7 +44,7 @@ service cloud.firestore {
       allow create: if signedIn() && myEmail() == email && canStudy()
         && request.resource.data.keys().hasOnly(['id','subject','mode','startedAt','finishedAt','deadline','elapsedSeconds','score','correct','total','questions'])
         && request.resource.data.id == id
-        && request.resource.data.subject in ['chinese','math']
+        && request.resource.data.subject in ['chinese','math','science','society']
         && request.resource.data.mode in ['mixed','predict','weak','coverage']
         && request.resource.data.total is int && request.resource.data.total > 0 && request.resource.data.total <= 500
         && request.resource.data.questions is list && request.resource.data.questions.size() == request.resource.data.total
@@ -64,7 +64,7 @@ service cloud.firestore {
       allow create, update: if signedIn() && myEmail() == email && canStudy()
         && request.resource.data.keys().hasOnly(['subject','term','lesson','q','opts','a','ex','skill','level','reportedWrong','sourceDate','source','id','createdAt','sourceBatch','sourceFingerprint','sourceKind','sourceLabel'])
         && request.resource.data.id == id
-        && request.resource.data.subject in ['chinese','math']
+        && request.resource.data.subject in ['chinese','math','science','society']
         && request.resource.data.term in ['a','b']
         && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 50
         && request.resource.data.q is string && request.resource.data.q.size() > 0 && request.resource.data.q.size() <= 1500

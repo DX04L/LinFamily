@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{const b=await chromium.launch({headless:true});try{
- for(const subject of ['math','chinese']){
+ for(const subject of ['math','chinese','science','society']){
  const c=await b.newContext({viewport:{width:390,height:844}});
  await c.addInitScript(()=>{const user={email:'darren710404@gmail.com',emailVerified:true,getIdToken:async()=>'test-only'};const auth=()=>({currentUser:user,setPersistence:async()=>{},onAuthStateChanged:f=>queueMicrotask(()=>f(user))});auth.Auth={Persistence:{LOCAL:'local'}};const data=new Map();const doc=path=>({path,id:path.split('/').pop(),collection:n=>col(path+'/'+n),get:async()=>({exists:data.has(path),data:()=>data.get(path)}),set:async(v)=>data.set(path,v)});const col=path=>{const q={doc:id=>doc(path+'/'+id),orderBy:()=>q,limit:()=>q,startAfter:()=>q,where:()=>q,get:async()=>{const docs=[...data].filter(([k])=>k.startsWith(path+'/')&&k.split('/').length===path.split('/').length+1).map(([k,v])=>({id:k.split('/').pop(),data:()=>v,exists:true}));return {docs,size:docs.length,forEach:f=>docs.forEach(f)};}};return q;};const db={collection:col,enablePersistence:async()=>{},runTransaction:async f=>f({get:d=>d.get(),set:(d,v)=>data.set(d.path,v)})};const fs=()=>db;fs.FieldValue={serverTimestamp:()=>0,increment:n=>n};window.firebase={apps:[{}],auth,firestore:fs};});
  await c.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
