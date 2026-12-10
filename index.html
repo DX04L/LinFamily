@@ -735,7 +735,7 @@
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
-    const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
+    const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'inside', embeddable: true };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
     let apps = [HANNAH, Object.assign({}, DX04, { pos: 1 }), { ...HANNAH_BANK, pos: 2 }], needsSeed = false, seeding = false, seededList = ['hannah', 'dx04', 'hannah-bank'];
@@ -1004,6 +1004,8 @@
     function lfLink(app) {
       const url = safeUrl(app.url);
       if (!url) return { href:'#', newTab:false };
+      // Second Brain uses LF Google sign-in via the fixed LF relay, including already-seeded records.
+      try { const sb=new URL(url,location.href); if(sb.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(sb.pathname)) return {href:'https://linfamily.pages.dev/open.html?'+new URLSearchParams({u:sb.href,n:app.name||'Second Brain',layout:'app'}),newTab:false}; } catch (_) {}
       const fallback = { href:tileHref(app), newTab:false };
       const shared = window.clcAppEntries;
       let destinationUrl = url;

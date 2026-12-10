@@ -47,7 +47,12 @@
     }
     document.getElementById('t').textContent = document.title = (p.get('n') || new URL(u).hostname).slice(0, 30);
     document.body.dataset.lfShareUrl = u;
-    document.getElementById('f').src = load;
+    if (target.origin === 'https://second-brain-portal.darren710404.workers.dev' && ['/', '/management', '/architecture'].includes(target.pathname) && location.origin === 'https://linfamily.pages.dev') {
+      document.querySelector('header').dataset.off = '1';
+      document.querySelector('header').hidden = true;
+      window.__secondBrainPath = target.pathname;
+      const s = document.createElement('script'); s.src = 'js/second-brain-login.js?v=1'; document.body.append(s);
+    } else document.getElementById('f').src = load;
     document.getElementById('ext').href = load; // 框內打不開時，按 ↗ 直接開啟
   }
 </script>
