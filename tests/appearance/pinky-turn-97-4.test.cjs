@@ -1,5 +1,5 @@
 const test=require('node:test'), a=require('node:assert/strict');
-const {ease,pose,direction,limbRotation,smallMenuShift,pawPerspective,pickPart}=require('../../js/pinky-appearance.v36.js');
+const {ease,pose,direction,limbRotation,smallMenuShift,pawPerspective,pickPart,interactionMotion,coordinatedAngle}=require('../../js/pinky-appearance.v36.js');
 test('approved D curve has no center dwell and collects 97 ordered poses',()=>{
  const seen=[];
  for(let i=0;i<=20000;i++){
@@ -57,7 +57,23 @@ test('scoped visible part picking selects each paw and rejects hidden tail or tr
 });
 test('perspective makes near paw larger, far paw smaller, with paired rightward offsets',()=>{
  a.ok(pawPerspective.pawL.scale>1.08 && pawPerspective.pawL.scale<=1.15);
- a.ok(pawPerspective.pawR.scale>=.86 && pawPerspective.pawR.scale<.95);
+ a.ok(pawPerspective.pawR.scale>=.86 && pawPerspective.pawR.scale<1);
  a.equal(pawPerspective.pawL.shift,pawPerspective.pawR.shift);
  a.ok(pawPerspective.pawL.shift>0 && pawPerspective.pawL.shift<18);
+});
+
+test('accepted paw hover emphasizes only that rooted paw while holding torso calmer',()=>{
+ const left=interactionMotion('pawL',.15),right=interactionMotion('pawR',.15);
+ a.ok(left.accent<-13&&right.accent>13&&left.body<=.14&&right.body<=.14);
+ a.equal(coordinatedAngle('pawL',4,5,'pawL',left.accent),left.accent);
+ a.ok(Math.abs(coordinatedAngle('pawR',4,5,'pawL',left.accent))<2);
+ a.equal(interactionMotion('pawL',1).accent,0);
+ a.equal(interactionMotion('pawL',1).body,interactionMotion('body',0).body);
+});
+test('a body-wide beat coordinates both paws subtly without changing tail or paw anatomical pivots',()=>{
+ const l=coordinatedAngle('pawL',0,5,'',0),r=coordinatedAngle('pawR',0,5,'',0);
+ a.ok(l>0&&l<2&&r<0&&r>-2);
+ a.ok(coordinatedAngle('pawL',14,8,'',0)<=14);
+ a.deepEqual(Array.from(limbRotation('tail',1,0)),[0,162,572]);
+ a.ok(pawPerspective.pawR.scale>.91&&pawPerspective.pawR.scale<1&&pawPerspective.pawL.scale>1);
 });
