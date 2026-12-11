@@ -30,6 +30,12 @@ const server=http.createServer(async(req,res)=>{
   const url=origin+base+'offline/';
   await page.goto(url);await page.getByRole('button',{name:'儲存／更新此頁'}).click();
   await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('已儲存副本'));
+  // Reproduce the user's already-active worker with a current document that reports no controller.
+  // The one-document override models a bypassed/uncontrolled navigation; real navigation removes it.
+  await page.evaluate(()=>{Object.defineProperty(navigator.serviceWorker,'controller',{configurable:true,get:()=>null});});
+  await page.getByRole('button',{name:'儲存／更新此頁'}).click();
+  await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/sw.js')&&document.getElementById('status')?.textContent.includes('已儲存副本'));
+  assert.equal(page.url(),url);console.log('PASS previously active worker, uncontrolled document recovery '+base);
   const reader=origin+base+'family/temp/';
   await page.goto(reader,{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
   cut=true;await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
