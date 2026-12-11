@@ -33,9 +33,14 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
   }
   async function save(base){
     const url=base+'offline/';
-    const response=await page.goto(url,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,url);
+    // The link as opened from ChatGPT contains a known tracking parameter.
+    // Click once, verify canonical URL, exact worker and actual saved bytes without relying on reload.
+    const tracking=alias==='integration-offline-release'&&base===origin;
+    const response=await page.goto(url+(tracking?'?utm_source=chatgpt.com':''),{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,url);
     await page.getByRole('button',{name:'儲存／更新此頁'}).click();
     await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('已儲存副本'));
+    assert.equal(page.url(),url);
+    const saved=await page.evaluate(async()=>{const u=new URL(location.href),scope=new URL('../',u),key='clc-offline-'+scope.pathname+'-5-integration';const r=await(await caches.open(key)).match(u.href);return !!r&&r.headers.get('x-clc-offline-public')==='1'&&Number(r.headers.get('x-clc-cached-at'))>0});assert(saved,'explicit save must persist exact public response');
     const details=await page.evaluate(async()=>({scope:(await navigator.serviceWorker.getRegistration(location.href))?.scope,controller:navigator.serviceWorker.controller?.scriptURL}));
     assert.equal(details.scope,base);assert.equal(details.controller,base+'sw.js');
     console.log('PASS actual scope '+base);
