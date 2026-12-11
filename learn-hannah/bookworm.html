@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="application-name" content="Book Worm"><!-- LF 新增 App 時自動帶入的名稱 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./bookworm-icons/apple-touch-icon.png?v=1" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./bookworm-icons/favicon.png?v=1" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./bookworm-icons/favicon.svg?v=1" />
   <title>小書蟲的童話城堡 | Little Bookworm's Fairytale Castle</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -599,14 +600,17 @@
               <linearGradient id={artId+'t'} x1="0" y1="0" x2="1" y2="1"><stop stopColor={palette.spineLight}/><stop offset="1" stopColor={palette.coverTop}/></linearGradient>
               <linearGradient id={artId+'p'} x1="0" y1="0" x2="1" y2=".7"><stop stopColor="#D9BDA9"/><stop offset=".3" stopColor="#FFF4DF"/><stop offset=".8" stopColor="#F7E5D7"/><stop offset="1" stopColor="#D8BCA9"/></linearGradient>
               <linearGradient id={artId+'g'}><stop stopColor="#D1A75F"/><stop offset=".5" stopColor="#FFF0BB"/><stop offset="1" stopColor="#D9B275"/></linearGradient>
+              <clipPath id={artId+'pagesClip'}><path d="M306 30 L376 10 C365 21 365 38 376 49 L315 80 L305 78 Z"/></clipPath>
               <pattern id={artId+'cloth'} width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4M0 2h4" stroke="white" opacity=".12" strokeWidth=".6"/><path d="M1 0v4M3 0v4" stroke={palette.spineDark} opacity=".09" strokeWidth=".6"/></pattern>
             </defs>
             <g transform={isLeft ? undefined : 'translate(400 0) scale(-1 1)'}>
               <path d="M18 36 Q13 29 29 25 L80 6 Q86 4 95 4 L374 4 Q389 5 383 13 L325 36Z" fill={url('t')}/>
               <path d="M24 32L83 10Q88 8 96 8H372" fill="none" stroke={palette.spineLight} strokeWidth="1.8"/>
-              <path d="M316 30L376 10Q372 37 376 49L320 77Z" fill={url('p')}/>
-              <g stroke="#AD8E80" opacity=".23" fill="none" strokeWidth=".7">{Array.from({length:9},(_,k)=><path key={k} d={`M318 ${31+k*3.9} Q342 ${33+k*3.9} 372 ${12+k*3.9}`}/>)}</g>
-              <path d="M316 75Q343 66 379 48L385 51Q387 55 381 58L323 88Z" fill={palette.spineDark}/>
+              {/* Recessed fore-edge; both mirrored stacks share the same geometry. */}
+              <path d="M306 30 L376 10 C365 21 365 38 376 49 L315 80 L305 78 Z" fill={url('p')}/>
+              <g clipPath={url('pagesClip')} stroke="#AD8E80" opacity=".23" fill="none" strokeWidth=".7">{Array.from({length:9},(_,k)=>{const t=(k+1)/10;const x=376-33*t*(1-t);return <path key={k} d={`M310 ${30+t*49} Q340 ${24+t*44} ${x} ${10+t*39}`}/>;})}</g>
+              {/* Bottom board overlaps the spine behind its rounded end, closing the seam. */}
+              <path d="M299 73 Q339 66 379 48 L385 51 Q387 55 381 58 L324 88 Q316 91 306 88 L299 85 Z" fill={palette.spineDark}/>
               <path d="M26 27Q8 31 9 55Q8 83 27 87L312 87Q329 85 328 61Q330 39 313 30Z" fill={url('s')}/>
               <path d="M26 27Q8 31 9 55Q8 83 27 87L312 87Q329 85 328 61Q330 39 313 30Z" fill={url('cloth')}/>
               <path d="M29 31Q16 37 17 57Q17 77 29 82M307 33Q320 39 319 59Q320 76 309 83" stroke={palette.spineLight} opacity=".65" strokeWidth="2" fill="none"/>
