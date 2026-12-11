@@ -166,15 +166,29 @@ service cloud.firestore {
     match /lf_chat_messages/{id} {
       allow read: if chatMember();
       allow create: if chatMember() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'ts', 'text', 'img', 'stk', 'replyTo', 'mentions', 'bot', 'itemId'])
+        && request.resource.data.keys().hasOnly(['uid', 'ts', 'text', 'img', 'stk', 'replyTo', 'mentions', 'bot', 'itemId', 'attachment'])
         && (!('itemId' in request.resource.data) || (request.resource.data.itemId is string && request.resource.data.itemId.matches('^[A-Za-z0-9]{20}$') && exists(/databases/$(database)/documents/lf_family_items/$(request.resource.data.itemId))))
+        && (!('attachment' in request.resource.data) || (request.resource.data.attachment is map && request.resource.data.attachment.keys().hasOnly(['id','name','mime','size']) && request.resource.data.attachment.id == id && id.matches('^[A-Za-z0-9]{20}$') && request.resource.data.attachment.name is string && request.resource.data.attachment.name.size() > 0 && request.resource.data.attachment.name.size() <= 120 && request.resource.data.attachment.mime is string && request.resource.data.attachment.mime.size() <= 100 && request.resource.data.attachment.size is int && request.resource.data.attachment.size > 0 && request.resource.data.attachment.size <= 20971520 && !existsAfter(/databases/$(database)/documents/lf_attachment_abandoned/$(request.auth.uid)/items/$(id))))
         && (!('bot' in request.resource.data) || request.resource.data.bot == 'pinky')
         && request.resource.data.ts == request.time;
       // 本人可收回；其他人只能改自己的表情回應
       allow update: if chatMember() && (
-        (resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.ts == resource.data.ts)
+        (resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.ts == resource.data.ts
+          && (!resource.data.get('unsent',false) || request.resource.data.get('unsent',false) == true)
+          && (request.resource.data.get('attachment',null) == resource.data.get('attachment',null) || (request.resource.data.get('unsent',false) == true && !('attachment' in request.resource.data))))
         || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reacts']));
       allow delete: if isSuper();
+    }
+    // Explicit abandoned attachment IDs cannot later become messages.
+    match /lf_attachment_abandoned/{uid}/items/{id} {
+      allow read: if chatMember() && request.auth.uid == uid;
+      allow create: if chatMember() && request.auth.uid == uid
+        && id.matches('^[A-Za-z0-9]{20}$')
+        && request.resource.data.keys().hasOnly(['owner','createdAt'])
+        && request.resource.data.owner == uid
+        && request.resource.data.createdAt == request.time
+        && !existsAfter(/databases/$(database)/documents/lf_chat_messages/$(id));
+      allow update, delete: if false;
     }
     match /lf_chat_profiles/{uid} {
       allow read: if chatMember();

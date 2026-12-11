@@ -390,3 +390,8 @@ html.dark .lfc-top { background:rgba(0,0,0,.22); border-bottom-color:rgba(255,25
 .lf-preview-panel [data-result] { display:grid;gap:6px; }
 .lf-preview-panel [data-result] img { width:100%;max-height:240px;object-fit:contain;border-radius:10px; }
 .lf-preview-panel p { margin:0;overflow-wrap:anywhere; }
+
+.lfc-att-media { display:grid; gap:6px; margin-top:8px; min-width:0; }
+.lfc-att-media audio,.lfc-att-media video { max-width:100%; width:100%; }
+.lfc-att-media p { font-size:12px; margin:0; }
+.lf-family-feature [data-progress] { width:100%; accent-color:var(--pine); }

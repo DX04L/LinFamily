@@ -135,7 +135,7 @@
         <div class="lfc-bulkbar" id="lfcBulkBar" hidden><button type="button" id="lfcBulkCancel">取消</button><span id="lfcBulkCount" aria-live="polite"></span><button type="button" id="lfcBulkApply"></button></div>
         <div class="lfc-bar">
           <button class="lfc-ibtn" id="lfcMore" title="更多">${IC.more}</button>
-          <span class="lfc-tools" id="lfcTools" hidden><button class="lfc-ibtn" id="lfcCam" title="拍照">${IC.cam}</button><button class="lfc-ibtn" id="lfcPic" title="傳照片">${IC.pic}</button></span>
+          <span class="lfc-tools" id="lfcTools" hidden><button class="lfc-ibtn" id="lfcCam" title="拍照">${IC.cam}</button><button class="lfc-ibtn" id="lfcPic" title="傳照片">${IC.pic}</button><button class="lfc-ibtn" id="lfcAttach" title="檔案／影片">＋</button></span>
           <div class="lfc-inwrap"><textarea class="lfc-in" id="lfcIn" rows="1" enterkeyhint="send" aria-label="輸入訊息"></textarea><button class="lfc-ibtn lfc-smile" id="lfcStk" title="貼圖">${IC.smile}</button></div>
           <button class="lfc-ibtn" id="lfcSend" title="語音訊息">${IC.mic}</button>
         </div>
@@ -396,6 +396,7 @@
     root.after(feature);
     const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,getSession:()=>chatSession,getVisible:()=>visible,reminderToast:opt.toast,profile:prof,send,toast});
     const messengerPreview = window.LFMessengerPreview?.create({getUser:()=>me,getSession:()=>chatSession,feature});
+    const attachmentPilot = window.LFMessengerAttachments?.create({db,feature,getUser:()=>me,getSession:()=>chatSession,send,toast});
     const familyAlbum = window.LFFamilyAlbum?.create({db,feature,h,getUser:()=>me,getSession:()=>chatSession,getPhotos:()=>chatPhotos(),isHidden:id=>hidden.has(id),loadOlder,historyEnd:()=>noMore,viewer,now:()=>FV.serverTimestamp()});
     let startedOutsideAlbum = false;
     function outsideAlbum(e) {
@@ -733,7 +734,7 @@
         let body;
         if (m.img) body = `<div class="lfc-bub lfc-media"><img class="lfc-photo" src="${m.img}" alt="照片"></div>`;
         else if (m.stk) { body = `<div class="lfc-bub lfc-media lfc-stkbub"><div class="lfc-stk">${sticker(m.stk)}</div></div>`; }
-        else body = `<div class="lfc-bub">${m.replyTo ? `<div class="lfc-quote" data-go="${esc(m.replyTo.id)}">${esc(m.replyTo.name)}：${esc(m.replyTo.text)}</div>` : ''}${textHtml(m)}${typeof m.itemId === 'string' && /^[A-Za-z0-9]{20}$/.test(m.itemId) ? `<button type="button" class="lfc-item-link" data-family-item="${esc(m.itemId)}">查看投票／活動</button>` : ''}</div>`;
+        else body = `<div class="lfc-bub">${m.replyTo ? `<div class="lfc-quote" data-go="${esc(m.replyTo.id)}">${esc(m.replyTo.name)}：${esc(m.replyTo.text)}</div>` : ''}${textHtml(m)}${m.attachment?.id===m.id ? `<button type="button" class="lfc-item-link" data-attachment="${esc(m.id)}">下載附件</button>${/^(audio|video)\//.test(m.attachment.mime||'') ? `<button type="button" class="lfc-item-link" data-play-attachment="${esc(m.id)}" data-mime="${esc(m.attachment.mime)}">播放${m.attachment.mime.startsWith('audio/')?'語音':'影片'}</button>` : ''}` : ''}${typeof m.itemId === 'string' && /^[A-Za-z0-9]{20}$/.test(m.itemId) ? `<button type="button" class="lfc-item-link" data-family-item="${esc(m.itemId)}">查看投票／活動</button>` : ''}</div>`;
         const rc = {}; Object.values(m.reacts || {}).forEach(e => rc[e] = (rc[e] || 0) + 1);
         const myE = (m.reacts || {})[me.uid];
         const reacts = Object.keys(rc).length ? `<div class="lfc-reacts">${Object.keys(rc).map(e => `<span data-emo="${e}" class="${e === myE ? 'mine' : ''}">${e}${rc[e] > 1 ? ' ' + rc[e] : ''}</span>`).join('')}</div>` : '';
@@ -744,7 +745,7 @@
           ${mine ? '' : bot ? `<span class="lfc-av lfc-bot" data-at="PINKY-L" aria-label="PINKY-L">${face(p.av)}</span>` : `<button class="lfc-av" data-uid="${esc(m.uid)}" aria-label="${esc(p.name)}">${face(p.av)}</button>`}
           <div class="lfc-col">${mine ? '' : `<button class="lfc-name" data-at="${esc(p.name)}" title="@${esc(p.name)}">${esc(p.name)}</button>`}<div class="lfc-line">${body}${meta}</div>${reacts}</div></div>`));
       });
-      list.replaceChildren(frag); if (findQ) findMark();
+      list.replaceChildren(frag); attachmentPilot?.reconcileMedia(list); if (findQ) findMark();
       if (bulkMode) paintBulk();
       if (firstOpen && visible) {
         const mk = list.querySelector('#lfcUnreadMark');
@@ -796,7 +797,7 @@
     }
 
     // ---------- 傳送 ----------
-    async function send(data) {
+    async function send(data, targetId) {
       if (!me) return false;
       const session = chatSession, uid = me.uid, senderName = prof(uid).name;
       const current = () => chatSession === session && me?.uid === uid;
@@ -804,7 +805,10 @@
       const attached = reply && !replyInFlight.has(reply) ? reply : null;
       if (attached) { d.replyTo = attached; replyInFlight.add(attached); }
       try {
-        await db.collection('lf_chat_messages').add(d);
+        if(targetId){
+          const ref=db.collection('lf_chat_messages').doc(targetId);
+          await db.runTransaction(async tx=>{const prev=await tx.get(ref);if(prev.exists){const p=prev.data();if(p.uid!==uid||p.unsent||p.attachment?.id!==targetId)throw Error('attachment conflict');return;}tx.set(ref,d);});
+        }else await db.collection('lf_chat_messages').add(d);
       } catch (e) {
         if (current()) toast('傳送失敗：' + ((e && e.code) || e));
         console.warn(e);
@@ -1362,10 +1366,11 @@
     input.addEventListener('input', () => { grow(); suggest(); sendIcon(); });
     input.addEventListener('focus', () => { $('lfcTools').hidden = true; $('lfcMore').hidden = false; });
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); sendText(); sendIcon(); } });
-    $('lfcSend').onclick = () => { if (!input.value.trim()) return toast('語音訊息之後開放'); sendText(); sendIcon(); input.focus(); };
+    $('lfcSend').onclick = () => { if (!input.value.trim()) return attachmentPilot ? attachmentPilot.open(true) : toast('語音訊息之後開放'); sendText(); sendIcon(); input.focus(); };
     $('lfcMore').onclick = () => { $('lfcTools').hidden = false; $('lfcMore').hidden = true; };
     $('lfcCam').onclick = () => (navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? camera() : $('lfcFileCam').click());
     $('lfcPic').onclick = () => $('lfcFilePic').click();
+    $('lfcAttach').onclick = () => attachmentPilot?.open(false);
     ['lfcFileCam', 'lfcFilePic'].forEach(id => $(id).onchange = e => { // 單張照片先進編輯畫面；多張直接傳
       const fs = Array.from(e.target.files || []); e.target.value = '';
       if (fs.length === 1 && /^image\/(jpeg|png|webp|gif|heic|heif)?/.test(fs[0].type) && !/gif/.test(fs[0].type)) photoEditor(fs[0]); else sendFiles(fs);
@@ -1473,6 +1478,8 @@
       if (bulkMode) { const row = e.target.closest('.lfc-row'); if (row) { e.preventDefault(); e.stopPropagation(); if (!bulkBusy && bulkEligible(msgs.find(m => m.id === row.dataset.id))) { const id = row.dataset.id; bulkIds.has(id) ? bulkIds.delete(id) : bulkIds.add(id); paintBulk(); } } return; }
       const nm = e.target.closest('.lfc-name[data-at]'); if (nm) return insertAt(nm.dataset.at); // 點名字直接 @
       const av = e.target.closest('.lfc-av'); if (av) return av.dataset.uid ? profile(av.dataset.uid) : av.dataset.at ? insertAt(av.dataset.at) : undefined;
+      const playAtt = e.target.closest('[data-play-attachment]'); if(playAtt)return attachmentPilot?.play(playAtt.dataset.playAttachment,playAtt.dataset.mime,playAtt);
+      const att = e.target.closest('[data-attachment]'); if(att)return attachmentPilot?.download(att.dataset.attachment);
       const preview = e.target.closest('[data-preview-video]'); if(preview)return messengerPreview?.open(preview.dataset.previewVideo);
       const item = e.target.closest('[data-family-item]'); if (item) return familyCollab ? familyCollab.open(null,item.dataset.familyItem) : toast('家庭協作模組未載入');
       const q = e.target.closest('[data-go]'); if (q) return go(q.dataset.go);
@@ -1648,7 +1655,7 @@
           for (let i = 0; i < ids.length; i += 400) {
             if (!me || me.uid !== uid || (mode === 'silent' && !isSuper())) break;
             const chunk = ids.slice(i, i + 400), batch = db.batch();
-            chunk.forEach(id => mode === 'silent' ? batch.delete(db.collection('lf_chat_messages').doc(id)) : batch.update(db.collection('lf_chat_messages').doc(id), { unsent: true, text: FV.delete(), img: FV.delete(), stk: FV.delete(), replyTo: FV.delete(), mentions: FV.delete(), reacts: FV.delete() }));
+            chunk.forEach(id => mode === 'silent' ? batch.delete(db.collection('lf_chat_messages').doc(id)) : batch.update(db.collection('lf_chat_messages').doc(id), { unsent: true, attachment: FV.delete(), text: FV.delete(), img: FV.delete(), stk: FV.delete(), replyTo: FV.delete(), mentions: FV.delete(), reacts: FV.delete() }));
             await batch.commit(); done += chunk.length;
             if (!me || me.uid !== uid) return;
             if (mode === 'silent') { const gone = new Set(chunk); older = older.filter(m => !gone.has(m.id)); msgs = msgs.filter(m => !gone.has(m.id)); watchOlder(); render(); }
@@ -1782,6 +1789,7 @@
         $('lfcClearAll').hidden = !isSuper();
         if (was !== (me && me.uid)) {
           // Never let a pending write or draft affect another signed-in session.
+          attachmentPilot?.stopMedia();
           familyCollab?.stopReminder();
           ++chatSession; sendingText = null; replyInFlight.clear(); input.value = ''; setReply(null); grow(); sendIcon();
           exitBulk();
@@ -1816,6 +1824,7 @@
       show(on) {
         visible = on; familyCollab?.syncReminder(); dot(); document.body.classList.toggle('lf-tab-family', on);
         if (!on) {
+          attachmentPilot?.stopMedia();
           if (!bulkBusy) exitBulk();
           if (feature.open) feature.close();
           window.CLCQuickDrop?.close();

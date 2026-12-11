@@ -41,7 +41,7 @@ function composerFixture() {
     window:{CLCPush:{notify:(_event,data)=>{notifications.push(data);return Promise.resolve({ok:true});}}},
     askPinky:t=>pinky.push(t)
   });
-  const a=js.indexOf('    async function send(data) {'), b=js.indexOf('    // ---------- @PINKY-L',a);
+  const a=js.indexOf('    async function send(data, targetId) {'), b=js.indexOf('    // ---------- @PINKY-L',a);
   assert.ok(a>=0&&b>a);
   vm.runInContext(js.slice(a,b),ctx);
   return {ctx,writes,pending,notifications,alerts,pinky};
