@@ -28,7 +28,7 @@
   const limbPivots = { pawL: [290,577], pawR: [385,575], tail: [162,572] };
   function limbRotation(name, a, b) {
     let degrees = Math.atan2(b,a)*180/Math.PI;
-    if (name !== 'tail') degrees = Math.max(-9,Math.min(9,degrees*.34));
+    if (name !== 'tail') degrees = Math.max(-14,Math.min(14,degrees*.50));
     return [degrees,...limbPivots[name]];
   }
   function smallMenuShift(anchor, centres, lo, hi) {
@@ -95,7 +95,7 @@
     const tag = 'p36-' + (++seq);
     const visible = Array.from(svg.children).filter(n => n.tagName.toLowerCase() !== 'defs');
     const layer = element('g', {'data-pinky36-art':'', 'pointer-events':'none', 'aria-hidden':'true'}, svg);
-    const m = folded ? new DOMMatrix([.224,0,0,.224,-4.4,4]) : new DOMMatrix([1.8,0,0,1.8,23,7]);
+    const m = folded ? new DOMMatrix([.242,0,0,.242,-9.575,-4.4]) : new DOMMatrix([1.8,0,0,1.8,23,7]);
     const mapped = element('g', {transform:m.toString()}, layer);
     const defs = element('defs', {}, mapped);
     const scan = element('pattern', {id:tag+'scan', width:5, height:6, patternUnits:'userSpaceOnUse'}, defs);
