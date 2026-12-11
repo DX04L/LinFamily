@@ -940,7 +940,7 @@
         const firstParty = u.origin === location.origin || /(?:^|\.)linfamily\.pages\.dev$/i.test(u.hostname) || u.hostname === 'clc-dx04.pages.dev';
         if (!firstParty || !/^https?:$/.test(u.protocol) || !/^\/(?:lf\/)?learn-hannah\/bookworm(?:\.html)?\/?$/i.test(u.pathname)) return '';
         u.pathname = u.pathname.replace(/bookworm(?:\.html)?\/?$/i, 'bookworm-icons/apple-touch-icon.png');
-        u.search = '?v=1'; u.hash = '';
+        u.search = '?v=2'; u.hash = '';
         return u.href;
       } catch (_) { return ''; }
     }
