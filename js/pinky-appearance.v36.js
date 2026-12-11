@@ -68,7 +68,7 @@
   const motion = direction();
   const visuals = new WeakMap();
   let seq = 0, headReady = false, bodyReady = false, headLoading = false, bodyLoading = false, frameId = 0, main = null, aim = 0;
-  let mainObserver, safeProbe;
+  let mainObserver, safeProbe, shortArc;
   function element(name, attrs, parent) {
     const n = document.createElementNS(ns, name);
     for (const [a, v] of Object.entries(attrs || {})) n.setAttribute(a, v);
@@ -239,11 +239,29 @@
       return cat;
     };
   }
+  function placeShortArc({items, dy, centre}) {
+    for (const item of items) {
+      if (!item.isConnected) continue;
+      const offset='0px '+dy+'px';
+      if (item.style.translate !== offset) item.style.translate=offset;
+      const x=item.style.transformOrigin.split(' ')[0];
+      const top=parseFloat(item.style.top);
+      // CSS translate would otherwise carry the old transform pivot along with the item.
+      // Keep the native horizontal pivot and the visual rail's vertical centre on enter/exit.
+      if (x.endsWith('px') && Number.isFinite(top)) {
+        const origin=x+' '+Math.round((centre-top-dy)*10)/10+'px';
+        if (item.style.transformOrigin !== origin) item.style.transformOrigin=origin;
+      }
+    }
+  }
   function centerExistingMenu(rect) {
     // DX already centers a three/four-slot arc and clamps it at the edges.
     // A short menu fills the top of that virtual arc; translate just those dots.
     // Native top positions, handlers, hit targets, item ordering and animation stay in DX.
-    if (main.getAttribute('aria-expanded') !== 'true') return false;
+    if (main.getAttribute('aria-expanded') !== 'true') {
+      if (shortArc) { placeShortArc(shortArc); shortArc=null; }
+      return false;
+    }
     const items=Array.from(document.querySelectorAll('button.cab-item.cab-in'));
     if (!items.length || items.length>2) return true;
     if (!safeProbe) {
@@ -253,11 +271,10 @@
       document.body.appendChild(safeProbe);
     }
     const centres=items.map(item => parseFloat(item.style.top)+22);
-    const dy=smallMenuShift(rect.top + rect.height/2,centres,36,root.innerHeight-52-(safeProbe.offsetHeight||0));
-    for (const item of items) {
-      const offset='0px '+Math.round(dy*10)/10+'px';
-      if (item.style.translate !== offset) item.style.translate=offset;
-    }
+    if (!centres.every(Number.isFinite)) return true;
+    const dy=Math.round(smallMenuShift(rect.top + rect.height/2,centres,36,root.innerHeight-52-(safeProbe.offsetHeight||0))*10)/10;
+    shortArc={items,dy,centre:(Math.min(...centres)+Math.max(...centres))/2+dy};
+    placeShortArc(shortArc);
     return true;
   }
   function tick(now) {
