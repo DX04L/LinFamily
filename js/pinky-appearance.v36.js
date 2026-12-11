@@ -26,6 +26,15 @@
   }
   // Keep cat reactions driven by the stock engine; retain only endpoint rotations.
   const limbPivots = { pawL: [290,577], pawR: [385,575], tail: [162,572] };
+  const pawPerspective = { pawL: { scale:1.12, shift:12 }, pawR: { scale:.91, shift:12 } };
+  const stockTargets = {
+    head:[490,455], earL:[182,160], earR:[836,160],
+    pawL:[318,930], pawR:[662,930], body:[480,1040], tail:[920,700]
+  };
+  function pickPart(matches, tailAlpha) {
+    const layers=['head','earL','earR','pawL','pawR','body','tail'];
+    return layers.find(k => (k!=='tail' || tailAlpha>.35) && matches(k));
+  }
   function limbRotation(name, a, b) {
     let degrees = Math.atan2(b,a)*180/Math.PI;
     if (name !== 'tail') degrees = Math.max(-14,Math.min(14,degrees*.50));
@@ -51,7 +60,7 @@
       return value;
     };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift }; return; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift, pawPerspective, pickPart }; return; }
   const script = document.currentScript;
   if (!script || root.__lfPinky36Installed) return;
   root.__lfPinky36Installed = true;
@@ -103,17 +112,32 @@
     element('rect',{width:5,height:1.1,fill:'#fff0fa'},scan);
     const glow = element('filter',{id:tag+'glow',x:'-60%',y:'-70%',width:'220%',height:'240%'},defs);
     element('feGaussianBlur',{stdDeviation:5},glow);
-    const groups = {}; const textures = [];
+    const groups = {}; const textures = [], hitShapes = {};
     function group(id, p) { const g = element('g', {}, p);groups[id] = g;return g; }
     function part(id, p) { return group(id + 'Motion', group(id,p)); }
+    function paw(id, parent) {
+      const p=group(id+'Perspective',group(id,parent));
+      return group(id+'Motion',p);
+    }
+    function hitShape(id, d, parent, transform) {
+      if (folded) return;
+      const n=element('path', {d, fill:'transparent', 'pointer-events':'none', 'data-pinky36-hit':id}, parent);
+      if (transform) n.setAttribute('transform',transform);
+      hitShapes[id]=n;
+    }
     const orientation = group('orientation', mapped);
     const rig = group('rigMotion', orientation);
     if (!folded) {
       const body = group('bodyMotion',rig);
-      raster(part('tail',body),'tail.webp',19,391,161.365,197);
-      textures.push(texture(group('torso',body),'body',147,455,281,187));
-      raster(part('pawL',body),'paw-left.webp',253,559,78,72);
-      textures.push(texture(part('pawR',body),'paw',350,558,73,72));
+      const tail=part('tail',body), torso=group('torso',body), near=paw('pawL',body), far=paw('pawR',body);
+      raster(tail,'tail.webp',19,391,161.365,197);
+      hitShape('tail','M180 580 C118 573 99 540 92 489 C87 459 65 447 44 441 C21 432 27 402 49 398 C102 391 137 432 137 470 C137 528 139 540 180 550Z',tail);
+      textures.push(texture(torso,'body',147,455,281,187));
+      hitShape('body','M151 551 C154 506 210 457 286 460 C370 457 423 508 423 553 C420 603 360 645 284 644 C211 643 153 599 151 551Z',torso);
+      raster(near,'paw-left.webp',253,559,78,72);
+      hitShape('pawL','M247 579 Q259 555 284 564 Q321 573 322 606 Q318 632 291 632 Q256 624 247 579Z',near,'translate(9 -2)');
+      textures.push(texture(far,'paw',350,558,73,72));
+      hitShape('pawR','M350 584 Q360 557 384 560 Q419 565 422 602 Q420 630 384 630 Q354 625 350 584Z',far);
     }
     const head = group('headMotion',rig);
     const left = part('earL',head), right = part('earR',head);
@@ -127,7 +151,11 @@
     }
     raster(left,'ear-left.webp',45,54,176,226);
     textures.push(texture(right,'ear',311,48,176,226));
-    textures.push(texture(group('shell',head),'head',43,114,477,326));
+    const shell=group('shell',head);
+    textures.push(texture(shell,'head',43,114,477,326));
+    hitShape('earL','M48 123 C49 83 64 59 94 63 C139 66 182 105 211 145 C155 165 108 223 78 284 C55 249 41 169 48 123Z',left);
+    hitShape('earR','M307 129 C343 92 401 51 429 51 C464 51 476 91 472 148 C471 199 464 228 451 249 C409 190 362 156 307 129Z',right);
+    hitShape('head','M45 332 C45 292 83 237 119 199 C170 146 224 116 286 116 C348 116 404 153 452 211 C490 257 516 307 516 337 C516 403 429 437 282 438 C135 438 45 403 45 332 Z',shell);
     const gaze = group('gaze',head);
     function eye(which, x) {
       const outer=group(which+'Offset',gaze), eye=group(which,outer);
@@ -169,7 +197,7 @@
       update(src,target,t=>{const z=folded ? 2.85 : .95;return new DOMMatrix([t.a*z,t.b*z,t.c*z,t.d*z,0,0]).toString();});
     }
     let index=-1,lastPose=-1,lastMirror=null;
-    const view = {m,svg,paint(v){
+    const view = {m,svg,hitShapes,paint(v){
       const p=pose(v);
       if (lastPose !== v) { lastPose=v;
       groups.orientation.setAttribute('transform',p.mirror?'translate(575 0) scale(-1 1)':'');
@@ -182,6 +210,13 @@
         groups.tail.setAttribute('opacity',String(p.tailAlpha));
         pivot(groups.pawL,304,597,1,1,-59*p.body);
         pivot(groups.pawR,398,597,1+.113*p.body,1+.042*p.body,-68*p.body,3*p.body);
+        // Perspective is strongest at either resting three-quarter view, neutral straight on.
+        // Apply it outside the limb motion so its attachment point moves with the artwork.
+        for (const [id,look] of Object.entries(pawPerspective)) {
+          const [x,y]=limbPivots[id], weight=1-p.body;
+          const scale=1+(look.scale-1)*weight;
+          pivot(groups[id+'Perspective'],x,y,scale,scale,look.shift*weight,0);
+        }
       }
       }
       for (const [k,node] of Object.entries(skills)) update(native[k],node,t=>{
@@ -199,30 +234,18 @@
     visuals.set(svg,view);return view;
   }
   function hit(view,x,y) {
-    const svg=view.svg;
-    const m=svg.getScreenCTM();
-    if (!m) return [x,y];
-    const global=new DOMPoint(x,y);
-    const pt=global.matrixTransform(m.inverse()).matrixTransform(view.m.inverse());
-    const p=pose(aim);
-    const px=p.mirror?575-pt.x:pt.x, py=pt.y;
-    // Map visible 3.6 anatomy to the stock renderer's native pet/hover targets.
-    // Only coordinates are remapped; the original handler and its priorities/timers remain.
-    const within=(l,t,r,b)=>px>=l&&px<=r&&py>=t&&py<=b;
-    let target;
-    if (within(85,130,477,430)) target=[490,455];
-    else if (within(47,54,204,236)) target=[182,160];
-    else if (within(312,49,480,225)) target=[836,160];
-    else if (within(245-59*p.body,557,333-59*p.body,638)) target=[318,930];
-    else if (within(345-68*p.body,552,432-67*p.body,638)) target=[662,930];
-    else if (p.tailAlpha>.35&&within(19+173*p.body,390+88*p.body,181+173*p.body,590+88*p.body)) target=[920,700];
-    else if (within(148,454,428,641)) target=[480,1040];
-    if (!target) {
-      const rect=svg.getBoundingClientRect();
-      return [rect.left-40,rect.top-40];
-    }
-    const rect=svg.getBoundingClientRect();
-    return [rect.left+(target[0]-40)/1006*rect.width,rect.top+(target[1]-30)/1400*rect.height];
+    const global = new DOMPoint(x,y);
+    // Follow the painted SVG path through perspective, mirroring, and its live motion.
+    // Keep the transparent art pointer-events off; the native button still controls all gestures.
+    const key=pickPart(name=>{
+      const path=view.hitShapes[name], matrix=path?.getScreenCTM();
+      if (!matrix || typeof path.isPointInFill !== 'function') return false;
+      return path.isPointInFill(global.matrixTransform(matrix.inverse()));
+    },pose(aim).tailAlpha);
+    const rect=view.svg.getBoundingClientRect();
+    if (!key) return [rect.left-40,rect.top-40];
+    const [tx,ty]=stockTargets[key];
+    return [rect.left+(tx-40)/1006*rect.width,rect.top+(ty-30)/1400*rect.height];
   }
   // Entrypoint supplied by the stock DX widget; returns exactly its usual API/button lifecycle.
   if (originalCat?.make) {
