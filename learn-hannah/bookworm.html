@@ -604,18 +604,18 @@
               <pattern id={artId+'cloth'} width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4M0 2h4" stroke="white" opacity=".12" strokeWidth=".6"/><path d="M1 0v4M3 0v4" stroke={palette.spineDark} opacity=".09" strokeWidth=".6"/></pattern>
             </defs>
             <g transform={isLeft ? undefined : 'translate(400 0) scale(-1 1)'}>
-              <path d="M18 36 Q13 29 29 25 L80 6 Q86 4 95 4 L374 4 Q383 4 383 9 Q383 12 378 14 L313 30 L26 32 Z" fill={url('t')}/>
-              <path d="M24 32L83 10Q88 8 96 8H372" fill="none" stroke={palette.spineLight} strokeWidth="1.8"/>
               {/* Recessed fore-edge; both mirrored stacks share the same geometry. */}
               <path d="M294 28 L376 10 C365 21 365 38 376 49 L301 87 L294 82 Z" fill={url('p')}/>
               <g clipPath={url('pagesClip')} stroke="#AD8E80" opacity=".23" fill="none" strokeWidth=".7">{Array.from({length:9},(_,k)=>{const t=(k+1)/10;return <path key={k} d={`M294 ${28+t*59} L382 ${10+t*39}`}/>;})}</g>
+              <path d="M18 36 Q13 29 29 25 L80 6 Q86 4 95 4 L374 4 Q383 4 383 9 Q383 12 378 14 L313 30 L26 32 Z" fill={url('t')}/>
+              <path d="M24 32L83 10Q88 8 96 8H372" fill="none" stroke={palette.spineLight} strokeWidth="1.8"/>
               {/* A single straight perspective edge meets the spine at its lower corner, with no protruding heel. */}
               <path d="M294 83 L376 49 L380 47 Q383 47 383 50 L312 87 L294 87 Z" fill={palette.spineDark}/>
               <path d="M26 27 Q8 31 9 55 Q8 83 27 87 L312 87 C295 72 295 45 313 30 Z" fill={url('s')}/>
               <path d="M26 27 Q8 31 9 55 Q8 83 27 87 L312 87 C295 72 295 45 313 30 Z" fill={url('cloth')}/>
               <path d="M29 31Q16 37 17 57Q17 77 29 82M305 34C292 47 292 70 304 82" stroke={palette.spineLight} opacity=".65" strokeWidth="2" fill="none"/>
-              <path d="M42 30Q34 53 43 86M289 30C276 47 276 70 288 86" stroke={url('g')} strokeWidth="2.6" fill="none"/>
-              <path d="M48 30Q40 53 49 86M283 30C270 47 270 70 282 86" stroke={palette.spineDark} opacity=".4" strokeWidth="1" fill="none"/>
+              <path d="M42 30Q34 53 43 86M300 30C287 47 287 70 299 86" stroke={url('g')} strokeWidth="2.6" fill="none"/>
+              <path d="M48 30Q40 53 49 86M294 30C281 47 281 70 293 86" stroke={palette.spineDark} opacity=".4" strokeWidth="1" fill="none"/>
               <path d="M68 45l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill={url('g')} opacity=".85"/>
               <path d="M269 44q-14 10 0 22m0-10q10-10 15-6m-15 10q9 9 14 5" stroke={url('g')} strokeWidth="1.7" fill="none"/>
               {hasRibbon && <><path d="M240 76Q246 83 249 102L238 96 230 104Q232 88 228 77Z" fill={palette.ribbon}/><path d="M232 78Q237 88 235 98" fill="none" stroke={palette.spineLight} opacity=".8"/></>}
