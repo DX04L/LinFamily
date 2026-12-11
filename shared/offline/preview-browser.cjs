@@ -38,7 +38,16 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
     const tracking=alias==='integration-offline-release'&&base===origin;
     const response=await page.goto(url+(tracking?'?utm_source=chatgpt.com':''),{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,url);
     await page.getByRole('button',{name:'儲存／更新此頁'}).click();
-    await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('已儲存副本'));
+    try {
+      await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('已儲存副本'),null,{timeout:65000});
+    } catch (error) {
+      const diagnosis=await page.evaluate(async()=>({
+        status:document.getElementById('status')?.textContent,
+        scope:(await navigator.serviceWorker.getRegistration(location.href))?.scope,
+        controller:navigator.serviceWorker.controller?.scriptURL
+      })).catch(()=>null);
+      throw new Error('Mounted offline save failed at '+url+': '+JSON.stringify(diagnosis),{cause:error});
+    }
     assert.equal(page.url(),url);
     const saved=await page.evaluate(async()=>{const u=new URL(location.href),scope=new URL('../',u),key='clc-offline-'+scope.pathname+'-5-integration';const r=await(await caches.open(key)).match(u.href);return !!r&&r.headers.get('x-clc-offline-public')==='1'&&Number(r.headers.get('x-clc-cached-at'))>0});assert(saved,'explicit save must persist exact public response');
     const details=await page.evaluate(async()=>({scope:(await navigator.serviceWorker.getRegistration(location.href))?.scope,controller:navigator.serviceWorker.controller?.scriptURL}));
