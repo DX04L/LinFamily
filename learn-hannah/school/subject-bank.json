@@ -73,6 +73,37 @@
       "term": "a",
       "kind": "official-curriculum",
       "url": "https://drive.google.com/file/d/1iYrslMuVbG11lJMAyH_uDZhhCjqzCzOp/view"
+    },
+    "sciencePlanCtes114B": {
+      "school": "新北江翠國小",
+      "year": 114,
+      "edition": "翰林",
+      "term": "b",
+      "kind": "official-curriculum",
+      "url": "https://drive.google.com/file/d/1iXnJ11S3_QGEmu1eEMQ56rrApK8jD59y/view"
+    },
+    "societyEdition115": {
+      "school": "新北江翠國小",
+      "year": 115,
+      "edition": "康軒",
+      "term": "b",
+      "kind": "official-textbook-selection",
+      "url": "https://www.ctes.ntpc.edu.tw/p/406-1000-12359,r58.php"
+    },
+    "societyKangH3bBaps112": {
+      "school": "臺北博愛國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "b",
+      "kind": "official-curriculum",
+      "url": "https://www.baps.tp.edu.tw/uploads/1705900798051tEHk5XCc.pdf#page=1"
+    },
+    "societyKangH3bPublisher": {
+      "school": "康軒文教",
+      "edition": "康軒",
+      "term": "b",
+      "kind": "publisher-curriculum-reference",
+      "url": "https://digitalmaster.knsh.com.tw/all/ezpie/list.html?f=e1122-society"
     }
   },
   "units": {
@@ -3993,7 +4024,3329 @@
         "researchPriority": 0,
         "review": "official-curriculum-aligned"
       }
+    ],
+    "sci-b-u1": [
+      {
+        "id": "sci-b-u1-01",
+        "parentPatternId": "sci-b-u1-seed-plan",
+        "skill": "種植前準備",
+        "level": 1,
+        "q": "種子包裝寫著「播種月份：3～5月」。依這個資訊，哪個月份符合建議？",
+        "opts": [
+          "4月",
+          "1月",
+          "8月",
+          "12月"
+        ],
+        "a": 0,
+        "ex": "4月落在包裝建議的3月至5月範圍內。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-02",
+        "parentPatternId": "sci-b-u1-seed-plan",
+        "skill": "種植前準備",
+        "level": 2,
+        "q": "想讓不好一顆顆拿取的細小種子播得較均勻，哪種方法較適合？",
+        "opts": [
+          "集中倒在盆中央同一小洞",
+          "先與少量乾細砂拌勻，再均勻撒在土面",
+          "先倒進水中泡到種子軟爛",
+          "在土面挖深溝，把種子全放溝尾"
+        ],
+        "a": 1,
+        "ex": "先分散細種子再撒播，可減少種子集中在一處。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-03",
+        "parentPatternId": "sci-b-u1-seed-plan",
+        "skill": "種植前準備",
+        "level": 3,
+        "q": "甲盆底有排水孔，乙盆無孔；兩盆土量、種苗及每日澆水量相同。下列哪筆結果最支持排水孔能避免積水？",
+        "opts": [
+          "澆水前，甲盆和乙盆土面都一樣乾",
+          "兩盆的花盆都由同一種材料製成",
+          "澆水隔天，甲盆未積水，乙盆底仍有水",
+          "兩盆的種苗起初都有兩片葉"
+        ],
+        "a": 2,
+        "ex": "其餘條件相同時，是否剩下積水可用來判斷排水孔的影響。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-04",
+        "parentPatternId": "sci-b-u1-germination",
+        "skill": "種子發芽與水分",
+        "level": 1,
+        "q": "要觀察綠豆種子發芽，墊在種子底下的紙巾通常要保持怎樣？",
+        "opts": [
+          "完全乾燥",
+          "用鹽水浸到種子看不見",
+          "每天換成冷凍紙巾",
+          "濕潤但不把種子淹沒"
+        ],
+        "a": 3,
+        "ex": "水分有助綠豆種子發芽；濕潤不等於必須浸沒。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-05",
+        "parentPatternId": "sci-b-u1-germination",
+        "skill": "種子發芽與水分",
+        "level": 2,
+        "q": "要比較水分會不會影響同一批種子的發芽，兩組應只改哪個條件？",
+        "opts": [
+          "紙巾是否保持濕潤",
+          "種子種類和放置位置",
+          "種子數目和觀察天數",
+          "容器大小和室內溫度"
+        ],
+        "a": 0,
+        "ex": "一次只改水分條件，才較能解釋兩組差異。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-06",
+        "parentPatternId": "sci-b-u1-germination",
+        "skill": "種子發芽與水分",
+        "level": 3,
+        "q": "兩組各放10粒同批種子，環境相同。第4天濕紙巾組有8粒發芽，乾紙巾組沒有。哪個結論符合證據？",
+        "opts": [
+          "有水就保證每一粒種子都發芽",
+          "在這次條件下，濕紙巾更有利發芽",
+          "所有蔬菜種子都要四天才會發芽",
+          "這次已證明光線完全不影響發芽"
+        ],
+        "a": 1,
+        "ex": "結果只支持本次水分條件的比較；沒有測試光線，濕組也不是全部發芽。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-07",
+        "parentPatternId": "sci-b-u1-light-and-space",
+        "skill": "光照及生長空間",
+        "level": 1,
+        "q": "窗邊一盆幼苗的莖漸漸朝窗戶方向彎。最合理的解釋是？",
+        "opts": [
+          "幼苗往較暗的位置生長",
+          "莖一定被窗戶的磁力吸引",
+          "幼苗朝光較多的位置生長",
+          "幼苗需要碰到玻璃才能生長"
+        ],
+        "a": 2,
+        "ex": "不少植物的莖會朝較有光的方向生長。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-08",
+        "parentPatternId": "sci-b-u1-light-and-space",
+        "skill": "光照及生長空間",
+        "level": 2,
+        "q": "同一盆裡的菜苗擠成一團。若想讓留下的幼苗有更大生長空間，最適合怎麼做？",
+        "opts": [
+          "在原盆內加播更多同種種子",
+          "把全部種苗綁在一起",
+          "把種苗推在盆沿同一角",
+          "小心間拔部分幼苗，或分盆種植"
+        ],
+        "a": 3,
+        "ex": "減少同一處的菜苗密度，能讓剩下幼苗有較多空間。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-09",
+        "parentPatternId": "sci-b-u1-light-and-space",
+        "skill": "光照及生長空間",
+        "level": 3,
+        "q": "甲盆疏苗後放窗邊、乙盆沒疏苗放暗處；甲盆長得較好。想只檢查疏苗的作用，怎樣重做較合適？",
+        "opts": [
+          "兩盆放在光照、供水相同處，只改有無疏苗",
+          "只換甲盆的種子種類",
+          "兩盆都疏苗，但只把乙盆移到暗處",
+          "沿用原安排，改成多量幾次高度"
+        ],
+        "a": 0,
+        "ex": "原安排同時改變光照與疏苗，不易分辨原因。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-10",
+        "parentPatternId": "sci-b-u1-plant-record",
+        "skill": "生長階段與觀察紀錄",
+        "level": 1,
+        "q": "用種子繁殖的菜豆，種子發芽後通常先看到哪個階段？",
+        "opts": [
+          "立即結出成熟豆莢",
+          "幼苗逐漸長出",
+          "先落下成熟種子",
+          "只開花、不長葉"
+        ],
+        "a": 1,
+        "ex": "種子發芽後會先長成幼苗，再逐步進入後續階段。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-11",
+        "parentPatternId": "sci-b-u1-plant-record",
+        "skill": "生長階段與觀察紀錄",
+        "level": 2,
+        "q": "想比較同一株菜苗兩週內的高度變化，哪種紀錄最有用？",
+        "opts": [
+          "想到才換一個單位估高度",
+          "只寫「今天長得還不錯」",
+          "在固定日期與時段，用同一量法記高度",
+          "每次量不同植株，再把結果當成同一株"
+        ],
+        "a": 2,
+        "ex": "固定測量對象、方法與紀錄時間，才適合比較。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-12",
+        "parentPatternId": "sci-b-u1-plant-record",
+        "skill": "生長階段與觀察紀錄",
+        "level": 3,
+        "q": "小美第1、4、7天從土面量到同一株菜苗頂端，依序是3、5、9公分。哪一段高度增加最多？",
+        "opts": [
+          "第1天到第4天，增加4公分",
+          "兩段都增加3公分",
+          "無法比較，因為不是同一天量的",
+          "第4天到第7天，增加4公分"
+        ],
+        "a": 3,
+        "ex": "先算各段的終點高度減起點高度：5－3＝2，9－5＝4。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「快樂小農夫」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      }
+    ],
+    "sci-b-u2": [
+      {
+        "id": "sci-b-u2-01",
+        "parentPatternId": "sci-b-u2-capillary",
+        "skill": "毛細現象",
+        "level": 1,
+        "q": "把乾紙巾下端碰到水，過了一會兒哪裡可能變濕？",
+        "opts": [
+          "水面上方一小段紙巾",
+          "完全離開水面的另一張塑膠片",
+          "遠處沒有相碰的紙巾",
+          "只有水杯外的桌腳"
+        ],
+        "a": 0,
+        "ex": "水可以沿紙巾的細小空隙移動到原來水面上方。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-02",
+        "parentPatternId": "sci-b-u2-capillary",
+        "skill": "毛細現象",
+        "level": 2,
+        "q": "哪件事最像水沿小空隙移動的現象？",
+        "opts": [
+          "冰塊在盤中慢慢變成水",
+          "布條一端碰水後，濕痕慢慢往上",
+          "熱水遇冷後壺外出現水珠",
+          "水在冷凍庫裡變硬"
+        ],
+        "a": 1,
+        "ex": "布條的細小空隙讓水從下端向上移動。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-03",
+        "parentPatternId": "sci-b-u2-capillary",
+        "skill": "毛細現象",
+        "level": 3,
+        "q": "比較兩種紙的濕痕上升速度，哪種安排能較公平比較？",
+        "opts": [
+          "甲紙浸水5秒，乙紙浸水1分鐘",
+          "甲紙伸進水深處，乙紙只擦過水面",
+          "紙條寬度、入水深度、觀察時間相同，只換紙種",
+          "甲紙用熱水，乙紙用冷水，並改變紙寬"
+        ],
+        "a": 2,
+        "ex": "若想比較紙種，其他會影響濕痕的條件應盡量相同。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-04",
+        "parentPatternId": "sci-b-u2-solid-liquid",
+        "skill": "融化與凝固",
+        "level": 1,
+        "q": "冰塊放在室內，慢慢變成液態水，這個變化叫什麼？",
+        "opts": [
+          "凝固",
+          "凝結",
+          "蒸發",
+          "融化"
+        ],
+        "a": 3,
+        "ex": "水由固態的冰變成液態，這個過程稱為融化。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-05",
+        "parentPatternId": "sci-b-u2-solid-liquid",
+        "skill": "融化與凝固",
+        "level": 2,
+        "q": "把一杯純水放進正常運作的冷凍庫，過一段時間結成冰。下列何者正確？",
+        "opts": [
+          "液態的水變成固態的冰",
+          "固態的水變成液態的水",
+          "看不見的水蒸氣變成水滴",
+          "液態的水變成看不見的水蒸氣"
+        ],
+        "a": 0,
+        "ex": "液態水冷卻後變成固態冰，稱為凝固。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-06",
+        "parentPatternId": "sci-b-u2-solid-liquid",
+        "skill": "融化與凝固",
+        "level": 3,
+        "q": "兩個一樣的杯子內各有同樣大的冰塊。一杯放暖房、一杯放較冷處。哪個觀察最能支持暖房的冰融得較快？",
+        "opts": [
+          "室內那杯的杯子較矮",
+          "相同時間後，暖房杯剩下的冰較少",
+          "較冷處杯的冰原本就較小",
+          "先看暖房一小時，卻只看較冷處十分鐘"
+        ],
+        "a": 1,
+        "ex": "在時間和冰塊起始大小一致的情況下，剩冰較少代表融化較多。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-07",
+        "parentPatternId": "sci-b-u2-evaporation-condensation",
+        "skill": "蒸發與凝結",
+        "level": 1,
+        "q": "地板上一小灘水沒有流到別處，過一段時間卻變少。水最可能發生了什麼變化？",
+        "opts": [
+          "全部變成看不見的冰",
+          "變成地板的一部分",
+          "部分液態水變成水蒸氣進入空氣",
+          "變成空氣裡的氧氣"
+        ],
+        "a": 2,
+        "ex": "液態水蒸發成看不見的水蒸氣。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-08",
+        "parentPatternId": "sci-b-u2-evaporation-condensation",
+        "skill": "蒸發與凝結",
+        "level": 2,
+        "q": "裝有冰水的杯子外面出現水滴，而杯子沒有漏水。水滴主要來自哪裡？",
+        "opts": [
+          "從玻璃內部滲出的碎片",
+          "杯內的冰直接穿過杯壁",
+          "桌面新長出來的水",
+          "杯旁空氣裡的水蒸氣"
+        ],
+        "a": 3,
+        "ex": "空氣中的水蒸氣遇冷凝結成液態水珠。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-09",
+        "parentPatternId": "sci-b-u2-evaporation-condensation",
+        "skill": "蒸發與凝結",
+        "level": 3,
+        "q": "同量水分放在寬盤和窄杯，在同一地點放兩小時。寬盤剩水較少。哪項解釋符合這次觀察？",
+        "opts": [
+          "較大水面與空氣接觸，在這次比較中有較多水蒸發",
+          "寬盤裡的水全變成冰",
+          "窄杯裡的水沒有任何蒸發",
+          "只要杯子較高，水一定永遠不會蒸發"
+        ],
+        "a": 0,
+        "ex": "水量、時間與地點相同；容器表面大小不同，寬盤的蒸發量較多。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-10",
+        "parentPatternId": "sci-b-u2-water-use",
+        "skill": "生活用水與安全",
+        "level": 1,
+        "q": "下列哪一種做法能減少日常用水浪費？",
+        "opts": [
+          "等水龍頭滴一整天才處理",
+          "刷牙時先把水龍頭關緊",
+          "洗手後讓水一直流著",
+          "每次用少量水也把水盆裝滿"
+        ],
+        "a": 1,
+        "ex": "不用水時關閉水龍頭，避免讓水白流。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-11",
+        "parentPatternId": "sci-b-u2-water-use",
+        "skill": "生活用水與安全",
+        "level": 2,
+        "q": "看見家中的水龍頭關緊後仍滴水，較好的做法是什麼？",
+        "opts": [
+          "把水龍頭開大讓它不再滴",
+          "用電器直接碰滴水處",
+          "通知大人檢查或安排修理",
+          "把滴水歸為自然蒸發，不用處理"
+        ],
+        "a": 2,
+        "ex": "滴水仍會浪費水；請大人處理，比忽略或自行碰電器安全。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-12",
+        "parentPatternId": "sci-b-u2-water-use",
+        "skill": "生活用水與安全",
+        "level": 3,
+        "q": "家裡用一個乾淨盆子接剛洗過蔬菜、未加清潔劑的水。哪個用途最合適？",
+        "opts": [
+          "不處理就拿來喝",
+          "用它清洗隱形眼鏡",
+          "倒回飲水機再供大家飲用",
+          "在適合的情況下澆灌觀賞植物"
+        ],
+        "a": 3,
+        "ex": "這類水可在適合情況下再利用，但不能當成安全飲水。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「千變萬化的水」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      }
+    ],
+    "sci-b-u3": [
+      {
+        "id": "sci-b-u3-01",
+        "parentPatternId": "sci-b-u3-observations",
+        "skill": "天氣觀測與觀察紀錄",
+        "level": 1,
+        "q": "要知道現在的氣溫，最適合使用哪種工具？",
+        "opts": [
+          "氣溫計",
+          "雨量器",
+          "風向標",
+          "地圖"
+        ],
+        "a": 0,
+        "ex": "氣溫計測量空氣的溫度；雨量器另用於測量雨量。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-02",
+        "parentPatternId": "sci-b-u3-observations",
+        "skill": "天氣觀測與觀察紀錄",
+        "level": 2,
+        "q": "想知道校園天氣是否每天變化，哪一組紀錄較能比較？",
+        "opts": [
+          "只記自己喜不喜歡當天的天氣",
+          "每天同一時間在同一地點記氣溫、雲量和是否下雨",
+          "每次在不同地方和時間量氣溫",
+          "只在放晴時觀察，遇到陰雨便不記"
+        ],
+        "a": 1,
+        "ex": "在相同時間和地點記下同樣的項目，較能比較不同日期。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-03",
+        "parentPatternId": "sci-b-u3-observations",
+        "skill": "天氣觀測與觀察紀錄",
+        "level": 3,
+        "q": "甲在大太陽下量氣溫，乙在通風遮陰處量，甲的讀數較高。想比較隔天同一地點的氣溫，哪個做法較合適？",
+        "opts": [
+          "第一天曬太陽、第二天進溫暖的教室量",
+          "把兩天量到的最高數字當成同一時刻氣溫",
+          "兩天都在同一個通風遮陰處、同一時間量",
+          "只要使用同一支溫度計，放在哪裡都可相比"
+        ],
+        "a": 2,
+        "ex": "直射陽光會影響溫度計讀數；量測環境和時間應一致。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-04",
+        "parentPatternId": "sci-b-u3-rainfall",
+        "skill": "雨量測量與資料比較",
+        "level": 1,
+        "q": "簡易雨量器適合放在哪裡收集雨水？",
+        "opts": [
+          "屋簷下方的牆邊",
+          "大樹茂密枝葉正下方",
+          "室內沒有開窗的桌上",
+          "遠離屋簷與樹枝遮擋的空曠平地"
+        ],
+        "a": 3,
+        "ex": "空曠處較不受屋簷滴水或樹葉遮擋影響。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-05",
+        "parentPatternId": "sci-b-u3-rainfall",
+        "skill": "雨量測量與資料比較",
+        "level": 2,
+        "q": "同一雨量器在兩天同樣時段量到8毫米和15毫米。哪一天的降雨較多？",
+        "opts": [
+          "量到15毫米的那天",
+          "量到8毫米的那天",
+          "兩天一樣多",
+          "毫米不能用來記錄雨量"
+        ],
+        "a": 0,
+        "ex": "條件相同，雨量數值較大表示該時段降雨較多。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-06",
+        "parentPatternId": "sci-b-u3-rainfall",
+        "skill": "雨量測量與資料比較",
+        "level": 3,
+        "q": "學校簡易雨量器週一記10毫米，週二記18毫米。發現週一量完忘了倒掉水，期間也沒有溢出。週二單日增加多少毫米？",
+        "opts": [
+          "10毫米",
+          "8毫米",
+          "18毫米",
+          "28毫米"
+        ],
+        "a": 1,
+        "ex": "週二的18毫米含週一的10毫米，須先相減。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-07",
+        "parentPatternId": "sci-b-u3-forecast",
+        "skill": "氣象預報與行動選擇",
+        "level": 1,
+        "q": "明天打算到公園，想知道可能下雨嗎，應先查看什麼？",
+        "opts": [
+          "昨天另一座城市的天氣",
+          "屋內現在的溫度",
+          "當地明天的氣象預報",
+          "下週的學校課表"
+        ],
+        "a": 2,
+        "ex": "查對地點和日期，才能取得對應的預報。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-08",
+        "parentPatternId": "sci-b-u3-forecast",
+        "skill": "氣象預報與行動選擇",
+        "level": 2,
+        "q": "預報說下午可能下雷雨。要出門運動，下列哪項準備較好？",
+        "opts": [
+          "預報不會變，所以不用再查",
+          "只看上午出太陽就決定整天都安全",
+          "等到開始打雷再往空曠球場走",
+          "先看最新預報，規劃可轉到室內的活動"
+        ],
+        "a": 3,
+        "ex": "預報表示可能天氣，應留意更新並安排安全備案。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-09",
+        "parentPatternId": "sci-b-u3-forecast",
+        "skill": "氣象預報與行動選擇",
+        "level": 3,
+        "q": "8點預報說本區下午有雨，11點又發布較新的預報，指出降雨可能提早。若中午要去戶外，下列哪項判斷最適合？",
+        "opts": [
+          "查看更新時間和地區，依較新的預報調整",
+          "只採用8點資訊，因為發布在前",
+          "把兩份預報當作兩個不同地區",
+          "把較新預報當成已下雨的實際觀測"
+        ],
+        "a": 0,
+        "ex": "新的同地區預報可用來調整計畫，但不等於已經觀測到雨。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-10",
+        "parentPatternId": "sci-b-u3-seasons",
+        "skill": "季節與生活",
+        "level": 1,
+        "q": "春天天氣逐漸轉暖，校園裡有些植物較常看見什麼變化？",
+        "opts": [
+          "每一株都開始結冰",
+          "長出新葉或新芽",
+          "所有落葉樹一定立刻掉光葉子",
+          "所有植物都停止生長"
+        ],
+        "a": 1,
+        "ex": "氣溫轉暖時，不少植物會萌芽或長新葉。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-11",
+        "parentPatternId": "sci-b-u3-seasons",
+        "skill": "季節與生活",
+        "level": 2,
+        "q": "有一棵校園樹冬天葉子少，春天開始長新葉。對這項觀察較合適的說法是？",
+        "opts": [
+          "春天全臺灣每棵樹都同一天長葉",
+          "所有樹冬天都不會有葉子",
+          "這棵樹在不同季節可能呈現不同樣貌",
+          "新葉出現與季節完全無關"
+        ],
+        "a": 2,
+        "ex": "這份紀錄能描述觀察到的樹，不宜推論所有樹都一樣。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-12",
+        "parentPatternId": "sci-b-u3-seasons",
+        "skill": "季節與生活",
+        "level": 3,
+        "q": "同一氣象站某年三月平均19℃、七月29℃、十一月23℃。從這三筆資料可以合理說什麼？",
+        "opts": [
+          "當年七月每天都恰好29℃",
+          "任何地方的十一月都恰好23℃",
+          "這三個月每天都比三月暖",
+          "這三個月中，七月平均最暖"
+        ],
+        "a": 3,
+        "ex": "平均值能比較三個月的整體冷暖，不代表每一天或每個地點的溫度。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「天氣停看聽」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      }
+    ],
+    "sci-b-u4": [
+      {
+        "id": "sci-b-u4-01",
+        "parentPatternId": "sci-b-u4-form-function",
+        "skill": "動物身體構造與功能",
+        "level": 1,
+        "q": "多數魚在水裡可用哪個身體部分協助游動？",
+        "opts": [
+          "魚鰭",
+          "羽毛",
+          "翅膀",
+          "鳥喙"
+        ],
+        "a": 0,
+        "ex": "鰭可協助魚在水中推進、維持平衡或轉向。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-02",
+        "parentPatternId": "sci-b-u4-form-function",
+        "skill": "動物身體構造與功能",
+        "level": 2,
+        "q": "鴨在水面划動時，腳趾間有蹼有什麼幫助？",
+        "opts": [
+          "讓鴨完全不用擺動腳",
+          "腳往後划時能推動較多的水",
+          "讓鴨在水中不用呼吸",
+          "把濕的羽毛變成鱗片"
+        ],
+        "a": 1,
+        "ex": "蹼增大腳與水接觸的面積，划水更有效。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-03",
+        "parentPatternId": "sci-b-u4-form-function",
+        "skill": "動物身體構造與功能",
+        "level": 3,
+        "q": "甲鳥腳有蹼，乙鳥腳趾可彎曲抓住樹枝。哪個推論較合理？",
+        "opts": [
+          "兩種腳的功能完全一樣",
+          "只靠腳形就能知道每隻鳥所有食物",
+          "甲的腳有助划水，乙的腳有助抓握",
+          "乙一定不能飛，因為腳會抓樹枝"
+        ],
+        "a": 2,
+        "ex": "外部構造可提供功能線索，但不能推定整個生活方式。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-04",
+        "parentPatternId": "sci-b-u4-move-observe",
+        "skill": "動物運動與比較",
+        "level": 1,
+        "q": "下列哪一種是可直接觀察到的動物運動方式？",
+        "opts": [
+          "蝸牛覺得今天特別快樂",
+          "蝸牛比所有動物聰明",
+          "蝸牛最喜歡花盆的顏色",
+          "蝸牛沿盆緣慢慢爬行"
+        ],
+        "a": 3,
+        "ex": "爬行可以實際看到；其他敘述是未經證實的猜想或偏好。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-05",
+        "parentPatternId": "sci-b-u4-move-observe",
+        "skill": "動物運動與比較",
+        "level": 2,
+        "q": "魚在水中用鰭游，青蛙在地面可用後腿跳。這表示什麼？",
+        "opts": [
+          "不同動物可用不同部位協助移動",
+          "所有動物都用同一個部位移動",
+          "能跳躍的動物都不會游泳",
+          "所有水中動物一定長有鰭"
+        ],
+        "a": 0,
+        "ex": "不同動物有不同的外部構造與移動方式，不能從一例推成全部。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-06",
+        "parentPatternId": "sci-b-u4-move-observe",
+        "skill": "動物運動與比較",
+        "level": 3,
+        "q": "小組想比較兩種校園小動物爬行的快慢。哪一種紀錄最有用？",
+        "opts": [
+          "讓一種爬5公分，另一種爬30公分，直接比誰先到",
+          "在適合且不傷害動物的相同平面，比較爬同樣距離所需時間",
+          "請同學用手推兩種動物，誰先到便記誰快",
+          "只比較兩種動物看起來有幾隻腳"
+        ],
+        "a": 1,
+        "ex": "同距離、相近環境，才能用所需時間比較快慢；觀察時不應推動或傷害動物。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-07",
+        "parentPatternId": "sci-b-u4-habitat-needs",
+        "skill": "棲地與生存需求",
+        "level": 1,
+        "q": "池塘中的小魚離開水太久容易無法生存。下列哪個地方最符合小魚原來的生活環境？",
+        "opts": [
+          "乾燥的石子路",
+          "沒裝水的玻璃容器",
+          "有適合水質的池塘",
+          "高處乾燥的樹枝"
+        ],
+        "a": 2,
+        "ex": "小魚需要水中環境；池塘的水質也要適合這種小魚。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-08",
+        "parentPatternId": "sci-b-u4-habitat-needs",
+        "skill": "棲地與生存需求",
+        "level": 2,
+        "q": "在潮濕落葉下看到許多小動物，想了解牠們是否常在那裡，先怎麼做？",
+        "opts": [
+          "立刻把全部帶回家才算觀察",
+          "把枯葉全清掉，看看還有沒有",
+          "只憑一次觀察就認定牠們任何時候都在",
+          "不搬走動物，在不同天回到附近觀察並記錄"
+        ],
+        "a": 3,
+        "ex": "反覆觀察可獲得更多證據，也不必改變牠們的棲地。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-09",
+        "parentPatternId": "sci-b-u4-habitat-needs",
+        "skill": "棲地與生存需求",
+        "level": 3,
+        "q": "小組在兩個各觀察10分鐘的樣區裡，潮濕落葉區看到7隻小動物，裸地看到1隻。哪個說法最符合這次證據？",
+        "opts": [
+          "這次潮濕落葉區觀察到較多小動物",
+          "所有小動物一生都只能住在落葉下",
+          "裸地完全沒有任何生物",
+          "已經證明濕度是唯一影響動物數量的原因"
+        ],
+        "a": 0,
+        "ex": "結果只描述這次看到的數量；樣區可能還有其他差異。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-10",
+        "parentPatternId": "sci-b-u4-care-for-animals",
+        "skill": "愛護動物與棲地",
+        "level": 1,
+        "q": "到公園觀察動物時，哪種行為比較適當？",
+        "opts": [
+          "抓住小鳥拍照",
+          "保持距離安靜觀察",
+          "朝動物丟石頭，看牠會不會跑",
+          "把落葉下的動物全部帶回家"
+        ],
+        "a": 1,
+        "ex": "保持距離能降低對動物及其環境的干擾。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-11",
+        "parentPatternId": "sci-b-u4-care-for-animals",
+        "skill": "愛護動物與棲地",
+        "level": 2,
+        "q": "散步時遇到一隻疑似受傷的野鳥，兒童較適合怎麼做？",
+        "opts": [
+          "拿手邊食物硬餵",
+          "帶回家和家中寵物放在一起",
+          "不要自行抓餵，先請大人聯繫專業單位",
+          "把牠放到人車最多的地方"
+        ],
+        "a": 2,
+        "ex": "處理野生動物須顧及安全和物種需求，先請大人及專業單位協助。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-12",
+        "parentPatternId": "sci-b-u4-care-for-animals",
+        "skill": "愛護動物與棲地",
+        "level": 3,
+        "q": "想降低校園垃圾對小動物的影響，又不傷害牠們，哪個行動較適合？",
+        "opts": [
+          "把所有落葉、石頭和植栽一併移走",
+          "每天把飼料散到所有草地引牠們聚集",
+          "把看到的小動物抓走再處理垃圾",
+          "和老師討論後清走人造垃圾，保留動物躲藏的自然角落"
+        ],
+        "a": 3,
+        "ex": "處理人造垃圾時可保留棲地的自然材料，減少不必要的擾動。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlanCtes114B",
+            "locator": "第3頁課程架構及「動物王國」教學規劃"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "official-curriculum-aligned"
+      }
+    ],
+    "soc-b-u1": [
+      {
+        "id": "soc-b-u1-01",
+        "parentPatternId": "soc-b-u1-place-observation",
+        "skill": "居住地與日常生活",
+        "level": 1,
+        "q": "下列哪一項最能說明「居住地方的生活」？",
+        "opts": [
+          "居民在哪裡買菜、上學和休息",
+          "遠方火星的地表顏色",
+          "昨天看的卡通結局",
+          "教室裡一盒彩色筆的品牌"
+        ],
+        "a": 0,
+        "ex": "買菜、上學與休息都和居民如何使用居住環境有關。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-02",
+        "parentPatternId": "soc-b-u1-neighborhood",
+        "skill": "地方稱呼的大小",
+        "level": 1,
+        "q": "在有設里、鄰的市區，哪一項通常包含的範圍較小？",
+        "opts": [
+          "鄰",
+          "里",
+          "區",
+          "市"
+        ],
+        "a": 0,
+        "ex": "在這種編組中，鄰是里內較小的編組。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-03",
+        "parentPatternId": "soc-b-u1-place-observation",
+        "skill": "自然環境辨識",
+        "level": 1,
+        "q": "下列哪一項是自然環境的一部分？",
+        "opts": [
+          "從山坡自然流下的溪水",
+          "新畫好的自行車道",
+          "居民搭建的候車亭",
+          "社區入口的公告板"
+        ],
+        "a": 0,
+        "ex": "溪水是自然環境；其餘是人建造或設置的事物。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-04",
+        "parentPatternId": "soc-b-u1-direction-map",
+        "skill": "居住地的方位",
+        "level": 1,
+        "q": "小芸站在路口，面向北方。她的右手邊是哪個方向？",
+        "opts": [
+          "東方",
+          "西方",
+          "南方",
+          "北方"
+        ],
+        "a": 0,
+        "ex": "面向北時，右手邊是東方。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-05",
+        "parentPatternId": "soc-b-u1-place-observation",
+        "skill": "地方線索辨識",
+        "level": 2,
+        "q": "甲地四周多農田，屋舍沿田間道路分布。哪一項是對這個地方的合理描述？",
+        "opts": [
+          "耕作的空間占有一定比例",
+          "居民一定全部務農",
+          "這裡不可能有人上學",
+          "所有居民的生活方式都相同"
+        ],
+        "a": 0,
+        "ex": "農田是可觀察到的線索，不能據此概括所有居民。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-06",
+        "parentPatternId": "soc-b-u1-mobility-safety",
+        "skill": "比較通學方式",
+        "level": 2,
+        "q": "小恩走路十分鐘可到校；小琪要搭公車才到校。哪一項說法較合理？",
+        "opts": [
+          "住處位置與可用交通可能影響通學方式",
+          "走路的學生一定比較認真",
+          "搭車的學生住在同一里",
+          "每位學生都該走同一條路"
+        ],
+        "a": 0,
+        "ex": "通學會受距離、道路與交通資源影響。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-07",
+        "parentPatternId": "soc-b-u1-direction-map",
+        "skill": "地圖定位與地標",
+        "level": 2,
+        "q": "朋友說「出了車站往圖書館方向，經過郵局後到公園」。哪一項最能幫你確認沒走過頭？",
+        "opts": [
+          "查看郵局與公園在路線上的先後位置",
+          "只記下圖書館的開門時間",
+          "查公園可以容納多少人",
+          "把車站名稱改成附近的巷名"
+        ],
+        "a": 0,
+        "ex": "把地標按路線排序能確認目前位置。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-08",
+        "parentPatternId": "soc-b-u1-neighborhood",
+        "skill": "社區分址概念",
+        "level": 2,
+        "q": "同一個里有甲鄰和乙鄰；兩位同學分別住在甲鄰和乙鄰。據此哪一項可以確定？",
+        "opts": [
+          "他們住在同一里",
+          "他們住在同一鄰",
+          "他們住在同一棟樓",
+          "他們家門牌相同"
+        ],
+        "a": 0,
+        "ex": "題目已說兩鄰都在同一里，但沒有提供更小範圍的地址資訊。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-09",
+        "parentPatternId": "soc-b-u1-mobility-safety",
+        "skill": "交通決策",
+        "level": 2,
+        "q": "南巷要走八分鐘但沒有行人道；北巷要走十二分鐘，有行人道和號誌。哪一項是比較兩條通學路線的好方法？",
+        "opts": [
+          "同時考慮時間與行走安全",
+          "只看哪條巷子的名字較短",
+          "因為南巷近就不用確認交通",
+          "只選路上店家較多的那一條"
+        ],
+        "a": 0,
+        "ex": "距離之外，還要考慮是否有安全的人行空間與路口。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-10",
+        "parentPatternId": "soc-b-u1-direction-map",
+        "skill": "場所與空間關係",
+        "level": 3,
+        "q": "方位描述：橋的西側是住宅，東側是市場。從住宅經橋到市場需要向哪裡前進？下雨使橋暫時封閉，又應如何處理？",
+        "opts": [
+          "向東；改找開放且安全的過河路線",
+          "向西；到封閉的橋等車",
+          "向東；跨過封橋設施繼續走",
+          "向西；只需打電話給店家"
+        ],
+        "a": 0,
+        "ex": "先由圖判斷方向，再依封閉狀況調整，不應穿越管制區。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-11",
+        "parentPatternId": "soc-b-u1-local-evidence",
+        "skill": "生活便利性的有限推論",
+        "level": 3,
+        "q": "三組記錄：甲地公車多、診所近；乙地有大公園但班車少；丙地步行可到市場、尖峰人行道較擠。哪一項最符合記錄？",
+        "opts": [
+          "各地提供的便利不同，不能只用一項特色評定全部生活",
+          "甲地交通方便，所以沒有任何生活困擾",
+          "乙地環境寬敞，所以看病一定較近",
+          "丙地的市場不方便任何居民使用"
+        ],
+        "a": 0,
+        "ex": "要依需求比較交通、設施與環境，不能將單一條件推廣成全面結論。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-12",
+        "parentPatternId": "soc-b-u1-local-evidence",
+        "skill": "社區觀察的證據",
+        "level": 3,
+        "q": "同學要研究住家附近上午和傍晚的生活有何差異。哪一種紀錄設計最可靠？",
+        "opts": [
+          "在同一觀察點分兩個時段，照相同分類記錄活動",
+          "上午到公園、傍晚換去車站，只比較總人數",
+          "只問一位同學最喜歡哪個時段",
+          "每次隨意更改要看的項目"
+        ],
+        "a": 0,
+        "ex": "控制觀察地點和分類，才較能比較時段差異。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第1單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      }
+    ],
+    "soc-b-u2": [
+      {
+        "id": "soc-b-u2-01",
+        "parentPatternId": "soc-b-u2-facility-purpose",
+        "skill": "公共場所功能",
+        "level": 1,
+        "q": "想借閱一本兒童故事書，哪個場所最合適？",
+        "opts": [
+          "公共圖書館",
+          "郵局",
+          "消防分隊",
+          "資源回收站"
+        ],
+        "a": 0,
+        "ex": "圖書館提供借閱服務，其餘場所的主要功能不同。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-02",
+        "parentPatternId": "soc-b-u2-facility-purpose",
+        "skill": "設施用途",
+        "level": 1,
+        "q": "在人行道路口，哪項設施最直接幫行人判斷何時可以通過？",
+        "opts": [
+          "行人號誌",
+          "郵筒",
+          "路邊座椅",
+          "公共飲水機"
+        ],
+        "a": 0,
+        "ex": "行人號誌提供通行提示，通過前仍須留意來車。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-03",
+        "parentPatternId": "soc-b-u2-community-activities",
+        "skill": "居民活動辨識",
+        "level": 1,
+        "q": "下列哪一項是居住地方的居民活動？",
+        "opts": [
+          "居民一起參加社區清潔日",
+          "深山一顆石頭自然崩落",
+          "月亮每晚外觀逐漸改變",
+          "午後雲朵飄過天空"
+        ],
+        "a": 0,
+        "ex": "共同參與清潔是居民有意識地進行的活動。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-04",
+        "parentPatternId": "soc-b-u2-facility-access",
+        "skill": "不同行動需求",
+        "level": 1,
+        "q": "社區活動中心入口增設平緩斜坡，最直接能改善哪一項？",
+        "opts": [
+          "輪椅與推車進出較方便",
+          "讓屋內冷氣更強",
+          "擴大每張桌子的面積",
+          "減少社區所有車輛"
+        ],
+        "a": 0,
+        "ex": "平緩斜坡有助需要無障礙動線的人進出。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-05",
+        "parentPatternId": "soc-b-u2-facility-purpose",
+        "skill": "以需求選場所",
+        "level": 2,
+        "q": "小竹要寄出一封信，再去還書。依照需求，他先後可以去哪裡？",
+        "opts": [
+          "郵局、圖書館",
+          "活動中心、派出所",
+          "圖書館、菜市場",
+          "消防隊、郵局"
+        ],
+        "a": 0,
+        "ex": "寄信與還書分別使用不同服務。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-06",
+        "parentPatternId": "soc-b-u2-community-activities",
+        "skill": "社區風貌與用途",
+        "level": 2,
+        "q": "某地有廟埕，平日供民眾活動，節日時舉辦表演。這最能說明什麼？",
+        "opts": [
+          "同一場所可能在不同時候有不同用途",
+          "只有新建的設施才能辦居民活動",
+          "廟埕不能做任何公共活動",
+          "參加表演必須住同一條巷子"
+        ],
+        "a": 0,
+        "ex": "場地用途可隨活動安排而變化，應尊重管理規範。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-07",
+        "parentPatternId": "soc-b-u2-community-activities",
+        "skill": "尊重文化差異",
+        "level": 2,
+        "q": "附近居民舉辦自己文化的節慶，小星第一次看到。下列哪種做法較合適？",
+        "opts": [
+          "在合宜時機詢問活動意義，先了解再評論",
+          "立刻模仿宗教儀式逗笑同學",
+          "沒問過就把表演者近距離拍下上網",
+          "因為陌生就宣稱活動不應存在"
+        ],
+        "a": 0,
+        "ex": "尊重不同文化包括先了解，也注意當事人及場合的規範。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-08",
+        "parentPatternId": "soc-b-u2-shared-responsibility",
+        "skill": "共用設施與責任",
+        "level": 2,
+        "q": "社區球場上有玻璃碎片，最合適的做法是什麼？",
+        "opts": [
+          "提醒附近的人避開，請值班人員處理",
+          "把碎片踢到走道外",
+          "找年紀較小的孩子用手撿",
+          "用球把碎片打散"
+        ],
+        "a": 0,
+        "ex": "先避免他人碰觸，再由適當的人安全處理。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-09",
+        "parentPatternId": "soc-b-u2-community-activities",
+        "skill": "依公告解讀活動",
+        "level": 2,
+        "q": "公告寫「週六雨天改在活動中心；無雨在操場」。週六下雨，參與者宜到哪裡集合？",
+        "opts": [
+          "活動中心",
+          "原本的操場",
+          "附近的郵局",
+          "公告沒有提到的停車場"
+        ],
+        "a": 0,
+        "ex": "依雨天備案，地點是活動中心。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-10",
+        "parentPatternId": "soc-b-u2-facility-access",
+        "skill": "設施的多元使用",
+        "level": 3,
+        "q": "里民想增設休憩地。訪談顯示長者想遮蔭，孩童要活動空間，輪椅使用者要順暢入口。哪個方案兼顧三者？",
+        "opts": [
+          "保留平順動線，在一旁設遮蔭座椅並留出活動區",
+          "只增加樓梯和高台",
+          "把全部空地做成斜坡",
+          "取消入口迴轉空間，多排座椅"
+        ],
+        "a": 0,
+        "ex": "兼顧通行、休憩及活動需求，而非讓某項設施堵住另一種用途。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-11",
+        "parentPatternId": "soc-b-u2-shared-responsibility",
+        "skill": "活動與影響分析",
+        "level": 3,
+        "q": "社區辦夜間市集，有居民喜歡方便購物，也有居民反映太吵。哪個做法能同時回應兩方？",
+        "opts": [
+          "邀請雙方列出困擾，試訂結束時間與安靜區",
+          "只問攤商，再稱居民都同意",
+          "不討論，永久取消所有社區聚會",
+          "把音響移到住宅門口"
+        ],
+        "a": 0,
+        "ex": "透過討論及可調整的規範，兼顧活動利益與居住安寧。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-12",
+        "parentPatternId": "soc-b-u2-facility-access",
+        "skill": "觀察與設施改善",
+        "level": 3,
+        "q": "同學觀察到：有三條公園步道，其中兩條有告示牌，一條轉彎處因看不到出口而常有人問路。哪項改善最符合證據？",
+        "opts": [
+          "在容易迷路的轉彎處加清楚的出口指引",
+          "拆掉所有位置已清楚的指引",
+          "為所有步道增加更高的圍牆",
+          "以沒有紀錄的理由關閉公園"
+        ],
+        "a": 0,
+        "ex": "具體觀察指向特定轉彎處缺少可用指引，應對應問題改善。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第2單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      }
+    ],
+    "soc-b-u3": [
+      {
+        "id": "soc-b-u3-01",
+        "parentPatternId": "soc-b-u3-exchange-record",
+        "skill": "消費概念",
+        "level": 1,
+        "q": "哪一項是用金錢取得服務的消費？",
+        "opts": [
+          "付費請理髮師剪頭髮",
+          "把自己的書收進書包",
+          "在家和家人吃自備午餐",
+          "借同學一枝自己已有的鉛筆"
+        ],
+        "a": 0,
+        "ex": "剪髮是服務，支付費用取得服務也是消費。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-02",
+        "parentPatternId": "soc-b-u3-exchange-record",
+        "skill": "物物交換概念",
+        "level": 1,
+        "q": "交換雙方沒有使用金錢，下列何者最符合物物交換？",
+        "opts": [
+          "兩人同意各拿一種作物與對方互換",
+          "買家刷卡買一袋米",
+          "菜攤收到現金後找零",
+          "朋友不求回報送一本書"
+        ],
+        "a": 0,
+        "ex": "物物交換是直接交換物品，不是單方面贈送或用金錢付款。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-03",
+        "parentPatternId": "soc-b-u3-needs-budget",
+        "skill": "必要與想要",
+        "level": 1,
+        "q": "今天下雨，回家路上需要能遮雨的用品。在雨傘和新的貼紙之間，哪一項應優先？",
+        "opts": [
+          "雨傘",
+          "兩項都一樣緊急",
+          "一定選貼紙",
+          "兩項都沒用"
+        ],
+        "a": 0,
+        "ex": "在題目特定情境中，雨傘能滿足安全返家的需要。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-04",
+        "parentPatternId": "soc-b-u3-saving-plan",
+        "skill": "儲蓄辨識",
+        "level": 1,
+        "q": "每次領到零用錢，就先把一部分放進存錢筒留待以後使用，屬於什麼做法？",
+        "opts": [
+          "儲蓄",
+          "物物交換",
+          "打折",
+          "賒欠"
+        ],
+        "a": 0,
+        "ex": "先保留一部分不立即花掉，是儲蓄。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-05",
+        "parentPatternId": "soc-b-u3-needs-budget",
+        "skill": "有限預算",
+        "level": 2,
+        "q": "小霖有 60 元。午餐需 45 元，想買的吊飾需 35 元。哪個做法最能守住預算並先滿足需要？",
+        "opts": [
+          "先買午餐，留 15 元",
+          "先買吊飾，再用剩下的錢買 45 元午餐",
+          "兩項全買，因為單項都沒超過 60 元",
+          "只要沒花現金就不必記入預算"
+        ],
+        "a": 0,
+        "ex": "兩項合計 80 元；先買午餐剩 15 元，不超支。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-06",
+        "parentPatternId": "soc-b-u3-compare-total-cost",
+        "skill": "價格與數量比較",
+        "level": 2,
+        "q": "同款作業簿甲店 3 本 60 元、乙店 1 本 22 元。你確定要 3 本且無其他費用，哪個選擇花得較少？",
+        "opts": [
+          "甲店 60 元",
+          "乙店 66 元",
+          "兩家都 60 元",
+          "只能靠廣告判斷"
+        ],
+        "a": 0,
+        "ex": "乙店三本共 66 元，比甲店多 6 元。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-07",
+        "parentPatternId": "soc-b-u3-exchange-record",
+        "skill": "交易工具便利性",
+        "level": 2,
+        "q": "種菜的人想換鞋，但做鞋的人此時並不缺菜。使用雙方都接受的金錢能帶來什麼便利？",
+        "opts": [
+          "不必等雙方剛好需要彼此的物品",
+          "能保證每一雙鞋都一樣貴",
+          "使用金錢後不必確認價錢",
+          "不必和賣方同意交易內容"
+        ],
+        "a": 0,
+        "ex": "金錢讓買賣可以分開進行，不需同時交換對方剛好想要的物品。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-08",
+        "parentPatternId": "soc-b-u3-exchange-record",
+        "skill": "付款方式與紀錄",
+        "level": 2,
+        "q": "付費後店員給了電子收據，哪一項是合理的做法？",
+        "opts": [
+          "確認顯示的金額和商品，再保存紀錄",
+          "因為沒拿到紙就不必檢查金額",
+          "把收據收到就當成新的購物折扣",
+          "把付款紀錄公開給所有人"
+        ],
+        "a": 0,
+        "ex": "電子收據也可做核對與日後查詢，不必公開。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-09",
+        "parentPatternId": "soc-b-u3-compare-total-cost",
+        "skill": "衡量物品夠不夠用",
+        "level": 2,
+        "q": "小澈的水壺只是杯蓋鬆動，店家有可替換杯蓋，也賣新水壺。哪個資訊最有助決定先修還是另買？",
+        "opts": [
+          "可否換蓋及換蓋所需價格",
+          "兩家店廣告的字體大小",
+          "同學最近買了幾個吊飾",
+          "店內播放什麼音樂"
+        ],
+        "a": 0,
+        "ex": "先了解是否能修復功能和成本，再比較是否有必要更換。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-10",
+        "parentPatternId": "soc-b-u3-needs-budget",
+        "skill": "比較折扣與真正需求",
+        "level": 3,
+        "q": "甲店襪子每雙 40 元，乙店三雙 108 元；你只缺一雙，手上 90 元。哪個理由最合理？",
+        "opts": [
+          "甲店買一雙符合需要，也不會超出預算",
+          "乙店平均較便宜，所以超過 90 元也一定要買",
+          "甲店較少件，因此不能單買",
+          "買愈多一定對自己愈有利"
+        ],
+        "a": 0,
+        "ex": "平均價格較低不代表總價適合，應把數量、需求與預算一起看。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-11",
+        "parentPatternId": "soc-b-u3-saving-plan",
+        "skill": "消費與儲蓄取捨",
+        "level": 3,
+        "q": "你原定把 100 元存 40 元；今天有必要花 50 元買學用品。以下哪個安排同時買到學用品、按原計畫儲蓄且不超支？",
+        "opts": [
+          "買學用品 50 元、存 40 元、留下 10 元",
+          "買學用品 50 元、存 40 元、再買 20 元點心",
+          "全部存起來，不處理需要的用品",
+          "先買 60 元玩具，再買 50 元用品"
+        ],
+        "a": 0,
+        "ex": "50 加 40 共 90，剩 10 元；全部支出與保留總計不超過 100。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-12",
+        "parentPatternId": "soc-b-u3-compare-total-cost",
+        "skill": "看消費結果而非只看廣告",
+        "level": 3,
+        "q": "兩件同規格用品：甲標價 70 元、運費 15 元；乙標價 78 元、免運。都能按時到且沒有別的費用，買一件選哪家較省？",
+        "opts": [
+          "乙，總共 78 元，比甲的 85 元少 7 元",
+          "甲，只比較標價所以總共 70 元",
+          "兩家總共都是 85 元",
+          "不能因為不知道廣告圖案而判斷"
+        ],
+        "a": 0,
+        "ex": "把確定需付的費用都計入，才能比較總支出。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第3單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      }
+    ],
+    "soc-b-u4": [
+      {
+        "id": "soc-b-u4-01",
+        "parentPatternId": "soc-b-u4-purchase-safety",
+        "skill": "購物前查看資訊",
+        "level": 1,
+        "q": "選購一包要吃的點心，哪一項標示應先查看？",
+        "opts": [
+          "有效日期及成分",
+          "包裝背景的花紋",
+          "同款紙盒有多少種貼紙",
+          "店門口海報的大小"
+        ],
+        "a": 0,
+        "ex": "日期與成分關係使用安全，包裝外觀不能替代標示。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-02",
+        "parentPatternId": "soc-b-u4-transaction-check",
+        "skill": "購買憑證用途",
+        "level": 1,
+        "q": "回家才發現購買的筆沒有墨水時，哪一項最能幫助核對向哪家店購買？",
+        "opts": [
+          "交易收據或電子交易紀錄",
+          "別的品牌產品型錄",
+          "上學時上的課表",
+          "鉛筆盒上的姓名貼"
+        ],
+        "a": 0,
+        "ex": "交易紀錄能確認店家、時間及商品，方便後續反映。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-03",
+        "parentPatternId": "soc-b-u4-reduce-waste",
+        "skill": "友善消費辨識",
+        "level": 1,
+        "q": "若本來就要買一杯飲料，哪個行動能直接減少一次性杯子的使用？",
+        "opts": [
+          "在店家接受的情況下自備乾淨杯子",
+          "要求再套一個外杯",
+          "把一次性杯子換成兩個較小杯",
+          "多索取一個不用的杯蓋"
+        ],
+        "a": 0,
+        "ex": "自備可重複使用的杯子能減少額外一次性用品。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-04",
+        "parentPatternId": "soc-b-u4-verify-claims",
+        "skill": "辨認宣傳",
+        "level": 1,
+        "q": "電視上說某種文具「大家都在買」。這句話首先是什麼？",
+        "opts": [
+          "吸引人購買的宣傳說法",
+          "證明適合每位學生的可靠資料",
+          "保證一定比較耐用的契約",
+          "規定每個人都應購買的校規"
+        ],
+        "a": 0,
+        "ex": "宣傳不等於證據，還需看實際用途與使用資訊。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-05",
+        "parentPatternId": "soc-b-u4-purchase-safety",
+        "skill": "查證網購前提",
+        "level": 2,
+        "q": "網路商品標注「顏色隨機」，但你只能用藍色交作業。付款前應怎麼做？",
+        "opts": [
+          "先確認賣家能不能指定藍色，不能時另找方案",
+          "先付款，再要求一定交付藍色",
+          "把隨機解釋成一定是藍色",
+          "只問同學最喜歡什麼顏色"
+        ],
+        "a": 0,
+        "ex": "付款前確認交易條件，避免買到不合用途的東西。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-06",
+        "parentPatternId": "soc-b-u4-transaction-check",
+        "skill": "安全的購後處理",
+        "level": 2,
+        "q": "回家發現新買的密封食品包裝破裂，該怎麼做？",
+        "opts": [
+          "先不食用，保留包裝與紀錄，請大人協助向店家反映",
+          "先吃一口看看有沒有問題",
+          "先丟掉所有能確認來源的資料",
+          "讓沒有買過的人替你開封判斷"
+        ],
+        "a": 0,
+        "ex": "不要為了測試而食用有風險的食品；保留資訊便於處理。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-07",
+        "parentPatternId": "soc-b-u4-reduce-waste",
+        "skill": "判斷環保宣稱",
+        "level": 2,
+        "q": "同樣能提供所需功能的兩款商品，一款外盒印滿綠葉，一款可更換零件且少包裝。哪項資訊較能支持減少廢棄物？",
+        "opts": [
+          "可更換零件且商品本身少包裝",
+          "外盒都是綠色",
+          "廣告背景有樹木",
+          "宣傳用語說「像森林一樣」"
+        ],
+        "a": 0,
+        "ex": "零件可換與減少包裝是具體可檢查的特性。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-08",
+        "parentPatternId": "soc-b-u4-reduce-waste",
+        "skill": "考量共享與使用頻率",
+        "level": 2,
+        "q": "班上只需要一次拍攝用的腳架，同學可以向圖書館借到。哪個做法符合需求又可減少購買？",
+        "opts": [
+          "依借用規則借用，用完完好歸還",
+          "每位同學各買一支",
+          "借來後不需記錄何時還",
+          "買一支但完全不使用"
+        ],
+        "a": 0,
+        "ex": "使用頻率低且能借到時，借用是可考慮的選擇。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-09",
+        "parentPatternId": "soc-b-u4-transaction-check",
+        "skill": "價格標示核對",
+        "level": 2,
+        "q": "同款本子的架上標價為 25 元，結帳畫面顯示 30 元。若還沒付款，合宜的第一步是什麼？",
+        "opts": [
+          "先有禮地向店員核對標價與結帳金額",
+          "自行拿取店內零錢補差額",
+          "因為金額不大就不能問",
+          "把價差解釋成店家必定故意"
+        ],
+        "a": 0,
+        "ex": "先釐清標示、條件與商品是否一致，不能只憑價差判定原因。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-10",
+        "parentPatternId": "soc-b-u4-verify-claims",
+        "skill": "宣稱與證據比較",
+        "level": 3,
+        "q": "商店甲聲稱「最環保」但不提供資料；商店乙說可回店補充並列出在哪裡補充。想降低一次性包裝，哪一步最有根據？",
+        "opts": [
+          "確認乙的補充點與時間自己用得到，再決定",
+          "只看哪個廣告比較響亮",
+          "只憑甲的「最」字就足以確定",
+          "把兩種商品都買一次再看哪包裝好看"
+        ],
+        "a": 0,
+        "ex": "可查明的補充方式比未提供證據的形容詞更有資訊。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-11",
+        "parentPatternId": "soc-b-u4-purchase-safety",
+        "skill": "比較商品規格與安全",
+        "level": 3,
+        "q": "為對花生過敏的來賓選點心。甲品配料含花生，乙品配料表看得清楚但警語不清楚。最安全的是哪個做法？",
+        "opts": [
+          "先不選甲或乙，請照顧者查明警語或改選安全資訊明確的食品",
+          "買甲，因為配料表很清楚",
+          "買乙，因為沒有看見警語就算安全",
+          "把標示擦掉再交給對方"
+        ],
+        "a": 0,
+        "ex": "已知含過敏原要避開；風險資訊看不清楚時應先核實。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-12",
+        "parentPatternId": "soc-b-u4-reduce-waste",
+        "skill": "綜合友善消費決策",
+        "level": 3,
+        "q": "家庭每週買洗衣用品。甲便宜但容器只能用一次；乙有補充服務，你家附近有店、總價不超預算。哪項結論恰當？",
+        "opts": [
+          "若乙功能符合需要，可以考慮補充以反覆使用容器",
+          "甲便宜就一定是唯一合理選項",
+          "只要可以補充，不管價格或功能都要買",
+          "要減少廢棄物就一定得停止所有清潔"
+        ],
+        "a": 0,
+        "ex": "將必要功能、價格、可行性與容器重複使用一起比較。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第4單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      }
+    ],
+    "soc-b-u5": [
+      {
+        "id": "soc-b-u5-01",
+        "parentPatternId": "soc-b-u5-place-name-clues",
+        "skill": "地名的用途",
+        "level": 1,
+        "q": "地圖和路牌使用地名，對人們最直接的幫助是什麼？",
+        "opts": [
+          "辨識與描述地方的位置",
+          "決定一天有幾個小時",
+          "讓所有地方的環境一樣",
+          "證明當地永遠不會改變"
+        ],
+        "a": 0,
+        "ex": "地方名稱有助辨識地點和溝通位置。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-02",
+        "parentPatternId": "soc-b-u5-place-name-clues",
+        "skill": "地名線索辨識",
+        "level": 1,
+        "q": "某個虛構聚落叫「溪邊」，哪一項最適合作為地名來源的初步猜測？",
+        "opts": [
+          "聚落和附近的溪流可能有關",
+          "居民以前全部以造船為生",
+          "全村的人都姓溪",
+          "這個地方一定沒有山"
+        ],
+        "a": 0,
+        "ex": "名稱字面可提供線索，但猜測還需要史料或訪談印證。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-03",
+        "parentPatternId": "soc-b-u5-historical-records",
+        "skill": "地名保存",
+        "level": 1,
+        "q": "哪一種資料最能保留較早用過的地名？",
+        "opts": [
+          "標有出版年份的舊地圖",
+          "今天還未寫內容的便條紙",
+          "一張無地點、無標題的新照片",
+          "附近超商最新打折海報"
+        ],
+        "a": 0,
+        "ex": "有年代的地圖能協助追查當時使用的地方名稱。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-04",
+        "parentPatternId": "soc-b-u5-oral-evidence",
+        "skill": "調查地名",
+        "level": 1,
+        "q": "想知道家鄉曾用過哪些舊稱，誰最可能提供可再查證的生活記憶？",
+        "opts": [
+          "在當地住過很久的居民",
+          "沒來過當地的陌生網友",
+          "只知道今日氣溫的播報者",
+          "一位不熟悉當地且不願回答的訪客"
+        ],
+        "a": 0,
+        "ex": "長住居民可能知道舊稱，但最好搭配其他來源核對。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-05",
+        "parentPatternId": "soc-b-u5-place-name-clues",
+        "skill": "地名與地形變化",
+        "level": 2,
+        "q": "舊地圖把某地標為「渡口邊」，如今附近已改建道路，也沒有再搭船。哪個解讀最合理？",
+        "opts": [
+          "舊地名可能保留過往交通或地形的記憶",
+          "有舊名便能證明每天還有渡船",
+          "沒有渡船，所以舊地圖一定是假的",
+          "一定有人造假才會留下不同名稱"
+        ],
+        "a": 0,
+        "ex": "環境和用途會改變，名稱可能沿用，不代表現況相同。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-06",
+        "parentPatternId": "soc-b-u5-historical-records",
+        "skill": "用多種資料查證",
+        "level": 2,
+        "q": "同學推測地名來自從前的樹林，哪一項做法有助於查證？",
+        "opts": [
+          "找舊地圖或地方誌，並詢問熟悉地方歷史的人",
+          "只把猜測改寫成更好聽的故事",
+          "問無法分辨位置的人是否喜歡樹",
+          "用今天手機桌布的圖案判斷"
+        ],
+        "a": 0,
+        "ex": "以保存的文件和在地人的證詞互相核對，比單靠猜測可靠。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-07",
+        "parentPatternId": "soc-b-u5-place-name-clues",
+        "skill": "由地名分辨可能線索",
+        "level": 2,
+        "q": "例：甲地舊名「瓦窯口」，乙地舊名「松林坡」。比較名稱字面，哪一項較合理？",
+        "opts": [
+          "甲可查窯業資料，乙可查植被或地勢",
+          "兩個名字都能直接證明當地現在有工廠",
+          "乙的「坡」證明那裡一定是平地",
+          "甲乙都不需要查其他資料就能定論"
+        ],
+        "a": 0,
+        "ex": "不同名稱可能提示產業或地形等線索，後續仍要查證。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-08",
+        "parentPatternId": "soc-b-u5-oral-evidence",
+        "skill": "辨識不確定性",
+        "level": 2,
+        "q": "居民甲說地名來自一座橋，居民乙說是因為某位人物。報告中怎麼寫較恰當？",
+        "opts": [
+          "記錄兩種說法與來源，說明仍待查證",
+          "把比較好聽的一種寫成已證實",
+          "只寫自己喜歡的，並刪掉訪談日期",
+          "把兩種拼在一起，不提是不同來源"
+        ],
+        "a": 0,
+        "ex": "不同說法可以並存；記錄來源和待核狀態能避免誤導。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-09",
+        "parentPatternId": "soc-b-u5-oral-evidence",
+        "skill": "訪談紀錄與尊重",
+        "level": 2,
+        "q": "訪問長輩對舊地名的記憶，想錄音時應怎麼做？",
+        "opts": [
+          "先說明對象、用途並詢問是否同意錄音",
+          "偷偷錄音才不會讓對方緊張",
+          "把他人電話和住址附在全班海報",
+          "若對方不同意，就把整段對話錄下來證明"
+        ],
+        "a": 0,
+        "ex": "錄音與公開應尊重受訪者意願，不蒐集多餘資料。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-10",
+        "parentPatternId": "soc-b-u5-historical-records",
+        "skill": "資料年代與可信度",
+        "level": 3,
+        "q": "資料甲：標示 1948 年的地圖寫「石埤」；資料乙：網路匿名貼文說「這從來都叫新苑」。要確認以前是否用過石埤，哪步較可靠？",
+        "opts": [
+          "查看地圖來源、版本及地點，另找同年代檔案比對",
+          "先以貼文語氣肯定為準",
+          "只看現在車站招牌且排除舊資料",
+          "把任何兩個不同名字都斷定為兩個地方"
+        ],
+        "a": 0,
+        "ex": "有年代和位置的資料可檢查；仍需查證來源及是否同一地點。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-11",
+        "parentPatternId": "soc-b-u5-cross-check-sources",
+        "skill": "地方線索推論界限",
+        "level": 3,
+        "q": "兩份不同年代的地圖與老照片都顯示「橋仔頭」原名區域有一座橋，但沒有記載命名經過。最準確的結論是？",
+        "opts": [
+          "橋與地名可能相關，但命名原因還要查證",
+          "已能證明由哪位人首次命名",
+          "只要有橋，就知道所有地名的成因",
+          "因為原因不明，所以地圖完全沒有價值"
+        ],
+        "a": 0,
+        "ex": "資料支持關聯，不足以證明誰命名或確切過程。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-12",
+        "parentPatternId": "soc-b-u5-cross-check-sources",
+        "skill": "整理地名調查證據",
+        "level": 3,
+        "q": "報告組找到地名變更公告，又訪問居民如何沿用舊稱。哪一項呈現方式最清楚？",
+        "opts": [
+          "區分官方名稱改變的時間與居民的日常稱呼，各附來源",
+          "只寫官方名稱，並說所有人從此都不用舊名",
+          "把居民說法當正式生效日期",
+          "不標年代，將兩個名字任意互換"
+        ],
+        "a": 0,
+        "ex": "正式名稱和民間使用是不同資訊，分開呈現能解釋表面差異。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第5單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      }
+    ],
+    "soc-b-u6": [
+      {
+        "id": "soc-b-u6-01",
+        "parentPatternId": "soc-b-u6-compare-history-evidence",
+        "skill": "地方歷史來源",
+        "level": 1,
+        "q": "下列哪一項最可能提供家鄉過去生活的證據？",
+        "opts": [
+          "附日期與地點的老照片",
+          "最近畫的未來城市想像圖",
+          "與家鄉無關的卡通角色卡",
+          "只有彩色筆痕的白紙"
+        ],
+        "a": 0,
+        "ex": "可定位年代和地點的老照片提供可調查的歷史線索。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-02",
+        "parentPatternId": "soc-b-u6-compare-history-evidence",
+        "skill": "記錄與口述",
+        "level": 1,
+        "q": "居民談起自己小時候如何到市場，這類資料可稱作什麼？",
+        "opts": [
+          "口述資料",
+          "今天的天氣實測",
+          "交通設施規格表",
+          "工廠商品價目表"
+        ],
+        "a": 0,
+        "ex": "由當事人口頭講述的記憶是口述資料。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-03",
+        "parentPatternId": "soc-b-u6-change-chronology",
+        "skill": "地方改變辨識",
+        "level": 1,
+        "q": "舊照片中公車站旁有稻田，今天同位置變成住宅。這是一個什麼例子？",
+        "opts": [
+          "同一地點的土地使用發生變化",
+          "兩個地點必然距離很遠",
+          "住家比稻田更早存在",
+          "照片的年份一定被改過"
+        ],
+        "a": 0,
+        "ex": "同位置從耕作空間變成住宅，是土地使用改變。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-04",
+        "parentPatternId": "soc-b-u6-preserve-local-history",
+        "skill": "保存地方故事",
+        "level": 1,
+        "q": "要讓未來的人理解今天社區的生活，什麼方法較有幫助？",
+        "opts": [
+          "留下附日期、地點、說明的照片和文字",
+          "每次整理資料就把日期抹掉",
+          "拍完照片不留內容說明也不分類",
+          "只保存最喜歡的表情符號"
+        ],
+        "a": 0,
+        "ex": "保留時間、地點及說明，未來才知道資料記錄的是什麼。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-05",
+        "parentPatternId": "soc-b-u6-compare-history-evidence",
+        "skill": "確認故事與證據",
+        "level": 2,
+        "q": "有人說某棟老屋曾是雜貨店。要檢驗說法，哪一項先做較合適？",
+        "opts": [
+          "找同一門牌的舊商店紀錄或照片，並詢問使用者",
+          "只看今天門上有沒有漂亮的門鈴",
+          "詢問不住此地且沒看過老屋的人是否喜歡購物",
+          "因為老屋漂亮，就直接認定一定是商店"
+        ],
+        "a": 0,
+        "ex": "舊紀錄、可辨認照片及相關人士說法有助交叉確認。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-06",
+        "parentPatternId": "soc-b-u6-change-chronology",
+        "skill": "比較新舊資料",
+        "level": 2,
+        "q": "同學想知道街道上的店家有哪些變化，以下哪一種比對最有效？",
+        "opts": [
+          "用同一街段的早期照片及現況紀錄比較",
+          "拿另一個城市的老照片和本地相比",
+          "只用網路熱門商店排行判斷",
+          "只訪問一人心中最喜歡的商店"
+        ],
+        "a": 0,
+        "ex": "要比較同一範圍、不同時間的資料，才有合適的比較基礎。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-07",
+        "parentPatternId": "soc-b-u6-respect-interviewee",
+        "skill": "尊重受訪者",
+        "level": 2,
+        "q": "受訪者講完故事後說不希望公開姓名。小組應怎麼做？",
+        "opts": [
+          "若已獲同意分享內容，依約匿名並移除可辨認資訊",
+          "把姓名印在投影片角落，因為字很小",
+          "公布姓名以增加故事趣味",
+          "請其他人猜出是誰並回答"
+        ],
+        "a": 0,
+        "ex": "尊重同意範圍；匿名資訊也應避免能辨認出受訪者。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-08",
+        "parentPatternId": "soc-b-u6-change-chronology",
+        "skill": "時間線排序",
+        "level": 2,
+        "q": "資料記載：2004 年設立臨時市場、2009 年搬到新市場、2017 年改建新市場的入口。哪段事件應排在最前面？",
+        "opts": [
+          "設立臨時市場",
+          "搬到新市場",
+          "改建新市場入口",
+          "三件事同時發生"
+        ],
+        "a": 0,
+        "ex": "按年代由早到晚排序，2004 年最早。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-09",
+        "parentPatternId": "soc-b-u6-preserve-local-history",
+        "skill": "地方故事與行動",
+        "level": 2,
+        "q": "看到老聚落的故事導覽牌破損，同學想幫忙。哪項做法適當？",
+        "opts": [
+          "向管理單位反映，經同意可協助整理資料",
+          "自行把牌子拆下帶回家",
+          "在牌面寫上沒查證的文字",
+          "上網公開住戶電話要求他們修"
+        ],
+        "a": 0,
+        "ex": "先由有權管理者處理；可以用查證資料和合規方式協助。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-10",
+        "parentPatternId": "soc-b-u6-compare-history-evidence",
+        "skill": "資料差異的合理說明",
+        "level": 3,
+        "q": "老店照片標 1995 年拍攝；報紙記載這家店 1998 年才首次舉行「改裝開幕」。兩者是否一定矛盾？",
+        "opts": [
+          "不一定，店家可能早已存在，後來改裝才另辦開幕",
+          "一定矛盾，早於改裝前不可能有任何照片",
+          "不矛盾，所以不需要核對兩份資料是不是同一家店",
+          "一定是因為報紙比照片出現得早"
+        ],
+        "a": 0,
+        "ex": "「改裝開幕」不等於最初創店；仍要確認兩者指同一場所。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-11",
+        "parentPatternId": "soc-b-u6-compare-history-evidence",
+        "skill": "證據與感受的區別",
+        "level": 3,
+        "q": "訪談甲說老市場以前「很熱鬧」，資料乙統計那時有 32 攤。報告如何寫較精確？",
+        "opts": [
+          "引述甲是個人印象，乙是有來源的攤數紀錄",
+          "把 32 攤寫成每位訪客的同一感受",
+          "把「很熱鬧」當成精確的客流量",
+          "兩種資料性質不同，所以不能一同呈現"
+        ],
+        "a": 0,
+        "ex": "主觀記憶和量化紀錄可互補，但不得互相替代。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-12",
+        "parentPatternId": "soc-b-u6-preserve-local-history",
+        "skill": "比較建設的不同影響",
+        "level": 3,
+        "q": "舊渡口變成公園；有人喜歡新的散步空間，有人擔心渡口故事被忘記。哪項方案兼顧兩種需要？",
+        "opts": [
+          "保留開放的散步區，核實史料後加歷史解說",
+          "拆掉所有舊資料，只要步道平整就好",
+          "取消所有公園活動，不讓任何人走進去",
+          "只掛一張不知來源的照片，寫下確定結論"
+        ],
+        "a": 0,
+        "ex": "公共用途與歷史保存可以並行，解說內容仍須查證。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：第6單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      }
+    ],
+    "soc-b-project": [
+      {
+        "id": "soc-b-project-01",
+        "parentPatternId": "soc-b-project-investigation-design",
+        "skill": "提出探究問題",
+        "level": 1,
+        "q": "想進行「家鄉特派員」調查，哪個問題最容易用實際觀察開始？",
+        "opts": [
+          "附近公園下午有哪些活動？",
+          "全世界每個人的童年是否一樣？",
+          "一千年後每家店會賣什麼？",
+          "所有地方的歷史有幾頁？"
+        ],
+        "a": 0,
+        "ex": "範圍、地點和時段明確才便於實地觀察。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-02",
+        "parentPatternId": "soc-b-project-evidence-interpretation",
+        "skill": "紀錄基本欄位",
+        "level": 1,
+        "q": "做社區觀察紀錄時，哪一組欄位最基本？",
+        "opts": [
+          "日期、地點、看到的情況",
+          "最喜歡的零食、球衣號碼、家中門牌",
+          "只寫一個形容詞",
+          "只留下拍攝裝置的品牌"
+        ],
+        "a": 0,
+        "ex": "日期、地點和所見能讓資料日後可查、可比較。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-03",
+        "parentPatternId": "soc-b-project-recording-consent",
+        "skill": "分工概念",
+        "level": 1,
+        "q": "小組進行採訪，記錄員最主要的任務是什麼？",
+        "opts": [
+          "依約記下所需資訊和來源",
+          "替其他人決定所有答案",
+          "將自己猜的內容加進訪談紀錄",
+          "未經同意公布被訪者個資"
+        ],
+        "a": 0,
+        "ex": "記錄應忠實、可查證，並遵守同意範圍。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-04",
+        "parentPatternId": "soc-b-project-present-improve",
+        "skill": "成品與目的",
+        "level": 1,
+        "q": "完成公園觀察後，要讓同學看懂改進建議，哪種做法較合適？",
+        "opts": [
+          "做一張標明地點、問題及建議的簡單示意圖",
+          "貼一張不加說明的風景照",
+          "只公布組員選擇的顏色",
+          "只把照片依檔案大小排序"
+        ],
+        "a": 0,
+        "ex": "地點、證據和建議一併呈現，讀者才能知道如何對應。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-05",
+        "parentPatternId": "soc-b-project-investigation-design",
+        "skill": "從問題挑工具",
+        "level": 2,
+        "q": "要調查「從校門到圖書館有幾處路口需要等號誌」，哪種方法較適合？",
+        "opts": [
+          "跟老師或家長走同一條安全路線，逐個路口記錄",
+          "在家猜路口數目",
+          "只查圖書館開門時間",
+          "看到第一處路口後就填寫總數"
+        ],
+        "a": 0,
+        "ex": "選與問題直接相關且安全的觀察路線，才能得到可核對的資料。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-06",
+        "parentPatternId": "soc-b-project-investigation-design",
+        "skill": "訪談題目設計",
+        "level": 2,
+        "q": "想知道居民為什麼喜歡去老市場，哪一句問法較開放且不暗示答案？",
+        "opts": [
+          "你去老市場時，最常做什麼？為什麼？",
+          "老市場這麼好，你當然每天都去吧？",
+          "你一定是因為那裡最便宜才去，對吧？",
+          "大家都不喜歡老市場，你也同意吧？"
+        ],
+        "a": 0,
+        "ex": "開放且不帶立場的問題較能取得受訪者自己的理由。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-07",
+        "parentPatternId": "soc-b-project-evidence-interpretation",
+        "skill": "觀察與推測分開",
+        "level": 2,
+        "q": "記錄寫「放學時有多台車停在轉彎口；我猜是家長接孩子」。報告應如何分類？",
+        "opts": [
+          "停車是觀察；接孩子的原因是推測",
+          "兩項都是已證實的事實",
+          "兩項都不算可寫的資訊",
+          "接孩子才是觀察，停車是不可靠的推測"
+        ],
+        "a": 0,
+        "ex": "看見車停著不等於知道駕駛目的，應把看到的與猜想分開。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-08",
+        "parentPatternId": "soc-b-project-recording-consent",
+        "skill": "尊重受訪者與使用範圍",
+        "level": 2,
+        "q": "一張家鄉調查照片看得見路人的臉，而小組只是要說明步道寬度。怎麼做較合適？",
+        "opts": [
+          "改拍不含臉的步道或使用簡圖",
+          "把姓名或住址一起補上讓照片可信",
+          "只要沒問過就當作取得同意",
+          "把照片張貼到更多地方再處理"
+        ],
+        "a": 0,
+        "ex": "為說明步道不需要收錄可辨認路人，應減少不必要個人資訊。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-09",
+        "parentPatternId": "soc-b-project-present-improve",
+        "skill": "成果回饋與修正",
+        "level": 2,
+        "q": "報告後同學指出，你畫的路線把東西方向弄反。小組最合理的反應是？",
+        "opts": [
+          "回看地圖與紀錄，若確定有誤就更正並註明",
+          "因為已報告過就不能修",
+          "把提出意見的同學從報告刪掉",
+          "立刻改掉任何被質疑的文字，不必查證"
+        ],
+        "a": 0,
+        "ex": "回饋有助修正，但需先與來源比對，再保留透明的修正紀錄。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-10",
+        "parentPatternId": "soc-b-project-investigation-design",
+        "skill": "公平比較設計",
+        "level": 3,
+        "q": "哪個設計比較適合回答「平日與週末的同一社區公園使用者有何不同」？",
+        "opts": [
+          "在同一入口、同一時段、同一分類方式，分平日和週末觀察",
+          "平日早上在公園、週末晚上改去市場",
+          "只在一個下雨的平日上午觀察",
+          "詢問公園附近商店有哪些商品"
+        ],
+        "a": 0,
+        "ex": "固定地點、時段和分類，才能聚焦比較日期種類的差異。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-11",
+        "parentPatternId": "soc-b-project-present-improve",
+        "skill": "證據對應提案",
+        "level": 3,
+        "q": "訪談中很多人說「市場附近缺少清楚的公車指引」，現場觀察也看到有人反覆問路。哪一項提案最符合資料？",
+        "opts": [
+          "先建議在常迷路的位置加公車方向指示，再觀察是否改善",
+          "立刻提議增加所有路段停車位",
+          "只因朋友喜歡植物就先取消公車站",
+          "因為有人問路，所以所有居民都不認識市場"
+        ],
+        "a": 0,
+        "ex": "提案需對應實際證據，並可觀察效果是否改善。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-project-12",
+        "parentPatternId": "soc-b-project-evidence-interpretation",
+        "skill": "不過度推論",
+        "level": 3,
+        "q": "小組只訪問了四位使用者，其中三位希望添椅子。報告應怎麼寫？",
+        "opts": [
+          "說明是四位訪談中的三位，若要得知普遍需求應補調查",
+          "寫九成居民一定同意添椅子",
+          "寫所有沒受訪的人都反對",
+          "寫因為未訪問全部居民所以不存在任何建議"
+        ],
+        "a": 0,
+        "ex": "小樣本可提供線索，不能代表未調查的所有居民。",
+        "sourceEvidence": [
+          {
+            "source": "societyKangH3bBaps112",
+            "locator": "教材內容：主題探究與實作；目標7"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      }
     ]
   },
-  "updated": "2026-12-10"
+  "updated": "2026-12-12"
 }
