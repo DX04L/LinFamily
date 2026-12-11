@@ -222,6 +222,7 @@
         const until=part==='tail'?2600:1800; // Same durations as the native part hover.
         if (!reaction || reaction.part!==part || now-reaction.at>=until) reaction={part,at:now,until};
       },
+      clearReaction() { reaction=null; },
       paint(v,now){
       const p=pose(v);
       if (lastPose !== v) { lastPose=v;
@@ -307,9 +308,12 @@
           const result=original.apply(this,[...target.point,...rest]);
           // Use the native reaction state as acceptance, preserving each part cooldown.
           const k=target.key;
-          if (method==='hover'&&view&&['pawL','pawR','tail'].includes(k)) {
+          if (method==='hover'&&view&&['pawL','pawR','tail','body'].includes(k)) {
             const state=cat.state();
             if ((k==='pawL'&&state.handL==='wave')||(k==='pawR'&&state.handR==='wave')||(k==='tail'&&state.tailMode==='tickle')) view.react(k,performance.now());
+            // An accepted torso hover takes over immediately, rather than waiting for
+            // the preceding paw/tail's native effect to expire on its own.
+            if (k==='body'&&state.bodyMode==='wiggle'&&state.headMode==='bounce') view.clearReaction();
           }
           return result;
         };
