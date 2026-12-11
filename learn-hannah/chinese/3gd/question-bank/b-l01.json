@@ -1,0 +1,301 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l01",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "課程焦點及字表核對；同版正式卷尚未讀到",
+  "sources": [
+    {
+      "name": "2026導讀",
+      "url": "https://likethinking.com/blog/educating-beyond-textbooks-the-most-beautiful-form"
+    },
+    {
+      "name": "2025語文焦點",
+      "url": "https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html"
+    },
+    {
+      "name": "2022生字目錄",
+      "url": "https://file.go100.com.tw/20220126/20220126-table-class.pdf"
+    },
+    {
+      "sourceId": "inc-113-c-b-mid-01",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "五1"
+    },
+    {
+      "sourceId": "paired-22b15df29d6c3e5a",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 114,
+      "locator": "p2 題2"
+    },
+    {
+      "sourceId": "paired-91036aacc9b1fdaa",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p1 題2"
+    },
+    {
+      "sourceId": "paired-73213ce12780e89e",
+      "name": "111學年私人原卷配對",
+      "type": "school-exam",
+      "read": "paired-visual",
+      "year": 111,
+      "locator": "p2 七4"
+    }
+  ],
+  "items": [
+    {
+      "id": "pun-1-0",
+      "skill": "pun",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪句最能表現聯想？",
+        "opts": [
+          "白雲像一隻大白兔。",
+          "天上有雲。",
+          "今天是星期四。",
+          "窗戶關著。"
+        ],
+        "a": 0,
+        "ex": "白雲像一隻大白兔。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "量詞用得正確的是？",
+        "opts": [
+          "一首歌曲",
+          "一枝歌曲",
+          "一顆歌曲",
+          "一條歌曲"
+        ],
+        "a": 0,
+        "ex": "一首歌曲"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-3-0",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個短語是形容外形再接動作？",
+        "opts": [
+          "長長的尾巴輕輕擺動",
+          "尾巴",
+          "擺動",
+          "長長的"
+        ],
+        "a": 0,
+        "ex": "長長的尾巴輕輕擺動"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "讀童詩時，哪個方式最能發現作者的想像？",
+        "opts": [
+          "找出事物與聯想到的形象",
+          "只數每行幾個字",
+          "只看頁碼",
+          "只找作者名字"
+        ],
+        "a": 0,
+        "ex": "找出事物與聯想到的形象"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-2-0",
+      "skill": "idea",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個最適合做觀雲童詩的主題？",
+        "opts": [
+          "用想像觀察景物的變化",
+          "背誦乘法表",
+          "整理書包",
+          "查地圖"
+        ],
+        "a": 0,
+        "ex": "用想像觀察景物的變化"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個量詞需要修正？",
+        "opts": [
+          "一隻歌",
+          "一朵雲",
+          "一對翅膀",
+          "一張紙"
+        ],
+        "a": 0,
+        "ex": "一隻歌"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-1-0",
+      "skill": "poly",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「模型」的「模」讀作？",
+        "opts": [
+          "ㄇㄛˊ",
+          "ㄇㄨˊ",
+          "ㄇㄛˋ",
+          "ㄇㄛˇ"
+        ],
+        "a": 0,
+        "ex": "ㄇㄛˊ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「搗亂」中「亂」表示什麼？",
+        "opts": [
+          "沒有秩序",
+          "非常安靜",
+          "仔細整理",
+          "速度很快"
+        ],
+        "a": 0,
+        "ex": "沒有秩序"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「撐」表示吃得過飽，而不是支撐或張開？",
+        "opts": [
+          "午飯吃太多，肚子很撐。",
+          "姐姐撐開雨傘。",
+          "哥哥撐開袋口。",
+          "工人用木棍撐住架子。"
+        ],
+        "a": 0,
+        "ex": "同一個字在不同語境可以有不同意思。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-113-c-b-mid-01",
+          "locator": "五1"
+        }
+      ],
+      "verification": "text-derived; official answers and full paper review pending"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "在童詩裡，雲朵落到傘面成為彩色小水珠。這種寫法最主要呈現什麼？",
+        "opts": [
+          "把自然的變化想像成美麗的畫面。",
+          "說明傘面一定有七種顏料。",
+          "表示雨水變成真的寶石。",
+          "證明雲朵不會帶來雨水。"
+        ],
+        "a": 0,
+        "ex": "童詩透過想像和色彩，呈現雲雨的美麗變化。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l01-rainbow-beads",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-22b15df29d6c3e5a",
+          "year": 114,
+          "locator": "p2 題2",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        },
+        {
+          "sourceId": "paired-91036aacc9b1fdaa",
+          "year": 112,
+          "locator": "p1 題2",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-22b15df29d6c3e5a",
+          "locator": "p2 題2"
+        },
+        {
+          "sourceId": "paired-91036aacc9b1fdaa",
+          "locator": "p1 題2"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "pun-2-0",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "童詩把天空的亮光寫成雲朵發出的電流，又把巨響寫成牠的吼聲。這兩個自然現象分別是什麼？",
+        "opts": [
+          "閃電、雷聲",
+          "彩虹、風聲",
+          "陽光、流水聲",
+          "雪花、鳥鳴"
+        ],
+        "a": 0,
+        "ex": "由瞬間亮光和天空的巨響推知閃電與雷聲。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l01-natural-phenomenon",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-73213ce12780e89e",
+          "year": 111,
+          "locator": "p2 七4",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-73213ce12780e89e",
+          "locator": "p2 七4"
+        }
+      ],
+      "verification": "依111原卷及解答段落或答案影像的考法製作原創變體，不計完整頻率"
+    }
+  ]
+}

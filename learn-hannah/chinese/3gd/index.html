@@ -19,34 +19,35 @@
     } catch (e) {}
   })();
 </script>
-<link rel="preload" href="lessons/index.json?v=20261207j" as="fetch" crossorigin>
-<link rel="stylesheet" href="../../school/course-list.css?v=2">
-<link rel="stylesheet" href="css/learn.css?v=20261207k">
-<script src="../../school/school-help.js?v=4"></script><script src="../../school/school-shared.js?v=7"></script></head>
+<link rel="preload" href="lessons/index.json?v=20261209-full3" as="fetch" crossorigin>
+<link rel="stylesheet" href="../../school/course-list.css?v=3">
+<link rel="stylesheet" href="css/learn.css?v=20261210-paper1">
+<script src="../../school/school-help.js?v=4"></script><script src="../../school/school-shared.js?v=8-offline-review"></script></head>
 <body>
 <header class="top">
   <button class="icon-btn" id="backBtn" aria-label="返回" hidden>‹</button>
   <h1 id="title">三年級國語</h1>
-  <div class="top-r">
+  <div class="top-r"><a class="btn ghost" href="../../school/exam.html?subject=chinese" aria-label="個人化模擬考" style="white-space:nowrap;font-size:14px">模擬考</a>
     <button class="pill" id="zyBtn" aria-pressed="true" title="注音開關">注音</button>
     <button class="icon-btn" id="setBtn" aria-label="設定" hidden>⚙</button>
     <button class="icon-btn" id="themeBtn" aria-label="畫面顏色">◐</button>
   </div>
 </header>
 
-<main id="app" aria-live="polite">
+<div style="max-width:720px;margin:12px auto;padding:0 16px" id="importEntry"><a href="../../school/question-import.html?subject=chinese" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 12px;border:1px solid var(--line,#aaa);border-radius:10px;color:var(--main);text-decoration:none;font-weight:600">＋ 自行加入考題</a></div><script>function showImportEntry(){document.getElementById("importEntry").hidden=!!location.hash.replace(/^#\/?/,"");}window.addEventListener("hashchange",showImportEntry);showImportEntry();</script><main id="app" aria-live="polite">
   <p class="loading">載入中…</p>
 </main>
 
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
 
 <script src="js/learn-hw.js?v=20261124t"></script>
-<script src="js/chinese-adaptive.js?v=20261208a"></script>
+<script src="js/chinese-input.js?v=20261210-paper3"></script>
+<script src="js/chinese-adaptive.js?v=20261210-paper3"></script>
 <script src="js/chinese-ciquan-sync.js?v=20261207v"></script>
 <script src="js/chinese-ciquan-fx.js?v=20261208a"></script>
-<script src="js/chinese-ciquan.js?v=20261208a"></script>
-<script src="../../school/course-list.js?v=2"></script>
-<script src="js/learn-app.js?v=20261207o"></script>
+<script src="js/chinese-ciquan.js?v=20261210-paper2"></script>
+<script src="../../school/course-list.js?v=3"></script>
+<script src="js/learn-app.js?v=20261210-paper1"></script>
 
 
 <link rel="stylesheet" href="../../../shared/engines/pinky-l/assistant.v1.css">
@@ -54,5 +55,7 @@
 <script src="../../../shared/engines/pinky-l/onboarding.v1.js" defer></script>
 <script src="../../../js/firebase-config.js?v=1" defer></script>
 <script src="../../../js/pinky-l-adapter.v2.js?v=1" data-app="chinese" data-role="小老師" data-root="#app" defer></script>
+<section id="schoolOfflineSection" style="max-width:720px;margin:12px auto;padding:0 16px"><button id="schoolOfflineSave" type="button">儲存國語生字詞供離線複習</button> <a href="../../offline/">離線複習</a><p id="schoolOfflineStatus" role="status"></p></section>
+<script src="../../../shared/offline/authorized-reading.v1.js"></script><script src="../../school/offline-review.js?v=1" data-kind="chinese"></script>
 </body>
 </html>

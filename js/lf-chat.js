@@ -93,6 +93,8 @@
     const PAGE = 50; let older = [], noMore = false, loadingOlder = false;
     let msgs = [], members = {}, phones = {}, reads = {}, pin = null, myRead = 0, seenTs = 0, firstOpen = true, reply = null, menuOpen = false;
     let bulkMode = '', bulkBusy = false;
+    let chatSession = 0, sendingText = null;
+    const replyInFlight = new Set();
     const bulkIds = new Set(), oldListeners = new Map();
     const hidden = new Set(JSON.parse(localStorage.getItem('linfamily_chat_hidden') || '[]'));
     const isSuper = () => role === 'superuser';
@@ -117,11 +119,14 @@
           <button class="lfc-ibtn" id="lfcOptions" aria-label="留言板選單" aria-expanded="false" aria-controls="lfcOptionsList">${IC.menu}</button>
           <div class="dk-menu lfc-options" id="lfcOptionsList" hidden>
             <button type="button" data-feature="photo">Photo</button>
-            <button type="button" data-feature="note">Note</button>
+            <button type="button" data-feature="note">Notes</button>
+            <button type="button" id="lfcMembers">成員</button>
+            <button type="button" data-feature="poll">家庭投票</button>
+            <button type="button" data-feature="event">家庭活動</button>
             <button type="button" id="lfcClearAll" hidden>清空所有對話</button>
           </div>
         </div>
-        <div class="lfc-findbar" id="lfcFindBar" hidden><span id="lfcFindN"></span><button id="lfcFindUp" title="上一則（較舊）">˄</button><button id="lfcFindDn" title="下一則（較新）">˅</button></div>
+        <div class="lfc-findbar" id="lfcFindBar" hidden><span id="lfcFindN" role="status" aria-live="polite"></span><button id="lfcFindUp" title="上一則／搜尋更早訊息">˄</button><button id="lfcFindDn" title="下一則（較新）">˅</button></div>
         <div class="lfc-pin" id="lfcPin" hidden>📢<span id="lfcPinText"></span><button id="lfcUnpin" title="取消公告">✕</button></div>
         <div class="lfc-list" id="lfcList"></div>
         <div class="lfc-reply" id="lfcReply" hidden>↩︎<span id="lfcReplyText"></span><button id="lfcReplyX">✕</button></div>
@@ -389,6 +394,9 @@
     let note = '';
     const feature = h('<dialog class="lf-dialog lf-family-feature" aria-labelledby="lfFamilyFeatureTitle"></dialog>');
     root.after(feature);
+    const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,getSession:()=>chatSession,getVisible:()=>visible,reminderToast:opt.toast,profile:prof,send,toast});
+    const messengerPreview = window.LFMessengerPreview?.create({getUser:()=>me,getSession:()=>chatSession,feature});
+    const familyAlbum = window.LFFamilyAlbum?.create({db,feature,h,getUser:()=>me,getSession:()=>chatSession,getPhotos:()=>chatPhotos(),isHidden:id=>hidden.has(id),loadOlder,historyEnd:()=>noMore,viewer,now:()=>FV.serverTimestamp()});
     let startedOutsideAlbum = false;
     function outsideAlbum(e) {
       if (!feature.hasAttribute('data-photo') || e.target !== feature) return false;
@@ -403,6 +411,9 @@
     function openFeature(id) {
       if (id === 'quick-drop') { if (me) window.CLCQuickDrop?.open({site:'lf',getUser:()=>me}); return; }
       if (!me || feature.open) return;
+      if (id === 'note') { openNotes(); return; }
+      if (id === 'photo' && familyAlbum) { setOptions(false); familyAlbum.open(); return; }
+      if (id === 'poll' || id === 'event') { setOptions(false); if (familyCollab) familyCollab.open(id); else toast('家庭協作模組未載入'); return; }
       setOptions(false);
       const photo = id === 'photo';
       feature.toggleAttribute('data-photo', photo);
@@ -447,6 +458,116 @@
       }
       feature.showModal();
     }
+    // Notes v2: the original private desktop note is kept intact. New notes have
+    // an explicit visibility and immutable owner/scope enforced by Firestore Rules.
+    function noteMillis(n) { return n?.updatedAt?.toMillis?.() || 0; }
+    function visibleNotes(items, scope, uid, q = '') {
+      const needle = q.trim().toLocaleLowerCase();
+      return items.filter(n => n.scope === scope && (scope === 'family' || n.owner === uid)
+        && (!needle || (n.title + '\n' + n.body).toLocaleLowerCase().includes(needle)))
+        .sort((a,b) => Number(b.pinned) - Number(a.pinned) || noteMillis(b) - noteMillis(a) || a.id.localeCompare(b.id));
+    }
+    function openNotes(source) {
+      if (!me || feature.open) return;
+      if (familyLayoutUid !== me.uid) return opt.toast('筆記尚未載入');
+      setOptions(false); feature.removeAttribute('data-photo'); feature.setAttribute('closedby','closerequest');
+      const uid = me.uid, session = chatSession, col = db.collection('lf_family_notes');
+      const shell = h('<div class="lf-note-shell"><h3 id="lfFamilyFeatureTitle">Notes</h3><div class="lf-note-tabs" role="group" aria-label="記事範圍"><button type="button" data-scope="private">個人</button><button type="button" data-scope="family">家庭共用</button></div><p class="lf-note-status" role="status"></p><div class="lf-note-content"></div><div class="lf-family-actions"><button type="button" class="lfc-gbtn" data-legacy>原本的個人筆記</button><button type="button" class="lfc-gbtn" data-close>關閉</button></div></div>');
+      feature.replaceChildren(shell); feature.showModal();
+      const q = s => shell.querySelector(s), content = q('.lf-note-content'), status = q('.lf-note-status');
+      const current = () => me?.uid === uid && chatSession === session && feature.open && feature.contains(shell);
+      let scope = 'private', items = [], fetchToken = 0;
+      const refresh = async () => {
+        const token = ++fetchToken, selected = scope;
+        content.replaceChildren(); status.textContent = '載入記事…';
+        shell.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.scope === selected)));
+        try {
+          const ref = selected === 'family' ? col.where('scope','==','family') : col.where('owner','==',uid);
+          const result = await ref.get();
+          if (!current() || token !== fetchToken) return;
+          items = result.docs.map(d => ({...d.data(),id:d.id}));
+          status.textContent = ''; showList();
+        } catch (e) {
+          if (!current() || token !== fetchToken) return;
+          status.textContent = e?.code === 'permission-denied' ? '新版記事本尚未開放，請確認 Firebase 規則已發布。原本的個人筆記仍可使用。' : '記事載入失敗，請重試。';
+          content.replaceChildren(); const retry = h('<button type="button" class="lfc-gbtn">重試</button>'); retry.onclick = refresh; content.append(retry);
+        }
+      };
+      function showList() {
+        const wrap = h('<div><div class="lf-note-tools"><input type="search" aria-label="搜尋記事" placeholder="搜尋記事"><button type="button" class="lfc-pbtn" data-new>＋ 新增</button></div><div class="lf-note-list"></div></div>');
+        content.replaceChildren(wrap); const searchBox = wrap.querySelector('input'), rows = wrap.querySelector('.lf-note-list');
+        const paint = () => {
+          rows.replaceChildren();
+          for (const n of visibleNotes(items,scope,uid,searchBox.value)) {
+            const b = h('<button type="button" class="lf-note-row"><strong></strong><span></span><small></small></button>');
+            b.querySelector('strong').textContent = (n.pinned ? '📌 ' : '') + n.title;
+            b.querySelector('span').textContent = n.body;
+            b.querySelector('small').textContent = n.owner === uid ? '我' : prof(n.owner).name;
+            b.onclick = () => showEditor(n); rows.append(b);
+          }
+          if (!rows.childElementCount) rows.textContent = '沒有記事。';
+        };
+        searchBox.oninput = paint; wrap.querySelector('[data-new]').onclick = () => showEditor(null); paint();
+      }
+      function showEditor(n, seed = '') {
+        ++fetchToken; status.textContent = '';
+        const editable = !n || n.owner === uid;
+        const form = h('<form class="lf-note-editor"><label>標題<input required maxlength="120" name="title"></label><label>內容<textarea rows="7" maxlength="10000" name="body"></textarea></label><label class="lf-note-pin"><input type="checkbox" name="pinned">置頂</label><p class="lf-note-status" role="status"></p><div class="lf-family-actions"><button type="button" class="lfc-gbtn" data-back>返回</button><button type="submit" class="lfc-pbtn">儲存</button></div></form>');
+        content.replaceChildren(form);
+        const title = form.elements.title, body = form.elements.body, pinned = form.elements.pinned, save = form.querySelector('[type=submit]'), msg = form.querySelector('[role=status]');
+        title.value = n?.title || ''; body.value = n?.body || seed; pinned.checked = !!n?.pinned;
+        title.readOnly = body.readOnly = !editable; pinned.disabled = !editable; save.hidden = !editable;
+        const scopeControl = !n ? h('<label>記事範圍<select name="scope"><option value="private">個人</option><option value="family">家庭共用</option></select></label>') : null;
+        if (scopeControl) { form.prepend(scopeControl); scopeControl.querySelector('select').value = scope; }
+        const chosenScope = () => n?.scope || scopeControl.querySelector('select').value;
+        const describeScope = () => { msg.textContent = chosenScope() === 'family' ? '家庭成員皆可閱讀；只有作者可修改或刪除。' : '個人記事，其他家庭成員無法閱讀。'; };
+        if (scopeControl) scopeControl.querySelector('select').onchange = describeScope;
+        describeScope();
+        form.querySelector('[data-back]').onclick = refresh;
+        let busy = false;
+        const lock = on => { busy = on; save.disabled = on; title.readOnly = body.readOnly = on || !editable; pinned.disabled = on || !editable; if (scopeControl) scopeControl.querySelector('select').disabled = on; form.querySelector('[data-back]').disabled = on; };
+        form.onsubmit = async e => {
+          e.preventDefault(); if (!current() || busy || !editable || !title.value.trim()) return;
+          const targetScope = chosenScope();
+          const patch = {title:title.value.trim(),body:body.value,pinned:pinned.checked,updatedAt:FV.serverTimestamp()};
+          lock(true);
+          try {
+            if (n) await db.runTransaction(async tx => {
+              const ref = col.doc(n.id), latest = await tx.get(ref);
+              if (!latest.exists || noteMillis(latest.data()) !== noteMillis(n)) throw Error('記事已在另一裝置修改，請返回重新載入。');
+              tx.update(ref,patch);
+            });
+            else await col.add({...patch,owner:uid,scope:targetScope,createdAt:FV.serverTimestamp()});
+            if (current() && content.contains(form)) { scope = targetScope; await refresh(); }
+          } catch(e) { if (current() && content.contains(form)) { msg.textContent = e?.code === 'permission-denied' ? '沒有寫入權限，請確認 Firebase 規則已發布。' : '儲存失敗：' + (e?.message || '請重試'); lock(false); } }
+        };
+        if (n && editable) {
+          const del = h('<button type="button" class="lfc-gbtn">刪除記事</button>'); let armed = false;
+          del.onclick = async () => {
+            if (busy || !current()) return;
+            if (!armed) { armed = true; del.textContent = '再次按下確認刪除'; return; }
+            lock(true); del.disabled = true;
+            try {
+              await db.runTransaction(async tx => {
+                const ref = col.doc(n.id), latest = await tx.get(ref);
+                if (!latest.exists || noteMillis(latest.data()) !== noteMillis(n)) throw Error('記事已變更，請重新載入。');
+                tx.delete(ref);
+              });
+              if (current() && content.contains(form)) await refresh();
+            } catch(e) { if (current() && content.contains(form)) { msg.textContent = '刪除失敗，請重新載入後重試。'; lock(false); del.disabled = false; armed = false; del.textContent = '刪除記事'; } }
+          }; form.append(del);
+        }
+      }
+      shell.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => {
+        // Change scope only from list, never silently move an existing note.
+        if (content.querySelector('.lf-note-editor')) { status.textContent = '請先儲存或返回，再切換記事範圍。'; return; }
+        scope = b.dataset.scope; refresh();
+      });
+      q('[data-close]').onclick = () => feature.close();
+      q('[data-legacy]').onclick = () => { feature.close(); openFeature('legacy-note'); };
+      if (source) { shell.querySelector('[data-scope="private"]').setAttribute('aria-pressed','true'); showEditor(null,source); } else refresh();
+    }
+    $('lfcMembers').onclick = () => { setOptions(false); if (me) memberList(); };
     options.querySelectorAll('[data-feature]').forEach(b => {
       b.onclick = () => { optionsButton.focus(); openFeature(b.dataset.feature); };
     });
@@ -508,7 +629,7 @@
         if (!latest.length) older = []; // 全部清空
         else { const ids = new Set(latest.map(m => m.id)), first = latest[0].t; // 新訊息把舊的擠出監聽範圍：留在 older，不會從畫面消失
           older = older.concat(msgs.filter(m => !ids.has(m.id) && m.t < first)).filter((m, i, a) => a.findIndex(x => x.id === m.id) === i).sort((a, b) => a.t - b.t); }
-        if (s.docs.length < PAGE) noMore = true;
+        if (s.docs.length < PAGE && !s.metadata.fromCache && !s.metadata.hasPendingWrites) noMore = true;
         const latestIds = new Set(latest.map(m => m.id));
         older = older.filter(m => !latestIds.has(m.id));
         msgs = older.concat(latest);
@@ -558,10 +679,40 @@
     list.addEventListener('load', () => { if (stick) toBottom(); }, true); // 照片載入後高度變了，仍停在最新
     const nearBottom = () => list.scrollHeight - list.scrollTop - list.clientHeight < 80;
     const toBottom = () => { list.scrollTop = list.scrollHeight; };
+    function safeChatUrl(raw) {
+      try {
+        const u = new URL(raw);
+        return ['https:','http:'].includes(u.protocol) && !u.username && !u.password && u.hostname ? u : null;
+      } catch (_) { return null; }
+    }
     function textHtml(m) {
-      let s = esc(m.text || '').replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
-      (m.mentions || []).forEach(uid => { const n = esc('@' + prof(uid).name); s = s.split(n).join(`<span class="lfc-ment">${n}</span>`); });
-      s = s.replace(/@pinky/gi, x => `<span class="lfc-ment">${x}</span>`);
+      const text = String(m.text || ''), links = /https?:\/\/[^\s<>"']+/gi;
+      const names = (m.mentions || []).map(uid => '@' + prof(uid).name).filter(n => n.length > 1);
+      const highlight = raw => {
+        let out = esc(raw);
+        names.forEach(n => { const safe = esc(n); out = out.split(safe).join('<span class="lfc-ment">' + safe + '</span>'); });
+        return out.replace(/@pinky/gi,x=>'<span class="lfc-ment">' + x + '</span>');
+      };
+      let s = '', offset = 0, first = null;
+      for (const match of text.matchAll(links)) {
+        s += highlight(text.slice(offset,match.index));
+        const raw = match[0].replace(/[.,!?;:，。！？、；：）】》]+$/u,'');
+        const u = safeChatUrl(raw);
+        if (u) {
+          s += '<a href="' + esc(u.href) + '" target="_blank" rel="noopener noreferrer">' + esc(raw) + '</a>';
+          if (!first) first = u;
+        } else s += highlight(raw);
+        s += highlight(match[0].slice(raw.length));
+        offset = match.index + match[0].length;
+      }
+      s += highlight(text.slice(offset));
+      // No third-party metadata/image requests on chat render: private URLs stay private.
+      if (first) {
+        const host = first.host, path = first.pathname === '/' ? '' : first.pathname.slice(0,150);
+        s += '<a class="lfc-link-card" href="' + esc(first.href) + '" target="_blank" rel="noopener noreferrer"><strong>' + esc(host) + '</strong><small>' + esc(path || '開啟網站') + '</small><span>↗ 開啟連結</span></a>';
+        const previewId = typeof window !== 'undefined' ? window.LFMessengerPreview?.videoId(first.href) : '';
+        if(previewId) s += '<button type="button" class="lfc-item-link" data-preview-video="'+esc(previewId)+'">查看影片預覽</button>';
+      }
       return s;
     }
     function readCount(m) { let n = 0; for (const uid in reads) if (uid !== me.uid && reads[uid] >= m.t) n++; return n; }
@@ -582,7 +733,7 @@
         let body;
         if (m.img) body = `<div class="lfc-bub lfc-media"><img class="lfc-photo" src="${m.img}" alt="照片"></div>`;
         else if (m.stk) { body = `<div class="lfc-bub lfc-media lfc-stkbub"><div class="lfc-stk">${sticker(m.stk)}</div></div>`; }
-        else body = `<div class="lfc-bub">${m.replyTo ? `<div class="lfc-quote" data-go="${esc(m.replyTo.id)}">${esc(m.replyTo.name)}：${esc(m.replyTo.text)}</div>` : ''}${textHtml(m)}</div>`;
+        else body = `<div class="lfc-bub">${m.replyTo ? `<div class="lfc-quote" data-go="${esc(m.replyTo.id)}">${esc(m.replyTo.name)}：${esc(m.replyTo.text)}</div>` : ''}${textHtml(m)}${typeof m.itemId === 'string' && /^[A-Za-z0-9]{20}$/.test(m.itemId) ? `<button type="button" class="lfc-item-link" data-family-item="${esc(m.itemId)}">查看投票／活動</button>` : ''}</div>`;
         const rc = {}; Object.values(m.reacts || {}).forEach(e => rc[e] = (rc[e] || 0) + 1);
         const myE = (m.reacts || {})[me.uid];
         const reacts = Object.keys(rc).length ? `<div class="lfc-reacts">${Object.keys(rc).map(e => `<span data-emo="${e}" class="${e === myE ? 'mine' : ''}">${e}${rc[e] > 1 ? ' ' + rc[e] : ''}</span>`).join('')}</div>` : '';
@@ -610,17 +761,25 @@
       downBtn.hidden = !k; const b = downBtn.querySelector('b'); b.hidden = !k; b.textContent = k > 99 ? '99+' : k;
     }
     list.addEventListener('scroll', () => requestAnimationFrame(() => { downUpd(); if (list.scrollTop < 60) loadOlder(); }), { passive: true });
-    async function loadOlder() { // 捲到最上面：再讀更早的 PAGE 則
-      if (noMore || loadingOlder || !me || !msgs.length || !msgs[0].ts) return;
+    async function loadOlder() { // 捲到最上面或明確要求搜尋更早：逐頁載入
+      if (noMore) return 'end';
+      if (loadingOlder) return 'busy';
+      if (!me || !msgs.length || !msgs[0].ts) return 'unavailable';
+      const session = chatSession, uid = me.uid, oldest = msgs[0];
+      const current = () => chatSession === session && me?.uid === uid;
       loadingOlder = true;
       try {
-        const s = await db.collection('lf_chat_messages').orderBy('ts', 'desc').startAfter(msgs[0].ts).limit(PAGE).get();
-        if (s.docs.length < PAGE) noMore = true;
+        // Timestamp alone can skip messages sharing the page boundary timestamp.
+        const s = await db.collection('lf_chat_messages').orderBy('ts', 'desc')
+          .orderBy(firebase.firestore.FieldPath.documentId(), 'desc').startAfter(oldest.ts, oldest.id).limit(PAGE).get();
+        if (!current()) return 'stale';
+        if (s.docs.length < PAGE && !s.metadata.fromCache && !s.metadata.hasPendingWrites) noMore = true;
         const ids = new Set(msgs.map(m => m.id));
         const add = s.docs.map(d => Object.assign({ id: d.id }, d.data())).map(m => (m.t = ms(m.ts), m)).filter(m => !ids.has(m.id)).reverse();
         if (add.length) { const h = list.scrollHeight; older = add.concat(older); msgs = add.concat(msgs); watchOlder(); render(); list.scrollTop += list.scrollHeight - h; }
-      } catch (e) { console.warn('留言板', e); }
-      finally { loadingOlder = false; }
+        return noMore ? 'end' : add.length ? 'loaded' : 'unavailable';
+      } catch (e) { console.warn('留言板', e); return current() ? 'error' : 'stale'; }
+      finally { if (current()) loadingOlder = false; }
     }
 
     // Keep loaded historical messages in sync without reading unloaded history.
@@ -639,21 +798,49 @@
     // ---------- 傳送 ----------
     async function send(data) {
       if (!me) return false;
-      const d = Object.assign({ uid: me.uid, ts: FV.serverTimestamp() }, data);
-      if (reply) { d.replyTo = reply; setReply(null); }
+      const session = chatSession, uid = me.uid, senderName = prof(uid).name;
+      const current = () => chatSession === session && me?.uid === uid;
+      const d = Object.assign({ uid, ts: FV.serverTimestamp() }, data);
+      const attached = reply && !replyInFlight.has(reply) ? reply : null;
+      if (attached) { d.replyTo = attached; replyInFlight.add(attached); }
       try {
-        await db.collection('lf_chat_messages').add(d); setTimeout(toBottom, 50);
-        if (window.CLCPush) window.CLCPush.notify('chat_new', { name: prof(me.uid).name, text: d.text || (d.img ? '傳送了照片' : d.stk ? '傳送了貼圖' : '傳送了訊息') }) // 推播（shared/push/）
-          .then(r => { if (r && !r.ok) console.warn('推播失敗', r.error); }).catch(e => console.warn('推播失敗', e));
-        return true;
+        await db.collection('lf_chat_messages').add(d);
+      } catch (e) {
+        if (current()) toast('傳送失敗：' + ((e && e.code) || e));
+        console.warn(e);
+        return false;
+      } finally {
+        if (attached) replyInFlight.delete(attached);
       }
-      catch (e) { toast('傳送失敗：' + ((e && e.code) || e)); console.warn(e); return false; }
+      // A successful write must never be reported as failed due to a notification error.
+      if (current()) {
+        if (attached && reply === attached) setReply(null);
+        setTimeout(() => { if (current()) toBottom(); }, 50);
+        try {
+          if (window.CLCPush) Promise.resolve(window.CLCPush.notify('chat_new', { name: senderName, text: d.text || (d.img ? '傳送了照片' : d.stk ? '傳送了貼圖' : '傳送了訊息') }))
+            .then(r => { if (r && !r.ok) console.warn('推播失敗', r.error); }).catch(e => console.warn('推播失敗', e));
+        } catch (e) { console.warn('推播失敗', e); }
+      }
+      return true;
     }
-    function sendText() {
-      const text = input.value.trim(); if (!text) return;
+    async function sendText() {
+      if (!me || sendingText) return false;
+      const draft = input.value, text = draft.trim(); if (!text) return false;
+      const token = {}, session = chatSession, uid = me.uid;
+      sendingText = token; sendIcon(); $('lfcSugg').hidden = true;
+      const current = () => chatSession === session && me?.uid === uid && sendingText === token;
       const mentions = Object.keys(members).filter(uid => text.includes('@' + members[uid].name));
-      input.value = ''; grow(); $('lfcSugg').hidden = true;
-      send(mentions.length ? { text, mentions } : { text }).then(ok => { if (ok && /@pinky/i.test(text)) askPinky(text); });
+      try {
+        const ok = await send(mentions.length ? { text, mentions } : { text });
+        if (current()) {
+          // Keep the draft on failure; never replace a newer draft edited while waiting.
+          if (ok && input.value === draft) { input.value = ''; grow(); }
+          if (ok && /@pinky/i.test(text)) askPinky(text);
+        }
+        return ok;
+      } finally {
+        if (current()) { sendingText = null; sendIcon(); }
+      }
     }
     // ---------- @PINKY-L AI 小幫手（打 @Pinky 舊寫法也會叫到）（只在聊天室裡回覆文字） ----------
     let pinkyBusy = false;
@@ -1171,7 +1358,7 @@
       start();
     }
     function grow() { input.style.height = 'auto'; input.style.height = Math.min(120, input.scrollHeight) + 'px'; }
-    function sendIcon() { const t = !!input.value.trim(), b = $('lfcSend'); if (b.dataset.t === String(t)) return; b.dataset.t = String(t); b.innerHTML = t ? IC.send : IC.mic; b.title = t ? '傳送' : '語音訊息'; b.classList.toggle('on', t); }
+    function sendIcon() { const t = !!input.value.trim(), b = $('lfcSend'); b.disabled = !!sendingText; if (b.dataset.t === String(t)) return; b.dataset.t = String(t); b.innerHTML = t ? IC.send : IC.mic; b.title = t ? '傳送' : '語音訊息'; b.classList.toggle('on', t); }
     input.addEventListener('input', () => { grow(); suggest(); sendIcon(); });
     input.addEventListener('focus', () => { $('lfcTools').hidden = true; $('lfcMore').hidden = false; });
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); sendText(); sendIcon(); } });
@@ -1286,6 +1473,8 @@
       if (bulkMode) { const row = e.target.closest('.lfc-row'); if (row) { e.preventDefault(); e.stopPropagation(); if (!bulkBusy && bulkEligible(msgs.find(m => m.id === row.dataset.id))) { const id = row.dataset.id; bulkIds.has(id) ? bulkIds.delete(id) : bulkIds.add(id); paintBulk(); } } return; }
       const nm = e.target.closest('.lfc-name[data-at]'); if (nm) return insertAt(nm.dataset.at); // 點名字直接 @
       const av = e.target.closest('.lfc-av'); if (av) return av.dataset.uid ? profile(av.dataset.uid) : av.dataset.at ? insertAt(av.dataset.at) : undefined;
+      const preview = e.target.closest('[data-preview-video]'); if(preview)return messengerPreview?.open(preview.dataset.previewVideo);
+      const item = e.target.closest('[data-family-item]'); if (item) return familyCollab ? familyCollab.open(null,item.dataset.familyItem) : toast('家庭協作模組未載入');
       const q = e.target.closest('[data-go]'); if (q) return go(q.dataset.go);
       const ph = e.target.closest('.lfc-photo'); if (ph) return viewer(ph.closest('.lfc-row').dataset.id);
       const em = e.target.closest('[data-emo]'); if (em) return react(em.closest('.lfc-row').dataset.id, em.dataset.emo);
@@ -1300,20 +1489,47 @@
     $('lfcUnpin').onclick = () => confirmInChat('取消這則公告？', '取消公告', () => {
       db.collection('lf_chat_meta').doc('pin').set({ id: '' }).catch(() => toast('無法取消公告'));
     });
-    // 搜尋聊天內容（用分頁列的放大鏡）：打字時標出符合的訊息；Enter 跳到最新一則，再按 Enter 或 ˄ 往舊的找，˅ 往新的
-    let findQ = '', findHits = [], findI = -1;
+    // 只在明確要求往更早搜尋時讀取歷史；每次最多三頁，避免打字時大量讀取。
+    let findQ = '', findHits = [], findI = -1, findRun = null;
     function findMark() {
+      const selected = findHits[findI];
+      findHits = findQ ? msgs.filter(m => !m.unsent && !hidden.has(m.id) && ((m.text || '').toLowerCase().includes(findQ) || (m.bot === 'pinky' ? 'PINKY-L' : prof(m.uid).name).toLowerCase().includes(findQ))).map(m => m.id).reverse() : [];
+      findI = selected ? findHits.indexOf(selected) : -1;
       list.querySelectorAll('.lfc-qhit').forEach(r => r.classList.remove('lfc-qhit'));
       findHits.forEach(id => { const r = list.querySelector(`[data-id="${CSS.escape(id)}"]`); if (r) r.classList.add('lfc-qhit'); });
       $('lfcFindBar').hidden = !findQ;
-      $('lfcFindN').textContent = !findQ ? '' : !findHits.length ? '找不到符合的訊息' : findI < 0 ? findHits.length + ' 則符合，按 Enter 跳過去' : (findI + 1) + ' / ' + findHits.length;
+      const count = !findHits.length ? '目前沒有符合' : findI < 0 ? findHits.length + ' 則符合' : (findI + 1) + ' / ' + findHits.length;
+      $('lfcFindN').textContent = !findQ ? '' : findRun ? '搜尋更早訊息…' : count + (noMore ? '（已載入全部歷史）' : '（按 ˄ 繼續搜尋）');
+      $('lfcFindUp').disabled = !!findRun || (noMore && findI + 1 >= findHits.length);
+      $('lfcFindDn').disabled = !!findRun || findI <= 0;
     }
     function search(q) {
-      findQ = (q || '').toLowerCase(); findI = -1;
-      findHits = findQ ? msgs.filter(m => !m.unsent && !hidden.has(m.id) && ((m.text || '').toLowerCase().includes(findQ) || prof(m.uid).name.toLowerCase().includes(findQ))).map(m => m.id).reverse() : [];
+      const next = (q || '').trim().toLowerCase();
+      if (next !== findQ) { findQ = next; findHits = []; findI = -1; findRun = null; }
       findMark();
     }
-    function findStep(d) { if (!findHits.length) return; if (collapsed) setCollapsed(false); findI = Math.max(0, Math.min(findHits.length - 1, findI + d)); go(findHits[findI]); findMark(); }
+    async function findStep(d) {
+      if (!findQ || !me || findRun) return;
+      if (collapsed) setCollapsed(false);
+      findMark();
+      const jump = i => { findI = i; go(findHits[findI]); findMark(); };
+      if (d < 0) { if (findI > 0) jump(findI - 1); return; }
+      if (findI + 1 < findHits.length) { jump(findI + 1); return; }
+      if (noMore) return;
+      const token = {}, session = chatSession, uid = me.uid, q = findQ;
+      const current = () => findRun === token && chatSession === session && me?.uid === uid && findQ === q;
+      findRun = token; findMark();
+      try {
+        for (let n = 0; n < 3; n++) {
+          const status = await loadOlder();
+          if (!current()) return;
+          findMark();
+          if (findI + 1 < findHits.length) { jump(findI + 1); break; }
+          if (status === 'error' || status === 'unavailable') { toast('暫時無法讀取更早訊息，請再試一次'); break; }
+          if (status !== 'loaded' || noMore) break;
+        }
+      } finally { if (current()) { findRun = null; findMark(); } }
+    }
     $('lfcFindUp').onclick = () => findStep(1);
     $('lfcFindDn').onclick = () => findStep(-1);
 
@@ -1467,7 +1683,8 @@
         if (k === 'copy') navigator.clipboard.writeText(m.text).then(() => toast('已複製'), () => toast('無法複製'));
         if (k === 'share') share(m);
         if (k === 'desktop') savePinnedPhoto(id, true);
-        if (k === 'note' || k === 'album') toast(MENU[k][0] + '之後開放');
+        if (k === 'note') { if (m.text) openNotes(m.text.slice(0,10000)); else toast('目前可將文字訊息加入記事本'); }
+        if (k === 'album') openFeature('photo');
         if (k === 'pin') db.collection('lf_chat_meta').doc('pin').set({ id, name: prof(m.uid).name, text: m.text.slice(0, 120) }).then(() => toast('已設為公告'), () => toast('無法設為公告'));
         if (k === 'unsend' || k === 'del' || (k === 'silent' && isSuper())) beginBulk(k, id);
       });
@@ -1485,9 +1702,27 @@
         .then(() => { toast('電話已儲存'); o.close(); }, () => toast('無法儲存（請確認 Firestore 規則已發布）'));
     }
     function memberList() {
-      const ids = Object.keys(members).sort((a, b) => (a === me.uid ? -1 : b === me.uid ? 1 : members[a].name.localeCompare(members[b].name)));
-      const o = overlay(`<h3 style="margin:0 0 8px">成員 (${ids.length})</h3>${ids.map(uid => `<button class="lfc-mem" data-uid="${esc(uid)}"><span class="lfc-av">${face(members[uid].av)}</span>${esc(members[uid].name)}${uid === me.uid ? '（我）' : ''}</button>`).join('')}<button class="lfc-gbtn" data-close>關閉</button>`);
-      o.ov.addEventListener('click', e => { const b = e.target.closest('.lfc-mem'); if (b) { o.close(); profile(b.dataset.uid); } });
+      if (!me) return;
+      const uid = me.uid, session = chatSession;
+      const o = overlay('<h3 style="margin:0 0 8px">成員與通訊錄</h3><input type="search" class="lf-member-search" aria-label="搜尋成員或電話" placeholder="搜尋成員或電話"><div class="lf-member-list"></div><button class="lfc-gbtn" data-close>關閉</button>');
+      const input = o.q('input'), list = o.q('.lf-member-list');
+      const paint = () => {
+        if (me?.uid !== uid || chatSession !== session) return o.close();
+        const needle = input.value.trim().toLocaleLowerCase();
+        const ids = Object.keys(members).filter(id => !needle || (members[id].name || '').toLocaleLowerCase().includes(needle) || (phones[id] || '').includes(needle))
+          .sort((a,b) => (a === uid ? -1 : b === uid ? 1 : (members[a].name || '').localeCompare(members[b].name || '','zh-Hant')));
+        list.replaceChildren();
+        for (const id of ids) {
+          const b = h('<button class="lfc-mem" type="button"><span class="lfc-av"></span><span class="lf-member-info"><strong></strong><small></small></span></button>');
+          b.querySelector('.lfc-av').innerHTML = face(members[id].av);
+          b.querySelector('strong').textContent = (members[id].name || '家人') + (id === uid ? '（我）' : '');
+          b.querySelector('small').textContent = phones[id] || '尚未設定電話';
+          b.onclick = () => { o.close(); if (me?.uid === uid && chatSession === session) profile(id); };
+          list.append(b);
+        }
+        if (!ids.length) list.textContent = '沒有符合的成員。';
+      };
+      input.oninput = paint; paint();
     }
     function avatarPicker(first) {
       const p = prof(me.uid); let pick = p.av;
@@ -1518,9 +1753,9 @@
         batch.commit().then(() => o.close(), () => toast('無法儲存頭像'));
       };
     }
-    function viewer(id, pinnedPhoto) {
+    function viewer(id, pinnedPhoto, albumPhotos) {
       const recent = chatPhotos();
-      const pics = pinnedPhoto && !recent.some(m => m.id === id) ? [pinnedPhoto] : recent;
+      const pics = Array.isArray(albumPhotos) ? albumPhotos : pinnedPhoto && !recent.some(m => m.id === id) ? [pinnedPhoto] : recent;
       const index = pics.findIndex(m => m.id === id);
       if (index < 0) return;
       let i = index;
@@ -1546,12 +1781,17 @@
         const was = me && me.uid; me = r ? u : null; role = r || '';
         $('lfcClearAll').hidden = !isSuper();
         if (was !== (me && me.uid)) {
+          // Never let a pending write or draft affect another signed-in session.
+          familyCollab?.stopReminder();
+          ++chatSession; sendingText = null; replyInFlight.clear(); input.value = ''; setReply(null); grow(); sendIcon();
           exitBulk();
+          if (closeOverlay) closeOverlay(false);
+          document.querySelectorAll('.lfc-view').forEach(v=>v.remove());
           if (feature.open) feature.close();
           window.CLCQuickDrop?.close();
           setOptions(false);
           members = {};
-          msgs = []; older = []; noMore = false;
+          msgs = []; older = []; noMore = false; loadingOlder = false; search('');
           updatePhotoPreview();
           let cachedCollapsed = false;
           try { cachedCollapsed = !!me && localStorage.getItem(collapsedKey(me.uid)) === '1'; } catch (_) {}
@@ -1565,6 +1805,7 @@
         }
         if (!me) { stop(); msgs = []; list.replaceChildren(); opt.tabDot && opt.tabDot(false); return; }
         if (was !== me.uid) start();
+        familyCollab?.syncReminder();
       },
       account() { if (me) avatarPicker(false); },
       refreshBadge() { lastBadge = -1; dot(); },
@@ -1573,7 +1814,7 @@
       search, findNext: () => findStep(1),
       prepareSwipe() { familyDesk.relayout(); fit(); },
       show(on) {
-        visible = on; dot(); document.body.classList.toggle('lf-tab-family', on);
+        visible = on; familyCollab?.syncReminder(); dot(); document.body.classList.toggle('lf-tab-family', on);
         if (!on) {
           if (!bulkBusy) exitBulk();
           if (feature.open) feature.close();

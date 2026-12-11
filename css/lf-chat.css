@@ -339,3 +339,54 @@ html.dark .lfc-top { background:rgba(0,0,0,.22); border-bottom-color:rgba(255,25
 .lfc-bulkcheck[aria-pressed="true"] { background:#36764a; border-color:#36764a; }
 .lfc-bulkcheck:disabled { opacity:.25; cursor:default; }
 .lfc-bulk-mode .lfc-row .lfc-col { max-width:74%; }
+
+/* Notes v2 / contact list: existing family modal and theme tokens. */
+.lf-note-shell { display:grid; gap:12px; }
+.lf-note-tabs,.lf-note-tools { display:flex; gap:8px; align-items:center; }
+.lf-note-tabs button { flex:1; border:1px solid var(--border); background:var(--btn); color:var(--text); border-radius:10px; min-height:44px; cursor:pointer; }
+.lf-note-tabs button[aria-pressed="true"] { background:var(--pine); color:white; }
+.lf-note-tools input,.lf-note-editor input:not([type=checkbox]),.lf-member-search { width:100%; min-width:0; box-sizing:border-box; border:1px solid var(--border); background:var(--btn); color:var(--text); border-radius:10px; padding:10px; font:inherit; }
+.lf-note-tools button { width:auto; white-space:nowrap; margin:0; min-height:44px; }
+.lf-note-list,.lf-member-list { display:grid; gap:6px; max-height:44vh; overflow:auto; margin-top:10px; }
+.lf-note-row { display:grid; text-align:left; gap:3px; border:1px solid var(--border); border-radius:10px; padding:12px; background:var(--btn); color:var(--text); cursor:pointer; min-width:0; }
+.lf-note-row span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lf-note-row small,.lf-note-status,.lf-member-info small { color:var(--muted); font-size:12px; }
+.lf-note-status { margin:0; overflow-wrap:anywhere; }
+.lf-note-status:empty { display:none; }
+.lf-note-editor { display:grid; gap:12px; }
+.lf-note-editor label:not(.lf-note-pin) { display:grid; gap:5px; }
+.lf-note-pin { display:flex; gap:8px; align-items:center; }
+.lf-member-info { display:grid; gap:4px; min-width:0; overflow-wrap:anywhere; }
+.lf-note-editor [hidden] { display:none; }
+
+.lfc-link-card { display:grid; gap:3px; margin-top:8px; padding:9px 10px; border:1px solid currentColor; border-radius:10px; color:inherit; text-decoration:none; background:rgba(128,128,128,.08); min-width:0; overflow-wrap:anywhere; white-space:normal; }
+.lfc-link-card small { font-size:12px; opacity:.8; }
+.lfc-link-card span { font-size:12px; }
+.lf-note-editor select { width:100%; border:1px solid var(--border); background:var(--btn); color:var(--text); border-radius:10px; padding:9px; font:inherit; }
+
+.lfc-item-link { display:block; width:100%; margin-top:8px; min-height:40px; border:1px solid currentColor; border-radius:10px; background:rgba(128,128,128,.08); color:inherit; cursor:pointer; }
+.lf-collab-shell,.lf-collab-detail { display:grid; gap:12px; }
+.lf-collab-shell .lf-family-actions { flex-wrap:wrap; }
+.lf-collab-shell .lf-family-actions button { flex:1 1 100px; width:auto; min-height:44px; }
+.lf-collab-choice { display:flex; align-items:center; gap:8px; min-height:44px; padding:8px; border:1px solid var(--border); border-radius:10px; }
+.lf-collab-choice span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.lf-collab-options { display:grid; gap:8px; }
+.lf-collab-meta,.lf-collab-desc { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.lf-collab-meta { color:var(--muted); font-size:12px; }
+
+.lf-album-shell { display:grid; gap:12px; }
+.lf-album-shell .lf-family-actions { flex-wrap:wrap; }
+.lf-album-shell .lf-family-actions button { flex:1 1 100px; width:auto; min-height:44px; }
+.lf-album-shell [aria-pressed="true"] { background:var(--pine);color:white; }
+.lf-album-months { display:grid; gap:10px; max-height:50vh; overflow:auto; }
+.lf-album-months h4 { margin:8px 0; font-size:13px; color:var(--muted); }
+.lf-album-cell { position:relative; min-width:0; }
+.lf-album-cell button { width:100%; }
+.lf-album-cell label { position:absolute; top:3px; right:3px; background:var(--surface); border-radius:50%; padding:5px; min-width:28px; min-height:28px; display:grid; place-items:center; }
+.lf-album-cell input { width:18px;height:18px; }
+.lf-album-tools { margin:8px 0; }
+
+.lf-preview-panel { display:grid;gap:12px; }
+.lf-preview-panel [data-result] { display:grid;gap:6px; }
+.lf-preview-panel [data-result] img { width:100%;max-height:240px;object-fit:contain;border-radius:10px; }
+.lf-preview-panel p { margin:0;overflow-wrap:anywhere; }

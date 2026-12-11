@@ -101,6 +101,42 @@
           forceLogout: email => users().doc(email).update({ forceLogoutAt: now(), updatedAt: now() })
         },
         {
+          id: 'family-contacts', icon: '📞', title: '家庭通訊錄', type: 'custom',
+          desc: '管理 Messenger 現有成員的電話；不改動登入、角色或成員資格。電話只由 Superuser 編輯。',
+          async load() {
+            const [profiles, phones] = await Promise.all([db.collection('lf_chat_profiles').get(),db.collection('lf_chat_phones').get()]);
+            const values = new Map(phones.docs.map(d=>[d.id,d.data().phone || '']));
+            return profiles.docs.map(d=>({id:d.id,name:d.data().name || '家人',email:d.data().email || '',phone:values.get(d.id)||''}))
+              .sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
+          },
+          render(el, ui, contacts) {
+            const search = document.createElement('input'); search.type='search'; search.className='lfa-input'; search.placeholder='搜尋姓名或電話'; search.setAttribute('aria-label','搜尋通訊錄');
+            const rows = document.createElement('div'); el.append(search,rows);
+            function paint() {
+              rows.replaceChildren();
+              const needle=search.value.trim().toLocaleLowerCase();
+              for(const c of contacts.filter(x=>!needle || (x.name+' '+x.phone).toLocaleLowerCase().includes(needle))) {
+                const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)';
+                const label=document.createElement('strong');label.textContent=c.name;label.style.flex='1 1 100px';
+                const tel=document.createElement('input');tel.type='tel';tel.className='lfa-input';tel.value=c.phone;tel.maxLength=40;tel.setAttribute('aria-label',c.name+' 的電話');tel.style.flex='1 1 150px';
+                const save=document.createElement('button');save.className='lfa-btn lfa-btn-primary';save.type='button';save.textContent='儲存';
+                save.onclick=async()=>{
+                  const phone=tel.value.trim(),u=auth.currentUser;
+                  if(!u?.emailVerified || !SUPERUSERS.includes((u.email||'').toLowerCase()))return ui.toast('沒有修改權限',true);
+                  if(phone && !/^[+0-9 ()-]{1,40}$/.test(phone))return ui.toast('請輸入有效的電話格式',true);
+                  save.disabled=tel.disabled=true;
+                  try { await db.collection('lf_chat_phones').doc(c.id).set({phone});c.phone=phone;ui.toast('已儲存'); }
+                  catch(e){ui.toast(e?.code==='permission-denied'?'沒有寫入權限，請確認 Firebase 規則已發布。':'儲存失敗',true);}
+                  finally{save.disabled=tel.disabled=false;}
+                };
+                row.append(label,tel,save);rows.append(row);
+              }
+              if(!rows.childElementCount)rows.textContent='沒有符合的成員。';
+            }
+            search.oninput=paint;paint();
+          }
+        },
+        {
           id: 'sleep', icon: '🔒', title: '休眠與登出', type: 'form',
           desc: '套用所有使用者，以「最後一次操作」起算（App 關著的時間也算）。從 LinFamily 進來時套用，包含從 LF 點進去的 DX、YA、SR。休眠回 LF 的 Welcome，登出回 LF。改了約 1 分鐘內生效。',
           sections: [

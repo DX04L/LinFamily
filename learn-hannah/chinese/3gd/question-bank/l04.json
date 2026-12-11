@@ -1,0 +1,87 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "l04",
+  "curriculum": "南一三上",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "115新課，舊版第四課不混入；生字表、同版原卷待核，現為主題補充",
+  "sources": [
+    {
+      "name": "115課程目錄及公開練習索引",
+      "url": "https://www.testking.tw/unit/3c-1-nan"
+    }
+  ],
+  "items": [
+    {
+      "id": "idea-1-0",
+      "skill": "idea",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "只注意白紙上的小黑點，容易忽略什麼？",
+        "opts": [
+          "其他大片白色的部分",
+          "黑點的顏色",
+          "紙的存在",
+          "觀察這個動作"
+        ],
+        "a": 0,
+        "ex": "其他大片白色的部分"
+      },
+      "origin": "curriculum-supplement"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個做法最符合多角度觀察？",
+        "opts": [
+          "看見同學的不足，也肯定他的長處",
+          "只找同學的錯誤",
+          "不聽別人的解釋",
+          "因一次失敗就否定自己"
+        ],
+        "a": 0,
+        "ex": "看見同學的不足，也肯定他的長處"
+      },
+      "origin": "curriculum-supplement"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪組是相反詞？",
+        "opts": [
+          "優點、缺點",
+          "觀察、觀看",
+          "白色、雪白",
+          "小點、黑點"
+        ],
+        "a": 0,
+        "ex": "優點、缺點"
+      },
+      "origin": "curriculum-supplement"
+    },
+    {
+      "id": "make-1-0",
+      "skill": "make",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪個句子表達公平地看待他人？",
+        "opts": [
+          "他雖然偶爾忘帶作業，卻很願意幫忙。",
+          "他有一次遲到，所以永遠不好。",
+          "每個人都沒有優點。",
+          "我只看見別人的缺點。"
+        ],
+        "a": 0,
+        "ex": "他雖然偶爾忘帶作業，卻很願意幫忙。"
+      },
+      "origin": "curriculum-supplement"
+    }
+  ]
+}

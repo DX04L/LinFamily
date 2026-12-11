@@ -1,0 +1,3999 @@
+{
+  "schema": "edu-subject-pattern-v1",
+  "status": "upper-semester-objective-pilot",
+  "sources": {
+    "sci109": {
+      "school": "臺中四維國小",
+      "year": 109,
+      "edition": "翰林",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "sci113": {
+      "school": "新北桃子腳國小",
+      "year": 113,
+      "edition": "未確認",
+      "term": "a",
+      "exam": "final",
+      "status": "text-evidence-only"
+    },
+    "soc112": {
+      "school": "臺中四維國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "soc112sl": {
+      "school": "臺南勝利國小",
+      "year": 112,
+      "edition": "未確認",
+      "term": "a",
+      "exam": "final",
+      "status": "text-evidence-only"
+    },
+    "sci109mid": {
+      "school": "臺中四維國小",
+      "year": 109,
+      "edition": "翰林",
+      "term": "a",
+      "exam": "mid",
+      "status": "selected-handwritten-answer-checked"
+    },
+    "sci112mid": {
+      "school": "臺北中山國小",
+      "year": 112,
+      "edition": "翰林",
+      "term": "a",
+      "exam": "mid",
+      "status": "selected-text-answer-checked"
+    },
+    "soc112mid": {
+      "school": "臺中四維國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "selected-answer-checked"
+    },
+    "sciencePlan115": {
+      "school": "新北江翠國小",
+      "year": 115,
+      "edition": "翰林",
+      "term": "a",
+      "kind": "official-curriculum",
+      "url": "https://drive.google.com/file/d/11Qaux5TAejq9Av0O9RK_Cj5FD2zqgiPm/view"
+    },
+    "societyPlan115": {
+      "school": "新北江翠國小",
+      "year": 115,
+      "edition": "康軒",
+      "term": "a",
+      "kind": "official-curriculum",
+      "url": "https://drive.google.com/file/d/1iYrslMuVbG11lJMAyH_uDZhhCjqzCzOp/view"
+    }
+  },
+  "units": {
+    "sci-a-u3": [
+      {
+        "id": "sci-a-u3-01",
+        "parentPatternId": "sci-a-u3-wind-origin",
+        "skill": "觀察風向",
+        "level": 2,
+        "q": "旗子向東南方飄，風是從哪個方向吹來的？",
+        "opts": [
+          "西北方",
+          "東南方",
+          "東北方",
+          "西南方"
+        ],
+        "a": 0,
+        "ex": "風向以風吹來的方向命名，與旗子飄向相反。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二6、18；一1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-02",
+        "parentPatternId": "sci-a-u3-wind-origin",
+        "skill": "風向紀錄",
+        "level": 2,
+        "q": "樹葉被風吹向正南方，應記錄成什麼風？",
+        "opts": [
+          "北風",
+          "南風",
+          "東風",
+          "西風"
+        ],
+        "a": 0,
+        "ex": "北風由北向南吹。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二6、18"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-03",
+        "parentPatternId": "sci-a-u3-wind-strength",
+        "skill": "風力判斷",
+        "level": 2,
+        "q": "同一個風力計的紙條在兩次觀測中，第二次飄得更高，代表什麼？",
+        "opts": [
+          "第二次風力較強",
+          "第二次風力較弱",
+          "第二次一定吹東風",
+          "兩次風力一定相同"
+        ],
+        "a": 0,
+        "ex": "使用同一裝置、相同條件，紙條飄起程度可比較風力。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二5"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-04",
+        "parentPatternId": "sci-a-u3-wind-strength",
+        "skill": "風力觀測",
+        "level": 2,
+        "q": "同時觀察同型風車，甲轉得比乙快，在其他條件相同時可推測？",
+        "opts": [
+          "甲處風力較強",
+          "乙處風力較強",
+          "甲一定吹北風",
+          "兩處風向一定相反"
+        ],
+        "a": 0,
+        "ex": "其他條件相同時，風車轉得較快可用來判斷風力較強。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二5、11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-05",
+        "parentPatternId": "sci-a-u3-wind-site",
+        "skill": "觀測工具",
+        "level": 2,
+        "q": "想測量學校的風向，下面哪個地點最合適？",
+        "opts": [
+          "遠離建物遮擋的操場",
+          "關上窗戶的教室",
+          "密閉的器材室",
+          "有高牆包圍的室內走廊"
+        ],
+        "a": 0,
+        "ex": "開闊地點較少受到建物遮擋的影響。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二11、19"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-06",
+        "parentPatternId": "sci-a-u3-air-space",
+        "skill": "空氣占有空間",
+        "level": 2,
+        "q": "把乾紙放在杯底，杯口朝下垂直壓入水中，不讓空氣逸出，紙為什麼能保持乾燥？",
+        "opts": [
+          "杯中的空氣占有空間",
+          "紙本身能防水",
+          "水變成了空氣",
+          "杯子使水消失"
+        ],
+        "a": 0,
+        "ex": "空氣占據杯內空間，阻止水進入。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "三1(1)、一8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-07",
+        "parentPatternId": "sci-a-u3-air-space",
+        "skill": "空氣存在",
+        "level": 2,
+        "q": "把原本壓扁的塑膠袋張開再封口，袋子鼓起最能說明什麼？",
+        "opts": [
+          "袋內有占空間的空氣",
+          "塑膠袋產生了水",
+          "空氣沒有體積",
+          "袋子自己變重是因為布料變多"
+        ],
+        "a": 0,
+        "ex": "袋子鼓起是因為裝入的空氣占有空間。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "三1(1)、五2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-08",
+        "parentPatternId": "sci-a-u3-air-shape",
+        "skill": "空氣沒有固定形狀",
+        "level": 2,
+        "q": "將空氣充進圓形氣球和長形氣球，兩者外形不同，說明什麼？",
+        "opts": [
+          "空氣沒有固定形狀",
+          "空氣不存在",
+          "空氣不能移動",
+          "空氣會變成固體"
+        ],
+        "a": 0,
+        "ex": "空氣會隨容器形狀改變。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "三1(2)、二10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-09",
+        "parentPatternId": "sci-a-u3-air-compression",
+        "skill": "壓縮比較",
+        "level": 2,
+        "q": "用兩支相同注射筒分別裝空氣和水，封住出口後輕壓活塞，哪支較容易被壓縮？",
+        "opts": [
+          "裝空氣的",
+          "裝水的",
+          "兩者都完全無法壓縮",
+          "兩者一定相同"
+        ],
+        "a": 0,
+        "ex": "在日常實驗條件下空氣比水容易被壓縮。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "三1(3)、二12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-10",
+        "parentPatternId": "sci-a-u3-air-compression",
+        "skill": "空氣性質應用",
+        "level": 2,
+        "q": "密封的充氣球被手稍微壓扁，鬆手恢復原形，主要與哪種性質有關？",
+        "opts": [
+          "空氣可以被壓縮",
+          "空氣沒有占空間",
+          "空氣會變成砂糖",
+          "空氣不能流動"
+        ],
+        "a": 0,
+        "ex": "球內空氣受壓時體積可縮小，鬆手後恢復。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一11、二10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-11",
+        "parentPatternId": "sci-a-u3-air-flow",
+        "skill": "風的形成",
+        "level": 2,
+        "q": "電風扇運轉時，為什麼站在前面會感覺到風？",
+        "opts": [
+          "扇葉使空氣流動",
+          "扇葉把空氣變成水",
+          "風只能由太陽製造",
+          "空氣在扇葉前消失"
+        ],
+        "a": 0,
+        "ex": "空氣流動就是風。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二3、14、一12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-12",
+        "parentPatternId": "sci-a-u3-air-flow",
+        "skill": "生活應用",
+        "level": 2,
+        "q": "帆船張起帆後被風吹動，利用哪一種現象？",
+        "opts": [
+          "流動的空氣能推動物體",
+          "空氣不能流動",
+          "水不占空間",
+          "磁鐵吸引帆布"
+        ],
+        "a": 0,
+        "ex": "風是流動的空氣，可以對帆施力。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一7、二14"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-13",
+        "parentPatternId": "sci-a-u3-wind-origin",
+        "skill": "方向推理",
+        "level": 2,
+        "q": "氣象旗飄向西方，當時吹的是哪一種風？",
+        "opts": [
+          "東風",
+          "西風",
+          "南風",
+          "北風"
+        ],
+        "a": 0,
+        "ex": "風向指風吹來的方向；向西飄表示風從東方來。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "一2、二11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "text-evidence-only"
+      },
+      {
+        "id": "sci-a-u3-14",
+        "parentPatternId": "sci-a-u3-wind-strength",
+        "skill": "觀察條件",
+        "level": 2,
+        "q": "以下哪一項不能單獨用來判斷此刻風力大小？",
+        "opts": [
+          "路旁葉子的原有大小",
+          "同一風車的轉速變化",
+          "同一旗子的飄動程度",
+          "同一紙條的飄起程度"
+        ],
+        "a": 0,
+        "ex": "葉片原有大小不是當下風力造成的變化。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "一3、二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "text-evidence-only"
+      },
+      {
+        "id": "sci-a-u3-15",
+        "parentPatternId": "sci-a-u3-wind-site",
+        "skill": "測量步驟",
+        "level": 2,
+        "q": "測風向前，先用什麼工具確認東西南北較適當？",
+        "opts": [
+          "指北針",
+          "量筒",
+          "天平",
+          "放大鏡"
+        ],
+        "a": 0,
+        "ex": "知道方位後才能正確記錄風的來向。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二11、19"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-16",
+        "parentPatternId": "sci-a-u3-air-space",
+        "skill": "實驗變因",
+        "level": 2,
+        "q": "把倒扣在水中的空杯稍微傾斜，看到氣泡跑出，水進入杯中。氣泡是什麼？",
+        "opts": [
+          "杯中的空氣",
+          "從杯壁生出的石頭",
+          "杯子融化的液體",
+          "水變成砂糖"
+        ],
+        "a": 0,
+        "ex": "杯內空氣逸出後，水可進入原本被空氣占據的空間。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "一6、二12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "text-evidence-only"
+      },
+      {
+        "id": "sci-a-u3-17",
+        "parentPatternId": "sci-a-u3-air-space",
+        "skill": "觀察推論",
+        "level": 2,
+        "q": "將乾海綿放入水中輕輕擠壓，有小氣泡出現，最可能表示什麼？",
+        "opts": [
+          "海綿原本的孔隙中有空氣",
+          "海綿裡只有金屬",
+          "空氣不存在",
+          "所有海綿都是防水的"
+        ],
+        "a": 0,
+        "ex": "多孔物體的空隙中常有空氣。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "一1、二8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "text-evidence-only"
+      },
+      {
+        "id": "sci-a-u3-18",
+        "parentPatternId": "sci-a-u3-air-compression",
+        "skill": "實驗控制",
+        "level": 2,
+        "q": "比較空氣與水是否容易壓縮，應該如何準備兩支注射筒？",
+        "opts": [
+          "用相同規格、相同起始刻度並封住出口",
+          "一支封口另一支敞開",
+          "任意用不同粗細的筒",
+          "只看筒的顏色"
+        ],
+        "a": 0,
+        "ex": "控制裝置及其他條件，才能比較空氣與水受壓的差別。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "三1(3)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-19",
+        "parentPatternId": "sci-a-u3-air-flow",
+        "skill": "人工造風",
+        "level": 2,
+        "q": "沒有自然風吹進教室時，怎樣可以讓紙條飄起？",
+        "opts": [
+          "用扇子使空氣流動",
+          "把紙條放進抽屜",
+          "將指北針藏起來",
+          "在桌上放一杯糖水"
+        ],
+        "a": 0,
+        "ex": "扇子可使空氣流動而形成風。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一12、二3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-20",
+        "parentPatternId": "sci-a-u3-air-shape",
+        "skill": "概念辨析",
+        "level": 2,
+        "q": "氣球充氣後變成星形，這能支持哪個結論？",
+        "opts": [
+          "空氣的形狀會隨容器改變",
+          "空氣本來都是星形",
+          "空氣一定是固體",
+          "空氣不占空間"
+        ],
+        "a": 0,
+        "ex": "空氣沒有固定形狀，形狀取決於容器。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "三1(2)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-21",
+        "parentPatternId": "sci-a-u3-air-pollution",
+        "skill": "空氣品質",
+        "level": 2,
+        "q": "為了減少生活中的空氣污染，哪個做法較適合？",
+        "opts": [
+          "避免任意露天燃燒垃圾",
+          "每天焚燒塑膠",
+          "讓車輛長時間空轉",
+          "用煙霧填滿教室"
+        ],
+        "a": 0,
+        "ex": "減少不必要的燃燒與廢氣，有助於維護空氣品質。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "一7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "text-evidence-only"
+      },
+      {
+        "id": "sci-a-u3-22",
+        "parentPatternId": "sci-a-u3-air-reading",
+        "skill": "閱讀素養",
+        "level": 2,
+        "q": "資料指出熱氣球的燃燒器加熱氣囊中的空氣，使它升空。若要增加高度，依文意應如何做？",
+        "opts": [
+          "在安全操作下增加加熱",
+          "把氣囊全部放氣",
+          "加進冰塊",
+          "將氣球固定在地面"
+        ],
+        "a": 0,
+        "ex": "依給定資料，加熱空氣有助於熱氣球上升；實際操作由專業人員負責。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "三附件"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "text-evidence-only"
+      }
+    ],
+    "sci-a-u4": [
+      {
+        "id": "sci-a-u4-01",
+        "parentPatternId": "sci-a-u4-dissolve-definition",
+        "skill": "溶解與融化",
+        "level": 2,
+        "q": "砂糖放入水中攪拌後看不見糖粒，但水仍有甜味，這是什麼現象？",
+        "opts": [
+          "溶解",
+          "蒸發",
+          "凝固",
+          "磁化"
+        ],
+        "a": 0,
+        "ex": "砂糖均勻分散在水中，並未消失。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-02",
+        "parentPatternId": "sci-a-u4-dissolve-definition",
+        "skill": "物質仍存在",
+        "level": 2,
+        "q": "食鹽完全溶解於水後，下列何者正確？",
+        "opts": [
+          "食鹽仍在水中",
+          "食鹽已經不存在",
+          "食鹽變成空氣",
+          "食鹽變成砂石"
+        ],
+        "a": 0,
+        "ex": "溶解後的物質仍存在於溶液中。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一3、二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-03",
+        "parentPatternId": "sci-a-u4-soluble-classify",
+        "skill": "可溶與不可溶",
+        "level": 2,
+        "q": "將相同少量的砂糖和胡椒粉分別加入水中攪拌，哪一種通常能溶解？",
+        "opts": [
+          "砂糖",
+          "胡椒粉",
+          "兩者都完全不溶",
+          "兩者必定完全溶解"
+        ],
+        "a": 0,
+        "ex": "砂糖是可溶物；胡椒粉大多不會溶解於水。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一6、三3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-04",
+        "parentPatternId": "sci-a-u4-soluble-classify",
+        "skill": "觀察沉澱",
+        "level": 2,
+        "q": "兩杯水分別加入少量食鹽及細砂，攪拌後靜置，哪杯較可能在底部看到固體？",
+        "opts": [
+          "加入細砂的杯子",
+          "加入食鹽的杯子",
+          "兩杯必定都有固體",
+          "兩杯都會變成氣體"
+        ],
+        "a": 0,
+        "ex": "細砂不溶於水，靜置後會沉到杯底。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "三3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-05",
+        "parentPatternId": "sci-a-u4-dissolve-rate-stir",
+        "skill": "攪拌與速率",
+        "level": 2,
+        "q": "兩杯等量同溫的水各放入一樣多的糖，一杯攪拌、一杯不攪拌，哪杯通常較快溶解？",
+        "opts": [
+          "攪拌的杯子",
+          "不攪拌的杯子",
+          "一定同時",
+          "不能溶解"
+        ],
+        "a": 0,
+        "ex": "控制其他條件後，攪拌通常可以加快溶解。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-06",
+        "parentPatternId": "sci-a-u4-dissolve-rate-size",
+        "skill": "顆粒大小",
+        "level": 2,
+        "q": "同重同種糖分別磨成糖粉或保留大糖塊，放入等量同溫的水，哪種通常較快溶解？",
+        "opts": [
+          "糖粉",
+          "大糖塊",
+          "一定同時",
+          "兩者皆不溶"
+        ],
+        "a": 0,
+        "ex": "細小顆粒與水接觸面積較大，通常較快溶解。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-07",
+        "parentPatternId": "sci-a-u4-dissolve-limit",
+        "skill": "溶解量上限",
+        "level": 2,
+        "q": "固定水量與水溫，食鹽一匙一匙加入，最後杯底出現攪拌也不消失的食鹽，代表什麼？",
+        "opts": [
+          "這杯水已不能完全溶解更多食鹽",
+          "所有食鹽都不溶於水",
+          "水一定已蒸發完",
+          "食鹽變成糖"
+        ],
+        "a": 0,
+        "ex": "在固定條件下水能溶解的食鹽量有限。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一4、二17"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-08",
+        "parentPatternId": "sci-a-u4-dissolve-limit",
+        "skill": "實驗紀錄",
+        "level": 2,
+        "q": "第1到第4平匙糖都完全溶解，第5平匙加入後仍有未溶的糖。若只記錄完全溶解的整匙數，應記多少？",
+        "opts": [
+          "4匙",
+          "5匙",
+          "1匙",
+          "0匙"
+        ],
+        "a": 0,
+        "ex": "只計已完全溶解的整匙；第5匙未完全溶解。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-09",
+        "parentPatternId": "sci-a-u4-dissolve-amount",
+        "skill": "物質種類與溶解量",
+        "level": 2,
+        "q": "等量同溫的水，A可完全溶解8匙某物質，B可完全溶解3匙另一物質，這說明什麼？",
+        "opts": [
+          "不同物質的溶解量可能不同",
+          "兩種物質溶解量一定相同",
+          "每種物質都無限溶解",
+          "溶解量只和杯子顏色有關"
+        ],
+        "a": 0,
+        "ex": "水量、水溫相同時，物質種類仍可能影響可溶解的量。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-10",
+        "parentPatternId": "sci-a-u4-dissolve-observe",
+        "skill": "溶液辨識",
+        "level": 2,
+        "q": "少量黃砂糖完全溶於水後，糖水呈淡黃色，這說明什麼？",
+        "opts": [
+          "物質溶解後水不一定無色",
+          "有顏色就一定沒有溶解",
+          "糖變成了沙子",
+          "所有溶液都是黃色"
+        ],
+        "a": 0,
+        "ex": "溶解後的溶液可以有顏色。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二2、三3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-11",
+        "parentPatternId": "sci-a-u4-dissolve-use",
+        "skill": "溶解應用",
+        "level": 2,
+        "q": "下面哪一項是生活中利用溶解的例子？",
+        "opts": [
+          "將食鹽溶在水中調味",
+          "把石頭放進水中",
+          "用磁鐵吸鐵釘",
+          "把紙摺成飛機"
+        ],
+        "a": 0,
+        "ex": "食鹽均勻分散在水中，屬於溶解現象。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "三2(2)(4)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-12",
+        "parentPatternId": "sci-a-u4-dissolve-reading",
+        "skill": "閱讀與資料推論",
+        "level": 2,
+        "q": "小明閱讀一段資料：鹽田藉日曬與風力使海水中的水分離開，留下鹽。哪個敘述最符合資料？",
+        "opts": [
+          "水分減少後可以留下鹽",
+          "鹽在水中永遠消失",
+          "風把鹽變成水",
+          "日曬使海水變成鐵"
+        ],
+        "a": 0,
+        "ex": "水蒸發後原本溶在水中的鹽可留下。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "四"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-13",
+        "parentPatternId": "sci-a-u4-material-safety",
+        "skill": "安全辨識",
+        "level": 2,
+        "q": "兩杯無標籤的液體外觀看起來相似，哪個做法最安全？",
+        "opts": [
+          "請老師確認後再用適當方式觀察",
+          "直接各喝一口",
+          "任意混合",
+          "用手揉進眼睛"
+        ],
+        "a": 0,
+        "ex": "不可任意品嘗或接觸未知物質。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "U4分辨物質的方法"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 0,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-a-u4-14",
+        "parentPatternId": "sci-a-u4-dissolve-rate-temp",
+        "skill": "水溫",
+        "level": 2,
+        "q": "等量的冷水和溫水各放入等量細砂糖，在其他條件相同時，哪杯通常較快溶解？",
+        "opts": [
+          "溫水",
+          "冷水",
+          "一定完全同時",
+          "兩杯一定都無法溶解"
+        ],
+        "a": 0,
+        "ex": "在一般情況下較高的水溫能使糖較快溶解。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "二6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-15",
+        "parentPatternId": "sci-a-u4-dissolve-amount-temp",
+        "skill": "水溫與溶解量",
+        "level": 2,
+        "q": "同樣100毫升的水，較高水溫通常能完全溶解較多哪種常見物質？",
+        "opts": [
+          "砂糖",
+          "小石子",
+          "塑膠積木",
+          "鐵釘"
+        ],
+        "a": 0,
+        "ex": "砂糖在水中的溶解量通常隨水溫升高而增加。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "二6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-16",
+        "parentPatternId": "sci-a-u4-dissolve-amount-water",
+        "skill": "水量",
+        "level": 2,
+        "q": "杯底仍有攪拌不消失的砂糖，在水溫相同的情況下，哪種方法可能讓更多糖溶解？",
+        "opts": [
+          "增加水量",
+          "再加入砂糖",
+          "倒掉一半水",
+          "將杯子換顏色"
+        ],
+        "a": 0,
+        "ex": "增加溶劑水量，可能讓更多砂糖溶解。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-17",
+        "parentPatternId": "sci-a-u4-dissolve-rate-stir",
+        "skill": "控制變因",
+        "level": 2,
+        "q": "要比較攪拌是否影響溶解速度，兩杯水應如何設計？",
+        "opts": [
+          "水量、水溫、糖量相同，只改變是否攪拌",
+          "水量不同且糖量不同",
+          "兩杯使用不同物質",
+          "兩杯都用不同方式加熱"
+        ],
+        "a": 0,
+        "ex": "只改變要研究的因素，其他條件盡量相同。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-18",
+        "parentPatternId": "sci-a-u4-dissolve-rate-size",
+        "skill": "實驗比較",
+        "level": 2,
+        "q": "測試糖粒大小對溶解速度的影響，應保持什麼相同？",
+        "opts": [
+          "糖的種類、重量、水量及水溫",
+          "糖粒大小與所有測試結果",
+          "容器顏色但重量任意",
+          "只讓時間相同"
+        ],
+        "a": 0,
+        "ex": "公平比較應只改變顆粒大小。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-19",
+        "parentPatternId": "sci-a-u4-dissolve-limit",
+        "skill": "表格推論",
+        "level": 2,
+        "q": "甲杯前3匙鹽都完全溶解，第4匙仍有鹽粒；乙杯前5匙都完全溶解，第6匙仍有鹽粒。哪杯完全溶解的整匙數較多？",
+        "opts": [
+          "乙杯",
+          "甲杯",
+          "兩杯相同",
+          "無法依表判斷"
+        ],
+        "a": 0,
+        "ex": "甲3匙、乙5匙，乙杯較多。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一4、二17"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-20",
+        "parentPatternId": "sci-a-u4-dissolve-amount",
+        "skill": "速率與量",
+        "level": 2,
+        "q": "小安攪拌糖水後糖粒更快看不見，最直接證明了什麼？",
+        "opts": [
+          "攪拌影響溶解速度",
+          "攪拌一定增加最後的最大溶解量",
+          "糖已變成空氣",
+          "糖不溶於水"
+        ],
+        "a": 0,
+        "ex": "溶解速度與最後能溶解的量是不同概念。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "二15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-21",
+        "parentPatternId": "sci-a-u4-soluble-classify",
+        "skill": "觀察結果",
+        "level": 2,
+        "q": "一杯水加少量鹽，另一杯加少量砂，均攪拌並靜置。哪個結果較可能？",
+        "opts": [
+          "鹽杯看不見鹽粒，砂杯底有砂粒",
+          "兩杯都完全看不見固體",
+          "鹽杯一定沉澱、砂杯完全溶解",
+          "兩杯都變成空氣"
+        ],
+        "a": 0,
+        "ex": "鹽可溶，砂通常不溶。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "三3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-22",
+        "parentPatternId": "sci-a-u4-dissolve-use",
+        "skill": "生活與環保",
+        "level": 2,
+        "q": "使用清潔用品時，哪個行為較適當？",
+        "opts": [
+          "依標示用量使用並避免任意混合",
+          "使用越多一定越好",
+          "自行混合所有清潔劑",
+          "把未用完的清潔劑倒進河裡"
+        ],
+        "a": 0,
+        "ex": "遵守標示、適量使用有助於安全和減少污染。",
+        "sourceEvidence": [
+          {
+            "source": "sci109",
+            "locator": "一15、三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      }
+    ],
+    "soc-a-u3": [
+      {
+        "id": "soc-a-u3-01",
+        "parentPatternId": "soc-a-u3-class-rules",
+        "skill": "班級公約",
+        "level": 2,
+        "q": "小安制定班級公約當天請假。回到學校後應該怎麼做？",
+        "opts": [
+          "了解並遵守共同公約",
+          "只有他可以不遵守",
+          "自行取消所有公約",
+          "要求別人都照他的想法"
+        ],
+        "a": 0,
+        "ex": "共同公約適用班級成員，缺席不表示不用遵守。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-02",
+        "parentPatternId": "soc-a-u3-class-rules",
+        "skill": "共同規範",
+        "level": 2,
+        "q": "班上有人覺得現行公約不公平，最適合的做法是？",
+        "opts": [
+          "在班會提出理由，依共同程序討論",
+          "立刻不遵守任何規定",
+          "私下改掉公約文字",
+          "要求所有人不能表示意見"
+        ],
+        "a": 0,
+        "ex": "可透過班級自治程序表達意見與修正公約。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一7、二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-03",
+        "parentPatternId": "soc-a-u3-class-respect",
+        "skill": "同理與尊重",
+        "level": 2,
+        "q": "同學對園遊會活動有不同想法，你可以怎麼做？",
+        "opts": [
+          "先聽他說明理由，再討論",
+          "要求他只能同意自己",
+          "嘲笑他的想法",
+          "拒絕和他合作"
+        ],
+        "a": 0,
+        "ex": "尊重差異、理解彼此是良好人際關係的基礎。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-04",
+        "parentPatternId": "soc-a-u3-class-respect",
+        "skill": "文化差異",
+        "level": 2,
+        "q": "同學分享你沒吃過的家鄉點心，你不想吃，怎麼回應較有禮貌？",
+        "opts": [
+          "謝謝分享，禮貌說明自己暫時不想吃",
+          "說別人的食物很奇怪",
+          "叫大家不要跟他說話",
+          "把點心偷偷丟掉"
+        ],
+        "a": 0,
+        "ex": "可以保留個人選擇並尊重他人的文化與心意。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二6、8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-05",
+        "parentPatternId": "soc-a-u3-class-privacy",
+        "skill": "尊重物品與隱私",
+        "level": 2,
+        "q": "同學不在座位，你想借他的橡皮擦，哪一個做法適當？",
+        "opts": [
+          "等他同意後再借用",
+          "直接翻他的書包",
+          "先拿走再說",
+          "讓全班一起翻他的東西"
+        ],
+        "a": 0,
+        "ex": "他人物品須經本人同意才能借用。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一13、二12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-06",
+        "parentPatternId": "soc-a-u3-class-privacy",
+        "skill": "個人隱私",
+        "level": 2,
+        "q": "好朋友的日記放在桌上，沒有允許你閱讀，你應該怎麼做？",
+        "opts": [
+          "不翻閱，尊重他的隱私",
+          "拍照傳給大家",
+          "因為是朋友所以可以看",
+          "請別人代替自己偷看"
+        ],
+        "a": 0,
+        "ex": "友誼不代表可以侵犯對方隱私。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-07",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "民主討論",
+        "level": 2,
+        "q": "班會表決時，哪一個做法符合尊重同學的原則？",
+        "opts": [
+          "每位同學有表達意見的機會",
+          "只讓成績最好的人投票",
+          "要求少數意見永遠不能說話",
+          "由最吵的人決定結果"
+        ],
+        "a": 0,
+        "ex": "班級自治需要平等參與並尊重不同意見。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一7、二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-08",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "班級公共事務",
+        "level": 2,
+        "q": "班會決議分配打掃工作後，發現安排不合理，應怎樣處理？",
+        "opts": [
+          "提出問題並共同討論調整",
+          "擅自把工作全交給別人",
+          "停止所有打掃",
+          "嘲笑提出問題的人"
+        ],
+        "a": 0,
+        "ex": "共同事務可經民主討論改善。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-09",
+        "parentPatternId": "soc-a-u3-class-safety",
+        "skill": "身體自主",
+        "level": 2,
+        "q": "有人想抱你，但你不舒服，哪個做法適當？",
+        "opts": [
+          "清楚拒絕並離開，需要時找信任的大人",
+          "為了禮貌一定要接受",
+          "不能告訴任何人",
+          "只要對方年長就不能拒絕"
+        ],
+        "a": 0,
+        "ex": "每個人都有身體自主權，可拒絕不舒服的接觸並求助。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-10",
+        "parentPatternId": "soc-a-u3-class-emotions",
+        "skill": "情緒與性別",
+        "level": 2,
+        "q": "男同學因為比賽失敗難過，哪一種說法適當？",
+        "opts": [
+          "每個人都可以表達難過的情緒",
+          "男生絕對不能哭",
+          "只有女生才會難過",
+          "應該嘲笑他"
+        ],
+        "a": 0,
+        "ex": "情緒表達不應受到性別限制。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-11",
+        "parentPatternId": "soc-a-u3-class-emotions",
+        "skill": "同理心",
+        "level": 2,
+        "q": "同學因為作品沒做好而沮喪，哪個反應最適合？",
+        "opts": [
+          "關心他的感受並問他需不需要幫忙",
+          "取笑他做得不好",
+          "強迫他立刻開心",
+          "向大家宣傳他的失敗"
+        ],
+        "a": 0,
+        "ex": "先理解感受並尊重對方需要，可維持良好關係。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一6、二8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-12",
+        "parentPatternId": "soc-a-u3-class-safety",
+        "skill": "求助與尊重",
+        "level": 2,
+        "q": "如果同學持續用綽號嘲笑你，讓你不舒服，可以怎麼做？",
+        "opts": [
+          "表達不舒服並找信任的老師或大人協助",
+          "認為自己必須一直忍耐",
+          "以更難聽的話報復",
+          "永遠不告訴任何人"
+        ],
+        "a": 0,
+        "ex": "可清楚表達界線並尋求可信任成人協助。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一3、二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-13",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "自治形式",
+        "level": 2,
+        "q": "班上要選出新班長，適當的方式是什麼？",
+        "opts": [
+          "依共同規則提名及投票",
+          "只讓上次班長指定",
+          "由聲音最大的人擔任",
+          "不讓任何同學表示意見"
+        ],
+        "a": 0,
+        "ex": "班級自治可經提名、表決等公平程序進行。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "二1、17"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-14",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "任期與程序",
+        "level": 2,
+        "q": "上任班長表現很好，選新班長時可以如何處理？",
+        "opts": [
+          "再次依班級規定參選、投票",
+          "因表現好就永遠不用改選",
+          "只讓家長投票",
+          "禁止其他同學參選"
+        ],
+        "a": 0,
+        "ex": "肯定原任幹部仍要遵守共同選舉程序。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "二17"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-15",
+        "parentPatternId": "soc-a-u3-class-rules",
+        "skill": "規範目的",
+        "level": 2,
+        "q": "班級公約要求借用物品要先詢問，主要目的為何？",
+        "opts": [
+          "保障彼此權利、減少衝突",
+          "讓大家不能互相幫忙",
+          "讓班長可以隨意處罰",
+          "使所有人想法一樣"
+        ],
+        "a": 0,
+        "ex": "共同規則協助維護權利與秩序。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一7、二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-16",
+        "parentPatternId": "soc-a-u3-class-respect",
+        "skill": "友善相處",
+        "level": 2,
+        "q": "轉學生的口音與你不同，你應如何回應？",
+        "opts": [
+          "專心聆聽並尊重他的表達",
+          "模仿口音嘲笑他",
+          "拒絕讓他加入活動",
+          "規定他不能發言"
+        ],
+        "a": 0,
+        "ex": "尊重差異是建立良好關係的基礎。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二6、8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-17",
+        "parentPatternId": "soc-a-u3-class-emotions",
+        "skill": "情緒表達",
+        "level": 2,
+        "q": "你對同學的行為感到生氣，較好的表達方式是？",
+        "opts": [
+          "冷靜說明自己的感受與原因",
+          "立刻推倒他",
+          "在網路公開嘲笑",
+          "故意破壞他的物品"
+        ],
+        "a": 0,
+        "ex": "可以表達情緒，但應避免傷害他人。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-18",
+        "parentPatternId": "soc-a-u3-class-privacy",
+        "skill": "個人資料",
+        "level": 2,
+        "q": "同學的考卷分數是他不想公開的資訊，應如何處理？",
+        "opts": [
+          "尊重他的選擇",
+          "未經同意拍照分享",
+          "要求全班傳閱",
+          "用分數幫同學取綽號"
+        ],
+        "a": 0,
+        "ex": "尊重隱私也包括不隨意公開他人的分數。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一13、二12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-19",
+        "parentPatternId": "soc-a-u3-class-safety",
+        "skill": "求助",
+        "level": 2,
+        "q": "同學遇到使他害怕的持續欺負，你可以如何協助？",
+        "opts": [
+          "陪他向信任的老師或大人求助",
+          "叫他一直忍耐",
+          "鼓勵他以暴力報復",
+          "把他的遭遇當笑話"
+        ],
+        "a": 0,
+        "ex": "適當尋求成人協助可保護同學，避免傷害持續。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一3、二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-20",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "民主決策",
+        "level": 2,
+        "q": "投票選班級活動後，你支持的選項沒有獲勝，適當的態度是？",
+        "opts": [
+          "尊重共同決定，仍可依程序提出建議",
+          "禁止其他人參加",
+          "破壞已決定的活動",
+          "認為少數意見永遠無價值"
+        ],
+        "a": 0,
+        "ex": "民主決策尊重程序、不同意見及共同決定。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "U3第2課"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 0,
+        "review": "official-curriculum-aligned"
+      }
+    ],
+    "soc-a-u4": [
+      {
+        "id": "soc-a-u4-01",
+        "parentPatternId": "soc-a-u4-school-cooperation",
+        "skill": "分工合作",
+        "level": 2,
+        "q": "班級要舉辦義賣，應依照什麼分配收錢、介紹商品及畫海報的工作？",
+        "opts": [
+          "同學的能力、興趣與意願",
+          "一律依性別",
+          "一律依身高",
+          "只讓一個人做完"
+        ],
+        "a": 0,
+        "ex": "依能力及意願分工能發揮專長、完成共同目標。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二2、5、三1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-02",
+        "parentPatternId": "soc-a-u4-school-cooperation",
+        "skill": "團體合作",
+        "level": 2,
+        "q": "班級整理活動場地，以下何者最能展現分工合作？",
+        "opts": [
+          "有人整理桌椅，有人掃地，彼此協助",
+          "每個人只顧自己想做的事",
+          "把工作全交給班長",
+          "故意妨礙其他同學"
+        ],
+        "a": 0,
+        "ex": "分工並互相支援能讓團體有效完成事務。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二2、三1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-03",
+        "parentPatternId": "soc-a-u4-school-competition",
+        "skill": "良性競爭",
+        "level": 2,
+        "q": "班級接力比賽輸了，接下來怎麼做最合適？",
+        "opts": [
+          "一起檢討並練習，鼓勵隊友",
+          "責怪跑得最慢的人",
+          "拒絕下次所有比賽",
+          "要求別班讓出獎品"
+        ],
+        "a": 0,
+        "ex": "良性競爭重視努力、改進與團隊互助。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二11、三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-04",
+        "parentPatternId": "soc-a-u4-school-competition",
+        "skill": "競爭態度",
+        "level": 2,
+        "q": "比賽獲勝後，應如何對待落敗的同學？",
+        "opts": [
+          "肯定彼此努力並尊重對手",
+          "用成績嘲笑對方",
+          "要求對方從此不能參賽",
+          "認為自己永遠比別人好"
+        ],
+        "a": 0,
+        "ex": "尊重對手與重視學習過程是良性競爭。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一8、二11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-05",
+        "parentPatternId": "soc-a-u4-school-equality",
+        "skill": "平等與性別",
+        "level": 2,
+        "q": "班級徵選主持人時，應該考量什麼？",
+        "opts": [
+          "有興趣及能力的同學均可參加",
+          "只讓男生參加",
+          "只讓女生參加",
+          "只看衣服顏色"
+        ],
+        "a": 0,
+        "ex": "選擇角色不應受性別刻板印象限制。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一14、二13、14"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-06",
+        "parentPatternId": "soc-a-u4-school-equality",
+        "skill": "性別刻板印象",
+        "level": 2,
+        "q": "一位女同學喜歡修理機械，下列哪句最合適？",
+        "opts": [
+          "可以依興趣培養自己的能力",
+          "女生不能學這種技能",
+          "只能選大家認為適合女生的事",
+          "她應立刻放棄"
+        ],
+        "a": 0,
+        "ex": "每個人都有依能力及興趣發展的機會。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二13、14"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-07",
+        "parentPatternId": "soc-a-u4-school-service",
+        "skill": "校園服務",
+        "level": 2,
+        "q": "校園有人跌倒受傷，最適合先向哪個處所求助？",
+        "opts": [
+          "健康中心",
+          "圖書館借書櫃台",
+          "合作社收銀台",
+          "操場司令台"
+        ],
+        "a": 0,
+        "ex": "健康中心與校護可提供校園健康照護。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一9、二10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-08",
+        "parentPatternId": "soc-a-u4-school-service",
+        "skill": "校園角色",
+        "level": 2,
+        "q": "學校的資源回收服務可以帶來什麼好處？",
+        "opts": [
+          "協助分類資源並減少垃圾",
+          "讓大家可以隨意丟垃圾",
+          "使所有學生不用整理教室",
+          "讓廢棄物自動消失"
+        ],
+        "a": 0,
+        "ex": "資源回收有助於減少垃圾並愛惜資源。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一9、二10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-09",
+        "parentPatternId": "soc-a-u4-school-public-property",
+        "skill": "愛惜公物",
+        "level": 2,
+        "q": "在圖書館發現一本書的封面破損，應怎麼做？",
+        "opts": [
+          "告訴圖書館管理人員",
+          "在書上亂畫遮住破損",
+          "把書藏起來",
+          "直接丟掉"
+        ],
+        "a": 0,
+        "ex": "公物由大家共同使用，發現損壞宜通知管理人員。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一2、5、15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-10",
+        "parentPatternId": "soc-a-u4-school-public-property",
+        "skill": "共享資源",
+        "level": 2,
+        "q": "想使用學校的運動器材時，應怎樣做？",
+        "opts": [
+          "遵守借用及安全規定，用後歸還",
+          "只要自己喜歡就帶回家",
+          "故意阻止別人借用",
+          "用完放在任何地方"
+        ],
+        "a": 0,
+        "ex": "共同資源需要依規定使用、維護，才能保障大家的權利。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一2、15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-11",
+        "parentPatternId": "soc-a-u4-school-gratitude",
+        "skill": "感謝服務",
+        "level": 2,
+        "q": "校園志工協助大家安全通過路口，學生可以如何表達感謝？",
+        "opts": [
+          "遵守指示並有禮貌地道謝",
+          "故意逆向走路",
+          "要求志工幫自己做功課",
+          "認為不必尊重志工"
+        ],
+        "a": 0,
+        "ex": "遵守規定、禮貌感謝是尊重服務者的方式。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二10、三3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-12",
+        "parentPatternId": "soc-a-u4-school-cooperation",
+        "skill": "合作中的責任",
+        "level": 2,
+        "q": "小組報告有人遇到困難，其他成員應如何處理？",
+        "opts": [
+          "了解困難、互相協助完成工作",
+          "立即把他踢出小組",
+          "要求他獨自完成全部工作",
+          "故意不告訴他進度"
+        ],
+        "a": 0,
+        "ex": "團體成員應互助、分擔責任並完成共同目標。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二5、三1、2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-source-and-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-13",
+        "parentPatternId": "soc-a-u4-school-cooperation",
+        "skill": "團隊分工",
+        "level": 2,
+        "q": "小組製作海報，甲擅長畫畫、乙擅長整理資料，怎麼安排較適當？",
+        "opts": [
+          "按能力與意願分工並互相支援",
+          "只讓一人全部完成",
+          "依身高決定所有工作",
+          "每人搶做同一項工作"
+        ],
+        "a": 0,
+        "ex": "有效合作需分工及相互協助。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二5、三1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-14",
+        "parentPatternId": "soc-a-u4-school-competition",
+        "skill": "競爭規範",
+        "level": 2,
+        "q": "運動會時哪一種行為符合公平競爭？",
+        "opts": [
+          "遵守比賽規則並尊重裁判及對手",
+          "故意阻擋別班的選手",
+          "偷改成績",
+          "比賽失利就辱罵別人"
+        ],
+        "a": 0,
+        "ex": "良性競爭重視規則、公平與努力。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一8、二11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-15",
+        "parentPatternId": "soc-a-u4-school-equality",
+        "skill": "平等機會",
+        "level": 2,
+        "q": "選擇校園服務工作時，哪個原則最適合？",
+        "opts": [
+          "讓有意願及能力的同學公平參與",
+          "只讓某一性別參加",
+          "只選身高最高的同學",
+          "排除所有新同學"
+        ],
+        "a": 0,
+        "ex": "公平機會不應被性別或不相關特徵限制。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二13、14"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-16",
+        "parentPatternId": "soc-a-u4-school-service",
+        "skill": "校園分工",
+        "level": 2,
+        "q": "上放學時協助學生安全通過路口的服務者，通常是？",
+        "opts": [
+          "導護志工",
+          "圖書館讀者",
+          "班級值日生",
+          "操場跑步的選手"
+        ],
+        "a": 0,
+        "ex": "導護志工協助維護上放學交通安全。",
+        "sourceEvidence": [
+          {
+            "source": "soc112sl",
+            "locator": "二1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "text-evidence-only"
+      },
+      {
+        "id": "soc-a-u4-17",
+        "parentPatternId": "soc-a-u4-school-service",
+        "skill": "校園角色",
+        "level": 2,
+        "q": "發現教室門鎖故障，哪個做法較適合？",
+        "opts": [
+          "向老師反映，由學校負責人員處理",
+          "學生自行拆鎖",
+          "故意把門弄壞",
+          "不准別人使用教室"
+        ],
+        "a": 0,
+        "ex": "學校各職務分工合作，故障應由適當人員處理。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-18",
+        "parentPatternId": "soc-a-u4-school-public-property",
+        "skill": "共享責任",
+        "level": 2,
+        "q": "借到學校的球具後，最適合的做法是？",
+        "opts": [
+          "依規定使用並按時歸還",
+          "帶回家永久保留",
+          "故意弄壞後不告知",
+          "不讓其他同學借用"
+        ],
+        "a": 0,
+        "ex": "公共用品應共同愛惜，才能持續供大家使用。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一2、5、15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-19",
+        "parentPatternId": "soc-a-u4-school-gratitude",
+        "skill": "服務與尊重",
+        "level": 2,
+        "q": "清潔人員整理好走廊後，我們可以怎麼做？",
+        "opts": [
+          "維持整潔並禮貌表達感謝",
+          "故意再弄髒",
+          "認為他們不需要被尊重",
+          "要求他們代做所有家務"
+        ],
+        "a": 0,
+        "ex": "尊重服務者的工作，也要負責自己的行為。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二10、三3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-20",
+        "parentPatternId": "soc-a-u4-school-competition",
+        "skill": "情境推論",
+        "level": 2,
+        "q": "兩班比賽結束後，獲勝的隊伍主動向對方致意，這代表什麼？",
+        "opts": [
+          "尊重對手的良性競爭",
+          "獲勝者不必努力",
+          "失敗者沒有價值",
+          "競賽一定要造成衝突"
+        ],
+        "a": 0,
+        "ex": "勝負之外，尊重與學習同樣重要。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      }
+    ],
+    "sci-a-u1": [
+      {
+        "id": "sci-a-u1-01",
+        "parentPatternId": "sci-a-u1-observe",
+        "skill": "安全觀察",
+        "level": 2,
+        "q": "在校園發現一株不認識的植物，哪種觀察方式最安全？",
+        "opts": [
+          "先用眼睛觀察",
+          "直接咬一口葉片",
+          "用手搓眼睛",
+          "任意拔起植物"
+        ],
+        "a": 0,
+        "ex": "不認識的植物不能隨便觸摸或品嘗，先用眼睛觀察。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "一5、三"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-02",
+        "parentPatternId": "sci-a-u1-observe",
+        "skill": "放大鏡",
+        "level": 2,
+        "q": "想看清楚葉片上的細小紋路，可以怎樣使用放大鏡？",
+        "opts": [
+          "調整放大鏡與葉片的距離直到看清楚",
+          "用放大鏡直視太陽",
+          "把葉片磨碎",
+          "用放大鏡敲葉片"
+        ],
+        "a": 0,
+        "ex": "放大鏡可放大細節，但不可用來直視太陽。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "四"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-03",
+        "parentPatternId": "sci-a-u1-plant-structure",
+        "skill": "構造",
+        "level": 2,
+        "q": "一株開花的辣椒，其連接根與葉的主要部位是？",
+        "opts": [
+          "莖",
+          "花瓣",
+          "種子",
+          "果實"
+        ],
+        "a": 0,
+        "ex": "莖連接根與葉，也有支持及運輸功能。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "九"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-04",
+        "parentPatternId": "sci-a-u1-stem-types",
+        "skill": "莖分類",
+        "level": 2,
+        "q": "牽牛花的莖沿著支架攀爬，這是哪種莖的特徵？",
+        "opts": [
+          "藤本莖",
+          "木本直立莖",
+          "花萼",
+          "鬚根"
+        ],
+        "a": 0,
+        "ex": "藤本植物的莖常藉物體攀爬。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "二3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-05",
+        "parentPatternId": "sci-a-u1-stem-types",
+        "skill": "莖分類",
+        "level": 2,
+        "q": "榕樹有粗硬的樹幹，小草的莖較柔軟，主要是比較什麼？",
+        "opts": [
+          "莖的特徵",
+          "種子顏色",
+          "花的香味",
+          "根的數目"
+        ],
+        "a": 0,
+        "ex": "樹木常有木質莖，草本植物的莖通常較柔軟。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "八"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-06",
+        "parentPatternId": "sci-a-u1-leaf-classify",
+        "skill": "葉緣",
+        "level": 2,
+        "q": "甲葉邊緣平整，乙葉邊緣像小鋸齒，這是依什麼特徵分類？",
+        "opts": [
+          "葉緣",
+          "葉序",
+          "根形",
+          "花色"
+        ],
+        "a": 0,
+        "ex": "葉緣是葉片的邊緣。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "三1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-07",
+        "parentPatternId": "sci-a-u1-leaf-classify",
+        "skill": "葉脈",
+        "level": 2,
+        "q": "甲葉脈彼此交織成網，乙葉脈大致平行，甲屬於哪一種？",
+        "opts": [
+          "網狀脈",
+          "平行脈",
+          "對生",
+          "輪生"
+        ],
+        "a": 0,
+        "ex": "葉脈形成網狀紋路稱網狀脈。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "十一"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-08",
+        "parentPatternId": "sci-a-u1-leaf-arrangement",
+        "skill": "葉序",
+        "level": 2,
+        "q": "同一個節長出兩片相對的葉子，稱為什麼？",
+        "opts": [
+          "對生",
+          "互生",
+          "輪生",
+          "軸根"
+        ],
+        "a": 0,
+        "ex": "兩片葉在同一節相對生長是對生。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "四2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-09",
+        "parentPatternId": "sci-a-u1-leaf-arrangement",
+        "skill": "葉序",
+        "level": 2,
+        "q": "同一個節有三片以上葉子環繞莖生長，這是哪種葉序？",
+        "opts": [
+          "輪生",
+          "對生",
+          "互生",
+          "平行脈"
+        ],
+        "a": 0,
+        "ex": "三片以上葉片在同一節環繞排列是輪生。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "十"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-10",
+        "parentPatternId": "sci-a-u1-roots",
+        "skill": "根的類型",
+        "level": 2,
+        "q": "一株植物具有明顯較粗的主根，周圍長出細根，屬於？",
+        "opts": [
+          "軸根",
+          "鬚根",
+          "藤本莖",
+          "網狀脈"
+        ],
+        "a": 0,
+        "ex": "軸根有明顯主根，鬚根則多條根粗細相近。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-11",
+        "parentPatternId": "sci-a-u1-roots",
+        "skill": "根的類型",
+        "level": 2,
+        "q": "觀察水稻拔起後的根，許多細根粗細相近，應歸類為？",
+        "opts": [
+          "鬚根",
+          "軸根",
+          "木本莖",
+          "對生"
+        ],
+        "a": 0,
+        "ex": "水稻具有鬚根。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "十二"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-12",
+        "parentPatternId": "sci-a-u1-root-function",
+        "skill": "根功能",
+        "level": 2,
+        "q": "根除了吸收水分，還能幫助植物做什麼？",
+        "opts": [
+          "固定在土壤中",
+          "產生所有花瓣",
+          "使陽光消失",
+          "代替所有葉片"
+        ],
+        "a": 0,
+        "ex": "根可以固定植物，並吸收水分與礦物質。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "四5(3)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-13",
+        "parentPatternId": "sci-a-u1-flower",
+        "skill": "花的構造",
+        "level": 2,
+        "q": "花苞外層的花萼主要有什麼作用？",
+        "opts": [
+          "保護花苞",
+          "吸收土中水分",
+          "讓根變粗",
+          "使葉序改變"
+        ],
+        "a": 0,
+        "ex": "花萼通常在花苞外層，具有保護作用。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "二10、四5(2)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-14",
+        "parentPatternId": "sci-a-u1-seed-dispersal",
+        "skill": "種子傳播",
+        "level": 2,
+        "q": "有些果實被動物吃下，種子之後在別處排出，可能有何作用？",
+        "opts": [
+          "幫助種子傳播",
+          "讓所有種子消失",
+          "阻止植物繁衍",
+          "使磁鐵變強"
+        ],
+        "a": 0,
+        "ex": "部分種子可藉動物活動傳到其他地方。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "一9"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-15",
+        "parentPatternId": "sci-a-u1-plant-use",
+        "skill": "植物利用",
+        "level": 2,
+        "q": "製作木製桌椅的木材，主要取自植物哪個部位？",
+        "opts": [
+          "莖",
+          "花瓣",
+          "花粉",
+          "種子"
+        ],
+        "a": 0,
+        "ex": "木材通常來自木本植物的莖。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "二5、四6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-16",
+        "parentPatternId": "sci-a-u1-plant-conserve",
+        "skill": "資源永續",
+        "level": 2,
+        "q": "想減少不必要的樹木砍伐，哪個做法較合適？",
+        "opts": [
+          "重複使用可用的紙張和家具",
+          "每次只寫一個字就丟掉紙張",
+          "任意折斷樹枝",
+          "常把完好的木家具丟掉"
+        ],
+        "a": 0,
+        "ex": "節約、再使用與回收可減少資源浪費。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "一12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-text-answer-checked"
+      }
+    ],
+    "sci-a-u2": [
+      {
+        "id": "sci-a-u2-01",
+        "parentPatternId": "sci-a-u2-mag-material",
+        "skill": "磁鐵吸附",
+        "level": 2,
+        "q": "桌上有木尺、塑膠扣、鐵釘與橡皮擦，磁鐵最可能吸起什麼？",
+        "opts": [
+          "鐵釘",
+          "木尺",
+          "塑膠扣",
+          "橡皮擦"
+        ],
+        "a": 0,
+        "ex": "一般磁鐵能吸引鐵製品，而木、塑膠及橡皮通常不被吸引。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "四4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-02",
+        "parentPatternId": "sci-a-u2-mag-material",
+        "skill": "材料辨識",
+        "level": 2,
+        "q": "要把混在豆子裡的鐵迴紋針挑出來，可以使用什麼？",
+        "opts": [
+          "磁鐵",
+          "放大鏡",
+          "風向袋",
+          "溫度計"
+        ],
+        "a": 0,
+        "ex": "磁鐵可吸引鐵迴紋針，便於分離。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "四4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-03",
+        "parentPatternId": "sci-a-u2-mag-through",
+        "skill": "隔物吸引",
+        "level": 2,
+        "q": "一枚鐵迴紋針放在薄紙上，磁鐵在紙下靠近，可能發生什麼？",
+        "opts": [
+          "迴紋針受到吸引",
+          "薄紙必定阻隔所有磁力",
+          "磁鐵會變成紙",
+          "紙會變成鐵"
+        ],
+        "a": 0,
+        "ex": "磁力可穿過某些非磁性材料，距離及材料會影響效果。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "一10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-04",
+        "parentPatternId": "sci-a-u2-mag-through",
+        "skill": "隔水吸引",
+        "level": 2,
+        "q": "鐵迴紋針掉入裝水的透明杯，把磁鐵靠近薄杯壁，可能有何現象？",
+        "opts": [
+          "迴紋針被吸向杯壁",
+          "水讓磁鐵永遠失去磁性",
+          "迴紋針變成水",
+          "磁力只能在真空中作用"
+        ],
+        "a": 0,
+        "ex": "水和薄杯壁不一定阻斷磁力。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "一10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-05",
+        "parentPatternId": "sci-a-u2-mag-poles",
+        "skill": "磁力分布",
+        "level": 2,
+        "q": "用同一根條形磁鐵吸小鐵釘，通常哪處吸附最多？",
+        "opts": [
+          "兩端附近",
+          "正中央",
+          "每個位置一定相同",
+          "磁鐵外面的空桌面"
+        ],
+        "a": 0,
+        "ex": "條形磁鐵的磁極附近磁力通常較強。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "一8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-06",
+        "parentPatternId": "sci-a-u2-mag-poles",
+        "skill": "斷裂磁鐵",
+        "level": 2,
+        "q": "一根磁鐵斷成兩段後，每段通常有幾種磁極？",
+        "opts": [
+          "各有N極與S極",
+          "只剩N極",
+          "只剩S極",
+          "兩段都沒有磁極"
+        ],
+        "a": 0,
+        "ex": "一般磁鐵斷裂後，每一段仍有南北兩極。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "一12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-07",
+        "parentPatternId": "sci-a-u2-mag-attract",
+        "skill": "異極相吸",
+        "level": 2,
+        "q": "兩根磁鐵的N極與S極相對靠近，會怎樣？",
+        "opts": [
+          "相吸",
+          "相斥",
+          "必定沒有作用",
+          "變成木頭"
+        ],
+        "a": 0,
+        "ex": "異極相吸。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "四3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-08",
+        "parentPatternId": "sci-a-u2-mag-attract",
+        "skill": "同極相斥",
+        "level": 2,
+        "q": "兩根磁鐵的S極彼此靠近，在可以自由移動時會怎樣？",
+        "opts": [
+          "相斥",
+          "相吸",
+          "融化",
+          "一定靜止"
+        ],
+        "a": 0,
+        "ex": "同極相斥。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "四3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-09",
+        "parentPatternId": "sci-a-u2-mag-attract",
+        "skill": "實驗推論",
+        "level": 2,
+        "q": "兩塊磁鐵的相對端互相排斥，將其中一塊轉向，用另一端靠近會如何？",
+        "opts": [
+          "互相吸引",
+          "仍一定排斥",
+          "兩塊失去磁性",
+          "不能判斷任何現象"
+        ],
+        "a": 0,
+        "ex": "排斥表示原來是同極，翻面後相對端成異極。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-10",
+        "parentPatternId": "sci-a-u2-mag-strength",
+        "skill": "磁力比較",
+        "level": 2,
+        "q": "比較兩塊磁鐵吸附鐵迴紋針的能力，怎樣才比較公平？",
+        "opts": [
+          "用相同種類的迴紋針和相同測試方法",
+          "一塊吸鐵釘另一塊吸木片",
+          "每塊在不同距離任意測試",
+          "只比較顏色"
+        ],
+        "a": 0,
+        "ex": "要比較磁力，需讓其他條件盡量相同。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "一1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-11",
+        "parentPatternId": "sci-a-u2-mag-strength",
+        "skill": "數據判讀",
+        "level": 2,
+        "q": "相同測試方法下，甲磁鐵吸起6個相同迴紋針，乙吸起3個，可推測什麼？",
+        "opts": [
+          "甲在此測試中的吸附能力較強",
+          "乙一定較強",
+          "兩者一定相同",
+          "甲一定比較重"
+        ],
+        "a": 0,
+        "ex": "依實驗數據比較吸附能力，不能據此推論重量。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "一1、4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-12",
+        "parentPatternId": "sci-a-u2-compass",
+        "skill": "指北針",
+        "level": 2,
+        "q": "將小磁針放在可自由轉動且沒有附近磁鐵干擾的裝置中，靜止後大致指向哪裡？",
+        "opts": [
+          "南北方向",
+          "東西方向",
+          "任意方向",
+          "永遠向下"
+        ],
+        "a": 0,
+        "ex": "自由轉動的磁針受地球磁場影響，大致指向南北。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "二8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-13",
+        "parentPatternId": "sci-a-u2-compass",
+        "skill": "正確使用",
+        "level": 2,
+        "q": "用指北針測方向時，應避免哪個情況？",
+        "opts": [
+          "旁邊放強磁鐵",
+          "讓指北針平放",
+          "等指針穩定",
+          "在空曠處使用"
+        ],
+        "a": 0,
+        "ex": "附近強磁鐵會干擾指針的方向。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "二8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-14",
+        "parentPatternId": "sci-a-u2-mag-care",
+        "skill": "保存",
+        "level": 2,
+        "q": "下列哪個做法較能保護磁鐵？",
+        "opts": [
+          "避免劇烈敲擊及高溫",
+          "放在火上加熱",
+          "用鐵鎚反覆敲打",
+          "從高處反覆摔落"
+        ],
+        "a": 0,
+        "ex": "劇烈碰撞、高溫可能使磁性減弱。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "二9"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-15",
+        "parentPatternId": "sci-a-u2-mag-use",
+        "skill": "生活應用",
+        "level": 2,
+        "q": "有磁性的螺絲起子為什麼比較方便取用鐵螺絲？",
+        "opts": [
+          "磁力可暫時吸住鐵螺絲",
+          "螺絲變成液體",
+          "磁力可使螺絲消失",
+          "螺絲重量變成零"
+        ],
+        "a": 0,
+        "ex": "磁性工具可以吸住鐵製零件。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "一6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-16",
+        "parentPatternId": "sci-a-u2-mag-use",
+        "skill": "生活應用",
+        "level": 2,
+        "q": "下列哪項最直接利用磁力吸附？",
+        "opts": [
+          "冰箱磁吸便條夾",
+          "普通木筷",
+          "紙張摺成的扇子",
+          "沒有磁鐵的橡皮擦"
+        ],
+        "a": 0,
+        "ex": "磁吸便條夾利用磁鐵吸附適合的金屬表面。",
+        "sourceEvidence": [
+          {
+            "source": "sci109mid",
+            "locator": "二11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-handwritten-answer-checked"
+      }
+    ],
+    "soc-a-u1": [
+      {
+        "id": "soc-a-u1-01",
+        "parentPatternId": "soc-a-u1-family-diversity",
+        "skill": "家庭組成",
+        "level": 2,
+        "q": "同學與祖父母一起住，另一位與單親家長住，我們應如何看待？",
+        "opts": [
+          "家庭型態可以不同，都值得尊重",
+          "只有一種家庭才正確",
+          "應取笑不同的家庭",
+          "一定要求他們搬家"
+        ],
+        "a": 0,
+        "ex": "家庭組成多元，不能因型態不同而歧視。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一19、二19"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-02",
+        "parentPatternId": "soc-a-u1-family-change",
+        "skill": "家庭變化",
+        "level": 2,
+        "q": "家中新成員出生，家庭的生活安排可能有何變化？",
+        "opts": [
+          "家人重新分配照顧工作",
+          "所有人的生活必定不變",
+          "原有家人不再是家人",
+          "孩子一定要離家"
+        ],
+        "a": 0,
+        "ex": "家庭成員改變時，可互相協助調整生活。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "二2、3、16"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-03",
+        "parentPatternId": "soc-a-u1-family-change",
+        "skill": "情緒調適",
+        "level": 2,
+        "q": "家人搬到外地工作，小美感到不安，她可以怎麼做？",
+        "opts": [
+          "向信任的家人或老師說出感受",
+          "把所有問題藏起來",
+          "故意破壞物品",
+          "認為自己一定有錯"
+        ],
+        "a": 0,
+        "ex": "可以表達感受、尋求支持，逐步適應家庭變化。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "二9"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-04",
+        "parentPatternId": "soc-a-u1-family-function",
+        "skill": "家庭功能",
+        "level": 2,
+        "q": "小宏比賽失利，家人聽他說話並鼓勵他，呈現家庭的哪項功能？",
+        "opts": [
+          "情感支持",
+          "交通管制",
+          "決定全校課表",
+          "管理公園"
+        ],
+        "a": 0,
+        "ex": "家庭可以提供照顧、支持與情感交流。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-05",
+        "parentPatternId": "soc-a-u1-family-function",
+        "skill": "家庭支持",
+        "level": 2,
+        "q": "家人協助準備餐點、在生病時照顧彼此，主要是什麼？",
+        "opts": [
+          "互相照顧與支持",
+          "互相競爭排名",
+          "代替所有公共服務",
+          "彼此不必往來"
+        ],
+        "a": 0,
+        "ex": "照顧和支持是家庭重要功能。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一3、13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-06",
+        "parentPatternId": "soc-a-u1-family-duty",
+        "skill": "家務分工",
+        "level": 2,
+        "q": "放學回家後，小安把自己的鞋子收好，這樣做有何意義？",
+        "opts": [
+          "負責自己的事，也減輕家人負擔",
+          "所有家務都應由他人做",
+          "收好鞋子會增加垃圾",
+          "表示不需要家人"
+        ],
+        "a": 0,
+        "ex": "適度分擔家務是對家庭負責的方式。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "二10、三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-07",
+        "parentPatternId": "soc-a-u1-family-duty",
+        "skill": "互助",
+        "level": 2,
+        "q": "家中有人忙碌時，孩子可以如何協助？",
+        "opts": [
+          "主動做能力所及且安全的家事",
+          "要求別人一人做全部",
+          "擅自修理電器",
+          "什麼事都不必理會"
+        ],
+        "a": 0,
+        "ex": "依年齡與能力分擔安全的工作。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一6、17"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-08",
+        "parentPatternId": "soc-a-u1-family-respect",
+        "skill": "溝通",
+        "level": 2,
+        "q": "和家人對假日安排有不同想法，較適合怎麼辦？",
+        "opts": [
+          "聆聽理由並共同討論",
+          "大聲命令家人同意",
+          "因不同意而辱罵",
+          "不准任何人發言"
+        ],
+        "a": 0,
+        "ex": "互相尊重、溝通有助於家庭相處。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一19、二11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-09",
+        "parentPatternId": "soc-a-u1-family-respect",
+        "skill": "家人互動",
+        "level": 2,
+        "q": "早上和家人互道早安，可能有何幫助？",
+        "opts": [
+          "增進關心和互動",
+          "保證所有事情都不會有問題",
+          "減少所有親情",
+          "讓人不必再溝通"
+        ],
+        "a": 0,
+        "ex": "日常問候是表達關心的方式之一。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一11、三1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-10",
+        "parentPatternId": "soc-a-u1-family-relatives",
+        "skill": "親人稱謂",
+        "level": 2,
+        "q": "一般常用的親屬稱呼中，爸爸的弟弟可稱為什麼？",
+        "opts": [
+          "叔叔",
+          "舅舅",
+          "外公",
+          "堂弟"
+        ],
+        "a": 0,
+        "ex": "爸爸的弟弟通常稱叔叔；各家庭也可能有自己的稱呼習慣。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "二20"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-11",
+        "parentPatternId": "soc-a-u1-family-relatives",
+        "skill": "親屬關係",
+        "level": 2,
+        "q": "一般親屬稱呼中，媽媽的哥哥通常稱為？",
+        "opts": [
+          "舅舅",
+          "伯伯",
+          "叔叔",
+          "堂哥"
+        ],
+        "a": 0,
+        "ex": "母親的兄弟通常稱舅舅。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-12",
+        "parentPatternId": "soc-a-u1-family-relatives",
+        "skill": "親人往來",
+        "level": 2,
+        "q": "親人住得很遠，仍可以如何維持彼此關係？",
+        "opts": [
+          "以適當方式聯絡、問候與互助",
+          "一定要每天住在一起",
+          "只在婚禮見面",
+          "只能送昂貴禮物"
+        ],
+        "a": 0,
+        "ex": "親人往來不受同住限制，關心與聯繫都很重要。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一8、二6、12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-13",
+        "parentPatternId": "soc-a-u1-family-names",
+        "skill": "姓名文化",
+        "level": 2,
+        "q": "同學的姓名與你的命名方式不同，應該怎麼做？",
+        "opts": [
+          "尊重他的姓名及文化",
+          "故意改叫不喜歡的綽號",
+          "要求所有人名字一樣",
+          "嘲笑姓名的發音"
+        ],
+        "a": 0,
+        "ex": "各族群及家庭可能有不同命名方式，應尊重個人姓名。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一1、2、二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-14",
+        "parentPatternId": "soc-a-u1-family-names",
+        "skill": "姓名作用",
+        "level": 2,
+        "q": "在遺失的水壺上看到主人的姓名，主要可以幫助什麼？",
+        "opts": [
+          "辨認物品主人",
+          "判斷主人一定住哪裡",
+          "知道主人成績",
+          "知道所有家人姓名"
+        ],
+        "a": 0,
+        "ex": "姓名可以用於辨識身分及物品歸屬。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一9、二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-15",
+        "parentPatternId": "soc-a-u1-family-care",
+        "skill": "關懷長輩",
+        "level": 2,
+        "q": "想向長輩表達關心，哪個做法較適當？",
+        "opts": [
+          "了解他的需要並在能力範圍內協助",
+          "只在節日才允許說話",
+          "一定要買最昂貴的禮物",
+          "強迫他接受自己的安排"
+        ],
+        "a": 0,
+        "ex": "關懷可以透過陪伴、聆聽和適當協助表達。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一14、20"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-16",
+        "parentPatternId": "soc-a-u1-family-diversity",
+        "skill": "尊重家庭",
+        "level": 2,
+        "q": "新同學來自收養家庭，他和照顧者的關係應如何看待？",
+        "opts": [
+          "尊重其家庭關係與情感",
+          "否認他有家人",
+          "公開他的私事",
+          "要求他說明每個家庭細節"
+        ],
+        "a": 0,
+        "ex": "收養家庭同樣可以提供愛、照顧與支持，應尊重隱私。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "二19"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      }
+    ],
+    "soc-a-u2": [
+      {
+        "id": "soc-a-u2-01",
+        "parentPatternId": "soc-a-u2-learn-habits",
+        "skill": "學習方法",
+        "level": 2,
+        "q": "想讓明天上課更容易理解，哪個安排較適合？",
+        "opts": [
+          "課前預習、課中專心、課後複習",
+          "只在考前看一眼",
+          "課中玩遊戲、課後抄答案",
+          "每天都不做任何整理"
+        ],
+        "a": 0,
+        "ex": "預習、專心學習與複習可互相配合。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二9"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-02",
+        "parentPatternId": "soc-a-u2-learn-habits",
+        "skill": "遇到困難",
+        "level": 2,
+        "q": "做作業遇到不懂的題目，哪個方法有助於真正學會？",
+        "opts": [
+          "先嘗試，再向老師或同學請教",
+          "直接抄答案",
+          "把作業撕掉",
+          "只猜不檢查"
+        ],
+        "a": 0,
+        "ex": "主動嘗試並求助，比直接抄答案更能理解。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二9、四2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-03",
+        "parentPatternId": "soc-a-u2-learn-tools",
+        "skill": "查資料",
+        "level": 2,
+        "q": "網路上找到一段有用的資料，完成報告時應怎麼做？",
+        "opts": [
+          "理解內容，用自己的話整理並註明來源",
+          "整篇照抄說是自己寫的",
+          "只看標題就當真",
+          "把所有文章刪掉"
+        ],
+        "a": 0,
+        "ex": "查資料需要理解、整理及尊重來源。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一4、四2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-04",
+        "parentPatternId": "soc-a-u2-learn-tools",
+        "skill": "工具選擇",
+        "level": 2,
+        "q": "遇到不認識的字，哪個方法能幫助學習？",
+        "opts": [
+          "查字典並練習理解字義",
+          "把字塗掉不再看",
+          "隨意猜意思後不查證",
+          "請同學代寫所有作業"
+        ],
+        "a": 0,
+        "ex": "字典可協助查詢字音、字形及字義。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "四2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-05",
+        "parentPatternId": "soc-a-u2-learn-timetable",
+        "skill": "課表資訊",
+        "level": 2,
+        "q": "想知道星期三第三節上什麼課，最適合查看什麼？",
+        "opts": [
+          "班級課表",
+          "午餐菜單",
+          "運動會成績表",
+          "班級座位表"
+        ],
+        "a": 0,
+        "ex": "課表列出各日各節的課程。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-06",
+        "parentPatternId": "soc-a-u2-learn-timetable",
+        "skill": "時間規劃",
+        "level": 2,
+        "q": "明天有體育課，今天整理書包時可以如何準備？",
+        "opts": [
+          "先查看課表，再準備需要的用品",
+          "每天隨意放物品",
+          "只帶自己喜歡的玩具",
+          "等上課才第一次查看"
+        ],
+        "a": 0,
+        "ex": "善用課表可提前準備學習用品。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-07",
+        "parentPatternId": "soc-a-u2-learn-diversity",
+        "skill": "多元學習",
+        "level": 2,
+        "q": "參加繪畫社團或到博物館參觀，可能有何收穫？",
+        "opts": [
+          "增加課本以外的知識與經驗",
+          "表示不能再學其他科目",
+          "一定會降低成績",
+          "只能在教室才算學習"
+        ],
+        "a": 0,
+        "ex": "多元活動可培養不同能力，需合理安排時間。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一12、四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-08",
+        "parentPatternId": "soc-a-u2-learn-diversity",
+        "skill": "學習場所",
+        "level": 2,
+        "q": "想了解古代生活用品，哪個校外學習場所較適合？",
+        "opts": [
+          "有相關展覽的博物館",
+          "禁止進入的工地",
+          "車輛快速行駛的道路",
+          "沒有展品的停車場"
+        ],
+        "a": 0,
+        "ex": "博物館可提供展品及解說等學習資源。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-09",
+        "parentPatternId": "soc-a-u2-learn-rights",
+        "skill": "學習權",
+        "level": 2,
+        "q": "同學正在專心聽老師說明，自己想說話時應如何做？",
+        "opts": [
+          "依課堂規範舉手等待",
+          "大聲打斷所有人",
+          "任意播放音樂",
+          "要求其他人不能學習"
+        ],
+        "a": 0,
+        "ex": "遵守課堂規範可保障彼此學習權。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一1、二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-10",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "校園安全",
+        "level": 2,
+        "q": "下課想和同學玩球，哪個地點較適合？",
+        "opts": [
+          "符合規定且安全的運動場地",
+          "狹窄教室桌椅間",
+          "車道",
+          "濕滑樓梯"
+        ],
+        "a": 0,
+        "ex": "運動要選安全適當的空間。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "一7、二18"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-11",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "場所規範",
+        "level": 2,
+        "q": "使用電腦教室的設備時，哪個做法適當？",
+        "opts": [
+          "依規定操作並愛惜設備",
+          "把飲料放在鍵盤旁",
+          "任意拆卸電腦",
+          "故意拔掉他人設備電源"
+        ],
+        "a": 0,
+        "ex": "遵守場所規範能保障安全及公共設備。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "二7、13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-12",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "危險處理",
+        "level": 2,
+        "q": "發現教室電器損壞，最適當的做法是？",
+        "opts": [
+          "告知老師或負責人員",
+          "自己拆開帶電設備",
+          "讓同學去碰觸",
+          "把故障藏起來"
+        ],
+        "a": 0,
+        "ex": "電器故障應由適當人員處理，學生不要自行冒險。",
+        "sourceEvidence": [
+          {
+            "source": "soc112mid",
+            "locator": "二14、15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-13",
+        "parentPatternId": "soc-a-u2-learn-habits",
+        "skill": "面對挫折",
+        "level": 2,
+        "q": "練習新的技能時遇到失敗，下一步較適當的是？",
+        "opts": [
+          "找出困難並調整方法繼續練習",
+          "立刻放棄一切學習",
+          "只責怪別人",
+          "要求每次一定成功"
+        ],
+        "a": 0,
+        "ex": "失敗可作為調整學習方式的機會。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一8、10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-14",
+        "parentPatternId": "soc-a-u2-learn-diversity",
+        "skill": "時間平衡",
+        "level": 2,
+        "q": "安排放學後的活動時，哪個做法較恰當？",
+        "opts": [
+          "兼顧作業、興趣與休息",
+          "每天塞滿活動不休息",
+          "永遠只做作業",
+          "只玩樂不管學習"
+        ],
+        "a": 0,
+        "ex": "適當分配時間能兼顧多元學習和生活。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "一12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-15",
+        "parentPatternId": "soc-a-u2-learn-tools",
+        "skill": "自主學習",
+        "level": 2,
+        "q": "兩位同學查到的資料內容不同，下一步適合做什麼？",
+        "opts": [
+          "比較資料來源並請教老師",
+          "只相信字最多的一份",
+          "任意改寫成一樣",
+          "兩份都不必看"
+        ],
+        "a": 0,
+        "ex": "比較來源和內容有助於判斷資訊是否可靠。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "四2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-16",
+        "parentPatternId": "soc-a-u2-learn-rights",
+        "skill": "學習責任",
+        "level": 2,
+        "q": "老師進行小組說明時，學生要負什麼責任？",
+        "opts": [
+          "認真聆聽並在適當時機發問",
+          "故意讓其他同學聽不到",
+          "把所有任務推給同學",
+          "任意離開教室"
+        ],
+        "a": 0,
+        "ex": "學生享有學習權，也有尊重他人及參與學習的責任。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      }
+    ],
+    "soc-a-project": [
+      {
+        "id": "soc-a-project-01",
+        "parentPatternId": "soc-a-project-project-identify",
+        "skill": "發現問題",
+        "level": 2,
+        "q": "班上常有借用品沒有歸還的情形，探究活動的第一步應該做什麼？",
+        "opts": [
+          "清楚說明要解決的問題",
+          "直接公布處罰所有人",
+          "隨意宣布已完成",
+          "只畫海報不討論"
+        ],
+        "a": 0,
+        "ex": "先發現並界定問題，才知道探究目標。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "第20–21週，發現問題"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 0,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "soc-a-project-02",
+        "parentPatternId": "soc-a-project-project-data",
+        "skill": "蒐集資料",
+        "level": 2,
+        "q": "想了解借用品常沒歸還的原因，哪個做法最合適？",
+        "opts": [
+          "記錄借還情形並詢問同學",
+          "猜測一定是某位同學的錯",
+          "只看一次就下結論",
+          "編造一張紀錄表"
+        ],
+        "a": 0,
+        "ex": "蒐集真實資料可幫助理解問題原因。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "第21週，蒐集資料"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 0,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "soc-a-project-03",
+        "parentPatternId": "soc-a-project-project-analyze",
+        "skill": "整理分析",
+        "level": 2,
+        "q": "收集到一週借還紀錄後，下一步應如何處理？",
+        "opts": [
+          "整理資料，找出常見原因及可能方法",
+          "把紀錄丟掉",
+          "隨意挑一個人責怪",
+          "不看資料直接宣布答案"
+        ],
+        "a": 0,
+        "ex": "整理分析要根據已有資料找原因與做法。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "第21週，整理分析"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 0,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "soc-a-project-04",
+        "parentPatternId": "soc-a-project-project-action",
+        "skill": "行動",
+        "level": 2,
+        "q": "同學討論後決定設置借還登記表，下一步應該？",
+        "opts": [
+          "訂定分工及實施時間並執行",
+          "只說很好但不做",
+          "立即銷毀登記表",
+          "要求同學不要記錄"
+        ],
+        "a": 0,
+        "ex": "探究需要把可行方法轉化為實際行動。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "第21週，行動省思"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 0,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "soc-a-project-05",
+        "parentPatternId": "soc-a-project-project-reflect",
+        "skill": "省思",
+        "level": 2,
+        "q": "執行登記表兩週後，哪個方式可評估是否改善？",
+        "opts": [
+          "比較實施前後未歸還次數並討論",
+          "只因海報漂亮就認定成功",
+          "只問一位同學是否喜歡顏色",
+          "不管結果直接結束"
+        ],
+        "a": 0,
+        "ex": "比較前後資料有助於判斷行動效果並調整。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "第21週，行動省思"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 0,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "soc-a-project-06",
+        "parentPatternId": "soc-a-project-project-sequence",
+        "skill": "步驟排序",
+        "level": 2,
+        "q": "班級探究的四個步驟何者順序正確？",
+        "opts": [
+          "發現問題→蒐集資料→整理分析→行動省思",
+          "行動省思→發現問題→整理分析→蒐集資料",
+          "整理分析→行動省思→發現問題→蒐集資料",
+          "蒐集資料→行動省思→發現問題→整理分析"
+        ],
+        "a": 0,
+        "ex": "先確認問題，再蒐集資料、分析並採取行動與省思。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "第21週，四步驟"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 0,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "soc-a-project-07",
+        "parentPatternId": "soc-a-project-project-fact",
+        "skill": "事實與意見",
+        "level": 2,
+        "q": "以下哪一句是可用紀錄查證的事實？",
+        "opts": [
+          "昨天有3件借用品尚未歸還",
+          "我覺得登記表很漂亮",
+          "我認為大家一定都不在意",
+          "我最喜歡藍色的海報"
+        ],
+        "a": 0,
+        "ex": "具體數量可以查證；喜好或看法屬於意見。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "第20–21週，1a-Ⅱ-1"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 0,
+        "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "soc-a-project-08",
+        "parentPatternId": "soc-a-project-project-participation",
+        "skill": "共同解決",
+        "level": 2,
+        "q": "小組提出兩種不同改善方法，應怎麼選擇？",
+        "opts": [
+          "比較可行性、效果與大家的意見",
+          "選聲音最大的人提出的",
+          "直接丟掉所有資料",
+          "只選最花錢的方法"
+        ],
+        "a": 0,
+        "ex": "評估可能做法並共同選擇，才能有效解決問題。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "第21週，3d-Ⅱ-2"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 0,
+        "review": "official-curriculum-aligned"
+      }
+    ]
+  },
+  "updated": "2026-12-10"
+}

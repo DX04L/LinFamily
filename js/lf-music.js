@@ -157,19 +157,25 @@
     bindFrame(frame);
   }
   // 骨架什麼時候收：框裡頁面載完（load）、而且頁面自己的等待（verse-wait.js 在框裡改呼叫這裡）都結束
-  var holds = 0, loaded = false;
+  var holds = 0, loaded = false, loadGeneration = 0;
   // 載完後多等 0.15 秒再拿掉骨架：框裡頁面一載完就開始的讀取（verse-wait.js 會改呼叫 lfShellHold）也一起等，只出現一次等待畫面
   var settleT;
+  function resetShellLoad(start) {
+    // A completion from a departed iframe must not release the next iframe's hold.
+    loadGeneration++; clearTimeout(settleT); holds = 0; loaded = false;
+    if (start) shell.classList.add('lf-loading');
+  }
   function settle() {
     if (!shell || !loaded || holds) return;
     clearTimeout(settleT);
-    settleT = setTimeout(function () { if (loaded && !holds) shell.classList.remove('lf-loading'); }, 150);
+    var generation = loadGeneration;
+    settleT = setTimeout(function () { if (generation === loadGeneration && loaded && !holds) shell.classList.remove('lf-loading'); }, 150);
   }
   window.lfShellHold = function (timeout) {
     if (!shell || shell.hidden) return function () {};
     holds++; shell.classList.add('lf-loading');
-    var done = false, t = setTimeout(fin, timeout || 8000);
-    function fin() { if (done) return; done = true; clearTimeout(t); holds = Math.max(0, holds - 1); settle(); }
+    var generation = loadGeneration, done = false, t = setTimeout(fin, timeout || 8000);
+    function fin() { if (done) return; done = true; clearTimeout(t); if (generation !== loadGeneration) return; holds = Math.max(0, holds - 1); settle(); }
     return fin;
   };
   // 框換網址一律用 location.replace：直接改 frame.src 會在瀏覽紀錄多塞一筆（關框塞 about:blank、開下一個又一筆），
@@ -300,7 +306,7 @@
     var target = trackHref(href);
     if (target === href || frame.__trackPromoting === href) return false;
     frame.__trackPromoting = href;
-    holds = 0; loaded = false; shell.classList.add('lf-loading');
+    resetShellLoad(true);
     presetBg(target); navFrame(target);
     history.replaceState(history.state, '', appUrl(target));
     return true;
@@ -371,7 +377,7 @@
     buildShell();
     // 框直接滑進來（一進來就開框的不滑）；載完才拿掉骨架
     var slide = shell.hidden && !replace;
-    holds = 0; loaded = false; shell.classList.add('lf-loading');
+    resetShellLoad(true);
     if (slide) shell.classList.add('lf-in');
     presetBg(href); navFrame(href); shell.hidden = false; document.documentElement.style.overflow = 'hidden';
     if (slide) { void shell.offsetWidth; shell.classList.remove('lf-in'); }
@@ -390,6 +396,7 @@
       return;
     }
     if (swapping) swapping.cancel();
+    resetShellLoad(false);
     shell.classList.remove('lf-loading');
     shell.hidden = true; navFrame('about:blank'); document.documentElement.style.overflow = '';
     if (ab) ab.remove('home');
@@ -420,7 +427,7 @@
       app = trackHref(app);
       // 滑過站之後按返回：回上一站（重新載入，骨架蓋著）
       var cur = ''; try { cur = frame.contentWindow.location.href; } catch (_) {}
-      if (cur && (siteKey(cur) !== siteKey(app) || (trackKey(app) && trackKey(cur) !== trackKey(app)))) { holds = 0; loaded = false; shell.classList.add('lf-loading'); presetBg(app); navFrame(app); }
+      if (cur && (siteKey(cur) !== siteKey(app) || (trackKey(app) && trackKey(cur) !== trackKey(app)))) { resetShellLoad(true); presetBg(app); navFrame(app); }
     }
     else closeApp();
   });

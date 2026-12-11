@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+const source=fs.readFileSync(path.resolve(__dirname,'../../js/lf-music.js'),'utf8');
+(async()=>{const browser=await chromium.launch();try{
+ const context=await browser.newContext();const page=await context.newPage();
+ await context.route('**/*',async r=>{const u=new URL(r.request().url());if(u.pathname==='/lf/t.html')return r.fulfill({contentType:'text/html',body:'<!doctype html><html><body><a id="first" href="/sr/a.html">First</a><a id="next" href="/sr/b.html">Next</a><script>window.CLCAssist={get:()=>({add(){},remove(){}})}</script><script src="/lf/js/lf-music.js"></script></body></html>'});
+ if(u.pathname==='/lf/js/lf-music.js')return r.fulfill({contentType:'application/javascript',body:source});
+ if(u.pathname.endsWith('.js'))return r.fulfill({contentType:'application/javascript',body:''});
+ if(u.pathname.endsWith('.css'))return r.fulfill({contentType:'text/css',body:''});
+ if(u.pathname==='/sr/a.html'||u.pathname==='/sr/b.html')return r.fulfill({contentType:'text/html',body:'<!doctype html><html><body><p>'+u.pathname+'</p></body></html>'});
+ return r.abort();});
+ await page.goto('https://clc-dx04.pages.dev/lf/t.html');await page.click('#first');
+ await page.waitForSelector('#lfShell iframe');await page.waitForFunction(()=>document.querySelector('#lfShell iframe')?.contentWindow.location.pathname==='/sr/a.html');
+ await page.evaluate(()=>window.releaseA=lfShellHold(8000));
+ await page.evaluate(()=>{window.dispatchEvent(new Event('clc-entry-sleep'));document.getElementById('next').click();});
+ await page.waitForFunction(()=>document.querySelector('#lfShell iframe')?.contentWindow.location.pathname==='/sr/b.html');
+ await page.evaluate(()=>window.releaseB=lfShellHold(8000));
+ await page.evaluate(()=>releaseA());await page.waitForTimeout(400);
+ assert(await page.locator('#lfShell').evaluate(el=>el.classList.contains('lf-loading')),'departed iframe released current iframe hold');
+ await page.evaluate(()=>releaseB());await page.waitForFunction(()=>!document.getElementById('lfShell').classList.contains('lf-loading'));
+ assert.equal(await page.locator('#lfShell').evaluate(el=>el.hidden),false);
+ await page.evaluate(()=>window.dispatchEvent(new Event('clc-entry-sleep')));assert.equal(await page.locator('#lfShell').evaluate(el=>el.hidden),true);
+ console.log('PASS stale iframe hold cannot release the new navigation, normal close preserved');
+ await context.close();
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

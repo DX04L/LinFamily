@@ -290,3 +290,15 @@ html.dark .heart b { color: #111; }
 
 /* Lesson adapter: linked unit tiles retain existing appearance. */
 a.unit { color: inherit; text-decoration: none; }
+
+/* Paper-first Chinese: use readable Traditional Chinese fonts and full-size touch targets. */
+.edu-char-task .q,.edu-char-question{font-size:clamp(26px,4.5vw,34px);line-height:1.7}
+.edu-char-task .tok,.edu-char-task .opt,.edu-paper-options .opt{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif!important;font-weight:500;min-height:56px}
+.edu-char-task .tok{font-size:clamp(32px,5vw,42px);min-width:48px;padding:4px 8px}
+.edu-char-task .opt,.edu-paper-options .opt{font-size:clamp(30px,5vw,42px);text-align:center;overflow-wrap:anywhere}
+.edu-paper-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:10px}
+.edu-expression .ans{font-size:24px;line-height:1.8;box-sizing:border-box}
+.edu-expression .row{flex-wrap:wrap;gap:8px}
+.edu-expression .btn{min-height:48px}
+.edu-expression input[type=file]{max-width:100%}
+.edu-expression img{max-width:100%;max-height:260px;object-fit:contain}
