@@ -24,6 +24,20 @@
     const phase = half + (inv - half) * .7 * smooth((half - .35) / .45);
     return { mirror, half, tile: Math.round(phase * 48), body: clamp((half - .07) / .93), tailAlpha: 1 - inRange(half, .42, .76) };
   }
+  // Keep cat reactions driven by the stock engine; retain only endpoint rotations.
+  const limbPivots = { pawL: [290,577], pawR: [385,575], tail: [162,572] };
+  function limbRotation(name, a, b) {
+    let degrees = Math.atan2(b,a)*180/Math.PI;
+    if (name !== 'tail') degrees = Math.max(-9,Math.min(9,degrees*.34));
+    return [degrees,...limbPivots[name]];
+  }
+  function smallMenuShift(anchor, centres, lo, hi) {
+    if (!centres.length || centres.length>2 || !centres.every(Number.isFinite)) return 0;
+    const first = Math.min(...centres), last = Math.max(...centres);
+    const shift = anchor - (first+last)/2;
+    if (last-first>hi-lo) return 0; // Let the original layout handle impossibly small viewports.
+    return Math.max(lo-first,Math.min(hi-last,shift));
+  }
   function direction() {
     let from = 0, to = 0, value = 0, at = 0, duration = 0, ready = false;
     return (x, middle, now, still) => {
@@ -37,7 +51,7 @@
       return value;
     };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction }; return; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift }; return; }
   const script = document.currentScript;
   if (!script || root.__lfPinky36Installed) return;
   root.__lfPinky36Installed = true;
@@ -54,7 +68,7 @@
   const motion = direction();
   const visuals = new WeakMap();
   let seq = 0, headReady = false, bodyReady = false, headLoading = false, bodyLoading = false, frameId = 0, main = null, aim = 0;
-  let mainObserver;
+  let mainObserver, safeProbe;
   function element(name, attrs, parent) {
     const n = document.createElementNS(ns, name);
     for (const [a, v] of Object.entries(attrs || {})) n.setAttribute(a, v);
@@ -81,7 +95,7 @@
     const tag = 'p36-' + (++seq);
     const visible = Array.from(svg.children).filter(n => n.tagName.toLowerCase() !== 'defs');
     const layer = element('g', {'data-pinky36-art':'', 'pointer-events':'none', 'aria-hidden':'true'}, svg);
-    const m = folded ? new DOMMatrix([.205,0,0,.205,1.06,1.2]) : new DOMMatrix([1.8,0,0,1.8,23,7]);
+    const m = folded ? new DOMMatrix([.224,0,0,.224,-4.4,4]) : new DOMMatrix([1.8,0,0,1.8,23,7]);
     const mapped = element('g', {transform:m.toString()}, layer);
     const defs = element('defs', {}, mapped);
     const scan = element('pattern', {id:tag+'scan', width:5, height:6, patternUnits:'userSpaceOnUse'}, defs);
@@ -98,7 +112,7 @@
       const body = group('bodyMotion',rig);
       raster(part('tail',body),'tail.webp',19,391,161.365,197);
       textures.push(texture(group('torso',body),'body',147,455,281,187));
-      raster(part('pawL',body),'paw-left.webp',253,561,78,72);
+      raster(part('pawL',body),'paw-left.webp',253,559,78,72);
       textures.push(texture(part('pawR',body),'paw',350,558,73,72));
     }
     const head = group('headMotion',rig);
@@ -171,6 +185,7 @@
       }
       }
       for (const [k,node] of Object.entries(skills)) update(native[k],node,t=>{
+        if (!folded && Object.hasOwn(limbPivots,k)) return 'rotate('+limbRotation(k,t.a,t.b).join(' ')+')';
         if (!folded) return map(t);
         const a=foldPivot[k]; if(!a)return '';
         const dx=k==='head'?t.e-60:0, dy=k==='head'?t.f-56:0;
@@ -224,21 +239,44 @@
       return cat;
     };
   }
+  function centerExistingMenu(rect) {
+    // DX already centers a three/four-slot arc and clamps it at the edges.
+    // A short menu fills the top of that virtual arc; translate just those dots.
+    // Native top positions, handlers, hit targets, item ordering and animation stay in DX.
+    if (main.getAttribute('aria-expanded') !== 'true') return false;
+    const items=Array.from(document.querySelectorAll('button.cab-item.cab-in'));
+    if (!items.length || items.length>2) return true;
+    if (!safeProbe) {
+      safeProbe=document.createElement('div');
+      safeProbe.setAttribute('aria-hidden','true');
+      safeProbe.style.cssText='position:fixed;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';
+      document.body.appendChild(safeProbe);
+    }
+    const centres=items.map(item => parseFloat(item.style.top)+22);
+    const dy=smallMenuShift(rect.top + rect.height/2,centres,36,root.innerHeight-52-(safeProbe.offsetHeight||0));
+    for (const item of items) {
+      const offset='0px '+Math.round(dy*10)/10+'px';
+      if (item.style.translate !== offset) item.style.translate=offset;
+    }
+    return true;
+  }
   function tick(now) {
     frameId=0;
-    if (!headReady || !main?.isConnected || main.hidden || document.hidden) return;
+    if (!main?.isConnected || main.hidden || document.hidden) return;
     const b=main.getBoundingClientRect();
     if (!b.width || !b.height) return;
+    const menuOpen=centerExistingMenu(b);
+    if (!headReady) { if (menuOpen) frameId=requestAnimationFrame(tick); return; }
     aim=motion(b.left+b.width/2,root.innerWidth/2,now,reduced.matches);
     for (const svg of main.querySelectorAll('svg.cab-eve,svg.cab-cat-svg')) {
       if (svg.closest('span')?.style.display==='none' || svg.style.display==='none') continue;
       const folded=svg.classList.contains('cab-eve');
       if (folded || bodyReady) scene(svg,folded).paint(aim);
     }
-    if (!reduced.matches) frameId=requestAnimationFrame(tick);
+    if (!reduced.matches || menuOpen) frameId=requestAnimationFrame(tick);
   }
   function preload(files){return Promise.all(files.map(name=>{const image=new Image();return new Promise((ok,fail)=>{image.onload=()=>image.decode ? image.decode().then(ok,fail) : ok();image.onerror=fail;image.src=asset(name);});}));}
-  const wake = () => { if (!frameId && headReady && !document.hidden) frameId=requestAnimationFrame(tick); };
+  const wake = () => { if (!frameId && (headReady || main?.getAttribute('aria-expanded')==='true') && !document.hidden) frameId=requestAnimationFrame(tick); };
   function check() {
     if (main.hidden) return;
     if (!headLoading) { headLoading=true; preload(headFiles).then(()=>{headReady=true;wake();},()=>{}); }
