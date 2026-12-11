@@ -46,13 +46,14 @@
   const atlases = {
     head: [320, 220], body: [240, 160], ear: [144, 170], paw: [100, 99]
   };
-  const files = ['head-atlas.webp','body-atlas.webp','ear-atlas.webp','paw-atlas.webp','tail.webp','ear-left.webp','paw-left.webp'];
+  const headFiles = ['head-atlas.webp','ear-atlas.webp','ear-left.webp'];
+  const bodyFiles = ['body-atlas.webp','paw-atlas.webp','tail.webp','paw-left.webp'];
   const asset = name => new URL(name, base).href;
   const reduced = root.matchMedia('(prefers-reduced-motion: reduce)');
   const originalCat = root.PinkyCat;
   const motion = direction();
   const visuals = new WeakMap();
-  let seq = 0, available = false, frameId = 0, main = null, aim = 0;
+  let seq = 0, headReady = false, bodyReady = false, headLoading = false, bodyLoading = false, frameId = 0, main = null, aim = 0;
   let mainObserver;
   function element(name, attrs, parent) {
     const n = document.createElementNS(ns, name);
@@ -223,23 +224,33 @@
   }
   function tick(now) {
     frameId=0;
-    if (!available || !main?.isConnected || main.hidden || document.hidden) return;
+    if (!headReady || !main?.isConnected || main.hidden || document.hidden) return;
     const b=main.getBoundingClientRect();
     if (!b.width || !b.height) return;
     aim=motion(b.left+b.width/2,root.innerWidth/2,now,reduced.matches);
     for (const svg of main.querySelectorAll('svg.cab-eve,svg.cab-cat-svg')) {
       if (svg.closest('span')?.style.display==='none' || svg.style.display==='none') continue;
-      scene(svg,svg.classList.contains('cab-eve')).paint(aim);
+      const folded=svg.classList.contains('cab-eve');
+      if (folded || bodyReady) scene(svg,folded).paint(aim);
     }
     if (!reduced.matches) frameId=requestAnimationFrame(tick);
   }
-  const wake = () => { if (!frameId && available && !document.hidden) frameId=requestAnimationFrame(tick); };
+  function preload(files){return Promise.all(files.map(name=>{const image=new Image();return new Promise((ok,fail)=>{image.onload=()=>image.decode ? image.decode().then(ok,fail) : ok();image.onerror=fail;image.src=asset(name);});}));}
+  const wake = () => { if (!frameId && headReady && !document.hidden) frameId=requestAnimationFrame(tick); };
+  function check() {
+    if (main.hidden) return;
+    if (!headLoading) { headLoading=true; preload(headFiles).then(()=>{headReady=true;wake();},()=>{}); }
+    if (!bodyLoading && (main.classList.contains('cab-lift') || main.classList.contains('cab-free') || main.classList.contains('cab-cat'))) {
+      bodyLoading=true; preload(bodyFiles).then(()=>{bodyReady=true;wake();},()=>{});
+    }
+    wake();
+  }
   function observe(candidate) {
     if (!candidate || candidate===main) return;
     mainObserver?.disconnect();main=candidate;
-    mainObserver=new MutationObserver(wake);
+    mainObserver=new MutationObserver(check);
     mainObserver.observe(main,{attributes:true,attributeFilter:['hidden','class','style'],childList:true});
-    wake();
+    check();
   }
   const insertion=new MutationObserver(records=>{
     if (main?.isConnected) return;
@@ -253,6 +264,4 @@
   observe(document.querySelector('.cab-main'));
   document.addEventListener('visibilitychange',wake);
   reduced.addEventListener?.('change',wake);
-  const preload=files.map(name=>{const i=new Image();i.src=asset(name);return i.decode ? i.decode() : new Promise((ok, fail) => { i.onload=ok; i.onerror=fail; });});
-  Promise.all(preload).then(()=>{available=true;wake();},()=>{ /* old visuals remain on any failed asset */ });
 })(typeof window === 'undefined' ? globalThis : window);
