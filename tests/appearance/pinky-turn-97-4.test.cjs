@@ -40,8 +40,9 @@ test('one or two menu dots center on Pinky and clamp at viewport limits',()=>{
 });
 test('both paws only flick slightly and tail turns around its approved anatomical root',()=>{
  const angle=d=>[Math.cos(d*Math.PI/180),Math.sin(d*Math.PI/180)];
- a.deepEqual(Array.from(limbRotation('pawL',...angle(46))),[9,290,577]);
- a.deepEqual(Array.from(limbRotation('pawR',...angle(-46))),[-9,385,575]);
+ a.deepEqual(Array.from(limbRotation('pawL',...angle(46))),[14,290,577]);
+ a.deepEqual(Array.from(limbRotation('pawR',...angle(-46))),[-14,385,575]);
+ a.ok(Math.abs(limbRotation('pawL',...angle(12))[0]-6)<1e-8);
  const [t,x,y]=limbRotation('tail',...angle(14));
  a.ok(Math.abs(t-14)<1e-8);
  a.deepEqual([x,y],[162,572]);
