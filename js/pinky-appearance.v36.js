@@ -154,7 +154,7 @@
       if (to.ink.getAttribute('d') !== d) { to.ink.setAttribute('d',d);to.halo.setAttribute('d',d); }
       update(src,target,t=>{const z=folded ? 2.85 : .95;return new DOMMatrix([t.a*z,t.b*z,t.c*z,t.d*z,0,0]).toString();});
     }
-    let index=-1,lastPose=-1;
+    let index=-1,lastPose=-1,lastMirror=null;
     const view = {m,svg,paint(v){
       const p=pose(v);
       if (lastPose !== v) { lastPose=v;
@@ -176,7 +176,9 @@
         const dx=k==='head'?t.e-60:0, dy=k==='head'?t.f-56:0;
         return new DOMMatrix().translate(dx*2.85,dy*2.85).translate(...a).multiply(new DOMMatrix([t.a,t.b,t.c,t.d,0,0])).translate(-a[0],-a[1]).toString();
       });
-      update(native.gaze,gaze,t=>'translate('+t.e*(folded?2.2:1.08)+' '+t.f*(folded?2.2:1.08)+')');
+      // Native full-body gaze follows screen X; undo the artwork mirror on that offset.
+      if (lastMirror !== p.mirror) { lastMirror=p.mirror; attrs.delete(gaze); }
+      update(native.gaze,gaze,t=>'translate('+t.e*(folded?2.2:(p.mirror?-1.08:1.08))+' '+t.f*(folded?2.2:1.08)+')');
       moveEye('eyeL',eyeL);moveEye('eyeR',eyeR);
     }};
     visuals.set(svg,view);return view;
