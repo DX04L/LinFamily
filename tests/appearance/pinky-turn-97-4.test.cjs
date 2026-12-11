@@ -1,5 +1,5 @@
 const test=require('node:test'), a=require('node:assert/strict');
-const {ease,pose,direction,limbRotation,smallMenuShift}=require('../../js/pinky-appearance.v36.js');
+const {ease,pose,direction,limbRotation,smallMenuShift,pawPerspective,pickPart}=require('../../js/pinky-appearance.v36.js');
 test('approved D curve has no center dwell and collects 97 ordered poses',()=>{
  const seen=[];
  for(let i=0;i<=20000;i++){
@@ -46,4 +46,18 @@ test('both paws only flick slightly and tail turns around its approved anatomica
  const [t,x,y]=limbRotation('tail',...angle(14));
  a.ok(Math.abs(t-14)<1e-8);
  a.deepEqual([x,y],[162,572]);
+});
+
+test('scoped visible part picking selects each paw and rejects hidden tail or transparent pixels',()=>{
+ for(const part of ['pawL','pawR','tail','earL','earR','body','head']) a.equal(pickPart(k=>k===part,1),part);
+ a.equal(pickPart(k=>k==='tail',.3),undefined);
+ a.equal(pickPart(()=>false,1),undefined);
+ a.equal(pickPart(k=>k==='pawL'||k==='body',1),'pawL');
+ a.equal(pickPart(k=>k==='body'||k==='tail',1),'body');
+});
+test('perspective makes near paw larger, far paw smaller, with paired rightward offsets',()=>{
+ a.ok(pawPerspective.pawL.scale>1.08 && pawPerspective.pawL.scale<=1.15);
+ a.ok(pawPerspective.pawR.scale>=.86 && pawPerspective.pawR.scale<.95);
+ a.equal(pawPerspective.pawL.shift,pawPerspective.pawR.shift);
+ a.ok(pawPerspective.pawL.shift>0 && pawPerspective.pawL.shift<18);
 });
