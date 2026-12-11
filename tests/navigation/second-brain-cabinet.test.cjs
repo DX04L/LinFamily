@@ -27,6 +27,8 @@ test('fixed relay denies unauthenticated and arbitrary requests; forwards only s
  const post=(origin,body)=>new Request(base+'/session',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)});
  assert.equal((await relay(post('https://evil.example',{token}),mock)).status,403);
  const session=await relay(post(host,{token}),mock);assert.equal(session.status,200);assert.match(session.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Strict/);
- const r=await relay(new Request(base+'/',{headers:{cookie:'__Secure-sb-lf='+token}}),mock);assert.equal(r.status,200);assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'self'/);assert.match(await r.text(),/\/api\/second-brain\/management/);
+ const r=await relay(new Request(base+'/',{headers:{cookie:'__Secure-sb-lf='+token}}),mock);assert.equal(r.status,200);assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'self'/);assert.match(await r.text(),/\.\/management/);
  const logout=await relay(post(host,{logout:true}),mock);assert.match(logout.headers.get('set-cookie'),/Max-Age=0/);
 });
+
+test('Second Brain follows the actual LF entry origin and relative relay path',()=>{const a=html.slice(html.indexOf('    function lfLink(app)'),html.indexOf('    function bindLfLink('));const u='https://second-brain-portal.darren710404.workers.dev/architecture';for(const origin of ['https://linfamily.pages.dev/','https://clc-dx04.pages.dev/lf/']){const resolve=vm.runInNewContext(a+';lfLink',{URL,URLSearchParams,location:{href:origin},safeUrl:x=>x});const result=new URL(resolve({url:u,name:'Second Brain'}).href);assert.equal(result.origin,new URL(origin).origin);assert.equal(result.pathname,new URL('open.html',origin).pathname);assert.equal(result.searchParams.get('u'),u);assert.equal(new URL('api/second-brain',result).pathname,new URL('api/second-brain',origin).pathname)}});
