@@ -26,7 +26,7 @@
   }
   // Keep cat reactions driven by the stock engine; retain only endpoint rotations.
   const limbPivots = { pawL: [290,577], pawR: [385,575], tail: [162,572] };
-  const pawPerspective = { pawL: { scale:1.12, shift:12 }, pawR: { scale:.91, shift:12 } };
+  const pawPerspective = { pawL: { scale:1.12, shift:12 }, pawR: { scale:.97, shift:12 } };
   const stockTargets = {
     head:[490,455], earL:[182,160], earR:[836,160],
     pawL:[318,930], pawR:[662,930], body:[480,1040], tail:[920,700]
@@ -47,6 +47,25 @@
     if (last-first>hi-lo) return 0; // Let the original layout handle impossibly small viewports.
     return Math.max(lo-first,Math.min(hi-last,shift));
   }
+  // The stock engine intentionally moves the body on a paw touch. Keep that reaction's
+  // state, timings and cooldown; distinguish its visible support from the selected limb.
+  const supportWeight = .58;
+  function interactionMotion(part, t) {
+    const local = part==='pawL'||part==='pawR'||part==='tail';
+    if (!local || t<0 || t>1) return {body:supportWeight, accent:0};
+    const body=.13+(supportWeight-.13)*smooth((t-.72)/.28);
+    const p=t*1.9; // First compact flick and a smaller spring-back, less than one second.
+    const accent=p<.57 ? 14*Math.sin(Math.PI*p/.57) : p<1 ? -3*Math.sin(Math.PI*(p-.57)/.43) : 0;
+    return {body,accent:accent && part==='pawL'?-accent:part==='pawR'?accent:0};
+  }
+  function coordinatedAngle(part, nativeAngle, torsoAngle, localPart, accent) {
+    const near = part==='pawL', tail=part==='tail';
+    if (localPart===part && !tail && accent) return accent;
+    const w=localPart && localPart!==part ? .42 : 1;
+    const beat=localPart ? 0 : torsoAngle*(tail ? -.24 : near ? .26 : -.22);
+    const angle=nativeAngle*w+beat;
+    return Math.max(tail?-25:-14,Math.min(tail?25:14,angle));
+  }
   function direction() {
     let from = 0, to = 0, value = 0, at = 0, duration = 0, ready = false;
     return (x, middle, now, still) => {
@@ -60,7 +79,7 @@
       return value;
     };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift, pawPerspective, pickPart }; return; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift, pawPerspective, pickPart, interactionMotion, coordinatedAngle }; return; }
   const script = document.currentScript;
   if (!script || root.__lfPinky36Installed) return;
   root.__lfPinky36Installed = true;
@@ -196,8 +215,14 @@
       if (to.ink.getAttribute('d') !== d) { to.ink.setAttribute('d',d);to.halo.setAttribute('d',d); }
       update(src,target,t=>{const z=folded ? 2.85 : .95;return new DOMMatrix([t.a*z,t.b*z,t.c*z,t.d*z,0,0]).toString();});
     }
-    let index=-1,lastPose=-1,lastMirror=null;
-    const view = {m,svg,hitShapes,paint(v){
+    let index=-1,lastPose=-1,lastMirror=null,reaction=null;
+    const view = {m,svg,hitShapes,
+      react(part, now) {
+        if (!['pawL','pawR','tail'].includes(part) || reduced.matches) return;
+        const until=part==='tail'?2600:1800; // Same durations as the native part hover.
+        if (!reaction || reaction.part!==part || now-reaction.at>=until) reaction={part,at:now,until};
+      },
+      paint(v,now){
       const p=pose(v);
       if (lastPose !== v) { lastPose=v;
       groups.orientation.setAttribute('transform',p.mirror?'translate(575 0) scale(-1 1)':'');
@@ -219,13 +244,35 @@
         }
       }
       }
-      for (const [k,node] of Object.entries(skills)) update(native[k],node,t=>{
-        if (!folded && Object.hasOwn(limbPivots,k)) return 'rotate('+limbRotation(k,t.a,t.b).join(' ')+')';
+      for (const [k,node] of Object.entries(skills)) {
+        if (!folded && (k==='body'||Object.hasOwn(limbPivots,k))) continue;
+        update(native[k],node,t=>{
         if (!folded) return map(t);
         const a=foldPivot[k]; if(!a)return '';
         const dx=k==='head'?t.e-60:0, dy=k==='head'?t.f-56:0;
         return new DOMMatrix().translate(dx*2.85,dy*2.85).translate(...a).multiply(new DOMMatrix([t.a,t.b,t.c,t.d,0,0])).translate(-a[0],-a[1]).toString();
-      });
+        });
+      }
+      if (!folded) {
+        if (reaction && (now-reaction.at>=reaction.until || reduced.matches)) reaction=null;
+        const local=reaction?.part||'';
+        const beat=interactionMotion(local,reaction?(now-reaction.at)/reaction.until:1);
+        const b=matrix(native.body), w=beat.body;
+        const bodyAngle=Math.atan2(b.b,b.a)*180/Math.PI;
+        const transform=(node,css)=>{if (node.getAttribute('transform')!==css) node.setAttribute('transform',css);};
+        transform(groups.bodyMotion,map(new DOMMatrix([
+          1+(b.a-1)*w,b.b*w,b.c*w,1+(b.d-1)*w,b.e*w,b.f*w
+        ])));
+        for (const [part,node] of Object.entries({pawL:groups.pawLMotion,pawR:groups.pawRMotion,tail:groups.tailMotion})) {
+          const old=matrix(native[part]), [a,x,y]=limbRotation(part,old.a,old.b);
+          const value=part==='tail'
+            ? a + (local ? 0 : bodyAngle*-.24)
+            : coordinatedAngle(part,a,bodyAngle,local,beat.accent);
+          // Keep the existing anatomical pivot; never translate either paw or tail.
+          transform(node,'rotate('+value+' '+x+' '+y+')');
+        }
+        if (svg.dataset.pinky36Reaction!==local) svg.dataset.pinky36Reaction=local;
+      }
       // Native full-body gaze follows screen X; undo the artwork mirror on that offset.
       if (lastMirror !== p.mirror) { lastMirror=p.mirror; attrs.delete(gaze); }
       update(native.gaze,gaze,t=>'translate('+t.e*(folded?2.2:(p.mirror?-1.08:1.08))+' '+t.f*(folded?2.2:1.08)+')');
@@ -243,9 +290,9 @@
       return path.isPointInFill(global.matrixTransform(matrix.inverse()));
     },pose(aim).tailAlpha);
     const rect=view.svg.getBoundingClientRect();
-    if (!key) return [rect.left-40,rect.top-40];
+    if (!key) return { point:[rect.left-40,rect.top-40] };
     const [tx,ty]=stockTargets[key];
-    return [rect.left+(tx-40)/1006*rect.width,rect.top+(ty-30)/1400*rect.height];
+    return { key, point:[rect.left+(tx-40)/1006*rect.width,rect.top+(ty-30)/1400*rect.height] };
   }
   // Entrypoint supplied by the stock DX widget; returns exactly its usual API/button lifecycle.
   if (originalCat?.make) {
@@ -256,7 +303,15 @@
         const original=cat[method];
         cat[method]=function (x,y,...rest) {
           const view=visuals.get(cat.el);
-          return original.apply(this,[...(view?hit(view,x,y):[x,y]),...rest]);
+          const target=view?hit(view,x,y):{point:[x,y]};
+          const result=original.apply(this,[...target.point,...rest]);
+          // Use the native reaction state as acceptance, preserving each part cooldown.
+          const k=target.key;
+          if (method==='hover'&&view&&['pawL','pawR','tail'].includes(k)) {
+            const state=cat.state();
+            if ((k==='pawL'&&state.handL==='wave')||(k==='pawR'&&state.handR==='wave')||(k==='tail'&&state.tailMode==='tickle')) view.react(k,performance.now());
+          }
+          return result;
         };
       }
       return cat;
@@ -311,7 +366,7 @@
     for (const svg of main.querySelectorAll('svg.cab-eve,svg.cab-cat-svg')) {
       if (svg.closest('span')?.style.display==='none' || svg.style.display==='none') continue;
       const folded=svg.classList.contains('cab-eve');
-      if (folded || bodyReady) scene(svg,folded).paint(aim);
+      if (folded || bodyReady) scene(svg,folded).paint(aim,now);
     }
     if (!reduced.matches || menuOpen) frameId=requestAnimationFrame(tick);
   }
