@@ -32,12 +32,7 @@
       font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
       color: var(--rose-ink);
       background-color: var(--bg-blush);
-      background-image:
-        radial-gradient(circle at 18% 22%, rgba(255, 226, 232, 0.75) 0%, transparent 45%),
-        radial-gradient(circle at 82% 18%, rgba(252, 236, 218, 0.8) 0%, transparent 48%),
-        radial-gradient(circle at 50% 78%, rgba(244, 224, 235, 0.75) 0%, transparent 55%),
-        radial-gradient(rgba(214, 168, 90, 0.16) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      background-image: radial-gradient(ellipse at 12% 32%,#FCE1E8,transparent 62%), radial-gradient(ellipse at 94% 8%,#E5D7F1,transparent 66%), linear-gradient(155deg,#F8E6EE,#FAE8ED 60%,#E9DCF0);
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -77,28 +72,15 @@
     }
     /* 2.5D Book Drop Animation */
     @keyframes bookDrop25D {
-      0% {
-        opacity: 0;
-        transform: translateY(-230px) rotate(-9deg) scale(1.12);
-      }
-      58% {
-        opacity: 1;
-        transform: translateY(10px) rotate(2.5deg) scale(0.97);
-      }
-      76% {
-        transform: translateY(-14px) rotate(-1.5deg) scale(1.02);
-      }
-      90% {
-        transform: translateY(4px) rotate(0.6deg) scale(0.99);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0px) rotate(0deg) scale(1);
-      }
+      0% { opacity: .55; transform: translate(var(--book-x), -105vh) rotate(-22deg) scale(.87); }
+      66% { opacity: 1; transform: translate(var(--book-x), -35px) rotate(8deg) scale(1.05); }
+      78% { transform: translate(var(--book-x), 5px) rotate(-1deg) scale(1,.94); }
+      87% { transform: translate(var(--book-x), -15px) rotate(2deg); }
+      100% { opacity: 1; transform: translateX(var(--book-x)) rotate(var(--book-tilt)); }
     }
-    .animate-book-drop {
-      animation: bookDrop25D 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .animate-book-drop { animation: bookDrop25D 1.25s linear forwards; }
+    @media(prefers-reduced-motion:reduce){.animate-book-drop,.animate-burst,.animate-twinkle,.animate-float{animation:none!important}}
+    .bookworm-stack > div + div { margin-bottom: -15px; }
     @keyframes twinkleStar {
       0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.55; }
       50% { transform: scale(1.18) rotate(12deg); opacity: 1; }
@@ -574,12 +556,16 @@
       const rotateDeg = tiltOffsets[index % tiltOffsets.length];
       const hasRibbon = index % 2 === 0 || isNewest;
       const isLeft = side === 'left';
+      const artId = React.useId().replace(/[^a-zA-Z0-9_-]/g, '') + side;
+      const url = part => `url(#${artId}${part})`;
 
       return (
         <div
           onClick={() => onSelect(book)}
           style={{
+            '--book-x': `${offsetX}px`, '--book-tilt': `${rotateDeg}deg`,
             transform: `translateX(${offsetX}px) rotate(${rotateDeg}deg)`,
+            filter: 'drop-shadow(0 5px 3px #8d57702a)',
             zIndex: 10 + index
           }}
           className={`group relative cursor-pointer select-none transition-transform duration-300 hover:scale-105 hover:-translate-y-1 ${
@@ -607,198 +593,41 @@
             </div>
           )}
 
-          {/* 2.5D Hardcover Book SVG with White Die-Cut Sticker Outline */}
-          <svg
-            viewBox="0 0 320 78"
-            className="w-[265px] sm:w-[310px] md:w-[335px] h-auto sticker-diecut-sm overflow-visible"
-          >
-            {/* Top 2.5D Cover Perspective Plane */}
-            <polygon
-              points={isLeft ? '28,16 286,6 306,20 46,32' : '34,6 292,16 274,32 14,20'}
-              fill={palette.coverTop}
-              stroke={palette.border}
-              strokeWidth="2.2"
-              strokeLinejoin="round"
-            />
-            {/* Cream Pages Edge (Side Fore-edge) */}
-            <polygon
-              points={isLeft ? '284,8 304,21 304,54 284,42' : '36,8 16,21 16,54 36,42'}
-              fill="#FAF3E3"
-              stroke={palette.border}
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-            {/* Page Lines */}
-            {isLeft ? (
-              <g stroke="#DFCDAE" strokeWidth="1.2">
-                <line x1="286" y1="16" x2="302" y2="27" />
-                <line x1="286" y1="24" x2="302" y2="35" />
-                <line x1="286" y1="32" x2="302" y2="43" />
-              </g>
-            ) : (
-              <g stroke="#DFCDAE" strokeWidth="1.2">
-                <line x1="34" y1="16" x2="18" y2="27" />
-                <line x1="34" y1="24" x2="18" y2="35" />
-                <line x1="34" y1="32" x2="18" y2="43" />
-              </g>
-            )}
-
-            {/* Rounded Front 2.5D Hardcover Spine */}
-            <path
-              d={
-                isLeft
-                  ? 'M 22,22 C 10,33 10,55 24,66 L 284,56 L 284,18 Z'
-                  : 'M 298,22 C 310,33 310,55 296,66 L 36,56 L 36,18 Z'
-              }
-              fill={palette.spineMain}
-              stroke={palette.border}
-              strokeWidth="2.4"
-              strokeLinejoin="round"
-            />
-
-            {/* Spine Highlight Sheen */}
-            <path
-              d={
-                isLeft
-                  ? 'M 26,27 L 280,22 L 280,30 L 22,35 Z'
-                  : 'M 294,27 L 40,22 L 40,30 L 298,35 Z'
-              }
-              fill={palette.spineLight}
-              opacity="0.65"
-            />
-
-            {/* Spine Bottom Shadow */}
-            <path
-              d={
-                isLeft
-                  ? 'M 22,57 L 282,48 L 282,55 L 25,64 Z'
-                  : 'M 298,57 L 38,48 L 38,55 L 295,64 Z'
-              }
-              fill={palette.spineDark}
-              opacity="0.55"
-            />
-
-            {/* Decorative Gold Foil Spine Bands */}
-            {isLeft ? (
-              <g>
-                <path d="M 46,21 C 40,34 40,51 47,64" fill="none" stroke={palette.goldBand} strokeWidth="3.5" />
-                <path d="M 264,18 C 260,31 260,45 264,56" fill="none" stroke={palette.goldBand} strokeWidth="3.5" />
-              </g>
-            ) : (
-              <g>
-                <path d="M 274,21 C 280,34 280,51 273,64" fill="none" stroke={palette.goldBand} strokeWidth="3.5" />
-                <path d="M 56,18 C 60,31 60,45 56,56" fill="none" stroke={palette.goldBand} strokeWidth="3.5" />
-              </g>
-            )}
-
-            {/* Book Title Printed on Spine */}
-            <text
-              x="160"
-              y="45"
-              textAnchor="middle"
-              fill={palette.text}
-              fontSize="14.5"
-              fontWeight="700"
-              transform={isLeft ? 'rotate(-2.1 160 42)' : 'rotate(2.1 160 42)'}
-              style={{ fontFamily: "'Playfair Display', 'Noto Sans TC', serif" }}
-            >
-              {book.title.length > 18 ? book.title.slice(0, 17) + '…' : book.title}
-            </text>
-
-            {/* Silk Ribbon Bookmark Hanging Down */}
-            {hasRibbon && (
-              <g transform={isLeft ? 'translate(216, 20)' : 'translate(84, 20)'}>
-                <path
-                  d="M0,0 L16,0 L16,52 L8,44 L0,52 Z"
-                  fill={palette.ribbon}
-                  stroke={palette.border}
-                  strokeWidth="1.6"
-                />
-                <circle cx="8" cy="14" r="5.5" fill="#F8DF8B" stroke="#B78534" strokeWidth="1.4" />
-              </g>
-            )}
+          <svg viewBox="0 0 400 110" className="w-[265px] sm:w-[310px] md:w-[335px] h-auto overflow-visible" aria-label={book.title}>
+            <defs>
+              <linearGradient id={artId+'s'} x1="0" y1="0" x2="0" y2="1"><stop stopColor={palette.spineLight}/><stop offset=".19" stopColor={palette.spineMain}/><stop offset=".68" stopColor={palette.spineMain}/><stop offset="1" stopColor={palette.spineDark}/></linearGradient>
+              <linearGradient id={artId+'t'} x1="0" y1="0" x2="1" y2="1"><stop stopColor={palette.spineLight}/><stop offset="1" stopColor={palette.coverTop}/></linearGradient>
+              <linearGradient id={artId+'p'} x1="0" y1="0" x2="1" y2=".7"><stop stopColor="#D9BDA9"/><stop offset=".3" stopColor="#FFF4DF"/><stop offset=".8" stopColor="#F7E5D7"/><stop offset="1" stopColor="#D8BCA9"/></linearGradient>
+              <linearGradient id={artId+'g'}><stop stopColor="#D1A75F"/><stop offset=".5" stopColor="#FFF0BB"/><stop offset="1" stopColor="#D9B275"/></linearGradient>
+              <pattern id={artId+'cloth'} width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4M0 2h4" stroke="white" opacity=".12" strokeWidth=".6"/><path d="M1 0v4M3 0v4" stroke={palette.spineDark} opacity=".09" strokeWidth=".6"/></pattern>
+            </defs>
+            <g transform={isLeft ? undefined : 'translate(400 0) scale(-1 1)'}>
+              <path d="M18 36 Q13 29 29 25 L80 6 Q86 4 95 4 L374 4 Q389 5 383 13 L325 36Z" fill={url('t')}/>
+              <path d="M24 32L83 10Q88 8 96 8H372" fill="none" stroke={palette.spineLight} strokeWidth="1.8"/>
+              <path d="M316 30L376 10Q372 37 376 49L320 77Z" fill={url('p')}/>
+              <g stroke="#AD8E80" opacity=".23" fill="none" strokeWidth=".7">{Array.from({length:9},(_,k)=><path key={k} d={`M318 ${31+k*3.9} Q342 ${33+k*3.9} 372 ${12+k*3.9}`}/>)}</g>
+              <path d="M316 75Q343 66 379 48L385 51Q387 55 381 58L323 88Z" fill={palette.spineDark}/>
+              <path d="M26 27Q8 31 9 55Q8 83 27 87L312 87Q329 85 328 61Q330 39 313 30Z" fill={url('s')}/>
+              <path d="M26 27Q8 31 9 55Q8 83 27 87L312 87Q329 85 328 61Q330 39 313 30Z" fill={url('cloth')}/>
+              <path d="M29 31Q16 37 17 57Q17 77 29 82M307 33Q320 39 319 59Q320 76 309 83" stroke={palette.spineLight} opacity=".65" strokeWidth="2" fill="none"/>
+              <path d="M42 30Q34 53 43 86M299 30Q306 54 298 86" stroke={url('g')} strokeWidth="2.6" fill="none"/>
+              <path d="M48 30Q40 53 49 86M293 30Q300 54 292 86" stroke={palette.spineDark} opacity=".4" strokeWidth="1" fill="none"/>
+              <path d="M68 45l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill={url('g')} opacity=".85"/>
+              <path d="M269 44q-14 10 0 22m0-10q10-10 15-6m-15 10q9 9 14 5" stroke={url('g')} strokeWidth="1.7" fill="none"/>
+              {hasRibbon && <><path d="M240 76Q246 83 249 102L238 96 230 104Q232 88 228 77Z" fill={palette.ribbon}/><path d="M232 78Q237 88 235 98" fill="none" stroke={palette.spineLight} opacity=".8"/></>}
+            </g>
+            <text x={isLeft?177:223} y="65" textAnchor="middle" fill={palette.text} fontSize={book.title.length>19?15:19} fontWeight="600" style={{fontFamily:"Georgia, 'Noto Sans TC', serif"}}>{book.title.length>25?book.title.slice(0,24)+'…':book.title}</text>
           </svg>
         </div>
       );
     }
 
-    // Scalloped Rosette Scholarship Medallion (Inspired by bottom-left sticker in reference)
+    // Storybook treasure chest; reward calculation and rule action unchanged.
     function RosetteScholarshipMedallion({ amount, bookCount, t, onClick }) {
-      // Generate 16-scallop SVG flower path
-      const scallops = 16;
-      const cx = 80, cy = 80, rOuter = 74, rInner = 65;
-      let d = '';
-      for (let i = 0; i < scallops; i++) {
-        const a1 = (i / scallops) * Math.PI * 2;
-        const aMid = ((i + 0.5) / scallops) * Math.PI * 2;
-        const a2 = ((i + 1) / scallops) * Math.PI * 2;
-        const x1 = cx + Math.cos(a1) * rInner;
-        const y1 = cy + Math.sin(a1) * rInner;
-        const xm = cx + Math.cos(aMid) * rOuter;
-        const ym = cy + Math.sin(aMid) * rOuter;
-        const x2 = cx + Math.cos(a2) * rInner;
-        const y2 = cy + Math.sin(a2) * rInner;
-        if (i === 0) d += `M ${x1.toFixed(1)},${y1.toFixed(1)} `;
-        d += `Q ${xm.toFixed(1)},${ym.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} `;
-      }
-      d += 'Z';
-
-      return (
-        <button
-          onClick={onClick}
-          title={t.ruleShort}
-          className="group relative cursor-pointer focus:outline-none transition-transform duration-300 hover:scale-105 active:scale-95 sticker-diecut"
-        >
-          <svg viewBox="0 0 160 160" className="w-36 h-36 sm:w-40 sm:h-40">
-            <defs>
-              <radialGradient id="rosettePink" cx="35%" cy="28%" r="70%">
-                <stop offset="0%" stopColor="#F8CED7" />
-                <stop offset="65%" stopColor="#E19AA8" />
-                <stop offset="100%" stopColor="#C97E8E" />
-              </radialGradient>
-              <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#FFF4C2" />
-                <stop offset="50%" stopColor="#D6A54E" />
-                <stop offset="100%" stopColor="#F5DC8E" />
-              </linearGradient>
-            </defs>
-            <path d={d} fill="url(#rosettePink)" stroke="#FFFFFF" strokeWidth="4" />
-            <circle cx="80" cy="80" r="56" fill="none" stroke="url(#goldRing)" strokeWidth="3.5" />
-            <circle cx="80" cy="80" r="51" fill="none" stroke="#FFF8E7" strokeWidth="1" strokeDasharray="3 3" />
-
-            {/* Top Crown Icon */}
-            <path d="M68,36 L66,26 L74,31 L80,23 L86,31 L94,26 L92,36 Z" fill="url(#goldRing)" />
-
-            {/* Title */}
-            <text x="80" y="52" textAnchor="middle" fill="#FFFDF9" fontSize="11.5" fontWeight="700" letterSpacing="0.5">
-              {t.scholarshipBadgeTitle}
-            </text>
-
-            {/* Big Dollar Amount */}
-            <text
-              x="80"
-              y="92"
-              textAnchor="middle"
-              fill="#FFF8D6"
-              stroke="#9D6C27"
-              strokeWidth="1.2"
-              fontSize="36"
-              fontWeight="900"
-              style={{ fontFamily: "'Fredoka', sans-serif" }}
-            >
-              ${amount}
-            </text>
-
-            {/* Subtitle Book Count */}
-            <text x="80" y="113" textAnchor="middle" fill="#FFF7F9" fontSize="11.5" fontWeight="700">
-              {bookCount} {t.booksCountUnit} · {t.ruleShort.split('｜')[0]}
-            </text>
-
-            {/* Little Heart at bottom */}
-            <path d="M80,124 C77,120 73,122 73,125.5 C73,129 80,133 80,133 C80,133 87,129 87,125.5 C87,122 83,120 80,124 Z" fill="#FFF4C2" />
-          </svg>
-        </button>
-      );
+      return <button onClick={onClick} title={t.ruleShort} className="flex items-center gap-2 bg-[#FFF8F5]/95 rounded-2xl border border-[#E6C9D9] px-3 py-2 shadow-md cursor-pointer text-left hover:bg-white">
+        <svg viewBox="0 0 50 42" className="w-10 h-9" aria-hidden="true"><path d="M7 17 Q7 4 22 4 L40 10 Q44 13 44 23 L29 19Z" fill="#E8BB82"/><path d="M7 19 L30 25 L44 20 L44 35 L30 40 L7 33Z" fill="#BE91C3" stroke="#EFC88F" strokeWidth="2"/><path d="M8 18L29 24L43 18" fill="none" stroke="#FCE0AC" strokeWidth="3"/><rect x="26" y="23" width="7" height="9" rx="2" fill="#F3CE88"/><path d="M17 12l3 6 7 1-5 4 1 6-6-3-6 3 1-6-5-4 7-1Z" fill="#FFF0B6"/></svg>
+        <span><span className="block text-[10px] text-[#95647F] font-bold">{t.scholarshipBadgeTitle}</span><span className="block text-xl font-extrabold text-[#854861]">${amount}</span><span className="block text-[10px] text-[#95647F]">{bookCount} {t.booksCountUnit}</span></span>
+      </button>;
     }
 
     // Photo Crop & Upload Modal
@@ -1161,7 +990,7 @@
                   onClick={() => setViewMode('week')}
                   className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
                     viewMode === 'week'
-                      ? 'bg-[#E99DB0] text-white shadow-sm'
+                      ? 'bg-[#D591AE] text-white shadow-sm'
                       : 'text-[#8C5E6B] hover:text-[#6D4C55]'
                   }`}
                 >
@@ -1245,7 +1074,7 @@
                 {enBooks.length > 0 && <StackTopper side="left" />}
 
                 {/* Stacked 2.5D Books (Newest on Top) */}
-                <div className="flex flex-col-reverse items-center -space-y-2">
+                <div className="flex flex-col-reverse items-center bookworm-stack">
                   {enBooks.length === 0 ? (
                     <div className="w-64 py-10 px-5 rounded-[32px] bg-white/75 border-2 border-dashed border-[#B6D0E8] text-center text-xs sm:text-sm text-[#6C8EAE] font-medium">
                       👑 {t.emptyStack}
@@ -1284,7 +1113,7 @@
                 {zhBooks.length > 0 && <StackTopper side="right" />}
 
                 {/* Stacked 2.5D Books (Newest on Top) */}
-                <div className="flex flex-col-reverse items-center -space-y-2">
+                <div className="flex flex-col-reverse items-center bookworm-stack">
                   {zhBooks.length === 0 ? (
                     <div className="w-64 py-10 px-5 rounded-[32px] bg-white/75 border-2 border-dashed border-[#EAB8C6] text-center text-xs sm:text-sm text-[#A66B7B] font-medium">
                       🌸 {t.emptyStack}
@@ -1320,7 +1149,7 @@
           </main>
 
           {/* Bottom-Left Scalloped Rosette Scholarship Medallion (Matching Reference Sticker) */}
-          <div className="fixed bottom-3 left-3 sm:bottom-5 sm:left-6 z-30 animate-float">
+          <div className="fixed bottom-3 left-3 sm:bottom-5 sm:left-6 z-30">
             <RosetteScholarshipMedallion
               amount={scholarshipAmount}
               bookCount={activeWeekBooks.length}
