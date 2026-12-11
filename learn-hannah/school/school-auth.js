@@ -25,7 +25,19 @@
     db.enablePersistence({ synchronizeTabs: true }).catch(function () {});
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
     window.SchoolAuth.db = db;
+    // Explicit offline preparation: never authorize from Firestore's persistent cache.
+    window.SchoolAuth.verifyOfflineAccess = async function () {
+      var u=auth.currentUser;if(!u||!u.email||!u.emailVerified)return null;
+      var decision;try { await u.getIdToken(true); decision=await check(db,u.email.toLowerCase(),true); } catch(e) {
+        if(/permission-denied|unauthenticated|user-disabled|user-token-expired|invalid-user-token/.test(e?.code||''))return null;
+        throw e;
+      }
+      if(!decision||auth.currentUser?.uid!==u.uid)return null;
+      return {uid:u.uid,emailVerified:true,verifiedAt:Date.now()};
+    };
     auth.onAuthStateChanged(function (u) {
+      // School static review packs are one-UID-only; never carry them across an account switch.
+      try { const scope=new URL(location.pathname.replace(/learn-hannah\/.*$/,''),location.origin);const key='clc-offline-authorized-v1:'+scope.origin+scope.pathname+':school-review';const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&(!u?.emailVerified||saved.uid!==u.uid))localStorage.removeItem(key); } catch (_) {}
       clearTimeout(timer);
       onBody(function () {
         if (!u || !u.email) {
@@ -64,12 +76,14 @@
     });
   }).catch(window.SA_FAIL);
 
-  function check(db, email) {
+  function check(db, email, serverOnly) {
     if (SUPERS.indexOf(email) >= 0) return Promise.resolve({ role: 'admin', isSuper: true, isAdmin: true });
-    return db.collection('school_users').doc(email).get().then(function (d) {
+    var read=function(ref){return serverOnly?ref.get({source:'server'}):ref.get()};
+    var result=read(db.collection('school_users').doc(email)).then(function (d) {
       if (d.exists && d.data().active !== false) { var role = d.data().role || 'student'; return { role: role, isAdmin: role === 'admin' }; }
-      return db.collection('admin_users').doc(email).get().then(function (m) { return m.exists && m.data().active !== false ? { role: 'student', lf: true, isAdmin: false } : null; });
-    }).catch(function () { return null; });
+      return read(db.collection('admin_users').doc(email)).then(function (m) { return m.exists && m.data().active !== false ? { role: 'student', lf: true, isAdmin: false } : null; });
+    });
+    return serverOnly?result:result.catch(function () { return null; });
   }
   // 第一次登入（之後每天一次）把本機學習進度備份上雲端；不改本機資料
   function backup(db, email) {

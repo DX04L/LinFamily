@@ -1,0 +1,77 @@
+name: Offline mounted preview probe
+on:
+  push:
+    branches: ['integration/offline-entry-20261209','integration/offline-release-20261210']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OFFLINE_PREVIEW_ALIAS: ${{ github.ref_name == 'integration/offline-release-20261210' && 'integration-offline-release' || 'integration-offline-entry-20' }}
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Compare existing and new preview aliases without credentials
+        shell: bash
+        run: |
+          set -u
+          for project in linfamily clc-dx04 clc-sr-portal clc-ya-portal; do
+            for alias in lf-mount "$OFFLINE_PREVIEW_ALIAS"; do
+              host="https://$alias.$project.pages.dev"
+              for route in / /sw.js; do
+                printf '%s ' "$host$route"
+                code=$(curl -sS --max-time 12 -D "$RUNNER_TEMP/head" -o "$RUNNER_TEMP/body" -w '%{http_code}' "$host$route") || code=000
+                printf '%s ' "$code"
+                if [ "$route" = /sw.js ] && [ "$code" = 200 ]; then
+                  if grep -q '6-update' "$RUNNER_TEMP/body"; then printf 'expected-version '; else printf 'other-version '; fi
+                fi
+                grep -iE '^(server|content-type|cf-ray):' "$RUNNER_TEMP/head" | tr '\n' ' ' || true
+                echo
+              done
+            done
+          done
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify mounted scopes after deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          host=https://$OFFLINE_PREVIEW_ALIAS.linfamily.pages.dev
+          for path in / /dx/ /dx/sr/ /dx/ya/ /dx/hymn/; do
+            echo "::group::${path}"
+            curl -fsS --max-time 20 "$host${path}sw.js" -o "$RUNNER_TEMP/sw.js"
+            version=6-update
+            if [ "$path" = / ] && [ "$OFFLINE_PREVIEW_ALIAS" = integration-offline-release ]; then version=8-mounted-guides; fi
+            if [ "$path" = /dx/ ] && [ "$OFFLINE_PREVIEW_ALIAS" = integration-offline-release ]; then version=7-mounted-guides; fi
+            grep -Eq "version:[[:space:]]*['\"]$version['\"]" "$RUNNER_TEMP/sw.js"
+            curl -fsS --max-time 20 -D "$RUNNER_TEMP/head" "$host${path}offline/" -o "$RUNNER_TEMP/guide"
+            grep -iq '^x-clc-offline-public: 1' "$RUNNER_TEMP/head"
+            grep -iq '^cache-control: public' "$RUNNER_TEMP/head"
+            grep -q '5-integration' "$RUNNER_TEMP/guide"
+            echo "PASS expected preview worker and explicit public marker"
+            echo "::endgroup::"
+          done
+  browser:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Chromium runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/offline-pw" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/offline-pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser service worker upgrade preserves public downloads
+        run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/release-upgrade.browser.cjs
+      - name: Verify QT existing page save action and public content projection
+        if: ${{ !cancelled() }}
+        run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/qt-save.browser.cjs
+      - name: Test actual HTTPS preview, nested workers and native sites without credentials
+        if: ${{ !cancelled() }}
+        run: NODE_PATH="$RUNNER_TEMP/offline-pw/node_modules" node shared/offline/preview-browser.cjs

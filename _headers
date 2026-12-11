@@ -7,3 +7,20 @@
   Cache-Control: no-cache, max-age=0, must-revalidate
 /family/temp/index.html
   Cache-Control: no-cache, max-age=0, must-revalidate
+
+# Exact static offline guide; all other routes retain existing cache policy.
+/offline/
+  X-CLC-Offline-Public: 1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/QT/offline/
+  X-CLC-Offline-Public: 1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ebooks/kids-proverbs/
+  X-CLC-Offline-Public: 1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/learn-hannah/offline/
+  X-CLC-Offline-Public: 1
+  Cache-Control: public, max-age=0, must-revalidate

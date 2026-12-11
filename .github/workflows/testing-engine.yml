@@ -1,10 +1,10 @@
 name: Testing Engine v1
 on:
   pull_request:
-    paths: ['testing-engine/**', 'shared/navigation/**', 'shared/ui/**', 'learn-hannah/math/**', 'games/pinky-jump/**', 'tests/navigation/**', 'tests/ui/**', 'tests/pinky-jump-layout.test.cjs', '.github/workflows/testing-engine.yml']
+    paths: ['testing-engine/**', 'migration/**', 'tests/migration/**', 'functions/**', 'js/lf-music.js', '_routes.json', 'shared/navigation/**', 'shared/ui/**', 'learn-hannah/math/**', 'games/pinky-jump/**', 'tests/navigation/**', 'tests/ui/**', 'tests/pinky-jump-layout.test.cjs', '.github/workflows/testing-engine.yml']
   push:
     branches: [main]
-    paths: ['testing-engine/**', 'shared/navigation/**', 'shared/ui/**', 'learn-hannah/math/**', 'games/pinky-jump/**', 'tests/navigation/**', 'tests/ui/**', 'tests/pinky-jump-layout.test.cjs', '.github/workflows/testing-engine.yml']
+    paths: ['testing-engine/**', 'migration/**', 'tests/migration/**', 'functions/**', 'js/lf-music.js', '_routes.json', 'shared/navigation/**', 'shared/ui/**', 'learn-hannah/math/**', 'games/pinky-jump/**', 'tests/navigation/**', 'tests/ui/**', 'tests/pinky-jump-layout.test.cjs', '.github/workflows/testing-engine.yml']
   workflow_dispatch:
 permissions:
   contents: read

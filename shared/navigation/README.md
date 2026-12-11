@@ -7,7 +7,7 @@ QT Header 分享未取得獨立網址。查 LF js/lf-menu.js、js/lf-music.js、
 
 ## 使用方式
 正本 LF shared/navigation/share-url.v1.js，網址 https://linfamily.pages.dev/shared/navigation/share-url.v1.js。Classic script，window.CLCShareURL.resolve(raw, base) -> HTTP(S) URL 字串或 null；Node 可 require。純函式不讀 DOM、認證、storage、clipboard、不做導覽。只辨識受信任平台的路由，限制解包深度及拒絕無效協定/帳密 URL；第三方 app、u 等有效 query 原樣保留。
-- LF 主站仍分享 DX /lf/；LF 子頁回原生 LF 網域，YA/SR 各回自己的網域。
+- LF 主站分享 LF 自己的網址 https://linfamily.pages.dev/（2026-12-06 Darren 決定，隨平台搬遷切換；之前為 DX /lf/）；LF 子頁回原生 LF 網域，YA/SR 各回自己的網域。
 - LF ?app=、LF open.html?u=、DX /sites/?site= 依既有契約解包。DX open.html?id= 不能由 id 推測目標，Header 先取目前 iframe / 已登錄入口。
 - 保留既有 window.CLC_SHARE_URL（SR Serve 固定分享不帶季度）及 body data-lf-share-url。QT 固定分享 https://linfamily.pages.dev/QT/；其他 App 如需固定入口才顯式設定。不將 QT 專屬規則寫進共用元件。
 - Copy link、Open in new window 和選單預覽使用同一個解析結果；LINE/Android 既有開啟策略不變。
@@ -26,3 +26,6 @@ QT Header 分享未取得獨立網址。查 LF js/lf-menu.js、js/lf-music.js、
 ## 站內原生短網址（2026-12-06）
 - 遵守 [Core AI 正本](https://github.com/DX04L/core-AI/blob/main/KNOWLEDGE-GOVERNANCE.md#native-short-share-urls)：App 有固定短入口時以 `window.CLC_SHARE_URL`／`data-lf-share-url` 指向本站短路徑；解析器只負責取得原生分享網址，不建立短網址資料庫，不任意改寫第三方連結。
 - Copy link 立即複製，不等待網路或資料庫；成功不額外提示，失敗才提供替代方式。內容發布與網址分享分離，維持原本資料權限。新增路由記錄 README 並回歸測試。
+
+## 2026-12-09｜LF 原生外殼搬遷相容
+LF 根頁 `?app=` 可解包同源非首頁路徑（含 `/dx/`、`/dx/ya/`、`/dx/sr/`、LF 自有 App），並輸出既定原生網址。保留舊 DX 外殼及外部 URL 限制；不把分享解析當作授權。新增相容回歸。DX CI 以固定版本測試 fixture 驗證契約，正本仍在本檔。

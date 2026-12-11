@@ -13,7 +13,9 @@
 (function () {
   'use strict';
   var V = '20261201v32', BASE = 'https://clc-dx04.pages.dev/shared/';
-  var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev';
+  // LF 網域掛載 DX（/dx/，2026-12-06 平台搬遷）時同樣是同網域外殼；路徑一律用 DX 的虛擬路徑判斷（clc-dx04 vault.v1.js 的 CLCPath）
+  var CP = window.CLCPath || { mount: '', v: function (p) { return p; }, r: function (p) { return p; } };
+  var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev' || !!CP.mount;
   var mp = null, shell = null, frame = null, ab = null;
   // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
   var START = window.lfStartSearch = location.search;
@@ -95,7 +97,7 @@
         canDeleteList: function (l) { return !l.shared || (l.id !== 'family' && l.createdBy === user.uid) || !!window.isSuperuser; },
         // 打字時的下拉建議：YA 歌詞庫歌名（不花 YouTube 額度），點了才搜 YouTube
         suggest: function (q) {
-          var API = SHELL_OK ? '/ya/api/' : 'https://clc-ya-portal.pages.dev/api/';
+          var API = SHELL_OK ? CP.r('/ya/api/') : 'https://clc-ya-portal.pages.dev/api/';
           return fetch(API + 'hymn-suggest?q=' + encodeURIComponent(q.slice(0, 60))).then(function (r) { return r.ok ? r.json() : {}; })
             .then(function (j) { return (j.items || []).map(function (it) { return it.title; }).filter(function (t, i, a) { return t && a.indexOf(t) === i; }); });
         },
@@ -111,7 +113,7 @@
   }
 
   function findLyrics(name) {
-    var API = SHELL_OK ? '/ya/api/' : 'https://clc-ya-portal.pages.dev/api/';
+    var API = SHELL_OK ? CP.r('/ya/api/') : 'https://clc-ya-portal.pages.dev/api/';
     var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : {}; }); };
     return get(API + 'hymn-suggest?q=' + encodeURIComponent(name.slice(0, 60))).then(function (r) {
       var it = (r.items || [])[0];
@@ -155,19 +157,25 @@
     bindFrame(frame);
   }
   // 骨架什麼時候收：框裡頁面載完（load）、而且頁面自己的等待（verse-wait.js 在框裡改呼叫這裡）都結束
-  var holds = 0, loaded = false;
+  var holds = 0, loaded = false, loadGeneration = 0;
   // 載完後多等 0.15 秒再拿掉骨架：框裡頁面一載完就開始的讀取（verse-wait.js 會改呼叫 lfShellHold）也一起等，只出現一次等待畫面
   var settleT;
+  function resetShellLoad(start) {
+    // A completion from a departed iframe must not release the next iframe's hold.
+    loadGeneration++; clearTimeout(settleT); holds = 0; loaded = false;
+    if (start) shell.classList.add('lf-loading');
+  }
   function settle() {
     if (!shell || !loaded || holds) return;
     clearTimeout(settleT);
-    settleT = setTimeout(function () { if (loaded && !holds) shell.classList.remove('lf-loading'); }, 150);
+    var generation = loadGeneration;
+    settleT = setTimeout(function () { if (generation === loadGeneration && loaded && !holds) shell.classList.remove('lf-loading'); }, 150);
   }
   window.lfShellHold = function (timeout) {
     if (!shell || shell.hidden) return function () {};
     holds++; shell.classList.add('lf-loading');
-    var done = false, t = setTimeout(fin, timeout || 8000);
-    function fin() { if (done) return; done = true; clearTimeout(t); holds = Math.max(0, holds - 1); settle(); }
+    var generation = loadGeneration, done = false, t = setTimeout(fin, timeout || 8000);
+    function fin() { if (done) return; done = true; clearTimeout(t); if (generation !== loadGeneration) return; holds = Math.max(0, holds - 1); settle(); }
     return fin;
   };
   // 框換網址一律用 location.replace：直接改 frame.src 會在瀏覽紀錄多塞一筆（關框塞 about:blank、開下一個又一筆），
@@ -217,7 +225,7 @@
     doc.addEventListener('touchcancel', reset);
   }
   // 框的底色跟著裡面的頁面（DX 是深色）：換頁時新頁還沒畫出來的那一下，露出的是同色而不是白色，才不會閃
-  function siteKey(href) { try { return (new URL(href, location.href).pathname.split('/')[1] || 'dx'); } catch (_) { return ''; } }
+  function siteKey(href) { try { return (CP.v(new URL(href, location.href).pathname).split('/')[1] || 'dx'); } catch (_) { return ''; } }
   function rememberBg(f) {
     f = f || frame;
     try {
@@ -265,12 +273,12 @@
   // /sites/ 仍自行確認內層站台權限，才解鎖原生左右滑與預載。
   // LF 自己的滑動、LF overlay、PINKY-L 都在外面，不受影響。
   function homeKey(href) {
-    try { var u = new URL(href, location.href); if (u.origin !== location.origin) return ''; var m = /^\/(?:(ya|sr)\/)?(?:index\.html)?$/.exec(u.pathname); return m ? (m[1] || 'dx') : ''; } catch (_) { return ''; }
+    try { var u = new URL(href, location.href); if (u.origin !== location.origin) return ''; var m = /^\/(?:(ya|sr)\/)?(?:index\.html)?$/.exec(CP.v(u.pathname)); return m ? (m[1] || 'dx') : ''; } catch (_) { return ''; }
   }
   function trackKey(href) {
     try {
       var u = new URL(href, location.href);
-      if (u.origin === location.origin && /^\/sites\/?$/.test(u.pathname)) {
+      if (u.origin === location.origin && /^\/sites\/?$/.test(CP.v(u.pathname))) {
         var k = u.searchParams.get('site');
         return ['dx','ya','sr'].includes(k) ? k : 'dx';
       }
@@ -281,8 +289,8 @@
   function trackHref(href) {
     var k = homeKey(href) || trackKey(href); if (!k) return href;
     if (!mobileTrack() || window.isSuperuser !== true || (window.lfRoleState && window.lfRoleState !== 'superuser')) return href;
-    var t = new URL('/sites/', location.href);
-    t.searchParams.set('site', k); t.searchParams.set('lfhome', new URL('/lf/', location.href).href);
+    var t = new URL(CP.r('/sites/'), location.href);
+    t.searchParams.set('site', k); t.searchParams.set('lfhome', new URL(CP.r('/lf/'), location.href).href);
     // Keep the existing track route on reload; track.js validates the page and waits for authorization.
     if (trackKey(href)) {
       var page = new URL(href, location.href).searchParams.get('page');
@@ -298,7 +306,7 @@
     var target = trackHref(href);
     if (target === href || frame.__trackPromoting === href) return false;
     frame.__trackPromoting = href;
-    holds = 0; loaded = false; shell.classList.add('lf-loading');
+    resetShellLoad(true);
     presetBg(target); navFrame(target);
     history.replaceState(history.state, '', appUrl(target));
     return true;
@@ -369,7 +377,7 @@
     buildShell();
     // 框直接滑進來（一進來就開框的不滑）；載完才拿掉骨架
     var slide = shell.hidden && !replace;
-    holds = 0; loaded = false; shell.classList.add('lf-loading');
+    resetShellLoad(true);
     if (slide) shell.classList.add('lf-in');
     presetBg(href); navFrame(href); shell.hidden = false; document.documentElement.style.overflow = 'hidden';
     if (slide) { void shell.offsetWidth; shell.classList.remove('lf-in'); }
@@ -388,6 +396,7 @@
       return;
     }
     if (swapping) swapping.cancel();
+    resetShellLoad(false);
     shell.classList.remove('lf-loading');
     shell.hidden = true; navFrame('about:blank'); document.documentElement.style.overflow = '';
     if (ab) ab.remove('home');
@@ -397,7 +406,7 @@
   // 休眠由 LF Sandbox 外層統一發出：關閉子站框，讓 LF Welcome 顯示；音樂留在外層。
   window.addEventListener('clc-entry-sleep', closeApp);
   function allowed(url) {
-    return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(url.pathname);
+    return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname));
   }
 
   document.addEventListener('click', function (e) {
@@ -418,7 +427,7 @@
       app = trackHref(app);
       // 滑過站之後按返回：回上一站（重新載入，骨架蓋著）
       var cur = ''; try { cur = frame.contentWindow.location.href; } catch (_) {}
-      if (cur && (siteKey(cur) !== siteKey(app) || (trackKey(app) && trackKey(cur) !== trackKey(app)))) { holds = 0; loaded = false; shell.classList.add('lf-loading'); presetBg(app); navFrame(app); }
+      if (cur && (siteKey(cur) !== siteKey(app) || (trackKey(app) && trackKey(cur) !== trackKey(app)))) { resetShellLoad(true); presetBg(app); navFrame(app); }
     }
     else closeApp();
   });
