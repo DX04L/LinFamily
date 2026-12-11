@@ -30,3 +30,11 @@ test('fixed relay denies unauthenticated and arbitrary requests; forwards only s
  const r=await relay(new Request(base+'/',{headers:{cookie:'__Secure-sb-lf='+token}}),mock);assert.equal(r.status,200);assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'self'/);assert.match(await r.text(),/\/api\/second-brain\/management/);
  const logout=await relay(post(host,{logout:true}),mock);assert.match(logout.headers.get('set-cookie'),/Max-Age=0/);
 });
+
+test('session diagnostics are bounded, never echo an upstream body or token',async()=>{
+ const {relay}=await import('../../functions/_lib/second-brain-relay.mjs');
+ const host='https://linfamily.pages.dev',req=()=>new Request(host+'/api/second-brain/session',{method:'POST',headers:{origin:host,'content-type':'application/json'},body:JSON.stringify({token:'header.payload.signature'})});
+ for(const [response,expected] of [[()=>Response.json({diagnostic:'AUTH_EMAIL',secret:'private'},{status:403}),'AUTH_EMAIL'],[()=>Response.json({diagnostic:'unexpected secret'},{status:403}),'PORTAL_SESSION_INVALID'],[()=>new Response('',{status:302,headers:{location:'https://example.test'}}),'PORTAL_ACCESS_REDIRECT']]){
+  const r=await relay(req(),async()=>response());assert.equal((await r.json()).diagnostic,expected);assert.match(r.headers.get('set-cookie'),/Max-Age=0/);
+ }
+});
