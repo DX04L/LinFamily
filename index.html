@@ -481,7 +481,7 @@
   <script src="./shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
   <script src="./shared/desktop/desktop.v1.js?v=38"></script>
   <script src="shared/desktop/scroll-chain.v2.js?v=2.0.0" data-scroll-chain-roots="#lfApps,#lfFamilyDesk" defer></script>
-  <script src="https://clc-dx04.pages.dev/shared/desktop/app-entries.v1.js?v=10"></script>
+  <script src="https://clc-dx04.pages.dev/shared/desktop/app-entries.v1.js?v=12-hymn-lf"></script>
   <script src="./shared/desktop/app-cabinet.v1.js?v=3"></script>
   <script src="https://clc-dx04.pages.dev/shared/platform/platform-ui.v1.js?v=1" data-platform-site="lf"></script>
   <script>
@@ -1030,6 +1030,19 @@
     function lfLink(app) {
       const url = safeUrl(app.url);
       if (!url) return { href:'#', newTab:false };
+      // LF owns its app shell. Do not let the DX Header iframe resolver handle Hymn here.
+      try {
+        const h = new URL(url, location.href);
+        const canonical = h.origin === 'https://hymn-system.pages.dev';
+        const dxProxy = h.origin === 'https://clc-dx04.pages.dev' && /^\/hymn(?:\/|$)/.test(h.pathname);
+        const lfProxy = h.origin === location.origin && /^\/dx\/hymn(?:\/|$)/.test(h.pathname);
+        if (canonical || dxProxy || lfProxy) {
+          const path = canonical ? h.pathname : h.pathname.slice(lfProxy ? 8 : 5) || '/';
+          const direct = 'https://hymn-system.pages.dev' + path + h.search + h.hash;
+          if (app.openMode === 'external') return {href:direct,newTab:true};
+          return {href:'open.html?' + new URLSearchParams({u:direct,n:app.name || 'Hymn System',layout:'app'}),newTab:false};
+        }
+      } catch (_) {}
       // Second Brain uses LF Google sign-in via the fixed LF relay, including already-seeded records.
       try { const sb=new URL(url,location.href); if(sb.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(sb.pathname)) return {href:'https://linfamily.pages.dev/open.html?'+new URLSearchParams({u:sb.href,n:app.name||'Second Brain',layout:'app'}),newTab:false}; } catch (_) {}
       const fallback = { href:tileHref(app), newTab:false };
@@ -1777,7 +1790,7 @@
   });
   </script>
   <script src="js/lf-pull-refresh.js?v=20261206-2" defer></script>
-  <script src="js/lf-music.js?v=20261212-sb-shell3" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
+  <script src="js/lf-music.js?v=20261212-hymn-shell" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
   <script src="js/lf-dump.js?v=20261206f" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
 
 <link rel="stylesheet" href="shared/engines/pinky-l/assistant.v1.css">

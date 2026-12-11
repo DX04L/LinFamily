@@ -38,7 +38,11 @@
     const target = new URL(u);
     // 詩歌系統改走 DX 的 /hymn/ 入口，登入才帶得進去（舊的 App 網址不用手動改）。分享連結仍用原網址。
     let load = u;
-    if (target.hostname === 'hymn-system.pages.dev') load = 'https://clc-dx04.pages.dev/hymn' + target.pathname + target.search + target.hash;
+    if (target.origin === 'https://hymn-system.pages.dev' || (target.origin === 'https://clc-dx04.pages.dev' && /^\/hymn(?:\/|$)/.test(target.pathname))) {
+      const path = target.origin === 'https://hymn-system.pages.dev' ? target.pathname : target.pathname.slice(5) || '/';
+      const base = location.origin === 'https://linfamily.pages.dev' ? location.origin + '/dx/hymn' : 'https://clc-dx04.pages.dev/hymn';
+      load = base + path + target.search + target.hash;
+    }
     const hymn = /(^|\.)hymn-system\.pages\.dev$/.test(target.hostname) || /\/hymn-lyrics(\.html)?$/.test(target.pathname)
       || (target.hostname === 'clc-dx04.pages.dev' && /^\/hymn(\/|$)/.test(target.pathname));
     if (hymn) document.querySelector('header').dataset.off = '1';

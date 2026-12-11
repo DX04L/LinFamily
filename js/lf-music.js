@@ -411,8 +411,12 @@
     if(location.origin!=='https://linfamily.pages.dev'||url.origin!==location.origin||!['/open','/open.html'].includes(url.pathname))return false;
     try{var t=new URL(url.searchParams.get('u')||'');return t.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(t.pathname)}catch(_){return false}
   }
+  function isHymnLauncher(url) {
+    if(location.origin!=='https://linfamily.pages.dev'||url.origin!==location.origin||!['/open','/open.html'].includes(url.pathname))return false;
+    try { return new URL(url.searchParams.get('u')||'').origin==='https://hymn-system.pages.dev'; } catch (_) { return false; }
+  }
   function allowed(url) {
-    return isSecondBrainLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
+    return isSecondBrainLauncher(url) || isHymnLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
   }
 
   document.addEventListener('click', function (e) {
