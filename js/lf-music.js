@@ -405,12 +405,18 @@
   }
   // 休眠由 LF Sandbox 外層統一發出：關閉子站框，讓 LF Welcome 顯示；音樂留在外層。
   window.addEventListener('clc-entry-sleep', closeApp);
+  // Dedicated allowlist: LF's private launcher must stay in the live homepage shell
+  // even if the DX mount bootstrap is unavailable. No change to any other App.
+  function isSecondBrainLauncher(url) {
+    if(location.origin!=='https://linfamily.pages.dev'||url.origin!==location.origin||!['/open','/open.html'].includes(url.pathname))return false;
+    try{var t=new URL(url.searchParams.get('u')||'');return t.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(t.pathname)}catch(_){return false}
+  }
   function allowed(url) {
-    return SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname));
+    return isSecondBrainLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
   }
 
   document.addEventListener('click', function (e) {
-    if (!SHELL_OK || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
     var url; try { url = new URL(a.href, location.href); } catch (_) { return; }
