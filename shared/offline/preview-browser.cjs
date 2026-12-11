@@ -134,6 +134,16 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
   await page.goto(origin+'/family/temp/',{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
   console.log('PASS actual reader online');
   cut(true);await context.setOffline(true);
+  if(alias==='integration-offline-release'){
+    await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+    await page.getByRole('link',{name:'離線閱讀｜DX Desktop'}).click();
+    await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
+    await page.goto(origin+'/dx/',{waitUntil:'domcontentloaded'});
+    for(const label of ['YA Portal','SR Portal','Hymn System'])await page.getByRole('link',{name:'離線閱讀｜'+label}).waitFor();
+    await page.getByRole('link',{name:'離線閱讀｜YA Portal'}).click();
+    await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
+    console.log('PASS normal LF and DX offline entry links to prepared child guides');
+  }
   for(const path of paths){
     const result=await page.goto(origin+path+'offline/',{waitUntil:'domcontentloaded'});
     console.log('offline navigation '+path+' status='+result.status()+' fromSW='+result.fromServiceWorker());

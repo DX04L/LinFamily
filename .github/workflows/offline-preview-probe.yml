@@ -44,7 +44,8 @@ jobs:
             echo "::group::${path}"
             curl -fsS --max-time 20 "$host${path}sw.js" -o "$RUNNER_TEMP/sw.js"
             version=6-update
-            if [ "$path" = / ] && [ "$OFFLINE_PREVIEW_ALIAS" = integration-offline-release ]; then version=7-school-review; fi
+            if [ "$path" = / ] && [ "$OFFLINE_PREVIEW_ALIAS" = integration-offline-release ]; then version=8-mounted-guides; fi
+            if [ "$path" = /dx/ ] && [ "$OFFLINE_PREVIEW_ALIAS" = integration-offline-release ]; then version=7-mounted-guides; fi
             grep -Eq "version:[[:space:]]*['\"]$version['\"]" "$RUNNER_TEMP/sw.js"
             curl -fsS --max-time 20 -D "$RUNNER_TEMP/head" "$host${path}offline/" -o "$RUNNER_TEMP/guide"
             grep -iq '^x-clc-offline-public: 1' "$RUNNER_TEMP/head"
