@@ -38,3 +38,34 @@ test('session diagnostics are bounded, never echo an upstream body or token',asy
   const r=await relay(req(),async()=>response());assert.equal((await r.json()).diagnostic,expected);assert.match(r.headers.get('set-cookie'),/Max-Age=0/);
  }
 });
+
+test('LF private launcher stays in the existing shell even without DX mount bootstrap',()=>{
+ const music=fs.readFileSync(new URL('file://'+__dirname+'/../../js/lf-music.js'),'utf8');
+ const fn=music.slice(music.indexOf('function isSecondBrainLauncher('),music.indexOf("document.addEventListener('click'",music.indexOf('function isSecondBrainLauncher(')));
+ const host='https://linfamily.pages.dev',remote='https://second-brain-portal.darren710404.workers.dev';
+ const allow=vm.runInNewContext(fn+';allowed',{URL,location:{origin:host},SHELL_OK:false,CP:{v:x=>x}});
+ const url=(p,u)=>new URL(host+p+'?'+new URLSearchParams({u}));
+ assert.ok(allow(url('/open.html',remote+'/')));assert.ok(allow(url('/open',remote+'/management')));
+ assert.equal(allow(url('/open',remote+'/api/catalog')),false);assert.equal(allow(url('/open','https://evil.example/')),false);
+ assert.equal(allow(new URL(host+'/QT/')),false);
+ const open=fs.readFileSync(new URL('file://'+__dirname+'/../../open.html'),'utf8');
+ assert.match(open,/if\(window.top===window\).*location.replace\(home.href\)/);
+ const index=fs.readFileSync(new URL('file://'+__dirname+'/../../index.html'),'utf8');
+ assert.match(index,/lfSecondBrainAuth.*value:\(\)=>auth/);
+});
+test('launcher uses the live homepage Auth and never initializes a second Firebase app',async()=>{
+ const code=fs.readFileSync(new URL('file://'+__dirname+'/../../js/second-brain-login.js'),'utf8');
+ const origin='https://linfamily.pages.dev',user={getIdToken:async()=>'test-token'};
+ let observer,session=[],detached=false,active=true;
+ const auth={app:{options:{projectId:'linfamily-31cb6'}},currentUser:user,onIdTokenChanged:f=>{observer=f;f(user);return()=>{detached=true}}};
+ const frame={hidden:false,src:'',before(){}},status={hidden:false,style:{},setAttribute(){}};
+ const home={location:{origin,pathname:'/'},lfSecondBrainAuth:()=>auth,addEventListener(){},removeEventListener(){}};
+ home.parent=home;
+ const events={};const win={parent:home,__secondBrainPath:'/management',addEventListener:(k,f)=>{events[k]=f}};
+ const doc={getElementById:()=>frame,createElement:()=>status,addEventListener(){}};
+ const fetch=async(url,opt)=>{session.push(JSON.parse(opt.body));return {ok:true,json:async()=>({ok:true})}};
+ vm.runInNewContext(code,{window:win,location:{origin},document:doc,fetch,Date,Promise,setTimeout,setInterval:()=>0});
+ await new Promise(setImmediate);assert.equal(frame.src,'/api/second-brain/management');assert.equal(frame.hidden,false);assert.deepEqual(session[0],{token:'test-token'});
+ auth.currentUser=null;observer(null);await new Promise(setImmediate);assert.equal(frame.hidden,true);assert.deepEqual(session.at(-1),{logout:true});
+ events.pagehide({persisted:false});assert.ok(detached);
+});

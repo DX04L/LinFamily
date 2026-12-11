@@ -524,6 +524,9 @@
       auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
     } catch (err) { console.warn('Firebase 無法啟動', err); }
 
+    // Second Brain uses this exact homepage Auth instance, never a separate Firebase login.
+    if (location.origin === 'https://linfamily.pages.dev') Object.defineProperty(window,'lfSecondBrainAuth',{value:()=>auth,configurable:false});
+    function clearSecondBrainSession(){if(location.origin==='https://linfamily.pages.dev')void fetch('/api/second-brain/session',{method:'POST',credentials:'same-origin',cache:'no-store',keepalive:true,headers:{'Content-Type':'application/json'},body:'{"logout":true}'}).catch(()=>{});}
     // Superuser 固定名單（沿用舊版）
     const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -545,7 +548,7 @@
     let user = null, role = '', roleUnsub = null, slots = null;
     let offlineRoleVerifiedAt = 0;
     const clearOfflineDesk = uid => { try { window.CLCLFOfflineDesk?.clear(localStorage,uid); } catch (_) {} };
-    window.addEventListener('clc-entry-logout', () => { if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; });
+    window.addEventListener('clc-entry-logout', () => { clearSecondBrainSession(); if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; });
     // 重新整理時，登入和權限還在確認（上面蓋著霧面經文）：底下先擺「這台裝置上次看到的主畫面」，
     // 不要先擺預設桌面，霧面底下看到的排列才會跟確認完一樣（2026-12-01）。
     const LAST_HOME_KEY = 'linfamily_home_last';
@@ -605,6 +608,7 @@
       user = u && u.email && u.emailVerified ? u : null;
       offlineRoleVerifiedAt = 0;
       if (priorUid && priorUid !== user?.uid) clearOfflineDesk(priorUid);
+      if (!user || (priorUid && priorUid!==user.uid)) clearSecondBrainSession();
       if (!user) return applyRole('');
       const email = user.email.toLowerCase();
       const signedInUser = user;
@@ -1773,7 +1777,7 @@
   });
   </script>
   <script src="js/lf-pull-refresh.js?v=20261206-2" defer></script>
-  <script src="js/lf-music.js?v=20261209-entry2" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
+  <script src="js/lf-music.js?v=20261212-sb-shell3" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
   <script src="js/lf-dump.js?v=20261206f" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
 
 <link rel="stylesheet" href="shared/engines/pinky-l/assistant.v1.css">
