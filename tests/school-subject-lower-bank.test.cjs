@@ -5,33 +5,83 @@ const A=require('../learn-hannah/school/exam-engine.js');
 const P=require('../learn-hannah/school/personal-bank.js');
 const stem=s=>s.normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu,'');
 const subjects=['science','society'];
-test('all lower-semester draft units have valid bank rows, provenance and distinct difficulty levels',()=>{
+const crypto=require('node:crypto');
+const originalUpper={
+  "sci-a-u3": [
+    22,
+    "c68541dcea6724cd163ce20114cfe2b8d452f71b8f28dbdf59a7560e35d8fd89"
+  ],
+  "sci-a-u4": [
+    22,
+    "3e8ee8fb707a19055ff811513a6e09b4c1a07566925aa80629225822a1ce5c5c"
+  ],
+  "soc-a-u3": [
+    20,
+    "1f22712bf4bcc0dfc6029a510f6fe95aef7cfccad4e37cc3dd374b0b0e8e0322"
+  ],
+  "soc-a-u4": [
+    20,
+    "eb8a63702398754f9b7126af49a3c0349c5a67febecb407500cb401cb60e7844"
+  ],
+  "sci-a-u1": [
+    16,
+    "19809d30347a9f3cb092fc38c675dc7a36992be6c5956013fc242ce60d6fd2e5"
+  ],
+  "sci-a-u2": [
+    16,
+    "b9aacc3d7816d3845a374abf4e8774da582a7fe0404f1b4db5755fab98b91970"
+  ],
+  "soc-a-u1": [
+    16,
+    "4f5f170b827bbfb55f7fe018cb01a578768820de341e171fb527206e10b73ebc"
+  ],
+  "soc-a-u2": [
+    16,
+    "d51af835831fc0f8f3690b67af0269f3af84c932ad241c7640d341c557f8f967"
+  ],
+  "soc-a-project": [
+    8,
+    "7d590f2b517f55d82547ef54ba82108fadace8b7c67582fac51b2391cac3a079"
+  ]
+};
+const totals={science:{a:88,b:60},society:{a:90,b:98}};
+const added={science:{a:12,b:12},society:{a:10,b:14}};
+const groupCounts={science:{a:41,b:16},society:{a:34,b:29}};
+test('all four grade-three groups have exact totals, preserved originals, and valid candidate items',()=>{
   const seenId=new Set(),seenStem=new Set();
+  const counts={science:{a:0,b:0},society:{a:0,b:0}},expanded={science:{a:0,b:0},society:{a:0,b:0}},familyCounts={science:{a:0,b:0},society:{a:0,b:0}};
   for(const subject of subjects)for(const [unit,,term] of S.all(subject)){
     const items=B.units[unit]||[];
-    if(term==='b')assert(items.length>=12,unit);
+    const oldCount=term==='a'?originalUpper[unit][0]:12;
+    const extra=subject==='science'?3:2;
+    assert.equal(items.length,oldCount+extra,unit);
+    if(term==='a')assert.equal(crypto.createHash('sha256').update(JSON.stringify(items.slice(0,oldCount))).digest('hex'),originalUpper[unit][1],unit+' prior rows changed');
+    counts[subject][term]+=items.length;expanded[subject][term]+=items.length-oldCount;
     const difficulties=new Set(),families=new Set();
-    for(const q of items){
+    for(const [index,q] of items.entries()){
       assert(!seenId.has(q.id),q.id+' duplicate ID');seenId.add(q.id);
       assert(!seenStem.has(stem(q.q)),q.id+' duplicate stem');seenStem.add(stem(q.q));
       assert(P.valid({...q,subject,term,lesson:unit}),q.id+' invalid personal-bank format');
       assert.equal(q.opts.length,4,q.id+' four options');
       assert(q.sourceEvidence.length&&q.sourceEvidence.every(x=>B.sources[x.source]&&x.locator),q.id+' missing source');
-      if(term==='b'){
+      if(term==='b'||index>=oldCount){
         assert(q.id.startsWith(unit+'-')&&q.parentPatternId.startsWith(unit+'-'),q.id+' incorrect unit');
         assert(q.q.length>=10&&q.ex.length>=12,q.id+' incomplete stem or explanation');
         assert.equal(q.freq,0,q.id+' unsupported frequency');
         assert(['original-derived','curriculum-derived'].includes(q.kind),q.id);
       }
+      if(index>=oldCount)assert(items.slice(0,oldCount).some(old=>old.parentPatternId===q.parentPatternId),q.id+' unexpected new family');
       difficulties.add(q.level);families.add(q.parentPatternId);
     }
-    if(term==='b'){assert.deepEqual([...difficulties].sort(),[1,2,3],unit);assert(families.size>=4,unit);}
+    assert.deepEqual([...difficulties].sort(),[1,2,3],unit);
+    familyCounts[subject][term]+=families.size;
   }
+  assert.deepEqual(counts,totals);assert.deepEqual(expanded,added);assert.deepEqual(familyCounts,groupCounts);
 });
-test('lower draft can generate each practice mode with correct answer keys; no availability flags change',()=>{
-  for(const subject of subjects){
-    const units=S.all(subject).filter(v=>v[2]==='b');
-    assert(units.every(([id])=>!S.ready.includes(id)),'lower draft remains unavailable to live users');
+test('each group generates every practice mode and retains original availability',()=>{
+  for(const subject of subjects)for(const term of ['a','b']){
+    const units=S.all(subject).filter(v=>v[2]===term);
+    assert(units.every(([id])=>S.ready.includes(id)===(term==='a')),subject+' '+term+' availability changed');
     const pool=units.flatMap(([id])=>B.units[id].map(q=>({...q,lesson:id,family:q.parentPatternId,coverageKey:q.parentPatternId,statKey:subject+'__'+id+'__'+q.parentPatternId,stat:{r:1,w:1}})));
     const byId=new Map(pool.map(q=>[q.id,q]));
     for(const mode of Object.keys(A.MODES)){
