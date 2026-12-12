@@ -1,5 +1,5 @@
 const test=require('node:test'), a=require('node:assert/strict');
-const {ease,pose,direction,limbRotation,smallMenuShift,pawPerspective,pickPart,interactionMotion,coordinatedAngle}=require('../../js/pinky-appearance.v36.js');
+const {ease,pose,direction,limbRotation,smallMenuShift,dockBottomClearance,pawPerspective,pickPart,interactionMotion,coordinatedAngle}=require('../../js/pinky-appearance.v36.js');
 test('approved D curve has no center dwell and collects 97 ordered poses',()=>{
  const seen=[];
  for(let i=0;i<=20000;i++){
@@ -87,4 +87,18 @@ test('only hover can forgive nearby paw edges without stealing exact parts',()=>
  a.equal(pickPart(tail,1,nearL), 'tail');
  a.equal(pickPart(body,1,()=>true), 'body');
  a.equal(pickPart(()=>false,1,()=>false), undefined);
+});
+
+test('edge docking reserves the entire native fan and no more than one rounding pixel',()=>{
+ const c=dockBottomClearance();
+ for(const height of [380,640,820,1080])for(const safe of [0,16,34]){
+   const maxTop=height-c-safe;
+   for(const requestedTop of [45,height-60,height-8]){
+     const placedTop=Math.min(requestedTop,maxTop);
+     const bottomDot=placedTop+24+88*Math.sin(3*Math.asin(69/(2*88)));
+     a.ok(bottomDot<=height-52-safe);
+     if(requestedTop<=maxTop) a.equal(placedTop,requestedTop);
+     else a.ok(bottomDot>height-53-safe);
+   }
+ }
 });
