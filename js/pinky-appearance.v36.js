@@ -1,5 +1,5 @@
 /*! Pinky-L 3.6 / D「正面不停頓（97 姿勢）」. LF desktop visual adapter.
- * Source: pinky-l-3.6-turn-test-i.html. Does not own menus, drag, docking, or visibility.
+ * Source: pinky-l-3.6-turn-test-i.html. Preserves native menu, drag and visibility handlers.
  */
 (function (root) {
   'use strict';
@@ -47,6 +47,12 @@
     if (name !== 'tail') degrees = Math.max(-14,Math.min(14,degrees*.50));
     return [degrees,...limbPivots[name]];
   }
+  // Reserve all four native wheel slots, even when a shortcut is temporarily hidden.
+  // Native R=88, chord=69, and bottom padding=52; head half-height=24.
+  function dockBottomClearance() {
+    const reach=88*Math.sin(3*Math.asin(69/(2*88)));
+    return Math.ceil(24+52+reach);
+  }
   function smallMenuShift(anchor, centres, lo, hi) {
     if (!centres.length || centres.length>2 || !centres.every(Number.isFinite)) return 0;
     const first = Math.min(...centres), last = Math.max(...centres);
@@ -57,18 +63,27 @@
   // The stock engine intentionally moves the body on a paw touch. Keep that reaction's
   // state, timings and cooldown; distinguish its visible support from the selected limb.
   const supportWeight = .58;
-  function interactionMotion(part, t) {
-    const local = part==='pawL'||part==='pawR'||part==='tail';
-    if (!local || t<0 || t>1) return {body:supportWeight, accent:0};
+  const clickParts={pawL:-22,pawR:22,tail:29,earL:-9,earR:9,head:-7,body:5};
+  const clickSlop=type=>type==='mouse'?6:10;
+  function shortPartClick(press, release) {
+    if (!press || press.id!==release.id || press.cancelled || !Object.hasOwn(clickParts,press.part)) return false;
+    const dt=release.at-press.at;
+    return dt>=0 && dt<(press.type==='mouse'?700:300) &&
+      Math.hypot(release.x-press.x,release.y-press.y)<=clickSlop(press.type);
+  }
+  function interactionMotion(part, t, kind='hover') {
+    const paw = part==='pawL'||part==='pawR';
+    if (!(paw || part==='tail' || kind==='click'&&Object.hasOwn(clickParts,part)) || t<0 || t>1) return {body:supportWeight, accent:0};
     const body=.13+(supportWeight-.13)*smooth((t-.72)/.28);
-    const p=t*1.9; // First compact flick and a smaller spring-back, less than one second.
-    const accent=p<.57 ? 14*Math.sin(Math.PI*p/.57) : p<1 ? -3*Math.sin(Math.PI*(p-.57)/.43) : 0;
-    return {body,accent:accent && part==='pawL'?-accent:part==='pawR'?accent:0};
+    const p=t*1.9; // Anchored flick and small spring-back.
+    const peak=kind==='click'?clickParts[part]:paw?(part==='pawL'?-17:17):0;
+    const accent=peak*(p<.57 ? Math.sin(Math.PI*p/.57) : p<1 ? -.20*Math.sin(Math.PI*(p-.57)/.43) : 0);
+    return {body,accent:accent||0};
   }
   function coordinatedAngle(part, nativeAngle, torsoAngle, localPart, accent) {
     const near = part==='pawL', tail=part==='tail';
     if (localPart===part && !tail && accent) return accent;
-    const w=localPart && localPart!==part ? .42 : 1;
+    const w=localPart && localPart!==part ? .15 : 1;
     const beat=localPart ? 0 : torsoAngle*(tail ? -.24 : near ? .26 : -.22);
     const angle=nativeAngle*w+beat;
     return Math.max(tail?-25:-14,Math.min(tail?25:14,angle));
@@ -86,7 +101,7 @@
       return value;
     };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift, pawPerspective, pickPart, interactionMotion, coordinatedAngle }; return; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift, dockBottomClearance, pawPerspective, pickPart, interactionMotion, coordinatedAngle, shortPartClick }; return; }
   const script = document.currentScript;
   if (!script || root.__lfPinky36Installed) return;
   root.__lfPinky36Installed = true;
@@ -172,8 +187,8 @@
       textures.push(texture(far,'paw',350,558,73,72));
       hitShape('pawR','M350 584 Q360 557 384 560 Q419 565 422 602 Q420 630 384 630 Q354 625 350 584Z',far);
     }
-    const head = group('headMotion',rig);
-    const left = part('earL',head), right = part('earR',head);
+    const head = group('headAccent',group('headMotion',rig));
+    const left = group('earLAccent',part('earL',head)), right = group('earRAccent',part('earR',head));
     for (const [side, p, d] of [
       ['l',left,'M82 213 Q115 187 150 161 L200 142 Q219 150 217 177 L174 254 Q151 278 119 287 Q89 293 86 261Z'],
       ['r',right,'M335 139 Q376 157 410 183 L459 214 Q476 240 454 268 Q432 290 402 273 L348 221 Q322 184 335 139Z']
@@ -231,10 +246,10 @@
     }
     let index=-1,lastPose=-1,lastMirror=null,reaction=null;
     const view = {m,svg,hitShapes,
-      react(part, now) {
-        if (!['pawL','pawR','tail'].includes(part) || reduced.matches) return;
-        const until=part==='tail'?2600:1800; // Same durations as the native part hover.
-        if (!reaction || reaction.part!==part || now-reaction.at>=until) reaction={part,at:now,until};
+      react(part, now, kind='hover') {
+        if (reduced.matches || !(kind==='click'?Object.hasOwn(clickParts,part):['pawL','pawR','tail'].includes(part))) return;
+        const until=kind==='click'?1100:part==='tail'?2600:1800;
+        if (kind==='click' || !reaction || reaction.part!==part || now-reaction.at>=reaction.until) reaction={part,at:now,until,kind};
       },
       clearReaction() { reaction=null; },
       paint(v,now){
@@ -271,22 +286,30 @@
       if (!folded) {
         if (reaction && (now-reaction.at>=reaction.until || reduced.matches)) reaction=null;
         const local=reaction?.part||'';
-        const beat=interactionMotion(local,reaction?(now-reaction.at)/reaction.until:1);
+        const beat=interactionMotion(local,reaction?(now-reaction.at)/reaction.until:1,reaction?.kind);
+        const click= reaction?.kind==='click';
+        const clickAngle=part=>click&&local===part?beat.accent:0;
+        for(const [part,[x,y]] of Object.entries({head:[287.5,285],earL:[150,217],earR:[406,211]})) {
+          const node=groups[part+'Accent'], value='rotate('+clickAngle(part)+' '+x+' '+y+')';
+          if (node.getAttribute('transform')!==value) node.setAttribute('transform',value);
+        }
         const b=matrix(native.body), w=beat.body;
         const bodyAngle=Math.atan2(b.b,b.a)*180/Math.PI;
         const transform=(node,css)=>{if (node.getAttribute('transform')!==css) node.setAttribute('transform',css);};
         transform(groups.bodyMotion,map(new DOMMatrix([
           1+(b.a-1)*w,b.b*w,b.c*w,1+(b.d-1)*w,b.e*w,b.f*w
-        ])));
+        ]))+' rotate('+clickAngle('body')+' 285 543)');
         for (const [part,node] of Object.entries({pawL:groups.pawLMotion,pawR:groups.pawRMotion,tail:groups.tailMotion})) {
           const old=matrix(native[part]), [a,x,y]=limbRotation(part,old.a,old.b);
           const value=part==='tail'
-            ? a + (local ? 0 : bodyAngle*-.24)
+            ? (click && local==='tail' && beat.accent ? beat.accent : a + (local ? 0 : bodyAngle*-.24))
             : coordinatedAngle(part,a,bodyAngle,local,beat.accent);
           // Keep the existing anatomical pivot; never translate either paw or tail.
           transform(node,'rotate('+value+' '+x+' '+y+')');
         }
         if (svg.dataset.pinky36Reaction!==local) svg.dataset.pinky36Reaction=local;
+        const reactionKind=reaction?.kind||'';
+        if (svg.dataset.pinky36ReactionKind!==reactionKind) svg.dataset.pinky36ReactionKind=reactionKind;
       }
       // Native full-body gaze follows screen X; undo the artwork mirror on that offset.
       if (lastMirror !== p.mirror) { lastMirror=p.mirror; attrs.delete(gaze); }
@@ -392,7 +415,32 @@
   }
   function preload(files){return Promise.all(files.map(name=>{const image=new Image();return new Promise((ok,fail)=>{image.onload=()=>image.decode ? image.decode().then(ok,fail) : ok();image.onerror=fail;image.src=asset(name);});}));}
   const wake = () => { if (!frameId && (headReady || main?.getAttribute('aria-expanded')==='true') && !document.hidden) frameId=requestAnimationFrame(tick); };
+  // Constrain only the docked visual top. Keep the native inline top and saved
+  // fraction as the source of truth; free/dragged positions are untouched.
+  const dockStyles=document.createElement('style');
+  const dockSelector='.cab-main:is(.cab-l,.cab-r):not(.cab-lift)[data-lf-pinky-dock]';
+  dockStyles.textContent=dockSelector+'{top:min(var(--lf-pinky-native-top),max(8px,calc(100% - '+dockBottomClearance()+'px - env(safe-area-inset-bottom,0px))))!important}'
+    +dockSelector+'.cab-open{transition-property:width,border-radius,left,transform}';
+  document.head.appendChild(dockStyles);
+  function syncDockTop() {
+    const top=main?.style.top;
+    if (!top || !Number.isFinite(parseFloat(top))) return;
+    if (main.style.getPropertyValue('--lf-pinky-native-top') !== top) main.style.setProperty('--lf-pinky-native-top',top);
+    if (!main.hasAttribute('data-lf-pinky-dock')) main.setAttribute('data-lf-pinky-dock','');
+  }
+  root.addEventListener('resize',()=>{
+    // Stock resize lays out synchronously after writing a new inline top.
+    // Reflow an already-open edge menu once the mirrored top is current.
+    if (main?.getAttribute('aria-expanded')!=='true' || !main.matches(dockSelector)) return;
+    requestAnimationFrame(()=>{
+      if (main?.getAttribute('aria-expanded')!=='true' || !main.matches(dockSelector)) return;
+      syncDockTop();
+      const api=root.CLCAssist?.get();
+      if (api?.el===main) api.update('copy-link',{});
+    });
+  });
   function check() {
+    syncDockTop();
     if (main.hidden) return;
     if (!headLoading) { headLoading=true; preload(headFiles).then(()=>{headReady=true;wake();},()=>{}); }
     if (!bodyLoading && (main.classList.contains('cab-lift') || main.classList.contains('cab-free') || main.classList.contains('cab-cat'))) {
@@ -404,6 +452,8 @@
     if (!candidate || candidate===main) return;
     mainObserver?.disconnect();main=candidate;
     mainObserver=new MutationObserver(check);
+    candidate.addEventListener('pointerenter',syncDockTop,true);
+    candidate.addEventListener('click',syncDockTop,true);
     mainObserver.observe(main,{attributes:true,attributeFilter:['hidden','class','style'],childList:true});
     check();
   }
@@ -417,6 +467,39 @@
   });
   insertion.observe(document.body,{childList:true,subtree:true});
   observe(document.querySelector('.cab-main'));
+  // Listen without taking over native click, menu, double-click, drag or focus.
+  // The trusted click must follow a matching short pointer gesture on a visible full-body part.
+  let partDown=null, partUp=null;
+  const pointEvent=e=>({id:e.pointerId,x:e.clientX,y:e.clientY,at:performance.now()});
+  document.addEventListener('pointerdown',e=>{
+    if (!e.isTrusted || !e.isPrimary) return;
+    partDown=partUp=null;
+    if (!main || e.button!==0 || !main.contains(e.target)) return;
+    const svg=main.querySelector('svg.cab-cat-svg[data-pinky36="body"]'), view=visuals.get(svg);
+    if (!view || !svg.getClientRects().length || svg.getBoundingClientRect().width===0) return;
+    const part=hit(view,e.clientX,e.clientY,false).key;
+    if (part) partDown={...pointEvent(e),part,type:e.pointerType,view};
+  },true);
+  document.addEventListener('pointermove',e=>{
+    if (e.isTrusted && partDown?.id===e.pointerId && Math.hypot(e.clientX-partDown.x,e.clientY-partDown.y)>clickSlop(partDown.type)) partDown.cancelled=true;
+  },true);
+  document.addEventListener('pointercancel',e=>{
+    if(e.isTrusted && partDown?.id===e.pointerId) partDown=partUp=null;
+  },true);
+  document.addEventListener('pointerup',e=>{
+    if (!e.isTrusted || partDown?.id!==e.pointerId) return;
+    const up=pointEvent(e);
+    partUp=shortPartClick(partDown,up) ? {...partDown, releaseAt:up.at} : null;
+    partDown=null;
+  },true);
+  document.addEventListener('click',e=>{
+    if (!e.isTrusted) return;
+    const take=partUp;
+    partUp=null;
+    if (!take || e.detail!==1 || !main?.contains(e.target) || performance.now()-take.releaseAt>500 ||
+        typeof e.pointerId==='number' && e.pointerId!==take.id || !take.view.svg.isConnected) return;
+    take.view.react(take.part,performance.now(),'click');
+  },true);
   document.addEventListener('visibilitychange',wake);
   reduced.addEventListener?.('change',wake);
 })(typeof window === 'undefined' ? globalThis : window);
