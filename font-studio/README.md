@@ -12,3 +12,10 @@ The canonical Python implementation is DX04L/shared-engines utilities/font-studi
 - Pyodide 0.29.3 from jsDelivr. This requires network access for runtime assets. The photo and TTF stay in the browser. Prefer desktop for large sets. The worker is stopped after use or cancellation.
 
 Run node --test tests/font-studio.test.cjs from the LF root. For a manual check open font-studio/ over HTTP, select a clean sample, verify text, download and inspect the font. Check the same path via open.html with and without layout=app.
+
+## Photo Input v1 candidate
+Multiple photos can be added by file chooser, drop or paste; camera opens crop editor. Pick the active thumbnail for OCR and generation; each image keeps its own text while unchanged. The existing engine still generates from a single sample, not from a combined batch. Photos stay local. Crop and photo picker remain browser/device acceptance pending. Run `node --test tests/font-studio-photo-input.test.cjs tests/font-studio.test.cjs`.
+
+Shared source revision: `e0bc776346cfa45ef4aa50f0884cf1132c6e7e59`, blob `49a354a03508cf8c1d9b3f800fb04e37157e5c1a`.
+
+2026-12-13 built-in JS runtime: exact shared/LF blob parity, syntax, crop geometry/type validation, and simulated DOM multi-select, source menu, drop/paste, text field protection, thumbnail selection, camera auto-crop, apply/cancel, disabled guard, removal and resource cleanup passed. Real browser, camera hardware, PWA, full OCR/font generation and production deployment not verified; GitHub checkout blocked by container DNS. GitHub Actions not relied on.
