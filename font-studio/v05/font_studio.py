@@ -104,9 +104,12 @@ def glyph(b):
     return p.glyph()
 
 def compile_font(masks,path,name,symbols=None):
+    return compile_glyphs({c:glyph(b) for c,b in masks.items()},path,name,symbols)
+
+def compile_glyphs(outlines,path,name,symbols=None):
     glyphs={'.notdef':TTGlyphPen(None).glyph(),'space':TTGlyphPen(None).glyph()}; cmap={32:'space'}
-    for c,b in masks.items():
-        key=f'uni{ord(c):04X}'; glyphs[key]=glyph(b); cmap[ord(c)]=key
+    for c,g in outlines.items():
+        key=f'uni{ord(c):04X}'; glyphs[key]=g; cmap[ord(c)]=key
     metrics,names=repertoire.add_symbols(*symbols,glyphs,cmap) if symbols else ({},{})
     fb=FontBuilder(1000,isTTF=True); fb.setupGlyphOrder(list(glyphs)); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics({k:(1000,getattr(g,'xMin',0)) for k,g in glyphs.items()} | metrics)
@@ -195,7 +198,7 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
     registered=[]
     for i,c in enumerate(wanted):
         if progress and i%32==0: progress(i,len(wanted))
-        if c in known: generated[c]=known[c]; direct.append(c)
+        if c in known: generated[c]=glyph(known[c]); direct.append(c)
         elif ord(c) in cmap:
             base=render(f,c)
             if guard_topology:
@@ -210,13 +213,14 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
                         field=alignment.guide_field(c,ap)
                 if field is not None: registered.append(c)
                 specific=dict(shape,alignment=dict(shape['alignment'],local=field))
-                generated[c],strength=topology_guard.guarded_apply(base,specific,profile)
-            else: generated[c],strength=stroke_style.apply(shape_style.warp(base,shape['shear']),profile),1.
+                mask_out,strength=topology_guard.guarded_apply(base,specific,profile)
+                generated[c]=glyph(mask_out)
+            else: generated[c],strength=glyph(stroke_style.apply(shape_style.warp(base,shape['shear']),profile)),1.
             inferred.append(c)
             if strength==0: fallback.append(c)
             elif strength<1: reduced.append({'char':c,'strength':strength})
         else: missing.append(c)
-    compile_font(generated,output,name,(path,index) if delivery else None)
+    compile_glyphs(generated,output,name,(path,index) if delivery else None)
     report={'version':'0.4','transcription_source':source_type,'ocr_min_word_confidence':ocr_confidence,'topology_guard_enabled':guard_topology,'style_full_count':len(inferred)-len(reduced)-len(fallback),'style_reduced':reduced,'style_fallback':fallback,'shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'charset_scope':'selected base font BMP CJK (U+3400–U+9FFF)' if full_cjk else 'explicit target','target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
     if reviewed:
         report['excluded_base_sample_indices']=excluded
