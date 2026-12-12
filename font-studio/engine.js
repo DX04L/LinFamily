@@ -1,6 +1,6 @@
 const cdn='https://cdn.jsdelivr.net/pyodide/v0.29.3/full/'
 async function asset(name){
-  const res=await fetch(name.startsWith('v05/')?name+'?v=0.5-candidate4':name)
+  const res=await fetch(name.startsWith('v05/')?name+'?v=0.5-candidate5':name)
   if(!res.ok) throw Error(name)
   return new Uint8Array(await res.arrayBuffer())
 }
@@ -28,9 +28,9 @@ onmessage=async({data:{photo,text,scope,pages,records,pageDiagnostics,ocrModelFa
     importScripts(cdn+'pyodide.js')
     const py=await loadPyodide({indexURL:cdn})
     stage='assets';
-    const [,engine,guides,sans,serif,core,sampleModule,familyModule,registrationModule,repertoireModule]=await Promise.all([
+    const [,engine,guides,sans,serif,core,sampleModule,familyModule,registrationModule,repertoireModule,alignmentModule]=await Promise.all([
       py.loadPackage(['opencv-python','scikit-image','fonttools','pillow']),
-      ...['engine.zip','guides.zip','Sans.otf','Serif.otf','v05/font_studio.py','v05/page_samples.py','v05/stroke_family_v2.py','v05/stroke_registration_v2.py','v05/repertoire.py'].map(asset)
+      ...['engine.zip','guides.zip','Sans.otf','Serif.otf','v05/font_studio.py','v05/page_samples.py','v05/stroke_family_v2.py','v05/stroke_registration_v2.py','v05/repertoire.py','v05/alignment.py'].map(asset)
     ])
     py.unpackArchive(engine,'zip')
     py.unpackArchive(guides,'zip')
@@ -41,6 +41,7 @@ onmessage=async({data:{photo,text,scope,pages,records,pageDiagnostics,ocrModelFa
     py.FS.writeFile('stroke_family_v2.py',familyModule)
     py.FS.writeFile('stroke_registration_v2.py',registrationModule)
     py.FS.writeFile('repertoire.py',repertoireModule)
+    py.FS.writeFile('alignment.py',alignmentModule)
     let extra={status:'not-requested'};
     if(pages&&scope!=='extended'){
       postMessage({status:'正在準備額外楷體骨架（無法下載時使用既有字庫）…'});
