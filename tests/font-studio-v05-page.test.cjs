@@ -1,0 +1,7 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {cleanPagePixels,estimatePageSkew}=require('../font-studio/v05/page-cleanup.js');
+const {boxFromPoints,chooseCandidates,reviewedRecords}=require('../font-studio/v05/page-review.js');
+test('paper normalization removes long outer line without removing interior ink',()=>{const w=256,h=256,g=new Uint8Array(w*h).fill(190);for(let x=0;x<w;x++)g[5*w+x]=20;for(let y=30;y<50;y++)for(let x=30;x<35;x++)g[y*w+x]=25;const r=cleanPagePixels(g,w,h);assert.equal(r.removedRows,1);assert.equal(r.pixels[5*w+50],255);assert.ok(r.pixels[40*w+32]<60);assert.ok(r.pixels[120*w+120]>240);});
+test('estimate small skew in synthetic page',()=>{const w=256,h=256,g=new Uint8Array(w*h).fill(255);for(let y=40;y<220;y+=22)for(let x=20;x<230;x++){const yy=y+Math.round((x-128)*Math.tan(3*Math.PI/180));g[yy*w+x]=0;g[(yy+1)*w+x]=0;}assert.ok(Math.abs(estimatePageSkew(g,w,h)+3)<=1);});
+test('manual glyph box clips and rejects tiny boxes',()=>{assert.deepEqual(boxFromPoints({x:20,y:30},{x:5,y:10},100,100),[5,10,20,30]);assert.equal(boxFromPoints({x:1,y:1},{x:2,y:2},100,100),null);});
+test('dedicated vertical candidates can win and corrected labels persist',()=>{assert.equal(chooseCandidates([{mode:6,rows:[{confidence:70}]},{mode:5,lang:'chi_tra_vert',rows:[{confidence:90}]}]).lang,'chi_tra_vert');assert.equal(reviewedRecords({rows:[{page:0,box:[0,0,20,20],checkbox:{checked:true},input:{value:'春'}}]})[0].char,'春');});
