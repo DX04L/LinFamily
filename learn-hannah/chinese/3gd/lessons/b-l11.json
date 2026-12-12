@@ -464,5 +464,95 @@
   "extend": [
     "用自己的話說明本課重點。"
   ],
-  "researchStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表"
+  "researchStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表",
+  "patternBank": {
+    "version": "1.3",
+    "status": "candidate-research-incomplete",
+    "scope": "永安國小111三下期末正式原卷選定題位之結構比對；同頁課名支持南一內容對應，未取得正式答卷及同年用書表，不列頻率分母。",
+    "sources": {
+      "YAP111-B-FINAL-ZH": {
+        "title": "高雄市永安國小111學年度三下國語期末評量",
+        "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/111%E4%B8%89%E4%B8%8B%E5%9C%8B%E8%AA%9E%E6%9C%9F%E6%9C%AB%E8%A9%A6%E5%8D%B7.pdf",
+        "year": 111,
+        "term": "b",
+        "editionStatus": "南一內容對應；同年度用書表待核",
+        "sha256": "708289a73b64fc671c845a78fb6b224d84564fdf390fa23bd27e26b7ee46c267",
+        "answerKeyStatus": "未取得校方答卷"
+      }
+    },
+    "patterns": [
+      {
+        "patternId": "b-l11-shared-conclusion-attribution",
+        "skill": "sec",
+        "purpose": "分辨結論的說話人與贊同該看法的人",
+        "typicalQuestion": "看兩人各自說了什麼，再判斷結論是否共有",
+        "solutionStructure": "先定位發言，再核對不同角色的證據是否支持同一結論。",
+        "commonError": "看見最後一句由一人說，就誤認另一人不同意。",
+        "frequency": {
+          "observedPapers": null,
+          "denominator": null,
+          "observedItemCount": null,
+          "status": "unknown-source-only-not-full-comparability"
+        },
+        "evidence": [
+          {
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "locator": "p2 四11",
+            "access": "readable-school-paper",
+            "verification": "按原卷文字及版面判讀題型；未取得校方標答"
+          }
+        ],
+        "variants": [
+          "基本等價題",
+          "改變情境及推理負荷"
+        ],
+        "difficulty": [
+          1,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "b-l11-shared-conclusion-attribution-base",
+            "kind": "representative",
+            "parentPatternId": "b-l11-shared-conclusion-attribution",
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "sourceLocator": "p2 四11",
+            "t": "choice",
+            "q": "小山說：「樹洞裡有松鼠。」小月說：「我也看到鳥停在洞口。這棵樹像動物公寓！」小山點頭。誰同意這棵樹像動物公寓？",
+            "opts": [
+              "只有小山",
+              "小月和小山",
+              "只有小月",
+              "兩人都不認同"
+            ],
+            "a": 1,
+            "ex": "小月提出比喻，小山點頭表示同意。提出看法和同意看法的人不一定相同。",
+            "level": 1,
+            "license": "原創等價題；原卷未取得再利用授權",
+            "verification": "原創題標答依題幹獨立核對，不等於校方標答"
+          },
+          {
+            "sampleId": "b-l11-shared-conclusion-attribution-derived",
+            "kind": "derived",
+            "parentPatternId": "b-l11-shared-conclusion-attribution",
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "sourceLocator": "p2 四11",
+            "t": "choice",
+            "q": "阿文看見碎石底下有小蟹，說：「這裡是牠們躲藏的地方。」阿青說：「我看到牠們躲在石縫，沒看見牠們在這裡吃東西。」哪項整理最準確？",
+            "opts": [
+              "兩人都同意石縫能供小蟹躲藏；沒有共同證據說牠們在這裡找食物",
+              "阿青否認小蟹會躲進石縫",
+              "兩人都證明小蟹只在石縫覓食",
+              "阿文認為溪裡沒有小蟹"
+            ],
+            "a": 0,
+            "ex": "兩人都看見或指出躲藏；阿青特別說沒有看見進食，不能把躲藏推成覓食。",
+            "level": 3,
+            "license": "原創等價題；原卷未取得再利用授權",
+            "verification": "原創題標答依題幹獨立核對，不等於校方標答"
+          }
+        ]
+      }
+    ]
+  }
 }

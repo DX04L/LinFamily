@@ -194,6 +194,132 @@
         "印",
         "象"
       ]
+    },
+    {
+      "c": "根",
+      "zy": "ㄍㄣ",
+      "rad": "木",
+      "total": 10,
+      "rs": 6,
+      "words": [
+        "根本"
+      ],
+      "blank": "依注音選字：＿本（ㄍㄣ）",
+      "look": [
+        "膚",
+        "豬",
+        "呆"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%A0%B9"
+      }
+    },
+    {
+      "c": "膚",
+      "zy": "ㄈㄨ",
+      "rad": "肉",
+      "total": 15,
+      "rs": 11,
+      "words": [
+        "皮膚"
+      ],
+      "blank": "依注音選字：皮＿（ㄈㄨ）",
+      "look": [
+        "豬",
+        "呆",
+        "憶"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%86%9A"
+      }
+    },
+    {
+      "c": "豬",
+      "zy": "ㄓㄨ",
+      "rad": "豕",
+      "total": 15,
+      "rs": 8,
+      "words": [
+        "小豬"
+      ],
+      "blank": "依注音選字：小＿（ㄓㄨ）",
+      "look": [
+        "呆",
+        "憶",
+        "滾"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%B1%AC"
+      }
+    },
+    {
+      "c": "呆",
+      "zy": "ㄉㄞ",
+      "rad": "口",
+      "total": 7,
+      "rs": 4,
+      "words": [
+        "發呆"
+      ],
+      "blank": "依注音選字：發＿（ㄉㄞ）",
+      "look": [
+        "憶",
+        "滾",
+        "極"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%91%86"
+      }
+    },
+    {
+      "c": "憶",
+      "zy": "ㄧˋ",
+      "rad": "心",
+      "total": 16,
+      "rs": 13,
+      "words": [
+        "記憶力"
+      ],
+      "blank": "依注音選字：記＿力（ㄧˋ）",
+      "look": [
+        "滾",
+        "極",
+        "熊"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%86%B6"
+      }
+    },
+    {
+      "c": "滾",
+      "zy": "ㄍㄨㄣˇ",
+      "rad": "水",
+      "total": 14,
+      "rs": 11,
+      "words": [
+        "打滾"
+      ],
+      "blank": "依注音選字：打＿（ㄍㄨㄣˇ）",
+      "look": [
+        "極",
+        "熊",
+        "雪"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%BB%BE"
+      }
     }
   ],
   "ci": [
@@ -232,6 +358,106 @@
       "mean": "地球最北端的地區",
       "sent": "[]有許多適應寒冷的生物。",
       "contextOriginal": true
+    },
+    {
+      "w": "北極熊",
+      "zy": [
+        "ㄅㄟˇ",
+        "ㄐㄧˊ",
+        "ㄒㄩㄥˊ"
+      ],
+      "mean": "生長在北極地區的大型熊類",
+      "sent": "影片裡的[]在海冰上行走。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110"
+      }
+    },
+    {
+      "w": "雪白",
+      "zy": [
+        "ㄒㄩㄝˇ",
+        "ㄅㄞˊ"
+      ],
+      "mean": "像雪一樣白",
+      "sent": "剛洗好的毛巾顯得格外[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110"
+      }
+    },
+    {
+      "w": "腦海",
+      "zy": [
+        "ㄋㄠˇ",
+        "ㄏㄞˇ"
+      ],
+      "mean": "腦中用來形容記憶或想法浮現的地方",
+      "sent": "聽到那首歌，我的[]浮現去年旅行的畫面。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110"
+      }
+    },
+    {
+      "w": "根本",
+      "zy": [
+        "ㄍㄣ",
+        "ㄅㄣˇ"
+      ],
+      "mean": "表示完全、原先就如此；也可指事物最基本的部分",
+      "sent": "那是我頭一次看到他，之前[]不認識他。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110"
+      }
+    },
+    {
+      "w": "皮膚",
+      "zy": [
+        "ㄆㄧˊ",
+        "ㄈㄨ"
+      ],
+      "mean": "覆蓋人或動物身體表面的組織",
+      "sent": "皮球碰到我的手，[]感到一點涼意。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110"
+      }
+    },
+    {
+      "w": "記憶力",
+      "zy": [
+        "ㄐㄧˋ",
+        "ㄧˋ",
+        "ㄌㄧˋ"
+      ],
+      "mean": "記住並在需要時想起事情的能力",
+      "sent": "小雯的[]很好，走過一次就記得路。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110"
+      }
+    },
+    {
+      "w": "打滾",
+      "zy": [
+        "ㄉㄚˇ",
+        "ㄍㄨㄣˇ"
+      ],
+      "mean": "把身體倒在地上翻轉",
+      "sent": "小狗高興得在草地上[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110"
+      }
     }
   ],
   "units": [
@@ -310,6 +536,28 @@
           ],
           "a": 0,
           "ex": "黑色"
+        },
+        {
+          "t": "choice",
+          "q": "阿誠看到盒蓋上有水珠，就猜盒子漏水。哪一項是他實際看見的事？",
+          "opts": [
+            "盒子有裂縫",
+            "盒蓋上有水珠",
+            "盒子裡的水都流光了",
+            "盒子一定漏水"
+          ],
+          "a": 1,
+          "ex": "水珠是看見的，盒子漏水仍只是猜想。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=26",
+            "page": 26,
+            "target": "第十五週・區分觀察與推想",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
         }
       ],
       "2": [
@@ -342,7 +590,52 @@
       ]
     },
     "idea": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "有人說操場旁的鳥每天同一時間出現。想查證這件事，應該怎麼做？",
+          "opts": [
+            "只問告訴你這件事的人一次。",
+            "看見一天有鳥就宣布每天都有。",
+            "在相同時間觀察幾天，記下有沒有看見。",
+            "假裝沒有聽見這個說法。"
+          ],
+          "a": 2,
+          "ex": "在相同時間反覆觀察並留下紀錄，才能檢查「每天」的說法。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=26",
+            "page": 26,
+            "target": "第十五週・先查證再判斷",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "短文先說人的眼睛容易看錯，接著介紹用尺丈量的方法，最後提醒只看一眼不一定準。哪一項最能概括全文？",
+          "opts": [
+            "尺有很多顏色。",
+            "只憑目測可能誤判，可以用測量查證。",
+            "人的眼睛能看很遠。",
+            "量長度之前要把桌子擦乾淨。"
+          ],
+          "a": 1,
+          "ex": "開頭和結尾都在談目測會出錯，中間提供測量作為查證方法。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=26",
+            "page": 26,
+            "target": "第十五週・找說明文字重點",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -406,5 +699,36 @@
     "用自己的話說明本課學習重點。"
   ],
   "researchStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
-  "researchPilot": true
+  "researchPilot": true,
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l10",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150110",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 11,
+    "addedCharacters": [
+      "根",
+      "膚",
+      "豬",
+      "呆",
+      "憶",
+      "滾"
+    ],
+    "addedWords": [
+      "北極熊",
+      "雪白",
+      "腦海",
+      "根本",
+      "皮膚",
+      "記憶力",
+      "打滾"
+    ],
+    "legacySupplementalCharacters": [
+      "誤"
+    ],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
+  }
 }

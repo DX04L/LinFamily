@@ -194,6 +194,153 @@
         "員",
         "傷"
       ]
+    },
+    {
+      "c": "體",
+      "zy": "ㄊㄧˇ",
+      "rad": "骨",
+      "total": 23,
+      "rs": 13,
+      "words": [
+        "身體"
+      ],
+      "blank": "依注音選字：身＿（ㄊㄧˇ）",
+      "look": [
+        "轉",
+        "防",
+        "警"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%AB%94"
+      }
+    },
+    {
+      "c": "轉",
+      "zy": "ㄓㄨㄢˇ",
+      "rad": "車",
+      "total": 18,
+      "rs": 11,
+      "words": [
+        "轉身"
+      ],
+      "blank": "依注音選字：＿身（ㄓㄨㄢˇ）",
+      "look": [
+        "防",
+        "警",
+        "鈴"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%BD%89"
+      }
+    },
+    {
+      "c": "防",
+      "zy": "ㄈㄤˊ",
+      "rad": "阜",
+      "total": 7,
+      "rs": 4,
+      "words": [
+        "消防員"
+      ],
+      "blank": "依注音選字：消＿員（ㄈㄤˊ）",
+      "look": [
+        "警",
+        "鈴",
+        "注"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%98%B2"
+      }
+    },
+    {
+      "c": "警",
+      "zy": "ㄐㄧㄥˇ",
+      "rad": "言",
+      "total": 20,
+      "rs": 13,
+      "words": [
+        "警察"
+      ],
+      "blank": "依注音選字：＿察（ㄐㄧㄥˇ）",
+      "look": [
+        "鈴",
+        "注",
+        "死"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%AD%A6"
+      }
+    },
+    {
+      "c": "鈴",
+      "zy": "ㄌㄧㄥˊ",
+      "rad": "金",
+      "total": 13,
+      "rs": 5,
+      "words": [
+        "鈴聲"
+      ],
+      "blank": "依注音選字：＿聲（ㄌㄧㄥˊ）",
+      "look": [
+        "注",
+        "死",
+        "龍"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%88%B4"
+      }
+    },
+    {
+      "c": "注",
+      "zy": "ㄓㄨˋ",
+      "rad": "水",
+      "total": 8,
+      "rs": 5,
+      "words": [
+        "注意"
+      ],
+      "blank": "依注音選字：＿意（ㄓㄨˋ）",
+      "look": [
+        "死",
+        "龍",
+        "沖"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%B3%A8"
+      }
+    },
+    {
+      "c": "死",
+      "zy": "ㄙˇ",
+      "rad": "歹",
+      "total": 6,
+      "rs": 2,
+      "words": [
+        "生死"
+      ],
+      "blank": "依注音選字：生＿（ㄙˇ）",
+      "look": [
+        "龍",
+        "沖",
+        "菱"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%AD%BB"
+      }
     }
   ],
   "ci": [
@@ -232,6 +379,49 @@
       "mean": "情緒平穩、不急躁",
       "sent": "先保持[]，才能好好討論。",
       "contextOriginal": true
+    },
+    {
+      "w": "身體",
+      "zy": [
+        "ㄕㄣ",
+        "ㄊㄧˇ"
+      ],
+      "mean": "人或動物的整個軀體",
+      "sent": "每天活動一下，能讓[]更有精神。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105"
+      }
+    },
+    {
+      "w": "兄弟",
+      "zy": [
+        "ㄒㄩㄥ",
+        "ㄉㄧˋ"
+      ],
+      "mean": "有親屬關係的哥哥和弟弟",
+      "sent": "這對[]輪流幫忙收拾餐桌。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105"
+      }
+    },
+    {
+      "w": "消防員",
+      "zy": [
+        "ㄒㄧㄠ",
+        "ㄈㄤˊ",
+        "ㄩㄢˊ"
+      ],
+      "mean": "執行滅火、救援等工作的人",
+      "sent": "火警發生時，[]帶著裝備到場救援。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105"
+      }
     }
   ],
   "units": [
@@ -310,6 +500,28 @@
           ],
           "a": 0,
           "ex": "辨識怒氣並冷靜處理"
+        },
+        {
+          "t": "choice",
+          "q": "讀短段：我正想大聲反駁，先慢慢吸了一口氣。等對方說完，我才說明我為什麼不高興。這段重點是什麼？",
+          "opts": [
+            "遇到生氣的事，先緩一下再把感受說清楚",
+            "每次說話都要用很大的聲音",
+            "只有一個人可以決定誰對誰錯",
+            "深呼吸以後要把事情忘掉"
+          ],
+          "a": 0,
+          "ex": "「先……等……才……」說明作者如何整理情緒後再溝通。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=13",
+            "page": 13,
+            "target": "第八週・歸納一段話的重點",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
         }
       ],
       "2": [],
@@ -334,7 +546,52 @@
       "3": []
     },
     "sec": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "比賽失利後，小瑜對隊友皺著眉，雙手握緊，說話越來越大聲。哪一種感受最符合這些線索？",
+          "opts": [
+            "安心",
+            "傷心",
+            "生氣",
+            "興奮"
+          ],
+          "a": 2,
+          "ex": "握緊雙手、皺眉和音量變大，合起來最像在表現生氣。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=13",
+            "page": 13,
+            "target": "第八週・用具體詞句描寫情緒",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "小光急著要拿球，沒先聽同學解釋就推椅子。椅子倒了，大家停下來收拾。文章明白寫出哪個結果？",
+          "opts": [
+            "同學拿到新球",
+            "大家聽見完整的解釋",
+            "小光跑出教室",
+            "大家得暫停活動來收椅子"
+          ],
+          "a": 3,
+          "ex": "結果是椅子倒了，大家得停下手邊的事收拾。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=13",
+            "page": 13,
+            "target": "第八週・理解情緒失控的後果",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -389,13 +646,58 @@
           ],
           "a": 0,
           "ex": "怒氣沖天"
+        },
+        {
+          "t": "choice",
+          "q": "「不耐煩」和下列哪個意思最接近？",
+          "opts": [
+            "等得有些受不了",
+            "非常有把握",
+            "不斷地稱讚",
+            "願意慢慢等"
+          ],
+          "a": 0,
+          "ex": "不耐煩表示沒耐心，常用來描述等候或熬不住的情況。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=13",
+            "page": 13,
+            "target": "第八週・辨識情緒語詞",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
         }
       ],
       "2": [],
       "3": []
     },
     "make": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "哪句不是只說「他生氣了」，而是寫出讀者能聽見的變化？",
+          "opts": [
+            "他很生氣。",
+            "他今天心情不好。",
+            "他的聲音忽然比平常大，句子又急又短。",
+            "他知道這件事。"
+          ],
+          "a": 2,
+          "ex": "音量、語速和句子長短都能聽見，寫出了生氣的表現。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=13",
+            "page": 13,
+            "target": "第八週・具體描寫抽象反應",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -428,5 +730,34 @@
     "用自己的話說明本課學習重點。"
   ],
   "researchStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
-  "researchPilot": true
+  "researchPilot": true,
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l05",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 6,
+    "addedCharacters": [
+      "體",
+      "轉",
+      "防",
+      "警",
+      "鈴",
+      "注",
+      "死"
+    ],
+    "addedWords": [
+      "身體",
+      "兄弟",
+      "消防員"
+    ],
+    "legacySupplementalCharacters": [
+      "菱",
+      "脾"
+    ],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
+  }
 }

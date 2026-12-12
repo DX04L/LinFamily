@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>快樂小學堂｜國語題庫驗收</title>
+<style>
+:root{color-scheme:light dark;font:17px/1.6 system-ui,sans-serif;color:#20232a;background:#f4f4f7}
+body{margin:0}main{max-width:42rem;margin:auto;padding:1.4rem 1rem 3rem}
+h1,h2,h3,p{margin:.3em 0 .6em}h1{font-size:clamp(1.45rem,6vw,2.2rem)}h2{font-size:1.2rem}
+section{margin:1rem 0;padding:1rem;border:1px solid #a5a5b5;border-radius:16px;background:#fff}
+label{display:block;margin:.5rem 0}select,button{font:inherit;min-height:44px;padding:.35rem .65rem;border:1px solid #62626b;border-radius:8px}
+button{background:#eef1fe;color:#20232a}button[aria-pressed=true]{outline:3px solid #4b5da8}
+#options{display:grid;gap:.5rem}#options button{text-align:left}
+small{display:block}.note{color:#51545f}.chips{word-spacing:.45em}
+@media(prefers-color-scheme:dark){:root{background:#202129;color:#f1f3fb}section{background:#2c2e37}.note{color:#d7dae5}button{background:#414558;color:#fff}}
+</style>
+<main>
+<h1>三年級國語｜查漏驗收</h1>
+<p class="note">南一版候選預覽。不用登入，不寫入進度或成績。</p>
+<section id="upper"><h2>三上・115學年度</h2><p id="upper-data">讀取第 4 課生字語詞中…</p></section>
+<section id="trial">
+<h2>三下・原創等價題</h2>
+<label>選擇課程
+<select id="lesson">
+<option value="b-l07">7・井仔腳鹽田</option><option value="b-l08">8・和魚一起游泳</option>
+<option value="b-l10">10・地球的眼淚</option><option value="b-l11">11・枯木是大飯店</option>
+<option value="b-l12">12・騎樓</option>
+</select></label>
+<label>題目
+<select id="variant"><option value="0">原創代表題</option><option value="1">原創變式題</option></select></label>
+<h3 id="question">讀取題目中…</h3><div id="options"></div>
+<p id="answer" role="status" aria-live="polite"></p><small id="evidence" class="note"></small>
+</section>
+<p><a href="./">開啟國語課程頁</a>（正式課程操作可能需要登入）</p>
+</main>
+<script type="module">
+const by=i=>document.getElementById(i);
+if(!location.hostname.endsWith('.linfamily.pages.dev')){
+ for(const id of ['upper','trial'])by(id).hidden=true;
+ document.querySelector('main > p').textContent='這個連結只供分支預覽驗收。';
+}else{
+ const get=id=>fetch('./lessons/'+id+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+ const source=document.createElement('a');
+ source.href='https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104';
+ source.textContent='教育部 115 上第 4 課生字詞表';
+ source.target='_blank';source.rel='noopener';
+ get('l04').then(L=>{
+   const meta=L.curriculumAudit;
+   if(meta.year!==115||meta.term!=='a')throw Error('source incorrect');
+   const upper=by('upper-data');
+   upper.replaceChildren();
+   const p=document.createElement('span');
+   p.textContent='「一顆黑點」：新增 '+meta.addedCharacters.length+' 個指定生字、'+meta.addedWords.length+' 個詞。原有 '+meta.legacySupplementalCharacters.length+' 個生字保留為主題補充。';
+   upper.append(p,document.createElement('br'),source);
+   const chars=document.createElement('p');chars.className='chips';
+   chars.textContent='新增生字：'+meta.addedCharacters.join('　');upper.after(chars);
+   const words=document.createElement('p');words.className='chips';
+   words.textContent='新增語詞：'+meta.addedWords.join('　');chars.after(words);
+ }).catch(()=>{by('upper-data').textContent='無法讀取同批生字資料，請重新整理。';});
+ let req=0;
+ async function paint(){
+   const mark=++req;by('question').textContent='讀取題目中…';by('options').replaceChildren();
+   by('answer').textContent='';by('evidence').textContent='';
+   try{
+    const L=await get(by('lesson').value);if(mark!==req)return;
+    const p=L.patternBank.patterns[0],q=p.samples[+by('variant').value];
+    by('question').textContent=q.q;
+    q.opts.forEach((option,index)=>{
+      const b=document.createElement('button');b.type='button';b.textContent=option;b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>{
+       for(const o of by('options').children)o.setAttribute('aria-pressed',String(o===b));
+       by('answer').textContent=(index===q.a?'答對了。':'正確答案：'+q.opts[q.a]+'。')+q.ex;
+      });by('options').append(b);
+    });
+    by('evidence').textContent='題型參考：永安國小 111 三下期末・'+q.sourceLocator+'。原創題，不是原卷或校方標答；未列考頻。';
+   }catch{if(mark===req)by('question').textContent='無法讀取這份預覽題目，請重新整理。';}
+ }
+ by('lesson').addEventListener('change',paint);by('variant').addEventListener('change',paint);paint();
+}
+</script>
+</html>

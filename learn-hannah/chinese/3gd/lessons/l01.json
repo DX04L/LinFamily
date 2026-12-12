@@ -194,6 +194,195 @@
         "朗",
         "熱"
       ]
+    },
+    {
+      "c": "衣",
+      "zy": "ㄧ",
+      "rad": "衣",
+      "total": 6,
+      "rs": 0,
+      "words": [
+        "毛衣"
+      ],
+      "blank": "依注音選字：毛＿（ㄧ）",
+      "look": [
+        "脆",
+        "髮",
+        "處"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%A1%A3"
+      }
+    },
+    {
+      "c": "脆",
+      "zy": "ㄘㄨㄟˋ",
+      "rad": "肉",
+      "total": 10,
+      "rs": 6,
+      "words": [
+        "清脆"
+      ],
+      "blank": "依注音選字：清＿（ㄘㄨㄟˋ）",
+      "look": [
+        "髮",
+        "處",
+        "旅"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%84%86"
+      }
+    },
+    {
+      "c": "髮",
+      "zy": "ㄈㄚˇ",
+      "rad": "髟",
+      "total": 15,
+      "rs": 5,
+      "words": [
+        "頭髮"
+      ],
+      "blank": "依注音選字：頭＿（ㄈㄚˇ）",
+      "look": [
+        "處",
+        "旅",
+        "行"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%AB%AE"
+      }
+    },
+    {
+      "c": "處",
+      "zy": "ㄔㄨˋ",
+      "rad": "虍",
+      "total": 11,
+      "rs": 5,
+      "words": [
+        "四處"
+      ],
+      "blank": "依注音選字：四＿（ㄔㄨˋ）",
+      "look": [
+        "旅",
+        "行",
+        "平"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%99%95"
+      }
+    },
+    {
+      "c": "旅",
+      "zy": "ㄌㄩˇ",
+      "rad": "方",
+      "total": 10,
+      "rs": 6,
+      "words": [
+        "旅行"
+      ],
+      "blank": "依注音選字：＿行（ㄌㄩˇ）",
+      "look": [
+        "行",
+        "平",
+        "男"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%97%85"
+      }
+    },
+    {
+      "c": "行",
+      "zy": "ㄒㄧㄥˊ",
+      "rad": "行",
+      "total": 6,
+      "rs": 0,
+      "words": [
+        "旅行"
+      ],
+      "blank": "依注音選字：旅＿（ㄒㄧㄥˊ）",
+      "look": [
+        "平",
+        "男",
+        "足"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%A1%8C"
+      }
+    },
+    {
+      "c": "平",
+      "zy": "ㄆㄧㄥˊ",
+      "rad": "干",
+      "total": 5,
+      "rs": 2,
+      "words": [
+        "平安"
+      ],
+      "blank": "依注音選字：＿安（ㄆㄧㄥˊ）",
+      "look": [
+        "男",
+        "足",
+        "泥"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%B9%B3"
+      }
+    },
+    {
+      "c": "男",
+      "zy": "ㄋㄢˊ",
+      "rad": "田",
+      "total": 7,
+      "rs": 2,
+      "words": [
+        "男生"
+      ],
+      "blank": "依注音選字：＿生（ㄋㄢˊ）",
+      "look": [
+        "足",
+        "泥",
+        "化"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%94%B7"
+      }
+    },
+    {
+      "c": "足",
+      "zy": "ㄗㄨˊ",
+      "rad": "足",
+      "total": 7,
+      "rs": 0,
+      "words": [
+        "足球"
+      ],
+      "blank": "依注音選字：＿球（ㄗㄨˊ）",
+      "look": [
+        "泥",
+        "化",
+        "雀"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%B6%B3"
+      }
     }
   ],
   "ci": [
@@ -232,6 +421,105 @@
       "mean": "沒有危險或事故",
       "sent": "我們祝福旅客[]到家。",
       "contextOriginal": true
+    },
+    {
+      "w": "泥土",
+      "zy": [
+        "ㄋㄧˊ",
+        "ㄊㄨˇ"
+      ],
+      "mean": "地面上供植物生長的土",
+      "sent": "雨停後，我們摸到花盆裡溼溼的[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101"
+      }
+    },
+    {
+      "w": "小雲雀",
+      "zy": [
+        "ㄒㄧㄠˇ",
+        "ㄩㄣˊ",
+        "ㄑㄩㄝˋ"
+      ],
+      "mean": "一種會鳴叫的小鳥",
+      "sent": "我在草地邊聽到[]的叫聲。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101"
+      }
+    },
+    {
+      "w": "羽衣",
+      "zy": [
+        "ㄩˇ",
+        "ㄧ"
+      ],
+      "mean": "用羽毛做成或裝飾的衣服",
+      "sent": "演員穿上輕飄飄的[]，扮成仙女。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101"
+      }
+    },
+    {
+      "w": "頭髮",
+      "zy": [
+        "ㄊㄡˊ",
+        "ㄈㄚˇ"
+      ],
+      "mean": "人頭上長的毛髮",
+      "sent": "騎車前，我先把長[]綁好。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101"
+      }
+    },
+    {
+      "w": "四處",
+      "zy": [
+        "ㄙˋ",
+        "ㄔㄨˋ"
+      ],
+      "mean": "各個地方",
+      "sent": "小芸[]找她跑掉的小狗。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101"
+      }
+    },
+    {
+      "w": "旅行",
+      "zy": [
+        "ㄌㄩˇ",
+        "ㄒㄧㄥˊ"
+      ],
+      "mean": "離開平常生活的地方到別處走走",
+      "sent": "暑假時，我們搭火車到花蓮[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101"
+      }
+    },
+    {
+      "w": "足球",
+      "zy": [
+        "ㄗㄨˊ",
+        "ㄑㄧㄡˊ"
+      ],
+      "mean": "主要用腳踢球、把球射入球門的運動",
+      "sent": "我們在操場踢[]，輪流守球門。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101"
+      }
     }
   ],
   "units": [
@@ -391,5 +679,42 @@
     "用自己的話說明本課學習重點。"
   ],
   "researchStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
-  "researchPilot": true
+  "researchPilot": true,
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l01",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 11,
+    "addedCharacters": [
+      "衣",
+      "脆",
+      "髮",
+      "處",
+      "旅",
+      "行",
+      "平",
+      "男",
+      "足"
+    ],
+    "addedWords": [
+      "泥土",
+      "小雲雀",
+      "羽衣",
+      "頭髮",
+      "四處",
+      "旅行",
+      "足球"
+    ],
+    "legacySupplementalCharacters": [
+      "熱",
+      "情",
+      "球",
+      "清"
+    ],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
+  }
 }

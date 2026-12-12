@@ -16,7 +16,7 @@
   "sourceUrl": "https://www.testking.tw/unit/3c-1-nan",
   "paras": [
     "觀察一張有黑點的白紙時，人可能先注意到小小的黑點，而忽略大片白色。這提醒我們觀察事情時可以多換幾個角度。",
-    "看待他人時，不應只注意一個缺點，也要看見優點。以下是主題延伸練習，不是正式課文全文或已核對生字表。"
+    "看待他人時，不應只注意一個缺點，也要看見優點。這一段是主題延伸，不是課文全文；生字與圈詞練習另按教育部 115 上詞表核對。"
   ],
   "sections": [
     {
@@ -194,6 +194,322 @@
         "察",
         "優"
       ]
+    },
+    {
+      "c": "悶",
+      "zy": "ㄇㄣˋ",
+      "rad": "心",
+      "total": 12,
+      "rs": 8,
+      "words": [
+        "悶悶不樂"
+      ],
+      "blank": "依注音選字：＿悶不樂（ㄇㄣˋ）",
+      "look": [
+        "煩",
+        "惱",
+        "吵"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%82%B6"
+      }
+    },
+    {
+      "c": "煩",
+      "zy": "ㄈㄢˊ",
+      "rad": "火",
+      "total": 13,
+      "rs": 9,
+      "words": [
+        "煩惱"
+      ],
+      "blank": "依注音選字：＿惱（ㄈㄢˊ）",
+      "look": [
+        "惱",
+        "吵",
+        "勉"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%85%A9"
+      }
+    },
+    {
+      "c": "惱",
+      "zy": "ㄋㄠˇ",
+      "rad": "心",
+      "total": 12,
+      "rs": 9,
+      "words": [
+        "煩惱"
+      ],
+      "blank": "依注音選字：煩＿（ㄋㄠˇ）",
+      "look": [
+        "吵",
+        "勉",
+        "強"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%83%B1"
+      }
+    },
+    {
+      "c": "吵",
+      "zy": "ㄔㄠˇ",
+      "rad": "口",
+      "total": 7,
+      "rs": 4,
+      "words": [
+        "吵鬧"
+      ],
+      "blank": "依注音選字：＿鬧（ㄔㄠˇ）",
+      "look": [
+        "勉",
+        "強",
+        "耐"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%90%B5"
+      }
+    },
+    {
+      "c": "勉",
+      "zy": "ㄇㄧㄢˇ",
+      "rad": "力",
+      "total": 9,
+      "rs": 7,
+      "words": [
+        "勉強"
+      ],
+      "blank": "依注音選字：＿強（ㄇㄧㄢˇ）",
+      "look": [
+        "強",
+        "耐",
+        "脾"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%8B%89"
+      }
+    },
+    {
+      "c": "強",
+      "zy": "ㄑㄧㄤˇ",
+      "rad": "弓",
+      "total": 11,
+      "rs": 8,
+      "words": [
+        "勉強"
+      ],
+      "blank": "依注音選字：勉＿（ㄑㄧㄤˇ）",
+      "look": [
+        "耐",
+        "脾",
+        "解"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%BC%B7",
+        "readingEvidence": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=4639&la=0&powerMode=0"
+      }
+    },
+    {
+      "c": "耐",
+      "zy": "ㄋㄞˋ",
+      "rad": "而",
+      "total": 9,
+      "rs": 3,
+      "words": [
+        "忍耐"
+      ],
+      "blank": "依注音選字：忍＿（ㄋㄞˋ）",
+      "look": [
+        "脾",
+        "解",
+        "央"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%80%90"
+      }
+    },
+    {
+      "c": "脾",
+      "zy": "ㄆㄧˊ",
+      "rad": "肉",
+      "total": 12,
+      "rs": 8,
+      "words": [
+        "發脾氣"
+      ],
+      "blank": "依注音選字：發＿氣（ㄆㄧˊ）",
+      "look": [
+        "解",
+        "央",
+        "霧"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%84%BE"
+      }
+    },
+    {
+      "c": "解",
+      "zy": "ㄐㄧㄝˇ",
+      "rad": "角",
+      "total": 13,
+      "rs": 6,
+      "words": [
+        "理解"
+      ],
+      "blank": "依注音選字：理＿（ㄐㄧㄝˇ）",
+      "look": [
+        "央",
+        "霧",
+        "緊"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%A7%A3"
+      }
+    },
+    {
+      "c": "央",
+      "zy": "ㄧㄤ",
+      "rad": "大",
+      "total": 5,
+      "rs": 2,
+      "words": [
+        "中央"
+      ],
+      "blank": "依注音選字：中＿（ㄧㄤ）",
+      "look": [
+        "霧",
+        "緊",
+        "尖"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%A4%AE"
+      }
+    },
+    {
+      "c": "霧",
+      "zy": "ㄨˋ",
+      "rad": "雨",
+      "total": 19,
+      "rs": 11,
+      "words": [
+        "一頭霧水"
+      ],
+      "blank": "依注音選字：一頭＿水（ㄨˋ）",
+      "look": [
+        "緊",
+        "尖",
+        "雖"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%9C%A7"
+      }
+    },
+    {
+      "c": "緊",
+      "zy": "ㄐㄧㄣˇ",
+      "rad": "糸",
+      "total": 14,
+      "rs": 8,
+      "words": [
+        "緊接著"
+      ],
+      "blank": "依注音選字：＿接著（ㄐㄧㄣˇ）",
+      "look": [
+        "尖",
+        "雖",
+        "嗓"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%B7%8A"
+      }
+    },
+    {
+      "c": "尖",
+      "zy": "ㄐㄧㄢ",
+      "rad": "小",
+      "total": 6,
+      "rs": 3,
+      "words": [
+        "尖叫"
+      ],
+      "blank": "依注音選字：＿叫（ㄐㄧㄢ）",
+      "look": [
+        "雖",
+        "嗓",
+        "黑"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%B0%96"
+      }
+    },
+    {
+      "c": "雖",
+      "zy": "ㄙㄨㄟ",
+      "rad": "隹",
+      "total": 17,
+      "rs": 9,
+      "words": [
+        "雖然"
+      ],
+      "blank": "依注音選字：＿然（ㄙㄨㄟ）",
+      "look": [
+        "嗓",
+        "黑",
+        "點"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%9B%96"
+      }
+    },
+    {
+      "c": "嗓",
+      "zy": "ㄙㄤˇ",
+      "rad": "口",
+      "total": 13,
+      "rs": 10,
+      "words": [
+        "大嗓門"
+      ],
+      "blank": "依注音選字：大＿門（ㄙㄤˇ）",
+      "look": [
+        "黑",
+        "點",
+        "紙"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%97%93"
+      }
     }
   ],
   "ci": [
@@ -232,6 +548,167 @@
       "mean": "沒有注意到",
       "sent": "看題目時不要[]重要條件。",
       "contextOriginal": true
+    },
+    {
+      "w": "悶悶不樂",
+      "zy": [
+        "ㄇㄣˋ",
+        "ㄇㄣˋ",
+        "ㄅㄨˋ",
+        "ㄌㄜˋ"
+      ],
+      "mean": "心裡不痛快，表現得不開心",
+      "sent": "原定的野餐取消了，小冬一整天[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
+    },
+    {
+      "w": "煩惱",
+      "zy": [
+        "ㄈㄢˊ",
+        "ㄋㄠˇ"
+      ],
+      "mean": "因事情不順利而覺得憂愁或困擾",
+      "sent": "找不到借來的書，我很[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
+    },
+    {
+      "w": "勉強",
+      "zy": [
+        "ㄇㄧㄢˇ",
+        "ㄑㄧㄤˇ"
+      ],
+      "mean": "不是很願意，還是硬著頭皮做",
+      "sent": "他實在吃不下，不必[]把飯吃完。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
+    },
+    {
+      "w": "忍耐",
+      "zy": [
+        "ㄖㄣˇ",
+        "ㄋㄞˋ"
+      ],
+      "mean": "遇到不舒服或不順時，暫時忍住",
+      "sent": "排隊還要等一會兒，我們先[]一下。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
+    },
+    {
+      "w": "發脾氣",
+      "zy": [
+        "ㄈㄚ",
+        "ㄆㄧˊ",
+        "ㄑㄧˋ"
+      ],
+      "mean": "因為生氣而大聲說話或做出激烈反應",
+      "sent": "積木倒了，小安沒有[]，而是重新搭起來。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
+    },
+    {
+      "w": "理解",
+      "zy": [
+        "ㄌㄧˇ",
+        "ㄐㄧㄝˇ"
+      ],
+      "mean": "想明白意思或明白別人的感受",
+      "sent": "弟弟說明原因後，我才[]他為什麼哭。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
+    },
+    {
+      "w": "中央",
+      "zy": [
+        "ㄓㄨㄥ",
+        "ㄧㄤ"
+      ],
+      "mean": "一個區域的中間位置",
+      "sent": "操場[]放著一面小旗子。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
+    },
+    {
+      "w": "一頭霧水",
+      "zy": [
+        "ㄧ",
+        "ㄊㄡˊ",
+        "ㄨˋ",
+        "ㄕㄨㄟˇ"
+      ],
+      "mean": "對事情還沒有弄清楚，覺得非常困惑",
+      "sent": "遊戲規則沒聽清楚，我還是[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
+    },
+    {
+      "w": "緊接著",
+      "zy": [
+        "ㄐㄧㄣˇ",
+        "ㄐㄧㄝ",
+        "˙ㄓㄜ"
+      ],
+      "mean": "一件事發生後，下一件事立刻跟上",
+      "sent": "主持人說完開場白，[]請第一組上臺。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
+    },
+    {
+      "w": "雖然",
+      "zy": [
+        "ㄙㄨㄟ",
+        "ㄖㄢˊ"
+      ],
+      "mean": "先說一個情況，再轉到意思不同的另一面",
+      "sent": "[]有點冷，我還是想去戶外看星星。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
+    },
+    {
+      "w": "大嗓門",
+      "zy": [
+        "ㄉㄚˋ",
+        "ㄙㄤˇ",
+        "ㄇㄣˊ"
+      ],
+      "mean": "很響亮的聲音，也可形容說話很大聲的人",
+      "sent": "隔著球場，我們也聽得到教練的[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104"
+      }
     }
   ],
   "units": [
@@ -379,6 +856,59 @@
   "extend": [
     "用自己的話說明本課學習重點。"
   ],
-  "researchStatus": "115新課，舊版第四課不混入；生字表、同版原卷待核，現為主題補充",
-  "researchPilot": true
+  "researchStatus": "115上教育部南一生字與語詞已核對；舊版主題補充仍保留；同版原卷待核",
+  "researchPilot": true,
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l04",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150104",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 11,
+    "addedCharacters": [
+      "悶",
+      "煩",
+      "惱",
+      "吵",
+      "勉",
+      "強",
+      "耐",
+      "脾",
+      "解",
+      "央",
+      "霧",
+      "緊",
+      "尖",
+      "雖",
+      "嗓"
+    ],
+    "addedWords": [
+      "悶悶不樂",
+      "煩惱",
+      "勉強",
+      "忍耐",
+      "發脾氣",
+      "理解",
+      "中央",
+      "一頭霧水",
+      "緊接著",
+      "雖然",
+      "大嗓門"
+    ],
+    "legacySupplementalCharacters": [
+      "黑",
+      "點",
+      "紙",
+      "白",
+      "觀",
+      "察",
+      "優",
+      "缺",
+      "角",
+      "度"
+    ],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
+  }
 }

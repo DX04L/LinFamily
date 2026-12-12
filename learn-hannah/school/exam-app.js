@@ -28,7 +28,18 @@ function attach(q,key,alternate){const k=combinedStat(key)?key:alternate&&combin
 const json=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(path);return r.json();};
 async function chinese(id){
 const bank=await json('../chinese/3gd/question-bank/'+id+'.json'),L=await json('../chinese/3gd/lessons/'+id+'.json'),out=[];
-if(bank.schema==='edu-practice-bank-v1'){L.practiceBank=bank;for(const q of LearnChineseAdaptive.pool(L).filter(q=>q.t==='choice')){const k='chinese__'+id+'__'+(q.familyId||q.parentPatternId||q.id);out.push(attach({...q,id:id+'-'+q.id,lesson:id,family:q.familyId||q.parentPatternId||q.id,coverageKey:q.parentPatternId||q.familyId||q.id.replace(/-\d+$/,''),freq:0,researchPriority:q.patternPriority||0},k,'chinese__'+id+'__'+q.id));}}else for(const e of bank.items)for(const x of [{id:e.id,question:e.question},...(e.derived||[])]){const q=x.question;if(q.t!=='choice')continue;out.push(attach({...q,id:x.id,lesson:id,family:e.id,coverageKey:e.parentPatternId||q.parentPatternId||e.id,freq:new Set((e.sources||[]).map(s=>s.source)).size},'chinese__'+id+'__'+e.id,'chinese__'+id+'__'+x.id));}
+if(bank.schema==='edu-practice-bank-v1'){L.practiceBank=bank;for(const q of LearnChineseAdaptive.pool(L).filter(q=>q.t==='choice')){const k='chinese__'+id+'__'+(q.familyId||q.parentPatternId||q.id);out.push(attach({...q,id:id+'-'+q.id,lesson:id,family:q.familyId||q.parentPatternId||q.id,coverageKey:q.parentPatternId||q.familyId||q.id.replace(/-\d+$/,''),freq:0,researchPriority:q.patternPriority||0},k,'chinese__'+id+'__'+q.id));}}else {
+for(const e of bank.items)for(const x of [{id:e.id,question:e.question},...(e.derived||[])]){const q=x.question;if(q.t!=='choice')continue;out.push(attach({...q,id:x.id,lesson:id,family:e.id,coverageKey:e.parentPatternId||q.parentPatternId||e.id,freq:new Set((e.sources||[]).map(s=>s.source)).size},'chinese__'+id+'__'+e.id,'chinese__'+id+'__'+x.id));}
+// Include independently traceable pattern-bank choices already used by the lesson.
+// Keep existing external item IDs and order; namespace only the newly reachable items.
+const existing=new Set(out.map(q=>q.q)), evidence=new Set((L.patternBank?.patterns||[]).filter(p=>p.evidence?.some(e=>e.locator&&L.patternBank.sources?.[e.sourceId])).map(p=>p.patternId));
+for(const q of LearnChineseAdaptive.pool(L)){
+ if(q.t!=='choice'||!q.parentPatternId||!q.id.startsWith('pattern-')||!evidence.has(q.parentPatternId)||existing.has(q.q))continue;
+ const k='chinese__'+id+'__'+q.parentPatternId;
+ out.push(attach({...q,id:id+'-'+q.id,lesson:id,family:q.parentPatternId,coverageKey:q.parentPatternId,freq:0,researchPriority:q.patternPriority||0},k,'chinese__'+id+'__'+q.id));
+ existing.add(q.q);
+}
+}
 let words={};try{words=JSON.parse(circle[id]?.st||'{}').session?.words||{};}catch(e){}
 for(const c of L.ci||[]){const w=words[c.w];if(!w||(!(w.wrong||w.hc||w.hints)&&!combinedStat('chinese__'+id+'__ci-'+c.w)?.w)||w.clean>=3&&!combinedStat('chinese__'+id+'__ci-'+c.w)?.w)continue;const opts=[c.mean,...new Set((L.ci||[]).filter(x=>x.w!==c.w&&x.mean!==c.mean).map(x=>x.mean))].slice(0,4);if(opts.length<2)continue;out.push({id:id+'-ci-'+c.w,lesson:id,family:'ci-'+c.w,q:'「'+c.w+'」的意思是？',opts,a:0,ex:c.mean,common:false,actualWrong:(w.wrong||0)+(combinedStat('chinese__'+id+'__ci-'+c.w)?.w||0),statKey:'chinese__'+id+'__ci-'+c.w,stat:{r:Math.max(0,(w.seen||0)-(w.wrong||0)-(w.hc||0))+(combinedStat('chinese__'+id+'__ci-'+c.w)?.r||0),w:(w.wrong||0)+(w.hc||0)+(w.hints||0)+(combinedStat('chinese__'+id+'__ci-'+c.w)?.w||0)}});}
 return out;

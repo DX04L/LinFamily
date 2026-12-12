@@ -452,5 +452,95 @@
   "extend": [
     "用自己的話說明本課重點。"
   ],
-  "researchStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表"
+  "researchStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表",
+  "patternBank": {
+    "version": "1.3",
+    "status": "candidate-research-incomplete",
+    "scope": "永安國小111三下期末正式原卷選定題位之結構比對；同頁課名支持南一內容對應，未取得正式答卷及同年用書表，不列頻率分母。",
+    "sources": {
+      "YAP111-B-FINAL-ZH": {
+        "title": "高雄市永安國小111學年度三下國語期末評量",
+        "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/111%E4%B8%89%E4%B8%8B%E5%9C%8B%E8%AA%9E%E6%9C%9F%E6%9C%AB%E8%A9%A6%E5%8D%B7.pdf",
+        "year": 111,
+        "term": "b",
+        "editionStatus": "南一內容對應；同年度用書表待核",
+        "sha256": "708289a73b64fc671c845a78fb6b224d84564fdf390fa23bd27e26b7ee46c267",
+        "answerKeyStatus": "未取得校方答卷"
+      }
+    },
+    "patterns": [
+      {
+        "patternId": "b-l10-explanation-chain-check",
+        "skill": "sec",
+        "purpose": "用說明文字核對流程的方向及中介環節",
+        "typicalQuestion": "辨認哪個推論把說明中的步驟跳過或把因果顛倒",
+        "solutionStructure": "標出步驟、先後和關係，再比對各選項是否省略必要的中介環節。",
+        "commonError": "只憑熟悉的詞選答案，沒看步驟能不能連起來。",
+        "frequency": {
+          "observedPapers": null,
+          "denominator": null,
+          "observedItemCount": null,
+          "status": "unknown-source-only-not-full-comparability"
+        },
+        "evidence": [
+          {
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "locator": "p2 四12",
+            "access": "readable-school-paper",
+            "verification": "按原卷文字及版面判讀題型；未取得校方標答"
+          }
+        ],
+        "variants": [
+          "基本等價題",
+          "改變情境及推理負荷"
+        ],
+        "difficulty": [
+          1,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "b-l10-explanation-chain-check-base",
+            "kind": "representative",
+            "parentPatternId": "b-l10-explanation-chain-check",
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "sourceLocator": "p2 四12",
+            "t": "choice",
+            "q": "讀說明：屋頂的水先順排水管流入水桶；桶口的網擋下枯葉。哪個敘述不符合說明？",
+            "opts": [
+              "水會流進排水管",
+              "網能擋下枯葉",
+              "水先到桶裡，再回到屋頂排水管",
+              "屋頂流下的水會被桶子接住"
+            ],
+            "a": 2,
+            "ex": "水由屋頂經排水管到桶子；第三項把先後順序倒過來了。",
+            "level": 1,
+            "license": "原創等價題；原卷未取得再利用授權",
+            "verification": "原創題標答依題幹獨立核對，不等於校方標答"
+          },
+          {
+            "sampleId": "b-l10-explanation-chain-check-derived",
+            "kind": "derived",
+            "parentPatternId": "b-l10-explanation-chain-check",
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "sourceLocator": "p2 四12",
+            "t": "choice",
+            "q": "讀說明：溪水帶著細砂進入靜水池，速度慢下來後，砂才慢慢沉在池底。下列哪項解釋跳過了文中的重要環節？",
+            "opts": [
+              "池底的砂是溪水帶來的",
+              "溪水到了靜水池會放慢",
+              "溪水把砂帶進池子，水變慢使砂沉下",
+              "砂只要進池就會沉下，水流快慢完全無關"
+            ],
+            "a": 3,
+            "ex": "文中用水流變慢解釋砂沉下；第四項漏掉這個中介條件。",
+            "level": 3,
+            "license": "原創等價題；原卷未取得再利用授權",
+            "verification": "原創題標答依題幹獨立核對，不等於校方標答"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -2084,7 +2084,7 @@
             "sourceId": "SL112",
             "sourceLocator": "一1–4",
             "t": "choice",
-            "q": "他把球投進籃＿。",
+            "q": "打籃球時，籃板上作為投球目標的鐵圈叫做籃＿。",
             "opts": [
               "框",
               "匡",
@@ -2092,7 +2092,7 @@
               "眶"
             ],
             "a": 0,
-            "ex": "框",
+            "ex": "籃框是籃板上作為投球目標的鐵圈；筐是盛物的器具。",
             "level": 1,
             "license": "original equivalent question; source reproduction rights unconfirmed",
             "verification": "authored answer reviewed; automated structure test required"
@@ -2430,5 +2430,19 @@
         ]
       }
     ]
+  },
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l08",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150108",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 13,
+    "addedCharacters": [],
+    "addedWords": [],
+    "legacySupplementalCharacters": [],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
   }
 }
