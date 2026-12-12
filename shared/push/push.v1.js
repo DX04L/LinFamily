@@ -52,7 +52,7 @@
     if (!old || old.id !== id) { data.off = []; data.on = []; }
     await subs().doc(id).set(data, { merge: true });
     setLocal({ id: id, key: key });
-    void reminderDevice(u,id,'device_enable');
+    // Personal reminder consent expires after 30 days; renewal is explicit in Reminder.
   }
   async function enable(auto) {
     if (!user()) return toast('請先登入');
@@ -77,7 +77,7 @@
     try {
       if(localStorage.getItem(marker)!==id)return;
       const token=await u.getIdToken();if(user()!==u)return;
-      const endpoint=new URL('api/reminders',location.href);
+      const endpoint=new URL(location.pathname.startsWith('/lf/')?'/lf/api/reminders':'/api/reminders',location.origin);
       const r=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action,deviceId:id}),signal:AbortSignal.timeout(5000)});
       if(action==='device_disable'&&r.ok)localStorage.removeItem(marker);
     }catch(_){}
