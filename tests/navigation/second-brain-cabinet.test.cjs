@@ -94,3 +94,17 @@ test('LF session cookie probe rejects missing cookies and verifies the remote se
  const r=await relay(new Request(url,{headers:{cookie:'__Secure-sb-lf=mock.token.signature'}}),async(u,o)=>{assert.equal(o.headers.authorization,'Bearer mock.token.signature');return Response.json({ok:true})});
  assert.equal(r.status,200);assert.equal((await r.json()).ok,true);
 });
+
+test('LF explicit verified login refreshes entry activity; failed, denied or restored login does not', async()=>{
+ const start=html.indexOf('    let loginBusy = false;'),end=html.indexOf('    // ---------- 皇冠選單 ----------',start);
+ const source=html.slice(start,end);
+ for(const [kind,wanted] of [['owner',1],['member',1],['denied',0],['unverified',0],['switched',0],['cancel',0]]){
+  const events=[],log=[],u={uid:'test',email:kind==='owner'?'owner@example.test':'member@example.test',emailVerified:kind!=='unverified'};
+  const auth={currentUser:kind==='switched'?{uid:'other'}:u,signInWithPopup:async()=>{if(kind==='cancel')throw {code:'auth/popup-closed-by-user'};return {user:u,credential:{idToken:'test-only'}}},signOut:async()=>{log.push('signOut')}};
+  const ctx={auth,db:{collection:()=>({doc:()=>({get:async()=>({exists:true,data:()=>({role:kind==='denied'?'none':'viewer',active:true})})})})},SUPERUSERS:['owner@example.test'],firebase:{auth:{GoogleAuthProvider:class{setCustomParameters(){}}}},window:{dispatchEvent:e=>events.push(e.type),CLCSSO:{shareLogin:()=>log.push('share'),blockShare(){}}},CustomEvent:class{constructor(type){this.type=type}},localStorage:{setItem(){}},setTimeout:()=>0,clearTimeout(){},toast(){}};
+  const run=vm.runInNewContext(source+';login',ctx);assert.equal(events.length,0,'restored state never resets timer');await run();
+  assert.equal(events.filter(x=>x==='clc-entry-login').length,wanted,kind);
+  if(kind==='owner')assert.deepEqual(log,['share']);
+  if(kind==='denied')assert.deepEqual(log,['signOut']);
+ }
+});
