@@ -45,10 +45,10 @@
     }
     const hymn = /(^|\.)hymn-system\.pages\.dev$/.test(target.hostname) || /\/hymn-lyrics(\.html)?$/.test(target.pathname)
       || (target.hostname === 'clc-dx04.pages.dev' && /^\/hymn(\/|$)/.test(target.pathname));
-    // Keep Vital-X and Font Studio frameless even for saved links missing layout=app.
+    // Keep Vital-X, Font Studio and Reminder frameless even for saved links missing layout=app.
     const frameless = (target.origin === location.origin || target.origin === 'https://linfamily.pages.dev' ||
       (target.origin === 'https://clc-dx04.pages.dev' && target.pathname.startsWith('/lf/'))) &&
-      /^\/(?:lf\/)?(?:health|font-studio)(?:\/(?:index(?:\.html)?)?)?$/.test(target.pathname);
+      /^\/(?:lf\/)?(?:health|font-studio|reminder)(?:\/(?:index(?:\.html)?)?)?$/.test(target.pathname);
     if (hymn || frameless) document.querySelector('header').dataset.off = '1';
     if (hymn || frameless || p.get('layout') === 'app') {
       document.querySelector('header').hidden = true;
