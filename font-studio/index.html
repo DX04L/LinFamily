@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icon.svg"><title>Font Studio · 手寫字體</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.6 system-ui,sans-serif;background:#f5f5f7;color:#202324;margin:0}
+main{max-width:840px;margin:auto;padding:24px 18px 60px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(30px,5vw,44px);margin:8px 0 0;letter-spacing:-.03em}
+p{margin:6px 0 18px;color:#555b60}small{font-size:14px;color:#58636a}section{background:white;border-radius:22px;padding:clamp(18px,4vw,34px);margin-top:20px}
+input,select,button,a{font:inherit;border:0;border-radius:12px;padding:12px 16px;max-width:100%;background:#eff2f4;color:#162937}
+input,select,progress{display:block;width:100%;margin:6px 0 16px}button,a{cursor:pointer;text-decoration:none;color:#005dbb;display:inline-block}#go,#save{background:#6136bb;color:white}button:disabled{opacity:.55;cursor:default}
+canvas{width:100%;max-height:220px;object-fit:contain;margin-top:18px}label{font-weight:600}#ink{font-size:clamp(30px,6vw,52px);overflow-wrap:anywhere;background:repeating-linear-gradient(transparent 0 1.58em,#e1e6eb 1.58em 1.6em);padding:8px 0}
+[hidden]{display:none!important}#msg{color:#85460b;margin-top:10px}b{font-size:20px}
+</style>
+<main>
+<h1><img src="icon.svg" width="48" height="48" style="vertical-align:middle;margin-right:12px" alt="">Font Studio</h1>
+<p>用黑筆在白紙上橫寫 6 到 12 個字，字與字之間留半格。正面拍攝，裁掉桌面和陰影。</p>
+<section><div class="row"><b>筆跡樣本</b><div><button id="shoot">拍照</button> <button id="choose">選擇照片</button></div></div>
+<input type="file" hidden id="camera" accept="image/*" capture="environment"><input type="file" hidden id="file" accept="image/*">
+<canvas hidden id="canvas"></canvas><p><small>可試寫「春夏秋冬山川日月」。請確認上方黑白圖保留完整筆畫。</small></p>
+<label for="labels">照片中的文字</label><input id="labels" placeholder="留白自動辨識，或依序輸入中文" maxlength="40" autocomplete="off">
+<label for="scope">生成範圍</label><select id="scope"><option value="proof">快速試樣 · 約 140 字</option><option value="moe">教育部常用字 · 4,808 字</option><option value="extended">擴充字庫 · 13,000 字</option></select>
+<p><small>請使用有權使用的筆跡。照片和字體在本機處理。首次生成需連網載入約 90 MB，建議使用 Wi-Fi。大字庫耗時較久，建議用電腦並保持頁面開啟。</small></p>
+<div class="row"><button id="go" disabled>生成字體</button><button id="stop" hidden>取消</button></div>
+<progress hidden id="bar"></progress><div id="msg" role="status"></div></section>
+<section id="result" hidden><b>字體試寫</b><div id="ink"></div><input id="phrase" aria-label="試寫內容" value="春夏秋冬，山川日月。"><small id="note"></small><p id="summary"></p><div class="row"><a id="save" download="Studio.ttf">下載 TTF</a><a id="report" download="report.json">下載檢查報告</a></div></section>
+<p><small>照片中的字直接取樣，其他字依基礎字形推估。標點與英數保留原字距。衍生字體採 SIL OFL 1.1 授權。</small></p>
+</main><script src="tesseract.min.js"></script><script src="studio.js"></script></html>
