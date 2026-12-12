@@ -766,6 +766,7 @@
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/apple-touch-icon.png' };
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
+    const HEALTH = { id: 'health', name: '健康準則', url: 'health/', icon: 'health/icon.svg', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'inside', embeddable: true };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
@@ -834,7 +835,9 @@
       const bank = globalApps.find(a => a.id === HANNAH_BANK.id);
       const showBank = myDesk && bank && !mySeen.includes(bank.id) && !hiddenFor(bank);
       const items = swapArcade(swapRetired(showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps)));
-      apps = items.filter(a => !hiddenFor(a));
+      const health = globalApps.find(a => a.id === 'health' && !a.deleted);
+      const firstHealth = isSuper() && myDesk && health && !mySeen.includes(health.id);
+      apps = (firstHealth ? withHannahBank(items,health) : items).filter(a => !hiddenFor(a));
       if (!roleSettled && lastHome) apps = swapArcade(lastHome.items); // 還在確認登入：維持上次的主畫面
       if (confirmed && globalServer && deskServer && role && user && deskEmail && Snapshot) { lastHome = Snapshot.stamp({email:deskEmail,items:apps},SNAP_REV,deskEmail); Snapshot.write(localStorage,LAST_HOME_KEY,lastHome); }
       persistOfflineDesk();
@@ -1280,6 +1283,24 @@
       if (items.some(a => isArcadeLegacy(a) && !a.deleted)) {
         items=items.map(a=>isArcadeLegacy(a)?{...a,deleted:true}:a);
         changed=true;
+      }
+      // Preserve an existing health tile, including customized, hidden and deleted entries.
+      if (!seeded.has(HEALTH.id)) {
+        seeded.add(HEALTH.id);
+        const existing = items.some(a => {
+          if (a.id === HEALTH.id) return true;
+          try {
+            const u = new URL(a.url, location.href);
+            if (u.origin === 'https://clc-dx04.pages.dev') return /^\/lf\/health(?:\/(?:index(?:\.html)?)?)?$/.test(u.pathname);
+            return (u.origin === location.origin || u.origin === 'https://linfamily.pages.dev') && /^\/health(?:\/(?:index(?:\.html)?)?)?$/.test(u.pathname);
+          } catch (_) { return false; }
+        });
+        if (!existing) {
+          const occupied = new Set(items.map(a => a.pos));
+          let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ ...HEALTH, pos });
+        }
+        changed = true;
       }
       return { items, seed: changed || !Array.isArray(d.seeded) || d.seeded.length !== seeded.size, seeded: Array.from(seeded) };
     }

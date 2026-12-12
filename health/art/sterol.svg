@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="shadow"><stop stop-color="#573600" stop-opacity=".35"/><stop offset="1" stop-color="#573600" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cork">
+      <stop stop-color="#b96e2b"/><stop offset=".29" stop-color="#e9a253"/><stop offset=".72" stop-color="#bf702e"/><stop offset="1" stop-color="#90481c"/>
+    </linearGradient>
+    <linearGradient id="glass">
+      <stop stop-color="#c1d8b8"/><stop offset=".17" stop-color="#fffce1"/><stop offset=".58" stop-color="#ffeaba"/><stop offset=".87" stop-color="#ddd790"/><stop offset="1" stop-color="#afc995"/>
+    </linearGradient>
+    <radialGradient id="oil" cx=".32" cy=".33" r=".75">
+      <stop stop-color="#fff27b"/><stop offset=".37" stop-color="#ffdf29"/><stop offset=".71" stop-color="#ffb200"/><stop offset=".94" stop-color="#e68603"/><stop offset="1" stop-color="#cb7511"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1=".3" y1="0" x2=".68" y2="1">
+      <stop stop-color="#b6e931"/><stop offset=".41" stop-color="#76bf27"/><stop offset=".66" stop-color="#489628"/><stop offset="1" stop-color="#29732c"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="76" cy="143" rx="70" ry="11" fill="url(#shadow)"/>
+  <path d="M85 52C130 16 152 81 110 96" fill="none" stroke="#b6bb77" stroke-width="14"/>
+  <path d="M85 52C130 16 152 81 110 96" fill="none" stroke="url(#glass)" stroke-width="10"/>
+  <path d="M102 44Q126 36 130 64" fill="none" stroke="#fffdf0" stroke-width="3.4" stroke-linecap="round"/>
+  <path fill="url(#cork)" d="M52 9Q65 3 88 9L85 34H55Z"/>
+  <ellipse cx="70" cy="9" rx="18" ry="5.5" fill="#f0b875"/>
+  <g fill="#9a5120"><circle cx="59" cy="17" r="1.7"/><circle cx="68" cy="20" r="1.5"/><circle cx="76" cy="16" r="1.4"/><circle cx="81" cy="19" r="1.2"/></g>
+  <path fill="url(#glass)" stroke="#abb26c" stroke-width="2.5" d="M54 30L53 46C53 55 16 65 16 102 16 119 24 136 34 140 55 148 85 148 106 140 116 136 124 119 124 102 124 65 87 55 87 46L86 30Z"/>
+  <path fill="url(#glass)" stroke="#c0bd7f" stroke-width="2.3" d="M51 22Q69 26 89 22C94 22 96 32 90 34Q71 39 50 34C44 33 46 22 51 22"/>
+  <path fill="none" stroke="#ffffed" stroke-width="3.9" stroke-linecap="round" d="M52 26L62 27M59 39L58 47"/>
+  <path fill="url(#oil)" stroke="#df9912" stroke-width="2.3" d="M34 70Q70 67 106 70C123 89 122 120 103 135Q70 146 37 135C18 120 17 89 34 70"/>
+  <ellipse fill="#fff381" cx="70" cy="70" rx="36" ry="5.9"/>
+  <ellipse fill="#ffd12c" cx="70" cy="69" rx="31" ry="3.2"/>
+  <path fill="none" stroke="#fffbd1" stroke-width="7" stroke-linecap="round" d="M47 67Q31 80 31 99M32 110L34 116"/>
+  <path fill="none" stroke="#fff6ae" stroke-width="3.2" stroke-linecap="round" d="M110 91Q114 100 109 113M41 132Q57 136 67 135"/>
+  <g fill="url(#leaf)" stroke="#428127" stroke-width="1.5">
+    <path d="M98 136C73 135 61 117 61 89 88 96 101 108 98 136"/>
+    <path d="M96 138C91 97 108 78 133 67 137 103 117 122 96 138"/>
+    <path d="M91 142C98 120 119 110 153 113 135 140 113 147 91 142"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#346a2a" stroke-width="4.6" d="M74 149Q105 136 117 100M95 134L81 117M94 141Q109 134 125 129"/>
+    <path stroke="#dfef76" stroke-width="2.5" d="M98 129Q116 105 125 84M74 105Q87 118 94 130M100 136Q118 125 140 118"/>
+  </g>
+</svg>
