@@ -2,10 +2,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const html=fs.readFileSync('index.html','utf8'),hub=fs.readFileSync('games/retro-arcade/index.html','utf8');
 const helpers=html.slice(html.indexOf('    function isArcadeLegacy(a)'),html.indexOf('    function hiddenFor(a)'));
 const migration=html.slice(html.indexOf('    function fromCloud(d)'),html.indexOf('    function seedIfNeeded()'));
-const defaults=['hannah','dx04','hannah-bank','hannah-school','christmas-reading','hymn-system','second-brain'];
+const defaults=['hannah','dx04','hannah-bank','hannah-school','christmas-reading','hymn-system','second-brain','health','font-studio'];
 const old=[{id:'pac-man',name:'Pac',url:'games/pac-man/',pos:3},{id:'brick-breaker',name:'Brick',url:'https://linfamily.pages.dev/games/brick-breaker/',pos:4},{id:'custom-kong',name:'Kong',url:'https://clc-dx04.pages.dev/lf/games/donkey-kong/?legacy=1',pos:5}];
 const pinky={id:'pinky-jump',name:'Pinky',url:'games/pinky-jump/',pos:6},other={id:'other',name:'Other',url:'other/',pos:8};
-const c=vm.createContext({globalApps:[],isSuper:()=>true,isOpen:a=>a.open!==false,HANNAH_G3:{id:'hannah-school'},HANNAH_BANK:{id:'hannah-bank'},CHRISTMAS_READING:{id:'christmas-reading'},HYMN_SYSTEM:{id:'hymn-system'},SECOND_BRAIN:{id:'second-brain'}});
+const c=vm.createContext({HEALTH:{id:'health'},globalApps:[],isSuper:()=>true,isOpen:a=>a.open!==false,HANNAH_G3:{id:'hannah-school'},HANNAH_BANK:{id:'hannah-bank'},CHRISTMAS_READING:{id:'christmas-reading'},HYMN_SYSTEM:{id:'hymn-system'},SECOND_BRAIN:{id:'second-brain'}});
 vm.runInContext(helpers+migration,c);const call=d=>c.fromCloud(d),active=r=>r.items.filter(a=>!a.deleted);
 let r=call({items:[...old,pinky,other],seeded:[...defaults,'pac-man','brick-breaker','donkey-kong','retro-arcade']});
 assert.equal(active(r).filter(c.isRetroArcade).length,1);assert.equal(active(r).filter(c.isArcadeLegacy).length,0);assert.equal(r.items.filter(a=>a.deleted).length,3);assert.equal(active(r).find(a=>a.id==='pinky-jump'),pinky);assert.equal(active(r).find(a=>a.id==='other'),other);

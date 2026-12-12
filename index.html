@@ -1308,6 +1308,25 @@
         }
         changed = true;
       }
+      const FONT_STUDIO = { id:'font-studio', name:'Font Studio', url:'font-studio/', icon:'font-studio/icon.svg', open:true, openMode:'inside', embeddable:true };
+      // Seed only the cabinet once. Preserve custom tiles and deletion markers.
+      if (!seeded.has(FONT_STUDIO.id)) {
+        seeded.add(FONT_STUDIO.id);
+        const existing = items.some(a => {
+          if (a.id === FONT_STUDIO.id) return true;
+          try {
+            const u = new URL(a.url, location.href);
+            return [location.origin, 'https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'].includes(u.origin)
+              && /^\/(?:lf\/)?font-studio(?:\/(?:index(?:\.html)?)?)?$/.test(u.pathname);
+          } catch (_) { return false; }
+        });
+        if (!existing) {
+          const occupied = new Set(items.map(a => a.pos));
+          let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ ...FONT_STUDIO, pos });
+        }
+        changed = true;
+      }
       return { items, seed: changed || !Array.isArray(d.seeded) || d.seeded.length !== seeded.size, seeded: Array.from(seeded) };
     }
     function seedIfNeeded() {
