@@ -10,9 +10,9 @@ onmessage=async({data:{photo,text,scope,pages,records}})=>{
     importScripts(cdn+'pyodide.js')
     const py=await loadPyodide({indexURL:cdn})
     stage='assets';
-    const [,engine,guides,sans,serif,core,sampleModule]=await Promise.all([
+    const [,engine,guides,sans,serif,core,sampleModule,familyModule,registrationModule]=await Promise.all([
       py.loadPackage(['opencv-python','scikit-image','fonttools','pillow']),
-      ...['engine.zip','guides.zip','Sans.otf','Serif.otf','v05/font_studio.py','v05/page_samples.py'].map(asset)
+      ...['engine.zip','guides.zip','Sans.otf','Serif.otf','v05/font_studio.py','v05/page_samples.py','v05/stroke_family_v2.py','v05/stroke_registration_v2.py'].map(asset)
     ])
     py.unpackArchive(engine,'zip')
     py.unpackArchive(guides,'zip')
@@ -20,6 +20,8 @@ onmessage=async({data:{photo,text,scope,pages,records}})=>{
     py.FS.writeFile('Serif.otf',serif)
     py.FS.writeFile('font_studio.py',core)
     py.FS.writeFile('page_samples.py',sampleModule)
+    py.FS.writeFile('stroke_family_v2.py',familyModule)
+    py.FS.writeFile('stroke_registration_v2.py',registrationModule)
     if(pages){for(let i=0;i<pages.length;i++)py.FS.writeFile('page'+i+'.png',new Uint8Array(pages[i]));}
     else py.FS.writeFile('input.png',new Uint8Array(photo))
     py.globals.set('records_json',JSON.stringify(records||[]))
