@@ -505,6 +505,7 @@
   <script src="js/lf-menu.js?v=11"></script>
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
+  <script src="./shared/reminders/rollout.js?v=1"></script>
   <link rel="stylesheet" href="./shared/reminders/todo-bridge.css?v=1">
   <script src="./shared/desktop/dashboard-todos.v1.js?v=20261213-reminder-candidate"></script>
   <script src="./shared/desktop/desk-cards.v1.js?v=4"></script>
@@ -1145,7 +1146,7 @@
       if (on && !d) { b.style.position = 'relative'; d = b.appendChild(Object.assign(document.createElement('span'), { className: 'lfc-tabdot' })); }
       if (on) d.textContent = on > 99 ? '99+' : on; else if (d) d.remove();
     } }) : null;
-    if (window.CLCPush && db) window.CLCPush.init({ site: 'lf', db, auth, toast, store: 'linfamily_', onOpen: url => { const t = { '#family': 'family', '#apps': 'all' }[new URL(url, location.href).hash]; if (t) { tb.setTab(t, true); if (curTab !== t) onTab(t); } } }); // 推播通知（shared/push/）
+    if (window.CLCPush && db) window.CLCPush.init({ site: 'lf', db, auth, toast, store: 'linfamily_', onOpen: url => { const target=new URL(url,location.href); if(target.origin===location.origin && target.pathname===new URL('reminder/',location.href).pathname){ location.assign(tileHref({name:'Reminder',url:'reminder/',embeddable:true})); return; } const t = { '#family': 'family', '#apps': 'all' }[target.hash]; if (t) { tb.setTab(t, true); if (curTab !== t) onTab(t); } } }); // 推播通知（shared/push/）
     if (window.lfChatApi && role) window.lfChatApi.auth(user, role);
     { const t0 = { '#family': 'family', '#apps': 'all' }[location.hash]; if (t0) { tb.setTab(t0, true); if (curTab !== t0) onTab(t0); } }
  // cabinetOnly：Superuser 在 Apps 分頁按 ＋，只加到 App 櫃（不放自己的主畫面）
