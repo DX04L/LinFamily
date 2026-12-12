@@ -37,7 +37,7 @@ function cabinet(home = lf,owner=false) {
   ].join('\n'), scope);
 }
 const seeded = ['hannah','dx04','hannah-bank','hannah-school','christmas-reading','hymn-system','second-brain',
-  'pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2'];
+  'pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio'];
 const old = [{id:'other',name:'Other',url:'https://example.com/health/',pos:0},{id:'keep',name:'Keep',pos:2}];
 const plain = x => JSON.parse(JSON.stringify(x));
 test('health fills the first empty LF slot once, preserving third-party apps and positions', () => {
@@ -82,8 +82,8 @@ test('health follows the existing LF visibility switch, Home wrapper and native 
 });
 test('a new cabinet keeps all prior apps in their original seed order and positions', () => {
   const {fromCloud} = cabinet();
-  const baseline = plain(fromCloud({seeded:['health']}));
-  const fresh = plain(fromCloud({}));
+  const baseline = plain(fromCloud({seeded:['health','font-studio']}));
+  const fresh = plain(fromCloud({seeded:['font-studio']}));
   assert.deepEqual(fresh.items.filter(a => a.id !== 'health'),baseline.items);
   assert.equal(fresh.items.filter(a => a.id === 'health').length,1);
   assert.equal(fromCloud(fresh).seed,false);

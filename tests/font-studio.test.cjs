@@ -38,3 +38,10 @@ test('existing customized and deleted records are not overwritten',()=>{
     assert.ok(!r.items.some(a=>a.id==='font-studio'));
   }
 });
+test('first-run FS is appended without moving any existing seed, including Vital-X',()=>{
+  const baseline=fromCloud({seeded:['font-studio']});
+  const fresh=fromCloud({});
+  assert.deepEqual(fresh.items.slice(0,-1),baseline.items);
+  assert.equal(fresh.items.at(-1).id,'font-studio');
+  assert.equal(fromCloud(fresh).seed,false);
+});
