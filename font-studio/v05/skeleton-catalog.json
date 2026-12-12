@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "candidates": [
+    {
+      "id": "wenkai-tc",
+      "file": "WenKaiTC.ttf",
+      "source": "https://raw.githubusercontent.com/lxgw/LxgwWenkaiTC/v1.530/fonts/TTF/LXGWWenKaiTC-Regular.ttf",
+      "git_blob": "badae37821982559892cd32082e139b248f8490a",
+      "license": "SIL OFL 1.1",
+      "license_file": "WenKaiTC-OFL.txt",
+      "copyright": "Copyright 2022-2026 The LXGW WenKai Project Authors",
+      "status": "candidate"
+    }
+  ]
+}
