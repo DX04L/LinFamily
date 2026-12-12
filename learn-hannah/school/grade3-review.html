@@ -67,7 +67,10 @@ try{
       for(const q of bank.units[k]||[]){
         const article=el('article'),title=el('h2',(++count)+'. '+q.q),meta=el('p',n+'｜難度 '+q.level+'｜'+q.id),options=el('ol'),more=el('details');
         meta.className='meta';
-        for(const option of q.opts)options.append(el('li',option));
+        let seed=2166136261;
+        for(const c of q.id)seed=Math.imul(seed^c.charCodeAt(0),16777619);
+        const offset=(seed>>>0)%q.opts.length;
+        for(let i=0;i<q.opts.length;i++)options.append(el('li',q.opts[(i+offset)%q.opts.length]));
         more.append(el('summary','顯示答案與解說'),el('p','答案：'+q.opts[q.a]),el('p',q.ex));
         article.append(title,meta,options,more);frag.append(article);
       }
