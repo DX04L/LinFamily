@@ -505,7 +505,8 @@
   <script src="js/lf-menu.js?v=11"></script>
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
-  <script src="./shared/desktop/dashboard-todos.v1.js?v=20261209-entry2"></script>
+  <link rel="stylesheet" href="./shared/reminders/todo-bridge.css?v=1">
+  <script src="./shared/desktop/dashboard-todos.v1.js?v=20261213-reminder-candidate"></script>
   <script src="./shared/desktop/desk-cards.v1.js?v=4"></script>
   <script src="https://clc-dx04.pages.dev/shared/widgets/quick-drop/quick-drop.v1.js?v=10"></script>
   <script src="js/lf-family-collab.js?v=2"></script>
@@ -793,7 +794,8 @@
       todos: {
         collection: () => myDeskCol().collection('todos'), db: () => db,
         access: () => !!(role && user && db), account: () => user ? deskId() : '',
-        orderNamespace: 'linfamily_todo_order', transcribeUrl: 'https://clc-dx04.pages.dev/api/transcribe'
+        orderNamespace: 'linfamily_todo_order', transcribeUrl: 'https://clc-dx04.pages.dev/api/transcribe',
+        reminder: {source:'lf-todo',getUser:()=>window.CLC_REMINDER_ENABLED===true && isSuper() ? user : null,endpoint:new URL('api/reminders',location.href).href}
       },
       defaultCards: [],
       // Darren 個人帳號：卡片清單由 mergeMyAccounts 建立（合併舊資料），這裡不要先寫空的
