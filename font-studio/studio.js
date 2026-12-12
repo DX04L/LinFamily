@@ -2,12 +2,15 @@
 const $=id=>document.getElementById(id)
 let active, face, revision=0, supported, picker, currentPhoto=null, currentFile=null, ready=false, generating=false
 const labelsByPhoto=new Map()
+let pageReview=null
 function message(s){$('msg').textContent=s}
 function busy(active){
   generating=active
   picker?.setDisabled(active)
   for(const id of ['scope','labels']) $(id).disabled=active
-  $('go').disabled=active||!ready
+  $('go').disabled=active||!picker?.getItems().length
+  $('scan-pages').disabled=active||!picker?.getItems().length
+  $('page-review').querySelectorAll('input').forEach(el=>el.disabled=active)
   $('stop').hidden=$('bar').hidden=!active
   $('bar').removeAttribute('value')
 }
@@ -16,13 +19,18 @@ function clearResult(){
   if(face) document.fonts.delete(face)
   for(const id of ['save','report']) URL.revokeObjectURL($(id).href)
 }
+function samePages(){return pageReview&&picker.getItems().length===pageReview.files.length&&picker.getItems().every((item,i)=>item.file===pageReview.files[i]);}
+function resetReview(){pageReview=null;$('page-review').replaceChildren();$('page-review').hidden=true;$('go').textContent='辨識照片／生成';}
 async function selectPhoto(item){
+  if(pageReview&&!samePages())resetReview()
+  $('scan-pages').disabled=!picker?.getItems().length
+
   if(currentPhoto!==null) labelsByPhoto.set(currentPhoto,{file:currentFile,text:$('labels').value})
   currentPhoto=item?.id??null
   currentFile=item?.file??null
   clearResult()
   ready=false
-  $('go').disabled=true
+  $('go').disabled=!item
   const saved=labelsByPhoto.get(currentPhoto)
   $('labels').value=saved?.file===currentFile?saved.text:''
   const file=currentFile
@@ -55,10 +63,26 @@ async function selectPhoto(item){
     if(count<80||count>d.length/8)return message('筆跡不清楚，請更換照片。')
     message('請確認筆跡清晰。')
     ready=true
-    $('go').disabled=generating
+    $('go').disabled=generating||!picker.getItems().length
   }catch{if(rev===revision)message('讀不到圖片，請改用 JPEG 或 PNG。')}
 }
 picker=mountPhotoInput($('photo-picker'),{onChange:item=>void selectPhoto(item),onError:message})
+async function scanPages(){
+  if(generating||picker.isEditing()||!picker.getItems().length)return
+  const rev=++revision;clearResult();resetReview();busy(true)
+  try{
+    message('正在準備本機文字辨識…')
+    const review=await scanFontPages(picker.getItems(),{onWorker:w=>active=w,onStatus:message,isCurrent:()=>rev===revision})
+    if(!review||rev!==revision)return
+    pageReview=review
+    if(!review.rows.length){resetReview();throw Error('FS-OCR-001：沒有找到可靠單字。請裁切清晰正文，或使用橫式單張手動模式。')}
+    renderFontReview($('page-review'),review)
+    $('go').textContent='確認樣本並生成'
+    message('請核對每個選取的字，再按確認樣本並生成。')
+  }catch(e){if(rev===revision)message(e.message?.startsWith('FS-')?e.message:'FS-OCR-003：本機文字辨識失敗，請檢查 OCR 資源或照片格式。')}
+  finally{if(rev===revision){active=null;busy(false)}}
+}
+$('scan-pages').onclick=scanPages
 $('stop').onclick=()=>{
   revision++
   active?.terminate()
@@ -72,8 +96,17 @@ $('phrase').oninput=()=>{
   $('note').textContent=missing.length?'以下字元由系統字體顯示：'+missing.join(''):'試寫字元均在檔案內'
 }
 $('go').onclick=async()=>{
-  if(!ready||generating||picker.isEditing())return message('請先完成照片選擇或裁切。')
+  if(generating||picker.isEditing()||!picker.getItems().length)return message('請先完成照片選擇或裁切。')
   let text=$('labels').value.replace(/\s/g,'')
+  if(pageReview&&!samePages())resetReview()
+  if(!pageReview&&(!text||picker.getItems().length!==1||text.length>40))return scanPages()
+  if(!pageReview&&!ready)return message('單張手動模式需要清楚的橫式照片；亦可使用整頁辨識。')
+  let records
+  if(pageReview){
+    try{records=reviewedRecords(pageReview);if(new Set(records.map(r=>r.char)).size<4)throw Error('請至少確認四種不同的有效中文字。')}
+    catch(e){return message(e.message)}
+    text=''
+  }
   if(!/^[一-鿿㐀-䶿]*$/.test(text))return message('請只填中文，移除標點與數字。')
   const rev=++revision
   clearResult()
@@ -81,33 +114,22 @@ $('go').onclick=async()=>{
   message('正在辨識與比對筆跡…')
   let worker
   try{
-    const body=await new Promise(resolve=>$('canvas').toBlob(resolve))
-    if(rev!==revision)return
-    if(!text){
-      message('正在本機辨識，亦可取消後直接輸入文字…')
-      const ocr=await Tesseract.createWorker('chi_tra',1,{
-        langPath:new URL('./',location.href).href,gzip:false,
-        workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',
-        corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0'
-      })
-      if(rev!==revision){ocr.terminate();return}
-      active=ocr
-      try{
-        await ocr.setParameters({tessedit_pageseg_mode:'6'})
-        const {data}=await ocr.recognize(body,{}, {blocks:true})
+    const body=pageReview?null:await new Promise(resolve=>$('canvas').toBlob(resolve))
+    if(!pageReview&&!body)throw Error('FS-SAMPLE-001：無法取得照片。')
+    let pages
+    if(pageReview){
+      pages=[]
+      for(const canvas of pageReview.canvases){
         if(rev!==revision)return
-        text=data.text.replace(/[^一-鿿㐀-䶿]/g,'')
-        $('labels').value=text
-        const words=(data.blocks||[]).flatMap(b=>b.paragraphs.flatMap(p=>p.lines.flatMap(l=>l.words)))
-        if(!text||text.length>40||data.confidence<85||!words.length||words.some(w=>w.confidence<80)){
-          throw Error('請核對並補正照片中的文字，再按「生成字體」。')
-        }
-      } finally {ocr.terminate()}
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+        if(!blob)throw Error('FS-PAGE-002：無法讀取頁面。')
+        pages.push(await blob.arrayBuffer())
+      }
     }
     if(rev!==revision)return
     message('正在載入本機字體引擎，首次使用需要一些時間…')
-    worker=active=new Worker('engine.js')
-    const photo=await body.arrayBuffer()
+    worker=active=new Worker('engine.js?v=0.5-candidate1')
+    const photo=body?await body.arrayBuffer():null
     if(rev!==revision)return
     const {report:r,bytes}=await new Promise((resolve,reject)=>{
       worker.onerror=()=>reject(Error('引擎啟動失敗，請重試。'))
@@ -118,7 +140,8 @@ $('go').onclick=async()=>{
         $('bar').value=data.done/data.total
         message('生成與檢查字形中　'+data.done+' / '+data.total)
       }
-      worker.postMessage({photo,text,scope:$('scope').value},[photo])
+      if(pages)worker.postMessage({pages,records,scope:$('scope').value},pages)
+      else worker.postMessage({photo,text,scope:$('scope').value},[photo])
     })
     if(rev!==revision)return
       const font=await new FontFace('Studio'+rev,bytes).load()
@@ -129,13 +152,13 @@ $('go').onclick=async()=>{
       $('report').href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}))
       supported=new Set(r.characters+' ')
       $('phrase').oninput()
-      $('labels').value=r.sample_text
+      if(!pages)$('labels').value=r.sample_text
       $('summary').textContent='收錄中文 '+r.target_count+' 字，直接取樣 '+r.direct_count+' 字，降低強度 '+r.style_reduced.length+' 字，沿用基礎字形 '+r.style_fallback.length+' 字。'
       $('result').hidden=false
-      message('生成完成，請核對辨識文字。')
+      message(pages?'生成完成；已採用 '+r.sample_count+' 個確認樣本，排除 '+r.rejected_samples.length+' 個不可靠樣本。':'生成完成，請核對辨識文字。')
       $('result').scrollIntoView({behavior:'smooth'})
   }catch(e){
-    if(rev===revision)message(!text?'無法自動辨識，請手動輸入照片中的文字。':e.message)
+    if(rev===revision)message(e.message||'FS-GENERATE-008：生成失敗。')
   }finally{
     worker?.terminate()
     if(rev===revision){busy(false);active=null}
