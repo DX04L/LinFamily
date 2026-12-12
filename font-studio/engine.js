@@ -1,6 +1,6 @@
 const cdn='https://cdn.jsdelivr.net/pyodide/v0.29.3/full/'
 async function asset(name){
-  const res=await fetch(name)
+  const res=await fetch(name.startsWith('v05/')?name+'?v=0.5-candidate4':name)
   if(!res.ok) throw Error(name)
   return new Uint8Array(await res.arrayBuffer())
 }
@@ -22,7 +22,7 @@ async function optionalSkeleton(){
   }catch(e){return {status:'unavailable'};}
   finally{clearTimeout(timeout);}
 }
-onmessage=async({data:{photo,text,scope,pages,records}})=>{
+onmessage=async({data:{photo,text,scope,pages,records,pageDiagnostics,ocrModelFailures}})=>{
   let stage='runtime';
   try{
     importScripts(cdn+'pyodide.js')
@@ -88,6 +88,7 @@ else:
 json.dumps(r)
 `))
     report.optional_skeleton=extra.status;
+    if(pages){report.page_diagnostics=pageDiagnostics||[];report.ocr_model_failures=ocrModelFailures||[];}
     stage='audit';
     if(report.invalid.length||report.missing.length) throw Error('invalid font')
     stage='export';
