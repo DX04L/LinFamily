@@ -324,6 +324,7 @@
       openApp(request.href, request.replace);
       return;
     }
+    if (window.lfRoleState === 'denied' && sbSession?.isActive()) { closeApp(); return; }
     if (window.lfRoleState === 'denied' && shell && !shell.hidden) {
       try { if (mainStation(frame.contentWindow.location.href)) closeApp(); } catch (_) {}
       return;
@@ -367,7 +368,36 @@
   };
   window.lfShellSwapReady = function (win) { if (swapping && swapping.frame.contentWindow === win) swapping.reveal(); };
   function appUrl(href) { var u = new URL(location.href); u.search = '?app=' + encodeURIComponent(href); u.hash = ''; return u.href; }
+  var sbSession=null;
+  function brainPath(href){
+    try{
+      var u=new URL(href,location.href);
+      if(location.origin!=='https://linfamily.pages.dev'||u.origin!==location.origin)return null;
+      if(isSecondBrainLauncher(u))return new URL(u.searchParams.get('u')).pathname;
+      if(/^\/api\/second-brain\/(?:management|architecture)?$/.test(u.pathname))return u.pathname.slice('/api/second-brain'.length);
+    }catch(_){}return null;
+  }
+  function brainNotice(code){if(window.lfSecondBrainNotice)window.lfSecondBrainNotice(code);else console.warn('[Second Brain]',code)}
   function openApp(href, replace) {
+    var path=brainPath(href);
+    if(path!==null){
+      if(!window.lfSecondBrainAuth||!window.lfRoleState||window.lfRoleState==='pending'){pendingOpen={href:href,replace:replace};return}
+      pendingOpen=null;
+      if(window.lfRoleState!=='superuser'){brainNotice('LF_AUTH_STATE');if(replace)closeApp();return}
+      if(!sbSession){
+        if(!window.LFSecondBrainSession){brainNotice('RELAY_UNAVAILABLE');return}
+        sbSession=window.LFSecondBrainSession.create({getAuth:()=>window.lfSecondBrainAuth(),getRole:()=>window.lfRoleState,fetcher:(u,o)=>fetch(u,o),ready:(url,rep)=>openAppShell(url,rep),error:code=>{closeApp();brainNotice(code)},lost:code=>{closeApp();brainNotice(code)}});
+      }
+      sbSession.begin(path,replace);
+      return;
+    }
+    sbSession?.end();
+    openAppShell(href,replace);
+  }
+  // Legacy same-origin child launchers can ask the native shell to open the fixed portal route.
+  window.lfOpenSecondBrain=function(path){if(!['/','/management','/architecture'].includes(path))return false;openApp('/api/second-brain'+path,false);return true};
+  window.addEventListener('clc-entry-logout',function(){if(sbSession?.isActive())closeApp()});
+  function openAppShell(href, replace) {
     if (mobileTrack() && mainStation(href)) {
       if (window.lfRoleState === 'pending') { pendingOpen = { href: href, replace: replace }; return; }
       if (window.lfRoleState === 'denied' && (replace || trackKey(href))) { closeApp(); return; }
@@ -389,6 +419,7 @@
     });
   }
   function closeApp() {
+    sbSession?.end();
     pendingOpen = null;
     if (!shell) {
       var pendingUrl = new URL(location.href);
@@ -416,7 +447,7 @@
     try { return new URL(url.searchParams.get('u')||'').origin==='https://hymn-system.pages.dev'; } catch (_) { return false; }
   }
   function allowed(url) {
-    return isSecondBrainLauncher(url) || isHymnLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
+    return isSecondBrainLauncher(url) || (location.origin==='https://linfamily.pages.dev'&&url.origin===location.origin&&/^\/api\/second-brain\/(?:management|architecture)?$/.test(url.pathname)) || isHymnLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
   }
 
   document.addEventListener('click', function (e) {
@@ -432,6 +463,7 @@
     if (e.state && e.state.lfShell) {
       var app = new URLSearchParams(location.search).get('app');
       if (!app) return;
+      if(brainPath(app)!==null)return openApp(app,true);
       if (!shell || shell.hidden || (mobileTrack() && mainStation(app) && window.lfRoleState === 'pending')) return openApp(app, true);
       if (mobileTrack() && mainStation(app) && window.lfRoleState === 'denied') return closeApp();
       app = trackHref(app);

@@ -69,3 +69,28 @@ test('launcher uses the live homepage Auth and never initializes a second Fireba
  auth.currentUser=null;observer(null);await new Promise(setImmediate);assert.equal(frame.hidden,true);assert.deepEqual(session.at(-1),{logout:true});
  events.pagehide({persisted:false});assert.ok(detached);
 });
+
+test('home session establishes and probes the cookie before native navigation; logout fails closed',async()=>{
+ const source=fs.readFileSync(new URL('file://'+__dirname+'/../../js/second-brain-home.js'),'utf8'),win={};
+ const timers=new Map();let tid=0;
+ vm.runInNewContext(source,{window:win,Set,Promise,setInterval:fn=>{timers.set(++tid,fn);return tid},clearInterval:id=>timers.delete(id)});
+ const calls=[],opened=[],errors=[];let observer,role='superuser',cookie=false;
+ const user={uid:'owner',getIdToken:async()=>'mock.token.signature'};
+ const auth={currentUser:user,onIdTokenChanged(fn){observer=fn;fn(user);return()=>{observer=null}}};
+ const api=win.LFSecondBrainSession.create({getAuth:()=>auth,getRole:()=>role,fetcher:async(url,opt)=>{
+  assert.equal(url,'/api/second-brain/session');calls.push(opt.method);
+  if(opt.method==='POST'){const b=JSON.parse(opt.body);cookie=!!b.token}
+  return {ok:opt.method==='POST'||cookie,json:async()=>({ok:opt.method==='POST'||cookie})};
+ },ready:(url,replace)=>opened.push([url,replace]),error:code=>errors.push(code),lost:code=>errors.push(code)});
+ assert.equal(api.begin('/management',true),true);
+ await new Promise(setImmediate);assert.deepEqual(calls,['POST','GET']);assert.deepEqual(opened,[['/api/second-brain/management',true]]);
+ auth.currentUser=null;observer(null);await new Promise(setImmediate);assert.equal(cookie,false);assert.equal(api.isActive(),false);assert.equal(errors.at(-1),'LF_SESSION_REPLACED');
+ role='denied';assert.equal(api.begin('/',false),false);assert.equal(opened.length,1);
+});
+test('LF session cookie probe rejects missing cookies and verifies the remote session',async()=>{
+ const {relay}=await import('../../functions/_lib/second-brain-relay.mjs');
+ const url='https://linfamily.pages.dev/api/second-brain/session';
+ assert.equal((await (await relay(new Request(url),()=>{throw Error('must not fetch')})).json()).diagnostic,'LF_COOKIE_MISSING');
+ const r=await relay(new Request(url,{headers:{cookie:'__Secure-sb-lf=mock.token.signature'}}),async(u,o)=>{assert.equal(o.headers.authorization,'Bearer mock.token.signature');return Response.json({ok:true})});
+ assert.equal(r.status,200);assert.equal((await r.json()).ok,true);
+});
