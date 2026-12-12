@@ -1,5 +1,5 @@
 const test=require('node:test'), a=require('node:assert/strict');
-const {ease,pose,direction,limbRotation,smallMenuShift,pawPerspective,pickPart,interactionMotion,coordinatedAngle}=require('../../js/pinky-appearance.v36.js');
+const {ease,pose,direction,limbRotation,smallMenuShift,dockBottomClearance,pawPerspective,pickPart,interactionMotion,coordinatedAngle,shortPartClick}=require('../../js/pinky-appearance.v36.js');
 test('approved D curve has no center dwell and collects 97 ordered poses',()=>{
  const seen=[];
  for(let i=0;i<=20000;i++){
@@ -87,4 +87,46 @@ test('only hover can forgive nearby paw edges without stealing exact parts',()=>
  a.equal(pickPart(tail,1,nearL), 'tail');
  a.equal(pickPart(body,1,()=>true), 'body');
  a.equal(pickPart(()=>false,1,()=>false), undefined);
+});
+
+test('LF local click flick exceeds hover without changing either paw pivot',()=>{
+ for (const k of ['pawL','pawR']) {
+  const hover=interactionMotion(k,.15),click=interactionMotion(k,.15,'click');
+  a.ok(Math.abs(hover.accent)>16 && Math.abs(hover.accent)<=17);
+  a.ok(Math.abs(click.accent)>21 && Math.abs(click.accent)<=22);
+  a.equal(Math.sign(click.accent),Math.sign(hover.accent));
+  a.equal(coordinatedAngle(k,0,5,k,click.accent),click.accent);
+  a.ok(Math.abs(coordinatedAngle(k,14,5,k==='pawL'?'pawR':'pawL',0))<2.5);
+ }
+ for (const k of ['tail','earL','earR','head','body']) {
+  a.equal(interactionMotion(k,.15).accent,0);
+  a.ok(Math.abs(interactionMotion(k,.15,'click').accent)>4);
+ }
+ a.equal(interactionMotion('pawL',1,'click').accent,0);
+});
+test('only a short same-pointer non-drag gesture qualifies for a mapped part',()=>{
+ const down={id:1,x:10,y:20,at:100,part:'pawL',type:'mouse'};
+ const up={id:1,x:14,y:23,at:230};
+ a.ok(shortPartClick(down,up));
+ a.ok(!shortPartClick(down,{...up,id:2}));
+ a.ok(!shortPartClick(down,{...up,x:21}));
+ a.ok(!shortPartClick({...down,cancelled:true},up));
+ a.ok(!shortPartClick({...down,type:'touch'},{...up,at:400}));
+ a.ok(shortPartClick({...down,type:'touch'},{...up,x:18}));
+ a.ok(!shortPartClick({...down,part:'hindFoot'},up));
+ a.ok(!shortPartClick(null,up));
+});
+
+test('edge docking reserves the entire native fan and no more than one rounding pixel',()=>{
+ const c=dockBottomClearance();
+ for(const height of [380,640,820,1080])for(const safe of [0,16,34]){
+   const maxTop=height-c-safe;
+   for(const requestedTop of [45,height-60,height-8]){
+     const placedTop=Math.min(requestedTop,maxTop);
+     const bottomDot=placedTop+24+88*Math.sin(3*Math.asin(69/(2*88)));
+     a.ok(bottomDot<=height-52-safe);
+     if(requestedTop<=maxTop) a.equal(placedTop,requestedTop);
+     else a.ok(bottomDot>height-53-safe);
+   }
+ }
 });
