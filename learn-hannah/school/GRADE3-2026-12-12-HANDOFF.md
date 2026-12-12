@@ -6,7 +6,7 @@
 
 | 科目 | 驗收入口 | 交接紀錄 |
 |---|---|---|
-| 自然與社會 | [三上／三下題庫試做（免登入）](https://fae7dcc4.linfamily.pages.dev/learn-hannah/school/grade3-review) | [題庫與相容性](./GRADE3-BANK-AUDIT.md)、[自然歷屆研究](./GRADE3-SCIENCE-HISTORICAL-REPORT.md)、[社會歷屆研究](./GRADE3-SOCIAL-HISTORICAL-REPORT.md)、[自然原創紙筆探究 9 題](./GRADE3-SCIENCE-PRACTICAL-SUPPLEMENT.md)、[社會原創紙筆探究 8 題](./GRADE3-SOCIAL-PRACTICAL-SUPPLEMENT.md)、[#120](https://github.com/DX04L/LinFamily/pull/120) |
+| 自然與社會 | [三上／三下題庫試做（免登入）](https://5f3cfcc5.linfamily.pages.dev/learn-hannah/school/grade3-review) | [題庫與相容性](./GRADE3-BANK-AUDIT.md)、[自然歷屆研究](./GRADE3-SCIENCE-HISTORICAL-REPORT.md)、[社會歷屆研究](./GRADE3-SOCIAL-HISTORICAL-REPORT.md)、[自然原創紙筆探究 9 題](./GRADE3-SCIENCE-PRACTICAL-SUPPLEMENT.md)、[社會原創紙筆探究 8 題](./GRADE3-SOCIAL-PRACTICAL-SUPPLEMENT.md)、[#120](https://github.com/DX04L/LinFamily/pull/120) |
 | 國語 | [上冊字詞與 10 道原創代表題（免登入）](https://0170095a.linfamily.pages.dev/learn-hannah/chinese/3gd/coverage-review)；[三下 36 道補題（免登入）](https://59113081.linfamily.pages.dev/learn-hannah/chinese/3gd/lower-review) | [國語 12/12 紀錄](https://github.com/DX04L/LinFamily/blob/623ffc998e23358e8f54f62b1057177ecb358ba6/learn-hannah/chinese/3gd/DEC12-COVERAGE-AUDIT.md)、[國語原創代表題 8 題](./GRADE3-CHINESE-REPRESENTATIVE-SUPPLEMENT.md)、[#138](https://github.com/DX04L/LinFamily/pull/138) |
 | 數學 | [三下五種圖表題（免登入）](https://673f3898.linfamily.pages.dev/learn-hannah/math/dials-table-review)；正式流程的分支入口：[統計表滿分挑戰](https://d9d400d3.linfamily.pages.dev/learn-hannah/school/exam?subject=math&lesson=b-statistics&mode=coverage)；補件：[圓弧秤](https://0918a640.linfamily.pages.dev/learn-hannah/math/b-weight/)、[指針鐘](https://0918a640.linfamily.pages.dev/learn-hannah/math/b-time/) | [數學查漏](https://github.com/DX04L/LinFamily/blob/51a9690d795d48220fc51252b39b25c938f69108/learn-hannah/math/2026-12-12-EDUCATION-AUDIT.md)、[紙筆實作與歷屆核對](./GRADE3-MATH-PRACTICAL-REPORT.md)、[秤與時鐘補件](https://github.com/DX04L/LinFamily/blob/6fa79e5c6c3c4425dd58e10cde54a6f688a7760f/learn-hannah/math/2026-12-12-DIAL-ASSESSMENT.md)、[#137](https://github.com/DX04L/LinFamily/pull/137)、[#139](https://github.com/DX04L/LinFamily/pull/139) |
 
@@ -51,3 +51,9 @@
 - **數學**：[五種圖表題免登入試做](https://673f3898.linfamily.pages.dev/learn-hannah/math/dials-table-review)直接使用 #139 既有出題器，含兩種圓弧秤、指針鐘、秒針和二維表。#143（`ef58ac370642e42088fe99d9d7e726bd4aef9b01`）實際在 Chrome 驗完五種正答與回饋，另獨立重算 400 個生成例。這是免登入驗收頁，不是正式模擬考，不寫成績；上線不要把這頁一起發布。
 
 同批社會另逐格核對已收的 112 和順三上期末 60 個位置：37 可借鑑、22 須限定或改寫、1 不採。為局部語意分析，不加卷數、不視手寫標記為正式答案。
+
+### 15:00｜社會三下 98 題逐題複核與預覽修正
+
+社會三下題目逐題讀過，修訂 5 道的判定條件或解說：路線定位、橋樑封閉時的方位敘述、用共同地標比對兩張地圖、地方命名證據及不限正負的訪談。詳細題號與依據見[題庫稽核](./GRADE3-BANK-AUDIT.md)。沒有改題號、答案鍵、難度或題量。免登入頁選項依題號輪換，不再讓社會三下每題都固定第一項；在 Chrome 逐組核對 336 題的正答都在頁上選項內、四組均涵蓋四個答案位置，並實際篩選單元和展開修訂題的解說。驗收網址更新至已部署的 `a5f5b6e`。
+
+再從當時正式 `main`（`d6feb71`）隔離取 #120 最新 Natural/Social 題庫 `2d5e8c3f`、#139 數學 `6fa79e5c`、#142 國語 `27e7f416`，合成共用模擬考 JS/HTML 的雜湊不變。擴充測試範圍時發現舊的三上題庫測試把「答案一定在第一格」當成資料規則，誤報 9 道自然新增題。測試改為檢查「答案是四個選項中的有效索引」；既有 156 道上冊原題仍以雜湊驗證沒有改動，組卷後答案仍逐題比對。現在 **19/19 項 Node 測試**通過，含原共用引擎與新版題庫。另有原 Playwright 模擬登入/計時/歷史頁測試因本次執行環境缺少其瀏覽器執行檔，未在這個合併預演跑完；上述 Chrome 驗證是獨立免登入分支，不替代實際學校帳號與成績歷史回歸。正式站未更動。
