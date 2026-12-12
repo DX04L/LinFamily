@@ -22,8 +22,8 @@ function chooseCandidates(modes){
 }
 function limitCandidates(rows,limit=160){
   const sorted=rows.slice().sort((a,b)=>b.confidence-a.confidence);
-  const seen=new Set(), unique=[], repeated=[];
-  for(const row of sorted){if(seen.has(row.char))repeated.push(row);else{seen.add(row.char);unique.push(row);}}
+  const seen=new Map(), unique=[], repeated=[];
+  for(const row of sorted){const count=seen.get(row.char)||0;if(count===0)unique.push(row);else if(count<4)repeated.push(row);seen.set(row.char,count+1);}
   return [...unique,...repeated].slice(0,limit);
 }
 async function scanFontPages(items,{onWorker,onStatus,isCurrent}){
