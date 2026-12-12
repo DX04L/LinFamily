@@ -4,15 +4,33 @@ async function asset(name){
   if(!res.ok) throw Error(name)
   return new Uint8Array(await res.arrayBuffer())
 }
+async function optionalSkeleton(){
+  const source='https://raw.githubusercontent.com/lxgw/LxgwWenkaiTC/v1.530/fonts/TTF/LXGWWenKaiTC-Regular.ttf';
+  const expected='badae37821982559892cd32082e139b248f8490a';
+  const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),25000);
+  try{
+    const res=await fetch(source,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!res.ok)throw Error('download');
+    const bytes=new Uint8Array(await res.arrayBuffer());
+    if(bytes.length<1000000||bytes.length>22000000)throw Error('size');
+    const header=new TextEncoder().encode('blob '+bytes.length+'\0');
+    const git=new Uint8Array(header.length+bytes.length);git.set(header);git.set(bytes,header.length);
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',git)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(digest!==expected)throw Error('checksum');
+    const license=await asset('v05/WenKaiTC-OFL.txt');
+    return {bytes,license,status:'verified'};
+  }catch(e){return {status:'unavailable'};}
+  finally{clearTimeout(timeout);}
+}
 onmessage=async({data:{photo,text,scope,pages,records}})=>{
   let stage='runtime';
   try{
     importScripts(cdn+'pyodide.js')
     const py=await loadPyodide({indexURL:cdn})
     stage='assets';
-    const [,engine,guides,sans,serif,core,sampleModule,familyModule,registrationModule]=await Promise.all([
+    const [,engine,guides,sans,serif,core,sampleModule,familyModule,registrationModule,repertoireModule]=await Promise.all([
       py.loadPackage(['opencv-python','scikit-image','fonttools','pillow']),
-      ...['engine.zip','guides.zip','Sans.otf','Serif.otf','v05/font_studio.py','v05/page_samples.py','v05/stroke_family_v2.py','v05/stroke_registration_v2.py'].map(asset)
+      ...['engine.zip','guides.zip','Sans.otf','Serif.otf','v05/font_studio.py','v05/page_samples.py','v05/stroke_family_v2.py','v05/stroke_registration_v2.py','v05/repertoire.py'].map(asset)
     ])
     py.unpackArchive(engine,'zip')
     py.unpackArchive(guides,'zip')
@@ -22,6 +40,17 @@ onmessage=async({data:{photo,text,scope,pages,records}})=>{
     py.FS.writeFile('page_samples.py',sampleModule)
     py.FS.writeFile('stroke_family_v2.py',familyModule)
     py.FS.writeFile('stroke_registration_v2.py',registrationModule)
+    py.FS.writeFile('repertoire.py',repertoireModule)
+    let extra={status:'not-requested'};
+    if(pages){
+      postMessage({status:'正在準備額外楷體骨架（無法下載時使用既有字庫）…'});
+      extra=await optionalSkeleton();
+      if(extra.status==='verified'){
+        py.FS.writeFile('WenKaiTC.ttf',extra.bytes);
+        py.FS.writeFile('WenKaiTC-OFL.txt',extra.license);
+      }
+    }
+    py.globals.set('extra_skeleton',extra.status==='verified');
     if(pages){for(let i=0;i<pages.length;i++)py.FS.writeFile('page'+i+'.png',new Uint8Array(pages[i]));}
     else py.FS.writeFile('input.png',new Uint8Array(photo))
     py.globals.set('records_json',JSON.stringify(records||[]))
@@ -49,6 +78,7 @@ def guides(c):
 alignment.guides=guides
 target=TARGET+'春夏秋冬山川日月手寫字體' if scope=='proof' else repertoire.repertoire(scope)
 candidates=[('Sans.otf',0),('Serif.otf',0)]
+if extra_skeleton: candidates.append(('WenKaiTC.ttf',0))
 name='Ink Studio '+secrets.token_hex(3)
 if page_count:
     r=generate_pages(['page'+str(i)+'.png' for i in range(page_count)],json.loads(records_json),candidates,target,'Studio.ttf',name,progress)
@@ -56,6 +86,7 @@ else:
     r=generate('input.png',labels,candidates,target,'Studio.ttf',name,True,True,progress)
 json.dumps(r)
 `))
+    report.optional_skeleton=extra.status;
     stage='audit';
     if(report.invalid.length||report.missing.length) throw Error('invalid font')
     stage='export';
