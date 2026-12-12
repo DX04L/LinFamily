@@ -73,12 +73,12 @@ function attachManualBoxEditor(root,review,grid){
  const save=document.createElement('button');save.type='button';save.textContent='加入單字';
  const cancel=document.createElement('button');cancel.type='button';cancel.textContent='取消修改';
  const info=document.createElement('p');info.textContent='在照片上拖曳框選一個字，輸入正確文字，再加入。';
- let start=null,box=null,editing=null,scale=1;
+ let start=null,box=null,editing=null,scale=1; select.value='0';
  function redraw(){
    const src=review.canvases[Number(select.value)];if(!src)return;
    scale=Math.min(1,900/Math.max(src.width,src.height));canvas.width=Math.max(1,Math.round(src.width*scale));canvas.height=Math.max(1,Math.round(src.height*scale));
    const ctx=canvas.getContext('2d');ctx.drawImage(src,0,0,canvas.width,canvas.height);
-   if(box){ctx.strokeStyle='#7854d5';ctx.lineWidth=2;ctx.strokeRect(box[0]*scale,box[1]*scale,(box[2]-box[0])*scale,(box[3]-box[1])*scale);}
+   if(box){ctx.strokeStyle='#7854d5';ctx.lineWidth=2;ctx.strokeRect(box[0]*canvas.width/src.width,box[1]*canvas.height/src.height,(box[2]-box[0])*canvas.width/src.width,(box[3]-box[1])*canvas.height/src.height);}
  }
  function point(e){const r=canvas.getBoundingClientRect(),src=review.canvases[Number(select.value)];return{x:(e.clientX-r.left)/r.width*src.width,y:(e.clientY-r.top)/r.height*src.height};}
  function reset(){start=null;box=null;editing=null;char.value='';save.textContent='加入單字';redraw();}
@@ -100,7 +100,7 @@ function attachManualBoxEditor(root,review,grid){
 function renderFontReview(root,review){
   root.replaceChildren();
   const heading=document.createElement('p');
-  heading.textContent='辨識 '+review.total+' 個候選字；顯示 '+review.rows.length+' 個。請核對字形與文字，取消不正確或不清楚的樣本。至少保留四種不同的字。';
+  heading.textContent='原辨識 '+review.total+' 個候選字；目前 '+review.rows.length+' 個樣本。請核對字形與文字，取消不正確或不清楚的樣本。至少保留四種不同的字。';
   root.append(heading);
   const grid=document.createElement('div');grid.className='review-grid';
   for(const row of review.rows){
