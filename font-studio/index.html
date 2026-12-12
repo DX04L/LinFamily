@@ -59,6 +59,12 @@ button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,i
 .review-card canvas{width:100%;height:68px;object-fit:contain;background:#fff;border-radius:4px}
 .review-controls{display:flex;align-items:center;gap:8px;margin:6px 0}.review-controls input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
 .review-controls input[type=text]{min-width:0;flex:1;width:42px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);text-align:center}
+#page-review details{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:12px}
+#page-review summary{font-weight:600;cursor:pointer;min-height:44px;padding:8px 0}
+#page-review .manual-page{display:block;max-width:100%;height:auto;max-height:none;touch-action:none;background:white;margin:8px 0}
+#page-review details select,#page-review details input{display:block;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px;margin:8px 0}
+#page-review details button{margin:4px 6px 4px 0}
+.review-card button{font-size:12px;min-height:44px;padding:5px;width:100%;margin-top:4px}
 </style>
 <main>
 <div class="studio-head"><h1><img src="icon.svg" width="40" height="40" alt="">Font Studio</h1><button type="button" id="fullscreen" aria-label="進入全螢幕" title="進入全螢幕" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreen-icon" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div><div id="fullscreen-status" role="status"></div>
@@ -72,7 +78,7 @@ button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,i
 <progress hidden id="bar"></progress><div id="msg" role="status"></div></div></section>
 <section id="result" hidden><b class="panel-title">字體試寫</b><div id="ink"></div><input id="phrase" aria-label="試寫內容" value="春夏秋冬，山川日月。"><small id="note"></small><p id="summary"></p><div class="row"><a id="save" download="Studio.ttf">下載 TTF</a><a id="report" download="report.json">下載檢查報告</a></div></section>
 <p class="footer-note"><small>照片中的字直接取樣，其他字依基礎字形推估。標點與英數保留原字距。衍生字體採 SIL OFL 1.1 授權。</small></p>
-</main><script src="tesseract.min.js"></script><script src="photo-input.v1.js?v=1"></script><script src="v05/page-review.js?v=1"></script><script src="studio.js?v=0.5-candidate1"></script><script>
+</main><script src="tesseract.min.js"></script><script src="photo-input.v1.js?v=1"></script><script src="v05/page-cleanup.js?v=1"></script><script src="v05/page-review.js?v=2"></script><script src="studio.js?v=0.5-candidate2"></script><script>
 (() => {
   const button = document.getElementById('fullscreen'), icon = document.getElementById('fullscreen-icon'), status = document.getElementById('fullscreen-status');
   if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) return;
