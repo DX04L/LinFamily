@@ -421,6 +421,56 @@
           ],
           "a": 0,
           "ex": "白雲像一隻大白兔。"
+        },
+        {
+          "t": "choice",
+          "q": "讀「琴聲叮叮噹噹，音符彷彿在紙上跳起來。」哪一個聯想是單從聲音想到的？",
+          "opts": [
+            "像一面亮亮的鏡子",
+            "像風吹動小鈴鐺",
+            "像圓圓的鈕扣",
+            "像長長的絲帶"
+          ],
+          "a": 1,
+          "ex": "「叮叮、噹噹」和鈴鐺響的聲音相似。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "音符"
+            ],
+            "skillTarget": "聲音聯想",
+            "semanticId": "b-l01:114:reading:1",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "哪一句把沒有生命的東西寫得像會做人的動作？",
+          "opts": [
+            "小鳥拍拍翅膀。",
+            "弟弟向老師打招呼。",
+            "音符們向我打招呼。",
+            "水滴在窗上滾動。"
+          ],
+          "a": 2,
+          "ex": "音符不會真的打招呼，這句把音符寫得像人。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "音符"
+            ],
+            "skillTarget": "擬人",
+            "semanticId": "b-l01:114:reading:2",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [
@@ -440,7 +490,84 @@
       "3": []
     },
     "make": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "想在「聽到一聲吼叫」後稍作停頓，再寫大家的反應。哪一句標示對了？",
+          "opts": [
+            "聽到一聲，吼叫大家都回頭。",
+            "聽到一聲吼叫大家，都回頭。",
+            "聽到一聲吼叫，大家都回頭。",
+            "聽到一聲吼叫大家都，回頭。"
+          ],
+          "a": 2,
+          "ex": "先說聽見什麼，再說人的反應；逗號放在兩段之間。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "吼叫"
+            ],
+            "skillTarget": "逗號顯示前段條件",
+            "semanticId": "b-l01:114:reading:6",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "前兩行是「鼻子聞一聞／嘴巴嚐一嚐」。哪一行最適合接在後面，維持『部位＋重複動作』的格式？",
+          "opts": [
+            "耳朵聽到響聲",
+            "再拿來聽一遍",
+            "我把耳朵伸過去",
+            "耳朵聽一聽"
+          ],
+          "a": 3,
+          "ex": "「耳朵」是部位，「聽一聽」重複動詞。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "鼻子",
+              "嘴巴"
+            ],
+            "skillTarget": "並列句式",
+            "semanticId": "b-l01:114:reading:7",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "「小鳥受了驚嚇，＿＿拍動翅膀飛走了。」哪個詞能讓前後的因果最清楚？",
+          "opts": [
+            "可是",
+            "所以",
+            "而且",
+            "例如"
+          ],
+          "a": 1,
+          "ex": "驚嚇是原因，飛走是結果。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "翅膀"
+            ],
+            "skillTarget": "連接因果",
+            "semanticId": "b-l01:114:reading:9",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -488,6 +615,81 @@
           ],
           "a": 0,
           "ex": "找出事物與聯想到的形象"
+        },
+        {
+          "t": "choice",
+          "q": "「兩排房屋的尖屋頂像一串鋸齒。」哪一個特點支持這個比喻？",
+          "opts": [
+            "屋頂都是紅色",
+            "屋頂被雨淋濕",
+            "屋頂下面有窗戶",
+            "屋頂的尖角一個接一個"
+          ],
+          "a": 3,
+          "ex": "一排連續的尖角，像鋸齒的形狀。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "尖"
+            ],
+            "skillTarget": "比喻共同外形",
+            "semanticId": "b-l01:114:reading:3",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "「兩隻蝴蝶停在花上。牠們輕輕拍動翅膀。」『牠們』指誰？",
+          "opts": [
+            "兩隻蝴蝶",
+            "兩朵花",
+            "蝴蝶的翅膀",
+            "拍動的聲音"
+          ],
+          "a": 0,
+          "ex": "第二句承接前一句出現的兩隻蝴蝶。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "翅膀"
+            ],
+            "skillTarget": "指代",
+            "semanticId": "b-l01:114:reading:4",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "詩裡寫「窗邊空空／直到天黑／才聽見一聲吼叫」。吼叫什麼時候出現？",
+          "opts": [
+            "中午前",
+            "天剛亮",
+            "天黑時",
+            "太陽還很大時"
+          ],
+          "a": 2,
+          "ex": "「直到天黑才」指出發出聲音的時間。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "吼叫"
+            ],
+            "skillTarget": "時間線索",
+            "semanticId": "b-l01:114:reading:10",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [
@@ -507,7 +709,58 @@
       "3": []
     },
     "idea": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "讀「鳥兒飛走了／我還站在那裡／等下一對翅膀經過」。最後兩行最能看出什麼心情？",
+          "opts": [
+            "生氣地責怪飛鳥",
+            "期待再看見鳥",
+            "害怕鳥飛回來",
+            "失望到不想再看"
+          ],
+          "a": 1,
+          "ex": "留下來等待，表示還想看見下一隻鳥。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "翅膀"
+            ],
+            "skillTarget": "從結句辨識情感",
+            "semanticId": "b-l01:114:reading:5",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "畫面中只有一隻蝴蝶拍著翅膀停在花上。下面哪一句加入了實際沒有發生的想像？",
+          "opts": [
+            "蝴蝶用翅膀在花上彈琴。",
+            "蝴蝶拍動了翅膀。",
+            "一隻蝴蝶停在花上。",
+            "蝴蝶停下來了。"
+          ],
+          "a": 0,
+          "ex": "彈琴是想像；其他是題目敘述中已看見的事。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "翅膀"
+            ],
+            "skillTarget": "真實與想像辨識",
+            "semanticId": "b-l01:114:reading:12",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -525,7 +778,33 @@
       "3": []
     },
     "doctor": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "「那是什麼動物在吼叫＿」句尾想表示正在發問，空格應填什麼？",
+          "opts": [
+            "。",
+            "，",
+            "、",
+            "？"
+          ],
+          "a": 3,
+          "ex": "「什麼動物」是在問問題，句尾用問號。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "吼叫"
+            ],
+            "skillTarget": "問句標點",
+            "semanticId": "b-l01:114:reading:11",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -561,7 +840,33 @@
       "3": []
     },
     "split": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "「音符」的「符」在這個詞裡最接近哪個意思？",
+          "opts": [
+            "記號",
+            "氣味",
+            "動物",
+            "顏色"
+          ],
+          "a": 0,
+          "ex": "音符是用來記錄音樂的記號。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+            "vocabularyAnchor": [
+              "音符"
+            ],
+            "skillTarget": "複詞部件語義",
+            "semanticId": "b-l01:114:reading:8",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",

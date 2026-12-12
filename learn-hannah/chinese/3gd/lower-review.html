@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>快樂小學堂｜國語三下補題試做</title>
+<style>
+:root{color-scheme:light dark;font:17px/1.6 system-ui,sans-serif;color:#20232a;background:#f4f4f7}
+body{margin:0}main{max-width:42rem;margin:auto;padding:1.4rem 1rem 3rem}
+h1,h2,h3,p{margin:.3em 0 .6em}h1{font-size:clamp(1.45rem,6vw,2.2rem)}h2{font-size:1.2rem}
+section{margin:1rem 0;padding:1rem;border:1px solid #a5a5b5;border-radius:16px;background:#fff}
+label{display:block;margin:.5rem 0}select,button{font:inherit;min-height:44px;padding:.35rem .65rem;border:1px solid #62626b;border-radius:8px}
+button{background:#eef1fe;color:#20232a}button[aria-pressed=true]{outline:3px solid #4b5da8}
+#options{display:grid;gap:.5rem}#options button{text-align:left}
+small{display:block}.note{color:#51545f}.chips{word-spacing:.45em}
+@media(prefers-color-scheme:dark){:root{background:#202129;color:#f1f3fb}section{background:#2c2e37}.note{color:#d7dae5}button{background:#414558;color:#fff}}
+</style>
+<main>
+<h1>國語三下｜36 道基礎補題</h1>
+<p id="notice" class="note">南一 114 下歷史詞表對照的原創題，並非 115 下用書或歷屆考題。免登入，不寫入進度或成績。</p>
+<section id="review" hidden>
+<label>課次 <select id="lesson">
+<option value="b-l01">1・最美的模樣</option>
+<option value="b-l02">2・玩玩具</option>
+<option value="b-l03">3・愛玉的變身術</option>
+<option value="b-l05">5・唱反調</option>
+<option value="b-l07">7・井仔腳鹽田</option>
+<option value="b-l08">8・和魚一起游泳</option>
+<option value="b-l09">9・三峽老街樂藍染</option>
+</select></label>
+<label>題號 <select id="item" disabled></select></label>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p id="answer" role="status" aria-live="polite"></p>
+<p><button id="next" type="button" disabled>下一題</button></p>
+<small><a id="source" target="_blank" rel="noopener noreferrer" hidden>教育部 114 下同課詞表</a></small>
+</section>
+</main>
+<script type="module">
+const el=id=>document.getElementById(id);
+const sizes={'b-l01':12,'b-l02':1,'b-l03':6,'b-l05':6,'b-l07':3,'b-l08':2,'b-l09':6};
+if(!location.hostname.endsWith('.linfamily.pages.dev')) {
+  el('notice').textContent='這個連結只供分支預覽驗收。';
+} else {
+  let list=[], seq=0;
+  const ordered=Object.keys(sizes);
+  el('review').hidden=false;
+  function draw(){
+    const q=list[+el('item').value];
+    if(!q)return;
+    el('question').textContent=q.q;
+    el('options').replaceChildren();
+    el('answer').textContent='';
+    const order=q.opts.map((option,index)=>({option,index}));
+    for(let i=order.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    order.forEach(({option,index})=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=option;
+      button.setAttribute('aria-pressed','false');
+      button.addEventListener('click',()=>{
+        for(const b of el('options').children)b.setAttribute('aria-pressed',String(b===button));
+        el('answer').textContent=(index===q.a?'答對了。':'正確答案：'+q.opts[q.a]+'。')+q.ex;
+      });
+      el('options').append(button);
+    });
+    el('next').disabled=el('lesson').value===ordered.at(-1)&&+el('item').value===list.length-1;
+  }
+  async function load(){
+    const id=el('lesson').value, token=++seq;
+    list=[];
+    el('item').replaceChildren();
+    el('item').disabled=el('next').disabled=true;
+    el('source').hidden=true;
+    el('options').replaceChildren();
+    el('answer').textContent='';
+    el('question').textContent='讀取題目中…';
+    try{
+      if(!Object.hasOwn(sizes,id))throw Error('unknown lesson');
+      const r=await fetch('./lessons/'+id+'.json',{cache:'no-store',credentials:'omit'});
+      if(!r.ok)throw Error('missing lesson');
+      const lesson=await r.json();
+      if(token!==seq)return;
+      const idOf=q=>q.curriculumEvidence?.semanticId;
+      list=Object.values(lesson.bank).flatMap(bucket=>bucket[1]||[]).filter(q=>
+        q.t==='choice'&&q.curriculumEvidence?.kind==='historical-curriculum-skill-extension'&&
+        idOf(q)?.startsWith(id+':114:reading:')&&Number.isInteger(q.a)&&q.opts?.[q.a]&&q.ex);
+      list.sort((a,b)=>Number(idOf(a).split(':').at(-1))-Number(idOf(b).split(':').at(-1)));
+      if(list.length!==sizes[id]||new Set(list.map(idOf)).size!==sizes[id])throw Error('unexpected review count');
+      list.forEach((_,i)=>{
+        const option=document.createElement('option');option.value=i;option.textContent='第 '+(i+1)+' 題，共 '+list.length+' 題';el('item').append(option);
+      });
+      const source=new URL(lesson.curriculumAudit114.source);
+      if(source.origin!=='https://pedia.cloud.edu.tw')throw Error('source origin');
+      el('source').href=source.href;
+      el('source').hidden=false;
+      el('item').disabled=false;
+      draw();
+    }catch(_){
+      if(token===seq){list=[];el('question').textContent='無法讀取這一課的補題。請重新整理或改選另一課。';}
+    }
+  }
+  el('lesson').addEventListener('change',load);
+  el('item').addEventListener('change',draw);
+  el('next').addEventListener('click',()=>{
+    const i=+el('item').value+1;
+    if(i<list.length){el('item').value=i;draw();}
+    else if(ordered.includes(el('lesson').value)&&el('lesson').value!==ordered.at(-1)){
+      el('lesson').value=ordered[ordered.indexOf(el('lesson').value)+1];load();
+    }
+  });
+  load();
+}
+</script>
+</html>

@@ -567,7 +567,33 @@
       "3": []
     },
     "pun": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "「沿著堤岸望出去，鹽田一直伸到視線的盡頭。」這句主要寫出哪一種感覺？",
+          "opts": [
+            "遠處非常開闊",
+            "腳邊塞滿東西",
+            "水面常被攪動",
+            "身後傳來聲響"
+          ],
+          "a": 0,
+          "ex": "「伸到視線的盡頭」表示眼前的範圍看起來很廣。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+            "vocabularyAnchor": [
+              "鹽"
+            ],
+            "skillTarget": "遠景視點",
+            "semanticId": "b-l07:114:reading:2",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -585,7 +611,33 @@
       "3": []
     },
     "split": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "「天邊剩下一抹彩霞」裡，『一抹』讓人想像天空如何？",
+          "opts": [
+            "整片天空都沒有顏色",
+            "留下小小一帶顏色",
+            "鹽池變成一團白鹽",
+            "天空被建築完全擋住"
+          ],
+          "a": 1,
+          "ex": "「一抹」在這裡描寫留在天邊的少量色彩。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+            "vocabularyAnchor": [
+              "一抹"
+            ],
+            "skillTarget": "限定數量詞與色彩範圍",
+            "semanticId": "b-l07:114:reading:3",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -603,7 +655,34 @@
       ]
     },
     "make": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "看到前一句「白天，鹽池映出藍天。」哪一句明確用時間詞轉到下一個時段？",
+          "opts": [
+            "附近的鹽堆白白的。",
+            "鹽池旁邊有條小路。",
+            "這一格鹽池又長又窄。",
+            "傍晚，鹽池映出一抹彩霞。"
+          ],
+          "a": 3,
+          "ex": "「傍晚」把時間從白天推進到晚些時候。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+            "vocabularyAnchor": [
+              "一抹",
+              "霞"
+            ],
+            "skillTarget": "時間推移訊號",
+            "semanticId": "b-l07:114:reading:1",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
