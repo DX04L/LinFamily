@@ -194,6 +194,174 @@
         "愁",
         "守"
       ]
+    },
+    {
+      "c": "紛",
+      "zy": "ㄈㄣ",
+      "rad": "糸",
+      "total": 10,
+      "rs": 4,
+      "words": [
+        "紛紛"
+      ],
+      "blank": "依注音選字：＿紛（ㄈㄣ）",
+      "look": [
+        "持",
+        "記",
+        "錄"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%B4%9B"
+      }
+    },
+    {
+      "c": "持",
+      "zy": "ㄔˊ",
+      "rad": "手",
+      "total": 9,
+      "rs": 6,
+      "words": [
+        "主持"
+      ],
+      "blank": "依注音選字：主＿（ㄔˊ）",
+      "look": [
+        "記",
+        "錄",
+        "聊"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%8C%81"
+      }
+    },
+    {
+      "c": "記",
+      "zy": "ㄐㄧˋ",
+      "rad": "言",
+      "total": 10,
+      "rs": 3,
+      "words": [
+        "記錄"
+      ],
+      "blank": "依注音選字：＿錄（ㄐㄧˋ）",
+      "look": [
+        "錄",
+        "聊",
+        "言"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%A8%98"
+      }
+    },
+    {
+      "c": "錄",
+      "zy": "ㄌㄨˋ",
+      "rad": "金",
+      "total": 16,
+      "rs": 8,
+      "words": [
+        "記錄"
+      ],
+      "blank": "依注音選字：記＿（ㄌㄨˋ）",
+      "look": [
+        "聊",
+        "言",
+        "烈"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%8C%84"
+      }
+    },
+    {
+      "c": "聊",
+      "zy": "ㄌㄧㄠˊ",
+      "rad": "耳",
+      "total": 11,
+      "rs": 5,
+      "words": [
+        "聊天"
+      ],
+      "blank": "依注音選字：＿天（ㄌㄧㄠˊ）",
+      "look": [
+        "言",
+        "烈",
+        "些"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%81%8A"
+      }
+    },
+    {
+      "c": "言",
+      "zy": "ㄧㄢˊ",
+      "rad": "言",
+      "total": 7,
+      "rs": 0,
+      "words": [
+        "發言"
+      ],
+      "blank": "依注音選字：發＿（ㄧㄢˊ）",
+      "look": [
+        "烈",
+        "些",
+        "廊"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%A8%80"
+      }
+    },
+    {
+      "c": "烈",
+      "zy": "ㄌㄧㄝˋ",
+      "rad": "火",
+      "total": 10,
+      "rs": 6,
+      "words": [
+        "熱烈"
+      ],
+      "blank": "依注音選字：熱＿（ㄌㄧㄝˋ）",
+      "look": [
+        "些",
+        "廊",
+        "訂"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%83%88"
+      }
+    },
+    {
+      "c": "些",
+      "zy": "ㄒㄧㄝ",
+      "rad": "二",
+      "total": 8,
+      "rs": 6,
+      "words": [
+        "這些"
+      ],
+      "blank": "依注音選字：這＿（ㄒㄧㄝ）",
+      "look": [
+        "廊",
+        "訂",
+        "班"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E4%BA%9B"
+      }
     }
   ],
   "ci": [
@@ -232,6 +400,165 @@
       "mean": "供人通行的長形通道",
       "sent": "下課時不要在[]奔跑。",
       "contextOriginal": true
+    },
+    {
+      "w": "班級",
+      "zy": [
+        "ㄅㄢ",
+        "ㄐㄧˊ"
+      ],
+      "mean": "學校裡一起上課的學生團體",
+      "sent": "每個[]都派一位代表參加會議。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
+    },
+    {
+      "w": "公約",
+      "zy": [
+        "ㄍㄨㄥ",
+        "ㄩㄝ"
+      ],
+      "mean": "大家共同答應要遵守的規定",
+      "sent": "我們一起訂定教室[]，約好用完剪刀就放回去。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
+    },
+    {
+      "w": "紛紛",
+      "zy": [
+        "ㄈㄣ",
+        "ㄈㄣ"
+      ],
+      "mean": "許多人或事物陸續出現或行動",
+      "sent": "鐘聲一響，同學們[]回到教室。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
+    },
+    {
+      "w": "主持",
+      "zy": [
+        "ㄓㄨˇ",
+        "ㄔˊ"
+      ],
+      "mean": "負責帶領一場活動或會議進行",
+      "sent": "班長[]會議，請大家輪流說話。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
+    },
+    {
+      "w": "記錄",
+      "zy": [
+        "ㄐㄧˋ",
+        "ㄌㄨˋ"
+      ],
+      "mean": "把發生的事或資料寫下來",
+      "sent": "我每天[]豆苗長了幾公分。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
+    },
+    {
+      "w": "聊天",
+      "zy": [
+        "ㄌㄧㄠˊ",
+        "ㄊㄧㄢ"
+      ],
+      "mean": "輕鬆地和別人交談",
+      "sent": "放學後，我和奶奶坐在院子裡[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
+    },
+    {
+      "w": "發言",
+      "zy": [
+        "ㄈㄚ",
+        "ㄧㄢˊ"
+      ],
+      "mean": "在大家面前說出自己的意見",
+      "sent": "輪到小冬[]時，他先說明自己贊成的理由。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
+    },
+    {
+      "w": "熱烈",
+      "zy": [
+        "ㄖㄜˋ",
+        "ㄌㄧㄝˋ"
+      ],
+      "mean": "氣氛十分踴躍或熱情",
+      "sent": "故事說完後，大家送上[]的掌聲。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
+    },
+    {
+      "w": "這些",
+      "zy": [
+        "ㄓㄜˋ",
+        "ㄒㄧㄝ"
+      ],
+      "mean": "用來指眼前或剛提到的幾樣東西",
+      "sent": "桌上的[]鉛筆要分給各組。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
+    },
+    {
+      "w": "提醒",
+      "zy": [
+        "ㄊㄧˊ",
+        "ㄒㄧㄥˇ"
+      ],
+      "mean": "叫別人留意或想起一件事",
+      "sent": "媽媽[]我出門前記得帶雨衣。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
+    },
+    {
+      "w": "幾家歡樂幾家愁",
+      "zy": [
+        "ㄐㄧˇ",
+        "ㄐㄧㄚ",
+        "ㄏㄨㄢ",
+        "ㄌㄜˋ",
+        "ㄐㄧˇ",
+        "ㄐㄧㄚ",
+        "ㄔㄡˊ"
+      ],
+      "mean": "同一件事的結果讓一些人高興、另一些人失望",
+      "sent": "拔河決勝後，有人笑，也有人難過，真是[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102"
+      }
     }
   ],
   "units": [
@@ -454,5 +781,44 @@
     "用自己的話說明本課學習重點。"
   ],
   "researchStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
-  "researchPilot": true
+  "researchPilot": true,
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l02",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150102",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 13,
+    "addedCharacters": [
+      "紛",
+      "持",
+      "記",
+      "錄",
+      "聊",
+      "言",
+      "烈",
+      "些"
+    ],
+    "addedWords": [
+      "班級",
+      "公約",
+      "紛紛",
+      "主持",
+      "記錄",
+      "聊天",
+      "發言",
+      "熱烈",
+      "這些",
+      "提醒",
+      "幾家歡樂幾家愁"
+    ],
+    "legacySupplementalCharacters": [
+      "守",
+      "題",
+      "辦"
+    ],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
+  }
 }

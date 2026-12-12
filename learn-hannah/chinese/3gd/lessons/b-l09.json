@@ -274,6 +274,31 @@
         "騎",
         "樓"
       ]
+    },
+    {
+      "c": "磚",
+      "zy": "ㄓㄨㄢ",
+      "rad": "石",
+      "total": 16,
+      "rs": 11,
+      "words": [
+        "紅磚"
+      ],
+      "blank": "依注音選字：紅＿（ㄓㄨㄢ）",
+      "look": [
+        "峽",
+        "隧",
+        "古"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%A3%9A"
+      }
     }
   ],
   "ci": [
@@ -312,6 +337,78 @@
       "mean": "公布中獎結果",
       "sent": "大家期待[]的時刻。",
       "contextOriginal": true
+    },
+    {
+      "w": "紅磚",
+      "mean": "多呈紅色的燒製磚塊",
+      "sent": "老街的牆用一塊塊[]砌成。",
+      "zy": [
+        "ㄏㄨㄥˊ",
+        "ㄓㄨㄢ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "騎樓",
+      "mean": "建物一樓向內退讓、上方有遮蔽而供行人走的空間",
+      "sent": "突然下雨時，行人走到[]避雨。",
+      "zy": [
+        "ㄑㄧˊ",
+        "ㄌㄡˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "燈籠",
+      "mean": "裡頭可裝光源、外面有罩子的燈",
+      "sent": "元宵節晚上，我們提著紙[]散步。",
+      "zy": [
+        "ㄉㄥ",
+        "ㄌㄨㄥˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "傻笑",
+      "mean": "露出有點呆呆、不好意思或無明顯理由的笑容",
+      "sent": "他想起自己說錯話，只好不好意思地[]。",
+      "zy": [
+        "ㄕㄚˇ",
+        "ㄒㄧㄠˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -390,6 +487,56 @@
           ],
           "a": 0,
           "ex": "保留下來的歷史建築"
+        },
+        {
+          "t": "choice",
+          "q": "藍染展示卡寫「作品：海波方巾；製作：阿青；材料：棉布」。如果想知道作品用什麼做，要看哪一欄？",
+          "opts": [
+            "作品",
+            "材料",
+            "製作",
+            "三欄都不用看"
+          ],
+          "a": 1,
+          "ex": "「材料」欄回答作品用什麼做；棉布就是材料。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+            "vocabularyAnchor": [
+              "示"
+            ],
+            "skillTarget": "展品標籤擷取資料",
+            "semanticId": "b-l09:114:reading:1",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "小芸記錄「紅磚牆在錄影裡出現，導覽圖上也畫了紅磚牆」。兩種資料都提到什麼？",
+          "opts": [
+            "開獎箱",
+            "紅磚牆",
+            "一整排燈籠",
+            "一條隧道"
+          ],
+          "a": 1,
+          "ex": "找兩處共同出現的名稱，都是紅磚牆。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+            "vocabularyAnchor": [
+              "紅磚"
+            ],
+            "skillTarget": "並列敘述抽取共同點",
+            "semanticId": "b-l09:114:reading:5",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [
@@ -451,13 +598,89 @@
           ],
           "a": 0,
           "ex": "期待又緊張"
+        },
+        {
+          "t": "choice",
+          "q": "想寫老街看起來有歲月的痕跡。哪一個細節最能表現這點？",
+          "opts": [
+            "路口的電子看板剛換新。",
+            "新開的店播放流行歌。",
+            "停車格剛刷了白漆。",
+            "紅磚上的邊角已被磨圓。"
+          ],
+          "a": 3,
+          "ex": "磚角磨圓是一項能看見的長時間磨損痕跡。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+            "vocabularyAnchor": [
+              "紅磚"
+            ],
+            "skillTarget": "文字營造古街氣氛",
+            "semanticId": "b-l09:114:reading:3",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [],
       "3": []
     },
     "make": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "導覽員說「如果下雨，就到騎樓下等候。」小安聽見下雨了，照這句話他應去哪裡？",
+          "opts": [
+            "留在雨中的街中央",
+            "隧道另一端",
+            "騎樓下",
+            "去找燈籠"
+          ],
+          "a": 2,
+          "ex": "句子用「如果……就……」說明條件成立要做的事。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+            "vocabularyAnchor": [
+              "騎樓"
+            ],
+            "skillTarget": "條件與行動對應",
+            "semanticId": "b-l09:114:reading:2",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "「老街的屋簷看起來古色古香，＿＿街角的指示牌是新的。」空格填什麼能突顯新舊的對比？",
+          "opts": [
+            "但是",
+            "因此",
+            "接著",
+            "總之"
+          ],
+          "a": 0,
+          "ex": "「但是」連接前後不同或相反的觀察。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+            "vocabularyAnchor": [
+              "古色古香"
+            ],
+            "skillTarget": "轉折關係",
+            "semanticId": "b-l09:114:reading:4",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -481,7 +704,33 @@
       ]
     },
     "idea": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "藍染師傅要施展手藝。你拍到他拿起布、用橡皮筋綁住、再把布浸進染液。哪個總標題最貼合這三張照片？",
+          "opts": [
+            "三峽紅磚牆怎樣砌成",
+            "老街的燈籠如何照亮騎樓",
+            "看布料怎麼綁紮並染色",
+            "記錄遊樂場開獎的時刻"
+          ],
+          "a": 2,
+          "ex": "三張照片共同記錄一段操作過程，不是街景介紹。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+            "vocabularyAnchor": [
+              "施展"
+            ],
+            "skillTarget": "說明圖題文相配",
+            "semanticId": "b-l09:114:reading:6",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -502,5 +751,27 @@
   "extend": [
     "用自己的話說明本課重點。"
   ],
-  "researchStatus": "已讀同課文意／字音練習；115下完整生字及正式段考卷待核"
+  "researchStatus": "已讀同課文意／字音練習；115下完整生字及正式段考卷待核",
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 9,
+    "addedCharacters": [
+      "磚"
+    ],
+    "addedWords": [
+      "紅磚",
+      "騎樓",
+      "燈籠",
+      "傻笑"
+    ],
+    "previousOtherCharacters": [
+      "寬"
+    ]
+  }
 }

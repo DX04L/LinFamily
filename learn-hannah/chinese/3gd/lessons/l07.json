@@ -194,6 +194,111 @@
         "術",
         "藝"
       ]
+    },
+    {
+      "c": "淘",
+      "zy": "ㄊㄠˊ",
+      "rad": "水",
+      "total": 11,
+      "rs": 8,
+      "words": [
+        "淘氣"
+      ],
+      "blank": "依注音選字：＿氣（ㄊㄠˊ）",
+      "look": [
+        "梳",
+        "夾",
+        "藏"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%B7%98"
+      }
+    },
+    {
+      "c": "梳",
+      "zy": "ㄕㄨ",
+      "rad": "木",
+      "total": 10,
+      "rs": 6,
+      "words": [
+        "梳頭"
+      ],
+      "blank": "依注音選字：＿頭（ㄕㄨ）",
+      "look": [
+        "夾",
+        "藏",
+        "創"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%A2%B3"
+      }
+    },
+    {
+      "c": "夾",
+      "zy": "ㄐㄧㄚˊ",
+      "rad": "大",
+      "total": 7,
+      "rs": 4,
+      "words": [
+        "髮夾"
+      ],
+      "blank": "依注音選字：髮＿（ㄐㄧㄚˊ）",
+      "look": [
+        "藏",
+        "創",
+        "背"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%A4%BE"
+      }
+    },
+    {
+      "c": "藏",
+      "zy": "ㄘㄤˊ",
+      "rad": "艸",
+      "total": 18,
+      "rs": 14,
+      "words": [
+        "躲藏"
+      ],
+      "blank": "依注音選字：躲＿（ㄘㄤˊ）",
+      "look": [
+        "創",
+        "背",
+        "斑"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%97%8F"
+      }
+    },
+    {
+      "c": "創",
+      "zy": "ㄔㄨㄤˋ",
+      "rad": "刀",
+      "total": 12,
+      "rs": 10,
+      "words": [
+        "創意"
+      ],
+      "blank": "依注音選字：＿意（ㄔㄨㄤˋ）",
+      "look": [
+        "背",
+        "斑",
+        "皺"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%89%B5"
+      }
     }
   ],
   "ci": [
@@ -232,6 +337,91 @@
       "mean": "個性樂觀而活潑",
       "sent": "奶奶的笑容讓人覺得她很[]。",
       "contextOriginal": true
+    },
+    {
+      "w": "手背",
+      "zy": [
+        "ㄕㄡˇ",
+        "ㄅㄟˋ"
+      ],
+      "mean": "手掌的另一面",
+      "sent": "我把貼紙貼在[]上。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
+    },
+    {
+      "w": "淘氣",
+      "zy": [
+        "ㄊㄠˊ",
+        "ㄑㄧˋ"
+      ],
+      "mean": "喜歡捉弄或做些調皮的小事",
+      "sent": "那隻小狗很[]，常把拖鞋藏起來。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
+    },
+    {
+      "w": "不懂",
+      "zy": [
+        "ㄅㄨˋ",
+        "ㄉㄨㄥˇ"
+      ],
+      "mean": "不了解意思或做法",
+      "sent": "遇到[]的規則，我先問老師。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
+    },
+    {
+      "w": "凡事",
+      "zy": [
+        "ㄈㄢˊ",
+        "ㄕˋ"
+      ],
+      "mean": "每一件事情",
+      "sent": "[]都要先想清楚，才不容易出錯。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
+    },
+    {
+      "w": "藝術家",
+      "zy": [
+        "ㄧˋ",
+        "ㄕㄨˋ",
+        "ㄐㄧㄚ"
+      ],
+      "mean": "從事繪畫、音樂等藝術創作的人",
+      "sent": "這位[]用回收的木片做成雕塑。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
+    },
+    {
+      "w": "創意",
+      "zy": [
+        "ㄔㄨㄤˋ",
+        "ㄧˋ"
+      ],
+      "mean": "新鮮、有巧思的想法",
+      "sent": "他用空盒子做出投影機的模型，很有[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
     }
   ],
   "units": [
@@ -310,6 +500,28 @@
           ],
           "a": 0,
           "ex": "樂於學習和保持活力的心態"
+        },
+        {
+          "t": "choice",
+          "q": "哪一個細節最能寫出家人互相照顧？",
+          "opts": [
+            "桌上放著一本舊雜誌。",
+            "房間的牆是淡黃色。",
+            "哥哥怕奶奶看不清樓梯，先替她打開走廊燈。",
+            "客廳時鐘走得很準。"
+          ],
+          "a": 2,
+          "ex": "先開燈是為了讓家人走樓梯更安全，直接表現關心。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=18",
+            "page": 18,
+            "target": "第十一週・辨認由行動表現的關心",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
         }
       ],
       "2": [],
@@ -334,7 +546,30 @@
       "3": []
     },
     "pun": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "把奶奶笑起來的眼睛形容成兩彎月亮，最主要是因為它們在哪裡相像？",
+          "opts": [
+            "彎曲的形狀",
+            "距離地面的高度",
+            "發出的聲音",
+            "出現的時間"
+          ],
+          "a": 0,
+          "ex": "聯想建立在外形相似：笑眼和彎月都是彎彎的。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=18",
+            "page": 18,
+            "target": "第十一週・外表特點的聯想",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -394,7 +629,30 @@
       "3": []
     },
     "make": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "哪一句比「奶奶看起來很親切」寫得更具體？",
+          "opts": [
+            "奶奶看起來很親切。",
+            "奶奶說她今天有事。",
+            "奶奶很開心。",
+            "奶奶笑時，眼角彎成兩道細細的線。"
+          ],
+          "a": 3,
+          "ex": "眼角彎起來是一個能看見的細節。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=18",
+            "page": 18,
+            "target": "第十一週・具體描述看得見的特點",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -405,7 +663,52 @@
       ]
     },
     "sec": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "奶奶留下短短的白髮，走到巷口會和鄰居打招呼。哪一句是在說她的外貌？",
+          "opts": [
+            "走到巷口",
+            "和鄰居打招呼",
+            "留著短短的白髮",
+            "會出門聊天"
+          ],
+          "a": 2,
+          "ex": "外貌是看得見的樣子；短白髮描述她的外表。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=18",
+            "page": 18,
+            "target": "第十一週・人物外貌線索",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "鄰居不小心把袋子掉在地上，奶奶停下腳步，先一起撿，再問鄰居有沒有受傷。哪個詞最符合她的做法？",
+          "opts": [
+            "粗心",
+            "熱心",
+            "馬虎",
+            "害羞"
+          ],
+          "a": 1,
+          "ex": "她主動幫忙撿拾，也關心鄰居是否受傷，表現出熱心。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=18",
+            "page": 18,
+            "target": "第十一週・記敘人物的處事方式",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -421,11 +724,64 @@
         }
       ],
       "3": []
+    },
+    "split": {
+      "1": [
+        {
+          "t": "choice",
+          "q": "「外表」和「行動」意思不同。下列哪一件事是在寫一個人的行動？",
+          "opts": [
+            "她把外套借給發抖的小孩。",
+            "她穿一件綠外套。",
+            "她的外套上縫著一排鈕扣。",
+            "她的外套袖口有白線。"
+          ],
+          "a": 0,
+          "ex": "把外套借給別人是做了什麼；其餘選項著重衣著看起來的樣子。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=18",
+            "page": 18,
+            "target": "第十一週・辨認外表與行動的對照",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ]
     }
   },
   "extend": [
     "用自己的話說明本課學習重點。"
   ],
   "researchStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
-  "researchPilot": true
+  "researchPilot": true,
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l07",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 9,
+    "addedCharacters": [
+      "淘",
+      "梳",
+      "夾",
+      "藏",
+      "創"
+    ],
+    "addedWords": [
+      "手背",
+      "淘氣",
+      "不懂",
+      "凡事",
+      "藝術家",
+      "創意"
+    ],
+    "legacySupplementalCharacters": [],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
+  }
 }

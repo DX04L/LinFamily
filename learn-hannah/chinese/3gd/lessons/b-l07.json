@@ -312,6 +312,152 @@
       "mean": "像雪一樣白",
       "sent": "天空飄著[]的雲。",
       "contextOriginal": true
+    },
+    {
+      "w": "調色盤",
+      "mean": "畫畫時盛放、混合顏料的盤子",
+      "sent": "畫水彩之前，我把顏料擠到[]上。",
+      "zy": [
+        "ㄊㄧㄠˊ",
+        "ㄙㄜˋ",
+        "ㄆㄢˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "擠滿",
+      "mean": "人或東西密集地塞滿一個地方",
+      "sent": "放學時間，校門外[]等候的家長。",
+      "zy": [
+        "ㄐㄧˇ",
+        "ㄇㄢˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "攪動",
+      "mean": "使液體或混合物轉動起來",
+      "sent": "用湯匙[]清水，底下的糖會慢慢溶開。",
+      "zy": [
+        "ㄐㄧㄠˇ",
+        "ㄉㄨㄥˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "一抹",
+      "mean": "形容少量而能看見的色彩或痕跡",
+      "sent": "清晨的天空出現[]橘紅色。",
+      "zy": [
+        "ㄧ",
+        "ㄇㄛˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "金字塔",
+      "mean": "底部寬而向上收尖、外形像「金」字的大型建築",
+      "sent": "博物館的模型展示了埃及的[]。",
+      "zy": [
+        "ㄐㄧㄣ",
+        "ㄗˋ",
+        "ㄊㄚˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "教堂",
+      "mean": "基督宗教信徒聚會、敬拜的場所",
+      "sent": "街角的[]今天傳出詩歌聲。",
+      "zy": [
+        "ㄐㄧㄠˋ",
+        "ㄊㄤˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "彩霞",
+      "mean": "日出或日落附近呈現多種顏色的雲霞",
+      "sent": "夕陽落下前，天空染上一片[]。",
+      "zy": [
+        "ㄘㄞˇ",
+        "ㄒㄧㄚˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "雲霄",
+      "mean": "形容很高的天空",
+      "sent": "遠方的山峰高聳，彷彿直入[]。",
+      "zy": [
+        "ㄩㄣˊ",
+        "ㄒㄧㄠ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -421,7 +567,33 @@
       "3": []
     },
     "pun": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "「沿著堤岸望出去，鹽田一直伸到視線的盡頭。」這句主要寫出哪一種感覺？",
+          "opts": [
+            "遠處非常開闊",
+            "腳邊塞滿東西",
+            "水面常被攪動",
+            "身後傳來聲響"
+          ],
+          "a": 0,
+          "ex": "「伸到視線的盡頭」表示眼前的範圍看起來很廣。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+            "vocabularyAnchor": [
+              "鹽"
+            ],
+            "skillTarget": "遠景視點",
+            "semanticId": "b-l07:114:reading:2",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -439,7 +611,33 @@
       "3": []
     },
     "split": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "「天邊剩下一抹彩霞」裡，『一抹』讓人想像天空如何？",
+          "opts": [
+            "整片天空都沒有顏色",
+            "留下小小一帶顏色",
+            "鹽池變成一團白鹽",
+            "天空被建築完全擋住"
+          ],
+          "a": 1,
+          "ex": "「一抹」在這裡描寫留在天邊的少量色彩。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+            "vocabularyAnchor": [
+              "一抹"
+            ],
+            "skillTarget": "限定數量詞與色彩範圍",
+            "semanticId": "b-l07:114:reading:3",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -457,7 +655,34 @@
       ]
     },
     "make": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "看到前一句「白天，鹽池映出藍天。」哪一句明確用時間詞轉到下一個時段？",
+          "opts": [
+            "附近的鹽堆白白的。",
+            "鹽池旁邊有條小路。",
+            "這一格鹽池又長又窄。",
+            "傍晚，鹽池映出一抹彩霞。"
+          ],
+          "a": 3,
+          "ex": "「傍晚」把時間從白天推進到晚些時候。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+            "vocabularyAnchor": [
+              "一抹",
+              "霞"
+            ],
+            "skillTarget": "時間推移訊號",
+            "semanticId": "b-l07:114:reading:1",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -520,5 +745,117 @@
   "extend": [
     "用自己的話說明本課重點。"
   ],
-  "researchStatus": "已讀同課文意／字音練習；115下完整生字及正式段考卷待核"
+  "researchStatus": "已讀同課文意／字音練習；115下完整生字及正式段考卷待核",
+  "patternBank": {
+    "version": "1.3",
+    "status": "candidate-research-incomplete",
+    "scope": "永安國小111三下期末正式原卷選定題位之結構比對；同頁課名支持南一內容對應，未取得正式答卷及同年用書表，不列頻率分母。",
+    "sources": {
+      "YAP111-B-FINAL-ZH": {
+        "title": "高雄市永安國小111學年度三下國語期末評量",
+        "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/111%E4%B8%89%E4%B8%8B%E5%9C%8B%E8%AA%9E%E6%9C%9F%E6%9C%AB%E8%A9%A6%E5%8D%B7.pdf",
+        "year": 111,
+        "term": "b",
+        "editionStatus": "南一內容對應；同年度用書表待核",
+        "sha256": "708289a73b64fc671c845a78fb6b224d84564fdf390fa23bd27e26b7ee46c267",
+        "answerKeyStatus": "未取得校方答卷"
+      }
+    },
+    "patterns": [
+      {
+        "patternId": "b-l07-poetry-line-imagery",
+        "skill": "idea",
+        "purpose": "判讀童詩形式及想像，而不把分行當成字數限制",
+        "typicalQuestion": "依短詩裡的描寫辨認想像和分行作用",
+        "solutionStructure": "找出現實事物被比作什麼，再說明換行如何突出畫面；不按每行字數判定體裁。",
+        "commonError": "把分行誤認為每行必須同字數。",
+        "frequency": {
+          "observedPapers": null,
+          "denominator": null,
+          "observedItemCount": null,
+          "status": "unknown-source-only-not-full-comparability"
+        },
+        "evidence": [
+          {
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "locator": "p1 四3",
+            "access": "readable-school-paper",
+            "verification": "按原卷文字及版面判讀題型；未取得校方標答"
+          }
+        ],
+        "variants": [
+          "基本等價題",
+          "改變情境及推理負荷"
+        ],
+        "difficulty": [
+          1,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "b-l07-poetry-line-imagery-base",
+            "kind": "representative",
+            "parentPatternId": "b-l07-poetry-line-imagery",
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "sourceLocator": "p1 四3",
+            "t": "choice",
+            "q": "讀短詩：「傍晚，池邊亮起一排小燈／原來是螢火蟲回家了。」把螢火蟲想像成小燈，有什麼作用？",
+            "opts": [
+              "讓讀者看見一點一點亮起的景象",
+              "規定每行詩要有同樣字數",
+              "說明池邊真的裝了路燈",
+              "交代螢火蟲的數量"
+            ],
+            "a": 0,
+            "ex": "詩把螢火蟲的亮光比作小燈，讓夜晚的景象更容易想像。",
+            "level": 1,
+            "license": "原創等價題；原卷未取得再利用授權",
+            "verification": "原創題標答依題幹獨立核對，不等於校方標答"
+          },
+          {
+            "sampleId": "b-l07-poetry-line-imagery-derived",
+            "kind": "derived",
+            "parentPatternId": "b-l07-poetry-line-imagery",
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "sourceLocator": "p1 四3",
+            "t": "choice",
+            "q": "讀短詩：「一陣風／把樹葉寄去遠方。」下列哪項同時說對了這首詩的想像和分行？",
+            "opts": [
+              "兩行不等長，所以不能算童詩",
+              "把風當成會寄信的人，分行讓讀者先停一下再想像動作",
+              "只有第二行有動詞，因此第一行應刪除",
+              "這首詩在解釋寄信的正確步驟"
+            ],
+            "a": 1,
+            "ex": "「寄」讓風像會寄信的人；換行可停頓，不必把每行補到同樣長。",
+            "level": 3,
+            "license": "原創等價題；原卷未取得再利用授權",
+            "verification": "原創題標答依題幹獨立核對，不等於校方標答"
+          }
+        ]
+      }
+    ]
+  },
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 9,
+    "addedCharacters": [],
+    "addedWords": [
+      "調色盤",
+      "擠滿",
+      "攪動",
+      "一抹",
+      "金字塔",
+      "教堂",
+      "彩霞",
+      "雲霄"
+    ],
+    "previousOtherCharacters": []
+  }
 }

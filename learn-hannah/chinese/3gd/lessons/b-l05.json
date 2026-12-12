@@ -318,6 +318,80 @@
       "mean": "笑嘻嘻而不夠正經",
       "sent": "討論重要事情時不要[]。",
       "contextOriginal": true
+    },
+    {
+      "w": "語文",
+      "mean": "口頭語言和書面文字，以及它們的運用",
+      "sent": "上[]課時，我們練習用不同的說法表達想法。",
+      "zy": [
+        "ㄩˇ",
+        "ㄨㄣˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "厲害",
+      "mean": "形容能力很出色，也可形容程度很重",
+      "sent": "她解開那個難題的速度很快，真[]。",
+      "zy": [
+        "ㄌㄧˋ",
+        "ㄏㄞˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "陽光普照",
+      "mean": "明亮的陽光照著各處",
+      "sent": "今天[]，連走廊都比平時明亮。",
+      "zy": [
+        "ㄧㄤˊ",
+        "ㄍㄨㄤ",
+        "ㄆㄨˇ",
+        "ㄓㄠˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "警察",
+      "mean": "維持公共秩序、保護安全的執法人員",
+      "sent": "迷路的小孩向值勤的[]求助。",
+      "zy": [
+        "ㄐㄧㄥˇ",
+        "ㄔㄚˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -451,7 +525,58 @@
       "3": []
     },
     "make": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "小芳在門口貼提醒，請同學絕對不要踩到剛畫好的作品。哪一句最能表達這個意思？",
+          "opts": [
+            "哪一張是地上的畫？",
+            "可以先看看地上的畫。",
+            "千萬不要踩到地上的畫。",
+            "你要不要帶一張畫回去？"
+          ],
+          "a": 2,
+          "ex": "「千萬不要」用來提醒避免某個行動。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+            "vocabularyAnchor": [
+              "千萬"
+            ],
+            "skillTarget": "句首提醒與禁令",
+            "semanticId": "b-l05:114:reading:2",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "演出結束，想寫出演員不說話、只對觀眾表示謝意的動作。哪句最合適？",
+          "opts": [
+            "兩位演員對觀眾大聲說謝謝。",
+            "兩位演員向觀眾鞠躬。",
+            "兩位演員交換了臺詞。",
+            "兩位演員開始介紹自己。"
+          ],
+          "a": 1,
+          "ex": "鞠躬是不需要說話、也可以表示謝意的動作。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+            "vocabularyAnchor": [
+              "鞠躬"
+            ],
+            "skillTarget": "人物動作收尾",
+            "semanticId": "b-l05:114:reading:5",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -475,7 +600,33 @@
       ]
     },
     "doctor": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "語文課上，小芸和阿凱要輪流念劇本。哪種寫法能讓他們最快找到自己的臺詞？",
+          "opts": [
+            "拿掉名字，只留下對話",
+            "所有句子接成一行，不分說話的人",
+            "每換一個人說話就另起一行，行首寫名字",
+            "先寫完對話，最後才列所有人的名字"
+          ],
+          "a": 2,
+          "ex": "每位說話者分行標名，讀者可立即找到屬於自己的句子。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+            "vocabularyAnchor": [
+              "語文"
+            ],
+            "skillTarget": "對話切換分行",
+            "semanticId": "b-l05:114:reading:6",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -505,6 +656,56 @@
           ],
           "a": 0,
           "ex": "人物對話和動作"
+        },
+        {
+          "t": "choice",
+          "q": "劇本寫「阿凱（走到窗邊）：今天陽光普照！」哪一段是演員的動作提示，不需要念出來？",
+          "opts": [
+            "今天",
+            "走到窗邊",
+            "陽光普照",
+            "今天陽光普照"
+          ],
+          "a": 1,
+          "ex": "括號中寫的是動作，冒號後面才是臺詞。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+            "vocabularyAnchor": [
+              "陽光普照"
+            ],
+            "skillTarget": "舞台提示與臺詞",
+            "semanticId": "b-l05:114:reading:1",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "語文課的短劇裡，小芸說：「我們先排練。」小凱答：「我去把椅子搬來。」誰答應搬椅子？",
+          "opts": [
+            "小芸",
+            "兩人都答應",
+            "沒有人答應",
+            "小凱"
+          ],
+          "a": 3,
+          "ex": "第二句是小凱說的；句子中的「我」指小凱。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+            "vocabularyAnchor": [
+              "語文"
+            ],
+            "skillTarget": "辨識說話者",
+            "semanticId": "b-l05:114:reading:3",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [
@@ -554,7 +755,33 @@
       "3": []
     },
     "pun": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "阿哲偏偏忘了把筆盒帶來，同桌笑著說：「你的記性真好！」依前面的情況，這句是在做什麼？",
+          "opts": [
+            "用稱讚的口氣提醒他忘了東西",
+            "認真稱讚他的記憶力",
+            "提醒大家把筆盒收起來",
+            "請他介紹自己的筆盒"
+          ],
+          "a": 0,
+          "ex": "稱讚的字面意思和忘帶筆盒的情況相反。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+            "vocabularyAnchor": [
+              "偏偏"
+            ],
+            "skillTarget": "語境中的反話",
+            "semanticId": "b-l05:114:reading:4",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -575,5 +802,23 @@
   "extend": [
     "寫一小段兩人對話，利用相反詞造成幽默，但不要嘲笑同學。"
   ],
-  "researchStatus": "已讀同課評量重點；正式學校段考卷未取得"
+  "researchStatus": "已讀同課評量重點；正式學校段考卷未取得",
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 8,
+    "addedCharacters": [],
+    "addedWords": [
+      "語文",
+      "厲害",
+      "陽光普照",
+      "警察"
+    ],
+    "previousOtherCharacters": []
+  }
 }
