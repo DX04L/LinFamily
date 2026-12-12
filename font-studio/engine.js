@@ -1,6 +1,6 @@
 const cdn='https://cdn.jsdelivr.net/pyodide/v0.29.3/full/'
 async function asset(name){
-  const res=await fetch(name.startsWith('v05/')?name+'?v=0.5-candidate7':name)
+  const res=await fetch(name.startsWith('v05/')?name+'?v=0.5-candidate8':name)
   if(!res.ok) throw Error(name)
   return new Uint8Array(await res.arrayBuffer())
 }
