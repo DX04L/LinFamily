@@ -1,9 +1,13 @@
 'use strict'
 const $=id=>document.getElementById(id)
-let active, face, revision=0, supported
+let active, face, revision=0, supported, picker, currentPhoto=null, currentFile=null, ready=false, generating=false
+const labelsByPhoto=new Map()
 function message(s){$('msg').textContent=s}
 function busy(active){
-  for(const id of ['go','choose','shoot','scope','labels']) $(id).disabled=active
+  generating=active
+  picker?.setDisabled(active)
+  for(const id of ['scope','labels']) $(id).disabled=active
+  $('go').disabled=active||!ready
   $('stop').hidden=$('bar').hidden=!active
   $('bar').removeAttribute('value')
 }
@@ -12,15 +16,17 @@ function clearResult(){
   if(face) document.fonts.delete(face)
   for(const id of ['save','report']) URL.revokeObjectURL($(id).href)
 }
-$('shoot').onclick=()=>$('camera').click()
-$('choose').onclick=()=>$('file').click()
-for(const id of ['file','camera']) $(id).onchange=async e=>{
-  const file=e.target.files[0]
-  if(!file)return
-  e.target.value=''
+async function selectPhoto(item){
+  if(currentPhoto!==null) labelsByPhoto.set(currentPhoto,{file:currentFile,text:$('labels').value})
+  currentPhoto=item?.id??null
+  currentFile=item?.file??null
   clearResult()
+  ready=false
   $('go').disabled=true
-  $('labels').value=''
+  const saved=labelsByPhoto.get(currentPhoto)
+  $('labels').value=saved?.file===currentFile?saved.text:''
+  const file=currentFile
+  if(!file){revision++;$('canvas').hidden=true;message('');return}
   const canvas=$('canvas'),ctx=canvas.getContext('2d'), rev=++revision
   canvas.hidden=true
   try{
@@ -48,9 +54,11 @@ for(const id of ['file','camera']) $(id).onchange=async e=>{
     canvas.hidden=false
     if(count<80||count>d.length/8)return message('筆跡不清楚，請更換照片。')
     message('請確認筆跡清晰。')
-    $('go').disabled=false
-  }catch{message('讀不到圖片，請改用 JPEG 或 PNG。')}
+    ready=true
+    $('go').disabled=generating
+  }catch{if(rev===revision)message('讀不到圖片，請改用 JPEG 或 PNG。')}
 }
+picker=mountPhotoInput($('photo-picker'),{onChange:item=>void selectPhoto(item),onError:message})
 $('stop').onclick=()=>{
   revision++
   active?.terminate()
@@ -64,6 +72,7 @@ $('phrase').oninput=()=>{
   $('note').textContent=missing.length?'以下字元由系統字體顯示：'+missing.join(''):'試寫字元均在檔案內'
 }
 $('go').onclick=async()=>{
+  if(!ready||generating||picker.isEditing())return message('請先完成照片選擇或裁切。')
   let text=$('labels').value.replace(/\s/g,'')
   if(!/^[一-鿿㐀-䶿]*$/.test(text))return message('請只填中文，移除標點與數字。')
   const rev=++revision
