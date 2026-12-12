@@ -226,6 +226,31 @@
         "首",
         "符"
       ]
+    },
+    {
+      "c": "環",
+      "zy": "ㄏㄨㄢˊ",
+      "rad": "玉",
+      "total": 17,
+      "rs": 13,
+      "words": [
+        "鐵環"
+      ],
+      "blank": "依注音選字：鐵＿（ㄏㄨㄢˊ）",
+      "look": [
+        "模",
+        "撐",
+        "首"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%92%B0"
+      }
     }
   ],
   "ci": [
@@ -264,6 +289,60 @@
       "mean": "遠古時代的一類爬行動物",
       "sent": "博物館展出[]化石。",
       "contextOriginal": true
+    },
+    {
+      "w": "音符",
+      "mean": "樂譜上用來表示聲音高低或長短的記號",
+      "sent": "譜上的[]提醒我這個聲音要唱兩拍。",
+      "zy": [
+        "ㄧㄣ",
+        "ㄈㄨˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "鼻子",
+      "mean": "臉上用來呼吸和聞味道的部位",
+      "sent": "我用[]聞到烤麵包的香味。",
+      "zy": [
+        "ㄅㄧˊ",
+        "˙ㄗ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "嘴巴",
+      "mean": "臉上用來吃東西和說話的部位",
+      "sent": "吃飯的時候，要等[]裡的食物吞下去再說話。",
+      "zy": [
+        "ㄗㄨㄟˇ",
+        "ㄅㄚ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -516,5 +595,26 @@
   "extend": [
     "觀察一朵雲，寫出它的外形，再說說你想到什麼。"
   ],
-  "researchStatus": "課程焦點及字表核對；同版正式卷尚未讀到"
+  "researchStatus": "課程焦點及字表核對；同版正式卷尚未讀到",
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 12,
+    "listedWords": 7,
+    "addedCharacters": [
+      "環"
+    ],
+    "addedWords": [
+      "音符",
+      "鼻子",
+      "嘴巴"
+    ],
+    "previousOtherCharacters": [
+      "模"
+    ]
+  }
 }

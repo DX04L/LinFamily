@@ -274,6 +274,31 @@
         "瑚",
         "船"
       ]
+    },
+    {
+      "c": "寬",
+      "zy": "ㄎㄨㄢ",
+      "rad": "宀",
+      "total": 15,
+      "rs": 12,
+      "words": [
+        "寬闊"
+      ],
+      "blank": "依注音選字：＿闊（ㄎㄨㄢ）",
+      "look": [
+        "叔",
+        "潛",
+        "島"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%AF%AC"
+      }
     }
   ],
   "ci": [
@@ -312,6 +337,133 @@
       "mean": "心中希望實現的事",
       "sent": "她的[]是看見海龜。",
       "contextOriginal": true
+    },
+    {
+      "w": "叔叔",
+      "mean": "父親的弟弟，也常用來尊稱年紀比自己大的男子",
+      "sent": "爸爸的弟弟是我的[]。",
+      "zy": [
+        "ㄕㄨ",
+        "˙ㄕㄨ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "潛水",
+      "mean": "進入水面以下活動",
+      "sent": "教練戴上裝備，下海[]調查珊瑚。",
+      "zy": [
+        "ㄑㄧㄢˊ",
+        "ㄕㄨㄟˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "綠島",
+      "mean": "臺灣東南方、屬於臺東縣的一座島",
+      "sent": "旅客從臺東搭船去[]。",
+      "zy": [
+        "ㄌㄩˋ",
+        "ㄉㄠˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "小丑魚",
+      "mean": "常與海葵共生、身上有醒目條紋的一類海魚",
+      "sent": "小朋友在水族館看到[]在海葵旁游動。",
+      "zy": [
+        "ㄒㄧㄠˇ",
+        "ㄔㄡˇ",
+        "ㄩˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "寬闊",
+      "mean": "空間很大、左右展開的地方很寬",
+      "sent": "[]的草地有足夠空間跑步。",
+      "zy": [
+        "ㄎㄨㄢ",
+        "ㄎㄨㄛˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "上岸",
+      "mean": "從水裡或船上走到陸地",
+      "sent": "划完小船後，大家在碼頭[]。",
+      "zy": [
+        "ㄕㄤˋ",
+        "ㄢˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "郵筒",
+      "mean": "放入準備寄出的信件的公共容器",
+      "sent": "我把貼好郵票的明信片投入[]。",
+      "zy": [
+        "ㄧㄡˊ",
+        "ㄊㄨㄥˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -616,6 +768,31 @@
           }
         ]
       }
+    ]
+  },
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 11,
+    "addedCharacters": [
+      "寬"
+    ],
+    "addedWords": [
+      "叔叔",
+      "潛水",
+      "綠島",
+      "小丑魚",
+      "寬闊",
+      "上岸",
+      "郵筒"
+    ],
+    "previousOtherCharacters": [
+      "圈"
     ]
   }
 }

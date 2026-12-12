@@ -274,6 +274,31 @@
         "騎",
         "樓"
       ]
+    },
+    {
+      "c": "磚",
+      "zy": "ㄓㄨㄢ",
+      "rad": "石",
+      "total": 16,
+      "rs": 11,
+      "words": [
+        "紅磚"
+      ],
+      "blank": "依注音選字：紅＿（ㄓㄨㄢ）",
+      "look": [
+        "峽",
+        "隧",
+        "古"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%A3%9A"
+      }
     }
   ],
   "ci": [
@@ -312,6 +337,78 @@
       "mean": "公布中獎結果",
       "sent": "大家期待[]的時刻。",
       "contextOriginal": true
+    },
+    {
+      "w": "紅磚",
+      "mean": "多呈紅色的燒製磚塊",
+      "sent": "老街的牆用一塊塊[]砌成。",
+      "zy": [
+        "ㄏㄨㄥˊ",
+        "ㄓㄨㄢ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "騎樓",
+      "mean": "建物一樓向內退讓、上方有遮蔽而供行人走的空間",
+      "sent": "突然下雨時，行人走到[]避雨。",
+      "zy": [
+        "ㄑㄧˊ",
+        "ㄌㄡˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "燈籠",
+      "mean": "裡頭可裝光源、外面有罩子的燈",
+      "sent": "元宵節晚上，我們提著紙[]散步。",
+      "zy": [
+        "ㄉㄥ",
+        "ㄌㄨㄥˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "傻笑",
+      "mean": "露出有點呆呆、不好意思或無明顯理由的笑容",
+      "sent": "他想起自己說錯話，只好不好意思地[]。",
+      "zy": [
+        "ㄕㄚˇ",
+        "ㄒㄧㄠˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -502,5 +599,27 @@
   "extend": [
     "用自己的話說明本課重點。"
   ],
-  "researchStatus": "已讀同課文意／字音練習；115下完整生字及正式段考卷待核"
+  "researchStatus": "已讀同課文意／字音練習；115下完整生字及正式段考卷待核",
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140209",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 9,
+    "addedCharacters": [
+      "磚"
+    ],
+    "addedWords": [
+      "紅磚",
+      "騎樓",
+      "燈籠",
+      "傻笑"
+    ],
+    "previousOtherCharacters": [
+      "寬"
+    ]
+  }
 }

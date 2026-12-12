@@ -318,6 +318,80 @@
       "mean": "笑嘻嘻而不夠正經",
       "sent": "討論重要事情時不要[]。",
       "contextOriginal": true
+    },
+    {
+      "w": "語文",
+      "mean": "口頭語言和書面文字，以及它們的運用",
+      "sent": "上[]課時，我們練習用不同的說法表達想法。",
+      "zy": [
+        "ㄩˇ",
+        "ㄨㄣˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "厲害",
+      "mean": "形容能力很出色，也可形容程度很重",
+      "sent": "她解開那個難題的速度很快，真[]。",
+      "zy": [
+        "ㄌㄧˋ",
+        "ㄏㄞˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "陽光普照",
+      "mean": "明亮的陽光照著各處",
+      "sent": "今天[]，連走廊都比平時明亮。",
+      "zy": [
+        "ㄧㄤˊ",
+        "ㄍㄨㄤ",
+        "ㄆㄨˇ",
+        "ㄓㄠˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "警察",
+      "mean": "維持公共秩序、保護安全的執法人員",
+      "sent": "迷路的小孩向值勤的[]求助。",
+      "zy": [
+        "ㄐㄧㄥˇ",
+        "ㄔㄚˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -575,5 +649,23 @@
   "extend": [
     "寫一小段兩人對話，利用相反詞造成幽默，但不要嘲笑同學。"
   ],
-  "researchStatus": "已讀同課評量重點；正式學校段考卷未取得"
+  "researchStatus": "已讀同課評量重點；正式學校段考卷未取得",
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140205",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 8,
+    "addedCharacters": [],
+    "addedWords": [
+      "語文",
+      "厲害",
+      "陽光普照",
+      "警察"
+    ],
+    "previousOtherCharacters": []
+  }
 }

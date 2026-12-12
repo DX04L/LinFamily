@@ -6,7 +6,7 @@ const root=path.join(__dirname,'..','learn-hannah','chinese','3gd');
 const read=(part,id)=>JSON.parse(fs.readFileSync(path.join(root,part,id+'.json'),'utf8'));
 const E=require(path.join(root,'js','chinese-adaptive.js'));
 test('114 bank is explicit historical supplement and keeps every earlier practice ID and answer',()=>{
- const counts={"b-l10":[89,155,29,51],"b-l11":[90,183,29,60],"b-l12":[88,196,29,65]};
+ const counts={"b-l10":[89,155,29,51],"b-l11":[90,183,29,60],"b-l12":[88,196,29,65],"b-l01":[101,116,33,38],"b-l02":[120,150,39,49],"b-l03":[124,136,40,44],"b-l04":[118,154,39,51],"b-l05":[122,134,40,44],"b-l06":[118,154,39,51],"b-l07":[118,142,39,47],"b-l08":[119,146,39,48],"b-l09":[115,133,38,44]};
  for(const [id,[totalBefore,totalAfter,easyBefore,easyAfter]] of Object.entries(counts)){
   const L=read('lessons',id), B=read('question-bank',id), A=L.curriculumAudit114;
   assert.equal(A.year,114);
