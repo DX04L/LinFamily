@@ -507,6 +507,18 @@
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
   <script src="./shared/desktop/dashboard-todos.v1.js?v=20261209-entry2"></script>
   <script src="./shared/desktop/desk-cards.v1.js?v=4"></script>
+  <!-- App Folder preview: opt-in only; default retains the original desktop scripts. -->
+  <script>
+    (function(){
+      var q=new URLSearchParams(location.search).get('appFolder'),on=q==='1';
+      try { if(q==='0')sessionStorage.removeItem('clc-app-folder-preview');else if(q==='1')sessionStorage.setItem('clc-app-folder-preview','1');if(q===null)on=sessionStorage.getItem('clc-app-folder-preview')==='1'; }catch(_){}
+      if(!on)return;
+      window.clcAppFolderPreview=true;
+      var base='./shared/desktop/';
+      document.write('<link rel="stylesheet" href="'+base+'app-folder.v1.css?v=2">');
+      ['app-folder.v1.js?v=2','desktop.app-folder.v1.js?v=1','desk-cards.app-folder.v1.js?v=1'].forEach(function(p){document.write('<script src="'+base+p+'"><\/script>');});
+    })();
+  </script>
   <script src="https://clc-dx04.pages.dev/shared/widgets/quick-drop/quick-drop.v1.js?v=10"></script>
   <script src="js/lf-family-collab.js?v=2"></script>
   <script src="js/lf-family-album.js?v=1"></script>
@@ -817,7 +829,7 @@
     function syncDesk() {
       const list = window.clcSlotGridNormalize(apps).slice().sort((a, b) => a.pos - b.pos), keep = new Set(list.map(a => a.id));
       desk.ids().forEach(id => { if (!deskKit.isCard(id) && !keep.has(id)) desk.drop(id); });
-      list.forEach(a => desk.put(a.id, renderTile(a, false), { type: 'app', searchText: () => a.name + ' ' + (a.url || '') }));
+      list.forEach(a => desk.put(a.id, renderTile(a, false), { type: 'app', searchText: () => a.name + ' ' + (a.url || ''), folderTile: () => renderTile(a, false) }));
       if (tb.value()) applySearch();
     }
     let globalApps = apps, myDesk = null, mySeen = [], deskUnsub = null, deskEmail = '', finishDeskWait;
@@ -1129,7 +1141,7 @@
       active: 'apps', onTab: t => onTab(t), placeholder: '搜尋 App 或卡片內容…', searchHost: document.querySelector('main'),
       addItems: t => addMenu(t),
       onSearch: () => applySearch(),
-      onEnter: () => { if (tb.tab() === 'family') return window.lfChatApi && window.lfChatApi.findNext(); if (tb.tab() === 'all') { $('lfAll').querySelector('a[href]')?.click(); return; } const id = applySearch().find(x => apps.some(a => a.id === x)); const a = id && desk.element(id) && desk.element(id).querySelector('a[href]'); if (a) a.click(); }
+      onEnter: () => { if (tb.tab() === 'family') return window.lfChatApi && window.lfChatApi.findNext(); if (tb.tab() === 'all') { $('lfAll').querySelector('a[href]')?.click(); return; } const id = applySearch().find(x => apps.some(a => a.id === x)); if(id&&desk.activateFolderApp?.(id))return; const a = id && desk.element(id) && desk.element(id).querySelector('a[href]'); if (a) a.click(); }
     });
     window.lfHomeSwipe({
       activeTab: () => curTab,
