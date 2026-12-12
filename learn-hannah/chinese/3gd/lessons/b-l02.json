@@ -670,6 +670,31 @@
           ],
           "a": 0,
           "ex": "玩法與製作材料"
+        },
+        {
+          "t": "choice",
+          "q": "玩具卡：洋娃娃用布、發條車用金屬、積木用木頭。若照「材料相同」分組，哪一樣可放在洋娃娃那組？",
+          "opts": [
+            "木頭做的小人",
+            "塑膠做的搖鈴",
+            "布做的小熊",
+            "金屬做的小車"
+          ],
+          "a": 2,
+          "ex": "洋娃娃和布熊的材料都是布；比較時要用同一個條件。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140202",
+            "vocabularyAnchor": [
+              "洋娃娃"
+            ],
+            "skillTarget": "依表格對照同一屬性",
+            "semanticId": "b-l02:114:reading:1",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [

@@ -8,7 +8,9 @@ const E=require(path.join(root,'js','chinese-adaptive.js'));
 test('114 bank is explicit historical supplement and keeps every earlier practice ID and answer',()=>{
  const counts={"b-l10":[89,155,29,51],"b-l11":[90,183,29,60],"b-l12":[88,196,29,65],"b-l01":[101,116,33,38],"b-l02":[120,150,39,49],"b-l03":[124,136,40,44],"b-l04":[118,154,39,51],"b-l05":[122,134,40,44],"b-l06":[118,154,39,51],"b-l07":[118,142,39,47],"b-l08":[119,146,39,48],"b-l09":[115,133,38,44]};
  for(const [id,[totalBefore,totalAfter,easyBefore,easyAfter]] of Object.entries(counts)){
-  const L=read('lessons',id), B=read('question-bank',id), A=L.curriculumAudit114;
+  const current=read('lessons',id), B=read('question-bank',id), A=current.curriculumAudit114;
+  // Isolate the word-table delta from separately tested contextual supplements.
+  const L={...current,bank:Object.fromEntries(Object.entries(current.bank).map(([skill,levels])=>[skill,Object.fromEntries(Object.entries(levels).map(([lv,items])=>[lv,items.filter(q=>q.curriculumEvidence?.kind!=='historical-curriculum-skill-extension')]))]))};
   assert.equal(A.year,114);
   assert.equal(A.term,'b');
   assert.equal(A.kind,'historical-curriculum-supplement');

@@ -542,6 +542,31 @@
           ],
           "a": 0,
           "ex": "綠島海域的浮潛"
+        },
+        {
+          "t": "choice",
+          "q": "旅遊手帳上畫『碼頭 → 海邊 → 郵筒』。照這條路線，他們在哪裡結束？",
+          "opts": [
+            "郵筒旁",
+            "碼頭",
+            "海邊",
+            "看不出來"
+          ],
+          "a": 0,
+          "ex": "箭頭由碼頭出發，最後指到郵筒。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+            "vocabularyAnchor": [
+              "郵筒"
+            ],
+            "skillTarget": "路線箭頭的起點與終點",
+            "semanticId": "b-l08:114:reading:1",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [
@@ -628,6 +653,32 @@
           ],
           "a": 0,
           "ex": "小魚在珊瑚旁來回穿梭。"
+        },
+        {
+          "t": "choice",
+          "q": "想在遊記記下直接看見的海底樣子，不寫自己的猜測。哪句合適？",
+          "opts": [
+            "小丑魚大概想和我交朋友。",
+            "一條小丑魚從珊瑚旁游過。",
+            "珊瑚可能在悄悄說話。",
+            "魚看到我，一定覺得很奇怪。"
+          ],
+          "a": 1,
+          "ex": "游過是可以直接觀察到的動作，其餘是猜測。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140208",
+            "vocabularyAnchor": [
+              "珊瑚",
+              "小丑魚"
+            ],
+            "skillTarget": "觀察與主觀猜測區分",
+            "semanticId": "b-l08:114:reading:2",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [],
