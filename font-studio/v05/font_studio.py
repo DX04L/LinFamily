@@ -135,16 +135,34 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
     if not labels or len(labels)!=len(samples): raise ValueError('FS-SAMPLE-001: invalid sample pairing')
     if any(b.shape!=(N,N) or b.sum()<8 for b in samples): raise ValueError('FS-SAMPLE-002: invalid glyph masks')
     sources=[]; full_cjk=target is None; wanted=list(dict.fromkeys((target or "")+labels))
+    reviewed=source_type=='reviewed_samples'
+    required=set(target or '')|set(repertoire.EXTRA+' ') if reviewed and target is not None else set()
     for path,index in candidates:
         with TTFont(path,fontNumber=index,lazy=True) as tt: cmap=tt.getBestCmap()
-        if not all(ord(c) in cmap for c in labels): continue
+        if required and any(ord(c) not in cmap for c in required): continue
+        accepted=[i for i,c in enumerate(labels) if ord(c) in cmap]
+        if reviewed:
+            if len({labels[i] for i in accepted})<4: continue
+        elif len(accepted)!=len(labels): continue
         f=ImageFont.truetype(str(path),N,index=index)
-        bases=[render(f,c) for c in labels]
-        score=float(np.mean([distance(a,b) for a,b in zip(samples,bases)]))
+        bases=[render(f,labels[i]) for i in accepted]
+        score=float(np.mean([distance(samples[i],b) for i,b in zip(accepted,bases)]))
         coverage=sum(0x3400<=cp<=0x9fff for cp in cmap) if full_cjk else sum(ord(c) in cmap for c in wanted)
-        sources.append((score,-coverage,str(path),index,f,cmap,bases))
-    if not sources: raise ValueError('No candidate covers the sample transcription')
-    sources.sort(key=(lambda a:(a[0],a[1])) if full_cjk else (lambda a:(a[1],a[0]))); score,_,path,index,f,cmap,bases=sources[0]
+        sources.append((score,-coverage,str(path),index,f,cmap,bases,accepted))
+    if not sources:
+        if reviewed: raise ValueError('FS-BASE-008: no base covers the target repertoire and four distinct samples')
+        raise ValueError('No candidate covers the sample transcription')
+    if reviewed:
+        # Small coverage penalty, prefer comparable sample evidence; do not sacrifice target completeness.
+        sources.sort(key=lambda a:(a[0]+4*(1-len(a[7])/len(labels)),-len(a[7]),a[1]))
+    else:
+        sources.sort(key=(lambda a:(a[0],a[1])) if full_cjk else (lambda a:(a[1],a[0])))
+    score,_,path,index,f,cmap,bases,accepted=sources[0]
+    excluded=[i for i in range(len(labels)) if i not in set(accepted)]
+    if reviewed:
+        labels=''.join(labels[i] for i in accepted)
+        samples=[samples[i] for i in accepted]
+        wanted=list(dict.fromkeys((target or "")+labels))
     if full_cjk: wanted=list(dict.fromkeys(labels+"".join(chr(cp) for cp in sorted(cmap) if 0x3400<=cp<=0x9fff)))
     ratios=np.clip(np.median([width(a)/width(b) for a,b in zip(samples,bases)],axis=0),.4,2.4)
     shape=shape_style.fit(samples,bases)
@@ -200,6 +218,9 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
         else: missing.append(c)
     compile_font(generated,output,name,(path,index) if delivery else None)
     report={'version':'0.4','transcription_source':source_type,'ocr_min_word_confidence':ocr_confidence,'topology_guard_enabled':guard_topology,'style_full_count':len(inferred)-len(reduced)-len(fallback),'style_reduced':reduced,'style_fallback':fallback,'shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'charset_scope':'selected base font BMP CJK (U+3400–U+9FFF)' if full_cjk else 'explicit target','target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
+    if reviewed:
+        report['excluded_base_sample_indices']=excluded
+        report['accepted_sample_count']=len(labels)
     if delivery:
         report['method']='paired skeleton landmarks, optional median-guided curvature and endpoint profiles, topology guard'
         report['guide_applied']=[c for c in registered if c not in fallback]
