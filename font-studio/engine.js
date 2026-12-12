@@ -42,7 +42,7 @@ onmessage=async({data:{photo,text,scope,pages,records}})=>{
     py.FS.writeFile('stroke_registration_v2.py',registrationModule)
     py.FS.writeFile('repertoire.py',repertoireModule)
     let extra={status:'not-requested'};
-    if(pages){
+    if(pages&&scope!=='extended'){
       postMessage({status:'正在準備額外楷體骨架（無法下載時使用既有字庫）…'});
       extra=await optionalSkeleton();
       if(extra.status==='verified'){
@@ -50,6 +50,7 @@ onmessage=async({data:{photo,text,scope,pages,records}})=>{
         py.FS.writeFile('WenKaiTC-OFL.txt',extra.license);
       }
     }
+    else if(pages&&scope==='extended')extra={status:'insufficient-13000-coverage'};
     py.globals.set('extra_skeleton',extra.status==='verified');
     if(pages){for(let i=0;i<pages.length;i++)py.FS.writeFile('page'+i+'.png',new Uint8Array(pages[i]));}
     else py.FS.writeFile('input.png',new Uint8Array(photo))
@@ -104,6 +105,7 @@ json.dumps(r)
     else if(/FS-SAMPLE-/.test(message)) detail='FS-SAMPLE-001：樣本與文字對應無效，請重新確認。';
     else if(/Too many characters/.test(message)) detail='FS-SAMPLE-005：單張手動模式最多 40 字，請改用整頁辨識。';
     else if(/Segmentation|Empty/.test(message)) detail='FS-SEG-006：無法可靠切字，請改用逐字確認或裁切圖片。';
+    else if(/FS-BASE-008/.test(message)) detail='FS-BASE-008：沒有同時涵蓋目標字庫與四種有效樣本的骨架，請增加常用字樣本。';
     else if(/No candidate covers/.test(message)) detail='FS-BASE-007：目前骨架字庫未涵蓋樣本中的字，請排除罕見字後重試。';
     else detail='FS-GENERATE-008：字形計算失敗，請先以較少的有效樣本及快速試樣重試。';
     console.warn('Font Studio failed at '+stage);
