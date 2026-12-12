@@ -7,7 +7,7 @@
 | 科目 | 驗收入口 | 交接紀錄 |
 |---|---|---|
 | 自然與社會 | [三上／三下題庫試做（免登入）](https://0fe0ae80.linfamily.pages.dev/learn-hannah/school/grade3-review) | [題庫與相容性](./GRADE3-BANK-AUDIT.md)、[自然歷屆研究](./GRADE3-SCIENCE-HISTORICAL-REPORT.md)、[社會歷屆研究](./GRADE3-SOCIAL-HISTORICAL-REPORT.md)、[自然原創紙筆探究 8 題](./GRADE3-SCIENCE-PRACTICAL-SUPPLEMENT.md)、[社會原創紙筆探究 8 題](./GRADE3-SOCIAL-PRACTICAL-SUPPLEMENT.md)、[#120](https://github.com/DX04L/LinFamily/pull/120) |
-| 國語 | [上冊字詞與下冊新題（免登入）](https://0170095a.linfamily.pages.dev/learn-hannah/chinese/3gd/coverage-review) | [國語 12/12 紀錄](https://github.com/DX04L/LinFamily/blob/623ffc998e23358e8f54f62b1057177ecb358ba6/learn-hannah/chinese/3gd/DEC12-COVERAGE-AUDIT.md)、[#138](https://github.com/DX04L/LinFamily/pull/138) |
+| 國語 | [上冊字詞與下冊新題（免登入）](https://0170095a.linfamily.pages.dev/learn-hannah/chinese/3gd/coverage-review) | [國語 12/12 紀錄](https://github.com/DX04L/LinFamily/blob/623ffc998e23358e8f54f62b1057177ecb358ba6/learn-hannah/chinese/3gd/DEC12-COVERAGE-AUDIT.md)、[國語原創代表題 5 題](./GRADE3-CHINESE-REPRESENTATIVE-SUPPLEMENT.md)、[#138](https://github.com/DX04L/LinFamily/pull/138) |
 | 數學 | [統計表滿分挑戰](https://d9d400d3.linfamily.pages.dev/learn-hannah/school/exam?subject=math&lesson=b-statistics&mode=coverage)；補件：[圓弧秤](https://0918a640.linfamily.pages.dev/learn-hannah/math/b-weight/)、[指針鐘](https://0918a640.linfamily.pages.dev/learn-hannah/math/b-time/) | [數學查漏](https://github.com/DX04L/LinFamily/blob/51a9690d795d48220fc51252b39b25c938f69108/learn-hannah/math/2026-12-12-EDUCATION-AUDIT.md)、[紙筆實作與歷屆核對](./GRADE3-MATH-PRACTICAL-REPORT.md)、[秤與時鐘補件](https://github.com/DX04L/LinFamily/blob/6fa79e5c6c3c4425dd58e10cde54a6f688a7760f/learn-hannah/math/2026-12-12-DIAL-ASSESSMENT.md)、[#137](https://github.com/DX04L/LinFamily/pull/137)、[#139](https://github.com/DX04L/LinFamily/pull/139) |
 
 ## 發布前要分清的狀態
@@ -19,4 +19,4 @@
 
 下一次更新先核對上述候選的精確提交及部署，再登記新增卷的可讀與分析狀態、確認的出版社/年度、去重依據、待查圖影與答案、代表題定位與真實組卷結果。
 
-後續候選與主驗收版分開：[#140](https://github.com/DX04L/LinFamily/pull/140) 是根據教育部 114 下南一同課詞表，疊在 #138 上的歷史字詞補充，不是 115 下書單，也不替換表中的 #138 驗收網址。後續實做、測試與可見驗收版本請以各草稿的最新紀錄為準。
+後續候選與主驗收版分開：[#140](https://github.com/DX04L/LinFamily/pull/140) 是根據教育部 114 下南一同課詞表，疊在 #138 上的歷史字詞補充，不是 115 下書單，也不替換表中的 #138 驗收網址。#140 可另外開[三下第 10 課生字書寫](https://57ba0152.linfamily.pages.dev/learn-hannah/chinese/3gd/#/b-l10/handwriting)；該原站課程需已開通的學校帳號，未代為測試分支登入。後續實做、測試與可見驗收版本請以各草稿的最新紀錄為準。
