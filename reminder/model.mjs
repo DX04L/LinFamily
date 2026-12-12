@@ -8,4 +8,5 @@ export function setCommand(row,title,at,id){
 }
 export function cancelCommand(row){return {action:'cancel',id:row.id,source:row.source,rev:row.rev+1}}
 export function localInput(ms){const d=new Date(ms);return new Date(ms-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
-export const sourceName=s=>({'manual':'Reminder · 手動新增','lf-todo':'LF · 待辦事項','dx-todo':'DX · 待辦事項','pinky-brain-dump':'Pinky · Brain Dump','brain-dump':'Brain Dump','second-brain':'Second Brain','calendar':'行事曆'}[s]||s);
+const names=Object.freeze({'manual':'Reminder · 手動新增','lf-todo':'LF · 待辦事項','dx-todo':'DX · 待辦事項','pinky-brain-dump':'Pinky · Brain Dump','brain-dump':'Brain Dump','second-brain':'Second Brain','calendar':'行事曆'});
+export const sourceName=s=>Object.hasOwn(names,s)?names[s]:s;
