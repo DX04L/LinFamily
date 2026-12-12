@@ -274,6 +274,56 @@
         "推",
         "羨"
       ]
+    },
+    {
+      "c": "彎",
+      "zy": "ㄨㄢ",
+      "rad": "弓",
+      "total": 22,
+      "rs": 19,
+      "words": [
+        "彎曲"
+      ],
+      "blank": "依注音選字：＿曲（ㄨㄢ）",
+      "look": [
+        "容",
+        "鐵",
+        "環"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140202",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%BD%8E"
+      }
+    },
+    {
+      "c": "容",
+      "zy": "ㄖㄨㄥˊ",
+      "rad": "宀",
+      "total": 10,
+      "rs": 7,
+      "words": [
+        "笑容"
+      ],
+      "blank": "依注音選字：笑＿（ㄖㄨㄥˊ）",
+      "look": [
+        "鐵",
+        "環",
+        "碗"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140202",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%AE%B9"
+      }
     }
   ],
   "ci": [
@@ -312,6 +362,115 @@
       "mean": "彎成卷狀",
       "sent": "小狗有[]的毛。",
       "contextOriginal": true
+    },
+    {
+      "w": "洋娃娃",
+      "mean": "做成小孩或人物模樣的玩具",
+      "sent": "妹妹幫[]換上一件小外套。",
+      "zy": [
+        "ㄧㄤˊ",
+        "ㄨㄚˊ",
+        "˙ㄨㄚ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140202",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "捲髮",
+      "mean": "彎彎的、不筆直的頭髮",
+      "sent": "那個戴髮箍的小女孩有一頭[]。",
+      "zy": [
+        "ㄐㄩㄢˇ",
+        "ㄈㄚˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140202",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "躺下",
+      "mean": "讓身體平放在床、地面或其他平面上",
+      "sent": "做完伸展後，我在墊子上[]休息。",
+      "zy": [
+        "ㄊㄤˇ",
+        "ㄒㄧㄚˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140202",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "裙子",
+      "mean": "從腰部垂下來的衣物，沒有分成兩條褲管",
+      "sent": "她在表演時穿著藍色的[]。",
+      "zy": [
+        "ㄑㄩㄣˊ",
+        "˙ㄗ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140202",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "參加",
+      "mean": "加入某項活動或團體",
+      "sent": "我們下週要[]校內朗讀比賽。",
+      "zy": [
+        "ㄘㄢ",
+        "ㄐㄧㄚ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140202",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "笑容",
+      "mean": "笑的時候臉上表現出的樣子",
+      "sent": "收到同學的卡片後，她露出[]。",
+      "zy": [
+        "ㄒㄧㄠˋ",
+        "ㄖㄨㄥˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140202",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -581,5 +740,31 @@
   "extend": [
     "介紹你最喜歡的玩具，說明它的外形、玩法與你喜歡它的原因。"
   ],
-  "researchStatus": "可讀同課線上選擇題；非正式學校段考卷"
+  "researchStatus": "可讀同課線上選擇題；非正式學校段考卷",
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140202",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 9,
+    "addedCharacters": [
+      "彎",
+      "容"
+    ],
+    "addedWords": [
+      "洋娃娃",
+      "捲髮",
+      "躺下",
+      "裙子",
+      "參加",
+      "笑容"
+    ],
+    "previousOtherCharacters": [
+      "環",
+      "服"
+    ]
+  }
 }

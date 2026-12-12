@@ -312,6 +312,152 @@
       "mean": "像雪一樣白",
       "sent": "天空飄著[]的雲。",
       "contextOriginal": true
+    },
+    {
+      "w": "調色盤",
+      "mean": "畫畫時盛放、混合顏料的盤子",
+      "sent": "畫水彩之前，我把顏料擠到[]上。",
+      "zy": [
+        "ㄊㄧㄠˊ",
+        "ㄙㄜˋ",
+        "ㄆㄢˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "擠滿",
+      "mean": "人或東西密集地塞滿一個地方",
+      "sent": "放學時間，校門外[]等候的家長。",
+      "zy": [
+        "ㄐㄧˇ",
+        "ㄇㄢˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "攪動",
+      "mean": "使液體或混合物轉動起來",
+      "sent": "用湯匙[]清水，底下的糖會慢慢溶開。",
+      "zy": [
+        "ㄐㄧㄠˇ",
+        "ㄉㄨㄥˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "一抹",
+      "mean": "形容少量而能看見的色彩或痕跡",
+      "sent": "清晨的天空出現[]橘紅色。",
+      "zy": [
+        "ㄧ",
+        "ㄇㄛˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "金字塔",
+      "mean": "底部寬而向上收尖、外形像「金」字的大型建築",
+      "sent": "博物館的模型展示了埃及的[]。",
+      "zy": [
+        "ㄐㄧㄣ",
+        "ㄗˋ",
+        "ㄊㄚˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "教堂",
+      "mean": "基督宗教信徒聚會、敬拜的場所",
+      "sent": "街角的[]今天傳出詩歌聲。",
+      "zy": [
+        "ㄐㄧㄠˋ",
+        "ㄊㄤˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "彩霞",
+      "mean": "日出或日落附近呈現多種顏色的雲霞",
+      "sent": "夕陽落下前，天空染上一片[]。",
+      "zy": [
+        "ㄘㄞˇ",
+        "ㄒㄧㄚˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "雲霄",
+      "mean": "形容很高的天空",
+      "sent": "遠方的山峰高聳，彷彿直入[]。",
+      "zy": [
+        "ㄩㄣˊ",
+        "ㄒㄧㄠ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -610,5 +756,27 @@
         ]
       }
     ]
+  },
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140207",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 9,
+    "addedCharacters": [],
+    "addedWords": [
+      "調色盤",
+      "擠滿",
+      "攪動",
+      "一抹",
+      "金字塔",
+      "教堂",
+      "彩霞",
+      "雲霄"
+    ],
+    "previousOtherCharacters": []
   }
 }

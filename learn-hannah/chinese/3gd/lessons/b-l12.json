@@ -194,6 +194,356 @@
         "遮",
         "躲"
       ]
+    },
+    {
+      "c": "淋",
+      "zy": "ㄌㄧㄣˊ",
+      "rad": "水",
+      "total": 11,
+      "rs": 8,
+      "words": [
+        "淋雨"
+      ],
+      "blank": "依注音選字：＿雨（ㄌㄧㄣˊ）",
+      "look": [
+        "易",
+        "側",
+        "吞"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%B7%8B"
+      }
+    },
+    {
+      "c": "易",
+      "zy": "ㄧˋ",
+      "rad": "日",
+      "total": 8,
+      "rs": 4,
+      "words": [
+        "容易"
+      ],
+      "blank": "依注音選字：容＿（ㄧˋ）",
+      "look": [
+        "側",
+        "吞",
+        "旗"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%98%93"
+      }
+    },
+    {
+      "c": "側",
+      "zy": "ㄘㄜˋ",
+      "rad": "人",
+      "total": 11,
+      "rs": 9,
+      "words": [
+        "側面"
+      ],
+      "blank": "依注音選字：＿面（ㄘㄜˋ）",
+      "look": [
+        "吞",
+        "旗",
+        "砂"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%81%B4"
+      }
+    },
+    {
+      "c": "吞",
+      "zy": "ㄊㄨㄣ",
+      "rad": "口",
+      "total": 7,
+      "rs": 4,
+      "words": [
+        "吞下"
+      ],
+      "blank": "依注音選字：＿下（ㄊㄨㄣ）",
+      "look": [
+        "旗",
+        "砂",
+        "砌"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%90%9E"
+      }
+    },
+    {
+      "c": "旗",
+      "zy": "ㄑㄧˊ",
+      "rad": "方",
+      "total": 14,
+      "rs": 10,
+      "words": [
+        "旗子"
+      ],
+      "blank": "依注音選字：＿子（ㄑㄧˊ）",
+      "look": [
+        "砂",
+        "砌",
+        "館"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%97%97"
+      }
+    },
+    {
+      "c": "砂",
+      "zy": "ㄕㄚ",
+      "rad": "石",
+      "total": 9,
+      "rs": 4,
+      "words": [
+        "砂岩"
+      ],
+      "blank": "依注音選字：＿岩（ㄕㄚ）",
+      "look": [
+        "砌",
+        "館",
+        "建"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%A0%82"
+      }
+    },
+    {
+      "c": "砌",
+      "zy": "ㄑㄧˋ",
+      "rad": "石",
+      "total": 9,
+      "rs": 4,
+      "words": [
+        "堆砌"
+      ],
+      "blank": "依注音選字：堆＿（ㄑㄧˋ）",
+      "look": [
+        "館",
+        "建",
+        "華"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%A0%8C"
+      }
+    },
+    {
+      "c": "館",
+      "zy": "ㄍㄨㄢˇ",
+      "rad": "食",
+      "total": 16,
+      "rs": 8,
+      "words": [
+        "圖書館"
+      ],
+      "blank": "依注音選字：圖書＿（ㄍㄨㄢˇ）",
+      "look": [
+        "建",
+        "華",
+        "社"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%A4%A8"
+      }
+    },
+    {
+      "c": "建",
+      "zy": "ㄐㄧㄢˋ",
+      "rad": "廴",
+      "total": 9,
+      "rs": 6,
+      "words": [
+        "建築"
+      ],
+      "blank": "依注音選字：＿築（ㄐㄧㄢˋ）",
+      "look": [
+        "華",
+        "社",
+        "區"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%BB%BA"
+      }
+    },
+    {
+      "c": "華",
+      "zy": "ㄏㄨㄚˊ",
+      "rad": "艸",
+      "total": 12,
+      "rs": 8,
+      "words": [
+        "萬華"
+      ],
+      "blank": "依注音選字：萬＿（ㄏㄨㄚˊ）",
+      "look": [
+        "社",
+        "區",
+        "擋"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%8F%AF"
+      }
+    },
+    {
+      "c": "社",
+      "zy": "ㄕㄜˋ",
+      "rad": "示",
+      "total": 8,
+      "rs": 3,
+      "words": [
+        "社區"
+      ],
+      "blank": "依注音選字：＿區（ㄕㄜˋ）",
+      "look": [
+        "區",
+        "擋",
+        "商"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%A4%BE"
+      }
+    },
+    {
+      "c": "區",
+      "zy": "ㄑㄩ",
+      "rad": "匸",
+      "total": 11,
+      "rs": 9,
+      "words": [
+        "社區"
+      ],
+      "blank": "依注音選字：社＿（ㄑㄩ）",
+      "look": [
+        "擋",
+        "商",
+        "騎"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%8D%80"
+      }
+    },
+    {
+      "c": "擋",
+      "zy": "ㄉㄤˇ",
+      "rad": "手",
+      "total": 16,
+      "rs": 13,
+      "words": [
+        "擋雨"
+      ],
+      "blank": "依注音選字：＿雨（ㄉㄤˇ）",
+      "look": [
+        "商",
+        "騎",
+        "樓"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%93%8B"
+      }
+    },
+    {
+      "c": "商",
+      "zy": "ㄕㄤ",
+      "rad": "口",
+      "total": 11,
+      "rs": 8,
+      "words": [
+        "商店"
+      ],
+      "blank": "依注音選字：＿店（ㄕㄤ）",
+      "look": [
+        "騎",
+        "樓",
+        "柱"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%95%86"
+      }
     }
   ],
   "ci": [
@@ -232,6 +582,150 @@
       "mean": "可以暫時安頓或居住的地方",
       "sent": "旅途中找到[]。",
       "contextOriginal": true
+    },
+    {
+      "w": "容易",
+      "mean": "不太困難，或發生的可能性較高",
+      "sent": "這個結很鬆，解開很[]。",
+      "zy": [
+        "ㄖㄨㄥˊ",
+        "ㄧˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "側面",
+      "mean": "物體左右兩邊的那一面",
+      "sent": "從盒子的[]，可以看到一個小提把。",
+      "zy": [
+        "ㄘㄜˋ",
+        "ㄇㄧㄢˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "砂岩",
+      "mean": "由砂粒長時間聚合而形成的岩石",
+      "sent": "這塊[]表面摸起來有細細的顆粒。",
+      "zy": [
+        "ㄕㄚ",
+        "ㄧㄢˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "堆砌",
+      "mean": "把材料一層一層堆疊起來",
+      "sent": "工人用石塊逐層[]成矮牆。",
+      "zy": [
+        "ㄉㄨㄟ",
+        "ㄑㄧˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "建築",
+      "mean": "房屋等建造出來的設施，也可以指建造的動作",
+      "sent": "車站旁那座紅磚[]，以前是一間倉庫。",
+      "zy": [
+        "ㄐㄧㄢˋ",
+        "ㄓㄨˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "萬華",
+      "mean": "臺北市的一個行政區",
+      "sent": "我們搭車到臺北市的[]訪問老街店家。",
+      "zy": [
+        "ㄨㄢˋ",
+        "ㄏㄨㄚˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "社區",
+      "mean": "住在同一區域、生活有關聯的人群或地方",
+      "sent": "我們[]的居民約好週末一起整理花圃。",
+      "zy": [
+        "ㄕㄜˋ",
+        "ㄑㄩ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "商店",
+      "mean": "買賣物品的場所",
+      "sent": "放學後，我到巷口的[]買一本筆記本。",
+      "zy": [
+        "ㄕㄤ",
+        "ㄉㄧㄢˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -529,6 +1023,53 @@
           }
         ]
       }
+    ]
+  },
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140212",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 8,
+    "addedCharacters": [
+      "淋",
+      "易",
+      "側",
+      "吞",
+      "旗",
+      "砂",
+      "砌",
+      "館",
+      "建",
+      "華",
+      "社",
+      "區",
+      "擋",
+      "商"
+    ],
+    "addedWords": [
+      "容易",
+      "側面",
+      "砂岩",
+      "堆砌",
+      "建築",
+      "萬華",
+      "社區",
+      "商店"
+    ],
+    "previousOtherCharacters": [
+      "騎",
+      "樓",
+      "柱",
+      "廊",
+      "撐",
+      "躲",
+      "炎",
+      "拱",
+      "貌"
     ]
   }
 }

@@ -194,6 +194,231 @@
         "岩",
         "泥"
       ]
+    },
+    {
+      "c": "之",
+      "zy": "ㄓ",
+      "rad": "丿",
+      "total": 4,
+      "rs": 3,
+      "words": [
+        "之間"
+      ],
+      "blank": "依注音選字：＿間（ㄓ）",
+      "look": [
+        "降",
+        "令",
+        "將"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E4%B9%8B"
+      }
+    },
+    {
+      "c": "降",
+      "zy": "ㄐㄧㄤˋ",
+      "rad": "阜",
+      "total": 9,
+      "rs": 6,
+      "words": [
+        "下降"
+      ],
+      "blank": "依注音選字：下＿（ㄐㄧㄤˋ）",
+      "look": [
+        "令",
+        "將",
+        "或"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%99%8D"
+      }
+    },
+    {
+      "c": "令",
+      "zy": "ㄌㄧㄥˋ",
+      "rad": "人",
+      "total": 5,
+      "rs": 3,
+      "words": [
+        "命令"
+      ],
+      "blank": "依注音選字：命＿（ㄌㄧㄥˋ）",
+      "look": [
+        "將",
+        "或",
+        "雜"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E4%BB%A4"
+      }
+    },
+    {
+      "c": "將",
+      "zy": "ㄐㄧㄤ",
+      "rad": "寸",
+      "total": 11,
+      "rs": 8,
+      "words": [
+        "即將"
+      ],
+      "blank": "依注音選字：即＿（ㄐㄧㄤ）",
+      "look": [
+        "或",
+        "雜",
+        "質"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%B0%87"
+      }
+    },
+    {
+      "c": "或",
+      "zy": "ㄏㄨㄛˋ",
+      "rad": "戈",
+      "total": 8,
+      "rs": 4,
+      "words": [
+        "或者"
+      ],
+      "blank": "依注音選字：＿者（ㄏㄨㄛˋ）",
+      "look": [
+        "雜",
+        "質",
+        "積"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%88%96"
+      }
+    },
+    {
+      "c": "雜",
+      "zy": "ㄗㄚˊ",
+      "rad": "隹",
+      "total": 18,
+      "rs": 10,
+      "words": [
+        "雜質"
+      ],
+      "blank": "依注音選字：＿質（ㄗㄚˊ）",
+      "look": [
+        "質",
+        "積",
+        "累"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%9B%9C"
+      }
+    },
+    {
+      "c": "質",
+      "zy": "ㄓˊ",
+      "rad": "貝",
+      "total": 15,
+      "rs": 8,
+      "words": [
+        "雜質"
+      ],
+      "blank": "依注音選字：雜＿（ㄓˊ）",
+      "look": [
+        "積",
+        "累",
+        "淚"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%B3%AA"
+      }
+    },
+    {
+      "c": "積",
+      "zy": "ㄐㄧ",
+      "rad": "禾",
+      "total": 16,
+      "rs": 11,
+      "words": [
+        "積累"
+      ],
+      "blank": "依注音選字：＿累（ㄐㄧ）",
+      "look": [
+        "累",
+        "淚",
+        "鹹"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%A9%8D"
+      }
+    },
+    {
+      "c": "累",
+      "zy": "ㄌㄟˇ",
+      "rad": "糸",
+      "total": 11,
+      "rs": 5,
+      "words": [
+        "積累"
+      ],
+      "blank": "依注音選字：積＿（ㄌㄟˇ）",
+      "look": [
+        "淚",
+        "鹹",
+        "蒸"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%B4%AF"
+      }
     }
   ],
   "ci": [
@@ -232,6 +457,80 @@
       "mean": "水的氣態",
       "sent": "水受熱形成[]。",
       "contextOriginal": true
+    },
+    {
+      "w": "下降",
+      "mean": "由高處往低處移動，也可指數量或程度變低",
+      "sent": "太陽下山後，氣溫開始[]。",
+      "zy": [
+        "ㄒㄧㄚˋ",
+        "ㄐㄧㄤˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "岩石",
+      "mean": "地表或地下由礦物等構成的天然固體",
+      "sent": "溪邊有一塊凸出的[]。",
+      "zy": [
+        "ㄧㄢˊ",
+        "ㄕˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "雜質",
+      "mean": "混在主要物質裡的其他物質",
+      "sent": "清除水中的泥沙等[]，能讓水看起來更清澈。",
+      "zy": [
+        "ㄗㄚˊ",
+        "ㄓˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "日積月累",
+      "mean": "每天一點點累積，長時間後變得很多",
+      "sent": "每天記一個新詞，[]就會認識不少詞語。",
+      "zy": [
+        "ㄖˋ",
+        "ㄐㄧ",
+        "ㄩㄝˋ",
+        "ㄌㄟˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -541,6 +840,39 @@
           }
         ]
       }
+    ]
+  },
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140210",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 8,
+    "addedCharacters": [
+      "之",
+      "降",
+      "令",
+      "將",
+      "或",
+      "雜",
+      "質",
+      "積",
+      "累"
+    ],
+    "addedWords": [
+      "下降",
+      "岩石",
+      "雜質",
+      "日積月累"
+    ],
+    "previousOtherCharacters": [
+      "淚",
+      "滴",
+      "泥",
+      "沖"
     ]
   }
 }
