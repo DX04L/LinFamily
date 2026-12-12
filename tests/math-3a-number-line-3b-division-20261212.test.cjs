@@ -16,7 +16,7 @@ test('三上圖形數線／尺、三下減後再除能獨立重算，各測 5 �
   }
  }
 });
-test('補題只在三個指定單元各加一個模板，其他單元模板數保持',()=>{
+test('三個原補題及後續 U4 兩種秤面課程保持模板數',()=>{
  assert.deepEqual([1,2,3,4].map(x=>firstBank(x,3).length),[13,9,9,12]);
- assert.deepEqual([2,3,4].map(x=>midtermBank(x,3).length),[11,9,10]);
+ assert.deepEqual([2,3,4].map(x=>midtermBank(x,3).length),[11,9,12]);
 });
