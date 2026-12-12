@@ -18,6 +18,10 @@ export async function relay(req,f=fetch){
  const path=u.pathname.slice(prefix.length);
  if(req.method==='POST'&&(req.headers.get('origin')!==host||!(req.headers.get('content-type')||'').startsWith('application/json')))return json({error:'origin_denied'},403);
  if(path==='/session'){
+  if(req.method==='GET'){
+   const token=getCookie(req);if(!tokenOK(token))return json({error:'access_denied',diagnostic:'LF_COOKIE_MISSING'},403);
+   try{const r=await f(remote+'/api/session',{headers:{authorization:'Bearer '+token},redirect:'manual'});if(r.ok&&(await r.json())?.ok===true)return json({ok:true});return json({error:'access_denied',diagnostic:'PORTAL_SESSION_INVALID'},403)}catch{return json({error:'portal_unavailable',diagnostic:'PORTAL_UNAVAILABLE'},503)}
+  }
   if(req.method!=='POST')return json({error:'method'},405);
   let body;try{const raw=await req.text();if(raw.length>5000)return json({error:'too_large'},413);body=JSON.parse(raw)}catch{return json({error:'bad_request'},400)}
   if(body?.logout===true)return json({ok:true},200,{'set-cookie':clear});

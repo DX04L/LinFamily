@@ -537,6 +537,7 @@
       document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
     }
 
+    window.lfSecondBrainNotice = code => toast('Second Brain｜'+({LF_AUTH_STATE:'LF 首頁尚未確認登入',LF_SESSION_REPLACED:'LF 登入已變更',LF_COOKIE_MISSING:'授權 Cookie 未送達',AUTH_EMAIL:'Google 帳號不在核准名單',AUTH_CONFIG:'Worker 核准名單未設定',AUTH_TOKEN_INVALID:'登入憑證未通過驗證',AUTH_TOKEN_MISSING:'Worker 未收到憑證',PORTAL_ACCESS_REDIRECT:'舊 Access 攔截',RELAY_UNAVAILABLE:'授權服務未回應'}[code]||'授權未完成')+'（'+code+'）');
     // ---------- 問候與日期 ----------
     function clock() {
       const now = new Date();
@@ -1801,7 +1802,8 @@
   });
   </script>
   <script src="js/lf-pull-refresh.js?v=20261206-2" defer></script>
-  <script src="js/lf-music.js?v=20261212-hymn-shell" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
+  <script src="js/second-brain-home.js?v=20261212-home4" defer></script>
+  <script src="js/lf-music.js?v=20261212-sb-home4" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
   <script src="js/lf-dump.js?v=20261206f" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
 
 <link rel="stylesheet" href="shared/engines/pinky-l/assistant.v1.css">

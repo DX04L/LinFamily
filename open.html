@@ -56,7 +56,7 @@
       document.querySelector('header').hidden = true;
       window.__secondBrainPath = target.pathname;
       if(window.top===window){const home=new URL('/',location.origin);home.searchParams.set('app',location.href);location.replace(home.href);}
-      else {const s=document.createElement('script');s.src='js/second-brain-login.js?v=20261212-shell3';document.body.append(s);}
+      else {let launched=false;try{if(window.top.location.origin===location.origin)launched=window.top.lfOpenSecondBrain?.(target.pathname)===true}catch(_){}if(!launched){const s=document.createElement('script');s.src='js/second-brain-login.js?v=20261212-shell3';document.body.append(s);}}
     } else document.getElementById('f').src = load;
     document.getElementById('ext').href = load; // 框內打不開時，按 ↗ 直接開啟
   }
