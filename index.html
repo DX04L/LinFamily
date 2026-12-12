@@ -51,6 +51,7 @@
   <script src="https://clc-dx04.pages.dev/verse-wait.js?v=20261209-entry2" defer></script>
   <script src="js/firebase-config.js?v=1" defer></script>
   <script src="js/offline-desktop-policy.js?v=1" defer></script>
+  <script src="shared/snapshot/snapshot.v1.js?v=1" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js" defer></script>
@@ -553,8 +554,13 @@
     // 重新整理時，登入和權限還在確認（上面蓋著霧面經文）：底下先擺「這台裝置上次看到的主畫面」，
     // 不要先擺預設桌面，霧面底下看到的排列才會跟確認完一樣（2026-12-01）。
     const LAST_HOME_KEY = 'linfamily_home_last';
+    const Snapshot = window.CLCSnapshotEngine;
+    const SNAP_REV = 'lf-home-20261212-1';
+    const freshHome = owner => Snapshot?.read(localStorage,LAST_HOME_KEY,{revision:SNAP_REV,owner}) || null;
     let roleSettled = false, lastHome = null;
-    try { const c = JSON.parse(localStorage.getItem(LAST_HOME_KEY) || 'null'); if (c && Array.isArray(c.items) && c.items.length) lastHome = c; } catch (_) {}
+    // The previous account's private desktop is never painted before identity is known.
+    try { const email = auth?.currentUser?.email?.toLowerCase(); if (email) lastHome = freshHome(SUPERUSERS.includes(email) ? SUPERUSERS[0] : email); } catch (_) {}
+    window.lfSnapshotStatus = () => { try { return Snapshot?.inspect(JSON.parse(localStorage.getItem(LAST_HOME_KEY)||'null'),{revision:SNAP_REV,owner:role&&user?deskId():undefined}) || {valid:false,reason:'engine-unavailable'}; } catch (_) { return {valid:false,reason:'storage'}; } };
     const finishAuthWait = auth && window.clcVerseWait?.();
     const isSuper = () => role === 'superuser';
     window.isSuperuser = false;
@@ -609,7 +615,7 @@
       user = u && u.email && u.emailVerified ? u : null;
       offlineRoleVerifiedAt = 0;
       if (priorUid && priorUid !== user?.uid) clearOfflineDesk(priorUid);
-      if (!user || (priorUid && priorUid!==user.uid)) clearSecondBrainSession();
+      if (!user || (priorUid && priorUid!==user.uid)) { clearSecondBrainSession(); lastHome=null; try { localStorage.removeItem(LAST_HOME_KEY); } catch (_) {} }
       if (!user) return applyRole('');
       const email = user.email.toLowerCase();
       const signedInUser = user;
@@ -763,7 +769,7 @@
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
     let apps = [HANNAH, Object.assign({}, DX04, { pos: 1 }), { ...HANNAH_BANK, pos: 2 }], needsSeed = false, seeding = false, seededList = ['hannah', 'dx04', 'hannah-bank'];
-    try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); if (Array.isArray(c) && c.length) apps = c; } catch (_) {}
+    try { const c = Snapshot?.read(localStorage,CACHE_KEY+'_snapshot',{revision:SNAP_REV}); if (Array.isArray(c?.items) && c.items.length) apps = c.items; } catch (_) {}
     // 個人桌面：linfamily_desktops/{email}（每人自己排列、新增、移除）。沒有個人桌面時顯示預設桌面（Superuser 編的全部 App）。
     // Superuser 永遠看、編預設桌面＝全部 App。之後要做「哪些 App 給哪些人」時，在預設桌面的 App 上加權限欄位即可。
     const DESK_COL = 'linfamily_desktops';
@@ -812,6 +818,7 @@
       if (tb.value()) applySearch();
     }
     let globalApps = apps, myDesk = null, mySeen = [], deskUnsub = null, deskEmail = '', finishDeskWait;
+    let globalServer = false, deskServer = false;
     const deskKey = () => 'linfamily_desk_' + deskEmail;
     function withHannahBank(items, app = HANNAH_BANK) {
       if (items.some(item => item.id === app.id)) return items;
@@ -821,13 +828,13 @@
       while (occupied.has(pos)) pos++;
       return normalized.concat({ ...app, pos });
     }
-    function showApps() {
+    function showApps(confirmed = false) {
       const bank = globalApps.find(a => a.id === HANNAH_BANK.id);
       const showBank = myDesk && bank && !mySeen.includes(bank.id) && !hiddenFor(bank);
       const items = swapArcade(swapRetired(showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps)));
       apps = items.filter(a => !hiddenFor(a));
       if (!roleSettled && lastHome) apps = swapArcade(lastHome.items); // 還在確認登入：維持上次的主畫面
-      if (role && user && deskEmail) try { lastHome = { email: deskEmail, items: apps }; localStorage.setItem(LAST_HOME_KEY, JSON.stringify(lastHome)); } catch (_) {}
+      if (confirmed && globalServer && deskServer && role && user && deskEmail && Snapshot) { lastHome = Snapshot.stamp({email:deskEmail,items:apps},SNAP_REV,deskEmail); Snapshot.write(localStorage,LAST_HOME_KEY,lastHome); }
       persistOfflineDesk();
       if (slots) { slots.render(); renderNews(); if (!$('panelAll').hidden) renderAll(); }
     }
@@ -877,23 +884,27 @@
       if (email === deskEmail) return showApps();
       finishDeskWait?.();
       if (deskUnsub) { deskUnsub(); deskUnsub = null; }
-      deskEmail = email; myDesk = null;
+      deskEmail = email; myDesk = null; deskServer = false;
+      lastHome = email ? freshHome(email) : null;
       deskKit.start(email && db ? ownerId() : '');
       if (email && db && isSuper() && user.email.toLowerCase() === ME_EMAIL) mergeMyAccounts();
-      if (email) try { const c = JSON.parse(localStorage.getItem('linfamily_look_' + email) || 'null'); if (c) applyLook(c); } catch (_) {} // 先用上次的主題，不閃預設色
+      if (email && lastHome) try { const c = JSON.parse(localStorage.getItem('linfamily_look_' + email) || 'null'); if (c) applyLook(c); } catch (_) {} // 先用上次的主題，不閃預設色
       if (email) {
-        try { const c = JSON.parse(localStorage.getItem(deskKey()) || 'null'); if (Array.isArray(c)) myDesk = c; } catch (_) {}
+        if (lastHome) try { const c = JSON.parse(localStorage.getItem(deskKey()) || 'null'); if (Array.isArray(c)) myDesk = c; } catch (_) {}
         if (db) {
           // If a same-account desk is already cached, refresh in place after the role gate.
           const finish = finishDeskWait = Array.isArray(myDesk) ? (() => {}) : window.clcVerseWait?.();
-          deskUnsub = db.collection(DESK_COL).doc(email).onSnapshot(snap => {
+          deskUnsub = db.collection(DESK_COL).doc(email).onSnapshot({includeMetadataChanges:true},snap => {
+            if (email !== deskEmail) return;
+            deskServer = !!Snapshot?.serverConfirmed(snap.metadata);
+            if (snap.metadata.fromCache && !lastHome && navigator.onLine) return;
             finish?.();
             const d = snap.exists ? snap.data() : null;
             myDesk = d && Array.isArray(d.items) ? d.items.filter(a => a && a.id && a.name) : null;
             mySeen = d && Array.isArray(d.seen) ? d.seen : [];
-            applyLook(d || {}, true);
-            try { if (myDesk) localStorage.setItem(deskKey(), JSON.stringify(myDesk)); else localStorage.removeItem(deskKey()); } catch (_) {}
-            showApps(); appsReady();
+            applyLook(d || {}, deskServer);
+            if (deskServer) try { if (myDesk) localStorage.setItem(deskKey(), JSON.stringify(myDesk)); else localStorage.removeItem(deskKey()); } catch (_) {}
+            showApps(deskServer); appsReady();
           }, err => { finish?.(); console.warn('個人桌面讀取失敗', err); appsReady(); });
         }
       }
@@ -1284,12 +1295,14 @@
     }
     // Global app settings refresh the rendered list without another full-screen lock.
     const finishAppsWait = () => {};
-    if (db) db.collection('linfamily_settings').doc('apps').onSnapshot(snap => {
+    if (db) db.collection('linfamily_settings').doc('apps').onSnapshot({includeMetadataChanges:true},snap => {
+      globalServer = !!Snapshot?.serverConfirmed(snap.metadata);
+      if (snap.metadata.fromCache && navigator.onLine) return;
       finishAppsWait?.();
       const r = fromCloud(snap.exists ? snap.data() : {});
       globalApps = r.items; needsSeed = r.seed; seededList = r.seeded;
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(globalApps)); } catch (_) {}
-      showApps(); seedIfNeeded();
+      if (globalServer) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(globalApps)); } catch (_) {} Snapshot?.write(localStorage,CACHE_KEY+'_snapshot',Snapshot.stamp({items:globalApps},SNAP_REV)); }
+      showApps(globalServer); if (globalServer) seedIfNeeded();
     }, err => { finishAppsWait?.(); console.warn('App 清單讀取失敗（沿用快取）', err); });
 
     function openAppEntries(id) {
