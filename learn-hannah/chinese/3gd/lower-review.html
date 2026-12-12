@@ -51,7 +51,12 @@ if(!location.hostname.endsWith('.linfamily.pages.dev')) {
     el('question').textContent=q.q;
     el('options').replaceChildren();
     el('answer').textContent='';
-    q.opts.forEach((option,index)=>{
+    const order=q.opts.map((option,index)=>({option,index}));
+    for(let i=order.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    order.forEach(({option,index})=>{
       const button=document.createElement('button');
       button.type='button';
       button.textContent=option;
