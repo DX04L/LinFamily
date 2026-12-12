@@ -150,7 +150,22 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
     shape=shape_style.fit(samples,bases)
     profile=stroke_style.fit(samples,[shape_style.warp(b,shape['shear']) for b in bases])
     if guard_topology:
-        shape["alignment"]=alignment.validated(labels,[shape_style.warp(b,shape["shear"]) for b in bases],samples,distance)
+        warped=[shape_style.warp(b,shape["shear"]) for b in bases]
+        shape["alignment"]=alignment.validated(labels,warped,samples,distance)
+        shape["alignment"]["family_scheme"]="v1"
+        if source_type=='reviewed_samples':
+            import stroke_registration_v2 as v2
+            previous=alignment.strokes
+            try:
+                alignment.strokes=v2
+                alternative=alignment.validated(labels,warped,samples,distance)
+            finally:
+                alignment.strokes=previous
+            baseline=shape["alignment"]
+            if alternative.get("enabled") and (not baseline.get("enabled") or alternative.get("validation_gain",0)>baseline.get("validation_gain",0)+.02):
+                alternative["family_scheme"]="v2"
+                shape["alignment"]=alternative
+            shape["alignment_comparison"]={"v1_gain":baseline.get("validation_gain"),"v2_gain":alternative.get("validation_gain"),"selected":shape["alignment"]["family_scheme"]}
     known=dict(zip(labels,samples))
     if source_type=='reviewed_samples':
         # Pick a representative observed glyph, not an average image which can add phantom strokes.
@@ -166,7 +181,15 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
         elif ord(c) in cmap:
             base=render(f,c)
             if guard_topology:
-                field=alignment.guide_field(c,shape["alignment"]) if shape["alignment"]["enabled"] else None
+                ap=shape["alignment"]
+                field=None
+                if ap["enabled"]:
+                    if ap.get("family_scheme")=="v2":
+                        lines=alignment.guides(c)
+                        if lines and ap.get("families"):
+                            field=v2.local_field(lines,ap["families"])
+                    else:
+                        field=alignment.guide_field(c,ap)
                 if field is not None: registered.append(c)
                 specific=dict(shape,alignment=dict(shape['alignment'],local=field))
                 generated[c],strength=topology_guard.guarded_apply(base,specific,profile)
