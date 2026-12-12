@@ -7,7 +7,7 @@
 | 科目 | 驗收入口 | 交接紀錄 |
 |---|---|---|
 | 自然與社會 | [三上／三下題庫試做（免登入）](https://b4dbc6e3.linfamily.pages.dev/learn-hannah/school/grade3-review) | [題庫與相容性](./GRADE3-BANK-AUDIT.md)、[自然歷屆研究](./GRADE3-SCIENCE-HISTORICAL-REPORT.md)、[社會歷屆研究](./GRADE3-SOCIAL-HISTORICAL-REPORT.md)、[自然原創紙筆探究 8 題](./GRADE3-SCIENCE-PRACTICAL-SUPPLEMENT.md)、[社會原創紙筆探究 8 題](./GRADE3-SOCIAL-PRACTICAL-SUPPLEMENT.md)、[#120](https://github.com/DX04L/LinFamily/pull/120) |
-| 國語 | [上冊字詞與下冊新題（免登入）](https://0170095a.linfamily.pages.dev/learn-hannah/chinese/3gd/coverage-review) | [國語 12/12 紀錄](https://github.com/DX04L/LinFamily/blob/623ffc998e23358e8f54f62b1057177ecb358ba6/learn-hannah/chinese/3gd/DEC12-COVERAGE-AUDIT.md)、[國語原創代表題 8 題](./GRADE3-CHINESE-REPRESENTATIVE-SUPPLEMENT.md)、[#138](https://github.com/DX04L/LinFamily/pull/138) |
+| 國語 | [上冊字詞與 10 道原創代表題（免登入）](https://0170095a.linfamily.pages.dev/learn-hannah/chinese/3gd/coverage-review)；[三下 36 道補題（免登入）](https://59113081.linfamily.pages.dev/learn-hannah/chinese/3gd/lower-review) | [國語 12/12 紀錄](https://github.com/DX04L/LinFamily/blob/623ffc998e23358e8f54f62b1057177ecb358ba6/learn-hannah/chinese/3gd/DEC12-COVERAGE-AUDIT.md)、[國語原創代表題 8 題](./GRADE3-CHINESE-REPRESENTATIVE-SUPPLEMENT.md)、[#138](https://github.com/DX04L/LinFamily/pull/138) |
 | 數學 | [統計表滿分挑戰](https://d9d400d3.linfamily.pages.dev/learn-hannah/school/exam?subject=math&lesson=b-statistics&mode=coverage)；補件：[圓弧秤](https://0918a640.linfamily.pages.dev/learn-hannah/math/b-weight/)、[指針鐘](https://0918a640.linfamily.pages.dev/learn-hannah/math/b-time/) | [數學查漏](https://github.com/DX04L/LinFamily/blob/51a9690d795d48220fc51252b39b25c938f69108/learn-hannah/math/2026-12-12-EDUCATION-AUDIT.md)、[紙筆實作與歷屆核對](./GRADE3-MATH-PRACTICAL-REPORT.md)、[秤與時鐘補件](https://github.com/DX04L/LinFamily/blob/6fa79e5c6c3c4425dd58e10cde54a6f688a7760f/learn-hannah/math/2026-12-12-DIAL-ASSESSMENT.md)、[#137](https://github.com/DX04L/LinFamily/pull/137)、[#139](https://github.com/DX04L/LinFamily/pull/139) |
 
 ## 發布前要分清的狀態
@@ -40,3 +40,7 @@
 [國語三下 114 歷史補充的完整交接](https://github.com/DX04L/LinFamily/blob/0ed1a3f86d72f75b944822f8d5231fe354425737/learn-hannah/chinese/3gd/DEC12-LOWER-HISTORICAL-SUPPLEMENT.md)以教育部 114 下南一同課詞表為範圍，在 [#142](https://github.com/DX04L/LinFamily/pull/142) 草稿加入 36 道原創情境題。補 L1／L2／L3／L5／L7／L8／L9，各課可用的不同基礎練習由 38／49／44／44／47／48／44 補到 50；該草稿的三下 12 課皆有至少 50 種基礎候選，實際隨機出題仍可能重複。舊題物件及 ID 保留。補件加入課內練習，不表示全部加入正式模擬考，也不冒稱 115 下用書或考頻。上表 #138 免登入入口保持獨立。
 
 以同一版共用模擬考預演套入 #142，測試增至 **17/17 通過**（含新題不覆蓋舊題、七課三階段練習），無真實帳號或成績寫入。
+
+### 13:00｜國語三下新補題可免登入逐題驗收
+
+[國語三下 36 題試做](https://59113081.linfamily.pages.dev/learn-hannah/chinese/3gd/lower-review) 是 #142 的獨立分支預覽（`27e7f416e1ece197ce11ad28f7c590158f44e8c9`），直接讀實際七課的題庫，不複製另一份題目。用 Chrome 按過 36/36 道正答；另驗答錯解說、下一題跨課、最後一題停用下一步、教育部詞表來源，並在洗牌後從四個位置正確對應原題答案。不下載、不登入、不記成績。驗收頁只供候選版，不跟正式 App 一起發布；#138 原連結沒有改。
