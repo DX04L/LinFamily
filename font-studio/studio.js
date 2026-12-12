@@ -127,7 +127,7 @@ $('go').onclick=async()=>{
     }
     if(rev!==revision)return
     message('正在載入本機字體引擎，首次使用需要一些時間…')
-    worker=active=new Worker('engine.js?v=0.5-candidate3')
+    worker=active=new Worker('engine.js?v=0.5-candidate4')
     const photo=body?await body.arrayBuffer():null
     if(rev!==revision)return
     const {report:r,bytes}=await new Promise((resolve,reject)=>{
@@ -140,7 +140,7 @@ $('go').onclick=async()=>{
         $('bar').value=data.done/data.total
         message('生成與檢查字形中　'+data.done+' / '+data.total)
       }
-      if(pages)worker.postMessage({pages,records,scope:$('scope').value},pages)
+      if(pages)worker.postMessage({pages,records,scope:$('scope').value,pageDiagnostics:pageReview.diagnostics,ocrModelFailures:pageReview.modelFailures},pages)
       else worker.postMessage({photo,text,scope:$('scope').value},[photo])
     })
     if(rev!==revision)return
