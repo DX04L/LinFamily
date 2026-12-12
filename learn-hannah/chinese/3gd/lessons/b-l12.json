@@ -440,5 +440,95 @@
   "extend": [
     "用自己的話說明本課重點。"
   ],
-  "researchStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表"
+  "researchStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表",
+  "patternBank": {
+    "version": "1.3",
+    "status": "candidate-research-incomplete",
+    "scope": "永安國小111三下期末正式原卷選定題位之結構比對；同頁課名支持南一內容對應，未取得正式答卷及同年用書表，不列頻率分母。",
+    "sources": {
+      "YAP111-B-FINAL-ZH": {
+        "title": "高雄市永安國小111學年度三下國語期末評量",
+        "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/111%E4%B8%89%E4%B8%8B%E5%9C%8B%E8%AA%9E%E6%9C%9F%E6%9C%AB%E8%A9%A6%E5%8D%B7.pdf",
+        "year": 111,
+        "term": "b",
+        "editionStatus": "南一內容對應；同年度用書表待核",
+        "sha256": "708289a73b64fc671c845a78fb6b224d84564fdf390fa23bd27e26b7ee46c267",
+        "answerKeyStatus": "未取得校方答卷"
+      }
+    },
+    "patterns": [
+      {
+        "patternId": "b-l12-arcade-feature-evidence",
+        "skill": "sec",
+        "purpose": "用描述線索配對建築並排除相似選項",
+        "typicalQuestion": "從短文比較兩組特色，判斷哪座建築符合兩項線索",
+        "solutionStructure": "先列表整理各建築的材料、外形與用途，再核對所有限制。",
+        "commonError": "只憑一個相同特徵配對，忽略其他線索。",
+        "frequency": {
+          "observedPapers": null,
+          "denominator": null,
+          "observedItemCount": null,
+          "status": "unknown-source-only-not-full-comparability"
+        },
+        "evidence": [
+          {
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "locator": "p1 四4、四7（同題，只記一次）",
+            "access": "readable-school-paper",
+            "verification": "按原卷文字及版面判讀題型；未取得校方標答"
+          }
+        ],
+        "variants": [
+          "基本等價題",
+          "改變情境及推理負荷"
+        ],
+        "difficulty": [
+          1,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "b-l12-arcade-feature-evidence-base",
+            "kind": "representative",
+            "parentPatternId": "b-l12-arcade-feature-evidence",
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "sourceLocator": "p1 四4、四7（同題，只記一次）",
+            "t": "choice",
+            "q": "讀導覽：甲廊道由方柱支撐；乙廊道靠圓柱支撐，地上鋪花磚。哪一處同時有圓柱和花磚？",
+            "opts": [
+              "兩處都是",
+              "只有乙廊道",
+              "只有甲廊道",
+              "兩處都不是"
+            ],
+            "a": 1,
+            "ex": "圓柱與花磚同時是乙的特色；甲使用方柱。",
+            "level": 1,
+            "license": "原創等價題；原卷未取得再利用授權",
+            "verification": "原創題標答依題幹獨立核對，不等於校方標答"
+          },
+          {
+            "sampleId": "b-l12-arcade-feature-evidence-derived",
+            "kind": "derived",
+            "parentPatternId": "b-l12-arcade-feature-evidence",
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "sourceLocator": "p1 四4、四7（同題，只記一次）",
+            "t": "choice",
+            "q": "甲廊道有木柱和布棚，主要提供遮陽；乙廊道有石柱、拱形入口和寬屋簷；丙廊道也有石柱，但入口方正。導覽員說照片中入口是拱形的，廊道由石柱支撐。哪個判斷理由最完整？",
+            "opts": [
+              "是甲，因為甲能遮陽",
+              "是丙，因為丙同樣有石柱",
+              "是乙，因為石柱和拱形入口兩項都吻合",
+              "無法判斷，因為照片沒顯示用途"
+            ],
+            "a": 2,
+            "ex": "丙只符合石柱；乙同時符合石柱與拱形入口，不必先知道用途。",
+            "level": 3,
+            "license": "原創等價題；原卷未取得再利用授權",
+            "verification": "原創題標答依題幹獨立核對，不等於校方標答"
+          }
+        ]
+      }
+    ]
+  }
 }
