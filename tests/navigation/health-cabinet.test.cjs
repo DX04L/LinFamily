@@ -46,7 +46,7 @@ test('health fills the first empty LF slot once, preserving third-party apps and
   assert.equal(result.seed, true);
   assert.deepEqual(result.seeded, [...seeded,'health']);
   assert.deepEqual(result.items, [...old,{
-    id:'health', name:'健康準則', url:'health/', icon:'health/icon.svg', open:false, minRole:'superuser', pos:1
+    id:'health', name:'Vital-X', url:'health/', icon:'health/icon.svg?v=2', open:false, minRole:'superuser', pos:1
   }]);
   assert.equal(fromCloud(result).seed, false);
   assert.deepEqual(plain(fromCloud({...result,items:old}).items),old);
@@ -96,4 +96,15 @@ test('a personalized desktop hides the private app without replacing the user la
   assert.deepEqual(plain(desktop(items,layout,seen,'viewer')), {apps:layout,news:[]});
   assert.deepEqual(plain(desktop(items,layout,[...seen,'health'],'viewer')), {apps:layout,news:[]});
   assert.deepEqual(plain(desktop(items,layout,seen,'')), {apps:layout,news:[]});
+});
+test('Vital-X upgrades an existing private seed once and preserves custom labels and positions',()=>{
+  const {fromCloud}=cabinet();
+  const saved=plain(fromCloud({items:old,seeded}));
+  const item=saved.items.at(-1), previous={...item};
+  Object.assign(item,{name:'健康準則',icon:'health/icon.svg'});
+  const upgraded=plain(fromCloud(saved));
+  assert.deepEqual(upgraded.items.at(-1),previous);
+  assert.equal(fromCloud(upgraded).seed,false);
+  item.name='My journal';
+  assert.deepEqual(plain(fromCloud(saved)).items.at(-1),item);
 });

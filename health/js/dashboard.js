@@ -1,6 +1,6 @@
-import {icon} from './icons.js?v=1';
-import {drawAvatar} from './avatar.js?v=1';
-import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=1';
+import {icon} from './icons.js?v=2';
+import {drawAvatar} from './avatar.js?v=2';
+import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=2';
 
 export const $ = id=>document.getElementById(id);
 export const esc = value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

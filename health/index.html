@@ -4,20 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <title>健康準則 HealthCode · LinFamily</title>
-  <link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+  <title>Vital-X · LinFamily</title>
+  <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css?v=1">
   <link rel="stylesheet" href="css/panels.css?v=1">
+  <link rel="stylesheet" href="css/vital.css?v=2">
   <script src="../js/firebase-config.js?v=1" defer></script>
   <script src="../shared/navigation/share-url.v1.js?v=1" defer></script>
   <script src="../js/lf-menu.js?v=11" defer></script>
-  <script src="js/access.js?v=1" type="module"></script>
+  <script src="js/access.js?v=2" type="module"></script>
 </head>
 <body data-lf-share-url="https://linfamily.pages.dev/health/">
-  <section id="gate" style="text-align:center;padding:15vh 20px"><img src="icon.svg" width="54" alt=""><h2 style="justify-content:center;margin:16px">健康準則</h2><p>正在確認 LinFamily 身分…</p><a href="../" target="_top" class="link">返回 LinFamily</a></section>
+  <section id="gate" style="text-align:center;padding:15vh 20px"><img src="icon.svg?v=2" width="54" alt=""><h2 style="justify-content:center;margin:16px">Vital-X</h2><p>正在確認 LinFamily 身分…</p><a href="../" target="_top" class="link">返回 LinFamily</a></section>
   <div id="private" hidden>
   <header class="site"><div class="wrap">
-    <div class="brand" data-lf-menu-trigger><img src="icon.svg?v=1" width="39" height="39" alt="">健康準則 <span>HealthCode</span></div>
+    <div class="brand" data-lf-menu-trigger><img src="icon.svg?v=2" width="39" height="39" alt="">Vital-X</div>
     <nav aria-label="功能">
       <button class="selected" data-act="home" aria-current="page"><i data-icon="layout-grid"></i>今日總覽</button>
       <button data-act="ledger"><i data-icon="utensils"></i>飲食存摺</button>
@@ -39,13 +40,14 @@
       </div>
       <button class="week" data-act="week"><i data-icon="chart-no-axes-column"></i>每週回顧<i data-icon="chevron-right"></i></button>
     </section>
+    <section id="page" hidden></section>
     <div class="dashboard">
       <section class="twin card">
         <div class="twinhead"><h2><i data-icon="scan"></i>身體分身</h2>
           <button class="icon" data-act="info" title="分身與提示說明" aria-label="分身與提示說明"><i data-icon="info"></i></button>
         </div>
         <div class="visual">
-          <div class="radar" aria-hidden="true"></div><div class="base" aria-hidden="true"></div>
+          <div class="circuits"></div><div class="radar" aria-hidden="true"></div><div class="base" aria-hidden="true"></div>
           <canvas id="avatar" aria-label="健康狀態節點示意人形"></canvas>
           <div id="signals"></div>
         </div>

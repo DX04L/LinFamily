@@ -1,6 +1,6 @@
-import {icon} from './icons.js?v=1';
-import {esc,action,task,shortDate,bars,tip} from './dashboard.js?v=1';
-import {activityPaused,pauseForReading,today,offset,fmt,fields,refs,labs,port,totals,history,caution,percent} from './model.js?v=1';
+import {icon} from './icons.js?v=2';
+import {esc,action,task,shortDate,bars,tip} from './dashboard.js?v=2';
+import {activityPaused,pauseForReading,today,offset,fmt,fields,refs,labs,port,totals,history,caution,percent} from './model.js?v=2';
 
 export function mini(key,glyph,title,id='') {
   return `<button class="icon" data-act="${key}" data-id="${id}" aria-label="${esc(title)}" title="${esc(title)}">${icon(glyph)}</button>`;
@@ -82,7 +82,7 @@ export function details(ctx,key,id) {
     case 'calendar':
       return show('選擇日期',`<label>台灣時間<input id="daySelect" type="date" max="${today()}" min="1900-01-01" value="${date}"></label>`,secondary('home','今天')+primary('pick','前往'));
     case 'info':
-      return show('關於健康準則',card('如何看身體分身','<p>點胸口看飽和脂肪、腹部看能量與糖、腿部看運動。顏色區分類別。人形比例固定，不推估體脂、器官健康或實際體型。</p>')+
+      return show('關於Vital-X',card('如何看身體分身','<p>點胸口看飽和脂肪、腹部看能量與糖、腿部看運動。顏色區分類別。人形比例固定，不推估體脂、器官健康或實際體型。</p>')+
         card('如何理解數字','<p>目標進度依起始、目前和目標體重計算，最多顯示 100%。飲食採份量估算，參考量可自行設定。未設定就只顯示已記錄數量。</p>')+
         card('資料與隱私',`<p>${credit}</p><p>本版使用本機規則，需登入且另外確認才將當次提問或餐照送交 LinFamily AI 服務。照片不存入帳本。語音辨識可能由瀏覽器服務商處理。</p>`)+notice(hint),primary('close','知道了'));
     case 'settings':
