@@ -72,12 +72,12 @@ async function scanPages(){
   const rev=++revision;clearResult();resetReview();busy(true)
   try{
     message('正在準備本機文字辨識…')
-    const review=await scanFontPages(picker.getItems(),{onWorker:w=>active=w,onStatus:message,isCurrent:()=>rev===revision})
+    const review=await scanFontPages(picker.getItems(),{onWorker:w=>{if(rev===revision)active=w},onStatus:message,isCurrent:()=>rev===revision})
     if(!review||rev!==revision)return
     pageReview=review
     renderFontReview($('page-review'),review)
     $('go').textContent='確認樣本並生成'
-    message(review.rows.length?'請核對每個選取的字，再按確認樣本並生成。':'FS-OCR-001：沒有找到可靠單字。可在手動框選區加入至少四種清晰漢字。')
+    message(review.rows.length?'請核對每個選取的字，再按確認樣本並生成。'+(review.modelFailures.length?'（部分 OCR 模型無法載入）':''):'FS-OCR-001：沒有找到可靠單字。可在手動框選區加入至少四種清晰漢字。')
   }catch(e){if(rev===revision)message(e.message?.startsWith('FS-')?e.message:'FS-OCR-003：本機文字辨識失敗，請檢查 OCR 資源或照片格式。')}
   finally{if(rev===revision){active=null;busy(false)}}
 }
@@ -127,7 +127,7 @@ $('go').onclick=async()=>{
     }
     if(rev!==revision)return
     message('正在載入本機字體引擎，首次使用需要一些時間…')
-    worker=active=new Worker('engine.js?v=0.5-candidate1')
+    worker=active=new Worker('engine.js?v=0.5-candidate3')
     const photo=body?await body.arrayBuffer():null
     if(rev!==revision)return
     const {report:r,bytes}=await new Promise((resolve,reject)=>{
