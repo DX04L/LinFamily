@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="shadow"><stop stop-color="#583207" stop-opacity=".4"/><stop offset="1" stop-color="#765225" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bowl" x1="0" y1=".24" x2=".93" y2=".67">
+      <stop stop-color="#7fcfd2"/><stop offset=".19" stop-color="#b1e5de"/><stop offset=".55" stop-color="#68bdc1"/><stop offset=".82" stop-color="#32959e"/><stop offset="1" stop-color="#1f7983"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fcfcdf"/><stop offset=".4" stop-color="#e5f3e5"/><stop offset="1" stop-color="#c8e9de"/></linearGradient>
+    <linearGradient id="oat" x1=".21" x2=".81" y2=".89"><stop stop-color="#fff3c8"/><stop offset=".6" stop-color="#fed88e"/><stop offset="1" stop-color="#e9aa55"/></linearGradient>
+    <radialGradient id="pile" cx=".26" cy=".2" r=".9"><stop stop-color="#ffe9b0"/><stop offset=".6" stop-color="#da9e54"/><stop offset="1" stop-color="#b66731"/></radialGradient>
+    <g id="flake">
+      <path fill="#b76e2d" d="M-10 0Q-6-8 5-6C14-5 13 4 4 7-5 11-13 6-10 0"/>
+      <path fill="url(#oat)" d="M-10-2C-8-7-3-8 2-8 12-8 14 0 6 4-1 8-13 7-10-2"/>
+      <path fill="none" stroke="#ce8b45" stroke-linecap="round" stroke-width="1.65" d="M-5 1Q-3-1 4-3"/>
+      <path fill="none" stroke="#fff6d2" stroke-linecap="round" stroke-width="1.4" d="M-6-3Q-3-6 1-6"/>
+    </g>
+    <g id="cluster">
+      <use xlink:href="#flake" transform="translate(-12 -4) rotate(-29) scale(.85)"/>
+      <use xlink:href="#flake" transform="translate(3 -10) rotate(44)"/>
+      <use xlink:href="#flake" transform="translate(13 2) rotate(-45) scale(.8)"/>
+      <use xlink:href="#flake" transform="translate(-2 6) rotate(14)"/>
+    </g>
+  </defs>
+  <ellipse cx="80" cy="136" rx="69" ry="12" fill="url(#shadow)"/>
+  <path fill="#247a83" d="M46 120L48 130C51 144 108 144 112 130L114 120Z"/>
+  <path fill="url(#bowl)" d="M8 57C8 103 38 133 80 133S152 103 152 57Z"/>
+  <ellipse cx="80" cy="58" rx="72" ry="32" fill="url(#rim)" stroke="#70b1aa" stroke-width="1.6"/>
+  <ellipse cx="80" cy="58" rx="65" ry="26.5" fill="#927040"/>
+  <path fill="url(#pile)" d="M16 62C24 44 33 46 45 33S63 24 71 20C81 15 87 22 98 24 115 26 137 45 144 61 134 93 29 92 16 62"/>
+  <use xlink:href="#cluster" transform="translate(66 34) scale(.94)"/>
+  <use xlink:href="#cluster" transform="translate(98 37) rotate(8)"/>
+  <use xlink:href="#cluster" transform="translate(42 55) rotate(-13)"/>
+  <use xlink:href="#cluster" transform="translate(78 50) rotate(-10)"/>
+  <use xlink:href="#cluster" transform="translate(117 55) rotate(19)"/>
+  <use xlink:href="#flake" transform="translate(40 69) rotate(23) scale(.7)"/>
+  <use xlink:href="#cluster" transform="translate(62 68) rotate(3) scale(.85)"/>
+  <use xlink:href="#cluster" transform="translate(97 66) rotate(-8) scale(.91)"/>
+  <use xlink:href="#flake" transform="translate(121 69) rotate(6) scale(.65)"/>
+  <path fill="none" stroke="#eff9e9" stroke-width="4.5" stroke-linecap="round" d="M14 65C25 94 134 94 146 65"/>
+  <path fill="none" stroke="#d7fbef" stroke-width="5.4" stroke-linecap="round" opacity=".73" d="M25 87Q32 101 43 108"/>
+  <path fill="none" stroke="#1e828b" stroke-width="3" stroke-linecap="round" opacity=".6" d="M55 125Q102 142 134 101"/>
+  <use xlink:href="#flake" transform="translate(121 131) rotate(-33) scale(1.07)"/>
+  <use xlink:href="#flake" transform="translate(139 132) rotate(22) scale(.77)"/>
+  <use xlink:href="#flake" transform="translate(128 141) scale(.77)"/>
+</svg>

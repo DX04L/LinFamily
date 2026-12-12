@@ -1,0 +1,73 @@
+import {icon} from './icons.js?v=1';
+import {drawAvatar} from './avatar.js?v=1';
+import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=1';
+
+export const $ = id=>document.getElementById(id);
+export const esc = value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const action = (key,label,cls='link')=>`<button class="${cls}" data-act="${key}">${label}</button>`;
+export const shortDate = d=>new Date(d).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei',month:'long',day:'numeric',weekday:'short'});
+const color = {fat:'pink',sugar:'orange',carbs:'blue'};
+const track=(value, max)=>`<span class="track"><span style="width:${percent(value,max)}"></span></span>`;
+const amount=(value, max)=>max? (value>max?`超出 ${fmt(value-max)}`:`剩餘 ${fmt(max-value)}`):`已記 ${fmt(value)}`;
+const heading=(glyph,label,action,extra='')=>`<button class="boxhead" data-act="${action}"><h2>${icon(glyph)}${label}</h2>${extra}${icon('chevron-right')}</button>`;
+export function task(item,i,wide=false) {
+  const glyph = item.id==='walk'?'footprints':item.id==='push'?'dumbbell':'person-standing';
+  const [count,note]=item.detail.split(' · ');
+  return `<button class="task ${item.done?'done':''}" data-act="toggle" data-id="${i}" aria-pressed="${item.done}">
+    <span class="exercise ${glyph}">${icon(glyph)}</span><span class="tasktext">${esc(item.name)}${wide&&note?`<small>${esc(note)}</small>`:''}</span>
+    <span>${esc(count)}</span><span class="check">${icon('check')}</span></button>`;
+}
+export function bars(t,p) {
+  return refs.slice(1).map(k=>{
+    const partial=k==='sugar'&&t.unknown;
+    const a=partial&&t[k]===0?'未知':`<b>${partial?'≥ ':''}${fmt(t[k])}</b>${p[k]?' / '+p[k]:''} g`;
+    return `<div class="macro ${color[k]}"><div><span>${fields[k][0]}${partial?' *':''}</span><span>${a}</span></div>${track(t[k],p[k])}</div>`;
+  }).join('');
+}
+function signal(cls,action,glyph,label,caption) {
+  return `<div class="signal ${cls}"><span class="leader"></span>
+    <button class="node" data-act="${action}" aria-label="${label}" title="${label}"><span></span></button>
+    <button data-act="${action}" class="callout"><span class="glyph">${icon(glyph)}</span>
+    <span><b>${label}</b><small>${caption}</small></span>${icon('chevron-right')}</button></div>`;
+}
+let colorMode;
+export function render({data,date,mode}) {
+  const {profile:p,progress}=history(data,date), day=data.days[date]||{},t=totals(day);
+  const isToday=date===today(),paused=activityPaused(data,date);
+  $('mode').innerHTML=(mode==='demo'?'示範模式':mode==='local'?'本機加密':'暫存模式')+icon('chevron-down');
+  const dark=document.documentElement.classList.contains('dark');
+  $('theme').innerHTML=icon(dark?'sun':'moon');
+  $('theme').title=dark?'切換為淺色':'切換為深色';
+  $('theme').setAttribute('aria-label',$('theme').title);
+  $('date').innerHTML=`<strong>${isToday?'今天':date===offset(today(),-1)?'昨天':'回顧'}</strong><span>${shortDate(date)}</span>${icon('calendar-days')}`;
+  $('next').disabled=isToday;
+  if (colorMode!==dark){ drawAvatar($('avatar'),dark); colorMode=dark; }
+  $('signals').innerHTML=signal('pink','heart','heart-pulse','心血管',`飽和脂肪${p.fat? (t.fat>p.fat?"超":"餘") : "約"} ${fmt(p.fat?Math.abs(p.fat-t.fat):t.fat)} g`)+
+    signal('orange','energy','zap','能量代謝',amount(t.kcal,p.kcal)+' kcal')+
+    signal('blue','plan','biceps-flexed','肌力活動',paused?'活動已暫停':t.count?`已完成 ${t.done} / ${t.count} 項`:'建立運動課表');
+  $('weight').innerHTML=`<span class="wval"><span>目前體重</span><b>${fmt(p.weight)} <small>kg</small></b></span>
+    <span class="wprogress"><span>${p.target&&p.weight?'目標進度 '+percent(progress,1):'設定體重目標'}</span>${track(progress,1)}</span>
+    <span class="wval"><span>目標體重</span><b>${fmt(p.target)} <small>kg</small></b></span>${icon('chevron-right')}`;
+  const over=p.kcal&&p.kcal<t.kcal;
+  $('budget').innerHTML=heading('utensils','飲食存摺','ledger',`<span class="note">${p.kcal?'參考量 '+fmt(p.kcal)+' kcal':'設定參考量'}</span>`)+
+    `<div class="nutrition"><button class="ring ${over?'over':''}" data-act="energy">
+    <svg viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09aa95"/><stop offset="1" stop-color="#48d7b5"/></linearGradient></defs>
+    <circle cx="70" cy="70" r="63"/><circle class="arc" cx="70" cy="70" r="63" stroke="url(#shade)" pathLength="100" stroke-dasharray="${percent(t.kcal,p.kcal).slice(0,-1)} 100"/></svg>
+    ${icon('flame')}<strong>${fmt(t.kcal)}</strong><span>已攝取 kcal</span></button>
+    <div class="macros">${bars(t,p)}${t.unknown?'<small>* 部分添加糖未知</small>':''}</div></div>`;
+  $('portfolio').innerHTML=heading('sprout','組合飲食','port',`<span class="note">已記錄 <b>${t.tags.size} / 4</b> 項</span>`)+
+    `<div class="ingredients">${Object.entries(port).map(([key,[label]])=>`<button data-act="port" class="${t.tags.has(key)?'hit':''}" aria-label="${label}，${t.tags.has(key)?'已記錄':'未記錄'}">
+    <span><img src="art/${key}.svg?v=1" alt=""><i>${icon('check')}</i></span>${label}</button>`).join('')}</div>`;
+
+  $('activity').innerHTML=heading('dumbbell',isToday?'今日運動':'當日運動','plan',`<span class="note">${paused?'已暫停':t.count?`已完成 <b>${t.done} / ${t.count}</b> 項`:''}</span>`)+
+    (paused?action('plan','休息一下，確認安全再運動。','empty'):t.count?day.plan.slice(0,2).map((item,i)=>task(item,i)).join('')+
+      (t.count>2?action('plan','另有 '+(t.count-2)+' 項 '+icon('chevron-right')):''):action(isToday?'coach':'plan',isToday?icon('plus')+' 和教練建立課表':'這天沒有安排運動','empty'));
+}
+export function tip(day,p) {
+  const t=totals(day);
+  if (p.sugar&&t.sugar>p.sugar) return '添加糖已超過參考量。下一餐飲料可以選水或無糖茶，照常吃正餐。';
+  if (p.fat&&t.fat>p.fat) return '飽和脂肪已超過參考量。下一餐可以選清蒸豆腐、飯和一份蔬菜，依飽足感調整。';
+  if(p.kcal&&t.kcal>p.kcal) return '熱量已超過參考量。照常用餐，留意飽足感，不必跳餐或加練。';
+  if (t.carbs>p.carbs||day?.meals?.some(m=>m.carbs>=90)) return '餐點的碳水估量較多，不能由此推算血糖。下次可搭配蔬菜和蛋白質。';
+  return t.tags.has('soy')?'下餐想換個口味，可以選烤地瓜、雞肉和燙青菜。':'外食可以搭一份豆腐、毛豆或無糖豆漿，增加植物蛋白。';
+}

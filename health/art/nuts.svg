@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="shadow"><stop stop-color="#703b13" stop-opacity=".36"/><stop offset="1" stop-color="#573100" stop-opacity="0"/></radialGradient>
+    <radialGradient id="almond" cx=".29" cy=".33" r=".8">
+      <stop stop-color="#ffca81"/><stop offset=".28" stop-color="#ee9e55"/><stop offset=".65" stop-color="#cb6727"/><stop offset=".88" stop-color="#aa4b20"/><stop offset="1" stop-color="#8a3414"/>
+    </radialGradient>
+    <radialGradient id="walnut" cx=".35" cy=".25" r=".8">
+      <stop stop-color="#ffe5a2"/><stop offset=".44" stop-color="#ffbf67"/><stop offset=".72" stop-color="#e9953e"/><stop offset="1" stop-color="#b75a24"/>
+    </radialGradient>
+    <linearGradient id="crevice" x1=".1" y1=".2" x2=".86" y2=".78">
+      <stop stop-color="#f4a147"/><stop offset=".5" stop-color="#ad5019"/><stop offset="1" stop-color="#8e3514"/>
+    </linearGradient>
+    <g id="kernel">
+      <path fill="url(#almond)" stroke="#b96528" stroke-width="1.6" d="M-1-48C2-50 31-16 28 14 27 35 12 46-6 44-24 42-31 22-27 3-23-19-6-45-1-48"/>
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#a5451d" opacity=".65" stroke-width="3" d="M1-33Q-16-4-10 20M-19 6Q-18-5-12-16M10-20Q23 3 17 21M3-17Q0-7 1 1M2 11L4 23M-7 27L-5 32"/>
+        <path stroke="#ffda8b" stroke-width="2.8" d="M-5-27Q-13-18-17-5M-12 2L-13 11M-4-6L-5 6M6-25L11-13M8 2L11 16"/>
+        <path stroke="#873812" opacity=".7" stroke-width="2" d="M-21 17Q-20 29-13 34M10 29L8 34M10-5L11-1M22 5L22 13"/>
+      </g>
+    </g>
+    <g id="lobe">
+      <path fill="url(#walnut)" d="M-4-29C-5-42-17-47-24-39-36-40-43-31-40-20-51-12-46 1-39 4-32 7-18 1-20-9-14-13-5-13-4-29"/>
+      <path fill="url(#walnut)" d="M-5-16C-14-20-21-12-17-5-13 2-25 5-29 10-40 5-47 19-40 26-41 35-33 43-24 41-18 48-6 43-6 36-4 30-11 24-6 18 1 13 1 3-4-3 2-6 1-14-5-16"/>
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#ae501b" stroke-width="4.5" d="M-29-32C-33-27-29-23-24-23S-15-24-16-30M-37-10Q-36-16-30-14M-30 17C-22 13-20 21-24 26M-9-6Q-4 4-12 10M-32 29Q-31 35-24 34"/>
+        <path stroke="#fff1b4" stroke-width="3.6" d="M-24-36Q-17-43-12-35M-37-24Q-38-29-34-31M-42-8Q-41-16-36-17M-14-7Q-16-13-10-14M-17 8Q-11 5-14 0M-37 19Q-35 10-29 13M-18 31Q-24 25-16 20"/>
+        <path stroke="#cb6920" stroke-width="2" d="M-40-4Q-31 5-28-5M-14 36L-17 39M-21-16L-24-13"/>
+      </g>
+    </g>
+  </defs>
+  <ellipse cx="83" cy="131" rx="76" ry="14" fill="url(#shadow)"/>
+  <ellipse cx="58" cy="139" rx="49" ry="10" fill="url(#shadow)"/>
+  <use xlink:href="#kernel" transform="translate(40 70) rotate(-19) scale(1.03 1.12)"/>
+  <g transform="translate(103 73) rotate(22) scale(.99 1.1)">
+    <path fill="url(#crevice)" d="M-2-32C-17-53-44-40-41-19-50-16-49-2-40 5-50 20-42 45-22 45-9 49-6 40 0 39 11 53 26 48 31 42 48 39 49 17 40 9 51-2 46-20 41-24 41-46 11-50-2-32"/>
+    <use xlink:href="#lobe"/>
+    <use xlink:href="#lobe" transform="translate(1 3) scale(-1 .98)"/>
+    <path d="M0-26Q6-16 3-11 0-6 4 1M1 18Q-4 24 1 32" fill="none" stroke="#9d431b" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M4-28L7-21M5 22L5 30" fill="none" stroke="#ffd47e" stroke-width="2.7" stroke-linecap="round"/>
+  </g>
+  <use xlink:href="#kernel" transform="translate(56 117) rotate(72) scale(.86 1.04)"/>
+</svg>

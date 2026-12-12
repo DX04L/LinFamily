@@ -1,6 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync(new URL('file://'+__dirname+'/../../index.html'),'utf8');
 const match=html.match(/const SECOND_BRAIN = (\{[^\n]+\});/);
+const health=html.match(/const HEALTH = (\{[^\n]+\});/)[1];
 const christmas=html.match(/const CHRISTMAS_READING = (\{[^\n]+\});/);
 const fn=html.slice(html.indexOf('    function fromCloud(d)'),html.indexOf('    function seedIfNeeded()'));
 const g3=html.match(/    const HANNAH_G3 = \{[^\n]+\};/)[0];
@@ -10,8 +11,8 @@ const retired=html.slice(r0,r1)+'\n'+html.slice(w0,w1);
 assert.ok(match&&christmas&&fn.includes('SECOND_BRAIN')&&g3&&retired.includes('swapRetired'));
 const hymn=html.match(/const HYMN_SYSTEM = (\{[^\n]+\});/)[1];
 const arcade=html.split("\n").filter(l=>/function is(?:RetroArcade|ArcadeLegacy)\(/.test(l)).join("\n");
-const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud');
-const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2']};
+const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const HEALTH="+health+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud');
+const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2']};
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('private cabinet seed preserves existing positions and opens inside LF',()=>{const r=plain(seed(base));assert.deepEqual(r.items[0],base.items[0]);const a=r.items[1];assert.equal(a.id,'second-brain');assert.equal(a.open,false);assert.equal(a.openMode,'inside');assert.equal(a.embeddable,true);assert.ok(r.seeded.includes(a.id));assert.equal(r.items.length,2);assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,2);assert.equal(plain(seed({items:base.items,seeded:r.seeded})).items.length,1)});
 test('existing entry by URL is preserved',()=>{const entry={id:'custom',name:'Custom',url:'https://second-brain-portal.darren710404.workers.dev',pos:8};const r=plain(seed({...base,items:[...base.items,entry]}));assert.deepEqual(r.items,[...base.items,entry]);});

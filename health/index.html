@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>健康準則 HealthCode · LinFamily</title>
+  <link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css?v=1">
+  <link rel="stylesheet" href="css/panels.css?v=1">
+  <script src="../js/firebase-config.js?v=1" defer></script>
+  <script src="../shared/navigation/share-url.v1.js?v=1" defer></script>
+  <script src="../js/lf-menu.js?v=11" defer></script>
+  <script src="js/access.js?v=1" type="module"></script>
+</head>
+<body data-lf-share-url="https://linfamily.pages.dev/health/">
+  <section id="gate" style="text-align:center;padding:15vh 20px"><img src="icon.svg" width="54" alt=""><h2 style="justify-content:center;margin:16px">健康準則</h2><p>正在確認 LinFamily 身分…</p><a href="../" target="_top" class="link">返回 LinFamily</a></section>
+  <div id="private" hidden>
+  <header class="site"><div class="wrap">
+    <div class="brand" data-lf-menu-trigger><img src="icon.svg?v=1" width="39" height="39" alt="">健康準則 <span>HealthCode</span></div>
+    <nav aria-label="功能">
+      <button class="selected" data-act="home" aria-current="page"><i data-icon="layout-grid"></i>今日總覽</button>
+      <button data-act="ledger"><i data-icon="utensils"></i>飲食存摺</button>
+      <button data-act="plan"><i data-icon="dumbbell"></i>運動課表</button>
+      <button data-act="profile"><i data-icon="file-heart"></i>健康檔案</button>
+    </nav>
+    <div class="tools">
+      <button id="mode" data-act="settings"></button>
+      <button id="theme" class="icon" data-act="theme"></button>
+      <button class="icon settings" data-act="options" title="設定" aria-label="設定"><i data-icon="settings"></i></button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <section class="datebar">
+      <div class="datetitle">
+        <button class="icon" data-act="prev" title="前一天" aria-label="前一天"><i data-icon="chevron-left"></i></button>
+        <button id="date" data-act="calendar" title="選擇日期"></button>
+        <button class="icon" id="next" data-act="next" title="後一天" aria-label="後一天"><i data-icon="chevron-right"></i></button>
+      </div>
+      <button class="week" data-act="week"><i data-icon="chart-no-axes-column"></i>每週回顧<i data-icon="chevron-right"></i></button>
+    </section>
+    <div class="dashboard">
+      <section class="twin card">
+        <div class="twinhead"><h2><i data-icon="scan"></i>身體分身</h2>
+          <button class="icon" data-act="info" title="分身與提示說明" aria-label="分身與提示說明"><i data-icon="info"></i></button>
+        </div>
+        <div class="visual">
+          <div class="radar" aria-hidden="true"></div><div class="base" aria-hidden="true"></div>
+          <canvas id="avatar" aria-label="健康狀態節點示意人形"></canvas>
+          <div id="signals"></div>
+        </div>
+        <button class="weight" data-act="profile" id="weight"></button>
+      </section>
+      <section id="budget" class="card box"></section>
+      <section id="portfolio" class="card box"></section>
+      <section id="activity" class="card box"></section>
+    </div>
+    <div class="actions">
+      <button class="primary" data-act="meal"><i data-icon="camera"></i>記錄飲食</button>
+      <button class="advisor" data-act="ask"><i data-icon="sparkles"></i>AI 健康顧問</button>
+    </div>
+    <footer>健康飲食紀錄與生活習慣養成輔助工具<span> · </span>估算僅供參考，無法提供醫療診斷</footer>
+  </main>
+  <dialog id="sheet" aria-labelledby="title"></dialog>
+  <div role="status" id="toast"></div>
+  </div>
+</body>
+</html>
