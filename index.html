@@ -1308,6 +1308,25 @@
         }
         changed = true;
       }
+      // Reminder Center: private pilot, one-time cabinet seed; keep existing positions and deletion markers.
+      const REMINDER = { id:'reminder', name:'Reminder', url:'reminder/', icon:'reminder/icon.svg', open:false, openMode:'inside', embeddable:true };
+      if (!seeded.has(REMINDER.id)) {
+        seeded.add(REMINDER.id);
+        const existing = items.some(a => {
+          if (a.id === REMINDER.id) return true;
+          try {
+            const u = new URL(a.url, location.href);
+            return [location.origin, 'https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'].includes(u.origin)
+              && /^\/(?:lf\/)?reminder(?:\/(?:index(?:\.html)?)?)?$/.test(u.pathname);
+          } catch (_) { return false; }
+        });
+        if (!existing) {
+          const occupied = new Set(items.map(a => a.pos));
+          let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ ...REMINDER, pos });
+        }
+        changed = true;
+      }
       const FONT_STUDIO = { id:'font-studio', name:'Font Studio', url:'font-studio/', icon:'font-studio/icon.svg', open:true, openMode:'inside', embeddable:true };
       // Seed only the cabinet once. Preserve custom tiles and deletion markers.
       if (!seeded.has(FONT_STUDIO.id)) {
