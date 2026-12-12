@@ -54,8 +54,8 @@ test('三下圓、時間、統計新增五種穩定命題，五難度可反覆�
  }
  assert.deepEqual([...variants['timetable-fastest-trip']].sort(),['丙','乙','甲'].sort());
 });
-test('既有三下 U5–9 單元順序與路徑、所有既有模板數量和圖表能力保持',()=>{
+test('三下 U5–9 順序與路徑，以及 U8 增加鐘面後的新舊模板數保持',()=>{
  assert.deepEqual(Object.values(FINAL_UNITS).map(x=>[x.id,x.slug]),[[35,'b-decimal'],[36,'b-circle'],[37,'b-multiply-divide'],[38,'b-time'],[39,'b-statistics']]);
- assert.deepEqual([5,6,7,8,9].map(u=>finalBank(u,2).length),[10,9,6,8,10]);
+ assert.deepEqual([5,6,7,8,9].map(u=>finalBank(u,2).length),[10,9,6,10,10]);
  for(const u of [5,6,7,8,9]) assert.ok(finalBank(u,2).every(b=>['choice','number'].includes(b.build().type)));
 });
