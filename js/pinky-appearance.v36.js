@@ -1,5 +1,5 @@
 /*! Pinky-L 3.6 / D「正面不停頓（97 姿勢）」. LF desktop visual adapter.
- * Source: pinky-l-3.6-turn-test-i.html. Does not own menus, drag, docking, or visibility.
+ * Source: pinky-l-3.6-turn-test-i.html. Preserves native menu, drag and visibility handlers.
  */
 (function (root) {
   'use strict';
@@ -47,6 +47,12 @@
     if (name !== 'tail') degrees = Math.max(-14,Math.min(14,degrees*.50));
     return [degrees,...limbPivots[name]];
   }
+  // Reserve all four native wheel slots, even when a shortcut is temporarily hidden.
+  // Native R=88, chord=69, and bottom padding=52; head half-height=24.
+  function dockBottomClearance() {
+    const reach=88*Math.sin(3*Math.asin(69/(2*88)));
+    return Math.ceil(24+52+reach);
+  }
   function smallMenuShift(anchor, centres, lo, hi) {
     if (!centres.length || centres.length>2 || !centres.every(Number.isFinite)) return 0;
     const first = Math.min(...centres), last = Math.max(...centres);
@@ -86,7 +92,7 @@
       return value;
     };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift, pawPerspective, pickPart, interactionMotion, coordinatedAngle }; return; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift, dockBottomClearance, pawPerspective, pickPart, interactionMotion, coordinatedAngle }; return; }
   const script = document.currentScript;
   if (!script || root.__lfPinky36Installed) return;
   root.__lfPinky36Installed = true;
@@ -392,7 +398,32 @@
   }
   function preload(files){return Promise.all(files.map(name=>{const image=new Image();return new Promise((ok,fail)=>{image.onload=()=>image.decode ? image.decode().then(ok,fail) : ok();image.onerror=fail;image.src=asset(name);});}));}
   const wake = () => { if (!frameId && (headReady || main?.getAttribute('aria-expanded')==='true') && !document.hidden) frameId=requestAnimationFrame(tick); };
+  // Constrain only the docked visual top. Keep the native inline top and saved
+  // fraction as the source of truth; free/dragged positions are untouched.
+  const dockStyles=document.createElement('style');
+  const dockSelector='.cab-main:is(.cab-l,.cab-r):not(.cab-lift)[data-lf-pinky-dock]';
+  dockStyles.textContent=dockSelector+'{top:min(var(--lf-pinky-native-top),max(8px,calc(100% - '+dockBottomClearance()+'px - env(safe-area-inset-bottom,0px))))!important}'
+    +dockSelector+'.cab-open{transition-property:width,border-radius,left,transform}';
+  document.head.appendChild(dockStyles);
+  function syncDockTop() {
+    const top=main?.style.top;
+    if (!top || !Number.isFinite(parseFloat(top))) return;
+    if (main.style.getPropertyValue('--lf-pinky-native-top') !== top) main.style.setProperty('--lf-pinky-native-top',top);
+    if (!main.hasAttribute('data-lf-pinky-dock')) main.setAttribute('data-lf-pinky-dock','');
+  }
+  root.addEventListener('resize',()=>{
+    // Stock resize lays out synchronously after writing a new inline top.
+    // Reflow an already-open edge menu once the mirrored top is current.
+    if (main?.getAttribute('aria-expanded')!=='true' || !main.matches(dockSelector)) return;
+    requestAnimationFrame(()=>{
+      if (main?.getAttribute('aria-expanded')!=='true' || !main.matches(dockSelector)) return;
+      syncDockTop();
+      const api=root.CLCAssist?.get();
+      if (api?.el===main) api.update('copy-link',{});
+    });
+  });
   function check() {
+    syncDockTop();
     if (main.hidden) return;
     if (!headLoading) { headLoading=true; preload(headFiles).then(()=>{headReady=true;wake();},()=>{}); }
     if (!bodyLoading && (main.classList.contains('cab-lift') || main.classList.contains('cab-free') || main.classList.contains('cab-cat'))) {
@@ -404,6 +435,8 @@
     if (!candidate || candidate===main) return;
     mainObserver?.disconnect();main=candidate;
     mainObserver=new MutationObserver(check);
+    candidate.addEventListener('pointerenter',syncDockTop,true);
+    candidate.addEventListener('click',syncDockTop,true);
     mainObserver.observe(main,{attributes:true,attributeFilter:['hidden','class','style'],childList:true});
     check();
   }
