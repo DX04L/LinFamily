@@ -27,39 +27,55 @@ function limitCandidates(rows,limit=160){
   return [...unique,...repeated].slice(0,limit);
 }
 async function scanFontPages(items,{onWorker,onStatus,isCurrent}){
-  const canvases=[],all=[],diagnostics=[];
+  const canvases=[],all=[],diagnostics=[],preparedPages=[],modelFailures=[];
   if(items.length>12)throw Error('FS-PAGE-001：每次最多處理 12 張照片，請先移除其他照片。');
-  const ocr=await Tesseract.createWorker('chi_tra',1,{
-    langPath:new URL('./',location.href).href,gzip:false,
-    workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',
-    corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0'
-  });
-  if(!isCurrent()){await ocr.terminate();return null;}
-  onWorker(ocr);
-  try{
-    for(let page=0;page<items.length;page++){
-      if(!isCurrent())return null;
-      onStatus('正在分析第 '+(page+1)+' / '+items.length+' 張照片…');
-      const bitmap=await createImageBitmap(items[page].file);
-      const canvas=document.createElement('canvas'),scale=Math.min(1,3000/Math.max(bitmap.width,bitmap.height));
-      canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-      const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
-      const prepared=prepareFontPage(canvas), clean=prepared.canvas;
-      canvases.push(clean);
-      const modes=[];
-      for(const mode of [6,5,11]){
-        if(!isCurrent())return null;
-        await ocr.setParameters({tessedit_pageseg_mode:String(mode)});
-        const {data}=await ocr.recognize(clean,{}, {blocks:true});
-        if(!isCurrent())return null;
-        modes.push({mode,rows:pageCandidates(data,page,clean.width,clean.height)});
+  for(let page=0;page<items.length;page++){
+    if(!isCurrent())return null;
+    onStatus('正在清理第 '+(page+1)+' / '+items.length+' 張照片…');
+    const bitmap=await createImageBitmap(items[page].file);
+    if(!isCurrent()){bitmap.close();return null;}
+    const canvas=document.createElement('canvas'),scale=Math.min(1,3000/Math.max(bitmap.width,bitmap.height),Math.sqrt(24000000/items.length/(bitmap.width*bitmap.height)));
+    canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+    const prepared=prepareFontPage(canvas);
+    canvases.push(prepared.canvas);preparedPages.push(prepared);
+  }
+  const candidates=canvases.map(()=>[]);
+  async function runModel(lang,modes){
+    let ocr;
+    try{
+      if(!isCurrent())return;
+      ocr=await Tesseract.createWorker(lang,1,{
+        langPath:new URL('./',location.href).href,gzip:false,
+        workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',
+        corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0'
+      });
+      if(!isCurrent())return;
+      onWorker(ocr);
+      for(let page=0;page<canvases.length;page++){
+        const clean=canvases[page];
+        for(const mode of modes){
+          if(!isCurrent())return;
+          onStatus('正在'+(lang==='chi_tra_vert'?'直排':'橫排')+'辨識第 '+(page+1)+' / '+canvases.length+' 張照片…');
+          await ocr.setParameters({tessedit_pageseg_mode:String(mode)});
+          const {data}=await ocr.recognize(clean,{}, {blocks:true});
+          if(!isCurrent())return;
+          candidates[page].push({mode,lang,rows:pageCandidates(data,page,clean.width,clean.height)});
+        }
       }
-      const chosen=chooseCandidates(modes);
-      diagnostics.push({page,mode:chosen.mode,candidates:chosen.rows.length,deskew:prepared.angle,removedRows:prepared.removedRows,removedCols:prepared.removedCols});
-      all.push(...chosen.rows);
-    }
-    return {canvases,rows:limitCandidates(all),diagnostics,total:all.length,files:items.map(i=>i.file)};
-  }finally{await ocr.terminate().catch(()=>{});}
+    }catch(e){if(isCurrent())modelFailures.push(lang);}
+    finally{if(ocr)await ocr.terminate().catch(()=>{});onWorker(null);}
+  }
+  await runModel('chi_tra',[6,11]);
+  if(!isCurrent())return null;
+  await runModel('chi_tra_vert',[5]);
+  if(!isCurrent())return null;
+  for(let page=0;page<canvases.length;page++){
+    const chosen=chooseCandidates(candidates[page]),p=preparedPages[page];
+    diagnostics.push({page,mode:chosen.mode,lang:chosen.lang||null,candidates:chosen.rows.length,deskew:p.angle,removedRows:p.removedRows,removedCols:p.removedCols});
+    all.push(...chosen.rows);
+  }
+  return {canvases,rows:limitCandidates(all),diagnostics,total:all.length,files:items.map(i=>i.file),modelFailures};
 }
 function boxFromPoints(a,b,w,h){
  const box=[Math.max(0,Math.floor(Math.min(a.x,b.x))),Math.max(0,Math.floor(Math.min(a.y,b.y))),Math.min(w,Math.ceil(Math.max(a.x,b.x))),Math.min(h,Math.ceil(Math.max(a.y,b.y)))];
