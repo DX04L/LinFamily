@@ -2,6 +2,7 @@
 Bounding boxes are supplied by OCR or a human, not guessed from transcription order.
 """
 import re
+from collections import Counter
 import numpy as np
 import cv2
 from PIL import Image
@@ -13,7 +14,7 @@ def extract_pages(pages, records, max_samples=160):
     if len(records)>max_samples:
         raise ValueError('FS-SAMPLE-003: too many reviewed samples')
     images=[np.asarray(Image.open(path).convert('L')) for path in pages]
-    labels=[]; samples=[]; rejected=[]
+    labels=[]; samples=[]; rejected=[]; counts=Counter()
     for index,record in enumerate(records):
         try:
             c=record['char']
@@ -36,7 +37,10 @@ def extract_pages(pages, records, max_samples=160):
             # Border lines inside a character box may be real strokes; reject instead of erasing them.
             if min(b.shape)>=12 and ((b[0].mean()>.95 and b[-1].mean()>.95) or (b[:,0].mean()>.95 and b[:,-1].mean()>.95)):
                 raise ValueError('possible enclosing border')
-            labels.append(c); samples.append(normalize(b))
+            if counts[c]>=4:
+                raise ValueError('duplicate sample limit')
+            normalized=normalize(b)
+            labels.append(c); samples.append(normalized); counts[c]+=1
         except (ValueError,KeyError,TypeError,IndexError) as exc:
             rejected.append({'index':index,'reason':str(exc)})
     if len(set(labels))<4:
