@@ -5,6 +5,8 @@ function midtermBank(unit,level){
  const number=(q,ans,ex,skill)=>({type:'number',q,ans,fieldLabels:['答案'],ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:'3b-u'+unit+'-'+skill});
  const integer=(n,d)=>[Math.floor(n/d),n%d];
  if(unit===2){
+  add('subtract-then-divide','apply',()=>{const groups=R(2,9),per=R(4,level<3?12:26),used=R(4,level<3?27:39),total=groups*per+used,q=number('美勞教室有 '+total+' 張色紙，先用掉 '+used+' 張，再把剩下的平均分給 '+groups+' 組。每組拿到幾張？',per,'先扣掉用掉的張數，再把剩下的平均分組。','apply');return {...q,parentPatternId:'3b-u2-subtract-then-divide',sourceStatus:'curriculum-supplement'};});
+
 add('sum-then-divide','apply',()=>{let d=R(2,9),k=R(12,40),bonus=R(1,20),n=d*k-bonus;return number('原有 '+n+' 元，又收到 '+bonus+' 元，剛好買 '+d+' 本同價筆記本，每本多少元？',k,'先相加得到 '+(n+bonus)+' 元，再平均分成 '+d+' 份。','apply');});
  add('supply','apply',()=>{let d=R(2,8),k=R(12,45),delta=R(1,8),sup=k+delta;return number('有 '+d*k+' 人，每 '+d+' 人一組，每組需要一盒材料。準備 '+sup+' 盒，會多幾盒？',delta,'先除出組數 '+k+'，再用材料總數減組數。','apply')});
   const pair=()=>{let d=R(2,9),n=level===1?R(20,99):R(100,999);return [n,d,...integer(n,d)]};
