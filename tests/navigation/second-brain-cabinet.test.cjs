@@ -108,3 +108,14 @@ test('LF explicit verified login refreshes entry activity; failed, denied or res
   if(kind==='denied')assert.deepEqual(log,['signOut']);
  }
 });
+
+test('Second Brain native LF entry uses a same-origin relay when shell is ready, otherwise keeps safe launcher fallback',()=>{
+ const src=html.slice(html.indexOf('    function lfLink(app)'),html.indexOf('    function bindLfLink('));
+ const origin='https://linfamily.pages.dev', remote='https://second-brain-portal.darren710404.workers.dev';
+ const resolver=(shell,host)=>vm.runInNewContext(src+';lfLink',{URL,URLSearchParams,location:{origin:host,href:host+'/'},safeUrl:x=>x,window:shell?{lfOpenSecondBrain(){}}:{}});
+ for(const path of ['/','/management','/architecture']){
+  const app={name:'Second Brain',url:remote+path,openMode:'external'};
+  const a=resolver(true,origin)(app);assert.equal(a.href,'/api/second-brain'+path);assert.equal(a.newTab,false);
+  for(const r of [resolver(false,origin),resolver(true,'https://clc-dx04.pages.dev')]){const b=r(app);assert.equal(b.newTab,false);assert.equal(new URL(b.href).pathname,'/open.html');assert.equal(new URL(b.href).searchParams.get('u'),remote+path)}
+ }
+});
