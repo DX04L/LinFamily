@@ -135,6 +135,7 @@ $('go').onclick=async()=>{
       worker.onmessage=({data})=>{
         if(rev!==revision)return
         if(data.error)return reject(Error(data.error))
+        if(data.status){message(data.status);return;}
         if(data.report)return resolve(data)
         $('bar').value=data.done/data.total
         message('生成與檢查字形中　'+data.done+' / '+data.total)
