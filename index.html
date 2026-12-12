@@ -480,7 +480,9 @@
   </dialog>
 
   <script src="./shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
-  <script src="./shared/desktop/desktop.v1.js?v=38"></script>
+  <link rel="stylesheet" href="./shared/desktop/app-folder.v1.css?v=1">
+  <script src="./shared/desktop/app-folder.v1.js?v=1"></script>
+  <script src="./shared/desktop/desktop.v1.js?v=39-app-folder"></script>
   <script src="shared/desktop/scroll-chain.v2.js?v=2.0.0" data-scroll-chain-roots="#lfApps,#lfFamilyDesk" defer></script>
   <script src="https://clc-dx04.pages.dev/shared/desktop/app-entries.v1.js?v=12-hymn-lf"></script>
   <script src="./shared/desktop/app-cabinet.v1.js?v=3"></script>
@@ -506,7 +508,7 @@
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
   <script src="./shared/desktop/dashboard-todos.v1.js?v=20261209-entry2"></script>
-  <script src="./shared/desktop/desk-cards.v1.js?v=4"></script>
+  <script src="./shared/desktop/desk-cards.v1.js?v=5-app-folder"></script>
   <script src="https://clc-dx04.pages.dev/shared/widgets/quick-drop/quick-drop.v1.js?v=10"></script>
   <script src="js/lf-family-collab.js?v=2"></script>
   <script src="js/lf-family-album.js?v=1"></script>
@@ -817,7 +819,7 @@
     function syncDesk() {
       const list = window.clcSlotGridNormalize(apps).slice().sort((a, b) => a.pos - b.pos), keep = new Set(list.map(a => a.id));
       desk.ids().forEach(id => { if (!deskKit.isCard(id) && !keep.has(id)) desk.drop(id); });
-      list.forEach(a => desk.put(a.id, renderTile(a, false), { type: 'app', searchText: () => a.name + ' ' + (a.url || '') }));
+      list.forEach(a => desk.put(a.id, renderTile(a, false), { type: 'app', searchText: () => a.name + ' ' + (a.url || ''), folderTile: () => renderTile(a, false) }));
       if (tb.value()) applySearch();
     }
     let globalApps = apps, myDesk = null, mySeen = [], deskUnsub = null, deskEmail = '', finishDeskWait;
@@ -1129,7 +1131,7 @@
       active: 'apps', onTab: t => onTab(t), placeholder: '搜尋 App 或卡片內容…', searchHost: document.querySelector('main'),
       addItems: t => addMenu(t),
       onSearch: () => applySearch(),
-      onEnter: () => { if (tb.tab() === 'family') return window.lfChatApi && window.lfChatApi.findNext(); if (tb.tab() === 'all') { $('lfAll').querySelector('a[href]')?.click(); return; } const id = applySearch().find(x => apps.some(a => a.id === x)); const a = id && desk.element(id) && desk.element(id).querySelector('a[href]'); if (a) a.click(); }
+      onEnter: () => { if (tb.tab() === 'family') return window.lfChatApi && window.lfChatApi.findNext(); if (tb.tab() === 'all') { $('lfAll').querySelector('a[href]')?.click(); return; } const id = applySearch().find(x => apps.some(a => a.id === x)); if(id&&desk.activateFolderApp?.(id))return; const a = id && desk.element(id) && desk.element(id).querySelector('a[href]'); if (a) a.click(); }
     });
     window.lfHomeSwipe({
       activeTab: () => curTab,
