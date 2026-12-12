@@ -1,3 +1,15 @@
+// Pedagogical gauge, with a 270° clockwise arc and an unused bottom quarter.
+function grade3WeightDial(capacity,index){
+ const count=capacity===1000?20:30,group=5,small=capacity/count;
+ const cx=180,cy=148,point=(i,r)=>{const a=(-225+270*i/count)*Math.PI/180;return [(cx+r*Math.cos(a)).toFixed(2),(cy+r*Math.sin(a)).toFixed(2)];};
+ const a=point(0,104),z=point(count,104);
+ const lo=Math.floor(index/group)*group,hi=lo+group;
+ const label='圓弧秤示意圖：指針在 '+lo*small+' 和 '+hi*small+' 公克兩個相鄰有數字的刻度之間；這兩個大刻度之間有 '+group+' 個相等的小間隔，從 '+lo*small+' 公克起，往較重方向數到第 '+(index-lo)+' 個小間隔的終點。';
+ const ticks=Array.from({length:count+1},(_,i)=>{const big=i%group===0,x=point(i,104),y=point(i,big?90:96),p=point(i,127);return '<line class="grade3-weight-tick" x1="'+x[0]+'" y1="'+x[1]+'" x2="'+y[0]+'" y2="'+y[1]+'" stroke="currentColor" stroke-width="'+(big?2:1)+'"/>'+(big?'<text class="grade3-weight-value" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="currentColor">'+i*small+'</text>':'');}).join('');
+ const tip=point(index,89);
+ const media='<svg viewBox="0 0 360 276" width="360" role="img" aria-label="'+label+'"><path d="M '+a.join(' ')+' A 104 104 0 1 1 '+z.join(' ')+'" stroke="currentColor" fill="none" stroke-width="2"/>'+ticks+'<line class="grade3-weight-needle" x1="180" y1="148" x2="'+tip[0]+'" y2="'+tip[1]+'" stroke="#bf5050" stroke-width="3" stroke-linecap="round"/><circle cx="180" cy="148" r="4" fill="#bf5050"/><text x="180" y="192" text-anchor="middle" font-size="16" fill="currentColor">'+capacity/1000+' 公斤秤</text><text x="180" y="216" text-anchor="middle" font-size="13" fill="currentColor">刻度單位：公克</text></svg>';
+ return {value:index*small,label,media,small,lo:lo*small};
+}
 function midtermBank(unit,level){
  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),B=[];
  const add=(key,skill,build)=>B.push({key:'3b-'+unit+'-'+key+'-'+level,topic:skill,skill,level,build});
@@ -32,6 +44,10 @@ add('repeat-count','cycle',()=>{let n=R(4,7),seq=[];for(let i=1;i<=n;i++)for(let
   add('shape','apply',()=>{let n=R(3,9);return number('用火柴棒排一列相連的正方形，第一個用4根，以後每多一個加3根。排 '+n+' 個需要幾根？',4+(n-1)*3,'第一個4根，之後每個只加3根。','apply')});
  }
  if(unit===4){
+  for(const capacity of [1000,3000]){
+   add('circle-dial-'+capacity,'measure',()=>{const group=R(0,capacity===1000?3:5),i=group*5+R(1,4),d=grade3WeightDial(capacity,i),q='看這個 '+capacity/1000+' 公斤圓弧秤，指針所指的重量是幾公克？';return {...number(q,d.value,'先看兩個相鄰的大刻度，求每小格是 '+d.small+' 公克；再從 '+d.lo+' 公克往前數小格。','measure'),media:d.media,examText:q+' '+d.label,parentPatternId:'3b-u4-circle-dial-'+capacity,sourceStatus:'curriculum-supplement'};});
+  }
+
 add('weight-two-boxes','calc',()=>{let a=R(1100,4500),d=R(100,950);return number('甲箱重 '+a+' 公克，乙箱比甲箱重 '+d+' 公克，兩箱共重多少公克？',2*a+d,'先求乙箱 '+(a+d)+' 公克，再加上甲箱。','calc');});
  add('tare','calc',()=>{let fruit=R(1200,7500),box=R(100,650),gross=fruit+box;return number('水果連盒重 '+Math.floor(gross/1000)+' 公斤 '+gross%1000+' 公克，空盒重 '+box+' 公克，水果淨重幾公克？',fruit,'總重扣掉空盒重量。','calc')});
   add('unit','unit',()=>{let x=[['一袋米','公斤'],['一顆雞蛋','公克'],['一本薄筆記本','公克'],['一個裝滿書的書包','公斤']][R(0,3)];return choice(x[0]+' 的重量，通常用哪個單位較方便？',x[1],['公斤','公克','公升','公分'].filter(v=>v!==x[1]),'公斤適合較重物品，公克適合較輕物品。','unit')});
@@ -46,4 +62,4 @@ add('weight-two-boxes','calc',()=>{let a=R(1100,4500),d=R(100,950);return number
  return B;
 }
 const MIDTERM_UNITS={"2":{"id":32,"slug":"b-division","name":"二、除法","desc":["二位數除以一位數","三位數除以一位數、商和餘數","估算、驗算及生活應用"],"skills":{"compute":"直式除法","verify":"餘數與驗算","apply":"除法應用","estimate":"商的估算"},"concept":[["先分位值","由最高位開始除，依序處理百位、十位、個位。"],["商與餘數","餘數比除數小。"],["驗算","除數乘商，再加餘數，等於被除數。"],["生活應用","問最多買幾個取商；問全部裝完需要多少容器，有餘數則加一。"],["估算","找容易整除且接近被除數的數。"]]},"3":{"id":33,"slug":"b-pattern","name":"三、尋找規律","desc":["圖案重複規律","數字增減規律","圖形與生活情境"],"skills":{"cycle":"重複規律","sequence":"數列增減","rule":"描述規律","apply":"情境應用"},"concept":[["週期","找出最小重複單位。"],["數列","觀察相鄰數字如何增加或減少。"],["第幾項","從第一項開始數，避免多算一次。"],["生活規律","座位和圖形可依固定規律排列。"]]},"4":{"id":34,"slug":"b-weight","name":"四、公斤和公克","desc":["重量單位與秤","公斤公克換算及比較","重量加減與生活應用"],"skills":{"unit":"重量量感","measure":"秤的刻度","convert":"單位換算","compare":"重量比較","calc":"加減與應用"},"concept":[["公斤、公克","較重的物品用公斤，較輕的物品用公克。"],["認識秤","讀刻度前先確認單位與每小格代表重量。"],["換算","1公斤＝1000公克。"],["比較","先統一單位再比較。"],["加減","公克滿1000進1公斤，不足可借1公斤。"]]}};
-if(typeof module==='object'&&module.exports)module.exports={midtermBank,MIDTERM_UNITS};else{window.Midterm3BBank=midtermBank;const slug=location.pathname.split('/').filter(Boolean).filter(x=>x!=='index.html').pop();const entry=Object.entries(MIDTERM_UNITS).find(([n,u])=>u.slug===slug);if(entry){const [n,u]=entry;window.MATH_LESSON={...u,term:'3 下・研究試行',storeKey:'linfamily_learn_math_3b_u'+n+'_v1',bank:l=>midtermBank(+n,l)};}}
+if(typeof module==='object'&&module.exports)module.exports={midtermBank,MIDTERM_UNITS,grade3WeightDial};else{window.Midterm3BBank=midtermBank;const slug=location.pathname.split('/').filter(Boolean).filter(x=>x!=='index.html').pop();const entry=Object.entries(MIDTERM_UNITS).find(([n,u])=>u.slug===slug);if(entry){const [n,u]=entry;window.MATH_LESSON={...u,term:'3 下・研究試行',storeKey:'linfamily_learn_math_3b_u'+n+'_v1',bank:l=>midtermBank(+n,l)};}}
