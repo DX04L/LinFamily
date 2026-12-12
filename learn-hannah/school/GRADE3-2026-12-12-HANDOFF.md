@@ -1,0 +1,20 @@
+# 快樂小學堂・三年級四科交接（2026-12-12 上午）
+
+本頁是分支成果索引，不代表四科已完成 [Education Engine 第 9 節](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md#L91-L107) 的完整研究，也不代表正式站已開放。統計原卷、作答欄位、原創題與程式生成變體時，分開計數。
+
+## 從這裡驗收
+
+| 科目 | 驗收入口 | 交接紀錄 |
+|---|---|---|
+| 自然與社會 | [三上／三下題庫試做（免登入）](https://0fe0ae80.linfamily.pages.dev/learn-hannah/school/grade3-review) | [題庫與相容性](./GRADE3-BANK-AUDIT.md)、[自然歷屆研究](./GRADE3-SCIENCE-HISTORICAL-REPORT.md)、[社會歷屆研究](./GRADE3-SOCIAL-HISTORICAL-REPORT.md)、[#120](https://github.com/DX04L/LinFamily/pull/120) |
+| 國語 | [上冊字詞與下冊新題（免登入）](https://0170095a.linfamily.pages.dev/learn-hannah/chinese/3gd/coverage-review) | [國語 12/12 紀錄](https://github.com/DX04L/LinFamily/blob/623ffc998e23358e8f54f62b1057177ecb358ba6/learn-hannah/chinese/3gd/DEC12-COVERAGE-AUDIT.md)、[#138](https://github.com/DX04L/LinFamily/pull/138) |
+| 數學 | [統計表滿分挑戰](https://d9d400d3.linfamily.pages.dev/learn-hannah/school/exam?subject=math&lesson=b-statistics&mode=coverage)；補件：[圓弧秤](https://0918a640.linfamily.pages.dev/learn-hannah/math/b-weight/)、[指針鐘](https://0918a640.linfamily.pages.dev/learn-hannah/math/b-time/) | [數學查漏](https://github.com/DX04L/LinFamily/blob/51a9690d795d48220fc51252b39b25c938f69108/learn-hannah/math/2026-12-12-EDUCATION-AUDIT.md)、[秤與時鐘補件](https://github.com/DX04L/LinFamily/blob/6fa79e5c6c3c4425dd58e10cde54a6f688a7760f/learn-hannah/math/2026-12-12-DIAL-ASSESSMENT.md)、[#137](https://github.com/DX04L/LinFamily/pull/137)、[#139](https://github.com/DX04L/LinFamily/pull/139) |
+
+## 發布前要分清的狀態
+
+- **自然與社會**：試做共 336 題。自然三上 88／三下 60；社會三上 90／三下 98。試做頁可以驗切換、作答與解釋；不是正式模擬考，也不寫成績。歷屆有些資料只有原卷、有些只有圈碼；未核權威標答、圖面及來源獨立性的部分，不當作考頻或正式範圍。
+- **國語**：三上南一 115 上按教育部詞表補 69 個課次生字、61 個語詞；四個原先不足的基礎池加 16 道課程題。五個三下課次增 10 道原創題與變式，既有三上 32 道可追溯題接回模擬考。三上各課有至少 50 種基礎題可選，不等於使用者每次隨機抽 50 題都不重複。三下的 115 校方教材與週次尚有查核缺口。
+- **數學**：三上／三下 18 單元已盤點。#137 加 8 種命題並修正滿分挑戰誤把不同難度當不同考法；#139 另外加 4 種秤和時鐘考法。#139 建在 #137 上，先驗 #137，再分開驗補件。學校帳號或真機未代為登入，無學生資料寫入。紙筆圓規操作和實際建表須依人工評分規準，現有選擇題不等於測到了手作。
+- **保留原記錄**：新題及用書補充須標明教材、原創衍生或來源定位。保留舊題 ID、學習進度與各課既有功能；先用測試帳號或免登入預覽驗收，不把草稿直接併正式站。
+
+下一次更新先核對上述候選的精確提交及部署，再登記新增卷的可讀與分析狀態、確認的出版社/年度、去重依據、待查圖影與答案、代表題定位與真實組卷結果。
