@@ -1,4 +1,4 @@
-# 快樂小學堂・三年級四科交接（2026-12-12 上午）
+# 快樂小學堂・三年級四科交接（2026-12-12）
 
 本頁是分支成果索引，不代表四科已完成 [Education Engine 第 9 節](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md#L91-L107) 的完整研究，也不代表正式站已開放。統計原卷、作答欄位、原創題與程式生成變體時，分開計數。
 
@@ -6,7 +6,7 @@
 
 | 科目 | 驗收入口 | 交接紀錄 |
 |---|---|---|
-| 自然與社會 | [三上／三下題庫試做（免登入）](https://0fe0ae80.linfamily.pages.dev/learn-hannah/school/grade3-review) | [題庫與相容性](./GRADE3-BANK-AUDIT.md)、[自然歷屆研究](./GRADE3-SCIENCE-HISTORICAL-REPORT.md)、[社會歷屆研究](./GRADE3-SOCIAL-HISTORICAL-REPORT.md)、[自然原創紙筆探究 8 題](./GRADE3-SCIENCE-PRACTICAL-SUPPLEMENT.md)、[社會原創紙筆探究 8 題](./GRADE3-SOCIAL-PRACTICAL-SUPPLEMENT.md)、[#120](https://github.com/DX04L/LinFamily/pull/120) |
+| 自然與社會 | [三上／三下題庫試做（免登入）](https://b4dbc6e3.linfamily.pages.dev/learn-hannah/school/grade3-review) | [題庫與相容性](./GRADE3-BANK-AUDIT.md)、[自然歷屆研究](./GRADE3-SCIENCE-HISTORICAL-REPORT.md)、[社會歷屆研究](./GRADE3-SOCIAL-HISTORICAL-REPORT.md)、[自然原創紙筆探究 8 題](./GRADE3-SCIENCE-PRACTICAL-SUPPLEMENT.md)、[社會原創紙筆探究 8 題](./GRADE3-SOCIAL-PRACTICAL-SUPPLEMENT.md)、[#120](https://github.com/DX04L/LinFamily/pull/120) |
 | 國語 | [上冊字詞與下冊新題（免登入）](https://0170095a.linfamily.pages.dev/learn-hannah/chinese/3gd/coverage-review) | [國語 12/12 紀錄](https://github.com/DX04L/LinFamily/blob/623ffc998e23358e8f54f62b1057177ecb358ba6/learn-hannah/chinese/3gd/DEC12-COVERAGE-AUDIT.md)、[國語原創代表題 8 題](./GRADE3-CHINESE-REPRESENTATIVE-SUPPLEMENT.md)、[#138](https://github.com/DX04L/LinFamily/pull/138) |
 | 數學 | [統計表滿分挑戰](https://d9d400d3.linfamily.pages.dev/learn-hannah/school/exam?subject=math&lesson=b-statistics&mode=coverage)；補件：[圓弧秤](https://0918a640.linfamily.pages.dev/learn-hannah/math/b-weight/)、[指針鐘](https://0918a640.linfamily.pages.dev/learn-hannah/math/b-time/) | [數學查漏](https://github.com/DX04L/LinFamily/blob/51a9690d795d48220fc51252b39b25c938f69108/learn-hannah/math/2026-12-12-EDUCATION-AUDIT.md)、[紙筆實作與歷屆核對](./GRADE3-MATH-PRACTICAL-REPORT.md)、[秤與時鐘補件](https://github.com/DX04L/LinFamily/blob/6fa79e5c6c3c4425dd58e10cde54a6f688a7760f/learn-hannah/math/2026-12-12-DIAL-ASSESSMENT.md)、[#137](https://github.com/DX04L/LinFamily/pull/137)、[#139](https://github.com/DX04L/LinFamily/pull/139) |
 
@@ -32,3 +32,5 @@
 - 共用 JS 從兩科的實際改動與 main 做三方合成。兩科邏輯在不同片段，沒有取捨；本次合成 JS blob 為 `60b51e28bec35abfd3ae984d9e292711cccee16c`。HTML 保留 #139 的數學腳本版本，並只換入新的共用 JS 版本鍵 `20261212-four-subjects1`，HTML blob 為 `904c138ea5344d77863df1f2482befe7508f7de0`。這兩個是本地候選雜湊，不是已部署版。
 - 七個原有測試檔的 15 個測項全過，涵蓋國語原題與字詞、數學出題與滿分挑戰、自然社會分組與四種組卷模式；未更改測試預期。自然與社會 336 題的資料 blob 仍為 `ae9947238977fe613c0c21dc108c54d14c7be166`。
 - 確認隔離組卷能使用三下資料，但原入口的 `SchoolSubjects.ready` 保持只有自然、社會三上。**目前請用上表的免登入試做驗收三下，別用正式模擬考入口判斷題庫是否缺題。** 正式開啟三下是獨立上線步驟，還須驗原入口、學校帳號、計時與歷次試卷，不在本次預演中開啟。沒有合併、部署或寫入學生成績。
+
+同批自然三下逐項複核 60 題、修訂其中 6 題，總數、題號及難度不變。上表連到已在 Chrome 打開六題解說的修訂版；資料 blob `ec411d75312a1a400202f0a079eb8a0e7fc2e7ff`，用同一套測試重新跑過 15/15。社會新增的是既有 113 和順三上期中卷答 **61 個回應位置**的語意判讀，不是新增 61 道題或 61 份來源。
