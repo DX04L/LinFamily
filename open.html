@@ -45,8 +45,12 @@
     }
     const hymn = /(^|\.)hymn-system\.pages\.dev$/.test(target.hostname) || /\/hymn-lyrics(\.html)?$/.test(target.pathname)
       || (target.hostname === 'clc-dx04.pages.dev' && /^\/hymn(\/|$)/.test(target.pathname));
-    if (hymn) document.querySelector('header').dataset.off = '1';
-    if (hymn || p.get('layout') === 'app') {
+    // Keep Vital-X frameless even for saved links missing layout=app.
+    const vital = (target.origin === location.origin || target.origin === 'https://linfamily.pages.dev' ||
+      (target.origin === 'https://clc-dx04.pages.dev' && target.pathname.startsWith('/lf/'))) &&
+      /^\/(?:lf\/)?health(?:\/(?:index(?:\.html)?)?)?$/.test(target.pathname);
+    if (hymn || vital) document.querySelector('header').dataset.off = '1';
+    if (hymn || vital || p.get('layout') === 'app') {
       document.querySelector('header').hidden = true;
     }
     document.getElementById('t').textContent = document.title = (p.get('n') || new URL(u).hostname).slice(0, 30);

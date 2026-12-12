@@ -36,3 +36,26 @@
  #page .chunk{padding:11px}
 }
 @media(max-width:369px){nav button{font-size:13px}}
+
+/* Navigation opens on demand from the existing date row. */
+.datebar{padding-top:env(safe-area-inset-top);box-sizing:content-box}
+.vx-trigger{gap:6px;border-radius:14px}
+.vx-trigger #mode{display:flex;align-items:center;margin:0;min-height:30px}
+.vx-trigger #mode:before{display:none}
+.datetitle{margin-left:0}
+#vx-menu{position:fixed;inset:calc(64px + env(safe-area-inset-top)) auto auto max(12px,50% - 566px);margin:0;padding:0;color:var(--ink);width:min(310px,100vw - 24px);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 45px #061d3340;max-height:calc(100dvh - 86px - env(safe-area-inset-top));z-index:9;overflow:auto}
+#vx-menu .wrap{height:auto;display:grid;gap:10px;padding:18px}
+#vx-menu nav{order:0;display:grid;gap:4px;width:100%;grid-template-columns:1fr}
+#vx-menu nav button{justify-content:flex-start;gap:12px;padding-inline:12px;font-size:15px}
+#vx-menu nav .ico,#vx-menu #theme{display:inline-flex}
+#vx-menu .tools{border-top:1px solid var(--line);padding-top:8px;justify-content:space-between;margin:0}
+#vx-menu .tools button:first-child{margin:0 auto 0 12px;color:var(--primary)}
+@media(max-width:560px){
+  .week span{display:none}.week .ico:first-child{display:block;width:22px;height:22px}
+  .vx-trigger #mode{padding:0;background:none;gap:1px;font-size:12px}
+  .vx-trigger{gap:4px}.vx-trigger img{width:26px;height:26px}
+  .datetitle{gap:0;margin:0}#date{gap:4px}
+  #date strong{font-size:17px}#date span{font-size:13px}
+  #date .ico{display:none}
+}
+@media(max-width:380px){.vx-trigger img{display:none}#date strong{display:none}}

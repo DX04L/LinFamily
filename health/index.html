@@ -8,16 +8,17 @@
   <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css?v=1">
   <link rel="stylesheet" href="css/panels.css?v=1">
-  <link rel="stylesheet" href="css/vital.css?v=2">
+  <link rel="stylesheet" href="css/vital.css?v=3">
   <script src="../js/firebase-config.js?v=1" defer></script>
   <script src="../shared/navigation/share-url.v1.js?v=1" defer></script>
   <script src="../js/lf-menu.js?v=11" defer></script>
+  <script defer src="js/menu.js?v=1"></script>
   <script src="js/access.js?v=2" type="module"></script>
 </head>
 <body data-lf-share-url="https://linfamily.pages.dev/health/">
   <section id="gate" style="text-align:center;padding:15vh 20px"><img src="icon.svg?v=2" width="54" alt=""><h2 style="justify-content:center;margin:16px">Vital-X</h2><p>正在確認 LinFamily 身分…</p><a href="../" target="_top" class="link">返回 LinFamily</a></section>
   <div id="private" hidden>
-  <header class="site"><div class="wrap">
+  <header id="vx-menu" class="site" popover><div class="wrap">
     <div class="brand" data-lf-menu-trigger><img src="icon.svg?v=2" width="39" height="39" alt="">Vital-X</div>
     <nav aria-label="功能">
       <button class="selected" data-act="home" aria-current="page"><i data-icon="layout-grid"></i>今日總覽</button>
@@ -26,19 +27,20 @@
       <button data-act="profile"><i data-icon="file-heart"></i>健康檔案</button>
     </nav>
     <div class="tools">
-      <button id="mode" data-act="settings"></button>
+      <button data-act="settings">紀錄模式</button>
       <button id="theme" class="icon" data-act="theme"></button>
       <button class="icon settings" data-act="options" title="設定" aria-label="設定"><i data-icon="settings"></i></button>
     </div>
   </div></header>
   <main class="wrap">
     <section class="datebar">
+      <button popovertarget="vx-menu" class="vx-trigger" title="Vital-X 選單"><img src="icon.svg?v=2" width="30" height="30" alt="Vital-X 選單"><span id="mode"></span></button>
       <div class="datetitle">
         <button class="icon" data-act="prev" title="前一天" aria-label="前一天"><i data-icon="chevron-left"></i></button>
         <button id="date" data-act="calendar" title="選擇日期"></button>
         <button class="icon" id="next" data-act="next" title="後一天" aria-label="後一天"><i data-icon="chevron-right"></i></button>
       </div>
-      <button class="week" data-act="week"><i data-icon="chart-no-axes-column"></i>每週回顧<i data-icon="chevron-right"></i></button>
+      <button class="week" data-act="week" aria-label="每週回顧" title="每週回顧"><i data-icon="chart-no-axes-column"></i><span>每週回顧</span><i data-icon="chevron-right"></i></button>
     </section>
     <section id="page" hidden></section>
     <div class="dashboard">
