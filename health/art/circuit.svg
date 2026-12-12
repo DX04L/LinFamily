@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" preserveAspectRatio="none" fill="none" stroke="#13c5e3" stroke-width=".85">
+<defs>
+<pattern id="traces" width="290" height="164" patternUnits="userSpaceOnUse">
+<g opacity=".41">
+<path d="M-5 8H85l21 21h44l30 30h47M0 14h82l21 21h43l31 31h48l22-22h25M0 21h79l21 21h43l17 17m-60-40h61l27 27h35l31-31h35M0 32h62l36 36h24l13 13h52l17 17h44M0 39h58l36 36h25l14 14h43l31 31h38M0 46h55l36 36h14l21 21h41l19 19M0 62h41l34 34h20l44 44h39l14 14h55M0 69h38l34 34h18l48 48h28M0 94h24l30 30h29l38 38M0 152h96l-20-20H50l-31-31H0"/>
+<path stroke-width="3" d="M0 55h51l36 36h19m-27 51H44l-13-13H0m129-18h32l14 14"/>
+</g>
+<g fill="#63faff" stroke="none"><circle cx="105" cy="82" r="2"/><circle cx="38" cy="69" r="2"/><circle cx="160" cy="59" r="1.6"/><circle cx="187" cy="122" r="2"/><circle cx="72" cy="142" r="2"/></g>
+</pattern>
+<linearGradient id="fade"><stop stop-color="white"/><stop offset=".48" stop-color="#171717"/><stop offset=".52" stop-color="#171717"/><stop offset="1" stop-color="white"/></linearGradient>
+<mask id="m"><path fill="url(#fade)" d="M0 0h600v560H0z"/></mask>
+</defs>
+<g mask="url(#m)" stroke="none" fill="url(#traces)"><path d="M0 0h300v560H0z"/><path transform="translate(600 0) scale(-1 1)" d="M0 0h300v560H0z"/></g>
+<path stroke="#70faff" stroke-width="2" d="M15 89V62h28m542 27V62h-28M15 500v27h28m542-27v27h-28"/>
+<path d="M242 0v47l28 28v331l-28 28v80m116-514v47l-28 28v331l28 28v80" opacity=".25"/>
+</svg>

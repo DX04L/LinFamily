@@ -47,14 +47,14 @@ export function drawAvatar(canvas, dark) {
       const mix = Math.max(.02,Math.min(1,light));
       const color = (lo,hi)=>Math.round(lo+(hi-lo)*mix);
       g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); g.lineTo(c.x,c.y); g.closePath();
-      g.fillStyle = 'rgb('+color(0,170)+','+color(134,252)+','+color(151,242)+')';
+      g.fillStyle = 'rgb('+color(0,115)+','+color(44,241)+','+color(88,255)+')';
       g.fill();
       g.lineWidth=.94; g.strokeStyle=g.fillStyle; g.stroke();
     }
     g.lineJoin='round';
     for(const [a,b,c] of triangles) {
       g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(c.x,c.y);g.closePath();
-      g.lineWidth=type==="face"?.28:.52;
+      g.lineWidth=type==="face"?.28:.48;
       g.strokeStyle='rgba(235,255,255,'+(.13+random()*.22)+')';g.stroke();
     }
     g.fillStyle='rgba(250,255,255,.82)';
@@ -87,5 +87,29 @@ export function drawAvatar(canvas, dark) {
     [288,0,48],[296,0,19],[305,0,1]],16,1,'chest');
   surface([[4,0,2],[6,0,12],[10,0,20],[16,0,26],[24,0,29],[34,0,30],
     [43,0,29],[52,0,27],[61,0,24],[68,0,20],[74,0,13],[78,0,7],[79,0,.5]],11,1,'face');
-  if (dark) {g.globalCompositeOperation='source-atop';g.fillStyle='#00545744';g.fillRect(-160,0,320,600);}
+  g.globalCompositeOperation='source-atop';
+  const wash=g.createLinearGradient(0,0,0,600);
+  ['#07375733','#04264599','#00264099','#01507633'].forEach((c,i)=>wash.addColorStop(i/3,c));
+  g.fillStyle=wash;g.fillRect(-160,0,320,600);
+  g.globalCompositeOperation='screen';
+  function trace(path,color,width=1,fill=false){
+    const line=new Path2D(path);
+    g.strokeStyle=color;g.shadowColor=color;g.shadowBlur=12;g.lineWidth=width;
+    if(fill){g.fillStyle=color;g.fill(line);}
+    g.stroke(line);
+  }
+  // Stylised paired light paths. No anatomical measurements.
+  for(const side of [-1,1]){
+    g.save();g.scale(side,1);
+    trace('M3 77V108L29 130M5 94L45 109Q67 115 70 150L88 210 108 273 116 298M3 166L7 240 28 284 38 391 49 538', '#42dfffaa',2);
+    trace('M9 113Q27 93 43 135T27 166Q7 162 7 146Z','#fb688846',1.6,true);
+    trace('M3 107L25 128 26 151M23 127L36 134M25 140L13 150M7 176Q32 179 45 164M8 185Q29 191 43 176M8 195Q27 201 41 189','#a5f8ff85',1.5);
+    trace('M4 250L37 255 27 280 8 268ZM35 306L30 360 38 397 49 446 50 501','#54e6ff77',1.4);
+    for(const [x,y,r] of [[67,130,9],[89,211,6],[38,396,8],[50,542,4]]){
+      g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.strokeStyle='#81f5ffbb';g.stroke();
+    }
+    g.restore();
+  }
+  trace('M8 136Q17 120 27 133Q36 148 20 166Q-7 154 0 139Z','#ff537b99',2,true);
+  trace('M-43 176Q-20 161 23 179L-28 196Z','#2eeaff60',1,true);
 }

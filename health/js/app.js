@@ -1,10 +1,11 @@
-import {icon} from './icons.js?v=1';
-import {$,render,esc} from './dashboard.js?v=1';
-import {activityPaused,pauseForReading,today,demo,blank,offset,caution,fields} from './model.js?v=1';
-import {createVault} from './vault.js?v=1';
-import {details,mini} from './details.js?v=1';
-import {conversation} from './chat.js?v=1';
-import {listenHost} from './input.js?v=1';
+import {icon} from './icons.js?v=2';
+import {$,render,esc} from './dashboard.js?v=2';
+import {pages} from './pages.js?v=2';
+import {activityPaused,pauseForReading,today,demo,blank,offset,caution,fields} from './model.js?v=2';
+import {createVault} from './vault.js?v=2';
+import {details,mini} from './details.js?v=2';
+import {conversation} from './chat.js?v=2';
+import {listenHost} from './input.js?v=2';
 
 const app={data:demo(today()),date:today(),mode:'demo'};
 const sheet=$('sheet'),vault=createVault();
@@ -16,7 +17,9 @@ try{theme=localStorage.getItem('linfamily_theme');}catch{}
 const dark=theme?theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 document.documentElement.classList.toggle('dark',dark);
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
-render(app);
+const router=pages(ctx);
+function refresh(){render(app);router.draw();}
+refresh();
 
 function toast(message) {
   clearTimeout(timer);
@@ -41,7 +44,7 @@ function show(title,body,buttons='',conversation=false){
   $('flow').scrollTop=0;
 }
 function reset(){
-  revision++;vault.lock();close();app.mode='demo';app.data=demo(today());app.date=today();render(app);
+  revision++;vault.lock();close();app.mode='demo';app.data=demo(today());app.date=today();refresh();
 }
 function protect(){
   if(app.mode!=='demo'||vault.unlocked()||busy)reset();
@@ -62,11 +65,11 @@ for(const event of ['pointerdown','keydown','input']) document.addEventListener(
 setInterval(()=>{
   if(dayStamp===today()||sheet.open||busy)return;
   if(app.date===dayStamp)app.date=today();
-  dayStamp=today();render(app);
+  dayStamp=today();refresh();
 },30000);
 function jump(d) {
   if(!d||d<'1900-01-01'||d>today()||!/^\d{4}-\d\d-\d\d$/.test(d))return toast('請選擇今天或過去的日期。');
-  close(); app.date=d;render(app);window.scrollTo(0,0);
+  close(); app.date=d;refresh();window.scrollTo(0,0);
 }
 async function commit(change) {
   const rev=revision;
@@ -75,7 +78,7 @@ async function commit(change) {
   change(data,day);
   if(app.mode==='local') await vault.save(data);
   if(revision!==rev)throw Error('畫面已重設。');
-  app.data=data;render(app);
+  app.data=data;refresh();
 }
 // Treat everything read back from the browser as untrusted, even after unlocking.
 function valid(data) {
@@ -107,17 +110,18 @@ async function unlock(key){
 }
 async function run(el){
   const key=el.dataset.act, id=el.dataset.id;
+  if(router.isPage(key))return router.go(key);
   if(key.startsWith('vault-'))return unlock(key.slice(6));
   switch(key){
-    case 'home':return jump(today());
+    case 'home':router.go('home');return jump(today());
     case 'prev':return jump(offset(app.date,-1));
     case 'next':return jump(offset(app.date,1));
     case 'pick':return jump($('daySelect').value);
-    case 'jump':return jump(id);
+    case 'jump':router.go('home');return jump(id);
     case 'theme':{
       const dark=document.documentElement.classList.toggle('dark');
       try{localStorage.setItem('linfamily_theme',dark?'dark':'light');}catch{}
-      render(app);return;
+      refresh();return;
     }
     case 'close': return close();
     case 'lock':case 'reset': reset();return;
@@ -127,14 +131,14 @@ async function run(el){
       if(!day?.plan?.[id]||activityPaused(app.data,app.date))return;
       const wasDone=day.plan[id].done;
       await commit((data,d)=>{d.plan[id].done=!wasDone;});
-      if(sheet.open)details(ctx,'plan');
+      if(sheet.open)router.go('plan');
       return toast(wasDone?'已取消打卡':'完成一項運動，辛苦了！');
     }
     case 'eraseValues':
-      await commit((data,day)=>delete day.values);return details(ctx,'profile');
+      await commit((data,day)=>delete day.values);return router.go('profile');
     case 'remove':
       await commit((data,day)=>day.meals=day.meals.filter(m=>m.id!==id));
-      details(ctx,'ledger');return toast('已刪除這筆紀錄。');
+      router.go('ledger');return toast('已刪除這筆紀錄。');
     case 'revise':return chat.begin('meal',id);
     case 'values':case 'meal':case 'ask':case 'coach':
       if(key==='coach'&&pauseForReading(app.data.days[app.date]?.values))return toast(caution(app.data.days[app.date].values));

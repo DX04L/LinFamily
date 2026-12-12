@@ -766,7 +766,7 @@
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/apple-touch-icon.png' };
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
-    const HEALTH = { id: 'health', name: '健康準則', url: 'health/', icon: 'health/icon.svg', open: false, minRole: 'superuser' };
+    const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'inside', embeddable: true };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
@@ -837,7 +837,8 @@
       const items = swapArcade(swapRetired(showBank ? withHannahBank(myDesk, bank) : (myDesk || globalApps)));
       const health = globalApps.find(a => a.id === 'health' && !a.deleted);
       const firstHealth = isSuper() && myDesk && health && !mySeen.includes(health.id);
-      apps = (firstHealth ? withHannahBank(items,health) : items).filter(a => !hiddenFor(a));
+      apps = (firstHealth ? withHannahBank(items,health) : items).filter(a => !hiddenFor(a)).map(a =>
+        a.id === 'health' && a.name === '健康準則' ? {...a,name:'Vital-X',icon:a.icon==='health/icon.svg'?'health/icon.svg?v=2':a.icon} : a);
       if (!roleSettled && lastHome) apps = swapArcade(lastHome.items); // 還在確認登入：維持上次的主畫面
       if (confirmed && globalServer && deskServer && role && user && deskEmail && Snapshot) { lastHome = Snapshot.stamp({email:deskEmail,items:apps},SNAP_REV,deskEmail); Snapshot.write(localStorage,LAST_HOME_KEY,lastHome); }
       persistOfflineDesk();
@@ -1284,6 +1285,11 @@
         items=items.map(a=>isArcadeLegacy(a)?{...a,deleted:true}:a);
         changed=true;
       }
+      items = items.map(a => {
+        if(a.id!=='health'||a.name!=='健康準則'||a.deleted)return a;
+        changed=true;
+        return {...a,name:'Vital-X',icon:a.icon==='health/icon.svg'?'health/icon.svg?v=2':a.icon};
+      });
       // Preserve an existing health tile, including customized, hidden and deleted entries.
       if (!seeded.has(HEALTH.id)) {
         seeded.add(HEALTH.id);
