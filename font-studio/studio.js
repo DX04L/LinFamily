@@ -127,7 +127,7 @@ $('go').onclick=async()=>{
     }
     if(rev!==revision)return
     message('正在載入本機字體引擎，首次使用需要一些時間…')
-    worker=active=new Worker('engine.js?v=0.5-candidate6')
+    worker=active=new Worker('engine.js?v=0.5-candidate7')
     const photo=body?await body.arrayBuffer():null
     if(rev!==revision)return
     const {report:r,bytes}=await new Promise((resolve,reject)=>{
