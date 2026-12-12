@@ -8,13 +8,13 @@ import cv2
 from PIL import Image
 from font_studio import normalize, generate_samples
 
-def extract_pages(pages, records, max_samples=160):
+def extract_pages(pages, records, max_samples=160, include_indices=False):
     if not pages or not records:
         raise ValueError('FS-SAMPLE-001: no reviewed character samples')
     if len(records)>max_samples:
         raise ValueError('FS-SAMPLE-003: too many reviewed samples')
     images=[np.asarray(Image.open(path).convert('L')) for path in pages]
-    labels=[]; samples=[]; rejected=[]; counts=Counter()
+    labels=[]; samples=[]; rejected=[]; counts=Counter(); source_indices=[]
     for index,record in enumerate(records):
         try:
             c=record['char']
@@ -40,17 +40,20 @@ def extract_pages(pages, records, max_samples=160):
             if counts[c]>=4:
                 raise ValueError('duplicate sample limit')
             normalized=normalize(b)
-            labels.append(c); samples.append(normalized); counts[c]+=1
+            labels.append(c); samples.append(normalized); counts[c]+=1; source_indices.append(index)
         except (ValueError,KeyError,TypeError,IndexError) as exc:
             rejected.append({'index':index,'reason':str(exc)})
     if len(set(labels))<4:
         raise ValueError('FS-SAMPLE-004: at least four distinct usable characters required')
-    return ''.join(labels),samples,rejected
+    result=(''.join(labels),samples,rejected)
+    return (*result,source_indices) if include_indices else result
 
 def generate_pages(pages,records,candidates,target,output,name,progress=None):
-    labels,samples,rejected=extract_pages(pages,records)
+    labels,samples,rejected,source_indices=extract_pages(pages,records,include_indices=True)
     report=generate_samples(labels,samples,candidates,target,output,name,True,True,progress)
-    report.update(version='0.5-candidate',page_count=len(pages),sample_count=len(labels),
+    for i in report.get('excluded_base_sample_indices',[]):
+        rejected.append({'index':source_indices[i],'reason':'selected base does not cover character'})
+    report.update(version='0.5-candidate',page_count=len(pages),sample_count=report.get('accepted_sample_count',len(labels)),
                   rejected_samples=rejected,
                   limitations='reviewed OCR boxes; style geometry and topology guard, not full semantic stroke extraction')
     return report
