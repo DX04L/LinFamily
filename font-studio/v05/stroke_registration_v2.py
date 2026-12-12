@@ -24,6 +24,20 @@ def paths(lines):
     return result
 
 
+def _preserves_progress(reference, matched):
+    # Nearest points can collapse onto a short fragment or the wrong crossing.
+    # Require forward travel along the canonical path, allowing pixel rounding.
+    steps = np.diff(reference, axis=0)
+    length = np.linalg.norm(steps, axis=1)
+    travel = np.diff(matched, axis=0)
+    total = float(length.sum())
+    if total < 1e-6:
+        return False
+    forward = float(np.sum(np.sum(steps * travel, axis=1) / np.maximum(length, 1e-6)))
+    arc = float(np.linalg.norm(travel, axis=1).sum())
+    return forward + 1.5 >= .65 * total and arc <= 1.8 * total + 1.5
+
+
 def observations(lines, base, sample):
     curves = paths(lines)
     if not curves:
@@ -32,6 +46,8 @@ def observations(lines, base, sample):
     mapped = []
     for mask in [base, sample]:
         cloud = np.argwhere(skeletonize(mask))[:, ::-1]
+        if not len(cloud):
+            return {}
         dist, idx = cKDTree(cloud).query(probes)
         mapped.append((cloud[idx].reshape(-1, 9, 2), dist.reshape(-1, 9)))
     (x, dx), (y, dy) = mapped
@@ -40,6 +56,8 @@ def observations(lines, base, sample):
         delta = y[i] - x[i]
         ok = (dx[i] < 10) & (dy[i] < 12) & (np.linalg.norm(delta, axis=1) < 11)
         if ok.sum() < 7 or not ok[4]:
+            continue
+        if not all(_preserves_progress(points[ok], m[i][ok]) for m in (x, y)):
             continue
         # Ignore ambiguous matches jumping branches at crossings.
         if np.max(np.linalg.norm(np.diff(delta[ok], axis=0), axis=1)) > 9:
