@@ -25,7 +25,7 @@ async function refresh(){if(!user)return;const epoch=session,account=user,serial
 async function currentDevice(u){
  const local=JSON.parse(localStorage.getItem('linfamily_push_'+u.uid)||'null');
  if(!/^[a-f0-9]{40}$/.test(local?.id||''))throw Error('請先在 LF 我的帳號開啟通知與推播。');
- const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+ const reg=await navigator.serviceWorker?.getRegistration(),sub=await reg?.pushManager?.getSubscription();
  if(!sub)throw Error('請先在 LF 我的帳號開啟通知與推播。');
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.uid+sub.endpoint));
  const id=[...new Uint8Array(bytes)].slice(0,20).map(n=>n.toString(16).padStart(2,'0')).join('');
