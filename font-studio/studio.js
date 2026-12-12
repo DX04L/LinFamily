@@ -10,7 +10,7 @@ function busy(active){
   for(const id of ['scope','labels']) $(id).disabled=active
   $('go').disabled=active||!picker?.getItems().length
   $('scan-pages').disabled=active||!picker?.getItems().length
-  $('page-review').querySelectorAll('input').forEach(el=>el.disabled=active)
+  $('page-review').querySelectorAll('input,button,select').forEach(el=>el.disabled=active)
   $('stop').hidden=$('bar').hidden=!active
   $('bar').removeAttribute('value')
 }
@@ -75,10 +75,9 @@ async function scanPages(){
     const review=await scanFontPages(picker.getItems(),{onWorker:w=>active=w,onStatus:message,isCurrent:()=>rev===revision})
     if(!review||rev!==revision)return
     pageReview=review
-    if(!review.rows.length){resetReview();throw Error('FS-OCR-001：沒有找到可靠單字。請裁切清晰正文，或使用橫式單張手動模式。')}
     renderFontReview($('page-review'),review)
     $('go').textContent='確認樣本並生成'
-    message('請核對每個選取的字，再按確認樣本並生成。')
+    message(review.rows.length?'請核對每個選取的字，再按確認樣本並生成。':'FS-OCR-001：沒有找到可靠單字。可在手動框選區加入至少四種清晰漢字。')
   }catch(e){if(rev===revision)message(e.message?.startsWith('FS-')?e.message:'FS-OCR-003：本機文字辨識失敗，請檢查 OCR 資源或照片格式。')}
   finally{if(rev===revision){active=null;busy(false)}}
 }
