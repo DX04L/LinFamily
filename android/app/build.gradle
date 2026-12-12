@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.linfamily.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.linfamily.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        resValue 'string', 'app_name', 'LinFamily'
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.pilot'
+            versionNameSuffix '-pilot'
+            resValue 'string', 'app_name', 'LinFamily Pilot'
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/lf-icon').get().asFile
+}
+
+// Reuse the exact existing website logo, without copying any website code.
+def prepareLfIcon = tasks.register('prepareLfIcon', Copy) {
+    from rootProject.file('../icon-512.png')
+    into layout.buildDirectory.dir('generated/lf-icon/drawable-nodpi')
+    rename { 'lf_icon.png' }
+    doFirst {
+        if (!rootProject.file('../icon-512.png').isFile()) {
+            throw new GradleException('LF website icon-512.png is missing')
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn prepareLfIcon }
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2'
+}
