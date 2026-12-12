@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>數學三下｜秤面、鐘面與統計表試做</title>
+<style>
+:root{color-scheme:light dark;font:17px/1.55 system-ui,sans-serif}body{margin:auto;max-width:42rem;padding:1rem}
+main{background:Canvas;color:CanvasText}h1{font-size:clamp(1.45rem,5vw,2.1rem)}h2{font-size:1.2rem}
+section{border:1px solid GrayText;border-radius:1rem;margin-block:1rem;padding:1rem}label{display:block;font-weight:650}
+input,select,button{font:inherit;box-sizing:border-box;min-height:44px;border:1px solid GrayText;border-radius:.6rem;padding:.45rem .65rem;max-width:100%}
+input{margin-block:.4rem;width:12rem}button{cursor:pointer}button:disabled{cursor:default}button[aria-pressed=true]{outline:3px solid LinkText}
+:focus-visible{outline:3px solid LinkText;outline-offset:2px}#choices{display:grid;gap:.5rem;margin-block:.65rem}#choices button{text-align:left}
+#media svg{display:block;margin:auto;height:auto;max-width:100%}#answer{min-height:1.5em}.actions{display:flex;gap:.5rem;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
+<main>
+<h1>數學三下｜看圖試做</h1>
+<p id="info">免登入、不下載、不記成績。用同一份數學題庫現場出題，這不是正式模擬考。</p>
+<section id="practice" hidden aria-labelledby="question">
+<label>題型 <select id="family">
+<option value="kg1">1 公斤圓弧秤</option><option value="kg3">3 公斤圓弧秤</option>
+<option value="clock">指針鐘・24 時制</option><option value="seconds">碼錶・秒針</option>
+<option value="table">二維表・補缺格</option>
+</select></label>
+<h2 id="question"></h2>
+<div id="media"></div>
+<div id="choices"></div>
+<form id="number" hidden><label for="response">輸入數字</label><input id="response" inputmode="numeric" autocomplete="off"><button type="submit">確認答案</button></form>
+<p id="answer" role="status" aria-live="polite"></p>
+<div class="actions"><button type="button" id="new">同題型再出一題</button></div>
+</section>
+<noscript>需要啟用 JavaScript 才能試做。</noscript>
+</main>
+<script type="module">
+const el=id=>document.getElementById(id);
+const preview=location.hostname.endsWith('.linfamily.pages.dev');
+if(!preview){el('info').textContent='這一頁只供分支預覽試做。';}
+else{
+ const scripts=['midterm-3b-bank.js','final-3b-bank.js'].map(file=>new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src='./js/'+file+'?v=20261212-dials1';
+   script.onload=resolve;script.onerror=reject;document.head.append(script);
+ }));
+ try {
+  await Promise.all(scripts);
+  const definitions={
+   kg1:[window.Midterm3BBank,4,'circle-dial-1000'], kg3:[window.Midterm3BBank,4,'circle-dial-3000'],
+   clock:[window.Final3BBank,8,'analog-clock-read'],seconds:[window.Final3BBank,8,'stopwatch-seconds-read'],
+   table:[window.Final3BBank,9,'cross-table-row-total']
+  };
+  let q,prevStem='',prevMedia='',prevAns;
+  const status=el('answer');
+  function feedback(right,key){status.textContent=(right?'答對了。':'正確答案：'+key+'。')+q.ex;}
+  function draw(){
+    const [bank,unit,code]=definitions[el('family').value];
+    const builder=bank(unit,3).find(x=>x.key==='3b-'+unit+'-'+code+'-3');
+    if(!builder)throw Error('missing bank builder');
+    let next;
+    for(let i=0;i<8;i++){
+     next=builder.build();
+     const answer=next.type==='choice'?next.opts[next.a]:next.ans;
+     if(next.media!==prevMedia||next.q!==prevStem||answer!==prevAns)break;
+    }
+    q=next;prevStem=q.q;prevMedia=q.media;prevAns=q.type==='choice'?q.opts[q.a]:q.ans;
+    el('question').textContent=q.q;
+    // Only the five pinned, repository-authored builders feed this SVG/table.
+    el('media').innerHTML=q.media||'';
+    status.textContent='';el('response').value='';el('choices').replaceChildren();
+    el('number').hidden=q.type!=='number';
+    if(q.type==='choice'){
+      const optionOrder=q.opts.map((value,index)=>({value,index}));
+      for(let i=optionOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[optionOrder[i],optionOrder[j]]=[optionOrder[j],optionOrder[i]];}
+      for(const {value,index} of optionOrder){
+        const b=document.createElement('button');b.type='button';b.textContent=value;b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',()=>{for(const other of el('choices').children)other.setAttribute('aria-pressed',String(other===b));feedback(index===q.a,q.opts[q.a]);});
+        el('choices').append(b);
+      }
+    }
+  }
+  el('family').addEventListener('change',draw);el('new').addEventListener('click',draw);
+  el('number').addEventListener('submit',event=>{
+    event.preventDefault();
+    const raw=el('response').value.normalize('NFKC').trim();
+    if(!/^[0-9]+$/.test(raw)){status.textContent='請輸入整數，再確認答案。';return;}
+    feedback(Number(raw)===q.ans,q.ans);
+  });
+  draw();el('practice').hidden=false;
+ }catch{
+  el('info').textContent='讀不到分支題庫，請重新整理。';
+ }
+}
+</script>
+</html>
