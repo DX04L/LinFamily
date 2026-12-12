@@ -71,3 +71,43 @@ test('Chinese exam app picks up 32 already-written choices without rewriting old
    }
  }
 });
+
+test('115 upper ministry vocabulary additions preserve earlier question IDs and work across all levels',()=>{
+ const lessons=Array.from({length:12},(_,idx)=>'l'+String(idx+1).padStart(2,'0'));
+ const count={c:0,w:0,records:0};
+ for(const id of lessons){
+   const L=read('lessons',id), B=read('question-bank',id), meta=L.curriculumAudit;
+   const old={...L,chars:L.chars.filter(x=>!meta.addedCharacters.includes(x.c)),ci:L.ci.filter(x=>!meta.addedWords.includes(x.w))};
+   const bank=B.schema==='edu-practice-bank-v1'?{practiceBank:B}:{examBank:B};
+   const before=E.pool({...old,...bank}), after=E.pool({...L,...bank});
+   const by=new Map(after.map(q=>[q.id,q]));
+   assert.equal(by.size,after.length);
+   assert.equal(meta.year,115);
+   assert.equal(meta.term,'a');
+   assert.equal(meta.edition,'南一');
+   assert.ok(meta.wordListUrl.endsWith(id.slice(-2)));
+   const addedC=L.chars.filter(x=>meta.addedCharacters.includes(x.c)), addedW=L.ci.filter(x=>meta.addedWords.includes(x.w));
+   for(const c of addedC){
+     assert.ok(c.curriculumEvidence.dictionary&&c.words[0].includes(c.c)&&c.blank.includes('＿')&&c.look.length===3&&c.total>=c.rs);
+   }
+   for(const w of addedW) assert.ok(w.curriculumEvidence.source&&w.zy.length===[...w.w].length&&w.sent.includes('[]'));
+   count.c+=addedC.length;count.w+=addedW.length;
+   count.records+=after.length-before.length;
+   for(const q of before){
+     const s=by.get(q.id);
+     assert.ok(s);
+     assert.equal(s.q,q.q);
+     assert.deepEqual(q.t==='choice'?s.opts[s.a]:s.a,q.t==='choice'?q.opts[q.a]:q.a);
+   }
+   assert.ok(after.filter(q=>!before.some(p=>p.id===q.id)).every(q=>q.origin==='supplementary'));
+   for(const level of [1,2,3]){
+     const state=E.initial();
+     for(let i=0;i<50;i++){
+       const q=E.next(after,state,level,()=>.47);
+       assert.ok(E.answer(state,level,q,true));assert.ok(E.resolve(state,level,'next'));
+     }
+     assert.ok(state.stages[level].earned);assert.equal(state.stages[level].hearts,3);
+   }
+ }
+ assert.deepEqual(count,{c:69,w:61,records:597});
+});

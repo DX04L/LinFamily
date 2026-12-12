@@ -194,6 +194,153 @@
         "員",
         "傷"
       ]
+    },
+    {
+      "c": "體",
+      "zy": "ㄊㄧˇ",
+      "rad": "骨",
+      "total": 23,
+      "rs": 13,
+      "words": [
+        "身體"
+      ],
+      "blank": "依注音選字：身＿（ㄊㄧˇ）",
+      "look": [
+        "轉",
+        "防",
+        "警"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%AB%94"
+      }
+    },
+    {
+      "c": "轉",
+      "zy": "ㄓㄨㄢˇ",
+      "rad": "車",
+      "total": 18,
+      "rs": 11,
+      "words": [
+        "轉身"
+      ],
+      "blank": "依注音選字：＿身（ㄓㄨㄢˇ）",
+      "look": [
+        "防",
+        "警",
+        "鈴"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%BD%89"
+      }
+    },
+    {
+      "c": "防",
+      "zy": "ㄈㄤˊ",
+      "rad": "阜",
+      "total": 7,
+      "rs": 4,
+      "words": [
+        "消防員"
+      ],
+      "blank": "依注音選字：消＿員（ㄈㄤˊ）",
+      "look": [
+        "警",
+        "鈴",
+        "注"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%98%B2"
+      }
+    },
+    {
+      "c": "警",
+      "zy": "ㄐㄧㄥˇ",
+      "rad": "言",
+      "total": 20,
+      "rs": 13,
+      "words": [
+        "警察"
+      ],
+      "blank": "依注音選字：＿察（ㄐㄧㄥˇ）",
+      "look": [
+        "鈴",
+        "注",
+        "死"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%AD%A6"
+      }
+    },
+    {
+      "c": "鈴",
+      "zy": "ㄌㄧㄥˊ",
+      "rad": "金",
+      "total": 13,
+      "rs": 5,
+      "words": [
+        "鈴聲"
+      ],
+      "blank": "依注音選字：＿聲（ㄌㄧㄥˊ）",
+      "look": [
+        "注",
+        "死",
+        "龍"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%88%B4"
+      }
+    },
+    {
+      "c": "注",
+      "zy": "ㄓㄨˋ",
+      "rad": "水",
+      "total": 8,
+      "rs": 5,
+      "words": [
+        "注意"
+      ],
+      "blank": "依注音選字：＿意（ㄓㄨˋ）",
+      "look": [
+        "死",
+        "龍",
+        "沖"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%B3%A8"
+      }
+    },
+    {
+      "c": "死",
+      "zy": "ㄙˇ",
+      "rad": "歹",
+      "total": 6,
+      "rs": 2,
+      "words": [
+        "生死"
+      ],
+      "blank": "依注音選字：生＿（ㄙˇ）",
+      "look": [
+        "龍",
+        "沖",
+        "菱"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%AD%BB"
+      }
     }
   ],
   "ci": [
@@ -232,6 +379,49 @@
       "mean": "情緒平穩、不急躁",
       "sent": "先保持[]，才能好好討論。",
       "contextOriginal": true
+    },
+    {
+      "w": "身體",
+      "zy": [
+        "ㄕㄣ",
+        "ㄊㄧˇ"
+      ],
+      "mean": "人或動物的整個軀體",
+      "sent": "每天活動一下，能讓[]更有精神。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105"
+      }
+    },
+    {
+      "w": "兄弟",
+      "zy": [
+        "ㄒㄩㄥ",
+        "ㄉㄧˋ"
+      ],
+      "mean": "有親屬關係的哥哥和弟弟",
+      "sent": "這對[]輪流幫忙收拾餐桌。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105"
+      }
+    },
+    {
+      "w": "消防員",
+      "zy": [
+        "ㄒㄧㄠ",
+        "ㄈㄤˊ",
+        "ㄩㄢˊ"
+      ],
+      "mean": "執行滅火、救援等工作的人",
+      "sent": "火警發生時，[]帶著裝備到場救援。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105"
+      }
     }
   ],
   "units": [
@@ -428,5 +618,34 @@
     "用自己的話說明本課學習重點。"
   ],
   "researchStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
-  "researchPilot": true
+  "researchPilot": true,
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l05",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150105",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 6,
+    "addedCharacters": [
+      "體",
+      "轉",
+      "防",
+      "警",
+      "鈴",
+      "注",
+      "死"
+    ],
+    "addedWords": [
+      "身體",
+      "兄弟",
+      "消防員"
+    ],
+    "legacySupplementalCharacters": [
+      "菱",
+      "脾"
+    ],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
+  }
 }

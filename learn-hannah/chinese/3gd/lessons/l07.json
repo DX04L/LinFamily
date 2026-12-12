@@ -194,6 +194,111 @@
         "術",
         "藝"
       ]
+    },
+    {
+      "c": "淘",
+      "zy": "ㄊㄠˊ",
+      "rad": "水",
+      "total": 11,
+      "rs": 8,
+      "words": [
+        "淘氣"
+      ],
+      "blank": "依注音選字：＿氣（ㄊㄠˊ）",
+      "look": [
+        "梳",
+        "夾",
+        "藏"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%B7%98"
+      }
+    },
+    {
+      "c": "梳",
+      "zy": "ㄕㄨ",
+      "rad": "木",
+      "total": 10,
+      "rs": 6,
+      "words": [
+        "梳頭"
+      ],
+      "blank": "依注音選字：＿頭（ㄕㄨ）",
+      "look": [
+        "夾",
+        "藏",
+        "創"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%A2%B3"
+      }
+    },
+    {
+      "c": "夾",
+      "zy": "ㄐㄧㄚˊ",
+      "rad": "大",
+      "total": 7,
+      "rs": 4,
+      "words": [
+        "髮夾"
+      ],
+      "blank": "依注音選字：髮＿（ㄐㄧㄚˊ）",
+      "look": [
+        "藏",
+        "創",
+        "背"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%A4%BE"
+      }
+    },
+    {
+      "c": "藏",
+      "zy": "ㄘㄤˊ",
+      "rad": "艸",
+      "total": 18,
+      "rs": 14,
+      "words": [
+        "躲藏"
+      ],
+      "blank": "依注音選字：躲＿（ㄘㄤˊ）",
+      "look": [
+        "創",
+        "背",
+        "斑"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%97%8F"
+      }
+    },
+    {
+      "c": "創",
+      "zy": "ㄔㄨㄤˋ",
+      "rad": "刀",
+      "total": 12,
+      "rs": 10,
+      "words": [
+        "創意"
+      ],
+      "blank": "依注音選字：＿意（ㄔㄨㄤˋ）",
+      "look": [
+        "背",
+        "斑",
+        "皺"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%89%B5"
+      }
     }
   ],
   "ci": [
@@ -232,6 +337,91 @@
       "mean": "個性樂觀而活潑",
       "sent": "奶奶的笑容讓人覺得她很[]。",
       "contextOriginal": true
+    },
+    {
+      "w": "手背",
+      "zy": [
+        "ㄕㄡˇ",
+        "ㄅㄟˋ"
+      ],
+      "mean": "手掌的另一面",
+      "sent": "我把貼紙貼在[]上。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
+    },
+    {
+      "w": "淘氣",
+      "zy": [
+        "ㄊㄠˊ",
+        "ㄑㄧˋ"
+      ],
+      "mean": "喜歡捉弄或做些調皮的小事",
+      "sent": "那隻小狗很[]，常把拖鞋藏起來。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
+    },
+    {
+      "w": "不懂",
+      "zy": [
+        "ㄅㄨˋ",
+        "ㄉㄨㄥˇ"
+      ],
+      "mean": "不了解意思或做法",
+      "sent": "遇到[]的規則，我先問老師。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
+    },
+    {
+      "w": "凡事",
+      "zy": [
+        "ㄈㄢˊ",
+        "ㄕˋ"
+      ],
+      "mean": "每一件事情",
+      "sent": "[]都要先想清楚，才不容易出錯。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
+    },
+    {
+      "w": "藝術家",
+      "zy": [
+        "ㄧˋ",
+        "ㄕㄨˋ",
+        "ㄐㄧㄚ"
+      ],
+      "mean": "從事繪畫、音樂等藝術創作的人",
+      "sent": "這位[]用回收的木片做成雕塑。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
+    },
+    {
+      "w": "創意",
+      "zy": [
+        "ㄔㄨㄤˋ",
+        "ㄧˋ"
+      ],
+      "mean": "新鮮、有巧思的想法",
+      "sent": "他用空盒子做出投影機的模型，很有[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107"
+      }
     }
   ],
   "units": [
@@ -427,5 +617,32 @@
     "用自己的話說明本課學習重點。"
   ],
   "researchStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
-  "researchPilot": true
+  "researchPilot": true,
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l07",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150107",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 9,
+    "addedCharacters": [
+      "淘",
+      "梳",
+      "夾",
+      "藏",
+      "創"
+    ],
+    "addedWords": [
+      "手背",
+      "淘氣",
+      "不懂",
+      "凡事",
+      "藝術家",
+      "創意"
+    ],
+    "legacySupplementalCharacters": [],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
+  }
 }
