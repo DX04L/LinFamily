@@ -2430,5 +2430,19 @@
         ]
       }
     ]
+  },
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l08",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150108",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 13,
+    "addedCharacters": [],
+    "addedWords": [],
+    "legacySupplementalCharacters": [],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
   }
 }

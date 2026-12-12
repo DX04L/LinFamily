@@ -274,6 +274,81 @@
         "展",
         "籤"
       ]
+    },
+    {
+      "c": "助",
+      "zy": "ㄓㄨˋ",
+      "rad": "力",
+      "total": 7,
+      "rs": 5,
+      "words": [
+        "幫助"
+      ],
+      "blank": "依注音選字：幫＿（ㄓㄨˋ）",
+      "look": [
+        "簧",
+        "咦",
+        "村"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140206",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%8A%A9"
+      }
+    },
+    {
+      "c": "簧",
+      "zy": "ㄏㄨㄤˊ",
+      "rad": "竹",
+      "total": 18,
+      "rs": 12,
+      "words": [
+        "彈簧"
+      ],
+      "blank": "依注音選字：彈＿（ㄏㄨㄤˊ）",
+      "look": [
+        "咦",
+        "村",
+        "猴"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140206",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%B0%A7"
+      }
+    },
+    {
+      "c": "咦",
+      "zy": "ㄧˊ",
+      "rad": "口",
+      "total": 9,
+      "rs": 6,
+      "words": [
+        "咦？"
+      ],
+      "blank": "依注音選字：＿？（ㄧˊ）",
+      "look": [
+        "村",
+        "猴",
+        "抖"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140206",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%92%A6"
+      }
     }
   ],
   "ci": [
@@ -312,6 +387,114 @@
       "mean": "選定要做的事情",
       "sent": "我們[]明天一起練習。",
       "contextOriginal": true
+    },
+    {
+      "w": "猴子",
+      "mean": "能攀爬、動作靈活的一類靈長類動物",
+      "sent": "樹上一隻[]抓住枝條，跳到另一棵樹。",
+      "zy": [
+        "ㄏㄡˊ",
+        "˙ㄗ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140206",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "發抖",
+      "mean": "因為冷、害怕等原因，身體不由自主地顫動",
+      "sent": "他穿著溼衣服吹風，冷得[]。",
+      "zy": [
+        "ㄈㄚ",
+        "ㄉㄡˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140206",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "彈簧",
+      "mean": "受力會變形，放開後容易恢復的有彈性零件",
+      "sent": "按下原子筆時，筆裡的[]受到壓縮。",
+      "zy": [
+        "ㄊㄢˊ",
+        "ㄏㄨㄤˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140206",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "巨大",
+      "mean": "非常大",
+      "sent": "廣場旁停著一臺[]的起重機。",
+      "zy": [
+        "ㄐㄩˋ",
+        "ㄉㄚˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140206",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "觀看",
+      "mean": "特地看一件事、一場表演或一段影像",
+      "sent": "我們坐在觀眾席[]校隊比賽。",
+      "zy": [
+        "ㄍㄨㄢ",
+        "ㄎㄢˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140206",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "松鼠",
+      "mean": "常在樹上活動、尾巴蓬鬆的小型動物",
+      "sent": "公園裡的[]抱著果實往樹幹上爬。",
+      "zy": [
+        "ㄙㄨㄥ",
+        "ㄕㄨˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140206",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -556,5 +739,33 @@
   "extend": [
     "寫一個有起因、經過和結果的小故事，最後使用「大展身手」。"
   ],
-  "researchStatus": "課程焦點與字表已核；同版正式考卷及逐課測驗仍不足"
+  "researchStatus": "課程焦點與字表已核；同版正式考卷及逐課測驗仍不足",
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140206",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 8,
+    "addedCharacters": [
+      "助",
+      "簧",
+      "咦"
+    ],
+    "addedWords": [
+      "猴子",
+      "發抖",
+      "彈簧",
+      "巨大",
+      "觀看",
+      "松鼠"
+    ],
+    "previousOtherCharacters": [
+      "決",
+      "籤",
+      "喙"
+    ]
+  }
 }

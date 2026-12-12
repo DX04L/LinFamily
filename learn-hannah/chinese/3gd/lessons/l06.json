@@ -194,6 +194,195 @@
         "剪",
         "抱"
       ]
+    },
+    {
+      "c": "透",
+      "zy": "ㄊㄡˋ",
+      "rad": "辵",
+      "total": 11,
+      "rs": 7,
+      "words": [
+        "溼透"
+      ],
+      "blank": "依注音選字：溼＿（ㄊㄡˋ）",
+      "look": [
+        "雙",
+        "負",
+        "逃"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%80%8F"
+      }
+    },
+    {
+      "c": "雙",
+      "zy": "ㄕㄨㄤ",
+      "rad": "隹",
+      "total": 18,
+      "rs": 10,
+      "words": [
+        "一雙鞋"
+      ],
+      "blank": "依注音選字：一＿鞋（ㄕㄨㄤ）",
+      "look": [
+        "負",
+        "逃",
+        "辦"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%9B%99"
+      }
+    },
+    {
+      "c": "負",
+      "zy": "ㄈㄨˋ",
+      "rad": "貝",
+      "total": 9,
+      "rs": 2,
+      "words": [
+        "負責"
+      ],
+      "blank": "依注音選字：＿責（ㄈㄨˋ）",
+      "look": [
+        "逃",
+        "辦",
+        "露"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%B2%A0"
+      }
+    },
+    {
+      "c": "逃",
+      "zy": "ㄊㄠˊ",
+      "rad": "辵",
+      "total": 10,
+      "rs": 6,
+      "words": [
+        "逃走"
+      ],
+      "blank": "依注音選字：＿走（ㄊㄠˊ）",
+      "look": [
+        "辦",
+        "露",
+        "題"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%80%83"
+      }
+    },
+    {
+      "c": "辦",
+      "zy": "ㄅㄢˋ",
+      "rad": "辛",
+      "total": 16,
+      "rs": 9,
+      "words": [
+        "怎麼辦"
+      ],
+      "blank": "依注音選字：怎麼＿（ㄅㄢˋ）",
+      "look": [
+        "露",
+        "題",
+        "部"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%BE%A6"
+      }
+    },
+    {
+      "c": "露",
+      "zy": "ㄌㄨˋ",
+      "rad": "雨",
+      "total": 21,
+      "rs": 13,
+      "words": [
+        "露出"
+      ],
+      "blank": "依注音選字：＿出（ㄌㄨˋ）",
+      "look": [
+        "題",
+        "部",
+        "灰"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%9C%B2"
+      }
+    },
+    {
+      "c": "題",
+      "zy": "ㄊㄧˊ",
+      "rad": "頁",
+      "total": 18,
+      "rs": 9,
+      "words": [
+        "問題"
+      ],
+      "blank": "依注音選字：問＿（ㄊㄧˊ）",
+      "look": [
+        "部",
+        "灰",
+        "幕"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%A1%8C"
+      }
+    },
+    {
+      "c": "部",
+      "zy": "ㄅㄨˋ",
+      "rad": "邑",
+      "total": 11,
+      "rs": 8,
+      "words": [
+        "一部分"
+      ],
+      "blank": "依注音選字：一＿分（ㄅㄨˋ）",
+      "look": [
+        "灰",
+        "幕",
+        "杯"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%83%A8"
+      }
+    },
+    {
+      "c": "灰",
+      "zy": "ㄏㄨㄟ",
+      "rad": "火",
+      "total": 6,
+      "rs": 2,
+      "words": [
+        "灰色"
+      ],
+      "blank": "依注音選字：＿色（ㄏㄨㄟ）",
+      "look": [
+        "幕",
+        "杯",
+        "撞"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%81%B0"
+      }
     }
   ],
   "ci": [
@@ -232,6 +421,120 @@
       "mean": "因緊張而手足無措",
       "sent": "發現水杯打翻，他有點[]。",
       "contextOriginal": true
+    },
+    {
+      "w": "布幕",
+      "zy": [
+        "ㄅㄨˋ",
+        "ㄇㄨˋ"
+      ],
+      "mean": "掛起來遮住舞臺的大片布",
+      "sent": "燈光亮起，舞臺上的[]慢慢拉開。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106"
+      }
+    },
+    {
+      "w": "杯子",
+      "zy": [
+        "ㄅㄟ",
+        "˙ㄗ"
+      ],
+      "mean": "用來盛水或其他飲料的器皿",
+      "sent": "我把[]洗乾淨，再倒進溫水。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106"
+      }
+    },
+    {
+      "w": "負責",
+      "zy": [
+        "ㄈㄨˋ",
+        "ㄗㄜˊ"
+      ],
+      "mean": "承擔一項工作，把它照顧好",
+      "sent": "這一週由我[]澆水和收工具。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106"
+      }
+    },
+    {
+      "w": "逃走",
+      "zy": [
+        "ㄊㄠˊ",
+        "ㄗㄡˇ"
+      ],
+      "mean": "從危險或被控制的地方離開",
+      "sent": "聽到腳步聲，小貓從門縫[]了。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106"
+      }
+    },
+    {
+      "w": "怎麼辦",
+      "zy": [
+        "ㄗㄣˇ",
+        "˙ㄇㄜ",
+        "ㄅㄢˋ"
+      ],
+      "mean": "遇到難題時用來問要採取什麼做法",
+      "sent": "下雨了，書包裡卻沒有傘，[]呢？",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106"
+      }
+    },
+    {
+      "w": "露出",
+      "zy": [
+        "ㄌㄨˋ",
+        "ㄔㄨ"
+      ],
+      "mean": "原先遮住的部分顯現出來",
+      "sent": "烏雲散去後，月亮又[]了。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106"
+      }
+    },
+    {
+      "w": "問題",
+      "zy": [
+        "ㄨㄣˋ",
+        "ㄊㄧˊ"
+      ],
+      "mean": "有待回答或解決的事",
+      "sent": "我想了很久，終於找到這個[]的答案。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106"
+      }
+    },
+    {
+      "w": "一部分",
+      "zy": [
+        "ㄧ",
+        "ㄅㄨˋ",
+        "ㄈㄣˋ"
+      ],
+      "mean": "整體中的一小塊或若干，不是全部",
+      "sent": "我們先拼完[]，剩下明天再做。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106"
+      }
     }
   ],
   "units": [
@@ -422,5 +725,43 @@
     "用自己的話說明本課學習重點。"
   ],
   "researchStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
-  "researchPilot": true
+  "researchPilot": true,
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l06",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150106",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 8,
+    "addedCharacters": [
+      "透",
+      "雙",
+      "負",
+      "逃",
+      "辦",
+      "露",
+      "題",
+      "部",
+      "灰"
+    ],
+    "addedWords": [
+      "布幕",
+      "杯子",
+      "負責",
+      "逃走",
+      "怎麼辦",
+      "露出",
+      "問題",
+      "一部分"
+    ],
+    "legacySupplementalCharacters": [
+      "撞",
+      "抱",
+      "歉",
+      "錯"
+    ],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
+  }
 }

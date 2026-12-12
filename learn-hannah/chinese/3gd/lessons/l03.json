@@ -194,6 +194,153 @@
         "響",
         "責"
       ]
+    },
+    {
+      "c": "朝",
+      "zy": "ㄔㄠˊ",
+      "rad": "月",
+      "total": 12,
+      "rs": 8,
+      "words": [
+        "朝向"
+      ],
+      "blank": "依注音選字：＿向（ㄔㄠˊ）",
+      "look": [
+        "蹈",
+        "表",
+        "暢"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%9C%9D"
+      }
+    },
+    {
+      "c": "蹈",
+      "zy": "ㄉㄠˋ",
+      "rad": "足",
+      "total": 17,
+      "rs": 10,
+      "words": [
+        "舞蹈"
+      ],
+      "blank": "依注音選字：舞＿（ㄉㄠˋ）",
+      "look": [
+        "表",
+        "暢",
+        "無"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%B9%88"
+      }
+    },
+    {
+      "c": "表",
+      "zy": "ㄅㄧㄠˇ",
+      "rad": "衣",
+      "total": 8,
+      "rs": 3,
+      "words": [
+        "表情"
+      ],
+      "blank": "依注音選字：＿情（ㄅㄧㄠˇ）",
+      "look": [
+        "暢",
+        "無",
+        "總"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%A1%A8"
+      }
+    },
+    {
+      "c": "暢",
+      "zy": "ㄔㄤˋ",
+      "rad": "日",
+      "total": 14,
+      "rs": 10,
+      "words": [
+        "暢快"
+      ],
+      "blank": "依注音選字：＿快（ㄔㄤˋ）",
+      "look": [
+        "無",
+        "總",
+        "盡"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%9A%A2"
+      }
+    },
+    {
+      "c": "無",
+      "zy": "ㄨˊ",
+      "rad": "火",
+      "total": 12,
+      "rs": 8,
+      "words": [
+        "無比"
+      ],
+      "blank": "依注音選字：＿比（ㄨˊ）",
+      "look": [
+        "總",
+        "盡",
+        "短"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%84%A1"
+      }
+    },
+    {
+      "c": "總",
+      "zy": "ㄗㄨㄥˇ",
+      "rad": "糸",
+      "total": 17,
+      "rs": 11,
+      "words": [
+        "總是"
+      ],
+      "blank": "依注音選字：＿是（ㄗㄨㄥˇ）",
+      "look": [
+        "盡",
+        "短",
+        "鐘"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%B8%BD"
+      }
+    },
+    {
+      "c": "盡",
+      "zy": "ㄐㄧㄣˋ",
+      "rad": "皿",
+      "total": 14,
+      "rs": 9,
+      "words": [
+        "盡力"
+      ],
+      "blank": "依注音選字：＿力（ㄐㄧㄣˋ）",
+      "look": [
+        "短",
+        "鐘",
+        "鬼"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%9B%A1"
+      }
     }
   ],
   "ci": [
@@ -232,6 +379,92 @@
       "mean": "時間不長",
       "sent": "我們利用[]的休息時間喝水。",
       "contextOriginal": true
+    },
+    {
+      "w": "分鐘",
+      "zy": [
+        "ㄈㄣ",
+        "ㄓㄨㄥ"
+      ],
+      "mean": "計算時間的單位；一小時有六十個",
+      "sent": "從家裡走到學校大約要十[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103"
+      }
+    },
+    {
+      "w": "手舞足蹈",
+      "zy": [
+        "ㄕㄡˇ",
+        "ㄨˇ",
+        "ㄗㄨˊ",
+        "ㄉㄠˋ"
+      ],
+      "mean": "高興或激動得揮動手腳",
+      "sent": "小凱第一次溜直排輪成功，高興得[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103"
+      }
+    },
+    {
+      "w": "表情",
+      "zy": [
+        "ㄅㄧㄠˇ",
+        "ㄑㄧㄥˊ"
+      ],
+      "mean": "臉上顯露的心情或態度",
+      "sent": "看到阿公送的禮物，她的[]從驚訝變成笑容。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103"
+      }
+    },
+    {
+      "w": "暢快",
+      "zy": [
+        "ㄔㄤˋ",
+        "ㄎㄨㄞˋ"
+      ],
+      "mean": "心裡很舒坦、痛快",
+      "sent": "把心事告訴好朋友以後，我覺得很[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103"
+      }
+    },
+    {
+      "w": "無比",
+      "zy": [
+        "ㄨˊ",
+        "ㄅㄧˇ"
+      ],
+      "mean": "很突出，程度高得幾乎無法相比",
+      "sent": "第一次看見流星，我感到興奮[]。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103"
+      }
+    },
+    {
+      "w": "總是",
+      "zy": [
+        "ㄗㄨㄥˇ",
+        "ㄕˋ"
+      ],
+      "mean": "一直或每次都如此",
+      "sent": "她[]先檢查答案，才把作業交出去。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103"
+      }
     }
   ],
   "units": [
@@ -316,7 +549,30 @@
       "3": []
     },
     "sec": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "下課時，小平在操場和同學跳繩。哪一個詞說的是事情發生的地點？",
+          "opts": [
+            "小平",
+            "下課時",
+            "操場",
+            "跳繩"
+          ],
+          "a": 2,
+          "ex": "「在操場」補出了事件發生的地點。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=7",
+            "page": 7,
+            "target": "第五週・敘述四要素（人、時、地、事）",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -395,7 +651,30 @@
       "3": []
     },
     "make": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "想把「同學們在玩」寫得更具體，哪句增加了能看見的動作？",
+          "opts": [
+            "同學們都在玩很多遊戲。",
+            "兩位同學甩動長繩，後面三位排隊等著跳。",
+            "大家玩得很開心。",
+            "下次大家可能還想玩。"
+          ],
+          "a": 1,
+          "ex": "甩繩和排隊都是看得見的動作，讓畫面更清楚。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=7",
+            "page": 7,
+            "target": "第五週・觀察細節、擴寫句子",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -410,5 +689,37 @@
     "用自己的話說明本課學習重點。"
   ],
   "researchStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
-  "researchPilot": true
+  "researchPilot": true,
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l03",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150103",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 9,
+    "addedCharacters": [
+      "朝",
+      "蹈",
+      "表",
+      "暢",
+      "無",
+      "總",
+      "盡"
+    ],
+    "addedWords": [
+      "分鐘",
+      "手舞足蹈",
+      "表情",
+      "暢快",
+      "無比",
+      "總是"
+    ],
+    "legacySupplementalCharacters": [
+      "得",
+      "形"
+    ],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
+  }
 }

@@ -267,6 +267,27 @@
         "比",
         "尾"
       ]
+    },
+    {
+      "c": "免",
+      "zy": "ㄇㄧㄢˇ",
+      "rad": "儿",
+      "total": 7,
+      "rs": 5,
+      "words": [
+        "以免"
+      ],
+      "blank": "依注音選字：以＿（ㄇㄧㄢˇ）",
+      "look": [
+        "昆",
+        "攻",
+        "擊"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150112",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%85%8D"
+      }
     }
   ],
   "ci": [
@@ -501,6 +522,20 @@
         "c": "紋"
       },
       "contextOriginal": true
+    },
+    {
+      "w": "以免",
+      "zy": [
+        "ㄧˇ",
+        "ㄇㄧㄢˇ"
+      ],
+      "mean": "用在先採取行動來避免不好的結果時",
+      "sent": "先把窗戶關上，[]雨水打進教室。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150112"
+      }
     }
   ],
   "paras": [
@@ -2689,5 +2724,25 @@
         ]
       }
     ]
+  },
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l12",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150112",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 11,
+    "addedCharacters": [
+      "免"
+    ],
+    "addedWords": [
+      "以免"
+    ],
+    "legacySupplementalCharacters": [
+      "逼"
+    ],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
   }
 }

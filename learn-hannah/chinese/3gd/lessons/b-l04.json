@@ -274,6 +274,32 @@
         "智",
         "應"
       ]
+    },
+    {
+      "c": "差",
+      "zy": "ㄔㄞ",
+      "rad": "工",
+      "total": 10,
+      "rs": 7,
+      "words": [
+        "差人"
+      ],
+      "blank": "依注音選字：＿人（ㄔㄞ）",
+      "look": [
+        "名",
+        "丞",
+        "曹"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%B7%AE",
+        "readingEvidence": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=122095&la=0&powerMode=0"
+      }
     }
   ],
   "ci": [
@@ -312,6 +338,186 @@
       "mean": "使損壞的東西恢復可用",
       "sent": "爸爸正在[]腳踏車。",
       "contextOriginal": true
+    },
+    {
+      "w": "有名",
+      "mean": "很多人知道",
+      "sent": "這間[]的麵包店，每到早上就有人排隊。",
+      "zy": [
+        "ㄧㄡˇ",
+        "ㄇㄧㄥˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "丞相",
+      "mean": "古代協助君主處理政務的高級官員",
+      "sent": "古代故事裡，君主召見[]討論如何救災。",
+      "zy": [
+        "ㄔㄥˊ",
+        "ㄒㄧㄤˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "曹操",
+      "mean": "東漢末年重要的政治與軍事人物",
+      "sent": "老師在歷史故事提到了東漢末年的[]。",
+      "zy": [
+        "ㄘㄠˊ",
+        "ㄘㄠ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "楊修",
+      "mean": "東漢末年人物，曾在曹操手下做事",
+      "sent": "故事中的[]用文字組合猜出謎底。",
+      "zy": [
+        "ㄧㄤˊ",
+        "ㄒㄧㄡ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "才智",
+      "mean": "能力和智慧",
+      "sent": "她用[]想出一個省力搬書的方法。",
+      "zy": [
+        "ㄘㄞˊ",
+        "ㄓˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "反應",
+      "mean": "受到外界刺激後的動作或表現",
+      "sent": "聽到突然的鈴聲，他的[]是回頭看。",
+      "zy": [
+        "ㄈㄢˇ",
+        "ㄧㄥˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "官府",
+      "mean": "古代政府辦事的機關",
+      "sent": "古時地方有糾紛，百姓有時會到[]申訴。",
+      "zy": [
+        "ㄍㄨㄢ",
+        "ㄈㄨˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "差人",
+      "mean": "古代官府派去執行公務的人",
+      "sent": "故事裡，官府的[]騎馬送來公文。",
+      "zy": [
+        "ㄔㄞ",
+        "ㄖㄣˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "意思",
+      "mean": "字、詞或話語所表示的意義",
+      "sent": "我沒聽懂這句話的[]，所以又問了一次。",
+      "zy": [
+        "ㄧˋ",
+        "˙ㄙ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "吃驚",
+      "mean": "對突然或意料之外的事情感到驚訝",
+      "sent": "窗外突然飛過一大群鳥，大家都很[]。",
+      "zy": [
+        "ㄔ",
+        "ㄐㄧㄥ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -551,5 +757,33 @@
   "extend": [
     "設計一個由兩個部件組成的字謎，再說明你的答案。"
   ],
-  "researchStatus": "同課語詞題可讀；未取得完整學校考卷"
+  "researchStatus": "同課語詞題可讀；未取得完整學校考卷",
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140204",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 12,
+    "addedCharacters": [
+      "差"
+    ],
+    "addedWords": [
+      "有名",
+      "丞相",
+      "曹操",
+      "楊修",
+      "才智",
+      "反應",
+      "官府",
+      "差人",
+      "意思",
+      "吃驚"
+    ],
+    "previousOtherCharacters": [
+      "揚"
+    ]
+  }
 }

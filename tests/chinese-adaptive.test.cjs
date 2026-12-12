@@ -25,15 +25,15 @@ assert.equal(E.normalize('　籃 框 '),'籃框');console.log('PASS: question va
 const L9=require('../learn-hannah/chinese/3gd/lessons/l09.json');
 const p9=E.pool(L9), lessonIndex=require('../learn-hannah/chinese/3gd/lessons/index.json');
 assert.deepEqual(lessonIndex.map(l=>l.id),['l','b-l'].flatMap(prefix=>Array.from({length:12},(_,i)=>prefix+String(i+1).padStart(2,'0'))));
-assert.equal(p9.length,295);assert.equal(new Set(p9.map(q=>q.id)).size,p9.length);
-assert.equal(L9.chars.filter(c=>!c.supplement).length,15);assert.equal(E.expressions(L9).length,17);
+assert.equal(p9.length,310);assert.equal(new Set(p9.map(q=>q.id)).size,p9.length);
+assert.equal(L9.chars.filter(c=>!c.supplement).length,17);assert.equal(E.expressions(L9).length,17);
 for(const q of p9){assert(!q.write&&!['write','open'].includes(q.t));if(q.t==='choice'){assert.equal(q.opts.length,new Set(q.opts).size,q.id);assert(q.a>=0&&q.a<q.opts.length,q.id);}if(q.t==='fix'&&q.opts)assert(q.fa>=0&&q.fa<q.opts.length,q.id);if(q.t==='match')assert.equal(q.left.length,q.right.length);}
 for(let k=0;k<20;k++){const state=E.initial();for(let lv of [2,3,1]){for(let i=0;i<50;i++){const q=E.next(p9,state,lv);assert(q);const copy=JSON.parse(JSON.stringify(state));assert.equal(E.next(p9,copy,lv).id,q.id);assert(E.answer(state,lv,q,true));assert(!E.answer(state,lv,q,true));assert(E.resolve(state,lv,'next'));}assert(state.stages[lv].earned);assert.equal(Object.keys(state.stages[lv].seen).length,9);}}
 const l8state=E.initial(),l9state=E.initial();const a9=E.next(p9,l9state,1);assert(E.answer(l9state,1,a9,true));assert.equal(l8state.stages[1].n,0);console.log('PASS lesson 9: 20 x 3 x 50 rounds and independent lesson data');
 
 for(const id of ['l11','l12']){
  const L=require('../learn-hannah/chinese/3gd/lessons/'+id+'.json'),p=E.pool(L);
- assert.equal(L.chars.length,15);assert.equal(L.ci.length,16);assert(p.length>=250);assert.equal(p.length,new Set(p.map(q=>q.id)).size);
+ assert.equal(L.chars.length,id==='l12'?16:15);assert.equal(L.ci.length,id==='l12'?17:16);assert(p.length>=250);assert.equal(p.length,new Set(p.map(q=>q.id)).size);
  assert.equal(E.expressions(L).length,14);
  for(const q of p){assert(!q.write&&!['write','open'].includes(q.t));if(q.t==='choice'){assert.equal(q.opts.length,new Set(q.opts).size,q.id);assert(q.a>=0&&q.a<q.opts.length,q.id);}if(q.t==='match')assert.equal(q.left.length,q.right.length);}
  for(let k=0;k<20;k++){const s=E.initial();for(const lv of [3,1,2]){for(let i=0;i<50;i++){const q=E.next(p,s,lv);assert(q);assert.equal(E.next(p,JSON.parse(JSON.stringify(s)),lv).id,q.id);assert(E.answer(s,lv,q,true));assert(!E.answer(s,lv,q,true));assert(E.resolve(s,lv,'next'));}assert(s.stages[lv].earned);assert.equal(Object.keys(s.stages[lv].seen).length,9);}}

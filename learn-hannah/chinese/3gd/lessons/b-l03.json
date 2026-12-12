@@ -274,6 +274,31 @@
         "品",
         "籽"
       ]
+    },
+    {
+      "c": "袋",
+      "zy": "ㄉㄞˋ",
+      "rad": "衣",
+      "total": 11,
+      "rs": 5,
+      "words": [
+        "袋子"
+      ],
+      "blank": "依注音選字：＿子（ㄉㄞˋ）",
+      "look": [
+        "炎",
+        "玉",
+        "凍"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140203",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%A2%8B"
+      }
     }
   ],
   "ci": [
@@ -318,6 +343,43 @@
       "mean": "有甜味的點心",
       "sent": "飯後吃一份[]。",
       "contextOriginal": true
+    },
+    {
+      "w": "愛玉凍",
+      "mean": "用愛玉籽洗出的汁液凝成的食物",
+      "sent": "水果攤賣的[]，加一點檸檬水很清爽。",
+      "zy": [
+        "ㄞˋ",
+        "ㄩˋ",
+        "ㄉㄨㄥˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140203",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "糖水",
+      "mean": "溶入糖的水或甜飲",
+      "sent": "煮好的豆花淋上一點[]。",
+      "zy": [
+        "ㄊㄤˊ",
+        "ㄕㄨㄟˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140203",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -396,6 +458,56 @@
           ],
           "a": 0,
           "ex": "果膠"
+        },
+        {
+          "t": "choice",
+          "q": "哪一句明確寫出把盛著愛玉的容器放著不動，還交代要等多久？",
+          "opts": [
+            "把容器拿到桌上看一看。",
+            "用力搖容器，直到水濺出來。",
+            "把容器拿起來馬上倒掉。",
+            "把容器放桌上，靜置十分鐘。"
+          ],
+          "a": 3,
+          "ex": "「靜置」表示把東西放著不動，「十分鐘」交代時間。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140203",
+            "vocabularyAnchor": [
+              "容器"
+            ],
+            "skillTarget": "表示短暫靜置的詞",
+            "semanticId": "b-l03:114:reading:1",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "圖上依箭頭寫『整理桌面 → 取出布袋 → 擺上容器』。哪兩個步驟相連？",
+          "opts": [
+            "擺上容器後取出布袋",
+            "擺上容器後整理桌面",
+            "整理桌面後取出布袋",
+            "取出布袋後回去整理桌面"
+          ],
+          "a": 2,
+          "ex": "沿箭頭讀，第一步後面接著取出布袋。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140203",
+            "vocabularyAnchor": [
+              "袋"
+            ],
+            "skillTarget": "流程圖位置解讀",
+            "semanticId": "b-l03:114:reading:4",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [
@@ -428,7 +540,33 @@
       ]
     },
     "idea": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "一段只介紹要準備的布袋、碗和冷開水。用哪個小標題最容易找回這些資訊？",
+          "opts": [
+            "開始前要準備的東西",
+            "愛玉凍的外形",
+            "一道甜品的名字",
+            "完工後如何保存"
+          ],
+          "a": 0,
+          "ex": "整段在列出用品和材料，沒有談到外形或保存。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140203",
+            "vocabularyAnchor": [
+              "袋"
+            ],
+            "skillTarget": "選擇對齊內容的小標題",
+            "semanticId": "b-l03:114:reading:2",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -458,6 +596,31 @@
           ],
           "a": 0,
           "ex": "觸覺"
+        },
+        {
+          "t": "choice",
+          "q": "「用手搓洗布袋，水慢慢變得有點濁。」哪個部分是在說搓洗後能觀察到的變化？",
+          "opts": [
+            "水變得有點濁",
+            "手拿著布袋",
+            "開始搓洗",
+            "準備一個布袋"
+          ],
+          "a": 0,
+          "ex": "前半寫動作，後半才寫看到的結果。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140203",
+            "vocabularyAnchor": [
+              "搓洗"
+            ],
+            "skillTarget": "區分動作和結果描述",
+            "semanticId": "b-l03:114:reading:6",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [
@@ -508,7 +671,33 @@
       "3": []
     },
     "make": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "想直接表示『盛滿一碗的糖水』，哪一個短語最合適？",
+          "opts": [
+            "一條糖水",
+            "一碗糖水",
+            "一張糖水",
+            "一件糖水"
+          ],
+          "a": 1,
+          "ex": "碗在這裡用來說明糖水有幾碗。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140203",
+            "vocabularyAnchor": [
+              "糖水"
+            ],
+            "skillTarget": "量詞搭配材料",
+            "semanticId": "b-l03:114:reading:3",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
@@ -555,6 +744,31 @@
           ],
           "a": 0,
           "ex": "果凍"
+        },
+        {
+          "t": "choice",
+          "q": "這句要列出材料：「準備用品＿碗、布袋和冷開水。」空格用哪個標點可開始列舉？",
+          "opts": [
+            "？",
+            "！",
+            "。",
+            "："
+          ],
+          "a": 3,
+          "ex": "冒號可放在說明語後面，引出列舉的內容。",
+          "curriculumEvidence": {
+            "kind": "historical-curriculum-skill-extension",
+            "year": 114,
+            "term": "b",
+            "edition": "南一",
+            "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140203",
+            "vocabularyAnchor": [
+              "袋"
+            ],
+            "skillTarget": "辨認合適的冒號",
+            "semanticId": "b-l03:114:reading:5",
+            "status": "依歷史詞表與課名延伸的原創題，非課文引文、非歷屆卷；不估頻率。"
+          }
         }
       ],
       "2": [
@@ -595,5 +809,25 @@
   "extend": [
     "用「首先、接著、最後」說明你做過的一件事。"
   ],
-  "researchStatus": "已讀同課評量重點三頁及114下詞義練習；正式段考卷仍缺"
+  "researchStatus": "已讀同課評量重點三頁及114下詞義練習；正式段考卷仍缺",
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140203",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 7,
+    "addedCharacters": [
+      "袋"
+    ],
+    "addedWords": [
+      "愛玉凍",
+      "糖水"
+    ],
+    "previousOtherCharacters": [
+      "或"
+    ]
+  }
 }

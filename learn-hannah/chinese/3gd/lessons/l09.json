@@ -323,6 +323,48 @@
         "泊"
       ],
       "supplement": true
+    },
+    {
+      "c": "溫",
+      "zy": "ㄨㄣ",
+      "rad": "水",
+      "total": 13,
+      "rs": 10,
+      "words": [
+        "體溫"
+      ],
+      "blank": "依注音選字：體＿（ㄨㄣ）",
+      "look": [
+        "乖",
+        "醫",
+        "穿"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150109",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%BA%AB"
+      }
+    },
+    {
+      "c": "乖",
+      "zy": "ㄍㄨㄞ",
+      "rad": "丿",
+      "total": 8,
+      "rs": 7,
+      "words": [
+        "乖乖"
+      ],
+      "blank": "依注音選字：＿乖（ㄍㄨㄞ）",
+      "look": [
+        "醫",
+        "穿",
+        "袍"
+      ],
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150109",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E4%B9%96"
+      }
     }
   ],
   "ci": [
@@ -580,6 +622,20 @@
         "c": "子"
       },
       "contextOriginal": true
+    },
+    {
+      "w": "乖乖",
+      "zy": [
+        "ㄍㄨㄞ",
+        "ㄍㄨㄞ"
+      ],
+      "mean": "按規定安靜行動，不吵鬧或不亂做",
+      "sent": "量體溫時，小宇[]坐在椅子上。",
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "education-ministry-115-a-vocabulary",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150109"
+      }
     }
   ],
   "units": [
@@ -2586,5 +2642,28 @@
         ]
       }
     ]
+  },
+  "curriculumAudit": {
+    "year": 115,
+    "term": "a",
+    "edition": "南一",
+    "lesson": "l09",
+    "wordListUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150109",
+    "sourceKind": "education-ministry-grade-lesson-vocabulary-list",
+    "listedCharacters": 15,
+    "listedWords": 12,
+    "addedCharacters": [
+      "溫",
+      "乖"
+    ],
+    "addedWords": [
+      "乖乖"
+    ],
+    "legacySupplementalCharacters": [
+      "體",
+      "淘",
+      "伯"
+    ],
+    "scope": "只確認教育部列出的語詞及生字；不代表考頻、完整課文或當年度段考範圍。"
   }
 }

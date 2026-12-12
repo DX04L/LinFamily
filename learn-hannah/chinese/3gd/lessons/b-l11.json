@@ -194,6 +194,306 @@
         "脫",
         "蟲"
       ]
+    },
+    {
+      "c": "孤",
+      "zy": "ㄍㄨ",
+      "rad": "子",
+      "total": 8,
+      "rs": 5,
+      "words": [
+        "孤零零"
+      ],
+      "blank": "依注音選字：＿零零（ㄍㄨ）",
+      "look": [
+        "零",
+        "義",
+        "柴"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%AD%A4"
+      }
+    },
+    {
+      "c": "零",
+      "zy": "ㄌㄧㄥˊ",
+      "rad": "雨",
+      "total": 13,
+      "rs": 5,
+      "words": [
+        "零件"
+      ],
+      "blank": "依注音選字：＿件（ㄌㄧㄥˊ）",
+      "look": [
+        "義",
+        "柴",
+        "代"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%9B%B6"
+      }
+    },
+    {
+      "c": "義",
+      "zy": "ㄧˋ",
+      "rad": "羊",
+      "total": 13,
+      "rs": 7,
+      "words": [
+        "意義"
+      ],
+      "blank": "依注音選字：意＿（ㄧˋ）",
+      "look": [
+        "柴",
+        "代",
+        "適"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%BE%A9"
+      }
+    },
+    {
+      "c": "柴",
+      "zy": "ㄔㄞˊ",
+      "rad": "木",
+      "total": 10,
+      "rs": 6,
+      "words": [
+        "柴火"
+      ],
+      "blank": "依注音選字：＿火（ㄔㄞˊ）",
+      "look": [
+        "代",
+        "適",
+        "洞"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%9F%B4"
+      }
+    },
+    {
+      "c": "代",
+      "zy": "ㄉㄞˋ",
+      "rad": "人",
+      "total": 5,
+      "rs": 3,
+      "words": [
+        "現代"
+      ],
+      "blank": "依注音選字：現＿（ㄉㄞˋ）",
+      "look": [
+        "適",
+        "洞",
+        "築"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E4%BB%A3"
+      }
+    },
+    {
+      "c": "適",
+      "zy": "ㄕˋ",
+      "rad": "辵",
+      "total": 15,
+      "rs": 11,
+      "words": [
+        "適合"
+      ],
+      "blank": "依注音選字：＿合（ㄕˋ）",
+      "look": [
+        "洞",
+        "築",
+        "巢"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%81%A9"
+      }
+    },
+    {
+      "c": "洞",
+      "zy": "ㄉㄨㄥˋ",
+      "rad": "水",
+      "total": 9,
+      "rs": 6,
+      "words": [
+        "樹洞"
+      ],
+      "blank": "依注音選字：樹＿（ㄉㄨㄥˋ）",
+      "look": [
+        "築",
+        "巢",
+        "沉"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%B4%9E"
+      }
+    },
+    {
+      "c": "築",
+      "zy": "ㄓㄨˊ",
+      "rad": "竹",
+      "total": 16,
+      "rs": 10,
+      "words": [
+        "築巢"
+      ],
+      "blank": "依注音選字：＿巢（ㄓㄨˊ）",
+      "look": [
+        "巢",
+        "沉",
+        "斷"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E7%AF%89"
+      }
+    },
+    {
+      "c": "巢",
+      "zy": "ㄔㄠˊ",
+      "rad": "巛",
+      "total": 11,
+      "rs": 8,
+      "words": [
+        "築巢"
+      ],
+      "blank": "依注音選字：築＿（ㄔㄠˊ）",
+      "look": [
+        "沉",
+        "斷",
+        "僅"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%B7%A2"
+      }
+    },
+    {
+      "c": "沉",
+      "zy": "ㄔㄣˊ",
+      "rad": "水",
+      "total": 7,
+      "rs": 4,
+      "words": [
+        "沉下"
+      ],
+      "blank": "依注音選字：＿下（ㄔㄣˊ）",
+      "look": [
+        "斷",
+        "僅",
+        "枯"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%B2%89"
+      }
+    },
+    {
+      "c": "斷",
+      "zy": "ㄉㄨㄢˋ",
+      "rad": "斤",
+      "total": 18,
+      "rs": 14,
+      "words": [
+        "折斷"
+      ],
+      "blank": "依注音選字：折＿（ㄉㄨㄢˋ）",
+      "look": [
+        "僅",
+        "枯",
+        "腐"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%96%B7"
+      }
+    },
+    {
+      "c": "僅",
+      "zy": "ㄐㄧㄣˇ",
+      "rad": "人",
+      "total": 13,
+      "rs": 11,
+      "words": [
+        "不僅"
+      ],
+      "blank": "依注音選字：不＿（ㄐㄧㄣˇ）",
+      "look": [
+        "枯",
+        "腐",
+        "浮"
+      ],
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+        "dictionary": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%83%85"
+      }
     }
   ],
   "ci": [
@@ -232,6 +532,133 @@
       "mean": "供生物生長利用的物質",
       "sent": "土壤提供植物所需的[]。",
       "contextOriginal": true
+    },
+    {
+      "w": "孤零零",
+      "mean": "只有一個人或一件東西在那裡，顯得孤單",
+      "sent": "散場後，操場上[]地留著一把傘。",
+      "zy": [
+        "ㄍㄨ",
+        "ㄌㄧㄥˊ",
+        "ㄌㄧㄥˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "意義",
+      "mean": "某件事情所表示的意思或價值",
+      "sent": "這次合作的[]不只在於得獎，也在於學會互相幫忙。",
+      "zy": [
+        "ㄧˋ",
+        "ㄧˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "柴火",
+      "mean": "拿來燃燒的木材",
+      "sent": "爺爺先把乾的[]搬到爐邊。",
+      "zy": [
+        "ㄔㄞˊ",
+        "ㄏㄨㄛˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "現代",
+      "mean": "離我們當前生活很近的時代，相對於古代",
+      "sent": "[]的燈多靠電力，不必每天添油。",
+      "zy": [
+        "ㄒㄧㄢˋ",
+        "ㄉㄞˋ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "適合",
+      "mean": "對象、目的或條件彼此合適",
+      "sent": "這本注音故事書很[]剛開始閱讀的小朋友。",
+      "zy": [
+        "ㄕˋ",
+        "ㄏㄜˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "築巢",
+      "mean": "動物搭建用來棲息或養育幼小的巢",
+      "sent": "燕子銜來泥和草，在屋簷下[]。",
+      "zy": [
+        "ㄓㄨˊ",
+        "ㄔㄠˊ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
+    },
+    {
+      "w": "不僅",
+      "mean": "表示不只前面一項，後面還有別的事",
+      "sent": "早起[]讓我有時間吃早餐，還讓我能慢慢走到學校。",
+      "zy": [
+        "ㄅㄨˋ",
+        "ㄐㄧㄣˇ"
+      ],
+      "contextOriginal": true,
+      "curriculumEvidence": {
+        "kind": "historical-curriculum-supplement",
+        "year": 114,
+        "term": "b",
+        "edition": "南一",
+        "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+        "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍"
+      }
     }
   ],
   "units": [
@@ -464,5 +891,137 @@
   "extend": [
     "用自己的話說明本課重點。"
   ],
-  "researchStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表"
+  "researchStatus": "已讀同課文意練習；下列字詞為主題補充，非已核定115下完整生字表",
+  "patternBank": {
+    "version": "1.3",
+    "status": "candidate-research-incomplete",
+    "scope": "永安國小111三下期末正式原卷選定題位之結構比對；同頁課名支持南一內容對應，未取得正式答卷及同年用書表，不列頻率分母。",
+    "sources": {
+      "YAP111-B-FINAL-ZH": {
+        "title": "高雄市永安國小111學年度三下國語期末評量",
+        "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/111%E4%B8%89%E4%B8%8B%E5%9C%8B%E8%AA%9E%E6%9C%9F%E6%9C%AB%E8%A9%A6%E5%8D%B7.pdf",
+        "year": 111,
+        "term": "b",
+        "editionStatus": "南一內容對應；同年度用書表待核",
+        "sha256": "708289a73b64fc671c845a78fb6b224d84564fdf390fa23bd27e26b7ee46c267",
+        "answerKeyStatus": "未取得校方答卷"
+      }
+    },
+    "patterns": [
+      {
+        "patternId": "b-l11-shared-conclusion-attribution",
+        "skill": "sec",
+        "purpose": "分辨結論的說話人與贊同該看法的人",
+        "typicalQuestion": "看兩人各自說了什麼，再判斷結論是否共有",
+        "solutionStructure": "先定位發言，再核對不同角色的證據是否支持同一結論。",
+        "commonError": "看見最後一句由一人說，就誤認另一人不同意。",
+        "frequency": {
+          "observedPapers": null,
+          "denominator": null,
+          "observedItemCount": null,
+          "status": "unknown-source-only-not-full-comparability"
+        },
+        "evidence": [
+          {
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "locator": "p2 四11",
+            "access": "readable-school-paper",
+            "verification": "按原卷文字及版面判讀題型；未取得校方標答"
+          }
+        ],
+        "variants": [
+          "基本等價題",
+          "改變情境及推理負荷"
+        ],
+        "difficulty": [
+          1,
+          3
+        ],
+        "samples": [
+          {
+            "sampleId": "b-l11-shared-conclusion-attribution-base",
+            "kind": "representative",
+            "parentPatternId": "b-l11-shared-conclusion-attribution",
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "sourceLocator": "p2 四11",
+            "t": "choice",
+            "q": "小山說：「樹洞裡有松鼠。」小月說：「我也看到鳥停在洞口。這棵樹像動物公寓！」小山點頭。誰同意這棵樹像動物公寓？",
+            "opts": [
+              "只有小山",
+              "小月和小山",
+              "只有小月",
+              "兩人都不認同"
+            ],
+            "a": 1,
+            "ex": "小月提出比喻，小山點頭表示同意。提出看法和同意看法的人不一定相同。",
+            "level": 1,
+            "license": "原創等價題；原卷未取得再利用授權",
+            "verification": "原創題標答依題幹獨立核對，不等於校方標答"
+          },
+          {
+            "sampleId": "b-l11-shared-conclusion-attribution-derived",
+            "kind": "derived",
+            "parentPatternId": "b-l11-shared-conclusion-attribution",
+            "sourceId": "YAP111-B-FINAL-ZH",
+            "sourceLocator": "p2 四11",
+            "t": "choice",
+            "q": "阿文看見碎石底下有小蟹，說：「這裡是牠們躲藏的地方。」阿青說：「我看到牠們躲在石縫，沒看見牠們在這裡吃東西。」哪項整理最準確？",
+            "opts": [
+              "兩人都同意石縫能供小蟹躲藏；沒有共同證據說牠們在這裡找食物",
+              "阿青否認小蟹會躲進石縫",
+              "兩人都證明小蟹只在石縫覓食",
+              "阿文認為溪裡沒有小蟹"
+            ],
+            "a": 0,
+            "ex": "兩人都看見或指出躲藏；阿青特別說沒有看見進食，不能把躲藏推成覓食。",
+            "level": 3,
+            "license": "原創等價題；原卷未取得再利用授權",
+            "verification": "原創題標答依題幹獨立核對，不等於校方標答"
+          }
+        ]
+      }
+    ]
+  },
+  "curriculumAudit114": {
+    "kind": "historical-curriculum-supplement",
+    "year": 114,
+    "term": "b",
+    "edition": "南一",
+    "source": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140211",
+    "status": "歷史教材對照；不代表115下指定字詞或官方段考範圍",
+    "listedCharacters": 15,
+    "listedWords": 8,
+    "addedCharacters": [
+      "孤",
+      "零",
+      "義",
+      "柴",
+      "代",
+      "適",
+      "洞",
+      "築",
+      "巢",
+      "沉",
+      "斷",
+      "僅"
+    ],
+    "addedWords": [
+      "孤零零",
+      "意義",
+      "柴火",
+      "現代",
+      "適合",
+      "築巢",
+      "不僅"
+    ],
+    "previousOtherCharacters": [
+      "浮",
+      "樹",
+      "幹",
+      "脫",
+      "蟲",
+      "幼",
+      "棲"
+    ]
+  }
 }
