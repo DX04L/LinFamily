@@ -13,8 +13,7 @@ canvas{width:100%;max-height:220px;object-fit:contain;margin-top:18px}label{font
 <main>
 <h1><img src="icon.svg" width="48" height="48" style="vertical-align:middle;margin-right:12px" alt="">Font Studio</h1>
 <p>用黑筆在白紙上橫寫 6 到 12 個字，字與字之間留半格。正面拍攝，裁掉桌面和陰影。</p>
-<section><div class="row"><b>筆跡樣本</b><div><button id="shoot">拍照</button> <button id="choose">選擇照片</button></div></div>
-<input type="file" hidden id="camera" accept="image/*" capture="environment"><input type="file" hidden id="file" accept="image/*">
+<section><b>筆跡樣本</b><div id="photo-picker"></div><p><small>可一次加入多張照片。點選縮圖切換筆跡樣本；目前每次生成使用一張照片。</small></p>
 <canvas hidden id="canvas"></canvas><p><small>可試寫「春夏秋冬山川日月」。請確認上方黑白圖保留完整筆畫。</small></p>
 <label for="labels">照片中的文字</label><input id="labels" placeholder="留白自動辨識，或依序輸入中文" maxlength="40" autocomplete="off">
 <label for="scope">生成範圍</label><select id="scope"><option value="proof">快速試樣 · 約 140 字</option><option value="moe">教育部常用字 · 4,808 字</option><option value="extended">擴充字庫 · 13,000 字</option></select>
@@ -23,4 +22,4 @@ canvas{width:100%;max-height:220px;object-fit:contain;margin-top:18px}label{font
 <progress hidden id="bar"></progress><div id="msg" role="status"></div></section>
 <section id="result" hidden><b>字體試寫</b><div id="ink"></div><input id="phrase" aria-label="試寫內容" value="春夏秋冬，山川日月。"><small id="note"></small><p id="summary"></p><div class="row"><a id="save" download="Studio.ttf">下載 TTF</a><a id="report" download="report.json">下載檢查報告</a></div></section>
 <p><small>照片中的字直接取樣，其他字依基礎字形推估。標點與英數保留原字距。衍生字體採 SIL OFL 1.1 授權。</small></p>
-</main><script src="tesseract.min.js"></script><script src="studio.js"></script></html>
+</main><script src="tesseract.min.js"></script><script src="photo-input.v1.js?v=1"></script><script src="studio.js?v=0.4-photo1"></script></html>
