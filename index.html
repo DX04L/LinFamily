@@ -680,13 +680,15 @@
         const tok = res.credential && res.credential.idToken;
         const share = () => { if (!window.CLCSSO || !tok) return; if (window.CLCSSO.shareLogin) window.CLCSSO.shareLogin(tok); else window.CLCSSO.saveGoogleIdToken(tok); }; // 同時把 DX、YA、SR 登入成同一個帳號
         const email = res.user.email.toLowerCase();
-        if (SUPERUSERS.includes(email)) { share(); return toast('歡迎回來，' + (res.user.displayName || email)); }
+        // Reset idle only on an explicit successful verified login, never on session restore or navigation.
+        const notifyEntryLogin = () => { if (res.user.emailVerified && auth.currentUser?.uid === res.user.uid) window.dispatchEvent(new CustomEvent('clc-entry-login')); };
+        if (SUPERUSERS.includes(email)) { notifyEntryLogin(); share(); return toast('歡迎回來，' + (res.user.displayName || email)); }
         const snap = await db.collection('admin_users').doc(email).get();
         const d = snap.exists ? snap.data() : null;
         if (window.CLCSSO && window.CLCSSO.blockShare) window.CLCSSO.blockShare(); // 跨站登入只給 Superuser：Admin、Viewer、User 都不帶到 DX、YA、SR
         if (!(d && d.active !== false && ['admin', 'viewer', 'user'].includes(d.role))) {
           await auth.signOut(); toast('帳號【' + email + '】沒有權限。');
-        } else toast('歡迎，' + (res.user.displayName || email));
+        } else { notifyEntryLogin(); toast('歡迎，' + (res.user.displayName || email)); }
       } catch (err) {
         if (!['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(err && err.code)) toast('登入未完成，請確認瀏覽器允許彈出視窗。');
       } finally {
