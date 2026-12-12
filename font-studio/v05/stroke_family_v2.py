@@ -15,6 +15,9 @@ def stroke_family(points):
         return 'dot'
     # Test sustained changes in canonical direction instead of treating all bends alike.
     n=len(p)
+    if n==2:
+        p=np.linspace(p[0],p[-1],9)
+        n=len(p)
     first=p[max(1,n//3)]-p[0]
     middle=p[max(2,2*n//3)]-p[max(1,n//3)]
     last=p[-1]-p[max(2,2*n//3)]
