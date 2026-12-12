@@ -536,6 +536,28 @@
           ],
           "a": 0,
           "ex": "黑色"
+        },
+        {
+          "t": "choice",
+          "q": "阿誠看到盒蓋上有水珠，就猜盒子漏水。哪一項是他實際看見的事？",
+          "opts": [
+            "盒子有裂縫",
+            "盒蓋上有水珠",
+            "盒子裡的水都流光了",
+            "盒子一定漏水"
+          ],
+          "a": 1,
+          "ex": "水珠是看見的，盒子漏水仍只是猜想。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=26",
+            "page": 26,
+            "target": "第十五週・區分觀察與推想",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
         }
       ],
       "2": [
@@ -568,7 +590,52 @@
       ]
     },
     "idea": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "有人說操場旁的鳥每天同一時間出現。想查證這件事，應該怎麼做？",
+          "opts": [
+            "只問告訴你這件事的人一次。",
+            "看見一天有鳥就宣布每天都有。",
+            "在相同時間觀察幾天，記下有沒有看見。",
+            "假裝沒有聽見這個說法。"
+          ],
+          "a": 2,
+          "ex": "在相同時間反覆觀察並留下紀錄，才能檢查「每天」的說法。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=26",
+            "page": 26,
+            "target": "第十五週・先查證再判斷",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        },
+        {
+          "t": "choice",
+          "q": "短文先說人的眼睛容易看錯，接著介紹用尺丈量的方法，最後提醒只看一眼不一定準。哪一項最能概括全文？",
+          "opts": [
+            "尺有很多顏色。",
+            "只憑目測可能誤判，可以用測量查證。",
+            "人的眼睛能看很遠。",
+            "量長度之前要把桌子擦乾淨。"
+          ],
+          "a": 1,
+          "ex": "開頭和結尾都在談目測會出錯，中間提供測量作為查證方法。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=26",
+            "page": 26,
+            "target": "第十五週・找說明文字重點",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",

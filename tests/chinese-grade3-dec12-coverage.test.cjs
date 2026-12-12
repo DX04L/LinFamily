@@ -111,3 +111,17 @@ test('115 upper ministry vocabulary additions preserve earlier question IDs and 
  }
  assert.deepEqual(count,{c:69,w:61,records:597});
 });
+
+test('four thin upper simple pools now each have 50 distinct candidate stems',()=>{
+ const counts={"l07":{"start":44,"ids":["sec-1-0","make-1-0","pun-1-0","sec-1-1","idea-1-1","split-1-0"]},"l05":{"start":45,"ids":["sec-1-0","split-1-1","make-1-0","sec-1-1","idea-1-1"]},"l03":{"start":48,"ids":["sec-1-0","make-1-0"]},"l10":{"start":47,"ids":["sec-1-1","idea-1-0","idea-1-1"]}};
+ for(const [id,ref] of Object.entries(counts)){
+   const L=read('lessons',id), B=read('question-bank',id);
+   const all=E.pool({...L,practiceBank:B}), easy=E.eligible(all,1);
+   assert.equal(easy.length,50);
+   assert.equal(new Set(easy.map(q=>q.q)).size,50);
+   const supplements=easy.filter(q=>q.curriculumEvidence?.kind==='school-curriculum-supplement');
+   assert.equal(supplements.length,50-ref.start);
+   assert.deepEqual(supplements.map(q=>q.id).sort(),ref.ids.slice().sort());
+   assert.ok(supplements.every(q=>q.origin==='supplementary'&&q.curriculumEvidence.year===115&&q.opts[q.a]));
+ }
+});

@@ -549,7 +549,30 @@
       "3": []
     },
     "sec": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "下課時，小平在操場和同學跳繩。哪一個詞說的是事情發生的地點？",
+          "opts": [
+            "小平",
+            "下課時",
+            "操場",
+            "跳繩"
+          ],
+          "a": 2,
+          "ex": "「在操場」補出了事件發生的地點。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=7",
+            "page": 7,
+            "target": "第五週・敘述四要素（人、時、地、事）",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [
         {
           "t": "choice",
@@ -628,7 +651,30 @@
       "3": []
     },
     "make": {
-      "1": [],
+      "1": [
+        {
+          "t": "choice",
+          "q": "想把「同學們在玩」寫得更具體，哪句增加了能看見的動作？",
+          "opts": [
+            "同學們都在玩很多遊戲。",
+            "兩位同學甩動長繩，後面三位排隊等著跳。",
+            "大家玩得很開心。",
+            "下次大家可能還想玩。"
+          ],
+          "a": 1,
+          "ex": "甩繩和排隊都是看得見的動作，讓畫面更清楚。",
+          "curriculumEvidence": {
+            "kind": "school-curriculum-supplement",
+            "year": 115,
+            "term": "a",
+            "url": "https://course.tn.edu.tw/course/115E%E5%AE%89%E5%B9%B3%E5%9C%8B%E5%B0%8FC5-1%E9%A0%98%E5%9F%9F%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%28%E8%AA%BF%E6%95%B4%29%E8%A8%88%E7%95%AB%E6%99%AE%E9%80%9A%E7%8F%AD%E4%B8%89%E5%B9%B4%E7%B4%9A%E5%9C%8B%E6%96%870625162243.pdf#page=7",
+            "page": 7,
+            "target": "第五週・觀察細節、擴寫句子",
+            "school": "臺南市安平國小",
+            "status": "課程計畫對照的原創題；不是學校試卷，無頻率"
+          }
+        }
+      ],
       "2": [],
       "3": [
         {
