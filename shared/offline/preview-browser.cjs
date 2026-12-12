@@ -26,9 +26,9 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
   const origin=host('linfamily');
   if(alias==='integration-offline-release'){
     const native=await page.request.get(origin+'/');assert.equal(native.status(),200);
-    assert.match(await native.text(),/src="\/dx\/shared\/widgets\/assist\/assist-bubble\.v1\.js\?v=32"/);
-    const asset=await page.request.get(origin+'/dx/shared/widgets/assist/assist-bubble.v1.js?v=32');assert.equal(asset.status(),200);assert.match(await asset.text(),/BUILD = '31'/);
-    const legacy=await page.request.get(host('clc-dx04')+'/lf/');assert.equal(legacy.status(),200);assert.match(await legacy.text(),/src="\/shared\/widgets\/assist\/assist-bubble\.v1\.js\?v=32"/);
+    assert.match(await native.text(),/src="\/dx\/shared\/widgets\/assist\/assist-bubble\.v1\.js\?v=33"/);
+    const asset=await page.request.get(origin+'/dx/shared/widgets/assist/assist-bubble.v1.js?v=33');assert.equal(asset.status(),200);assert.match(await asset.text(),/BUILD = '33'/);
+    const legacy=await page.request.get(host('clc-dx04')+'/lf/');assert.equal(legacy.status(),200);assert.match(await legacy.text(),/src="\/shared\/widgets\/assist\/assist-bubble\.v1\.js\?v=33"/);
     console.log('PASS actual LF preview and legacy assistant asset routing');
   }
   async function save(base){
