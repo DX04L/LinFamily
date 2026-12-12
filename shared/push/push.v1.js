@@ -52,6 +52,7 @@
     if (!old || old.id !== id) { data.off = []; data.on = []; }
     await subs().doc(id).set(data, { merge: true });
     setLocal({ id: id, key: key });
+    // Personal reminder consent expires after 30 days; renewal is explicit in Reminder.
   }
   async function enable(auto) {
     if (!user()) return toast('請先登入');
@@ -70,8 +71,20 @@
     catch (e) { if (navigator.brave) throw new Error('Brave 要先在 brave://settings/privacy 打開「Use Google services for push messaging」，再重新啟動 Brave'); throw e; }
     await save(sub, key); toast('已開啟通知');
   }
+  async function reminderDevice(u,id,action) {
+    if(o.site!=='lf'||!u||!id)return;
+    const marker='linfamily_reminder_device_'+u.uid;
+    try {
+      if(localStorage.getItem(marker)!==id)return;
+      const token=await u.getIdToken();if(user()!==u)return;
+      const endpoint=new URL(location.pathname.startsWith('/lf/')?'/lf/api/reminders':'/api/reminders',location.origin);
+      const r=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action,deviceId:id}),signal:AbortSignal.timeout(5000)});
+      if(action==='device_disable'&&r.ok)localStorage.removeItem(marker);
+    }catch(_){}
+  }
   async function forget() {
     var l = user() && local(); if (!l) return;
+    await reminderDevice(user(),l.id,'device_disable');
     try { await subs().doc(l.id).delete(); } catch (_) {}
     setLocal(null);
     try { var reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (_) {}
