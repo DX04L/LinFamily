@@ -187,6 +187,10 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
                 alternative["family_scheme"]="v2"
                 shape["alignment"]=alternative
             shape["alignment_comparison"]={"v1_gain":baseline.get("validation_gain"),"v2_gain":alternative.get("validation_gain"),"selected":shape["alignment"]["family_scheme"]}
+    # Contour transfer has only been validated in the width-only case.
+    if reviewed and guard_topology and not shape["alignment"].get("enabled") and abs(shape["shear"])<1e-9:
+        import contour_style
+        profile["width_transfer"]=contour_style.choose(labels,bases,samples,topology_guard.signature)
     known=dict(zip(labels,samples))
     if source_type=='reviewed_samples':
         # Pick a representative observed glyph, not an average image which can add phantom strokes.
