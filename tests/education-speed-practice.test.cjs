@@ -16,3 +16,13 @@ test('rank count then duration; errors return sooner',()=>{
  assert.ok(E.better({count:50,ms:20000},{count:50,ms:30000}));assert.ok(E.better({count:50,ms:90000},{count:49,ms:1000}));
  const s=E.fresh(),a={id:'a'},b={id:'b'};E.record(s,a,false,true);E.record(s,b,true);assert.ok(s.stats.a.next<s.stats.b.next);assert.equal(s.stats.a.timeouts,1);
 });
+
+test('mixed 100 streak, balanced operators and deadlines',()=>{
+ const bank=E.facts('mixed');assert.equal(bank.length,200);assert.equal(new Set(bank.map(q=>q.id)).size,200);
+ for(const q of bank){const [op,a,b]=q.id.split('-');assert.equal(q.answer,String(op==='multiply'?Number(a)*Number(b):Number(b)));assert.equal(q.limit,E.seconds(Number(a),Number(b),op==='divide'));}
+ let t=0,s=E.fresh(),g=E.create('mixed',bank,s,()=>t,()=>.45),p=g.start(),counts={multiply:0,divide:0};
+ for(let i=0;i<100;i++){assert.equal(p.done,false);counts[p.q.id.split('-')[0]]++;const prev=p.q.id;t+=500;p=g.answer(p.q.answer);if(!p.done)assert.notEqual(p.q.id,prev);}
+ assert.deepEqual(counts,{multiply:50,divide:50});assert.equal(p.reason,'goal');assert.equal(p.count,100);assert.equal(s.best.count,100);assert.equal(s.bestTargetMs,50000);
+ p=g.start();t+=p.q.limit*1000;p=g.answer(p.q.answer);assert.equal(p.reason,'timeout');assert.equal(s.best.count,100);assert.ok(s.stats[p.q.id].timeouts>=1);
+ p=g.start();p=g.answer('wrong');assert.equal(p.reason,'wrong');assert.equal(p.count,0);assert.equal(s.best.count,100);
+});
