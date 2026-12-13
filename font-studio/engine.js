@@ -1,6 +1,6 @@
 const cdn='https://cdn.jsdelivr.net/pyodide/v0.29.3/full/'
 async function asset(name){
-  const res=await fetch(name.startsWith('v05/')?name+'?v=0.5-candidate10':name)
+  const res=await fetch(name.startsWith('v05/')?name+'?v=0.5-candidate11':name)
   if(!res.ok) throw Error(name)
   return new Uint8Array(await res.arrayBuffer())
 }
@@ -28,9 +28,9 @@ onmessage=async({data:{photo,text,scope,pages,records,pageDiagnostics,ocrModelFa
     importScripts(cdn+'pyodide.js')
     const py=await loadPyodide({indexURL:cdn})
     stage='assets';
-    const [,engine,guides,sans,serif,core,sampleModule,familyModule,registrationModule,repertoireModule,alignmentModule,legacyRegistrationModule,topologyModule,contourModule]=await Promise.all([
+    const [,engine,guides,sans,serif,core,sampleModule,familyModule,registrationModule,repertoireModule,alignmentModule,legacyRegistrationModule,topologyModule,contourModule,selectionModule]=await Promise.all([
       py.loadPackage(['opencv-python','scikit-image','fonttools','pillow']),
-      ...['engine.zip','guides.zip','Sans.otf','Serif.otf','v05/font_studio.py','v05/page_samples.py','v05/stroke_family_v2.py','v05/stroke_registration_v2.py','v05/repertoire.py','v05/alignment.py','v05/stroke_registration.py','v05/topology_guard.py','v05/contour_style.py'].map(asset)
+      ...['engine.zip','guides.zip','Sans.otf','Serif.otf','v05/font_studio.py','v05/page_samples.py','v05/stroke_family_v2.py','v05/stroke_registration_v2.py','v05/repertoire.py','v05/alignment.py','v05/stroke_registration.py','v05/topology_guard.py','v05/contour_style.py','v05/base_selection.py'].map(asset)
     ])
     py.unpackArchive(engine,'zip')
     py.unpackArchive(guides,'zip')
@@ -45,6 +45,7 @@ onmessage=async({data:{photo,text,scope,pages,records,pageDiagnostics,ocrModelFa
     py.FS.writeFile('stroke_registration.py',legacyRegistrationModule)
     py.FS.writeFile('topology_guard.py',topologyModule)
     py.FS.writeFile('contour_style.py',contourModule)
+    py.FS.writeFile('base_selection.py',selectionModule)
     let extra={status:'not-requested'};
     if(pages&&scope!=='extended'){
       postMessage({status:'正在準備額外楷體骨架（無法下載時使用既有字庫）…'});
