@@ -68,17 +68,17 @@ button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,i
 </style>
 <main>
 <div class="studio-head"><h1><img src="icon.svg" width="40" height="40" alt="">Font Studio</h1><button type="button" id="fullscreen" aria-label="進入全螢幕" title="進入全螢幕" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreen-icon" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div><div id="fullscreen-status" role="status"></div>
-<p class="intro">v0.5 預覽版｜加入清晰的筆跡照片，可辨識整頁、直排或多張樣本；確認單字後生成。</p>
-<section class="workspace"><div class="panel samples"><b class="panel-title">筆跡樣本</b><div id="photo-picker"></div><p class="hint"><small>可一次加入多張照片；整頁辨識會共同學習已確認的樣本。</small></p>
-<canvas hidden id="canvas"></canvas><div id="page-review" hidden aria-label="逐字確認"></div><p class="hint"><small>可試寫「春夏秋冬山川日月」。請確認黑白預覽保留完整筆畫。</small></p></div>
+<p class="intro">v0.5 預覽版 2｜加入筆跡照片，自動篩選有效樣本並生成；文字校正為選用。</p>
+<section class="workspace"><div class="panel samples"><b class="panel-title">筆跡樣本</b><div id="photo-picker"></div><p class="hint"><small>可一次加入多張照片；整頁分析會自動跳過不可靠樣本，共同學習有效筆跡。</small></p>
+<canvas hidden id="canvas"></canvas><div id="page-review" hidden aria-label="樣本分析"></div><p class="hint"><small>可試寫「春夏秋冬山川日月」。請確認黑白預覽保留完整筆畫。</small></p></div>
 <div class="panel settings"><b class="panel-title">生成設定</b><label for="labels">單張手動文字（選填）</label><input id="labels" placeholder="橫式清楚樣本，最多 40 字" maxlength="40" autocomplete="off">
 <label for="scope">生成範圍</label><select id="scope"><option value="proof">快速試樣 · 約 140 字</option><option value="moe">教育部常用字 · 4,808 字</option><option value="extended">擴充字庫 · 13,000 字</option></select>
 <p class="settings-note"><small>請使用有權使用的筆跡。照片和字體在本機處理。首次生成需連網載入約 90 MB，建議使用 Wi-Fi。大字庫耗時較久，建議用電腦並保持頁面開啟。</small></p>
-<div class="generate-actions"><button id="go" disabled>辨識照片／生成</button><button id="scan-pages" disabled>整頁辨識</button><button id="stop" hidden>取消</button></div>
+<div class="generate-actions"><button id="go" disabled>生成字體</button><button id="scan-pages" disabled>分析樣本</button><button id="stop" hidden>取消</button></div>
 <progress hidden id="bar"></progress><div id="msg" role="status"></div></div></section>
 <section id="result" hidden><b class="panel-title">字體試寫</b><div id="ink"></div><input id="phrase" aria-label="試寫內容" value="春夏秋冬，山川日月。"><small id="note"></small><p id="summary"></p><div class="row"><a id="save" download="Studio.ttf">下載 TTF</a><a id="report" download="report.json">下載檢查報告</a></div></section>
 <p class="footer-note"><small>照片中的字直接取樣，其他字依基礎字形推估。標點與英數保留原字距。衍生字體採 SIL OFL 1.1 授權。</small></p>
-</main><script src="tesseract.min.js"></script><script src="photo-input.v1.js?v=1"></script><script src="v05/page-cleanup.js?v=1"></script><script src="v05/ruled-layout.js?v=2"></script><script src="v05/page-review.js?v=5"></script><script src="studio.js?v=0.5-preview1"></script><script>
+</main><script src="tesseract.min.js"></script><script src="photo-input.v1.js?v=1"></script><script src="v05/page-cleanup.js?v=1"></script><script src="v05/ruled-layout.js?v=2"></script><script src="v05/page-review.js?v=6"></script><script src="studio.js?v=0.5-preview2"></script><script>
 (() => {
   const button = document.getElementById('fullscreen'), icon = document.getElementById('fullscreen-icon'), status = document.getElementById('fullscreen-status');
   if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) return;
