@@ -7,4 +7,6 @@
 - `LF-000002` 注音一律用 repo 共用字型庫，不自創｜active｜[紀錄](records/LF-000002-zhuyin-shared-font.md)
 - `LF-000003` 呼叫 AI 一律走共用 ai-gateway，不自己 fetch 供應商｜active｜[紀錄](records/LF-000003-ai-gateway.md)
 
-現況：決定紀錄 3 筆（上限 12）；特別提醒（reminder）2 筆（上限 5）。
+- `LF-000004` Second Brain Icon 最終核准正本不可任意替換｜active｜[紀錄](records/LF-000004-second-brain-final-icon.md)
+
+現況：active 紀錄 4 筆（上限 12）；特別提醒（reminder）3 筆（上限 5）。

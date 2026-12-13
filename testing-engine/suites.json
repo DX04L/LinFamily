@@ -35,6 +35,14 @@
       "timeoutSeconds": 180
     },
     {
+      "id": "second-brain-icon",
+      "path": "tests/navigation/second-brain-icon.test.cjs",
+      "kind": "node-test",
+      "profile": "unit",
+      "level": "L2",
+      "timeoutSeconds": 60
+    },
+    {
       "id": "second-brain-cabinet",
       "path": "tests/navigation/second-brain-cabinet.test.cjs",
       "kind": "node-test",
