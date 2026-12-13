@@ -57,7 +57,7 @@ function usableSampleCrop(row,canvases){
 }
 function autoSelectSamples(rows,canvases,diagnostics=[],limit=160,quality=usableSampleCrop){
   const valid=rows.filter(r=>quality(r,canvases));
-  const eligible=valid.filter(r=>/^[\u3400-\u9fff]$/.test(r.char||'')&&Number.isFinite(r.confidence)&&r.confidence>=85&&(!(diagnostics[r.page]?.layout_box_candidates>0)||r.source==='ruled-ocr'));
+  const eligible=valid.filter(r=>/^[\u3400-\u9fff]$/.test(r.char||'')&&Number.isFinite(r.confidence)&&r.confidence>=85&&!diagnostics[r.page]?.layout_failed&&(!(diagnostics[r.page]?.layout_box_candidates>0)||r.source==='ruled-ocr'));
   // Conflicting labels for the same physical crop and broad boxes containing two
   // separate glyphs are uncertain; discard rather than guess.
   const ambiguous=new Set();
@@ -94,19 +94,30 @@ function safeReviewedRecords(review,quality=usableSampleCrop){
   return {records,skipped,distinct:counts.size};
 }
 async function scanFontPages(items,{onWorker,onStatus,isCurrent}){
-  const canvases=[],all=[],diagnostics=[],preparedPages=[],modelFailures=[];
+  const canvases=[],all=[],diagnostics=[],preparedPages=[],modelFailures=[],pageFailures=[];
   if(items.length>12)throw Error('FS-PAGE-001：每次最多處理 12 張照片，請先移除其他照片。');
   for(let page=0;page<items.length;page++){
     if(!isCurrent())return null;
     onStatus('正在清理第 '+(page+1)+' / '+items.length+' 張照片…');
-    const bitmap=await createImageBitmap(items[page].file);
-    if(!isCurrent()){bitmap.close();return null;}
-    const canvas=document.createElement('canvas'),scale=Math.min(1,3000/Math.max(bitmap.width,bitmap.height),Math.sqrt(24000000/items.length/(bitmap.width*bitmap.height)));
-    canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
-    const prepared=prepareFontPage(canvas);
-    canvases.push(prepared.canvas);preparedPages.push(prepared);
+    let bitmap;
+    try{
+      bitmap=await createImageBitmap(items[page].file);
+      if(!isCurrent())return null;
+      const canvas=document.createElement('canvas'),scale=Math.min(1,3000/Math.max(bitmap.width,bitmap.height),Math.sqrt(24000000/items.length/(bitmap.width*bitmap.height)));
+      canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      const ctx=canvas.getContext('2d');
+      if(!ctx)throw Error('canvas');
+      const draw=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);};
+      draw();
+      let prepared;
+      try{prepared=prepareFontPage(canvas);}
+      catch{draw();prepared={canvas,angle:0,removedRows:0,removedCols:0,cleanupFallback:true};}
+      canvases.push(prepared.canvas);preparedPages.push({...prepared,sourcePage:page});
+    }catch{pageFailures.push({page,stage:'decode'});}
+    finally{try{bitmap?.close();}catch{}}
+
   }
+  if(!canvases.length)throw Error('FS-PAGE-002：無法讀取任何照片，請使用清楚的 JPEG 或 PNG。');
   const candidates=canvases.map(()=>[]);
   async function runModel(lang,modes){
     let ocr;
@@ -124,14 +135,16 @@ async function scanFontPages(items,{onWorker,onStatus,isCurrent}){
         for(const mode of modes){
           if(!isCurrent())return;
           onStatus('正在'+(lang==='chi_tra_vert'?'直排':'橫排')+'辨識第 '+(page+1)+' / '+canvases.length+' 張照片…');
-          await ocr.setParameters({tessedit_pageseg_mode:String(mode)});
-          const {data}=await ocr.recognize(clean,{}, {blocks:true});
-          if(!isCurrent())return;
-          candidates[page].push({mode,lang,rows:pageCandidates(data,page,clean.width,clean.height)});
+          try{
+            await ocr.setParameters({tessedit_pageseg_mode:String(mode)});
+            const {data}=await ocr.recognize(clean,{}, {blocks:true});
+            if(!isCurrent())return;
+            candidates[page].push({mode,lang,rows:pageCandidates(data,page,clean.width,clean.height)});
+          }catch{if(isCurrent())modelFailures.push(lang+':'+mode+':page'+page);}
         }
       }
     }catch(e){if(isCurrent())modelFailures.push(lang);}
-    finally{if(ocr)await ocr.terminate().catch(()=>{});onWorker(null);}
+    finally{try{if(ocr)await ocr.terminate();}catch{if(isCurrent())modelFailures.push(lang+':cleanup');}finally{onWorker(null);}}
   }
   await runModel('chi_tra',[6,11]);
   if(!isCurrent())return null;
@@ -140,12 +153,15 @@ async function scanFontPages(items,{onWorker,onStatus,isCurrent}){
   const layouts=[];
   for(let page=0;page<canvases.length;page++){
     const chosen=chooseCandidates(candidates[page]),p=preparedPages[page];
-    diagnostics.push({page,mode:chosen.mode,lang:chosen.lang||null,candidates:chosen.rows.length,deskew:p.angle,removedRows:p.removedRows,removedCols:p.removedCols});
+    diagnostics.push({page,mode:chosen.mode,lang:chosen.lang||null,candidates:chosen.rows.length,deskew:p.angle,removedRows:p.removedRows,removedCols:p.removedCols,source_page:p.sourcePage,cleanup_fallback:!!p.cleanupFallback});
     all.push(...chosen.rows);
     const canvas=canvases[page],w=canvas.width,h=canvas.height;
-    const pixels=canvas.getContext('2d').getImageData(0,0,w,h).data,gray=new Uint8Array(w*h);
-    for(let i=0;i<gray.length;i++)gray[i]=Math.round(.299*pixels[i*4]+.587*pixels[i*4+1]+.114*pixels[i*4+2]);
-    const layout=ruledColumnBoxes(gray,w,h);
+    let layout;
+    try{
+      const pixels=canvas.getContext('2d').getImageData(0,0,w,h).data,gray=new Uint8Array(w*h);
+      for(let i=0;i<gray.length;i++)gray[i]=Math.round(.299*pixels[i*4]+.587*pixels[i*4+1]+.114*pixels[i*4+2]);
+      layout=ruledColumnBoxes(gray,w,h);
+    }catch{layout={rules:[],boxes:[]};diagnostics[page].layout_failed=true;}
     layouts.push(layout);
     diagnostics[page].ruled_columns=Math.max(0,layout.rules.length-1);
     diagnostics[page].layout_box_candidates=layout.boxes.length;
@@ -158,7 +174,7 @@ async function scanFontPages(items,{onWorker,onStatus,isCurrent}){
   }
   const selection=autoSelectSamples(rows,canvases,diagnostics);
   const reviewRows=selection.distinct>=4?selection.rows:limitCandidates(rows).map(r=>({...r,checked:selection.rows.some(k=>k.page===r.page&&k.char===r.char&&sampleOverlap(k,r)>=.99)}));
-  return {canvases,rows:reviewRows,diagnostics,total:all.length,selection,files:items.map(i=>i.file),modelFailures};
+  return {canvases,rows:reviewRows,diagnostics,total:all.length,selection,files:items.map(i=>i.file),modelFailures,pageFailures};
 }
 function boxFromPoints(a,b,w,h){
  const box=[Math.max(0,Math.floor(Math.min(a.x,b.x))),Math.max(0,Math.floor(Math.min(a.y,b.y))),Math.min(w,Math.ceil(Math.max(a.x,b.x))),Math.min(h,Math.ceil(Math.max(a.y,b.y)))];
@@ -198,11 +214,14 @@ function attachManualBoxEditor(root,review,grid){
 }
 function renderFontReview(root,review){
   root.replaceChildren();
+  for(const row of review.rows){delete row.input;delete row.checkbox;}
   const heading=document.createElement('p');
   const stats=review.selection;
   heading.textContent=stats?'候選 '+stats.total+' 個；品質初檢 '+stats.qualityPassed+' 個；自動採用 '+stats.accepted+' 個（'+stats.distinct+' 種字）；跳過 '+stats.skipped+' 個。':'樣本可選擇性校正。';
   root.append(heading);
   const grid=document.createElement('div');grid.className='review-grid';
+  function populate(){
+  if(grid.childElementCount)return;
   for(const row of review.rows){
     const card=document.createElement('div');card.className='review-card';
     const [x,y,r,b]=row.box,crop=document.createElement('canvas');crop.width=r-x;crop.height=b-y;
@@ -215,9 +234,12 @@ function renderFontReview(root,review){
     const remove=document.createElement('button');remove.type='button';remove.textContent='移除';remove.onclick=()=>{for(const r of review.rows){r.char=r.input.value.trim();r.checked=r.checkbox.checked;}review.rows=review.rows.filter(r=>r!==row);renderFontReview(root,review);};
     card.append(crop,controls,note,edit,remove);grid.append(card);row.checkbox=checkbox;row.input=input;
   }
+  }
   const details=document.createElement('details'),summary=document.createElement('summary');
   summary.textContent='檢視／校正樣本（選用）';details.append(summary,grid);root.append(details);
-  attachManualBoxEditor(root,review,grid);root.hidden=false;
+  details.addEventListener('toggle',()=>{if(details.open)try{populate();}catch{grid.replaceChildren();summary.textContent='樣本預覽暫不可用；不影響自動生成';}});
+  try{attachManualBoxEditor(root,review,grid);}catch{/* Optional manual editor must never block generation. */}
+  root.hidden=false;
 }
 function reviewedRecords(review){
   const records=review.rows.filter(r=>r.checkbox.checked).map(r=>{

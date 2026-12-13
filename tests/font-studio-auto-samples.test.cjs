@@ -48,7 +48,7 @@ for(const [id,distinct,click,expected] of [['one-click',4,'go',1],['insufficient
     const rows=basic.slice(0,distinct).map(r=>({...r,checked:true}));
     if(id==='reviewed-duplicates')rows.push({...rows[0],char:'春'});
     const review={files:items.map(i=>i.file),rows,canvases:[doc.getElementById('canvas')],diagnostics:[],modelFailures:[],selection:{distinct,accepted:rows.length,skipped:5}};
-    class W{constructor(url){workers++;assert.equal(url,'engine.js?v=0.5-preview2')}postMessage(d){posted=d;this.onmessage({data:{error:'mock generation result'}})}terminate(){}}
+    class W{constructor(url){workers++;assert.equal(url,'engine.js?v=0.5-preview3')}postMessage(d){posted=d;this.onmessage({data:{error:'mock generation result'}})}terminate(){}}
     const init=new Function('document','mountPhotoInput','scanFontPages','renderFontReview','safeReviewedRecords','Worker','URL',studio+'\nreturn r=>{ready=true;pageReview=r;};')(doc,()=>picker,async()=>{scans++;return review},()=>{},safeReviewedRecords,W,{revokeObjectURL(){}});
     init(id==='reviewed-duplicates'?review:null);await doc.getElementById(click).onclick();
     assert.equal(workers,expected);

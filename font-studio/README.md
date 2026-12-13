@@ -1,5 +1,27 @@
 # Font Studio · LF adapter
 
+## Current development contract — Stroke-first Engine (2026-12-13)
+
+**Goal:** learn the writing style from photographs (handwriting, calligraphy, historical pages or printed samples) and reconstruct unseen Traditional Chinese glyphs on a suitable licensed skeleton. Output installable TTF for MOE 4,808 and extended 13,000. Reading the text is not the objective.
+
+**Architecture:** local photo intake → geometric ink/stroke extraction → confidence/quality filtering → per-stroke-family style learning → skeleton selection → stroke reconstruction → topology/coverage/TTF audit. Horizontal and vertical layouts affect image extraction only; the same style-learning and reconstruction engine consumes upright geometry. OCR is optional evidence for reliable glyph correspondence, never the final acceptance requirement. Ignore uncertain labels, ambiguous crossings, bad crops and duplicate regions; never invent a label or pretend that unreadable ink has been learned. A usable isolated stroke may be retained without knowing the character. If evidence is insufficient, report it accurately; never silently output an unchanged base as a successful learned font.
+
+**Priority and acceptance**
+1. P0: independent stroke extraction — conservative unbranched geometric path candidates without OCR. Stage 1 research module `stroke_first.py` in Shared Engines: seven native tests passed; on a 589×400 crop of the user's screenshot (not original image), 34 candidate paths from 173 ink components, direction counts 12 horizontal / 13 down-diagonal / 8 vertical / 1 up-diagonal. 139 components skipped. These are geometric candidates, not verified semantic strokes. Need robust segmentation, junction/connection handling, dots and short hooks, scale and evidence checks. Do not commit user photos.
+2. P0: style learning — existing paired geometric widths, tilt, curves and endpoints are partial. Learn repeatable family distributions, terminal shapes and geometry from unlabelled paths, without claiming true pen order/pressure from static images. Validate against disjoint held-out glyphs; no default activation without evidence.
+3. P1: skeleton library/selection — existing Sans/Serif, optional WenKai; expand licensed Kai, Xing, Li and handwriting skeletons using pinned version, license, outline/repertoire preflight and native/browser tests. No unverified font assets.
+4. P1: reconstruction — transfer supported style to unseen characters, retain semantic/topology structure and report full/reduced/fallback counts. Existing renderer can emit TTF but is not full semantic reconstruction.
+5. P1: full current-engine and desktop/mobile acceptance — real original photographs, OCR unavailable and zero labelled samples with adequate stroke evidence, 4,808/13,000 exports, exact cmap, valid contours, actual reopen/render/download/install; record quality and memory. Old native candidate results are not current-browser acceptance.
+6. P2: semantic component learning — only after core stroke transfer works. Earlier geometric spacing experiment failed holdout quality and stays research-only.
+
+No further investment in compulsory OCR, complex reading order, mandatory per-character confirmation or cosmetic redesign. Preserve current LF layout and other apps, local-first privacy, cancellation and rollback; no Actions reliance. Shared Engines is canonical, LF is adapter. Prefer small verified modules; no automatic release of unvalidated generation algorithms.
+
+**Current release distinction:** LF Preview 2 auto-skips unreliable labels and proceeds when four distinct labelled samples remain. Preview 3 patch isolates recoverable photo/OCR/layout failures and makes optional sample previews lazy; still uses the existing labelled generator. The independent stroke extractor is a research-stage module, not yet an integrated OCR-free generator. FS-OCR-003 is a generic former catch-all; reproduced worker-teardown failure is one possible cause, not confirmed as the specific phone error. No full real-browser TTF or deployment acceptance claimed.
+
+---
+
+## Historical implementation and validation notes
+
 The cabinet entry runs inside LF's existing app shell. Only a signed-in superuser's existing seed transaction persists new cabinet entries. This does not edit a personal layout.
 
 The canonical Python implementation is DX04L/shared-engines utilities/font-studio, PR 19. Rebuild the deployable archives and fonts using Python 3.12 with fonttools 4.61.1. Run prepare-data.sh in that project using an empty temporary directory first. Then from this folder run:
