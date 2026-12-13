@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
-  const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
+  const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
   const ICONS = ['👑','🏰','🐠','🌅','📿','🐱','🦄','🧁','🎨','✂️','🧱','💖','🌸','⭐','🐚','🌈','🦋','🐶','🍓','🎀','🌻','🐰','🚀','🧸'];
   const COL = 'hannah_artworks';
 
