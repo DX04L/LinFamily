@@ -26,6 +26,73 @@ function limitCandidates(rows,limit=160){
   for(const row of sorted){const count=seen.get(row.char)||0;if(count===0)unique.push(row);else if(count<4)repeated.push(row);seen.set(row.char,count+1);}
   return [...unique,...repeated].slice(0,limit);
 }
+// Conservative automatic sample selection. Confidence is a heuristic, not a verified label.
+function sampleOverlap(a,b){
+  if(a.page!==b.page)return 0;
+  const x=a.box,y=b.box,area=(x[2]-x[0])*(x[3]-x[1]),other=(y[2]-y[0])*(y[3]-y[1]);
+  if(area<=0||other<=0)return 0;
+  return Math.max(0,Math.min(x[2],y[2])-Math.max(x[0],y[0]))*Math.max(0,Math.min(x[3],y[3])-Math.max(x[1],y[1]))/Math.min(area,other);
+}
+function usableSampleCrop(row,canvases){
+  const canvas=canvases[row.page],b=row.box;
+  if(!canvas||!Array.isArray(b)||b.length!==4||!b.every(Number.isInteger))return false;
+  const [x,y,r,z]=b,w=r-x,h=z-y;
+  if(x<0||y<0||r>canvas.width||z>canvas.height||Math.min(w,h)<8||Math.max(w,h)>4*Math.min(w,h))return false;
+  try{
+    const d=canvas.getContext('2d').getImageData(x,y,w,h).data,n=w*h,hist=new Uint32Array(256),gray=new Uint8Array(n);
+    let sum=0;
+    for(let i=0;i<n;i++){const v=Math.round(.299*d[4*i]+.587*d[4*i+1]+.114*d[4*i+2]);gray[i]=v;hist[v]++;sum+=v;}
+    let count=0,part=0,max=-1,threshold=0;
+    for(let v=0;v<255;v++){count+=hist[v];part+=v*hist[v];if(!count||count===n)continue;const score=count*(n-count)*(part/count-(sum-part)/(n-count))**2;if(score>max){max=score;threshold=v;}}
+    if(max<=0)return false;
+    let ink=0,left=0,right=0,top=0,bottom=0,l=w,rgt=-1,u=h,bottomY=-1;
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(gray[j*w+i]<=threshold){
+      ink++;l=Math.min(l,i);rgt=Math.max(rgt,i);u=Math.min(u,j);bottomY=Math.max(bottomY,j);
+      if(i===0)left++;if(i===w-1)right++;if(j===0)top++;if(j===h-1)bottom++;
+    }
+    if(ink<12||ink/n<.015||ink/n>.72||Math.min(rgt-l+1,bottomY-u+1)<2)return false;
+    if(Math.min(w,h)>=12&&((top/w>.95&&bottom/w>.95)||(left/h>.95&&right/h>.95)))return false;
+    return true;
+  }catch{return false;}
+}
+function autoSelectSamples(rows,canvases,diagnostics=[],limit=160,quality=usableSampleCrop){
+  const valid=rows.filter(r=>quality(r,canvases));
+  const eligible=valid.filter(r=>/^[\u3400-\u9fff]$/.test(r.char||'')&&Number.isFinite(r.confidence)&&r.confidence>=85&&(!(diagnostics[r.page]?.layout_box_candidates>0)||r.source==='ruled-ocr'));
+  // Conflicting labels for the same physical crop and broad boxes containing two
+  // separate glyphs are uncertain; discard rather than guess.
+  const ambiguous=new Set();
+  for(let i=0;i<eligible.length;i++){
+    const a=eligible[i],contained=[];
+    for(let j=0;j<eligible.length;j++){
+      if(i===j)continue;const b=eligible[j],overlap=sampleOverlap(a,b);
+      if(overlap<.65)continue;
+      const ar=(a.box[2]-a.box[0])*(a.box[3]-a.box[1]),br=(b.box[2]-b.box[0])*(b.box[3]-b.box[1]);
+      if(ar>=1.6*br)contained.push(b);
+      if(ar/br>=.625&&ar/br<=1.6&&a.char!==b.char){ambiguous.add(a);ambiguous.add(b);}
+    }
+    if(contained.some((b,j)=>contained.slice(j+1).some(c=>sampleOverlap(b,c)<.15)))ambiguous.add(a);
+  }
+  const sorted=eligible.filter(r=>!ambiguous.has(r)).sort((a,b)=>b.confidence-a.confidence);
+  const kept=[],seen=new Set();
+  // Prefer distinct characters before repeated evidence, within a fixed sample budget.
+  for(const pass of [0,1])for(const r of sorted){
+    if(kept.length>=limit)break;
+    if(pass===0&&seen.has(r.char)||pass===1&&!seen.has(r.char))continue;
+    if(kept.includes(r)||kept.some(k=>sampleOverlap(k,r)>=.65)||kept.filter(k=>k.char===r.char).length>=4)continue;
+    kept.push(r);seen.add(r.char);
+  }
+  return {rows:kept.map(r=>({...r,checked:true})),total:rows.length,qualityPassed:valid.length,eligible:eligible.length,accepted:kept.length,distinct:seen.size,skipped:rows.length-kept.length};
+}
+function safeReviewedRecords(review,quality=usableSampleCrop){
+  const records=[],counts=new Map();let skipped=0;
+  for(const r of review.rows){
+    if(!(r.checkbox?.checked??r.checked))continue;
+    const char=(r.input?.value??r.char??'').trim(),record={page:r.page,char,box:r.box};
+    if(!/^[\u3400-\u9fff]$/.test(char)||!quality(record,review.canvases)||(counts.get(char)||0)>=4||records.some(k=>sampleOverlap(k,record)>=.65)){skipped++;continue;}
+    records.push(record);counts.set(char,(counts.get(char)||0)+1);
+  }
+  return {records,skipped,distinct:counts.size};
+}
 async function scanFontPages(items,{onWorker,onStatus,isCurrent}){
   const canvases=[],all=[],diagnostics=[],preparedPages=[],modelFailures=[];
   if(items.length>12)throw Error('FS-PAGE-001：每次最多處理 12 張照片，請先移除其他照片。');
@@ -83,13 +150,15 @@ async function scanFontPages(items,{onWorker,onStatus,isCurrent}){
     diagnostics[page].ruled_columns=Math.max(0,layout.rules.length-1);
     diagnostics[page].layout_box_candidates=layout.boxes.length;
   }
-  let rows=limitCandidates(all);
+  let rows=all.slice();
   for(let page=0;page<layouts.length;page++){
     const before=rows.length;
-    rows=supplementRuledRows(rows,layouts[page].boxes,page);
+    rows=supplementRuledRows(rows,layouts[page].boxes,page,rows.length+160);
     diagnostics[page].layout_boxes_added=rows.length-before;
   }
-  return {canvases,rows,diagnostics,total:all.length,files:items.map(i=>i.file),modelFailures};
+  const selection=autoSelectSamples(rows,canvases,diagnostics);
+  const reviewRows=selection.distinct>=4?selection.rows:limitCandidates(rows).map(r=>({...r,checked:selection.rows.some(k=>k.page===r.page&&k.char===r.char&&sampleOverlap(k,r)>=.99)}));
+  return {canvases,rows:reviewRows,diagnostics,total:all.length,selection,files:items.map(i=>i.file),modelFailures};
 }
 function boxFromPoints(a,b,w,h){
  const box=[Math.max(0,Math.floor(Math.min(a.x,b.x))),Math.max(0,Math.floor(Math.min(a.y,b.y))),Math.min(w,Math.ceil(Math.max(a.x,b.x))),Math.min(h,Math.ceil(Math.max(a.y,b.y)))];
@@ -130,7 +199,8 @@ function attachManualBoxEditor(root,review,grid){
 function renderFontReview(root,review){
   root.replaceChildren();
   const heading=document.createElement('p');
-  heading.textContent='OCR 辨識 '+review.total+' 個候選字；目前 '+review.rows.length+' 個樣本（含待填字框）。請核對字形與文字，取消不正確或不清楚的樣本。至少保留四種不同的字。';
+  const stats=review.selection;
+  heading.textContent=stats?'候選 '+stats.total+' 個；品質初檢 '+stats.qualityPassed+' 個；自動採用 '+stats.accepted+' 個（'+stats.distinct+' 種字）；跳過 '+stats.skipped+' 個。':'樣本可選擇性校正。';
   root.append(heading);
   const grid=document.createElement('div');grid.className='review-grid';
   for(const row of review.rows){
@@ -145,7 +215,9 @@ function renderFontReview(root,review){
     const remove=document.createElement('button');remove.type='button';remove.textContent='移除';remove.onclick=()=>{for(const r of review.rows){r.char=r.input.value.trim();r.checked=r.checkbox.checked;}review.rows=review.rows.filter(r=>r!==row);renderFontReview(root,review);};
     card.append(crop,controls,note,edit,remove);grid.append(card);row.checkbox=checkbox;row.input=input;
   }
-  root.append(grid);attachManualBoxEditor(root,review,grid);root.hidden=false;
+  const details=document.createElement('details'),summary=document.createElement('summary');
+  summary.textContent='檢視／校正樣本（選用）';details.append(summary,grid);root.append(details);
+  attachManualBoxEditor(root,review,grid);root.hidden=false;
 }
 function reviewedRecords(review){
   const records=review.rows.filter(r=>r.checkbox.checked).map(r=>{
@@ -164,4 +236,4 @@ function reviewedRecords(review){
   }
   return records;
 }
-if(typeof module!=='undefined')module.exports={pageCandidates,chooseCandidates,limitCandidates,reviewedRecords,boxFromPoints};
+if(typeof module!=='undefined')module.exports={pageCandidates,chooseCandidates,limitCandidates,reviewedRecords,boxFromPoints,autoSelectSamples,safeReviewedRecords,usableSampleCrop,sampleOverlap};
