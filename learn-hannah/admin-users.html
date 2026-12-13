@@ -33,7 +33,7 @@
       db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
       auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
     } catch (err) { console.warn('Firebase 無法啟動', err); }
-    const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
+    const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
     const now = () => firebase.firestore.FieldValue.serverTimestamp();
     const users = () => db.collection('school_users');
     const ROLES = ['student', 'guardian', 'admin'];
