@@ -1,0 +1,67 @@
+/* EDU-ENGINE-001 / Speed Practice v1.0.0. Pure model; host owns identity, storage and UI. */
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.EduSpeedPractice=api;})(typeof globalThis!=="undefined"?globalThis:this,function speedEngine() {
+  'use strict';
+  const VERSION='1.0.0';
+  const target={punctuation:20,multiply:50,divide:50};
+  function seconds(a,b,division=false){
+    const easy=a===1||b===1||a===10||b===10;
+    const base=easy?4:(a===2||b===2||a===5||b===5)?5:Math.max(a,b)<=5?6:Math.min(a,b)>=6?8:7;
+    return base+(division?1:0);
+  }
+  function facts(mode){
+    if(!['multiply','divide'].includes(mode))throw Error('Invalid mode');
+    const items=[];
+    for(let a=1;a<=10;a++)for(let b=1;b<=10;b++){
+      const div=mode==='divide';
+      items.push({id:mode+'-'+a+'-'+b,skill:mode+'-'+Math.min(a,b)+'-'+Math.max(a,b),prompt:div?`${a*b} ÷ ${a} = ?`:`${a} × ${b} = ?`,answer:String(div?b:a*b),limit:seconds(a,b,div)});
+    }
+    return items;
+  }
+  function fresh(){return {seq:0,stats:{},best:null,bestTargetMs:null,best60:0};}
+  function pick(items,state,last,rng=Math.random){
+    if(!items.length)throw Error('Empty bank');
+    const other=items.filter(q=>q.id!==last);
+    const list=other.length?other:items;
+    const due=list.filter(q=>!(state.stats[q.id]?.next>state.seq));
+    const pool=due.length?due:list;
+    const weight=q=>{const s=state.stats[q.id];return !s?5:Math.max(.4,2/(1+(s.streak||0)) + 7*(s.w||0)/Math.max(1,(s.r||0)+(s.w||0)) + Math.min(4,Math.max(0,state.seq-(s.next||0))*.15));};
+    let n=rng()*pool.reduce((sum,q)=>sum+weight(q),0);
+    for(const q of pool){n-=weight(q);if(n<0)return q;}
+    return pool[pool.length-1];
+  }
+  function record(state,q,ok,timeout=false){
+    state.seq++;
+    const s=state.stats[q.id]||(state.stats[q.id]={r:0,w:0,streak:0,timeouts:0,next:0});
+    if(ok){s.r++;s.streak++;s.next=state.seq+Math.min(24,2+s.streak*3);}
+    else{s.w++;s.streak=0;s.next=state.seq+2;if(timeout)s.timeouts++;}
+    return s;
+  }
+  function better(a,b){return !b||a.count>b.count||(a.count===b.count&&a.ms<b.ms);}
+  function finish(state,count,ms,count60){
+    const score={count,ms:Math.max(0,Math.round(ms))};
+    if(better(score,state.best))state.best=score;
+    state.best60=Math.max(state.best60||0,count60||0);
+    return score;
+  }
+  function create(mode,items,state=fresh(),now=()=>Date.now(),rng=Math.random){
+    if(!target[mode])throw Error('Invalid mode');
+    let q=null,last=null,start=0,questionStart=0,count=0,count60=0,done=true,reason='',targetMs=null;
+    function next(){q=pick(items,state,last,rng);last=q.id;questionStart=now();}
+    function snapshot(){const t=now();return {mode,q,count,count60,done,reason,target:target[mode],targetMs,elapsed:done?finalMs:Math.max(0,t-start),remaining:q&&q.limit?Math.max(0,q.limit*1000-(t-questionStart)):null};}
+    let finalMs=0;
+    function stop(why,t){done=true;reason=why;finalMs=Math.max(0,t-start);finish(state,count,finalMs,count60);return snapshot();}
+    function answer(value){
+      if(done)return snapshot();
+      const t=now(),expired=!!q.limit&&t-questionStart>=q.limit*1000;
+      const ok=!expired&&String(value).trim()===q.answer;
+      record(state,q,ok,expired);
+      if(!ok)return stop(expired?'timeout':'wrong',expired?questionStart+q.limit*1000:t);
+      count++;if(t-start<=60000)count60++;
+      if(count===target[mode]){targetMs=t-start;if(state.bestTargetMs===null||state.bestTargetMs===undefined||targetMs<state.bestTargetMs)state.bestTargetMs=targetMs;}
+      if(mode!=='punctuation'&&count>=target[mode])return stop('goal',t);
+      next();return snapshot();
+    }
+    return {start(){count=0;count60=0;targetMs=null;reason='';done=false;start=now();finalMs=0;next();return snapshot();},answer,tick(){if(!done&&q.limit&&now()-questionStart>=q.limit*1000)return answer('');return snapshot();},snapshot,quit(){return done?snapshot():stop('quit',now());},state};
+  }
+  return {VERSION,target,seconds,facts,fresh,pick,record,better,finish,create};
+});
