@@ -26,6 +26,7 @@ async function getAuth(){
   auth=global.firebase.auth();
   await new Promise((resolve,reject)=>{let off;off=auth.onAuthStateChanged(()=>{resolve();queueMicrotask(()=>off?.());},reject);});
  }
+ session=auth.currentUser?.uid;
  auth.onAuthStateChanged(user=>{if(user?.uid!==session){session=user?.uid;sequence++;clearPreview();rows=[];cloudRows=[];pendingRows=[];canManage=false;verifiedUid=null;render(false);if(user)void refresh();else status('請登入 LF 使用共用字型庫。');}});
  return auth;
 }
