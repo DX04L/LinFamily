@@ -14,9 +14,9 @@ async function simulate(fail){
 }
 test('browser worker loads versioned alignment before running Python (mock runtime)',async()=>{
   const r=await simulate(false);
-  assert.ok(r.requests.includes('v05/alignment.py?v=0.5-candidate9'));
+  assert.ok(r.requests.includes('v05/alignment.py?v=0.5-candidate10'));
   assert.ok(r.written.includes('alignment.py'));
-  assert.ok(r.requests.includes('v05/stroke_registration.py?v=0.5-candidate9'));
+  assert.ok(r.requests.includes('v05/stroke_registration.py?v=0.5-candidate10'));
   assert.ok(r.written.includes('stroke_registration.py'));
   assert.ok(r.messages.some(m=>m.bytes));
 });
@@ -26,9 +26,9 @@ test('missing alignment fails closed as required asset (mock runtime)',async()=>
   assert.ok(!r.messages.some(m=>m.bytes));
 });
 test('HTML, studio worker and module cache keys match',()=>{
-  assert.ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('studio.js?v=0.5-candidate9'));
-  assert.ok(fs.readFileSync(path.join(root,'studio.js'),'utf8').includes('engine.js?v=0.5-candidate9'));
-  assert.ok(source.includes('?v=0.5-candidate9'));
+  assert.ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('studio.js?v=0.5-candidate10'));
+  assert.ok(fs.readFileSync(path.join(root,'studio.js'),'utf8').includes('engine.js?v=0.5-candidate10'));
+  assert.ok(source.includes('?v=0.5-candidate10'));
 });
 test('missing legacy fallback fails closed (mock runtime)',async()=>{
   const r=await simulate('v05/stroke_registration.py');
@@ -42,6 +42,11 @@ test('missing neutral guard fails closed (mock runtime)',async()=>{
 });
 test('missing contour module fails closed (mock runtime)',async()=>{
   const r=await simulate('v05/contour_style.py');
+  assert.ok(r.messages.some(m=>m.stage==='assets'&&m.error.includes('FS-ASSET-002')));
+  assert.ok(!r.messages.some(m=>m.bytes));
+});
+test('missing stroke family fails closed (mock runtime)',async()=>{
+  const r=await simulate('v05/stroke_family_v2.py');
   assert.ok(r.messages.some(m=>m.stage==='assets'&&m.error.includes('FS-ASSET-002')));
   assert.ok(!r.messages.some(m=>m.bytes));
 });
