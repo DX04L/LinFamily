@@ -2,7 +2,7 @@
 (function(global){
 'use strict';
 const $=id=>document.getElementById(id),api='/api/font-studio-library/';
-let auth,session,sequence=0,previewFace,previewURL,rows=[],cloudRows=[],pendingRows=[],dbPromise,refreshing=false,refreshAgain=false,canManage=false;
+let auth,session,sequence=0,previewFace,previewURL,rows=[],cloudRows=[],pendingRows=[],dbPromise,refreshing=false,refreshAgain=false,canManage=false,verifiedUid=null;
 function localDB(){
  if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
   const req=indexedDB.open('font-studio-publication-v1',1);
@@ -26,7 +26,7 @@ async function getAuth(){
   auth=global.firebase.auth();
   await new Promise((resolve,reject)=>{let off;off=auth.onAuthStateChanged(()=>{resolve();queueMicrotask(()=>off?.());},reject);});
  }
- auth.onAuthStateChanged(user=>{if(user?.uid!==session){session=user?.uid;sequence++;clearPreview();rows=[];cloudRows=[];pendingRows=[];canManage=false;render(false);if(user)void refresh();else status('請登入 LF 使用共用字型庫。');}});
+ auth.onAuthStateChanged(user=>{if(user?.uid!==session){session=user?.uid;sequence++;clearPreview();rows=[];cloudRows=[];pendingRows=[];canManage=false;verifiedUid=null;render(false);if(user)void refresh();else status('請登入 LF 使用共用字型庫。');}});
  return auth;
 }
 async function request(path,opts={}){
@@ -78,7 +78,7 @@ async function refresh(){
   const a=await getAuth();uid=a.currentUser?.uid;if(!uid)throw Error('請先登入 LF。');
   const still=()=>a.currentUser?.uid===uid;
   const result=await (await request('list')).json();if(!still())return;
-  cloudRows=result.fonts||[];canManage=result.superuser===true;
+  verifiedUid=uid;cloudRows=result.fonts||[];canManage=result.superuser===true;
   pendingRows=await pending().catch(()=>[]);if(!still())return;render(canManage);
   let saved=0;
   for(const r of pendingRows){
@@ -91,7 +91,7 @@ async function refresh(){
   status(pendingRows.length?'有 '+pendingRows.length+' 套本機待同步字型，按重新整理可重試。':cloudRows.length?'共 '+cloudRows.length+' 套共用字型。':'尚無共用字型。');
  }catch(e){
   // Never disclose a local pending list to a logged-out or changed account.
-  if(uid&&auth?.currentUser?.uid===uid){cloudRows=[];canManage=false;pendingRows=await pending().catch(()=>[]);if(auth?.currentUser?.uid===uid)render(false);}
+  if(uid&&auth?.currentUser?.uid===uid){cloudRows=[];canManage=false;pendingRows=verifiedUid===uid&&![401,403].includes(e.status)?await pending().catch(()=>[]):[];if([401,403].includes(e.status))verifiedUid=null;if(auth?.currentUser?.uid===uid)render(false);}
   status(e.message+' 已生成字型可先從本機結果下載。');
  }
  finally{refreshing=false;if(refreshAgain){refreshAgain=false;void refresh();}}
