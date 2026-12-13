@@ -92,6 +92,7 @@ $('stop').onclick=()=>{
   busy(false)
   message('已取消，可重新生成。')
 }
+if($('result-size'))$('result-size').oninput=()=>{const size=$('result-size').value;$('ink').style.fontSize=size+'px';$('phrase').style.fontSize=size+'px';$('result-size-value').textContent=size+' px';};
 $('phrase').oninput=()=>{
   $('ink').textContent=$('phrase').value
   const missing=[...new Set([...$('phrase').value].filter(c=>!supported.has(c)))]
@@ -151,6 +152,8 @@ $('go').onclick=async()=>{
       if(rev!==revision)return
       document.fonts.add(face=font)
       $('ink').style.fontFamily=font.family
+      $('phrase').style.fontFamily=font.family
+      $('result-size')?.oninput()
       $('save').href=URL.createObjectURL(new Blob([bytes],{type:'font/ttf'}))
       $('report').href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}))
       supported=new Set(r.characters+' ')
@@ -158,6 +161,7 @@ $('go').onclick=async()=>{
       if(!pages)$('labels').value=r.sample_text
       $('summary').textContent='收錄中文 '+r.target_count+' 字，直接取樣 '+r.direct_count+' 字，降低強度 '+r.style_reduced.length+' 字，沿用基礎字形 '+r.style_fallback.length+' 字。'
       $('result').hidden=false
+      void window.FontStudioLibrary?.acceptGenerated(bytes,$('scope').value)
       message(pages?'生成完成；已採用 '+r.sample_count+' 個有效樣本，生成時排除 '+r.rejected_samples.length+' 個不可靠樣本。':'生成完成，請核對辨識文字。')
       $('result').scrollIntoView({behavior:'smooth'})
   }catch(e){
