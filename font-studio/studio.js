@@ -75,11 +75,12 @@ async function scanPages(autoGenerate=false){
     const review=await scanFontPages(picker.getItems(),{onWorker:w=>{if(rev===revision)active=w},onStatus:message,isCurrent:()=>rev===revision})
     if(!review||rev!==revision)return
     pageReview=review
-    renderFontReview($('page-review'),review)
+    try{renderFontReview($('page-review'),review)}catch{$('page-review').hidden=true;}
     $('go').textContent='生成字體'
     const stats=review.selection
-    message(stats.distinct>=4?'已自動採用 '+stats.accepted+' 個樣本，跳過 '+stats.skipped+' 個；不必逐字確認。':'FS-SAMPLE-004：自動篩選後不足四種可用文字。請加入較清楚的照片，或選用手動補選。')
-  }catch(e){if(rev===revision)message(e.message?.startsWith('FS-')?e.message:'FS-OCR-003：本機文字辨識失敗，請檢查 OCR 資源或照片格式。')}
+    const warning=(review.modelFailures.length?'（部分 OCR 資源不可用）':'')+(review.pageFailures?.length?'（部分照片無法讀取）':'')
+    message((stats.distinct>=4?'已自動採用 '+stats.accepted+' 個樣本，跳過 '+stats.skipped+' 個；不必逐字確認。':'FS-SAMPLE-004：自動篩選後不足四種可用文字。請加入較清楚的照片，或選用手動補選。')+warning)
+  }catch(e){if(rev===revision)message(e.message?.startsWith('FS-')?e.message:'FS-PAGE-003：照片分析未完成，請重新分析或更換照片。此錯誤不一定是 OCR。')}
   finally{if(rev===revision){active=null;busy(false)}}
   if(autoGenerate&&rev===revision&&pageReview?.selection?.distinct>=4)return $('go').onclick()
 }
@@ -129,7 +130,7 @@ $('go').onclick=async()=>{
     }
     if(rev!==revision)return
     message('正在載入本機字體引擎，首次使用需要一些時間…')
-    worker=active=new Worker('engine.js?v=0.5-preview2')
+    worker=active=new Worker('engine.js?v=0.5-preview3')
     const photo=body?await body.arrayBuffer():null
     if(rev!==revision)return
     const {report:r,bytes}=await new Promise((resolve,reject)=>{
