@@ -4,21 +4,34 @@ import cv2
 import numpy as np
 from scipy.spatial import cKDTree
 from skimage.morphology import skeletonize
-from stroke_family_v2 import stroke_family
+from stroke_family_v2 import stroke_family, short_terminal_knot
 
 
 def paths(lines):
     # Sample by arc length. Keep corners and hooks separate from straight strokes.
     result = []
     for line in lines:
+        line = np.asarray(line, dtype=float)
+        if line.ndim != 2 or line.shape[1] != 2 or len(line) < 2 or not np.isfinite(line).all():
+            continue
+        line = line[np.r_[True, np.linalg.norm(np.diff(line, axis=0), axis=1) > 1e-9]]
         t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
         if t[-1] < 8:
             continue
-        points = np.column_stack(
-            [np.interp(np.linspace(0, t[-1], 9), t, v) for v in line.T]
-        )
-        chord = points[-1] - points[0]
-        family = stroke_family(points)
+        terminal = short_terminal_knot(line)
+        if terminal is not None:
+            family, knot = terminal
+            # Six body probes (including the bend) and three terminal probes.
+            positions = np.r_[np.linspace(0, knot, 6), np.linspace(knot, t[-1], 4)[1:]]
+        else:
+            positions = np.linspace(0, t[-1], 9)
+            family = None
+        points = np.column_stack([np.interp(positions, t, v) for v in line.T])
+        if family is None:
+            family = stroke_family(points)
+            if family and family.startswith(('hook-short-', 'turn-short-')):
+                # A uniform probe layout must not mix with bend-aligned offsets.
+                family = family.split('-')[0]
         if family:
             result.append((family, points))
     return result
@@ -59,6 +72,22 @@ def observations(lines, base, sample):
             continue
         if not all(_preserves_progress(points[ok], m[i][ok]) for m in (x, y)):
             continue
+        if family.startswith(('hook-short-', 'turn-short-')):
+            # A good main stem must not conceal a missing terminal leg.
+            tail = ok[5:]
+            if not tail[0] or not tail[-1] or tail.sum() < 3:
+                continue
+            if not all(_preserves_progress(points[5:][tail], m[i][5:][tail]) for m in (x, y)):
+                continue
+            # Require actual terminal displacement, not just travel backwards along the stem.
+            direction = points[-1] - points[5]
+            side = points[5] - points[0]
+            side /= np.linalg.norm(side)
+            normal = direction - np.dot(direction, side) * side
+            if np.linalg.norm(normal) < 2:
+                continue
+            if any(np.dot(m[i][-1] - m[i][5], normal) < .45 * np.dot(normal, normal) for m in (x, y)):
+                continue
         # Ignore ambiguous matches jumping branches at crossings.
         if np.max(np.linalg.norm(np.diff(delta[ok], axis=0), axis=1)) > 9:
             continue
