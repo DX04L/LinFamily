@@ -3,6 +3,34 @@ from pathlib import Path
 import numpy as np
 from PIL import ImageFont
 from fontTools.ttLib import TTFont, TTLibError
+from fontTools.pens.boundsPen import BoundsPen
+
+
+def required_outline_failures(tt, cmap, required):
+    """A cmap entry alone is not a usable glyph. Validate required outlines once."""
+    if not required:
+        return 0
+    glyphset = tt.getGlyphSet()
+    valid = {}
+    failures = 0
+    for c in sorted(required):
+        name = cmap.get(ord(c))
+        if not name or name == '.notdef' or name not in glyphset:
+            failures += 1
+            continue
+        if c == ' ':
+            # The space character may legitimately have no outline.
+            continue
+        if name not in valid:
+            try:
+                pen = BoundsPen(glyphset)
+                glyphset[name].draw(pen)
+                b = pen.bounds
+                valid[name] = bool(b and np.isfinite(b).all() and b[2] > b[0] and b[3] > b[1])
+            except (OSError, TTLibError, ValueError, KeyError, IndexError, AssertionError, TypeError, OverflowError, RecursionError):
+                valid[name] = False
+        failures += int(not valid[name])
+    return failures
 
 
 def reviewed_candidate(path, index, labels, samples, required, wanted, full_cjk, render, distance, size=160):
@@ -10,9 +38,13 @@ def reviewed_candidate(path, index, labels, samples, required, wanted, full_cjk,
     try:
         with open(path, 'rb') as file, TTFont(file, fontNumber=index, lazy=True) as tt:
             cmap = tt.getBestCmap() or {}
-        missing = sum(ord(c) not in cmap for c in required)
-        if missing:
-            return None, dict(info, status='missing-target', missing_target_count=missing)
+            missing = sum(ord(c) not in cmap for c in required)
+            if missing:
+                return None, dict(info, status='missing-target', missing_target_count=missing)
+            invalid = required_outline_failures(tt, cmap, required)
+            if invalid:
+                return None, dict(info, status='invalid-target-outline', invalid_target_count=invalid)
+        info['required_outlines_checked'] = len(required)
         accepted = [i for i, c in enumerate(labels) if ord(c) in cmap]
         if len({labels[i] for i in accepted}) < 4:
             return None, dict(info, status='insufficient-samples')
