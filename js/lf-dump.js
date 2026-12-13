@@ -1,15 +1,15 @@
 /*!
  * LF Brain Dump 接線 — js/lf-dump.js
- * 小助理鈕加一顆 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump）：錄音或打字，存進 ideas-incubator 收件匣。
+ * 小助理鈕加一顆 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump）：錄音或打字，經 LF 專用 relay 進入個人 Core AI 收件匣／Reminder Engine。
  * 外觀和音樂播放器一樣：先從小助理鈕那側長出小 widget，☰ 展開大卡片（電腦側邊滑出、手機全螢幕）。
- * 誰看得到：登入後問 DX Worker /api/dump（probe），有權限（Cloudflare 變數 DUMP_EMAILS）才加；結果記在本機一天，
+ * 誰看得到：登入後問 LF /api/brain-dump（probe），有權限（Cloudflare 變數 DUMP_EMAILS）才加；結果記在本機一天，
  *   同網域（clc-dx04）各站的 lf-back.js 看 clc_dump_ok 決定要不要顯示 🎙️（點了回 LF 帶 ?dump=1 打開）。
  * 網址帶 ?dump=1：登入後自動打開滑出卡（沒權限也打開，存檔時會顯示原因，方便查設定）。沒權限的原因寫在 console。
  */
 (function () {
   'use strict';
-  var V = '20261213-reminder-candidate', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
-  var API = location.origin === 'https://clc-dx04.pages.dev' ? '/api/dump' : 'https://clc-dx04.pages.dev/api/dump';
+  var V = '20261214-lf-dump-candidate', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
+  var API = location.origin === 'https://clc-dx04.pages.dev' ? '/lf/api/brain-dump' : '/api/brain-dump';
   var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>';
   var libP = null, opened = false;
@@ -70,8 +70,9 @@
         assist().then(open);
       }
       allowed(user).then(function (ok) {
-        if (!ok) return;
+        if (!ok || firebase.auth().currentUser?.uid !== user.uid) return;
         assist().then(function () {
+          if (firebase.auth().currentUser?.uid !== user.uid) return;
           CLCAssist.get({ key: 'clc_assist' }).add({ id: 'dump', order: 2, label: 'Brain Dump', icon: MIC, onSelect: open });
         });
       });
