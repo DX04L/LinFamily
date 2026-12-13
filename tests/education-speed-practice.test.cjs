@@ -1,0 +1,18 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const E=require('../shared/engines/education/speed-practice.v1.js');
+for(const mode of ['multiply','divide'])test(mode+' facts, deadline and 50 streak',()=>{
+ const bank=E.facts(mode);assert.equal(bank.length,100);assert.equal(new Set(bank.map(q=>q.prompt)).size,100);
+ for(let a=1;a<=10;a++)for(let b=1;b<=10;b++){const q=bank[(a-1)*10+b-1];assert.equal(q.answer,String(mode==='multiply'?a*b:b));assert.ok(q.limit>=4&&q.limit<=9);}
+ let t=0,s=E.fresh(),g=E.create(mode,bank,s,()=>t,()=>.45),p=g.start();
+ for(let i=0;i<50;i++){t+=500;let prev=p.q.id;p=g.answer(p.q.answer);if(!p.done)assert.notEqual(p.q.id,prev);}
+ assert.equal(p.reason,'goal');assert.equal(s.best.count,50);assert.equal(s.bestTargetMs,25000);
+ p=g.start();t+=p.q.limit*1000;p=g.tick();assert.equal(p.reason,'timeout');assert.equal(s.best.count,50);assert.equal(s.stats[p.q.id].timeouts,1);
+});
+test('punctuation 20 milestone, continue, count first minute, wrong ends',()=>{
+ const bank=[{id:'a',answer:'。',limit:0},{id:'b',answer:'？',limit:0}];let t=0,s=E.fresh(),g=E.create('punctuation',bank,s,()=>t,()=>.2),p=g.start();
+ for(let i=0;i<21;i++){t+=1000;p=g.answer(p.q.answer);}assert.equal(p.done,false);assert.equal(s.bestTargetMs,20000);p=g.answer('x');assert.equal(p.reason,'wrong');assert.equal(s.best.count,21);assert.equal(s.best60,21);
+});
+test('rank count then duration; errors return sooner',()=>{
+ assert.ok(E.better({count:50,ms:20000},{count:50,ms:30000}));assert.ok(E.better({count:50,ms:90000},{count:49,ms:1000}));
+ const s=E.fresh(),a={id:'a'},b={id:'b'};E.record(s,a,false,true);E.record(s,b,true);assert.ok(s.stats.a.next<s.stats.b.next);assert.equal(s.stats.a.timeouts,1);
+});
