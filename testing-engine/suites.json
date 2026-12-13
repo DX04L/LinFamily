@@ -81,6 +81,14 @@
       "profile": "unit",
       "level": "L2",
       "timeoutSeconds": 60
+    },
+    {
+      "id": "education-speed-practice",
+      "path": "tests/education-speed-practice.test.cjs",
+      "kind": "node-test",
+      "profile": "unit",
+      "level": "L2",
+      "timeoutSeconds": 60
     }
   ]
 }
