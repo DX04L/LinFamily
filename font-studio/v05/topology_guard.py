@@ -23,13 +23,17 @@ def guarded_apply(base,shape,profile):
             and abs(profile['global_ratio']-1.)<1e-9
             and np.allclose(profile['ratios'],1.,rtol=0,atol=1e-9)):
         return np.asarray(base,dtype=bool).copy(),0.
+    method=stroke_style.apply
+    if profile.get("width_transfer",{}).get("method")=="contour" and not ap.get("enabled") and abs(shape["shear"])<1e-9:
+        import contour_style
+        method=contour_style.apply
     expected=signature(base)
     for strength in (1.,.75,.5,.25):
         p=dict(profile)
         p['global_ratio']=1.+strength*(profile['global_ratio']-1.)
         p['ratios']=(1.+strength*(np.asarray(profile['ratios'])-1.)).tolist()
         aligned=alignment.warp(shape_style.warp(base,shape['shear']*strength),shape.get('alignment',{}),strength)
-        out=stroke_style.apply(aligned,p)
+        out=method(aligned,p)
         if expected[0]>0 and signature(out)==expected and not (out[0].any() or out[-1].any() or out[:,0].any() or out[:,-1].any()):
             return out,strength
     return np.asarray(base,dtype=bool).copy(),0.
