@@ -4,6 +4,8 @@
 
 - 新增／修改分享入口時必讀 [站內原生短網址正本](https://github.com/DX04L/core-AI/blob/main/KNOWLEDGE-GOVERNANCE.md#native-short-share-urls)、[DEV-GUIDE.md](DEV-GUIDE.md) 及 [共用網址解析器契約](shared/navigation/README.md)。
 
+- Second Brain Icon 最終核准資產：先讀 [正式圖示清單](app-icons/README.md) 及 [LF-000004](core-ai/records/LF-000004-second-brain-final-icon.md)；禁止未經使用者同意替換、搬移或刪除。
+
 ## Second Brain 召回（core-ai/）
 - 開工前先讀 [core-ai/README.md](core-ai/README.md)（含提醒上限；超過就先告訴 Darren，由他決定哪些退場）。
 - **命中下表關鍵字或檔案時，先對 Darren 說一句「這跟 <ID> 有關：…」，再動手。**
