@@ -1,0 +1,8 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto');
+const html=fs.readFileSync('index.html','utf8');
+const def=html.match(/const SECOND_BRAIN = (\{[^\n]+\});/)[1];
+const fn=html.slice(html.indexOf('    function iconEl(app)'),html.indexOf('    // LF 子 App',html.indexOf('    function iconEl(app)')));
+const legacy='https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg',local='app-icons/second-brain.png';
+function render(app){const doc={createElement:tag=>({tag,classList:{add(){}},append(i){this.image=i},addEventListener(){}})};return vm.runInNewContext('const SECOND_BRAIN='+def+';'+fn+';iconEl(app)',{app,document:doc,window:{},bookwormDesktopIcon:()=>'',isGoogleIcon:x=>/google\\.com\\/s2\\/favicons/.test(x),isImageUrl:()=>true,safeIcon:x=>x,PRESET_EMOJI:{},monogram(){}}).image?.src;}
+test('original Second Brain PNG is byte-identical and present locally',()=>{const data=fs.readFileSync(local);assert.equal(crypto.createHash('sha1').update('blob '+data.length+'\\0').update(data).digest('hex'),'e26386377cb101fb80fb398c557a4749985ca0e2');assert.equal(data.readUInt32BE(16),512);assert.equal(data.readUInt32BE(20),512);});
+test('new and historical Second Brain icons resolve locally without changing custom icons',()=>{assert.equal(render({id:'second-brain',icon:local}),local);assert.equal(render({id:'second-brain',icon:legacy}),local);assert.equal(render({id:'second-brain',iconUrl:legacy}),local);assert.equal(render({id:'second-brain'}),local);assert.equal(render({id:'second-brain',icon:'custom.png'}),'custom.png');assert.equal(render({id:'other',icon:'other.png'}),'other.png');});

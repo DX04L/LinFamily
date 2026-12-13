@@ -782,7 +782,7 @@
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
-    const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg', open: false, openMode: 'inside', embeddable: true };
+    const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'app-icons/second-brain.png', open: false, openMode: 'inside', embeddable: true };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
     let apps = [HANNAH, Object.assign({}, DX04, { pos: 1 }), { ...HANNAH_BANK, pos: 2 }], needsSeed = false, seeding = false, seededList = ['hannah', 'dx04', 'hannah-bank'];
@@ -981,6 +981,8 @@
       const span = document.createElement('span');
       span.className = 'lf-icon';
       let icon = bookwormDesktopIcon(app.url) || String(app.icon || app.iconUrl || '').trim() || window.clcAppEntries?.libraryIcon?.(app.url, app.name) || '';
+      // Repair the historical Second Brain icon URL, including already-saved cabinet records.
+      if (icon === 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg' || (app.id === 'second-brain' && (!icon || isGoogleIcon(icon)))) icon = SECOND_BRAIN.icon;
       if (isGoogleIcon(icon)) icon = '';
       if (icon && isImageUrl(icon) && safeIcon(icon)) {
         const src = safeIcon(icon), i = document.createElement('img');
