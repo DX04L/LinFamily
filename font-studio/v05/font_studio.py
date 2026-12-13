@@ -140,7 +140,16 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
     sources=[]; full_cjk=target is None; wanted=list(dict.fromkeys((target or "")+labels))
     reviewed=source_type=='reviewed_samples'
     required=set(target or '')|set(repertoire.EXTRA+' ') if reviewed and target is not None else set()
+    candidate_diagnostics=[]
+    if reviewed:
+        import base_selection
     for path,index in candidates:
+        if reviewed:
+            source,detail=base_selection.reviewed_candidate(path,index,labels,samples,required,wanted,full_cjk,render,distance,N)
+            candidate_diagnostics.append(detail)
+            if source is not None:
+                sources.append(source)
+            continue
         with TTFont(path,fontNumber=index,lazy=True) as tt: cmap=tt.getBestCmap()
         if required and any(ord(c) not in cmap for c in required): continue
         accepted=[i for i,c in enumerate(labels) if ord(c) in cmap]
@@ -156,8 +165,7 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
         if reviewed: raise ValueError('FS-BASE-008: no base covers the target repertoire and four distinct samples')
         raise ValueError('No candidate covers the sample transcription')
     if reviewed:
-        # Small coverage penalty, prefer comparable sample evidence; do not sacrifice target completeness.
-        sources.sort(key=lambda a:(a[0]+4*(1-len(a[7])/len(labels)),-len(a[7]),a[1]))
+        sources=base_selection.rank_reviewed(sources,candidate_diagnostics,labels)
     else:
         sources.sort(key=(lambda a:(a[0],a[1])) if full_cjk else (lambda a:(a[1],a[0])))
     score,_,path,index,f,cmap,bases,accepted=sources[0]
@@ -227,6 +235,7 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
     compile_glyphs(generated,output,name,(path,index) if delivery else None)
     report={'version':'0.4','transcription_source':source_type,'ocr_min_word_confidence':ocr_confidence,'topology_guard_enabled':guard_topology,'style_full_count':len(inferred)-len(reduced)-len(fallback),'style_reduced':reduced,'style_fallback':fallback,'shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'charset_scope':'selected base font BMP CJK (U+3400–U+9FFF)' if full_cjk else 'explicit target','target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
     if reviewed:
+        report['base_selection']=candidate_diagnostics
         report['excluded_base_sample_indices']=excluded
         report['accepted_sample_count']=len(labels)
     if delivery:
