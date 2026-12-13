@@ -8,6 +8,18 @@ import cv2
 from PIL import Image
 from font_studio import normalize, generate_samples
 
+def ensure_distinct_regions(records):
+    """Reject substantial same-page overlap, including containment of a smaller crop."""
+    for i, a in enumerate(records):
+        x0,y0,x1,y1=a['box']; area=(x1-x0)*(y1-y0)
+        for b in records[:i]:
+            if a['page']!=b['page']: continue
+            u0,v0,u1,v1=b['box']; other=(u1-u0)*(v1-v0)
+            intersection=max(0,min(x1,u1)-max(x0,u0))*max(0,min(y1,v1)-max(y0,v0))
+            if 100*intersection>=65*min(area,other):
+                raise ValueError('FS-SAMPLE-006: overlapping reviewed character regions')
+
+
 def extract_pages(pages, records, max_samples=160, include_indices=False):
     if not pages or not records:
         raise ValueError('FS-SAMPLE-001: no reviewed character samples')
@@ -43,6 +55,7 @@ def extract_pages(pages, records, max_samples=160, include_indices=False):
             labels.append(c); samples.append(normalized); counts[c]+=1; source_indices.append(index)
         except (ValueError,KeyError,TypeError,IndexError) as exc:
             rejected.append({'index':index,'reason':str(exc)})
+    ensure_distinct_regions([records[i] for i in source_indices])
     if len(set(labels))<4:
         raise ValueError('FS-SAMPLE-004: at least four distinct usable characters required')
     result=(''.join(labels),samples,rejected)
