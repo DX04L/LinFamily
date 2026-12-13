@@ -75,6 +75,7 @@ $('go').onclick=async()=>{
   if(!ready||generating||picker.isEditing())return message('請先完成照片選擇或裁切。')
   let text=$('labels').value.replace(/\s/g,'')
   if(!/^[一-鿿㐀-䶿]*$/.test(text))return message('請只填中文，移除標點與數字。')
+  if(text.length>40)return message('FS-SAMPLE-005：線上版本單次最多 40 字，請同步縮小照片及文字範圍。')
   const rev=++revision
   clearResult()
   busy(true)
@@ -83,6 +84,7 @@ $('go').onclick=async()=>{
   try{
     const body=await new Promise(resolve=>$('canvas').toBlob(resolve))
     if(rev!==revision)return
+    if(!body)throw Error('FS-SAMPLE-001：無法讀取照片，請重新選擇。')
     if(!text){
       message('正在本機辨識，亦可取消後直接輸入文字…')
       const ocr=await Tesseract.createWorker('chi_tra',1,{
@@ -97,16 +99,19 @@ $('go').onclick=async()=>{
         const {data}=await ocr.recognize(body,{}, {blocks:true})
         if(rev!==revision)return
         text=data.text.replace(/[^一-鿿㐀-䶿]/g,'')
-        $('labels').value=text
         const words=(data.blocks||[]).flatMap(b=>b.paragraphs.flatMap(p=>p.lines.flatMap(l=>l.words)))
-        if(!text||text.length>40||data.confidence<85||!words.length||words.some(w=>w.confidence<80)){
-          throw Error('請核對並補正照片中的文字，再按「生成字體」。')
+        if(text.length>40){
+          throw Error('FS-SAMPLE-005：自動辨識超過 40 字，線上版本不支援整頁生成，請縮小照片範圍。')
         }
+        if(!text||!Number.isFinite(data.confidence)||data.confidence<85||!words.length||words.some(w=>!Number.isFinite(w.confidence)||w.confidence<80)){
+          throw Error('FS-OCR-001：文字辨識不可靠。請手動輸入照片中的正確文字；目前只支援橫排分隔筆跡。')
+        }
+        $('labels').value=text
       } finally {ocr.terminate()}
     }
     if(rev!==revision)return
     message('正在載入本機字體引擎，首次使用需要一些時間…')
-    worker=active=new Worker('engine.js')
+    worker=active=new Worker('engine.js?v=0.4-hotfix1')
     const photo=await body.arrayBuffer()
     if(rev!==revision)return
     const {report:r,bytes}=await new Promise((resolve,reject)=>{
@@ -135,7 +140,7 @@ $('go').onclick=async()=>{
       message('生成完成，請核對辨識文字。')
       $('result').scrollIntoView({behavior:'smooth'})
   }catch(e){
-    if(rev===revision)message(!text?'無法自動辨識，請手動輸入照片中的文字。':e.message)
+    if(rev===revision)message(e.message?.startsWith('FS-')||text?e.message:'FS-OCR-001：無法自動辨識，請手動輸入照片中的正確文字。')
   }finally{
     worker?.terminate()
     if(rev===revision){busy(false);active=null}
