@@ -456,6 +456,17 @@
     if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
     var url; try { url = new URL(a.href, location.href); } catch (_) { return; }
     if (!allowed(url)) return;
+    // This capture listener stops propagation before the folder's own click
+    // handler. Release the native modal here, before launching the LF shell.
+    var folder = a.closest('dialog.af-folder-dialog');
+    if (folder) {
+      if (a.classList.contains('dk-entry-trigger') || a.getAttribute('href') === '#') return;
+      if (folder.clcAllowAppLaunch && !folder.clcAllowAppLaunch()) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      folder.dispatchEvent(new Event('clc-folder-launch'));
+      if (folder.open) folder.close();
+    }
     e.preventDefault(); e.stopPropagation();
     openApp(url.href);
   }, true);
