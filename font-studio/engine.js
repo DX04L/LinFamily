@@ -1,6 +1,6 @@
 const cdn='https://cdn.jsdelivr.net/pyodide/v0.29.3/full/'
 async function asset(name){
-  const res=await fetch(name.startsWith('v05/')?name+'?v=0.5-candidate12':name)
+  const res=await fetch(name.startsWith('v05/')?name+'?v=0.5-candidate13':name)
   if(!res.ok) throw Error(name)
   return new Uint8Array(await res.arrayBuffer())
 }
@@ -107,6 +107,7 @@ json.dumps(r)
     else if(stage==='assets') detail='FS-ASSET-002：必要字庫或運算套件載入失敗。';
     else if(stage==='audit') detail='FS-AUDIT-003：字型檢查發現缺字或無效輪廓，未輸出。';
     else if(stage==='export') detail='FS-EXPORT-004：字型檔案輸出失敗。';
+    else if(/FS-SAMPLE-006/.test(message)) detail='FS-SAMPLE-006：同一照片有重疊的單字框，請取消重複樣本或調整範圍。';
     else if(/FS-SAMPLE-004/.test(message)) detail='FS-SAMPLE-004：有效單字少於四種，請確認更多清晰字塊。';
     else if(/FS-SAMPLE-/.test(message)) detail='FS-SAMPLE-001：樣本與文字對應無效，請重新確認。';
     else if(/Too many characters/.test(message)) detail='FS-SAMPLE-005：單張手動模式最多 40 字，請改用整頁辨識。';
