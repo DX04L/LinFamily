@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const {relayDump}=await import('data:text/javascript;base64,'+Buffer.from(await readFile(new URL('../functions/api/brain-dump.js',import.meta.url))).toString('base64'));
+const host='https://linfamily.pages.dev';
+const payload={idToken:'synthetic.jwt.token',text:'test',reminderRequestId:'same-id'};
+const req=(over={})=>new Request(host+'/api/brain-dump',{method:'POST',headers:{Origin:host,'Content-Type':'application/json'},body:JSON.stringify(payload),...over});
+const env={BRAIN_DUMP_ENABLED:'1'};
+test('fixed personal upstream, exact request ID and token, no-store response',async()=>{let calls=0;const r=await relayDump(req(),env,async(url,opts)=>{calls++;assert.equal(url,'https://brain-dump.darren710404.workers.dev/api/dump');assert.equal(opts.redirect,'manual');assert.deepEqual(JSON.parse(opts.body),payload);return Response.json({ok:true})});assert.equal(r.status,200);assert.equal(calls,1);assert.equal(r.headers.get('Cache-Control'),'no-store')});
+test('gate, origin, token and content type rejected before upstream',async()=>{const no=()=>{throw Error('must not call')};assert.equal((await relayDump(req(),{},no)).status,503);assert.equal((await relayDump(req({headers:{Origin:'https://evil.test','Content-Type':'application/json'}}),env,no)).status,403);assert.equal((await relayDump(req({body:'{}'}),env,no)).status,401);assert.equal((await relayDump(req({headers:{Origin:host,'Content-Type':'text/plain'}}),env,no)).status,415)});
+test('upstream denial and outage never fall back to DX',async()=>{let n=0;const r=await relayDump(req(),env,async()=>{n++;return Response.json({ok:false}, {status:403})});assert.equal(r.status,403);assert.equal(n,1);assert.equal((await relayDump(req(),env,async()=>new Response('',{status:302,headers:{location:'https://evil.test'}}))).status,502);assert.equal((await relayDump(req(),env,async()=>{throw Error('offline')})).status,503)});
