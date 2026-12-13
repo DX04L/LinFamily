@@ -1,14 +1,15 @@
-/* EDU-ENGINE-001 / Speed Practice v1.0.0. Pure model; host owns identity, storage and UI. */
+/* EDU-ENGINE-001 / Speed Practice v1.1.0. Pure model; host owns identity, storage and UI. */
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.EduSpeedPractice=api;})(typeof globalThis!=="undefined"?globalThis:this,function speedEngine() {
   'use strict';
-  const VERSION='1.0.0';
-  const target={punctuation:20,multiply:50,divide:50};
+  const VERSION='1.1.0';
+  const target={punctuation:20,multiply:50,divide:50,mixed:100};
   function seconds(a,b,division=false){
     const easy=a===1||b===1||a===10||b===10;
     const base=easy?4:(a===2||b===2||a===5||b===5)?5:Math.max(a,b)<=5?6:Math.min(a,b)>=6?8:7;
     return base+(division?1:0);
   }
   function facts(mode){
+    if(mode==='mixed')return [...facts('multiply'),...facts('divide')];
     if(!['multiply','divide'].includes(mode))throw Error('Invalid mode');
     const items=[];
     for(let a=1;a<=10;a++)for(let b=1;b<=10;b++){
@@ -46,7 +47,12 @@
   function create(mode,items,state=fresh(),now=()=>Date.now(),rng=Math.random){
     if(!target[mode])throw Error('Invalid mode');
     let q=null,last=null,start=0,questionStart=0,count=0,count60=0,done=true,reason='',targetMs=null;
-    function next(){q=pick(items,state,last,rng);last=q.id;questionStart=now();}
+    function next(){
+      // In mixed mode, each pair contains one multiplication and one division;
+      // first operation is adaptive/random, second is the opposite. Thus 100 = 50 + 50.
+      const pool=mode==='mixed'&&count%2===1&&q?items.filter(item=>item.id.startsWith(q.id.startsWith('multiply-')?'divide-':'multiply-')):items;
+      q=pick(pool,state,last,rng);last=q.id;questionStart=now();
+    }
     function snapshot(){const t=now();return {mode,q,count,count60,done,reason,target:target[mode],targetMs,elapsed:done?finalMs:Math.max(0,t-start),remaining:q&&q.limit?Math.max(0,q.limit*1000-(t-questionStart)):null};}
     let finalMs=0;
     function stop(why,t){done=true;reason=why;finalMs=Math.max(0,t-start);finish(state,count,finalMs,count60);return snapshot();}
