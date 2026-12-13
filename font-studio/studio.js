@@ -77,7 +77,7 @@ async function scanPages(){
     pageReview=review
     renderFontReview($('page-review'),review)
     $('go').textContent='確認樣本並生成'
-    message(review.rows.length?'請核對每個選取的字，再按確認樣本並生成。'+(review.modelFailures.length?'（部分 OCR 模型無法載入）':''):'FS-OCR-001：沒有找到可靠單字。可在手動框選區加入至少四種清晰漢字。')
+    message(review.rows.length?'請核對每個選取的字，再按確認樣本並生成。'+(review.rows.some(r=>r.source==='ruled-layout')?' 待填字框請輸入正確文字並勾選。':'')+(review.modelFailures.length?'（部分 OCR 模型無法載入）':''):'FS-OCR-001：沒有找到可靠單字。可在手動框選區加入至少四種清晰漢字。')
   }catch(e){if(rev===revision)message(e.message?.startsWith('FS-')?e.message:'FS-OCR-003：本機文字辨識失敗，請檢查 OCR 資源或照片格式。')}
   finally{if(rev===revision){active=null;busy(false)}}
 }
