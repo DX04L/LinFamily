@@ -98,7 +98,7 @@
     const bulkIds = new Set(), oldListeners = new Map();
     const hidden = new Set(JSON.parse(localStorage.getItem('linfamily_chat_hidden') || '[]'));
     const isSuper = () => role === 'superuser';
-    const SUP_EMAILS = ['darren710404@gmail.com', 'darren.lin@twclc.org']; // 兩個 Superuser 共用「我的帳號」（名稱、頭像）
+    const SUP_EMAILS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']; // 三個 Superuser 共用「我的帳號」（名稱、頭像）
     const supIds = () => Object.keys(members).filter(id => SUP_EMAILS.includes(String(members[id].email || '').toLowerCase()));
     const PINKY = { name: 'PINKY-L', av: 'pinky' }; // AI 小幫手 PINKY-L（訊息存成發問者的 uid + bot:'pinky'）
     const prof = uid => members[uid] || { name: '家人', av: 'cat' };

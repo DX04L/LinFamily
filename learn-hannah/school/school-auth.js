@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var FB = { apiKey: 'AIzaSyBPcURIjgwtEVi_nTaZT569e_nwJb4IsUs', authDomain: 'linfamily-31cb6.firebaseapp.com', projectId: 'linfamily-31cb6', storageBucket: 'linfamily-31cb6.firebasestorage.app', messagingSenderId: '299667187224', appId: '1:299667187224:web:8df32264698caad761c56d' };
-  var SUPERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
+  var SUPERS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
   var root = document.documentElement, V = 'https://www.gstatic.com/firebasejs/10.8.0/';
   function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   function gate(html) {

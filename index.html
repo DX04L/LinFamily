@@ -552,7 +552,7 @@
     if (location.origin === 'https://linfamily.pages.dev') Object.defineProperty(window,'lfSecondBrainAuth',{value:()=>auth,configurable:false});
     function clearSecondBrainSession(){if(location.origin==='https://linfamily.pages.dev')void fetch('/api/second-brain/session',{method:'POST',credentials:'same-origin',cache:'no-store',keepalive:true,headers:{'Content-Type':'application/json'},body:'{"logout":true}'}).catch(()=>{});}
     // Superuser 固定名單（沿用舊版）
-    const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
+    const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const $ = id => document.getElementById(id);
     function toast(msg) {
@@ -803,7 +803,7 @@
     // 電腦版格子固定 104px（圖示約 80＋間距 22），視窗變窄就少幾欄、放不下的暫時往下補（不存）；手機 4 欄平分（間距 16）；格高＝寬 × 1.3
     // 卡片（待辦區域、時鐘與天氣）的選單、刪除、改名、存檔都在共用 shared/desktop/desk-cards.v1.js（同 DX）。
     // LF 每個家人各自一個使用者：卡片清單 users/{uid}/desktop/home、待辦 users/{uid}/todos（每筆一份文件）、排列 users/{uid}/desktop/{desktop|phone}。
-    // Darren 的兩個 Superuser 帳號在 LF 算同一個人（同 DX）：App、主題、卡片、待辦、排列都同一份，以個人帳號為主。
+    // Darren 的三個 Superuser 帳號在 LF 算同一個人（同 DX）：App、主題、卡片、待辦、排列都同一份，以個人帳號為主。
     // App／主題：linfamily_desktops/darren710404@gmail.com；卡片、待辦、排列：users/darren/…（一般家人仍是 users/{uid}）
     const ME_EMAIL = 'darren710404@gmail.com';
     const deskId = () => isSuper() ? ME_EMAIL : (user ? user.email.toLowerCase() : '');
@@ -877,7 +877,7 @@
         window.CLCLFOfflineDesk?.save(localStorage,user.uid,items,offlineRoleVerifiedAt);
       } catch (_) {}
     }
-    // 一次性：把個人帳號原本的卡片、待辦、排列搬到兩個帳號共用的 users/darren（做過會在 home 記 mergedFrom，不再做）
+    // 一次性：把個人帳號原本的卡片、待辦、排列搬到三個帳號共用的 users/darren（做過會在 home 記 mergedFrom，不再做）
     let merging = false;
     async function mergeMyAccounts() {
       if (merging) return; merging = true;

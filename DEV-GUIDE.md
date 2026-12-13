@@ -22,7 +22,7 @@
 - 共用憑證為 Google 規定的 1 小時效期，超過要在該站自己按一次登入。
 
 ## 3. 權限
-- Superuser 固定兩位（寫死在程式與 Firestore 規則）：`darren710404@gmail.com`、`darren.lin@twclc.org`。四站都是最高權限。
+- Superuser：LF／DX 固定三位（前端、後端與 Firestore 規則須一致）：`darren710404@gmail.com`、`darren.lin@twclc.org`、`henrylin710404@gmail.com`。三個 Google 登入身分共用原有 owner 桌面，不另建桌面；YA／SR 權限不在此次變更範圍。
 - 其他人存在 Firestore `admin_users/{email}`：`role: admin | viewer | user`（user：可登入 LF，不能開 DX／YA／SR，登入也不往下帶）、`active: true/false`。
 - 權限管理是**獨立頁面**（不是彈出視窗），左上角「‹ 返回」；只有 Superuser 看得到內容。版面與字體大小照 DX 的 `admin-users.html`。
 
@@ -107,3 +107,11 @@
 - 顯示與實際複製同一短網址；剪貼簿立即執行，不等待網路或資料庫，成功不額外提示，失敗才提供替代方式。資料發布另行處理，不因縮短網址變更原權限。
 - 新路徑登記 README，保留舊網址及必要深連結參數；依共用 Header 契約及測試規範驗證手機、電腦、未登入／登入、LINE、導覽與部署，未實機驗證不得標記完成。
 
+
+
+## 2026-12-14｜Owner aliases（LF／DX）
+- 登入驗證仍保留各自真實 Firebase UID；授權與資料 owner 必須分開。LF 沿用 `linfamily_desktops/darren710404@gmail.com` 與 `users/darren`，DX 沿用 `dx04_desktop`、`dx04_todos`，不做桌面重建、搬移、合併或覆寫。桌面／手機各自保留原有排列。
+- 後續所有新 App 的個人內容應明確決定 owner scope：這三個 owner alias 預設共用同一份資料；一般帳號仍維持獨立。未來優先讓 Workspace 身分可選擇拆分，但現在不拆分。
+- 未完成驗收：目前 LF 音樂個人播放清單使用 `users/{uid}/music/playlists`，QT 語言偏好、本機及小學堂進度、SG reader annotations 等可能以 UID/email 為 key。須先盤點正式資料，確認 canonical source 與衝突策略後再遷移，不能直接用空白資料取代舊資料。離線快取、登入 session、稽核紀錄和推播裝置身分應保留真實帳號隔離。
+- 發布前核對正式 Firestore / Storage rules、獨立 Worker/API（含 Second Brain）、舊 App 與三帳號跨站登入；確認未授權帳號與 YA/SR 不被意外提升。不可用 repo 內可能過期的規則覆蓋線上規則。
+- 本階段僅 source candidate，未實測三帳號登入／線上讀寫；不宣稱所有 App 已共用資料。

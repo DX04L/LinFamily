@@ -9,7 +9,7 @@
   const $ = s => document.querySelector(s);
   const app = $('#app');
   const APP_VER = '20261209-paired6';
-  const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
+  const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
   const store = {
