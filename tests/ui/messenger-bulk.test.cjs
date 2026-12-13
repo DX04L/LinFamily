@@ -6,7 +6,7 @@ const js=fs.readFileSync('js/lf-chat.js','utf8');
 const css=fs.readFileSync('css/lf-chat.css','utf8');
 test('recall eligibility ignores age and excludes other senders and bots',()=>{
   const fn=js.match(/function bulkEligible\(m\) \{[^\n]+\}/)[0];
-  const ctx=vm.createContext({me:{uid:'a'},hidden:new Set(),bulkMode:'unsend',isSuper:()=>false});
+  const ctx=vm.createContext({me:{uid:'a'},hidden:new Set(),bulkMode:'unsend',isSuper:()=>false,isMine:uid=>uid==='a'});
   vm.runInContext(fn,ctx);
   assert.equal(ctx.bulkEligible({uid:'a',id:'old',t:1}),true);
   assert.equal(ctx.bulkEligible({uid:'b',id:'other'}),false);
@@ -34,7 +34,7 @@ function composerFixture() {
   let writes=[],pending=[],notifications=[],alerts=[],pinky=[];
   const ctx=vm.createContext({
     me:{uid:'a'},chatSession:1,sendingText:null,replyInFlight:new Set(),reply:{id:'r',name:'Family',text:'reply'},
-    members:{b:{name:'B'}},prof:uid=>({name:uid}),FV:{serverTimestamp:()=>42},
+    members:{b:{name:'B'}},memberIds:()=>['b'],identity:()=>({keysFor:id=>[id]}),prof:uid=>({name:uid==='b'?'B':uid}),FV:{serverTimestamp:()=>42},
     db:{collection:()=>({add:d=>{writes.push(d);return new Promise((resolve,reject)=>pending.push({resolve,reject}));}})},
     input:{value:'  hello @B  '},grow:()=>{},sendIcon:()=>{},$:()=>({hidden:false}),
     setReply:m=>{ctx.reply=m;},toast:m=>alerts.push(m),console:{warn:()=>{}},setTimeout:()=>{},toBottom:()=>{},
@@ -237,4 +237,21 @@ test('calendar lead and foreground event reminder respect opt-in, time and sessi
   visible=true;user={uid:'b'};session++;reminder.sync();await reminder.check();assert.equal(alerts.length,1);assert.equal(reminder.preference(),false);
   const pending=api.createReminder({getUser:()=>user,getSession:()=>session,getVisible:()=>visible,read:()=>new Promise(r=>resolve=r),notify:s=>alerts.push(s),storage:{getItem:()=> '1'},clock:()=>now,schedule:()=>1,cancel:()=>{}});
   pending.sync();user={uid:'c'};session++;pending.stop();resolve(events);await new Promise(r=>setImmediate(r));assert.equal(alerts.length,1);
+});
+
+
+test('verified Messenger aliases share one logical person; profile email alone never grants identity',()=>{
+  const {create}=require('../../js/lf-chat-identity.js');
+  const aliases={a:{email:'darren710404@gmail.com'},b:{email:'darren.lin@twclc.org'},c:{email:'henrylin710404@gmail.com'}};
+  const profiles={a:{name:'Owner'},b:{name:'Other owner name'},c:{name:'Henry'},fake:{email:'darren710404@gmail.com',name:'Family'},normal:{name:'Normal'}};
+  const i=create(aliases,profiles);
+  assert.equal(i.same('a','c'),true); assert.equal(i.same('a','fake'),false);
+  assert.deepEqual(i.members(),['a','fake','normal']);
+  assert.equal(i.representative('b'),'a');
+  assert.equal(i.readAt('c',{a:10,b:20,c:5}),20);
+  assert.equal(i.countRead('normal',10,{a:10,b:20,c:5,fake:10}),2);
+  assert.equal(i.countRead('a',10,{a:10,b:20,c:5,fake:10}),1);
+  assert.deepEqual(i.reactions({a:'A',b:'B',normal:'A'}),{'owner:darren':'A','uid:normal':'A'});
+  assert.equal(i.phone('c',{b:'legacy phone'}),'legacy phone');
+  assert.equal(create({},profiles).members().length,5);
 });
