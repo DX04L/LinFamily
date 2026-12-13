@@ -70,12 +70,26 @@ async function scanFontPages(items,{onWorker,onStatus,isCurrent}){
   if(!isCurrent())return null;
   await runModel('chi_tra_vert',[5]);
   if(!isCurrent())return null;
+  const layouts=[];
   for(let page=0;page<canvases.length;page++){
     const chosen=chooseCandidates(candidates[page]),p=preparedPages[page];
     diagnostics.push({page,mode:chosen.mode,lang:chosen.lang||null,candidates:chosen.rows.length,deskew:p.angle,removedRows:p.removedRows,removedCols:p.removedCols});
     all.push(...chosen.rows);
+    const canvas=canvases[page],w=canvas.width,h=canvas.height;
+    const pixels=canvas.getContext('2d').getImageData(0,0,w,h).data,gray=new Uint8Array(w*h);
+    for(let i=0;i<gray.length;i++)gray[i]=Math.round(.299*pixels[i*4]+.587*pixels[i*4+1]+.114*pixels[i*4+2]);
+    const layout=ruledColumnBoxes(gray,w,h);
+    layouts.push(layout);
+    diagnostics[page].ruled_columns=Math.max(0,layout.rules.length-1);
+    diagnostics[page].layout_box_candidates=layout.boxes.length;
   }
-  return {canvases,rows:limitCandidates(all),diagnostics,total:all.length,files:items.map(i=>i.file),modelFailures};
+  let rows=limitCandidates(all);
+  for(let page=0;page<layouts.length;page++){
+    const before=rows.length;
+    rows=supplementRuledRows(rows,layouts[page].boxes,page);
+    diagnostics[page].layout_boxes_added=rows.length-before;
+  }
+  return {canvases,rows,diagnostics,total:all.length,files:items.map(i=>i.file),modelFailures};
 }
 function boxFromPoints(a,b,w,h){
  const box=[Math.max(0,Math.floor(Math.min(a.x,b.x))),Math.max(0,Math.floor(Math.min(a.y,b.y))),Math.min(w,Math.ceil(Math.max(a.x,b.x))),Math.min(h,Math.ceil(Math.max(a.y,b.y)))];
@@ -116,7 +130,7 @@ function attachManualBoxEditor(root,review,grid){
 function renderFontReview(root,review){
   root.replaceChildren();
   const heading=document.createElement('p');
-  heading.textContent='原辨識 '+review.total+' 個候選字；目前 '+review.rows.length+' 個樣本。請核對字形與文字，取消不正確或不清楚的樣本。至少保留四種不同的字。';
+  heading.textContent='OCR 辨識 '+review.total+' 個候選字；目前 '+review.rows.length+' 個樣本（含待填字框）。請核對字形與文字，取消不正確或不清楚的樣本。至少保留四種不同的字。';
   root.append(heading);
   const grid=document.createElement('div');grid.className='review-grid';
   for(const row of review.rows){
@@ -125,7 +139,7 @@ function renderFontReview(root,review){
     crop.getContext('2d').drawImage(review.canvases[row.page],x,y,r-x,b-y,0,0,r-x,b-y);
     const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=row.checked??(row.confidence>=80);checkbox.setAttribute('aria-label','使用此樣本');
     const input=document.createElement('input');input.type='text';input.maxLength=1;input.value=row.char;input.setAttribute('aria-label','校正單字');
-    const note=document.createElement('small');note.textContent='第 '+(row.page+1)+' 張 · '+(row.confidence===null?'手動':Math.round(row.confidence)+'%');
+    const note=document.createElement('small');note.textContent='第 '+(row.page+1)+' 張 · '+(row.source==='ruled-layout'&&!row.char?'待填字':row.confidence===null?'手動':Math.round(row.confidence)+'%');
     const controls=document.createElement('div');controls.className='review-controls';controls.append(checkbox,input);
     const edit=document.createElement('button');edit.type='button';edit.textContent='調整範圍';edit.onclick=()=>review.editBox(row);
     const remove=document.createElement('button');remove.type='button';remove.textContent='移除';remove.onclick=()=>{for(const r of review.rows){r.char=r.input.value.trim();r.checked=r.checkbox.checked;}review.rows=review.rows.filter(r=>r!==row);renderFontReview(root,review);};
