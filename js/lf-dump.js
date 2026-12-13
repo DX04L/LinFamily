@@ -36,14 +36,14 @@
   // 有沒有權限：同一個人一天內不重問
   function allowed(user) {
     var m = mem();
-    if (m && m.uid === user.uid && m.t > Date.now() - 864e5) return Promise.resolve(true);
+    if (m && m.uid === user.uid && m.endpoint === API && m.t > Date.now() - 864e5) return Promise.resolve(true);
     return user.getIdToken().then(function (t) {
       return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: t, probe: true }) });
     }).then(function (r) {
       if (!r.ok) r.json().then(function (d) { console.warn('[Brain Dump] 沒有權限：', r.status, d && d.why); }).catch(function () {});
       return r.ok;
     }).catch(function (e) { console.warn('[Brain Dump] 問權限失敗：', e); return false; })
-      .then(function (ok) { mem(ok ? { uid: user.uid, t: Date.now() } : null); return ok; });
+      .then(function (ok) { mem(ok ? { uid: user.uid, t: Date.now(), endpoint: API } : null); return ok; });
   }
 
   // 小助理鈕由 lf-music.js 載入；等它出現再加，等不到（5 秒）才自己載，避免同一頁載兩份
