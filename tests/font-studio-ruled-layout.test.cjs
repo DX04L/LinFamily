@@ -1,0 +1,9 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {ruledColumnBoxes,supplementRuledRows}=require('../font-studio/v05/ruled-layout.js');
+function fixture(){const w=240,h=220,g=new Uint8Array(w*h).fill(250);for(const x of [20,70,120,170,220])for(let y=0;y<h;y++)g[y*w+x]=40;for(const x of [35,85,135,185])for(const y of [25,85,145])for(let j=y;j<y+22;j++)for(let i=x;i<x+20;i++)g[j*w+i]=20;return {w,h,g};}
+test('finds four ruled columns and twelve isolated boxes without changing ink',()=>{const {w,h,g}=fixture(),before=g.slice(),r=ruledColumnBoxes(g,w,h);assert.equal(r.rules.length,5);assert.equal(r.boxes.length,12);assert.deepEqual(g,before);assert.ok(r.boxes.every(b=>![20,70,120,170,220].some(x=>b[0]<=x&&x<b[2])));});
+test('ordinary page does not activate ruled fallback',()=>{const {w,h,g}=fixture();for(const x of [20,70,120,170,220])for(let y=0;y<h;y++)g[y*w+x]=250;assert.deepEqual(ruledColumnBoxes(g,w,h),{rules:[],boxes:[]});});
+test('irregular rule gaps do not activate fallback',()=>{const {w,h,g}=fixture();for(let y=0;y<h;y++){g[y*w+120]=250;g[y*w+145]=40;}assert.deepEqual(ruledColumnBoxes(g,w,h),{rules:[],boxes:[]});});
+test('geometry never assigns text or auto-selects',()=>{const a=supplementRuledRows([],[[10,20,30,40]],0);assert.equal(a[0].char,'');assert.equal(a[0].checked,false);assert.equal(a[0].confidence,null);});
+test('does not overwrite OCR or propose an overlapping duplicate',()=>{const row={page:0,char:'春',box:[10,20,30,40],confidence:90};const a=supplementRuledRows([row],[[12,20,28,40],[45,20,65,40]],0);assert.equal(a.length,2);assert.equal(a[0],row);assert.equal(a[1].char,'');});
+test('honors page and global limit',()=>{const row={page:1,char:'春',box:[10,20,30,40]};assert.equal(supplementRuledRows([row],[[10,20,30,40],[45,20,65,40]],0,2).length,2);});
