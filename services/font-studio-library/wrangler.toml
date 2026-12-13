@@ -1,0 +1,18 @@
+name = "lf-font-studio-library"
+main = "worker.mjs"
+compatibility_date = "2026-12-13"
+
+[vars]
+FONT_LIBRARY_QUOTA_BYTES = "1000000000"
+
+[[r2_buckets]]
+binding = "FONTS"
+bucket_name = "lf-font-studio-library"
+
+[[durable_objects.bindings]]
+name = "FONT_LIBRARY"
+class_name = "FontLibrary"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FontLibrary"]
