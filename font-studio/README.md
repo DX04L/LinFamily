@@ -20,6 +20,12 @@ No further investment in compulsory OCR, complex reading order, mandatory per-ch
 
 ---
 
+## Preview 4 delivery hardening candidate (2026-12-13)
+- User-supplied Luxun V1 failure: TTF had 4,808 CJK cmap entries, but 月 was only 75/1000 em wide. Presence of a contour is not proof of glyph correctness. No private image or TTF committed.
+- Add explicit Unicode font family input, propagate it to Python and TTF family/full/typographic/PostScript names; safe download filename and named JSON report. No random family name. Existing layout retained apart from requested field.
+- Geometry checks relative to the selected base before style fitting, reject gross aspect/extent/ink/skeleton mismatch; automatic reviewed OCR crops no longer directly replace glyphs. Inferred masks with gross geometric mismatch revert to base and are counted; identical masks count as fallback. This remains a provisional heuristic, not semantic validation, and selection happens before these filters. Valid but substantially different calligraphy may be rejected. No claim of OCR-free generation or style-quality acceptance.
+- Native isolated module 5/5 tests passed (synthetic collapsed moon, natural narrow shapes, empty/wrong skeleton, names and actual Unicode TTF reopen). Exact module blob 3319d8febd7f4c5b2c65e0bd34a55f34612a76d4, test 535005cdf7e35a03d91d27c24eff2914206b1de9. Full adapter, real WASM/browser and real photo/full repertoire remain unverified; do not release as a successful learned font. No Actions triggered intentionally. Core Stroke-first research PR #25 remains separate.
+
 ## Historical implementation and validation notes
 
 The cabinet entry runs inside LF's existing app shell. Only a signed-in superuser's existing seed transaction persists new cabinet entries. This does not edit a personal layout.
