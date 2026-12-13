@@ -195,6 +195,7 @@
   }
   function frameHref(f) {
     if (!f) return '';
+    if(f.__lfNavigating)return f.__lfTargetHref||'';
     try { var current=f.contentWindow.location.href; if (current!=='about:blank') return current; } catch (_) {}
     return f.__lfTargetHref || '';
   }
@@ -207,7 +208,7 @@
     if (parkedFontFrame) { parkedFontFrame.remove(); parkedFontFrame=null; }
   }
   function rawNav(href) {
-    frame.__lfTargetHref=href;
+    frame.__lfTargetHref=href;frame.__lfNavigating=true;frame.__loadAt=0;
     try { frame.contentWindow.location.replace(href); } catch (_) { frame.src=href; }
   }
   function navFrame(href, force) {
@@ -288,6 +289,7 @@
   function bindFrame(f) {
     f.addEventListener('load', function () {
       var cur = 'x'; try { cur = f.contentWindow.location.href; } catch (_) {}
+      f.__lfNavigating=false;
       if (f === frame && cur !== 'about:blank') { loaded = true; settle(); }
       if (cur === 'about:blank') { f.__trackPromoting = null; return; }
       if (!homeKey(cur)) f.__trackPromoting = null;
@@ -492,7 +494,7 @@
     try { return new URL(url.searchParams.get('u')||'').origin==='https://hymn-system.pages.dev'; } catch (_) { return false; }
   }
   function allowed(url) {
-    return fontStudioHref(url.href) || (parkedFontFrame&&url.origin===location.origin&&!/^\/(?:lf\/)?(?:index\.html)?$/.test(url.pathname)) || isSecondBrainLauncher(url) || (location.origin==='https://linfamily.pages.dev'&&url.origin===location.origin&&/^\/api\/second-brain\/(?:management|architecture)?$/.test(url.pathname)) || isHymnLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
+    return fontStudioHref(url.href) || (parkedFontFrame&&url.origin===location.origin&&/\/open(?:\.html)?$/.test(url.pathname)&&!!url.searchParams.get('u')) || isSecondBrainLauncher(url) || (location.origin==='https://linfamily.pages.dev'&&url.origin===location.origin&&/^\/api\/second-brain\/(?:management|architecture)?$/.test(url.pathname)) || isHymnLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
   }
 
   document.addEventListener('click', function (e) {
@@ -525,7 +527,7 @@
       app = trackHref(app);
       // 滑過站之後按返回：回上一站（重新載入，骨架蓋著）
       var cur = ''; try { cur = frame.contentWindow.location.href; } catch (_) {}
-      if (cur && (siteKey(cur) !== siteKey(app) || (trackKey(app) && trackKey(cur) !== trackKey(app)))) { resetShellLoad(true); presetBg(app); navFrame(app); }
+      if (cur && (fontStudioHref(cur)!==fontStudioHref(app) || siteKey(cur) !== siteKey(app) || (trackKey(app) && trackKey(cur) !== trackKey(app)))) { resetShellLoad(true); presetBg(app); navFrame(app); }
     }
     else closeApp();
   });
@@ -539,6 +541,7 @@
   })();
 
   libs().then(whenFirebase).then(function () {
-    firebase.auth().onAuthStateChanged(function (user) { if (user && !mp) mount(user).catch(function (e) { console.warn('[音樂] 掛載失敗', e); }); });
+    var lastAuthUid;
+    firebase.auth().onAuthStateChanged(function (user) { if(!user||(lastAuthUid&&user.uid!==lastAuthUid)){discardParkedFont();if(fontStudioHref(frameHref(frame)))closeApp(true);}lastAuthUid=user?.uid;if (user && !mp) mount(user).catch(function (e) { console.warn('[音樂] 掛載失敗', e); }); });
   }).catch(function (e) { console.warn('[音樂] 程式載入失敗', e); });
 })();
