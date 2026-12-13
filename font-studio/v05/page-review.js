@@ -139,7 +139,7 @@ function renderFontReview(root,review){
     crop.getContext('2d').drawImage(review.canvases[row.page],x,y,r-x,b-y,0,0,r-x,b-y);
     const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=row.checked??(row.confidence>=80);checkbox.setAttribute('aria-label','使用此樣本');
     const input=document.createElement('input');input.type='text';input.maxLength=1;input.value=row.char;input.setAttribute('aria-label','校正單字');
-    const note=document.createElement('small');note.textContent='第 '+(row.page+1)+' 張 · '+(row.source==='ruled-layout'&&!row.char?'待填字':row.confidence===null?'手動':Math.round(row.confidence)+'%');
+    const note=document.createElement('small');note.textContent='第 '+(row.page+1)+' 張 · '+(row.source==='ruled-layout'&&!row.char?'待填字':row.source==='ruled-ocr'?'OCR 建議，待確認':row.confidence===null?'手動':Math.round(row.confidence)+'%');
     const controls=document.createElement('div');controls.className='review-controls';controls.append(checkbox,input);
     const edit=document.createElement('button');edit.type='button';edit.textContent='調整範圍';edit.onclick=()=>review.editBox(row);
     const remove=document.createElement('button');remove.type='button';remove.textContent='移除';remove.onclick=()=>{for(const r of review.rows){r.char=r.input.value.trim();r.checked=r.checkbox.checked;}review.rows=review.rows.filter(r=>r!==row);renderFontReview(root,review);};
@@ -148,10 +148,20 @@ function renderFontReview(root,review){
   root.append(grid);attachManualBoxEditor(root,review,grid);root.hidden=false;
 }
 function reviewedRecords(review){
-  return review.rows.filter(r=>r.checkbox.checked).map(r=>{
+  const records=review.rows.filter(r=>r.checkbox.checked).map(r=>{
     const char=r.input.value.trim();
     if(!/^[\u3400-\u9fff]$/.test(char))throw Error('FS-OCR-002：每個已選取樣本須填入一個正確的中文字。');
     return {page:r.page,char,box:r.box};
   });
+  for(let i=0;i<records.length;i++){
+    const a=records[i],x=a.box,area=(x[2]-x[0])*(x[3]-x[1]);
+    for(let j=0;j<i;j++){
+      const b=records[j],y=b.box;if(a.page!==b.page)continue;
+      const other=(y[2]-y[0])*(y[3]-y[1]);
+      const overlap=Math.max(0,Math.min(x[2],y[2])-Math.max(x[0],y[0]))*Math.max(0,Math.min(x[3],y[3])-Math.max(x[1],y[1]));
+      if(100*overlap>=65*Math.min(area,other))throw Error('FS-SAMPLE-006：同一照片有重疊的單字框，請取消重複樣本或調整範圍。');
+    }
+  }
+  return records;
 }
 if(typeof module!=='undefined')module.exports={pageCandidates,chooseCandidates,limitCandidates,reviewedRecords,boxFromPoints};
