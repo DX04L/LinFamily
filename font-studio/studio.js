@@ -20,7 +20,7 @@ function clearResult(){
   for(const id of ['save','report']) URL.revokeObjectURL($(id).href)
 }
 function samePages(){return pageReview&&picker.getItems().length===pageReview.files.length&&picker.getItems().every((item,i)=>item.file===pageReview.files[i]);}
-function resetReview(){pageReview=null;$('page-review').replaceChildren();$('page-review').hidden=true;$('go').textContent='辨識照片／生成';}
+function resetReview(){pageReview=null;$('page-review').replaceChildren();$('page-review').hidden=true;$('go').textContent='生成字體';}
 async function selectPhoto(item){
   if(pageReview&&!samePages())resetReview()
   $('scan-pages').disabled=!picker?.getItems().length
@@ -67,21 +67,23 @@ async function selectPhoto(item){
   }catch{if(rev===revision)message('讀不到圖片，請改用 JPEG 或 PNG。')}
 }
 picker=mountPhotoInput($('photo-picker'),{onChange:item=>void selectPhoto(item),onError:message})
-async function scanPages(){
+async function scanPages(autoGenerate=false){
   if(generating||picker.isEditing()||!picker.getItems().length)return
   const rev=++revision;clearResult();resetReview();busy(true)
   try{
-    message('正在準備本機文字辨識…')
+    message('正在分析筆跡與篩選可用樣本…')
     const review=await scanFontPages(picker.getItems(),{onWorker:w=>{if(rev===revision)active=w},onStatus:message,isCurrent:()=>rev===revision})
     if(!review||rev!==revision)return
     pageReview=review
     renderFontReview($('page-review'),review)
-    $('go').textContent='確認樣本並生成'
-    message(review.rows.length?'請核對每個選取的字，再按確認樣本並生成。'+(review.diagnostics.some(d=>d.layout_box_candidates>0)?' 直排格線頁的單字請逐一核對後勾選；待填字框請補上正確文字。':'')+(review.modelFailures.length?'（部分 OCR 模型無法載入）':''):'FS-OCR-001：沒有找到可靠單字。可在手動框選區加入至少四種清晰漢字。')
+    $('go').textContent='生成字體'
+    const stats=review.selection
+    message(stats.distinct>=4?'已自動採用 '+stats.accepted+' 個樣本，跳過 '+stats.skipped+' 個；不必逐字確認。':'FS-SAMPLE-004：自動篩選後不足四種可用文字。請加入較清楚的照片，或選用手動補選。')
   }catch(e){if(rev===revision)message(e.message?.startsWith('FS-')?e.message:'FS-OCR-003：本機文字辨識失敗，請檢查 OCR 資源或照片格式。')}
   finally{if(rev===revision){active=null;busy(false)}}
+  if(autoGenerate&&rev===revision&&pageReview?.selection?.distinct>=4)return $('go').onclick()
 }
-$('scan-pages').onclick=scanPages
+$('scan-pages').onclick=()=>scanPages(false)
 $('stop').onclick=()=>{
   revision++
   active?.terminate()
@@ -98,11 +100,11 @@ $('go').onclick=async()=>{
   if(generating||picker.isEditing()||!picker.getItems().length)return message('請先完成照片選擇或裁切。')
   let text=$('labels').value.replace(/\s/g,'')
   if(pageReview&&!samePages())resetReview()
-  if(!pageReview&&(!text||picker.getItems().length!==1||text.length>40))return scanPages()
+  if(!pageReview&&(!text||picker.getItems().length!==1||text.length>40))return scanPages(true)
   if(!pageReview&&!ready)return message('單張手動模式需要清楚的橫式照片；亦可使用整頁辨識。')
   let records
   if(pageReview){
-    try{records=reviewedRecords(pageReview);if(new Set(records.map(r=>r.char)).size<4)throw Error('請至少確認四種不同的有效中文字。')}
+    try{const selected=safeReviewedRecords(pageReview);records=selected.records;if(selected.distinct<4)throw Error('FS-SAMPLE-004：自動排除重疊及無效樣本後不足四種字，請加入較清楚的照片。')}
     catch(e){return message(e.message)}
     text=''
   }
@@ -127,7 +129,7 @@ $('go').onclick=async()=>{
     }
     if(rev!==revision)return
     message('正在載入本機字體引擎，首次使用需要一些時間…')
-    worker=active=new Worker('engine.js?v=0.5-preview1')
+    worker=active=new Worker('engine.js?v=0.5-preview2')
     const photo=body?await body.arrayBuffer():null
     if(rev!==revision)return
     const {report:r,bytes}=await new Promise((resolve,reject)=>{
@@ -155,7 +157,7 @@ $('go').onclick=async()=>{
       if(!pages)$('labels').value=r.sample_text
       $('summary').textContent='收錄中文 '+r.target_count+' 字，直接取樣 '+r.direct_count+' 字，降低強度 '+r.style_reduced.length+' 字，沿用基礎字形 '+r.style_fallback.length+' 字。'
       $('result').hidden=false
-      message(pages?'生成完成；已採用 '+r.sample_count+' 個確認樣本，排除 '+r.rejected_samples.length+' 個不可靠樣本。':'生成完成，請核對辨識文字。')
+      message(pages?'生成完成；已採用 '+r.sample_count+' 個有效樣本，生成時排除 '+r.rejected_samples.length+' 個不可靠樣本。':'生成完成，請核對辨識文字。')
       $('result').scrollIntoView({behavior:'smooth'})
   }catch(e){
     if(rev===revision)message(e.message||'FS-GENERATE-008：生成失敗。')
