@@ -12,9 +12,9 @@
   async function prepare(file, groups) {
     const bitmap = await createImageBitmap(file);
     try {
-      const candidates = ['horizontal','vertical'].flatMap(direction => (groups[direction] || []).slice(0,3));
+      const candidates = ['horizontal','vertical'].flatMap(direction => (groups[direction] || []).slice(0,3).map(row=>({...row,direction})));
       if (!candidates.length) throw Error('試樣引擎未找到可分離的橫筆或豎筆。');
-      const samples = candidates.map(({box, image}, i) => {
+      const samples = candidates.map(({box, image, direction}, i) => {
         const [x,y,right,bottom] = box, width = right - x, height = bottom - y;
         if (width < 1 || height < 1 || right > bitmap.width || bottom > bitmap.height || x < 0 || y < 0) {
           throw Error(errors.invalid_crop);
@@ -27,7 +27,7 @@
         paint.fillStyle = 'white';
         paint.fillRect(0,0,thumbnail.width,thumbnail.height);
         paint.drawImage(original,8,8,w,h);
-        return { id:i+1,box,original:original.toDataURL('image/png'),redraw:image,submitted:thumbnail.toDataURL('image/png').split(',')[1] };
+        return { id:i+1,box,direction,original:original.toDataURL('image/png'),redraw:image,submitted:thumbnail.toDataURL('image/png').split(',')[1] };
       });
       const digest = await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
       const sha256 = Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
@@ -48,9 +48,10 @@
   function makeLibrary(prepared, result) {
     const byId = new Map(result.analysis.strokes.map(row=>[row.id,row]));
     const samples = [], rejected = [];
-    for (const {id,box,original,redraw} of prepared.samples) {
+    for (const {id,box,direction,original,redraw} of prepared.samples) {
       const row = byId.get(id);
       if (row?.evidence !== 'observed') { rejected.push({id,box,detail:row?.detail || '無分析資料'}); continue; }
+      if (row.family !== direction) { rejected.push({id,box,detail:'AI 判斷與原稿試樣方向不一致。'+row.detail}); continue; }
       samples.push({id,box,original,redraw,family:row.family,detail:row.detail});
     }
     return { schema:1,source:prepared.source,model:result.model,extractor:'source-first-v0.3',samples,rejected };
