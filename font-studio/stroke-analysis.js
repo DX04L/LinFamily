@@ -1,7 +1,7 @@
 (function (global) {
   const family = { horizontal:'橫', vertical:'豎', 'falling-left':'撇', 'falling-right':'捺', dot:'點', turn:'折', hook:'鉤', other:'其他' };
   const errors = {
-    free_tier_unverified:'研究端點尚未確認 Google 免費額度。',
+    not_configured:'預覽端點無法讀到既有 Gemini 設定。',
     quota:'Google 免費額度或服務限流已達上限。',
     forbidden:'僅已授權的 LF 會員可分析。',
     invalid_crop:'請將原稿裁成更小的局部後再試。',

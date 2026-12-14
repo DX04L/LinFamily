@@ -62,8 +62,8 @@ export async function onRequestPost({ request, env }) {
     const uid = await member(token);
     if (!uid) return reply({ why: 'forbidden' }, 403);
     const aiEnv = { ...env, AI_PROVIDER: 'gemini', AI_MODELS: undefined };
-    if (env.FONT_STUDIO_AI_FREE_TIER !== 'verified' || !isAIConfigured(aiEnv)) {
-      return reply({ why: 'free_tier_unverified' }, 503);
+    if (!isAIConfigured(aiEnv)) {
+      return reply({ why: 'not_configured' }, 503);
     }
     const crop = await readCrop(request);
     if (!crop) return reply({ why: 'invalid_crop' }, 400);

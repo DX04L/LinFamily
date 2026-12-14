@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { onRequestPost } from '../functions/api/font-studio-strokes.js';
 
-const fixture = {style:'起端厚，末端尖',strokes:[{family:'horizontal',box:[10,20,990,300],evidence:'observed',detail:'先粗後細'}]};
+const fixture = {style:'起端厚，末端尖',strokes:[{family:'horizontal',box_2d:[20,10,300,990],evidence:'observed',detail:'先粗後細'}]};
 const header = Uint8Array.from([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,0,64,0,0,0,32,8,2,0,0,0,0,0,0,0]);
-const env = { FONT_STUDIO_AI_FREE_TIER:'verified', GEMINI_API_KEY:'test', AI_MODELS:'never-use-this-model' };
+const env = { GEMINI_API_KEY:'test', AI_MODELS:'never-use-this-model' };
 const token = 'header.' + Buffer.from(JSON.stringify({auth_time:1710000000})).toString('base64url') + '.signature';
 const request = (options = {}) => new Request('https://example.test/api/font-studio-strokes', {
   method:'POST', body:options.body ?? header,
@@ -34,10 +34,10 @@ test('rejects missing bearer token and missing image consent', async () => {
   assert.equal((await run({headers:{'X-Font-Studio-Consent':''}}))[0],400);
   assert.equal(models.length,0);
 });
-test('rejects nonmembers and keeps unverified billing out of the Gateway', async () => {
+test('rejects nonmembers and reports missing Gateway configuration', async () => {
   setup();
   role='visitor'; assert.equal((await run())[0],403);
-  role='user'; assert.deepEqual(await run({}, {GEMINI_API_KEY:'test'}), [503,{why:'free_tier_unverified'}]);
+  role='user'; assert.deepEqual(await run({}, {}), [503,{why:'not_configured'}]);
   assert.equal(models.length,0);
 });
 test('rejects wrong type, oversized streamed data and invalid dimensions', async () => {
@@ -57,7 +57,7 @@ test('serializes image through Gateway and returns model, schema and locators', 
   setup();
   const [status,value] = await run();
   assert.equal(status,200);
-  assert.deepEqual(value.analysis,{schema:1,...fixture});
+  assert.deepEqual(value.analysis,{schema:1,style:fixture.style,strokes:[{family:'horizontal',box:[10,20,990,300],evidence:'observed',detail:'先粗後細'}]});
   assert.deepEqual([value.width,value.height],[64,32]);
   assert.deepEqual(ai.contents[0].parts[0],{inlineData:{mimeType:'image/png',data:Buffer.from(header).toString('base64')}});
   assert.equal(ai.generationConfig.responseMimeType,'application/json');
@@ -68,7 +68,7 @@ test('uses approved fallback on quota and rejects out-of-bounds model output', a
   responses = [json({},429),fixture];
   assert.equal((await run())[0],200);
   assert.deepEqual(models,['gemini-3.5-flash-lite','gemini-3.8-flash']);
-  responses = [fixture,fixture].map(() => ({...fixture,strokes:[{...fixture.strokes[0],box:[10,20,990,1001]}]}));
+  responses = [fixture,fixture].map(() => ({...fixture,strokes:[{...fixture.strokes[0],box_2d:[20,10,300,1001]}]}));
   assert.deepEqual(await run(),[502,{why:'bad_output'}]);
 });
 test.after(() => {globalThis.fetch=realFetch;});
