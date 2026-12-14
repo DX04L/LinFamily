@@ -4,7 +4,7 @@
  * 外觀和音樂播放器一樣：先從小助理鈕那側長出小 widget，☰ 展開大卡片（電腦側邊滑出、手機全螢幕）。
  * 誰看得到：登入後問 LF /api/brain-dump（probe），有權限（Cloudflare 變數 DUMP_EMAILS）才加；結果記在本機一天，
  *   同網域（clc-dx04）各站的 lf-back.js 看 clc_dump_ok 決定要不要顯示 🎙️（點了回 LF 帶 ?dump=1 打開）。
- * 網址帶 ?dump=1：登入後自動打開滑出卡（沒權限也打開，存檔時會顯示原因，方便查設定）。沒權限的原因寫在 console。
+ * 網址帶 ?dump=1：登入後先確認服務授權；未授權或服務不可用時顯示狀態。正向快取僅供舊 DX 入口辨識，不作授權。
  */
 (function () {
   'use strict';
@@ -12,7 +12,8 @@
   var API = location.origin === 'https://clc-dx04.pages.dev' ? '/lf/api/brain-dump' : '/api/brain-dump';
   var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>';
-  var libP = null, opened = false;
+  var libP = null, assistP = null, generation = 0, attempt = 0, hrefHandled = false;
+  var deepLink = false, notice = null, loading = false;
 
   function js(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   function lib() {
@@ -20,62 +21,132 @@
     // 外觀和音樂播放器同一套：音樂的 CSS 通常 lf-music.js 已經載了，沒有才載
     var css = function (f) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + f + '?v=' + V; document.head.appendChild(l); };
     if (!document.querySelector('link[href*="music-player.v1.css"]')) css('widgets/music/music-player.v1.css');
-    css('widgets/dump/brain-dump.v1.css');
-    return (libP = js(BASE + 'widgets/dump/brain-dump.v1.js?v=' + V));
+    if (!document.querySelector('link[href*="brain-dump.v1.css"]')) css('widgets/dump/brain-dump.v1.css');
+    return (libP = js(BASE + 'widgets/dump/brain-dump.v1.js?v=' + V).catch(function (e) { libP = null; throw e; }));
   }
-  function token() { var u = firebase.auth().currentUser; return u ? u.getIdToken() : Promise.resolve(''); }
-  // 和音樂一樣：面板打開時藏小助理鈕，收起再出現
-  function open() {
-    lib().then(function () {
-      var a = window.CLCAssist ? CLCAssist.get({ key: 'clc_assist' }) : null;
-      CLCDump.open({ getToken: token, api: API, anchor: a, onOpenChange: function (v) { if (a) a.hide(v); } });
-    });
+  function isCurrent(user, turn) {
+    return generation === turn && firebase.auth().currentUser?.uid === user.uid;
   }
-  function mem(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(OK) || 'null'); if (v) localStorage.setItem(OK, JSON.stringify(v)); else localStorage.removeItem(OK); } catch (_) { return null; } }
+  function anchor() { return window.CLCAssist ? window.CLCAssist.get({ key: 'clc_assist' }) : null; }
+  function mem(v) { try { if (v) localStorage.setItem(OK, JSON.stringify(v)); else localStorage.removeItem(OK); } catch (_) {} }
 
-  // 有沒有權限：同一個人一天內不重問
-  function allowed(user) {
-    var m = mem();
-    if (m && m.uid === user.uid && m.endpoint === API && m.t > Date.now() - 864e5) return Promise.resolve(true);
-    return user.getIdToken().then(function (t) {
-      return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: t, probe: true }) });
-    }).then(function (r) {
-      if (!r.ok) r.json().then(function (d) { console.warn('[Brain Dump] 沒有權限：', r.status, d && d.why); }).catch(function () {});
-      return r.ok;
-    }).catch(function (e) { console.warn('[Brain Dump] 問權限失敗：', e); return false; })
-      .then(function (ok) { mem(ok ? { uid: user.uid, t: Date.now(), endpoint: API } : null); return ok; });
+  function status(message, retry) {
+    if (notice) notice.remove();
+    notice = null;
+    if (!message || !document.body) return;
+    notice = document.createElement('div');
+    notice.setAttribute('role', 'status');
+    notice.textContent = message;
+    if (retry) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = '重試 Brain Dump';
+      button.onclick = retry;
+      notice.appendChild(button);
+    }
+    document.body.prepend(notice);
   }
 
-  // 小助理鈕由 lf-music.js 載入；等它出現再加，等不到（5 秒）才自己載，避免同一頁載兩份
+  async function probe(user, turn) {
+    try {
+      var t = await user.getIdToken();
+      if (!t || !isCurrent(user, turn)) return 'signin';
+      var r = await fetch(API, {
+        method: 'POST', cache: 'no-store', redirect: 'error',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken: t, probe: true })
+      });
+      if (r.status === 401) return 'signin';
+      if (r.status === 403) return 'denied';
+      if (!r.ok) return 'unavailable';
+      var reply = await r.json();
+      return reply?.ok === true ? 'allowed' : 'unavailable';
+    } catch (_) { return 'unavailable'; }
+  }
+
+  // 小助理鈕由 lf-music.js 載入；共用已開始的載入。
   function assist() {
-    return new Promise(function (res) {
+    if (window.CLCAssist) return Promise.resolve(anchor());
+    if (assistP) return assistP;
+    assistP = new Promise(function (resolve) {
       var n = 0;
       (function wait() {
-        if (window.CLCAssist) return res();
-        if (++n > 25) return js(BASE + 'widgets/assist/assist-bubble.v1.js?v=31').then(res, res);
+        if (window.CLCAssist) return resolve(anchor());
+        if (++n > 25) {
+          return js(BASE + 'widgets/assist/assist-bubble.v1.js?v=31')
+            .then(function () { resolve(anchor()); }, function () { resolve(null); });
+        }
         setTimeout(wait, 200);
       })();
+    }).then(function (value) { if (!value) assistP = null; return value; });
+    return assistP;
+  }
+
+  async function open(user, turn) {
+    await lib();
+    if (!isCurrent(user, turn)) return;
+    var a = anchor();
+    window.CLCDump.open({
+      getToken: async function () {
+        if (!isCurrent(user, turn)) return '';
+        var t = await user.getIdToken();
+        return isCurrent(user, turn) ? t : '';
+      },
+      api: API, anchor: a, onOpenChange: function (v) { if (a) a.hide(v); }
     });
+  }
+
+  async function refresh(user, turn, shouldOpen) {
+    var check = ++attempt;
+    if (shouldOpen) status('正在檢查 Brain Dump 連線與授權…');
+    var access = await probe(user, turn);
+    if (!isCurrent(user, turn) || check !== attempt) return;
+    if (access !== 'allowed') {
+      mem(null);
+      anchor()?.remove('dump');
+      if (shouldOpen) {
+        if (access === 'denied') status('這個帳號尚未獲得 Brain Dump 的使用權限。');
+        else if (access === 'signin') status('登入已失效，請重新登入 LinFamily 後再試。');
+        else status('目前無法連線至 Brain Dump，請稍後重試。', function () { if (isCurrent(user, turn)) refresh(user, turn, true); });
+      }
+      return;
+    }
+    mem({ uid: user.uid, t: Date.now(), endpoint: API });
+    var a = await assist();
+    if (!isCurrent(user, turn) || check !== attempt) return;
+    if (a) a.add({
+      id: 'dump', order: 2, label: 'Brain Dump', icon: MIC,
+      onSelect: function () { if (isCurrent(user, turn)) refresh(user, turn, true); }
+    });
+    status('');
+    if (shouldOpen && !loading) {
+      loading = true;
+      try { await open(user, turn); }
+      catch (_) {
+        if (isCurrent(user, turn)) status('Brain Dump 介面載入失敗，請重試。', function () { if (isCurrent(user, turn)) refresh(user, turn, true); });
+      } finally { if (isCurrent(user, turn)) loading = false; }
+    }
   }
 
   (function wait() {
     if (!(window.firebase && firebase.apps && firebase.apps.length)) return setTimeout(wait, 200);
     firebase.auth().onAuthStateChanged(function (user) {
-      if (!user) { mem(null); if (window.CLCAssist) CLCAssist.get({ key: 'clc_assist' }).remove('dump'); return; }
-      // 開框時 lf-music.js 會把網址改掉，所以看它先記下的 lfStartSearch；只打開一次
-      if (!opened && new URLSearchParams(window.lfStartSearch || location.search).get('dump') === '1') {
-        opened = true;
+      var turn = ++generation;
+      loading = false;
+      anchor()?.remove('dump');
+      if (window.CLCDump?.isOpen()) window.CLCDump.close();
+      mem(null);
+      status('');
+      if (!hrefHandled) {
+        deepLink = new URLSearchParams(window.lfStartSearch || location.search).get('dump') === '1';
         var u = new URL(location.href);
         if (u.searchParams.has('dump')) { u.searchParams.delete('dump'); history.replaceState(history.state, '', u.href); }
-        assist().then(open);
+        hrefHandled = true;
       }
-      allowed(user).then(function (ok) {
-        if (!ok || firebase.auth().currentUser?.uid !== user.uid) return;
-        assist().then(function () {
-          if (firebase.auth().currentUser?.uid !== user.uid) return;
-          CLCAssist.get({ key: 'clc_assist' }).add({ id: 'dump', order: 2, label: 'Brain Dump', icon: MIC, onSelect: open });
-        });
-      });
+      if (!user) { if (deepLink) status('請先登入 LinFamily 以使用 Brain Dump。'); return; }
+      var shouldOpen = deepLink;
+      deepLink = false;
+      refresh(user, turn, shouldOpen);
     });
   })();
 })();
