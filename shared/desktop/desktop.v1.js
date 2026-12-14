@@ -393,7 +393,7 @@
             });
         }
         pre = null; limitY = null;
-        justDragged = Date.now(); derived = false; queueSave(); if (el) delete temp[el.getAttribute('gs-id')]; // 使用者動過的就照新位置存
+        justDragged = Date.now(); derived = false; if (el) delete temp[el.getAttribute('gs-id')]; queueSave(); flushSave(); // User edit: persist locally before a remote refresh or navigation
       });
       grid.on('change', queueSave);
       relayout();
@@ -447,7 +447,7 @@
       has: function (id) { return items.has(id); },
       ids: function () { return order.slice(); },
       // 往上整理：把空出來的列往上補齊（排得太長時用），存成這台裝置模式（手機／電腦）的新排列
-      compact: function () { if (!grid) return; derived = false; grid.compact(); queueSave(); },
+      compact: function () { if (!grid) return; derived = false; grid.compact(); queueSave(); flushSave(); },
       // 雲端排列進來（另一台裝置改的）
       setLayout: function (m, map) {
         map = map && typeof map === 'object' ? map : null;

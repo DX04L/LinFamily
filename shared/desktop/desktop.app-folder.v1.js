@@ -81,7 +81,7 @@
         var before=new Map(grid.engine.nodes.map(function(o){return [o.id,{x:o.x,y:o.y,w:o.w,h:o.h}];}));
         grid.update(n.el,{x:Math.max(0,Math.min(grid.getColumn()-1,c.x)),y:Math.max(0,Math.min(bottom+2,c.y))});
         folderApi.settlePushed?.(grid.engine.nodes,before,n,grid.getColumn(),function(o,p){grid.update(o.el,p);});
-        delete temp[id];justDragged=Date.now();derived=false;queueSave();
+        delete temp[id];justDragged=Date.now();derived=false;queueSave();flushSave();
       },
       getMetrics:function(){var icon=root.querySelector('.dk-app [data-dk-app-icon],.dk-app .af-mini');return {icon:icon?.offsetWidth||icon?.getBoundingClientRect().width||0};},
       getTrigger:function(fid){var f=folderState.find(function(x){return x.id===fid;});if(!f)return null;var view=f.members.map(folderFor).find(function(x){return x&&x.id===fid;});return items.get(view?.anchor||f.anchor)?.el?.querySelector('.af-tile');},
@@ -562,7 +562,7 @@
             });
         }
         pre = null; limitY = null;
-        justDragged = Date.now(); derived = false; queueSave(); if (el) delete temp[el.getAttribute('gs-id')]; // 使用者動過的就照新位置存
+        justDragged = Date.now(); derived = false; if (el) delete temp[el.getAttribute('gs-id')]; queueSave(); flushSave(); // User edit: persist locally before a remote refresh or navigation
       });
       grid.on('change', queueSave);
       relayout();
@@ -618,7 +618,7 @@
       has: function (id) { return items.has(id); },
       ids: function () { return order.slice(); },
       // 往上整理：把空出來的列往上補齊（排得太長時用），存成這台裝置模式（手機／電腦）的新排列
-      compact: function () { if (!grid) return; derived = false; grid.compact(); queueSave(); },
+      compact: function () { if (!grid) return; derived = false; grid.compact(); queueSave(); flushSave(); },
       // 雲端排列進來（另一台裝置改的）
       setLayout: function (m, map) {
         map = map && typeof map === 'object' ? map : null;
