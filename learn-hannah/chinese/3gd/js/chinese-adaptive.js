@@ -214,7 +214,7 @@
       </div>
       <div class="units" style="grid-template-columns:1fr">
       ${[1,2,3].map(n=>{let s=state.stages[n];return `<a class="unit ${s.earned?'done':''}" href="${href('challenge/'+n)}" aria-label="${LEVEL[n]}，${s.earned?'已完成':s.n+' / 50 題'}"><span class="ic" style="font-size:28px">${s.earned?'⭐':'☆'}</span><span class="ut"><b>${LEVEL[n]}</b><small>${s.earned?'已過關・大星星已保留':['','認讀字詞與課文內容','詞語運用與理解','句子、表達與推理'][n]+'・'+hh(s.hearts)}</small></span><span class="muted">${s.earned?'50/50':s.n+'/50'}</span></a>`;}).join('')}
-      <a class="unit" href="${href('handwriting')}"><span class="ic">✍️</span><span class="ut"><b>生字書寫</b><small>描字、默寫、自我對照；不扣愛心</small></span></a>
+      <a class="unit" href="${href('handwriting')}"><span class="ic">✍️</span><span class="ut"><b>生字書寫</b><small>描字、默寫、手寫辨識；不扣愛心</small></span></a>
       <a class="unit" href="${href('expression')}"><span class="ic">💬</span><span class="ut"><b>語文表達</b><small>造句、課文大意、延伸討論；拍照、手寫、語音；不計分</small></span></a>
       <a class="unit" href="${href('sentence')}"><span class="ic">📝</span><span class="ut"><b>造句練習</b><small>指定詞語或自選詞語・紙上拍照、手寫、語音</small></span></a>
       <a class="unit" href="${href('ciquan')}"><span class="ic">⭕</span><span class="ut"><b>圈詞練習</b><small>輸入圈詞、AI 出題、紙上寫；不計星星愛心</small></span></a></div>
@@ -275,18 +275,40 @@
     }
     function handwriting(){
       setHead('生字書寫');
-      let idx=Math.max(0,Math.min(L.chars.length-1,Number(ctx.parts[2])||0)), show=false, strokes=[], stroke=null, canvas;
+      let idx=Math.max(0,Math.min(L.chars.length-1,Number(ctx.parts[2])||0)), show=false, strokes=[], stroke=null, canvas, submitted=false, busy=false, result='', revision=0, controller=null;
       function draw(){
         const c=L.chars[idx], count=Object.keys(state.writing).length;
-        app.innerHTML=`<div class="card"><div class="qhead"><b>生字 ${idx+1}/${L.chars.length}</b><small>已練習 ${count}/${L.chars.length}</small></div><p>請寫出「${esc(c.zy)}」，${zy(c.words[0].replace(c.c,'＿'))}。</p><canvas id="paper" width="320" height="320" aria-label="手寫練習格" style="width:min(100%,320px);aspect-ratio:1;display:block;margin:auto;border:1px solid #8888;border-radius:8px;touch-action:none;background:#fff"></canvas><div class="row" style="flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="undo">復原</button><button class="btn ghost" id="clear">清除</button><button class="btn ghost" id="reveal">${show?'隱藏範字':'顯示範字'}</button></div><p id="model" class="plain">${show?`範字：${esc(c.c)}　部首：${esc(c.rad)}　${c.total} 畫`:'完成後自行對照範字，或請家長看看。'}</p><div class="row"><button class="btn ghost" id="prev" ${idx===0?'disabled':''}>上一字</button><button class="btn" id="mark">我練習好了</button><button class="btn ghost" id="next" ${idx===L.chars.length-1?'disabled':''}>下一字</button></div><p class="muted">不使用自動手寫辨識，不評分、不扣愛心。</p></div>`;
+        app.innerHTML=`<div class="card"><div class="qhead"><b>生字 ${idx+1}/${L.chars.length}</b><small id="writingCount">已練習 ${count}/${L.chars.length}</small></div><p>請寫出「${esc(c.zy)}」，${zy(c.words[0].replace(c.c,'＿'))}。</p><canvas id="paper" width="320" height="320" aria-label="手寫練習格" style="width:min(100%,320px);aspect-ratio:1;display:block;margin:auto;border:1px solid #8888;border-radius:8px;touch-action:none;background:#fff"></canvas><div class="row" style="flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="undo">復原</button><button class="btn ghost" id="clear">清除</button><button class="btn ghost" id="reveal">${show?'隱藏範字':'顯示範字'}</button></div><p id="model" class="plain">${show||submitted?`正確的字：<b style="font-size:1.8em">${esc(c.c)}</b>　部首：${esc(c.rad)}　${c.total} 畫`:'寫好後，按「我練習好了」辨識並對照。'}</p><p id="writingResult" role="status" class="plain" ${submitted?'':'hidden'}>${esc(result)}</p><div class="row"><button class="btn ghost" id="prev" ${idx===0?'disabled':''}>上一字</button><button class="btn" id="mark">我練習好了</button><button class="btn ghost" id="next" ${idx===L.chars.length-1?'disabled':''}>下一字</button></div><p class="muted">按下完成會將筆畫送往 Google 手寫辨識；結果僅供練習參考，不評分、不扣愛心。</p></div>`;
         canvas=$('#paper');const pen=canvas.getContext('2d');
-        const redraw=()=>{pen.clearRect(0,0,320,320);pen.strokeStyle='#ddd';pen.lineWidth=1;pen.setLineDash([5,5]);pen.beginPath();pen.moveTo(160,0);pen.lineTo(160,320);pen.moveTo(0,160);pen.lineTo(320,160);pen.stroke();pen.setLineDash([]);if(show){pen.font='240px serif';pen.fillStyle='#ddd';pen.textAlign='center';pen.textBaseline='middle';pen.fillText(c.c,160,168);}pen.strokeStyle='#202020';pen.fillStyle='#202020';pen.lineWidth=5;pen.lineCap='round';pen.lineJoin='round';for(const s of strokes){if(!s.length)continue;pen.beginPath();pen.moveTo(...s[0]);for(const p of s.slice(1))pen.lineTo(...p);pen.stroke();if(s.length===1){pen.beginPath();pen.arc(...s[0],2.5,0,Math.PI*2);pen.fill();}}};
+        const redraw=()=>{pen.clearRect(0,0,320,320);pen.strokeStyle='#ddd';pen.lineWidth=1;pen.setLineDash([5,5]);pen.beginPath();pen.moveTo(160,0);pen.lineTo(160,320);pen.moveTo(0,160);pen.lineTo(320,160);pen.stroke();pen.setLineDash([]);if(show){pen.font='240px serif';pen.fillStyle='#ddd';pen.textAlign='center';pen.textBaseline='middle';pen.fillText(c.c,160,168);}pen.strokeStyle='#202020';pen.fillStyle='#202020';pen.lineWidth=5;pen.lineCap='round';pen.lineJoin='round';for(const s of strokes){if(!s.length)continue;pen.beginPath();pen.moveTo(s[0][0],s[0][1]);for(const p of s.slice(1))pen.lineTo(p[0],p[1]);pen.stroke();if(s.length===1){pen.beginPath();pen.arc(s[0][0],s[0][1],2.5,0,Math.PI*2);pen.fill();}}};
         const pos=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*320/r.height];};
-        canvas.onpointerdown=e=>{if(stroke)return;canvas.setPointerCapture(e.pointerId);stroke=[pos(e)];strokes.push(stroke);redraw();};canvas.onpointermove=e=>{if(stroke&&canvas.hasPointerCapture(e.pointerId)){stroke.push(pos(e));redraw();}};canvas.onpointerup=canvas.onpointercancel=()=>{stroke=null;};
-        $('#undo').onclick=()=>{strokes.pop();redraw();};$('#clear').onclick=()=>{strokes=[];redraw();};
-        $('#reveal').onclick=()=>{show=!show;draw();};
-        $('#mark').onclick=()=>{if(!strokes.length)return toast('先練習寫字，再記錄喔。');state.writing[c.c]=true;save();toast('練習已記錄，不代表系統判定正確。');draw();};
-        const move=n=>{idx+=n;show=false;strokes=[];draw();};$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);redraw();
+        const resetResult=()=>{revision++;controller?.abort();controller=null;submitted=false;busy=false;result='';$('#writingResult').hidden=true;$('#writingResult').textContent='';$('#model').innerHTML=show?`正確的字：<b style="font-size:1.8em">${esc(c.c)}</b>　部首：${esc(c.rad)}　${c.total} 畫`:'寫好後，按「我練習好了」辨識並對照。';$('#mark').disabled=false;};
+        canvas.onpointerdown=e=>{if(stroke||busy)return;resetResult();canvas.setPointerCapture(e.pointerId);stroke=[[...pos(e),Date.now()]];strokes.push(stroke);redraw();};canvas.onpointermove=e=>{if(stroke&&canvas.hasPointerCapture(e.pointerId)){stroke.push([...pos(e),Date.now()]);redraw();}};canvas.onpointerup=canvas.onpointercancel=()=>{stroke=null;};
+        $('#undo').onclick=()=>{if(busy||stroke)return;resetResult();strokes.pop();redraw();};$('#clear').onclick=()=>{if(stroke)return;resetResult();strokes=[];redraw();};
+        $('#reveal').onclick=()=>{if(busy||stroke)return;show=!show;draw();};
+        $('#mark').disabled=busy;
+        $('#mark').onclick=async()=>{
+          if(busy||stroke)return;
+          if(!strokes.length)return toast('先練習寫字，再記錄喔。');
+          submitted=true;busy=true;result='正在辨識你的字…';
+          state.writing[c.c]=true;save();
+          $('#writingCount').textContent=`已練習 ${Object.keys(state.writing).length}/${L.chars.length}`;
+          $('#model').innerHTML=`正確的字：<b style="font-size:1.8em">${esc(c.c)}</b>　部首：${esc(c.rad)}　${c.total} 畫`;
+          const target=$('#writingResult');target.hidden=false;target.textContent=result;
+          $('#mark').disabled=true;
+          const ticket=++revision, aborter=new AbortController();controller=aborter;
+          const ink=strokes.map(s=>[s.map(p=>Math.round(p[0])),s.map(p=>Math.round(p[1])),s.map(p=>p[2])]);
+          const timer=setTimeout(()=>aborter.abort(),12000);
+          let candidates=null;
+          try{candidates=await window.LearnHW.recognizeInk(ink,320,320,aborter.signal);}catch{}
+          finally{clearTimeout(timer);}
+          if(ticket!==revision||!app.contains(target))return;
+          busy=false;controller=null;$('#mark').disabled=false;
+          const top=Array.isArray(candidates)?candidates[0]:null;
+          result=candidates===null?'辨識服務暫時無法連線，請對照正確的字，或再按一次辨識。':!top?'沒有辨識出字，請再試一次。':top===c.c?`辨識結果：${top} ✓　辨識一致！`:`辨識結果：${top}　和正確的字不同，請對照後再練習。`;
+          target.textContent=result;
+        };
+        const move=n=>{if(stroke)return;resetResult();idx+=n;show=false;strokes=[];draw();};$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);redraw();
       }
       draw();
     }

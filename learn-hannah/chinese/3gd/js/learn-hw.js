@@ -20,7 +20,7 @@
     if (e.pointerType === 'pen') { penSeen = true; return false; }
     return penSeen && e.pointerType === 'touch';
   }
-  async function recognizeInk(strokes, w, h) {
+  async function recognizeInk(strokes, w, h, signal) {
     const t0 = strokes[0][2][0];
     const body = {
       options: 'enable_pre_space',
@@ -28,7 +28,7 @@
         ink: strokes.map(s => [s[0], s[1], s[2].map(t => t - t0)]), language: 'zh_TW' }]
     };
     try {
-      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
       const j = await r.json();
       if (j[0] !== 'SUCCESS') return null;
       return (j[1][0][1] || []).filter(c => c && c.length === 1);
@@ -609,5 +609,5 @@
     return { el, bar, read, mark, clearCell, setGuide, n };
   }
 
-  window.LearnHW = { pad, sheet, cells, zhuyin, normZy, shapeScore };
+  window.LearnHW = { pad, sheet, cells, zhuyin, normZy, shapeScore, recognizeInk };
 })();
