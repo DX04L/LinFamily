@@ -7,6 +7,7 @@ let pageReview=null
 function message(s){$('msg').textContent=s}
 function busy(active){
   generating=active
+  $('source-analyze').disabled=active||!picker?.getItems().length
   picker?.setDisabled(active)
   for(const id of ['scope','labels','font-name','engine-mode']) $(id).disabled=active
   $('go').disabled=active||!picker?.getItems().length
@@ -17,12 +18,14 @@ function busy(active){
 }
 function clearResult(){
   clearSourceResult();
+  $('source-ai-result').replaceChildren();$('source-ai-result').hidden=true;
+  globalThis.FontStudioStrokeAnalysis?.clearFont($('source-font-result'));
   $('result').hidden=true
   if(face) document.fonts.delete(face)
   for(const id of ['save','report']) URL.revokeObjectURL($(id).href)
 }
 function samePages(){return pageReview&&picker.getItems().length===pageReview.files.length&&picker.getItems().every((item,i)=>item.file===pageReview.files[i]);}
-function resetReview(){pageReview=null;$('page-review').replaceChildren();$('page-review').hidden=true;$('go').textContent=$('engine-mode').value==='source'?'生成原稿試樣':'生成字體';}
+function resetReview(){pageReview=null;$('page-review').replaceChildren();$('page-review').hidden=true;$('go').textContent=$('engine-mode').value==='source'?'生成本機試作字型':'生成字體';}
 async function selectPhoto(item){
   if(pageReview&&!samePages())resetReview()
   $('scan-pages').disabled=!picker?.getItems().length
@@ -33,6 +36,7 @@ async function selectPhoto(item){
   clearResult()
   ready=false
   $('go').disabled=!item
+  $('source-analyze').disabled=!item
   const saved=labelsByPhoto.get(currentPhoto)
   $('labels').value=saved?.file===currentFile?saved.text:''
   const file=currentFile
@@ -223,10 +227,29 @@ function syncEngine(){
   const source=$('engine-mode').value==='source';
   $('classic-settings').hidden=source;$('source-mode-note').hidden=!source;
   $('scan-pages').hidden=source;
+  $('source-ai-controls').hidden=!source;
   $('page-review').hidden=source||!pageReview;
-  $('go').textContent=source?'生成原稿試樣':'生成字體';
+  $('go').textContent=source?'生成本機試作字型':'生成字體';
 }
 $('engine-mode').onchange=()=>{if(!generating){syncEngine();message('');}};
+function sourceRequest(worker,signal){
+  return (data,transfer=[])=>new Promise((resolve,reject)=>{
+      const abort=()=>reject(signal.reason);
+      signal.addEventListener('abort',abort,{once:true});
+      const finish=(err,value)=>{
+        signal.removeEventListener('abort',abort);
+        if(err)reject(err);else resolve(value);
+      };
+      worker.onerror=()=>finish(Error('試作字型引擎啟動失敗。'));
+      worker.onmessage=({data})=>{
+        if(data.error)return finish(Error(data.error));
+        if(data.status)return message(data.status);
+        if(data.result)finish(null,data.result);
+      };
+      worker.postMessage(data,transfer);
+    });
+}
+
 const classicGenerate=$('go').onclick;
 $('go').onclick=async()=>{
   if($('engine-mode').value!=='source')return classicGenerate();
@@ -240,23 +263,94 @@ $('go').onclick=async()=>{
   if(generating||revision!==before||currentFile!==file||$('engine-mode').value!=='source')return;
   const rev=++revision;clearResult();busy(true);message('正在載入原稿筆畫引擎…');
   let worker;
+  const controller=new AbortController();
   try{
     const bytes=await file.arrayBuffer();
     if(rev!==revision)return;
-    worker=active=new Worker('source-proof-worker.js?v=3');
-    const result=await new Promise((resolve,reject)=>{
-      worker.onerror=()=>reject(Error('原稿試樣引擎啟動失敗。'));
-      worker.onmessage=({data})=>{
-        if(rev!==revision)return;
-        if(data.error)return reject(Error(data.error));
-        if(data.status)return message(data.status);
-        if(data.result)return resolve(data.result);
-      };
-      worker.postMessage({bytes},[bytes]);
-    });
+    worker=new Worker('source-proof-worker.js?v=6');
+    active={terminate:()=>{controller.abort();worker.terminate();}};
+    const call=sourceRequest(worker,controller.signal);
+    const result=await call({bytes},[bytes]);
     if(rev!==revision)return;
-    renderSourceProof(result,file);message('原稿試樣完成；請比較原稿與重建字形。');
+    renderSourceProof(result,file);
+    const boxes=Object.values(result.groups).flat().map(row=>row.box);
+    if(!boxes.length){message('找不到足夠的原稿筆畫，請裁切有分離橫筆或豎筆的區域。');return;}
+    message('正在編譯本機試作字型…');
+    const source=await file.arrayBuffer();
+    if(rev!==revision)return;
+    const draft=await call({fontStep:'draft',bytes:source,boxes},[source]);
+    if(rev!==revision)return;
+    const structurallyValid=Object.keys(draft.glyphs).filter(c=>draft.glyphs[c].image);
+    if(!structurallyValid.length){message('目前只完成影像預覽，沒有符合結構檢查的試作字。');return;}
+    const font=await call({fontStep:'export',reviewed:structurallyValid});
+    if(rev!==revision)return;
+    await globalThis.FontStudioStrokeAnalysis.renderFont($('source-font-result'),font,[],controller.signal);
+    if(rev===revision)message('本機試作字型完成，可以試寫及下載。');
   }catch(e){if(rev===revision)message(e.message||'原稿試樣未完成。');}
   finally{worker?.terminate();if(rev===revision){active=null;busy(false);syncEngine();}}
 };
 syncEngine();
+
+$('source-analyze').onclick=async()=>{
+  if(generating||picker.isEditing()||!currentFile||$('engine-mode').value!=='source')return;
+  if(!confirm('將最多六張原稿筆畫局部裁圖及試作字形送往 Google Gemini 免費服務，用於筆畫分析與字型審核。Google 可能使用提交內容改善服務。請先裁切所需局部，並僅提交可分享的原稿。是否繼續？'))return;
+  const file=currentFile,rev=++revision,controller=new AbortController();
+  let worker;
+  active={terminate:()=>{controller.abort();worker?.terminate();}};
+  clearResult();busy(true);message('正在準備筆畫分析…');
+  try{
+    const token=await globalThis.FontStudioLibrary.analysisToken();
+    if(rev!==revision)return;
+    const bytes=await file.arrayBuffer();
+    if(rev!==revision)return;
+    worker=new Worker('source-proof-worker.js?v=6');
+    const proof=await new Promise((resolve,reject)=>{
+      controller.signal.addEventListener('abort',()=>reject(controller.signal.reason),{once:true});
+      worker.onerror=()=>reject(Error('筆畫試樣引擎啟動失敗。'));
+      worker.onmessage=({data})=>{
+        if(data.error)return reject(Error(data.error));
+        if(data.status)return message(data.status);
+        if(data.result)return resolve(data.result);
+      };
+      worker.postMessage({bytes,strokeSamplesOnly:true},[bytes]);
+    });
+    worker.terminate();
+    const prepared=await globalThis.FontStudioStrokeAnalysis.prepare(file,proof.groups);
+    if(rev!==revision)return;
+    message('Google Gemini 正在分析原稿筆畫…');
+    const result=await globalThis.FontStudioStrokeAnalysis.analyze(prepared,token,controller.signal);
+    if(rev!==revision)return;
+    const library=globalThis.FontStudioStrokeAnalysis.makeLibrary(prepared,result);
+    globalThis.FontStudioStrokeAnalysis.render($('source-ai-result'),library);
+    if(!library.samples.length){message('這次沒有可用於字型的筆畫，請改用筆畫更清晰的原稿。');return;}
+    const fontWorker=worker=new Worker('source-proof-worker.js?v=6');
+    const sendWorker=sourceRequest(fontWorker,controller.signal);
+    const fontBytes=await file.arrayBuffer();
+    if(rev!==revision)return;
+    const draft=await sendWorker({fontStep:'draft',bytes:fontBytes,boxes:library.samples.map(r=>r.box)},[fontBytes]);
+    if(rev!==revision)return;
+    message('正在比對原稿和試作字形…');
+    const first=await globalThis.FontStudioStrokeAnalysis.reviewFont(draft.glyphs,prepared,library,token,controller.signal);
+    if(rev!==revision)return;
+    const reports=[{...first,round:1}],passed=[...first.passed];
+    if(first.revise.length){
+      message('正在重新套用較接近原稿的筆畫輪廓並複審…');
+      try{
+        const repair=await sendWorker({fontStep:'repair',reviewed:passed});
+        if(rev!==revision)return;
+        const second=await globalThis.FontStudioStrokeAnalysis.reviewFont(repair.glyphs,prepared,library,token,controller.signal);
+        if(rev!==revision)return;
+        reports.push({...second,round:2});passed.push(...second.passed);
+      }catch(e){
+        if(rev!==revision||!passed.length)throw e;
+        reports.push({round:2,model:'服務未完成',passed:[]});
+      }
+    }
+    if(!passed.length)throw Error('AI 尚未審核通過可編入字型的字。你可以下載本輪原稿筆畫庫。');
+    const font=await sendWorker({fontStep:'export',reviewed:passed});
+    if(rev!==revision)return;
+    await globalThis.FontStudioStrokeAnalysis.renderFont($('source-font-result'),font,reports,controller.signal);
+    if(rev===revision)message('試作字型完成，可以試寫及下載。');
+  }catch(e){if(rev===revision)message(e.message||'AI 筆畫分析未完成。');}
+  finally{worker?.terminate();if(rev===revision){active=null;busy(false);}}
+};

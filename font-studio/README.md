@@ -1,5 +1,23 @@
 # Font Studio · LF adapter
 
+## 2026-12-15｜Source-first 可安裝試作字型
+
+Source-first 的「生成本機試作字型」直接用原稿證據與結構檢查生成 TTF，可以離線式處理原稿且不送外部 AI（首次仍需下載執行資產）。「AI 製作試作字型」沿用原稿裁圖、筆畫庫及結構導引。最多試作十二字 `一二三十工王丨土士干丰井`，實際收錄以本輪有可靠筆畫並通過 AI 審核的字為準。第一輪採 v0.3 平滑輪廓。對需要修正的字使用同一批來源的 v0.2 原稿邊緣輪廓重建，最多複審一輪，保留第一輪通過的字。當 Gemini 無法使用，仍可選擇獨立的本機試作。畫面可試寫並下載 TTF；不以系統回退字型補缺字。輸出保存在本機，沒有加入共用字型庫。
+
+- 正本固定於 Shared Engines `f9914bfd15e76f804b39f8ef710faba3b80bf41e`。既有 Classic TTF 與六字影像預覽可切換比較。
+- [原生 FontTools 測試](https://github.com/DX04L/shared-engines/actions/runs/49341397350)通過 18 項，含真實 TTF 重開、字元映射、Pillow 試寫與 15 項舊影像測試。LF 端點 7 項與既有 AI endpoint suite 通過。Edge 使用替身驗證裁圖、審核、修正、複審、FontFace、篩除未收錄字和下載。
+- [完整 AI 診斷](https://github.com/DX04L/LinFamily/actions/runs/49341935470)在筆畫 API 收到 provider 錯誤，未走完真實審核；本機試作不依賴 Gemini。小字集與合成資料只是研究試作。部署驗證、裝置安裝與真實原稿風格驗收各自記錄。未進行大字庫擴充。回退可還原本候選 PR，保留 Classic 既有流程。
+
+
+## 2026-12-15｜真實 Gemini 驗證與原稿筆畫庫
+
+- [研究預覽 PR #215](https://github.com/DX04L/LinFamily/pull/215)。沿用既有 Gemini Gateway 與金鑰，無需 Font Studio 專用啟用旗標。整張圖請模型標座標的首次測試辨認出四類筆畫，但定位只有 1/4 達門檻。修正座標約定後兩次試跑仍遇到輸出不合格或服務錯誤，已將這條研究路線隔離在診斷分支。
+- 改用本機裁圖與固定 ID，讓模型判斷筆畫類型、曲率、粗細與末端形狀。[真實推論 #49337035197](https://github.com/DX04L/LinFamily/actions/runs/49337035197) 使用既有 Gemini API，`gemini-3.5-flash-lite` 在四張合成單筆畫中辨認橫、豎、撇、點 4/4（輸入 4453、可見輸出 209 tokens）。這是單批合成樣本，未驗證手稿風格或連筆拆解。
+- LF 分支重用 v0.3 樣本提取與重繪，一次最多六張分離橫／豎裁圖送 AI。位置由原稿與本機候選決定，模型回傳固定 ID。筆畫庫分開保留原稿 PNG 裁圖與重繪版本、來源 SHA-256／尺寸／像素框、模型與類型。不確定樣本留在待確認清單，不列入可用樣本。JSON 可供本機下載，不同步至共用字型庫。
+- 本機 6 項新端點測試、既有 LF AI endpoint 回歸與 JS 語法驗證通過。Edge 隔離測試用實際 PNG 編碼與 JSON 下載，worker 與伺服器回應使用替身。完整部署登入、真實手稿與多種類筆畫提取仍待驗證。候選未合併，Classic 與 v0.3 仍可切換。
+- 實際產品端點試跑（Firebase 使用測試替身、Gemini 為真實呼叫）：[第一次](https://github.com/DX04L/LinFamily/actions/runs/49337869157)逾時；將每模型上限由 15 秒調至 30 秒後，[第二次](https://github.com/DX04L/LinFamily/actions/runs/49338050766)收到 Gemini HTTP 200，較緊的裁圖分類 2/4，未達 3/4 門檻。AI 類型與本機候選方向不一致時保留待確認記錄，避免納入筆畫庫。
+- 下一步以實際原稿檢驗筆畫庫，沿用 `stroke_first.py`／`stroke_geometry.py` 評估非橫豎筆畫與自然變體。用既有授權結構 guides 做小批重建，再接 AI 審核修正。回退點為 PR #215 前的 LF main。
+
 ## 2026-12-14 最新 Purpose 與 Codex 交接
 
 **核心正本與完整交接：[Shared Engines / CODEX-HANDOFF.md](https://github.com/DX04L/shared-engines/blob/main/utilities/font-studio/CODEX-HANDOFF.md)**；[最新核心 README](https://github.com/DX04L/shared-engines/blob/main/utilities/font-studio/README.md)。交接提交 488d715ff663f4837a0251f018a00a619076fa6f。優先於本頁歷史 contract。

@@ -107,5 +107,6 @@ $('library-select').onchange=()=>void preview($('library-select').value).catch(e
 $('library-refresh').onclick=()=>void refresh();
 function resize(){const size=$('library-size').value;$('library-phrase').style.fontSize=size+'px';$('library-size-value').textContent=size+' px';}
 $('library-size').oninput=resize;resize();
-global.FontStudioLibrary={acceptGenerated,refresh,authorize};void refresh();
+async function analysisToken(){const member=await authorize(), user=auth.currentUser;if(user?.uid!==member.uid)throw Error('請重新登入。');const token=await user.getIdToken();if(auth.currentUser?.uid!==member.uid)throw Error('請重新登入。');return token;}
+global.FontStudioLibrary={acceptGenerated,refresh,authorize,analysisToken};void refresh();
 })(window);

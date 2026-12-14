@@ -67,12 +67,12 @@ def prepare(gray):
     return groups,dict(upscale=UPSCALE,output_px=192*OUTPUT_SCALE,rejected=rejected)
 
 
-def render(groups):
+def render(groups, guides=None):
     rows=[r for group in groups.values() for r in group]
     if not rows:return {},None
     scale=120/float(np.median([r['length'] for r in rows])); s=OUTPUT_SCALE
     results={}
-    for char,strokes in GUIDES.items():
+    for char,strokes in (GUIDES if guides is None else guides).items():
         canvas=np.zeros((192*s,192*s),np.uint8);used=[];reason=None
         counts={'horizontal':0,'vertical':0}
         for d,x,y,length in strokes:
@@ -90,6 +90,6 @@ def render(groups):
             region=canvas[Y:Y+H,X:X+W];np.maximum(region,patch,out=region);used.append(r['box'])
         if not reason:
             n,_=cv2.connectedComponents((canvas>=128).astype('uint8'),connectivity=8)
-            if n-1!=(len(strokes) if char in '一二三' else 1):reason='筆畫相接或分離不符合試樣結構'
+            if n-1!=(len(strokes) if char in '一二三丨' else 1):reason='筆畫相接或分離不符合試樣結構'
         results[char]=dict(alpha=None if reason else canvas,reason=reason,sources=used)
     return results,scale
