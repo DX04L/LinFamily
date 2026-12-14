@@ -17,8 +17,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/ai-gateway.js?ref=725d3da8aaa71163eb560f138542f43e041aea4b" --jq .content | base64 --decode > gateway.mjs
-          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/font-stroke-analysis.mjs?ref=725d3da8aaa71163eb560f138542f43e041aea4b" --jq .content | base64 --decode > analysis.mjs
+          mkdir -p functions/api functions/_lib
+          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/ai-gateway.js?ref=f41f4330b7fa191f52fc64d5020b67a20ec2a78a" --jq .content | base64 --decode > functions/_lib/ai-gateway.js
+          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/font-stroke-analysis.mjs?ref=f41f4330b7fa191f52fc64d5020b67a20ec2a78a" --jq .content | base64 --decode > functions/_lib/font-stroke-analysis.mjs
+          gh api "repos/$GITHUB_REPOSITORY/contents/functions/api/font-studio-strokes.js?ref=f41f4330b7fa191f52fc64d5020b67a20ec2a78a" --jq .content | base64 --decode > functions/api/font-studio-strokes.js
       - name: Analyze one synthetic source crop
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -49,30 +51,28 @@ jobs:
            } return inside;
           }
           function fixture(stroke){
-           const head=Buffer.alloc(13);head.writeUInt32BE(size);head.writeUInt32BE(size,4);head[8]=8;
-           const rows=Buffer.alloc((size+1)*size);
-           for(let y=0;y<size;y++)for(let x=0;x<size;x++) rows[y*(size+1)+x+1]=contains(stroke.points,x,y)?18:247;
-           return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',deflateSync(rows)),chunk('IEND',Buffer.alloc(0))]);
+           const xs=stroke.points.map(p=>p[0]),ys=stroke.points.map(p=>p[1]);
+           const left=Math.min(...xs)-8,top=Math.min(...ys)-8,w=Math.max(...xs)-left+9,h=Math.max(...ys)-top+9;
+           const head=Buffer.alloc(13);head.writeUInt32BE(w);head.writeUInt32BE(h,4);head[8]=8;
+           const rows=Buffer.alloc((w+1)*h);
+           for(let y=0;y<h;y++)for(let x=0;x<w;x++) rows[y*(w+1)+x+1]=contains(stroke.points,x+left,y+top)?18:247;
+           return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',deflateSync(rows)),chunk('IEND',Buffer.alloc(0))]).toString('base64');
           }
           (async()=>{
-           const {callAI,isAIConfigured}=await import(pathToFileURL(process.cwd()+'/gateway.mjs'));
-           const env={GEMINI_API_KEY:process.env.GEMINI_API_KEY};
-           if(!isAIConfigured(env)) throw Error('existing Gemini secret unavailable');
-           const families=new Set(['horizontal','vertical','falling-left','falling-right','dot','turn','hook','other']);
-           const result=await callAI(env,{
-             task:'font-studio-live-candidate-check',models:['gemini-3.5-flash-lite','gemini-3.8-flash'],json:true,maxOutputTokens:3000,timeoutMs:50000,
-             system:'Classify each numbered image by the visible ink shape. Each shows one isolated mark. In Traditional Chinese describe visible curvature, width and terminals. No OCR or coordinates. Return only JSON: {"strokes":[{"id":1,"family":"horizontal|vertical|falling-left|falling-right|dot|turn|hook|other","detail":"brief description"}]}. Return one row for each id 1–4.',
-             parts:ink.flatMap((stroke,i)=>[{text:'Image '+(i+1)},{image:{mime:'image/png',data:fixture(stroke).toString('base64')}}]),
-             accept:text=>{
-                console.log('Synthetic response:',text);
-                const rows=JSON.parse(text).strokes;
-                if(!Array.isArray(rows)||rows.length!==4||new Set(rows.map(r=>r.id)).size!==4||rows.some(r=>!Number.isInteger(r.id)||r.id<1||r.id>4||!families.has(r.family)||typeof r.detail!=='string'||!r.detail.trim()))return null;
-                return rows;
-             }
-           });
-           if(!result.ok)throw Error('Gemini failed: '+result.errors.map(e=>e.model+':'+e.why+':'+e.detail).join(','));
-           const correct=result.value.filter(r=>ink[r.id-1].family===r.family).length;
-           console.log(JSON.stringify({model:result.model,usage:result.usage,correct,total:ink.length,analysis:result.value},null,2));
-           assert.ok(correct>=3,'need 3 of 4 stroke families');
+           const {onRequestPost}=await import(pathToFileURL(process.cwd()+'/functions/api/font-studio-strokes.js'));
+           const provider=globalThis.fetch;
+           globalThis.fetch=(url,options)=>{
+             if(String(url).startsWith('https://identitytoolkit.googleapis.com/')) return Promise.resolve(Response.json({users:[{email:'test@example.test',localId:'isolated-fixture',emailVerified:true}]}));
+             if(String(url).startsWith('https://firestore.googleapis.com/')) return Promise.resolve(Response.json({fields:{role:{stringValue:'user'}}}));
+             return provider(url,options);
+           };
+           const request=new Request('https://example.test/api/font-studio-strokes',{method:'POST',headers:{'Authorization':'Bearer synthetic-test','Content-Type':'application/json','X-Font-Studio-Consent':'google-crop-v1'},body:JSON.stringify({crops:ink.map(fixture)})});
+           const response=await onRequestPost({request,env:{GEMINI_API_KEY:process.env.GEMINI_API_KEY}});
+           const body=await response.json();
+           console.log(JSON.stringify({status:response.status,...body}));
+           assert.equal(response.status,200);
+           const correct=body.analysis.strokes.filter(r=>r.evidence==='observed'&&r.family===ink[r.id-1].family).length;
+           console.log('Correct observed stroke families: '+correct+'/'+ink.length);
+           assert.ok(correct>=3);
           })().catch(e=>{console.error(e.message);process.exitCode=1;});
           LIVE_PROOF
