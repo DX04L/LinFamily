@@ -5,7 +5,7 @@ function fsSigned() { return request.auth != null && request.auth.token.email_ve
 function fsSuper() { return fsSigned() && request.auth.token.email.lower() in ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']; }
 function fsMember() {
   let m = firestore.get(/databases/(default)/documents/admin_users/$(request.auth.token.email.lower())).data;
-  return fsSigned() && m.get('active', true) == true && m.role in ['admin','viewer','user'];
+  return fsSigned() && m.get('active', true) == true && m.role in ['admin','viewer','user'] && (m.get('forceLogoutAt', null) == null || request.auth.token.auth_time * 1000 >= m.forceLogoutAt.toMillis());
 }
 function fsFont(id) { return firestore.get(/databases/(default)/documents/font_studio_fonts/$(id)).data; }
 match /font-studio/fonts/{file} {
