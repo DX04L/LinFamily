@@ -35,15 +35,17 @@
     } finally { bitmap.close(); }
   }
 
-  async function analyze(prepared, token, signal) {
+  async function send(payload, token, signal) {
     const response = await fetch(new URL('../api/font-studio-strokes', location.href), {
-      method: 'POST', signal, body: JSON.stringify({crops:prepared.samples.map(row=>row.submitted)}),
+      method: 'POST', signal, body: JSON.stringify(payload),
       headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'X-Font-Studio-Consent': 'google-crop-v1' }
     });
     const result = await response.json().catch(() => null);
     if (!response.ok || !result?.analysis) throw Error(errors[result?.why] || 'AI 分析暫時無法完成。');
     return result;
   }
+
+  const analyze = (prepared,token,signal) => send({crops:prepared.samples.map(row=>row.submitted)},token,signal);
 
   function makeLibrary(prepared, result) {
     const byId = new Map(result.analysis.strokes.map(row=>[row.id,row]));
@@ -89,5 +91,72 @@
     node.replaceChildren(title, list, download);
     node.hidden = false;
   }
-  global.FontStudioStrokeAnalysis = { prepare, analyze, makeLibrary, render };
+  const loadImage = src => new Promise((resolve,reject) => {
+    const image = new Image();
+    image.onload=()=>resolve(image);
+    image.onerror=()=>reject(Error('試作字形影像讀取失敗。'));
+    image.src=src;
+  });
+
+  async function reviewFont(glyphs, prepared, library, token, signal) {
+    const rows = Object.entries(glyphs).filter(([,row])=>row.image);
+    if (!rows.length) return {passed:[],revise:[],model:''};
+    const columns=4, cell=112;
+    const sheet=canvas(columns*cell, Math.ceil(rows.length/columns)*cell);
+    const ctx=sheet.getContext('2d');
+    ctx.fillStyle='white';ctx.fillRect(0,0,sheet.width,sheet.height);
+    const images=await Promise.all(rows.map(([,row])=>loadImage(row.image)));
+    images.forEach((image,i)=>{
+      const x=i%columns*cell,y=Math.floor(i/columns)*cell;
+      ctx.drawImage(image,x+12,y+18,88,88);
+      ctx.fillStyle='#111';ctx.font='bold 14px sans-serif';ctx.fillText(String(i+1),x+8,y+16);
+    });
+    const sources = [...new Map(library.samples.map(row=>[row.family,row.id])).values()]
+      .map(id=>prepared.samples.find(row=>row.id===id)?.submitted).filter(Boolean);
+    const result=await send({review:rows.map(([c])=>c).join(''),crops:[sheet.toDataURL('image/png').split(',')[1],...sources]},token,signal);
+    const passed=[],revise=[];
+    for (const {id,decision,detail} of result.analysis.glyphs) {
+      if (decision==='pass') passed.push(rows[id-1][0]);
+      else revise.push({character:rows[id-1][0],detail});
+    }
+    return {passed,revise,model:result.model};
+  }
+
+  let proofFace, proofURL;
+  function clearFont(node) {
+    if (proofFace) document.fonts.delete(proofFace);
+    if (proofURL) URL.revokeObjectURL(proofURL);
+    proofFace=proofURL=null;
+    node.hidden=true;
+    node.replaceChildren();
+  }
+
+  async function renderFont(node, result, reports, signal) {
+    const familyName='source-proof-' + crypto.randomUUID();
+    const blob=new Blob([result.font],{type:'font/ttf'});
+    const face=await new FontFace(familyName,result.font).load();
+    if (signal.aborted) return;
+    clearFont(node);
+    proofFace=face;document.fonts.add(face);
+    proofURL=URL.createObjectURL(blob);
+    const title=document.createElement('b');title.textContent='Source-first 試作字型';
+    const summary=document.createElement('p');
+    summary.textContent='收錄 '+[...result.characters].length+' 字。可試寫 '+result.characters+'。字型只保存在本機。';
+    const input=document.createElement('input');
+    input.setAttribute('aria-label','輸入試作字型已收錄的字');
+    input.value=result.characters;
+    const preview=document.createElement('p');
+    preview.style.fontFamily=familyName;
+    preview.style.fontSize='52px';
+    preview.style.overflowWrap='anywhere';
+    const show=()=>{preview.textContent=[...input.value].filter(c=>c===' '||result.characters.includes(c)).join('');};
+    input.oninput=show;show();
+    const download=document.createElement('a');
+    download.href=proofURL;download.download='Font-Studio-Source-Proof.ttf';download.textContent='下載試作 TTF';
+    const notes=document.createElement('p');
+    notes.textContent=reports.map(r=>'第 '+r.round+' 輪 AI 審核 '+r.model+'，通過 '+r.passed.length+' 字。').join(' ');
+    node.replaceChildren(title,summary,input,preview,download,notes);
+    node.hidden=false;node.scrollIntoView({behavior:'smooth'});
+  }
+  global.FontStudioStrokeAnalysis = { prepare, analyze, makeLibrary, render, reviewFont, renderFont, clearFont };
 })(globalThis);

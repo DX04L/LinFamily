@@ -1,5 +1,13 @@
 # Font Studio · LF adapter
 
+## 2026-12-15｜Source-first 可安裝試作字型
+
+Source-first 的「AI 製作試作字型」沿用原稿裁圖、筆畫庫及結構導引。最多試作十二字 `一二三十工王丨土士干丰井`，實際收錄以本輪有可靠筆畫並通過 AI 審核的字為準。第一輪採 v0.3 平滑輪廓。對需要修正的字使用同一批來源的 v0.2 原稿邊緣輪廓重建，最多複審一輪，保留第一輪通過的字。畫面可試寫並下載 TTF；不以系統回退字型補缺字。輸出保存在本機，沒有加入共用字型庫。
+
+- 正本固定於 Shared Engines `f9914bfd15e76f804b39f8ef710faba3b80bf41e`。既有 Classic TTF 與六字影像預覽可切換比較。
+- [原生 FontTools 測試](https://github.com/DX04L/shared-engines/actions/runs/49341397350)通過 18 項，含真實 TTF 重開、字元映射、Pillow 試寫與 15 項舊影像測試。LF 端點 7 項與既有 AI endpoint suite 通過。Edge 使用替身驗證裁圖、審核、修正、複審、FontFace、篩除未收錄字和下載。
+- 小字集與合成資料只是研究試作。部署驗證、裝置安裝與真實原稿風格驗收各自記錄。未進行大字庫擴充。回退可還原本候選 PR，保留 Classic 既有流程。
+
 
 ## 2026-12-15｜真實 Gemini 驗證與原稿筆畫庫
 

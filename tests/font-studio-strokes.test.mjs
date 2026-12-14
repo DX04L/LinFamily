@@ -71,4 +71,20 @@ test('uses approved fallback on quota and rejects unknown model IDs', async () =
   responses = [fixture,fixture].map(() => ({...fixture,strokes:[{...fixture.strokes[0],id:2}]}));
   assert.deepEqual(await run(),[502,{why:'bad_output'}]);
 });
+test('reviews numbered proof glyphs with source images only and rejects duplicate review IDs', async () => {
+  setup();
+  const crops=[Buffer.from(header).toString('base64'),Buffer.from(header).toString('base64')];
+  const glyphs=[{id:1,decision:'pass',detail:'原稿粗細保留'},{id:2,decision:'revise',detail:'橫筆太接近'}];
+  responses=[{glyphs}];
+  const [status,value]=await run({body:JSON.stringify({crops,review:'一二'})});
+  assert.equal(status,200);
+  assert.deepEqual(value.analysis,{schema:1,glyphs});
+  assert.ok(ai.contents[0].parts[0].text.includes('1:一 2:二'));
+  responses=[{glyphs:[glyphs[0],glyphs[0]]},{glyphs:[glyphs[0],glyphs[0]]}];
+  assert.deepEqual(await run({body:JSON.stringify({crops,review:'一二'})}),[502,{why:'bad_output'}]);
+  const before=models.length;
+  assert.equal((await run({body:JSON.stringify({crops,review:'一月'})}))[0],400);
+  assert.equal(models.length,before);
+});
+
 test.after(() => {globalThis.fetch=realFetch;});
