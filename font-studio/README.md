@@ -1,5 +1,14 @@
 # Font Studio · LF adapter
 
+## 共用字型庫與背景生成（2026-12-14，Firebase 決議）
+
+- 共用唯一字型庫，不依帳號分庫。授權 LF 會員可生成、試寫、下載；只有現有三位 Superuser 可隱藏、取消隱藏、刪除。提交者 UID 僅保護尚未完成的同步交易，不是完成字型的所有權。只同步 TTF，不上傳照片或報告，不採 Quick Drop 或 R2。
+- Firebase Auth 沿用 LF 專案 LOCAL session；Firestore `font_studio_fonts/{uuid}` 索引；Firebase Storage `font-studio/fonts/{uuid}/font.ttf` 檔案；IndexedDB 保留已完成、待同步 TTF，使用原提交帳號重試。以 SDK getBlob 受規則保護的下載，不提供公開下載 URL。
+- **啟用前置作業**：發布根目錄 firestore.rules；將 `firebase-storage.rules.fragment` 合併進現有 Storage 規則，勿覆蓋其他 App；審查所有重疊 allow，確認 Blaze、bucket、CORS、Firestore cross-service IAM，並驗證 Visitor、會員、Superuser 權限。管理者在 Firebase Console 建立 `font_studio_config/library`，欄位 `enabled: true`（boolean）。未啟用先保存本機待同步字型，不寫 Storage。單檔 16 MiB，無全庫配額；需確認帳單與容量。刪除先撤下索引並保留 tombstone，物件刪除失敗可重試，防止原 UUID 復活。已下載檔案無法撤回。
+- LF 外殼保留一個原本的 Font Studio frame，站內切換不主動中止，登出清除。重新整理、關閉 PWA、系統凍結仍可能中斷，尚無中途 checkpoint。已完成字型選擇、試寫、12–96 px、下載與管理。
+- PR #195 R2 候選已由本 Firebase 方案取代，不部署 R2/Worker/DO。Stroke-first 生成引擎不變。main 合併不等於 Firebase 規則發布；Firebase 實機同步、Rules 模擬器／編譯與手機完整生成均待驗收。
+
+
 ## Current development contract — Stroke-first Engine (2026-12-13)
 
 **Goal:** learn the writing style from photographs (handwriting, calligraphy, historical pages or printed samples) and reconstruct unseen Traditional Chinese glyphs on a suitable licensed skeleton. Output installable TTF for MOE 4,808 and extended 13,000. Reading the text is not the objective.
