@@ -275,15 +275,47 @@
     }
     function handwriting(){
       setHead('生字書寫');
-      let idx=Math.max(0,Math.min(L.chars.length-1,Number(ctx.parts[2])||0)), show=false, strokes=[], stroke=null, canvas, submitted=false, busy=false, result='', revision=0, controller=null;
+      const order=mix(L.chars.map((_,i)=>i));
+      const requested=ctx.parts[2]==null?NaN:Number(ctx.parts[2]);
+      const first=Number.isInteger(requested)&&requested>=0&&requested<L.chars.length?requested:null;
+      if(first!==null){order.splice(order.indexOf(first),1);order.unshift(first);}
+      else if(order.length>1&&L.chars[order[0]].c===state.writingLastStart){order.push(order.shift());}
+      state.writingRecognition=state.writingRecognition||{};
+      if(order.length){state.writingLastStart=L.chars[order[0]].c;save();}
+      let idx=0,show=false,strokes=[],stroke=null,canvas,submitted=false,busy=false,result='',revision=0,controller=null;
       function draw(){
-        const c=L.chars[idx], count=Object.keys(state.writing).length;
-        app.innerHTML=`<div class="card"><div class="qhead"><b>生字 ${idx+1}/${L.chars.length}</b><small id="writingCount">已練習 ${count}/${L.chars.length}</small></div><p>請寫出「${esc(c.zy)}」，${zy(c.words[0].replace(c.c,'＿'))}。</p><canvas id="paper" width="320" height="320" aria-label="手寫練習格" style="width:min(100%,320px);aspect-ratio:1;display:block;margin:auto;border:1px solid #8888;border-radius:8px;touch-action:none;background:#fff"></canvas><div class="row" style="flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="undo">復原</button><button class="btn ghost" id="clear">清除</button><button class="btn ghost" id="reveal">${show?'隱藏範字':'顯示範字'}</button></div><p id="model" class="plain">${show||submitted?`正確的字：<b style="font-size:1.8em">${esc(c.c)}</b>　部首：${esc(c.rad)}　${c.total} 畫`:'寫好後，按「我練習好了」辨識並對照。'}</p><p id="writingResult" role="status" class="plain" ${submitted?'':'hidden'}>${esc(result)}</p><div class="row"><button class="btn ghost" id="prev" ${idx===0?'disabled':''}>上一字</button><button class="btn" id="mark">我練習好了</button><button class="btn ghost" id="next" ${idx===L.chars.length-1?'disabled':''}>下一字</button></div><p class="muted">按下完成會將筆畫送往 Google 手寫辨識；結果僅供練習參考，不評分、不扣愛心。</p></div>`;
+        const c=L.chars[order[idx]],total=order.length;
+        const gridStyle='width:100%;max-width:320px;aspect-ratio:1;display:block;box-sizing:border-box;margin:6px auto 0;border:1px solid #8888;border-radius:6px;background:#fff';
+        app.innerHTML=`<div class="card"><div class="qhead"><b>生字 ${idx+1}/${total}</b><small id="writingCount"></small></div><div id="writingProgress" role="group" aria-label="各生字練習進度" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:6px;margin:12px 0"></div><p class="muted" style="font-size:13px;margin:0 0 12px">🟢 辨識正確　🟠 待加強　○ 尚未確認</p><p>請寫出「${esc(c.zy)}」，${zy(c.words[0].replace(c.c,'＿'))}。</p><div id="writingGrids" style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:652px;margin:auto;align-items:start"><div style="min-width:0;text-align:center"><b>我的書寫</b><canvas id="paper" width="320" height="320" aria-label="九宮格手寫練習" style="${gridStyle};touch-action:none"></canvas></div><div id="answerPanel" hidden style="min-width:0;text-align:center"><b>正確的字</b><canvas id="answerPaper" width="320" height="320" style="${gridStyle}"></canvas><div id="answerZhuyin" class="plain" style="font-size:clamp(18px,4vw,26px);font-weight:600;margin-top:6px"></div></div></div><div class="row" style="flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="undo">復原</button><button class="btn ghost" id="clear">清除</button><button class="btn ghost" id="reveal">${show?'隱藏範字':'顯示範字'}</button></div><p id="model" class="plain"></p><p id="writingResult" role="status" class="plain" ${submitted?'':'hidden'}>${esc(result)}</p><div class="row"><button class="btn ghost" id="prev" ${idx===0?'disabled':''}>上一字</button><button class="btn" id="mark">我練習好了</button><button class="btn ghost" id="next" ${idx===total-1?'disabled':''}>下一字</button></div><p class="muted">按下完成會將筆畫送往 Google 手寫辨識；結果僅供練習參考，不評分、不扣愛心。</p></div>`;
         canvas=$('#paper');const pen=canvas.getContext('2d');
-        const redraw=()=>{pen.clearRect(0,0,320,320);pen.strokeStyle='#ddd';pen.lineWidth=1;pen.setLineDash([5,5]);pen.beginPath();pen.moveTo(160,0);pen.lineTo(160,320);pen.moveTo(0,160);pen.lineTo(320,160);pen.stroke();pen.setLineDash([]);if(show){pen.font='240px serif';pen.fillStyle='#ddd';pen.textAlign='center';pen.textBaseline='middle';pen.fillText(c.c,160,168);}pen.strokeStyle='#202020';pen.fillStyle='#202020';pen.lineWidth=5;pen.lineCap='round';pen.lineJoin='round';for(const s of strokes){if(!s.length)continue;pen.beginPath();pen.moveTo(s[0][0],s[0][1]);for(const p of s.slice(1))pen.lineTo(p[0],p[1]);pen.stroke();if(s.length===1){pen.beginPath();pen.arc(s[0][0],s[0][1],2.5,0,Math.PI*2);pen.fill();}}};
-        const pos=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*320/r.height];};
-        const resetResult=()=>{revision++;controller?.abort();controller=null;submitted=false;busy=false;result='';$('#writingResult').hidden=true;$('#writingResult').textContent='';$('#model').innerHTML=show?`正確的字：<b style="font-size:1.8em">${esc(c.c)}</b>　部首：${esc(c.rad)}　${c.total} 畫`:'寫好後，按「我練習好了」辨識並對照。';$('#mark').disabled=false;};
-        canvas.onpointerdown=e=>{if(stroke||busy)return;resetResult();canvas.setPointerCapture(e.pointerId);stroke=[[...pos(e),Date.now()]];strokes.push(stroke);redraw();};canvas.onpointermove=e=>{if(stroke&&canvas.hasPointerCapture(e.pointerId)){stroke.push([...pos(e),Date.now()]);redraw();}};canvas.onpointerup=canvas.onpointercancel=()=>{stroke=null;};
+        const grid=g=>{g.clearRect(0,0,320,320);g.strokeStyle='#c5c5c5';g.lineWidth=1.2;g.setLineDash([5,5]);g.beginPath();for(const t of [320/3,640/3]){g.moveTo(t,0);g.lineTo(t,320);g.moveTo(0,t);g.lineTo(320,t);}g.stroke();g.setLineDash([]);};
+        const glyph=(g,color)=>{g.font='240px "DFKai-SB","BiauKai","Kaiti TC","Noto Serif TC",serif';g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(c.c,160,168);};
+        const redraw=()=>{grid(pen);if(show)glyph(pen,'#ddd');pen.strokeStyle='#202020';pen.fillStyle='#202020';pen.lineWidth=5;pen.lineCap='round';pen.lineJoin='round';for(const s of strokes){if(!s.length)continue;pen.beginPath();pen.moveTo(s[0][0],s[0][1]);for(const p of s.slice(1))pen.lineTo(p[0],p[1]);pen.stroke();if(s.length===1){pen.beginPath();pen.arc(s[0][0],s[0][1],2.5,0,Math.PI*2);pen.fill();}}};
+        const updateAnswer=()=>{
+          const visible=show||submitted, answer=$('#answerPaper');
+          $('#answerPanel').hidden=!visible;
+          $('#writingGrids').style.gridTemplateColumns=visible?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)';
+          $('#model').textContent=visible?`部首：${c.rad}　${c.total} 畫`:'寫好後，按「我練習好了」辨識並對照。';
+          $('#answerZhuyin').textContent=visible?c.zy:'';
+          const g=answer.getContext('2d');grid(g);
+          if(visible){glyph(g,'#202020');answer.setAttribute('aria-label','正確的字：'+c.c+'，注音：'+c.zy);}
+          else answer.removeAttribute('aria-label');
+        };
+        const updateProgress=()=>{
+          const status=i=>state.writingRecognition[L.chars[i].c];
+          const correct=order.filter(i=>status(i)==='ok').length;
+          $('#writingCount').textContent=`已辨識正確 ${correct}/${total}・待確認 ${total-correct} 字`;
+          const progress=$('#writingProgress');progress.innerHTML=order.map((i,n)=>{
+            const s=status(i), color=s==='ok'?'#22824a':s==='bad'?'#c16b16':'var(--sub,#777)', bg=s==='ok'?'#22824a':s==='bad'?'#c16b16':'transparent';
+            const label=s==='ok'?'辨識正確':s==='bad'?'待加強':'尚未確認';
+            return `<button type="button" data-writing-index="${n}" aria-label="第 ${n+1} 字，${label}" ${n===idx?'aria-current="step"':''} style="border:1.5px solid ${color};background:${bg};color:${s?'#fff':'var(--text,#555)'};border-radius:50%;width:34px;height:34px;padding:0;font:inherit;font-size:13px;font-weight:600;justify-self:center;cursor:pointer;${n===idx?'outline:2px solid var(--main,#4678b5);outline-offset:2px':''}">${n+1}</button>`;
+          }).join('');
+          progress.querySelectorAll('[data-writing-index]').forEach(b=>b.onclick=()=>moveTo(+b.dataset.writingIndex));
+        };
+        const pos=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left-canvas.clientLeft)*320/(canvas.clientWidth||r.width),(e.clientY-r.top-canvas.clientTop)*320/(canvas.clientHeight||r.height)];};
+        const resetResult=(keepAnswer=false)=>{revision++;controller?.abort();controller=null;submitted=false;busy=false;result='';$('#writingResult').hidden=true;$('#writingResult').textContent='';if(!keepAnswer)updateAnswer();$('#mark').disabled=false;};
+        const moveTo=n=>{if(stroke||n===idx||n<0||n>=total)return;resetResult();idx=n;show=false;strokes=[];draw();};
+        canvas.onpointerdown=e=>{if(stroke||busy)return;resetResult(true);canvas.setPointerCapture(e.pointerId);stroke=[[...pos(e),Date.now()]];strokes.push(stroke);redraw();};canvas.onpointermove=e=>{if(stroke&&canvas.hasPointerCapture(e.pointerId)){stroke.push([...pos(e),Date.now()]);redraw();}};canvas.onpointerup=canvas.onpointercancel=()=>{stroke=null;};
         $('#undo').onclick=()=>{if(busy||stroke)return;resetResult();strokes.pop();redraw();};$('#clear').onclick=()=>{if(stroke)return;resetResult();strokes=[];redraw();};
         $('#reveal').onclick=()=>{if(busy||stroke)return;show=!show;draw();};
         $('#mark').disabled=busy;
@@ -292,11 +324,10 @@
           if(!strokes.length)return toast('先練習寫字，再記錄喔。');
           submitted=true;busy=true;result='正在辨識你的字…';
           state.writing[c.c]=true;save();
-          $('#writingCount').textContent=`已練習 ${Object.keys(state.writing).length}/${L.chars.length}`;
-          $('#model').innerHTML=`正確的字：<b style="font-size:1.8em">${esc(c.c)}</b>　部首：${esc(c.rad)}　${c.total} 畫`;
+          updateAnswer();
           const target=$('#writingResult');target.hidden=false;target.textContent=result;
           $('#mark').disabled=true;
-          const ticket=++revision, aborter=new AbortController();controller=aborter;
+          const ticket=++revision,aborter=new AbortController();controller=aborter;
           const ink=strokes.map(s=>[s.map(p=>Math.round(p[0])),s.map(p=>Math.round(p[1])),s.map(p=>p[2])]);
           const timer=setTimeout(()=>aborter.abort(),12000);
           let candidates=null;
@@ -305,12 +336,13 @@
           if(ticket!==revision||!app.contains(target))return;
           busy=false;controller=null;$('#mark').disabled=false;
           const top=Array.isArray(candidates)?candidates[0]:null;
+          if(top){state.writingRecognition[c.c]=top===c.c?'ok':'bad';save();updateProgress();}
           result=candidates===null?'辨識服務暫時無法連線，請對照正確的字，或再按一次辨識。':!top?'沒有辨識出字，請再試一次。':top===c.c?`辨識結果：${top} ✓　辨識一致！`:`辨識結果：${top}　和正確的字不同，請對照後再練習。`;
           target.textContent=result;
         };
-        const move=n=>{if(stroke)return;resetResult();idx+=n;show=false;strokes=[];draw();};$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);redraw();
+        $('#prev').onclick=()=>moveTo(idx-1);$('#next').onclick=()=>moveTo(idx+1);redraw();updateAnswer();updateProgress();
       }
-      draw();
+      if(order.length)draw();else app.textContent='本課尚無生字資料。';
     }
     function expression(sentenceOnly=false){
       setHead(sentenceOnly?'造句練習':'語文表達');
