@@ -1,18 +1,26 @@
 """Cloud Run / local QT entrypoint. Does not fetch code from GitHub."""
 import os
+import json
 import sys
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import firebase_admin
-from firebase_admin import firestore
+from firebase_admin import firestore, credentials
 from automation_runner import emit, run_steps
 
 def main():
     project = os.environ.get("QT_FIREBASE_PROJECT")
     if not project:
         raise RuntimeError("QT_FIREBASE_PROJECT is required")
-    firebase_admin.initialize_app(options={"projectId": project})
+    raw = os.environ.get("FIREBASE_SERVICE_ACCOUNT")
+    if raw:
+        identity = json.loads(raw)
+        if identity.get("project_id") != project:
+            raise RuntimeError("Service account project mismatch")
+        firebase_admin.initialize_app(credentials.Certificate(identity), {"projectId": project})
+    else:
+        firebase_admin.initialize_app(options={"projectId": project})
     db = firestore.client()
     lease = db.collection("automation_leases").document("daily-qt")
     token = uuid.uuid4().hex
@@ -30,17 +38,18 @@ def main():
             tx.delete(lease)
     if not acquire(db.transaction()):
         emit("job_skipped", reason="lease_held")
-        return 0
+        return 75
     try:
         taipei = timezone(timedelta(hours=8))
         today = datetime.now(taipei).date()
         env = dict(os.environ, QT_RETRY_IF_MISSING="true", QT_DATE=today.isoformat(), QT_YOUTUBE_ONLY="false")
         env.pop("QT_RECHECK_DATE", None)
-        env.pop("FIREBASE_SERVICE_ACCOUNT", None)
         script = str(Path(__file__).resolve().parent / "daily_qt.py")
         tomorrow = dict(env, QT_DATE=(today+timedelta(days=1)).isoformat(), QT_YOUTUBE_ONLY="true")
-        return run_steps([("today", [sys.executable,script],env,900,True),
-                          ("tomorrow", [sys.executable,script],tomorrow,600,False)])
+        steps = [("today", [sys.executable,script],env,900,True)]
+        if os.environ.get("QT_PREFETCH_TOMORROW", "true") == "true":
+            steps.append(("tomorrow", [sys.executable,script],tomorrow,600,False))
+        return run_steps(steps)
     finally:
         release(db.transaction())
 

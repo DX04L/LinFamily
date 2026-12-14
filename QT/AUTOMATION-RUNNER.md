@@ -1,4 +1,8 @@
-# QT autonomous runner — candidate, not deployed
+# QT autonomous runner — local-first candidate
+
+**Primary path: [Windows Local Runner](windows/README.md).** The Cloud Run procedure retained below is a future opt-in fallback. Do not create cloud resources or enable billing for the QT pilot.
+
+## Archived cloud fallback (not activated)
 Canonical engine: DX04L/shared-engines@a1da2478f6ebe7e13f471bfddf4b2ff4cd824a22 / engines/automation/runner.py (vendored byte-for-byte).
 Existing QT sources, schema and seven-published-entry retention remain authoritative. UI date fix independent of runner activation.
 
