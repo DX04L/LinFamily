@@ -28,7 +28,7 @@ async function getBackend(){
  })().catch(e=>{connecting=null;throw e});
  return connecting;
 }
-function lock(){sequence++;clearPreview();rows=[];cloudRows=[];pendingRows=[];canManage=false;verifiedUid=null;render(false);status('請登入 LF 使用共用字型庫。');}
+function lock(){sequence++;try{global.dispatchEvent(new Event('font-studio-auth-lock'))}catch{};clearPreview();rows=[];cloudRows=[];pendingRows=[];canManage=false;verifiedUid=null;render(false);status('請登入 LF 使用共用字型庫。');}
 async function authorize(){const service=await getBackend(),m=await service.member();verifiedUid=m.uid;return m;}
 function clearPreview(){
  if(previewFace)document.fonts.delete(previewFace);previewFace=null;
@@ -41,7 +41,7 @@ function render(superuser){
  for(const row of rows){
   if(row.state!=='deleted')select.add(new Option(row.name+(row.state==='deleted'?'（已刪除，待清理）':row.hidden?'（隱藏）':'')+(row.local?'（本機待同步）':''),row.id));
   const line=document.createElement('div');line.className='library-row';
-  const title=document.createElement('span');title.textContent=row.name+(row.hidden?'（隱藏）':'')+(row.local?'（本機待同步）':'')+' · '+({proof:'試樣',moe:'4,808 字',extended:'13,000 字'}[row.scope]||'');line.append(title);
+  const title=document.createElement('span');title.textContent=row.name+(row.state==='deleted'?'（已刪除，待清理）':row.hidden?'（隱藏）':'')+(row.local?'（本機待同步）':'')+' · '+({proof:'試樣',moe:'4,808 字',extended:'13,000 字'}[row.scope]||'');line.append(title);
   const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>void fn().catch(e=>status(e.message));line.append(b);};
   if(row.state!=='deleted'){
   button('試寫',async()=>{select.value=row.id;await preview(row.id);});
@@ -92,10 +92,11 @@ async function refresh(){
  }
  finally{refreshing=false;if(refreshAgain){refreshAgain=false;void refresh();}}
 }
-async function acceptGenerated(bytes,scope){
+async function acceptGenerated(bytes,scope,publisher){
  try{
-  const m=await authorize(),created=Date.now(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
-  const record={id:crypto.randomUUID(),scope,created,publisher:m.uid,hash,name:'Font Studio '+new Date(created).toLocaleString('zh-TW',{hour12:false}),blob:new Blob([bytes],{type:'font/ttf'})};
+  if(!publisher)throw Error('缺少已驗證的提交者');
+  const created=Date.now(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+  const record={id:crypto.randomUUID(),scope,created,publisher,hash,name:'Font Studio '+new Date(created).toLocaleString('zh-TW',{hour12:false}),blob:new Blob([bytes],{type:'font/ttf'})};
   await put(record);
   status('字型已暫存於本機，正在同步共用字型庫…');
   await refresh();
