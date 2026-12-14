@@ -7,6 +7,7 @@ let pageReview=null
 function message(s){$('msg').textContent=s}
 function busy(active){
   generating=active
+  $('source-analyze').disabled=active||!picker?.getItems().length
   picker?.setDisabled(active)
   for(const id of ['scope','labels','font-name','engine-mode']) $(id).disabled=active
   $('go').disabled=active||!picker?.getItems().length
@@ -17,6 +18,7 @@ function busy(active){
 }
 function clearResult(){
   clearSourceResult();
+  $('source-ai-result').replaceChildren();$('source-ai-result').hidden=true;
   $('result').hidden=true
   if(face) document.fonts.delete(face)
   for(const id of ['save','report']) URL.revokeObjectURL($(id).href)
@@ -33,6 +35,7 @@ async function selectPhoto(item){
   clearResult()
   ready=false
   $('go').disabled=!item
+  $('source-analyze').disabled=!item
   const saved=labelsByPhoto.get(currentPhoto)
   $('labels').value=saved?.file===currentFile?saved.text:''
   const file=currentFile
@@ -223,6 +226,7 @@ function syncEngine(){
   const source=$('engine-mode').value==='source';
   $('classic-settings').hidden=source;$('source-mode-note').hidden=!source;
   $('scan-pages').hidden=source;
+  $('source-ai-controls').hidden=!source;
   $('page-review').hidden=source||!pageReview;
   $('go').textContent=source?'生成原稿試樣':'生成字體';
 }
@@ -260,3 +264,22 @@ $('go').onclick=async()=>{
   finally{worker?.terminate();if(rev===revision){active=null;busy(false);syncEngine();}}
 };
 syncEngine();
+
+$('source-analyze').onclick=async()=>{
+  if(generating||picker.isEditing()||!currentFile||$('engine-mode').value!=='source')return;
+  if(!confirm('將目前選取的影像縮至最長邊 1024 px 後送往 Google Gemini 免費服務。Google 可能使用提交內容改善服務。請先裁切所需局部，並僅提交可分享的原稿。是否繼續？'))return;
+  const file=currentFile,rev=++revision,controller=new AbortController();
+  active={terminate:()=>controller.abort()};
+  clearResult();busy(true);message('正在準備筆畫分析…');
+  try{
+    const token=await globalThis.FontStudioLibrary.analysisToken();
+    const {canvas,blob}=await globalThis.FontStudioStrokeAnalysis.prepare(file);
+    if(rev!==revision)return;
+    message('Google Gemini 正在分析原稿筆畫…');
+    const result=await globalThis.FontStudioStrokeAnalysis.analyze(blob,token,controller.signal);
+    if(rev!==revision)return;
+    globalThis.FontStudioStrokeAnalysis.render($('source-ai-result'),canvas,result);
+    message('AI 筆畫分析完成。');
+  }catch(e){if(rev===revision)message(e.message||'AI 筆畫分析未完成。');}
+  finally{if(rev===revision){active=null;busy(false);}}
+};
