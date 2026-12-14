@@ -1,0 +1,82 @@
+name: Font Studio production font smoke
+on:
+  push:
+    branches: [codex/font-studio-live-gemini-check]
+    paths: ['.github/workflows/source-font-domain-check.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install browser test dependency
+        run: |
+          npm install --no-audit --no-fund playwright
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install chromium
+          fi
+      - name: Wait for the production asset revision
+        run: |
+          for i in $(seq 1 24); do
+            if curl -fsS --max-time 8 'https://linfamily.pages.dev/font-studio/?source-font-release=20a7404' | grep -F '0.6-source-font2'; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Use the actual published Worker and browser font loader
+        run: |
+          node <<'NODE'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+           const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,headless:true});
+           try {
+            const page=await browser.newPage();
+            page.on('response',r=>{if(r.status()>=400 && /pyodide|source-proof|source_font_proof/.test(r.url()))console.log('asset HTTP',r.status(),r.url());});
+            page.on('console',msg=>{if(msg.type()==='error')console.log('[browser]',msg.text().slice(0,200));});
+            await page.goto('https://linfamily.pages.dev/font-studio/',{waitUntil:'domcontentloaded',timeout:45000});
+            assert.equal(await page.getByRole('button',{name:'AI 製作試作字型'}).count(),1);
+            const output=await page.evaluate(async()=>{
+             const canvas=document.createElement('canvas');
+             canvas.width=canvas.height=512;
+             const ctx=canvas.getContext('2d');
+             ctx.fillStyle='#fff';ctx.fillRect(0,0,512,512);ctx.fillStyle='#000';
+             function fill(points){ctx.beginPath();for(const [i,p] of points.entries())i?ctx.lineTo(...p):ctx.moveTo(...p);ctx.closePath();ctx.fill();}
+             for(const [x,y,w] of [[38,65,125],[63,137,103],[101,213,150]])fill([[x,y],[x+w/2,y-5],[x+w,y],[x+w,y+10],[x,y+5]]);
+             for(const [x,y,h] of [[320,25,128],[370,129,105],[420,270,150]])fill([[x,y],[x+10,y],[x+10,y+h],[x+2,y+h],[x+3,y+h/2]]);
+             const image=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+             const worker=new Worker('source-proof-worker.js?v=6');
+             const call=(payload,transfer=[])=>new Promise((resolve,reject)=>{
+               const timer=setTimeout(()=>reject(Error('Worker timeout')),100000);
+               worker.onmessage=({data})=>{
+                 if(data.error){clearTimeout(timer);reject(Error(data.error));}
+                 if(data.result){clearTimeout(timer);resolve(data.result);}
+               };
+               worker.onerror=e=>{clearTimeout(timer);reject(Error(e.message));};
+               worker.postMessage(payload,transfer);
+             });
+             try{
+              const first=await image.arrayBuffer();
+              const samples=await call({bytes:first,strokeSamplesOnly:true},[first]);
+              const boxes=Object.values(samples.groups).flat().map(row=>row.box);
+              if(boxes.length<2)throw Error('Synthetic stroke evidence missing');
+              const second=await image.arrayBuffer();
+              const draft=await call({fontStep:'draft',bytes:second,boxes},[second]);
+              const reviewed=Object.keys(draft.glyphs).filter(c=>draft.glyphs[c].image);
+              const output=await call({fontStep:'export',reviewed});
+              const face=await new FontFace('published-source-font-check',output.font).load();
+              document.fonts.add(face);
+              return {coverage:output.characters,bytes:output.font.byteLength,status:face.status,magic:Array.from(output.font.subarray(0,4))};
+             }finally{worker.terminate();}
+            });
+            console.log('Production Chromium TTF smoke:',JSON.stringify(output));
+            assert.equal(output.status,'loaded');assert.deepEqual(output.magic,[0,1,0,0]);
+            assert.ok(output.coverage.length>=8);assert.ok(output.bytes>1000);
+           }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
