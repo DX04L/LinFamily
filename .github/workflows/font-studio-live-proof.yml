@@ -67,8 +67,8 @@ jobs:
            if(!isAIConfigured(env)) throw Error('existing Gemini secret unavailable');
            const image=fixture();
            const result=await callAI(env,{
-             task:'font-studio-live-check',models:['gemini-3.5-flash-lite','gemini-3.8-flash'],json:true,maxOutputTokens:3000,timeoutMs:25000,
-             system:strokePrompt,parts:[{image:{mime:'image/png',data:image.toString('base64')}}],accept:acceptStrokeAnalysis
+             task:'font-studio-live-check',models:['gemini-3.5-flash-lite'],json:true,maxOutputTokens:3000,timeoutMs:45000,
+             system:strokePrompt,parts:[{image:{mime:'image/png',data:image.toString('base64')}}],accept:text=>{ console.log('Synthetic response:', text); return acceptStrokeAnalysis(text); }
            });
            if(!result.ok)throw Error('Gemini failed: '+result.why+' '+result.errors.map(e=>e.model+':'+e.why).join(','));
            const metrics=ink.map(s=>({family:s.family,iou:Math.max(0,...result.value.strokes.filter(p=>p.family===s.family&&p.evidence==='observed').map(p=>iou(s.box,p.box)))}));
