@@ -2,7 +2,7 @@
 const LIMIT=16*1024*1024, COL='font_studio_fonts', CFG='font_studio_config';
 const SUPER=new Set(['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']);
 export function createLibrary({auth,db,storage,f,s}){
- const col=f.collection(db,COL),doc=id=>f.doc(db,COL,id),object=id=>s.ref(storage,'font-studio/fonts/'+id+'.ttf');
+ const col=f.collection(db,COL),doc=id=>f.doc(db,COL,id),object=id=>s.ref(storage,'font-studio/fonts/'+id+'/font.ttf');
  const error=(message,status)=>Object.assign(Error(message),{status});
  const current=()=>{const u=auth.currentUser;if(!u?.emailVerified||!u.email)throw error('請先登入 LF。',401);return u};
  const check=uid=>{if(current().uid!==uid)throw error('登入狀態已變更。',401)};
