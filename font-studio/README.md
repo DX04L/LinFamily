@@ -7,6 +7,7 @@
 - 改用本機裁圖與固定 ID，讓模型判斷筆畫類型、曲率、粗細與末端形狀。[真實推論 #49337035197](https://github.com/DX04L/LinFamily/actions/runs/49337035197) 使用既有 Gemini API，`gemini-3.5-flash-lite` 在四張合成單筆畫中辨認橫、豎、撇、點 4/4（輸入 4453、可見輸出 209 tokens）。這是單批合成樣本，未驗證手稿風格或連筆拆解。
 - LF 分支重用 v0.3 樣本提取與重繪，一次最多六張分離橫／豎裁圖送 AI。位置由原稿與本機候選決定，模型回傳固定 ID。筆畫庫分開保留原稿 PNG 裁圖與重繪版本、來源 SHA-256／尺寸／像素框、模型與類型。不確定樣本留在待確認清單，不列入可用樣本。JSON 可供本機下載，不同步至共用字型庫。
 - 本機 6 項新端點測試、既有 LF AI endpoint 回歸與 JS 語法驗證通過。Edge 隔離測試用實際 PNG 編碼與 JSON 下載，worker 與伺服器回應使用替身。完整部署登入、真實手稿與多種類筆畫提取仍待驗證。候選未合併，Classic 與 v0.3 仍可切換。
+- 實際產品端點試跑（Firebase 使用測試替身、Gemini 為真實呼叫）：[第一次](https://github.com/DX04L/LinFamily/actions/runs/49337869157)逾時；將每模型上限由 15 秒調至 30 秒後，[第二次](https://github.com/DX04L/LinFamily/actions/runs/49338050766)收到 Gemini HTTP 200，較緊的裁圖分類 2/4，未達 3/4 門檻。AI 類型與本機候選方向不一致時保留待確認記錄，避免納入筆畫庫。
 - 下一步以實際原稿檢驗筆畫庫，沿用 `stroke_first.py`／`stroke_geometry.py` 評估非橫豎筆畫與自然變體。用既有授權結構 guides 做小批重建，再接 AI 審核修正。回退點為 PR #215 前的 LF main。
 
 ## 2026-12-14 最新 Purpose 與 Codex 交接
