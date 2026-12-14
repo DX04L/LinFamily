@@ -1065,7 +1065,7 @@ async function selectDate(date, animate = true, fallbackToLatest = false) {
     if (!recent.length) {
       const cached = cachedRecent();
       if (cached.some(entry => entry.date === taipeiDate())) { recent = cached; refreshRecent(); }
-      else recent = await readRecentWithin(cached.length ? 6000 : 15000).catch(error => { if (cached.length) return cached; throw error; });
+      else recent = await readRecentWithin(cached.length ? 6000 : 15000).then(fresh => fresh.length ? fresh : cached).catch(error => { if (cached.length) return cached; throw error; });
     }
     if (id !== request) return;
     todayMissing = !recent.some(entry => entry.date === taipeiDate());
@@ -1176,7 +1176,7 @@ selectDate(taipeiDate(), false, true);
 window.addEventListener('online', refreshRecent);
 window.addEventListener('pageshow', event => { if (event.persisted) refreshRecent(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshRecent(); });
-setInterval(() => { if (!document.hidden && navigator.onLine) refreshRecent(); }, 60000);
+setInterval(() => { if (!document.hidden && navigator.onLine) refreshRecent(); }, 300000);
 watchLinFamilyAuth();
 </script>
   <script>
