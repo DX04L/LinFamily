@@ -154,7 +154,7 @@
     const download=document.createElement('a');
     download.href=proofURL;download.download='Font-Studio-Source-Proof.ttf';download.textContent='下載試作 TTF';
     const notes=document.createElement('p');
-    notes.textContent=reports.map(r=>'第 '+r.round+' 輪 AI 審核 '+r.model+'，通過 '+r.passed.length+' 字。').join(' ');
+    notes.textContent=reports.length ? reports.map(r=>'第 '+r.round+' 輪 AI 審核 '+r.model+'，通過 '+r.passed.length+' 字。').join(' ') : '本機結構檢查試作，未送 Google 審核。';
     node.replaceChildren(title,summary,input,preview,download,notes);
     node.hidden=false;node.scrollIntoView({behavior:'smooth'});
   }
