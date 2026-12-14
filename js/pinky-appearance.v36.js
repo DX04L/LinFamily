@@ -53,6 +53,11 @@
     const reach=88*Math.sin(3*Math.asin(69/(2*88)));
     return Math.ceil(24+52+reach);
   }
+  // The uppermost dot needs 36px of centre clearance; the dock top is 24px above its centre.
+  function dockTopClearance() {
+    const reach=88*Math.sin(3*Math.asin(69/(2*88)));
+    return Math.ceil(36+reach-24);
+  }
   function smallMenuShift(anchor, centres, lo, hi) {
     if (!centres.length || centres.length>2 || !centres.every(Number.isFinite)) return 0;
     const first = Math.min(...centres), last = Math.max(...centres);
@@ -101,7 +106,7 @@
       return value;
     };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift, dockBottomClearance, pawPerspective, pickPart, interactionMotion, coordinatedAngle, shortPartClick }; return; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { ease, pose, direction, limbRotation, smallMenuShift, dockBottomClearance, dockTopClearance, pawPerspective, pickPart, interactionMotion, coordinatedAngle, shortPartClick }; return; }
   const script = document.currentScript;
   if (!script || root.__lfPinky36Installed) return;
   root.__lfPinky36Installed = true;
@@ -415,11 +420,11 @@
   }
   function preload(files){return Promise.all(files.map(name=>{const image=new Image();return new Promise((ok,fail)=>{image.onload=()=>image.decode ? image.decode().then(ok,fail) : ok();image.onerror=fail;image.src=asset(name);});}));}
   const wake = () => { if (!frameId && (headReady || main?.getAttribute('aria-expanded')==='true') && !document.hidden) frameId=requestAnimationFrame(tick); };
-  // Constrain only the docked visual top. Keep the native inline top and saved
+  // Constrain both vertical limits of the docked visual top. Keep the native inline top and saved
   // fraction as the source of truth; free/dragged positions are untouched.
   const dockStyles=document.createElement('style');
   const dockSelector='.cab-main:is(.cab-l,.cab-r):not(.cab-lift)[data-lf-pinky-dock]';
-  dockStyles.textContent=dockSelector+'{top:min(var(--lf-pinky-native-top),max(8px,calc(100% - '+dockBottomClearance()+'px - env(safe-area-inset-bottom,0px))))!important}'
+  dockStyles.textContent=dockSelector+'{top:max(8px,min(max(var(--lf-pinky-native-top),'+dockTopClearance()+'px),calc(100% - '+dockBottomClearance()+'px - env(safe-area-inset-bottom,0px))))!important}'
     +dockSelector+'.cab-open{transition-property:width,border-radius,left,transform}';
   document.head.appendChild(dockStyles);
   function syncDockTop() {
