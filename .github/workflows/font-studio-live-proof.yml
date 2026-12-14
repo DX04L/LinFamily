@@ -17,8 +17,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/ai-gateway.js?ref=$GITHUB_SHA" --jq .content | base64 --decode > gateway.mjs
-          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/font-stroke-analysis.mjs?ref=$GITHUB_SHA" --jq .content | base64 --decode > analysis.mjs
+          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/ai-gateway.js?ref=725d3da8aaa71163eb560f138542f43e041aea4b" --jq .content | base64 --decode > gateway.mjs
+          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/font-stroke-analysis.mjs?ref=725d3da8aaa71163eb560f138542f43e041aea4b" --jq .content | base64 --decode > analysis.mjs
       - name: Analyze one synthetic source crop
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
