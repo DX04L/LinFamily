@@ -18,9 +18,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p functions/api functions/_lib
-          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/ai-gateway.js?ref=f41f4330b7fa191f52fc64d5020b67a20ec2a78a" --jq .content | base64 --decode > functions/_lib/ai-gateway.js
-          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/font-stroke-analysis.mjs?ref=f41f4330b7fa191f52fc64d5020b67a20ec2a78a" --jq .content | base64 --decode > functions/_lib/font-stroke-analysis.mjs
-          gh api "repos/$GITHUB_REPOSITORY/contents/functions/api/font-studio-strokes.js?ref=f41f4330b7fa191f52fc64d5020b67a20ec2a78a" --jq .content | base64 --decode > functions/api/font-studio-strokes.js
+          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/ai-gateway.js?ref=33c3af4cb4762dc6d9952294ca5a5970ae781c97" --jq .content | base64 --decode > functions/_lib/ai-gateway.js
+          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/font-stroke-analysis.mjs?ref=33c3af4cb4762dc6d9952294ca5a5970ae781c97" --jq .content | base64 --decode > functions/_lib/font-stroke-analysis.mjs
+          gh api "repos/$GITHUB_REPOSITORY/contents/functions/api/font-studio-strokes.js?ref=33c3af4cb4762dc6d9952294ca5a5970ae781c97" --jq .content | base64 --decode > functions/api/font-studio-strokes.js
       - name: Analyze one synthetic source crop
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -64,7 +64,7 @@ jobs:
            globalThis.fetch=(url,options)=>{
              if(String(url).startsWith('https://identitytoolkit.googleapis.com/')) return Promise.resolve(Response.json({users:[{email:'test@example.test',localId:'isolated-fixture',emailVerified:true}]}));
              if(String(url).startsWith('https://firestore.googleapis.com/')) return Promise.resolve(Response.json({fields:{role:{stringValue:'user'}}}));
-             return provider(url,options);
+             return provider(url,options).then(response=>{ console.log('Gemini HTTP status:',response.status);return response; });
            };
            const request=new Request('https://example.test/api/font-studio-strokes',{method:'POST',headers:{'Authorization':'Bearer synthetic-test','Content-Type':'application/json','X-Font-Studio-Consent':'google-crop-v1'},body:JSON.stringify({crops:ink.map(fixture)})});
            const response=await onRequestPost({request,env:{GEMINI_API_KEY:process.env.GEMINI_API_KEY}});
