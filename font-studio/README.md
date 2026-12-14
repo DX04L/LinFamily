@@ -42,7 +42,7 @@ No further investment in compulsory OCR, complex reading order, mandatory per-ch
 - Git checkout failed DNS again; deployed assets and real browser runtime not exercised. Keep PR draft; full worker and genuine image/style acceptance remain required. No production change, no Actions intentionally triggered, no private photos or TTF committed. Stroke-first research remains separate: Shared Engines PR #25, commit 9ff98272cde8a809fd66abcc8d443dd8a7d48a31.
 
 ## 2026-12-14 integration
-- Preserve Firebase shared library, authorization, background keepalive and size controls from main; pass the verified export family name to the shared library metadata. No Firebase rules changes. User accepts continuous development releases after technical verification; final style acceptance remains on the actual website. Exact engine and Python sources retained from PR #196; merged JS syntax and control presence checked. Full Pyodide/device run remains unverified.
+- Preserve Firebase shared library, authorization, background keepalive and size controls from main; pass the verified export family name to the shared library metadata. No Firebase rules changes. User accepts continuous development releases after technical verification; final style acceptance remains on the actual website. Exact engine and Python sources retained from PR #196; merged JS syntax and control presence checked. Mock UI/worker integration: five cases passed (manual and page flow, NFC normalization, blank/control-character rejection, reserved filename); library metadata preserves the custom family name and publisher. Full Pyodide/device run remains unverified.
 
 ## Historical implementation and validation notes
 
