@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { onRequestPost } from '../functions/api/font-studio-strokes.js';
+
+const fixture = {style:'起端厚，末端尖',strokes:[{family:'horizontal',box:[10,20,990,300],evidence:'observed',detail:'先粗後細'}]};
+const header = Uint8Array.from([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,0,64,0,0,0,32,8,2,0,0,0,0,0,0,0]);
+const env = { FONT_STUDIO_AI_FREE_TIER:'verified', GEMINI_API_KEY:'test', AI_MODELS:'never-use-this-model' };
+const token = 'header.' + Buffer.from(JSON.stringify({auth_time:1710000000})).toString('base64url') + '.signature';
+const request = (options = {}) => new Request('https://example.test/api/font-studio-strokes', {
+  method:'POST', body:options.body ?? header,
+  headers:{ Authorization:'Bearer '+token, 'Content-Type':'image/png', 'X-Font-Studio-Consent':'google-crop-v1', ...options.headers }
+});
+const json = (value, status = 200) => Response.json(value,{status});
+let ai, role, models, responses;
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, init = {}) => {
+  if (url.includes('identitytoolkit')) return json({users:[{email:'member@example.test', localId:'u',emailVerified:true}]});
+  if (url.includes('firestore')) return json({fields:{role:{stringValue:role}}});
+  assert.ok(url.includes('generativelanguage.googleapis.com'));
+  models.push(url.split('/models/')[1].split(':')[0]);
+  ai = JSON.parse(init.body);
+  const next = responses.shift();
+  return next instanceof Response ? next : json({candidates:[{content:{parts:[{text:JSON.stringify(next)}]}}]});
+};
+
+async function run(options = {}, environment = env) {
+  const response = await onRequestPost({request:request(options),env:environment});
+  return [response.status, await response.json()];
+}
+function setup() { ai=undefined;models=[];role='user';responses=[fixture]; }
+test('rejects missing bearer token and missing image consent', async () => {
+  setup();
+  assert.equal((await run({headers:{Authorization:''}}))[0],401);
+  assert.equal((await run({headers:{'X-Font-Studio-Consent':''}}))[0],400);
+  assert.equal(models.length,0);
+});
+test('rejects nonmembers and keeps unverified billing out of the Gateway', async () => {
+  setup();
+  role='visitor'; assert.equal((await run())[0],403);
+  role='user'; assert.deepEqual(await run({}, {GEMINI_API_KEY:'test'}), [503,{why:'free_tier_unverified'}]);
+  assert.equal(models.length,0);
+});
+test('rejects wrong type, oversized streamed data and invalid dimensions', async () => {
+  setup();
+  assert.equal((await run({headers:{'Content-Type':'image/jpeg'}}))[0],415);
+  assert.equal((await run({body:new Uint8Array(1024*1024+1)}))[0],400);
+  const wide = header.slice(); new DataView(wide.buffer).setUint32(16,1025);
+  assert.equal((await run({body:wide}))[0],400);
+  assert.equal(models.length,0);
+});
+test('checks limiter before Gemini', async () => {
+  setup();
+  assert.equal((await run({}, {...env,FONT_STUDIO_AI_LIMITER:{limit:async ({key})=>({success:key!=='u'})}}))[0],429);
+  assert.equal(models.length,0);
+});
+test('serializes image through Gateway and returns model, schema and locators', async () => {
+  setup();
+  const [status,value] = await run();
+  assert.equal(status,200);
+  assert.deepEqual(value.analysis,{schema:1,...fixture});
+  assert.deepEqual([value.width,value.height],[64,32]);
+  assert.deepEqual(ai.contents[0].parts[0],{inlineData:{mimeType:'image/png',data:Buffer.from(header).toString('base64')}});
+  assert.equal(ai.generationConfig.responseMimeType,'application/json');
+  assert.deepEqual(models,['gemini-3.5-flash-lite']);
+});
+test('uses approved fallback on quota and rejects out-of-bounds model output', async () => {
+  setup();
+  responses = [json({},429),fixture];
+  assert.equal((await run())[0],200);
+  assert.deepEqual(models,['gemini-3.5-flash-lite','gemini-3.8-flash']);
+  responses = [fixture,fixture].map(() => ({...fixture,strokes:[{...fixture.strokes[0],box:[10,20,990,1001]}]}));
+  assert.deepEqual(await run(),[502,{why:'bad_output'}]);
+});
+test.after(() => {globalThis.fetch=realFetch;});

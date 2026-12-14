@@ -1,5 +1,13 @@
 # Font Studio · LF adapter
 
+
+## 2026-12-14｜AI 原稿筆畫分析候選
+
+- LinFamily 候選分支 `codex/font-studio-stroke-analysis`。Source-first 增加獨立分析按鈕。照片先轉為最長邊 1024 px 的 PNG，送交前逐次確認，並透過既有 Gateway 取得具原圖座標的筆畫描述。畫面標示模型判斷的可見筆畫與推論區域。現有 Classic、六字 Source-first v0.3、共用字型庫照原路徑執行。分析資料只在當次畫面顯示。
+- 最新 LF main 的 Gateway vendor 已有圖片序列化（造句用），與 Shared Engines 正本有差異。這輪直接重用 LF vendor（blob `c2d0b98df053fde5dcf35761115bb8612b3a5799`），未修改共用 Gateway。候選端點使用同一 Gemini 金鑰與 Font Studio 專用遞補名單，僅在部署確認該金鑰為免費層後啟用（`FONT_STUDIO_AI_FREE_TIER=verified`）。沒有開啟帳務或切換付費金鑰。
+- 實際本機測試：新端點 6 項與 LF 既有 AI endpoint suite 通過；Shared Engines Gateway baseline suite 通過；前端 3 個 JS 語法檢查通過。測試使用 Gemini/Firebase 替身。真實 Gemini 回應、正式登入、瀏覽器、實際費用與視覺品質待驗證。候選未合併及部署。
+- 下一步：以可分享的原稿局部取得真實模型回應；核對座標及筆畫類型，依原像素提取輪廓及保留自然變體，建立可追溯筆畫庫。再接結構骨架重建、AI 審核和修正，之後才擴字庫。回復點：LF `ba769167a70dcdf8f05c997ad485e50ee43f3d6b`。
+
 ## 2026-12-14 最新 Purpose 與 Codex 交接
 
 **核心正本與完整交接：[Shared Engines / CODEX-HANDOFF.md](https://github.com/DX04L/shared-engines/blob/main/utilities/font-studio/CODEX-HANDOFF.md)**；[最新核心 README](https://github.com/DX04L/shared-engines/blob/main/utilities/font-studio/README.md)。交接提交 488d715ff663f4837a0251f018a00a619076fa6f。優先於本頁歷史 contract。
