@@ -67,9 +67,10 @@ async function selectPhoto(item){
   }catch{if(rev===revision)message('讀不到圖片，請改用 JPEG 或 PNG。')}
 }
 picker=mountPhotoInput($('photo-picker'),{onChange:item=>void selectPhoto(item),onError:message})
+if(typeof window!=='undefined')window.addEventListener('font-studio-auth-lock',()=>{revision++;try{active?.terminate()}catch{}active=null;busy(false);clearResult();resetReview();message('登入狀態已變更，請重新登入 LF。')});
 async function scanPages(autoGenerate=false){
   if(generating||picker.isEditing()||!picker.getItems().length)return
-  if(window.FontStudioLibrary){try{await window.FontStudioLibrary.authorize()}catch(e){return message(e.message)}}
+  if(globalThis.FontStudioLibrary){try{await globalThis.FontStudioLibrary.authorize()}catch(e){return message(e.message)}}
   if(generating)return
   const rev=++revision;clearResult();resetReview();busy(true)
   try{
@@ -102,7 +103,8 @@ $('phrase').oninput=()=>{
 }
 $('go').onclick=async()=>{
   if(generating||picker.isEditing()||!picker.getItems().length)return message('請先完成照片選擇或裁切。')
-  if(window.FontStudioLibrary){try{await window.FontStudioLibrary.authorize()}catch(e){return message(e.message)}}
+  let member
+  if(globalThis.FontStudioLibrary){try{member=await globalThis.FontStudioLibrary.authorize()}catch(e){return message(e.message)}}
   if(generating)return
   let text=$('labels').value.replace(/\s/g,'')
   if(pageReview&&!samePages())resetReview()
@@ -165,7 +167,7 @@ $('go').onclick=async()=>{
       if(!pages)$('labels').value=r.sample_text
       $('summary').textContent='收錄中文 '+r.target_count+' 字，直接取樣 '+r.direct_count+' 字，降低強度 '+r.style_reduced.length+' 字，沿用基礎字形 '+r.style_fallback.length+' 字。'
       $('result').hidden=false
-      void window.FontStudioLibrary?.acceptGenerated(bytes,$('scope').value)
+      void globalThis.FontStudioLibrary?.acceptGenerated(bytes,$('scope').value,member?.uid)
       message(pages?'生成完成；已採用 '+r.sample_count+' 個有效樣本，生成時排除 '+r.rejected_samples.length+' 個不可靠樣本。':'生成完成，請核對辨識文字。')
       $('result').scrollIntoView({behavior:'smooth'})
   }catch(e){
