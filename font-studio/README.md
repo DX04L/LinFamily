@@ -1,5 +1,16 @@
 # Font Studio · LF adapter
 
+## 2026-12-14 最新 Purpose 與 Codex 交接
+
+**核心正本與完整交接：[Shared Engines / CODEX-HANDOFF.md](https://github.com/DX04L/shared-engines/blob/main/utilities/font-studio/CODEX-HANDOFF.md)**；[最新核心 README](https://github.com/DX04L/shared-engines/blob/main/utilities/font-studio/README.md)。交接提交 488d715ff663f4837a0251f018a00a619076fa6f。優先於本頁歷史 contract。
+
+Purpose：從圖片拆解與學習筆畫，盡量保持原稿的風格，套用至結構相近的字形骨架，生成一眼可辨模仿來源的新字型。OCR 非必要；AI 負責需要視覺理解、筆畫判斷、重繪及風格審核的工作，程式負責可靠的影像處理、批次重建、修正及 TTF。允許推翻無效的既有實作。優先沿用既有 AI Gateway（目前 text/audio；尚缺 image parts）；API 管控中樞另案。
+
+目前 adapter：Classic Preview 4 完整 TTF 路徑（風格未獲使用者接受），Source-first v0.3 六字 raster 試樣（PR #212，程式基線 3c9563fd757fcfaa38ddc43f356bf76001c2fa9e）。v0.3 本機合成測試記錄 15/15，實際原稿、線上部署及瀏覽器未驗證；尚未接 AI 或完整 Source-first TTF。使用者已指出 v0.2 抖動、樣本不足及過度工整的問題。下一步先接通 Gateway 影像輸入，再做 AI 筆畫庫、結構重建、小字集可視對比及 AI 審核。研究 preview 可合併 main，保留引擎切換、登入、共用字型庫及回退；共用 Gateway 依正式產品回歸門禁。
+
+以下為歷史與現有 adapter 契約，不應覆蓋最新 Purpose。
+
+
 ## 共用字型庫與背景生成（2026-12-14，Firebase 決議）
 
 - 共用唯一字型庫，不依帳號分庫。授權 LF 會員可生成、試寫、下載；只有現有三位 Superuser 可隱藏、取消隱藏、刪除。提交者 UID 僅保護尚未完成的同步交易，不是完成字型的所有權。只同步 TTF，不上傳照片或報告，不採 Quick Drop 或 R2。
