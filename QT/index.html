@@ -365,6 +365,8 @@ let toastTimer;
 let firestore;
 let firebaseApp;
 let recent = [];
+let followToday = true;
+let lastRefreshDay = '';
 let superuser;
 let englishRevision = 0;
 let todayMissing = false;
@@ -937,8 +939,8 @@ async function watchLinFamilyAuth() {
 }
 
 async function readRecent(serverOnly = false) {
-  const {collection, query, orderBy, limit, getDocs, getDocsFromServer, instance} = await getDatabase();
-  const snapshot = await (serverOnly ? getDocsFromServer : getDocs)(query(collection(instance, collectionName), orderBy('date', 'desc'), limit(9)));
+  const {collection, query, where, orderBy, limit, getDocs, getDocsFromServer, instance} = await getDatabase();
+  const snapshot = await (serverOnly ? getDocsFromServer : getDocs)(query(collection(instance, collectionName), where('date', '<=', taipeiDate()), orderBy('date', 'desc'), limit(7)));
   const list = snapshot.docs.filter(doc => /^\d{4}-\d{2}-\d{2}$/.test(doc.id))
     .map(doc => {
       const data = doc.data();
@@ -979,19 +981,25 @@ function refreshRecent() {
   if (refreshing) return;
   refreshing = true;
   readRecentWithin(20000).then(fresh => {
-    if (!fresh.length || JSON.stringify(fresh) === JSON.stringify(recent)) return;
-    const shown = $('date').dateTime, id = request;
-    recent = fresh;
-    if (id === request) selectDate(shown === taipeiDate() || !current ? taipeiDate() : shown, false, shown === taipeiDate() || !current);
+    const day = taipeiDate();
+    const changedDay = lastRefreshDay !== day;
+    lastRefreshDay = day;
+    const changed = fresh.length && JSON.stringify(fresh) !== JSON.stringify(recent);
+    if (changed) recent = fresh;
+    if (followToday && (changed || changedDay)) selectDate(day, false, true);
+    else if (changed) {
+      const shown = $('date').dateTime;
+      if (recent.some(entry => entry.date === shown)) selectDate(shown, false);
+      else { todayMissing = !recent.some(entry => entry.date === day); updateRetry(); updateDates(); }
+    }
   }).catch(() => {}).finally(() => { refreshing = false; });
 }
 
 const bookShortNames = {"創世記":"創","出埃及記":"出","利未記":"利","民數記":"民","申命記":"申","約書亞記":"書","士師記":"士","路得記":"得","撒母耳記上":"撒上","撒母耳記下":"撒下","列王紀上":"王上","列王紀下":"王下","歷代志上":"代上","歷代志下":"代下","以斯拉記":"拉","尼希米記":"尼","以斯帖記":"斯","約伯記":"伯","詩篇":"詩","箴言":"箴","傳道書":"傳","雅歌":"歌","以賽亞書":"賽","耶利米書":"耶","耶利米哀歌":"哀","以西結書":"結","但以理書":"但","何西阿書":"何","約珥書":"珥","阿摩司書":"摩","俄巴底亞書":"俄","約拿書":"拿","彌迦書":"彌","那鴻書":"鴻","哈巴谷書":"哈","西番雅書":"番","哈該書":"該","撒迦利亞書":"亞","瑪拉基書":"瑪","馬太福音":"太","馬可福音":"可","路加福音":"路","約翰福音":"約","使徒行傳":"徒","羅馬書":"羅","哥林多前書":"林前","哥林多後書":"林後","加拉太書":"加","以弗所書":"弗","腓立比書":"腓","歌羅西書":"西","帖撒羅尼迦前書":"帖前","帖撒羅尼迦後書":"帖後","提摩太前書":"提前","提摩太後書":"提後","提多書":"多","腓利門書":"門","希伯來書":"來","雅各書":"雅","彼得前書":"彼前","彼得後書":"彼後","約翰一書":"約一","約翰二書":"約二","約翰三書":"約三","猶大書":"猶","啟示錄":"啟"};
 function updateDates() {
   const date = $('date').dateTime;
-  const index = recent.findIndex(entry => entry.date === date);
-  $('previous').disabled = index < 0 || index === recent.length - 1;
-  $('next').disabled = index <= 0;
+  $('previous').disabled = !adjacentDate(-1);
+  $('next').disabled = !adjacentDate(1);
   $('date-list').replaceChildren(...recent.map(entry => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -1032,12 +1040,13 @@ function previewDate(data) {
 }
 
 function weekStart(date) {
-  const monday = new Date(date + 'T00:00:00Z');
-  monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
-  return monday.toISOString().slice(0, 10);
+  const sunday = new Date(date + 'T00:00:00Z');
+  sunday.setUTCDate(sunday.getUTCDate() - sunday.getUTCDay());
+  return sunday.toISOString().slice(0, 10);
 }
 
-async function selectDate(date, animate = true, fallbackWithinWeek = false) {
+async function selectDate(date, animate = true, fallbackToLatest = false) {
+  followToday = fallbackToLatest || date === taipeiDate();
   const next = recent.find(entry => entry.date === date);
   if (animate && current && next && current.date !== date) {
     $('date-picker').open = false;
@@ -1048,7 +1057,7 @@ async function selectDate(date, animate = true, fallbackWithinWeek = false) {
   const previousDate = $('date').dateTime;
   $('date-picker').open = false;
   QTReader.clear();
-  if (!fallbackWithinWeek) renderDate($('date'), date);
+  if (!fallbackToLatest) renderDate($('date'), date);
   current = null;
   updateView();
   showStatus('正在讀取靈修內容…');
@@ -1061,9 +1070,8 @@ async function selectDate(date, animate = true, fallbackWithinWeek = false) {
     if (id !== request) return;
     todayMissing = !recent.some(entry => entry.date === taipeiDate());
     updateRetry();
-    const start = fallbackWithinWeek ? weekStart(date) : date;
     const data = recent.find(entry => entry.date === date)
-      || (fallbackWithinWeek ? recent.find(entry => start <= entry.date && entry.date < date) : null);
+      || (fallbackToLatest ? recent.find(entry => entry.date < date) : null);
     const displayedDate = data?.date || date;
     renderDate($('date'), displayedDate);
     current = data;
@@ -1071,8 +1079,8 @@ async function selectDate(date, animate = true, fallbackWithinWeek = false) {
     updateView();
     updateDates();
     if (data && previousDate && previousDate !== displayedDate) window.scrollTo(0, 0);
-    showStatus(!data ? (fallbackWithinWeek ? '本週的靈修尚未更新，可從日期選單查看其他日期。' : '這天沒有靈修資料。')
-      : displayedDate !== date ? '今天的靈修尚未更新，目前顯示本週最近一筆。' : '');
+    showStatus(!data ? (fallbackToLatest ? '目前沒有可讀取的靈修資料，請稍後再試。' : '這天沒有靈修資料。')
+      : displayedDate !== date ? (displayedDate < weekStart(date) ? '今天的靈修尚未更新，目前顯示上週最近一篇。' : '今天的靈修尚未更新，目前顯示最近一篇。') : '');
   } catch {
     if (id !== request) return;
     current = null;
@@ -1083,8 +1091,9 @@ async function selectDate(date, animate = true, fallbackWithinWeek = false) {
 }
 
 function adjacentDate(days) {
-  const index = recent.findIndex(entry => entry.date === $('date').dateTime);
-  return index >= 0 ? recent[index - days] : null;
+  const date = $('date').dateTime;
+  return days < 0 ? recent.find(entry => entry.date < date)
+    : [...recent].reverse().find(entry => entry.date > date);
 }
 
 function shiftDate(days) {
@@ -1162,7 +1171,12 @@ QTReader.init({
 try { if (localStorage.getItem('qt-mode') === 'kids-cute') mode = 'kids-cute'; } catch {}
 setTheme(mode);
 setVerseLang(localLang(null), false);
+lastRefreshDay = taipeiDate();
 selectDate(taipeiDate(), false, true);
+window.addEventListener('online', refreshRecent);
+window.addEventListener('pageshow', event => { if (event.persisted) refreshRecent(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshRecent(); });
+setInterval(() => { if (!document.hidden && navigator.onLine) refreshRecent(); }, 60000);
 watchLinFamilyAuth();
 </script>
   <script>
