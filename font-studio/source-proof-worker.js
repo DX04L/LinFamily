@@ -5,26 +5,29 @@ onmessage=async({data})=>{
     importScripts(cdn+'pyodide.js');
     const py=await loadPyodide({indexURL:cdn});
     await py.loadPackage(['opencv-python','numpy','pillow']);
-    postMessage({status:'正在擷取原稿墨跡…'});
+    postMessage({status:'正在擷取原始墨跡、提高筆畫取樣解析度…'});
     const response=await fetch('source-proof/source_proof.py?v=607fc556',{credentials:'same-origin'});
     if(!response.ok)throw Error('source asset');
     py.FS.writeFile('source_proof.py',new Uint8Array(await response.arrayBuffer()));
+    const refinement=await fetch('source-proof/source_resolution.py?v=39e0ede8',{credentials:'same-origin'});
+    if(!refinement.ok)throw Error('source refinement asset');
+    py.FS.writeFile('source_resolution.py',new Uint8Array(await refinement.arrayBuffer()));
     py.FS.writeFile('photo.bin',new Uint8Array(data.bytes));
     const result=py.runPython(`
 import base64,io,json,sys
 sys.path.insert(0,'.')
 from PIL import Image,ImageOps
-from source_proof import ink_mask,templates,proof
+from source_resolution import prepare,render
 import numpy as np
-def png(mask):
-    image=Image.fromarray(np.where(mask,0,255).astype('uint8'))
+def png(alpha):
+    image=Image.fromarray(255-alpha.astype('uint8'))
     out=io.BytesIO();image.save(out,format='PNG')
     return 'data:image/png;base64,'+base64.b64encode(out.getvalue()).decode('ascii')
 with Image.open('photo.bin') as im:
     if im.width*im.height>8_000_000:raise ValueError('PHOTO_TOO_LARGE')
     a=np.array(ImageOps.exif_transpose(im).convert('L'))
-groups=templates(ink_mask(a));result,scale=proof(groups)
-json.dumps(dict(groups={k:[dict(box=r['box'],image=png(r['mask'])) for r in rows] for k,rows in groups.items()},glyphs={c:dict(reason=r['reason'],image=png(r['mask']) if r['mask'] is not None else None) for c,r in result.items()}),ensure_ascii=False)
+groups,meta=prepare(a);result,scale=render(groups)
+json.dumps(dict(meta=meta,groups={k:[dict(box=r['box'],image=png(r['alpha'])) for r in rows] for k,rows in groups.items()},glyphs={c:dict(reason=r['reason'],image=png(r['alpha']) if r['alpha'] is not None else None) for c,r in result.items()}),ensure_ascii=False)
 `);
     postMessage({result:JSON.parse(result)});
   }catch(e){
