@@ -87,7 +87,8 @@ async function refresh(){
  }catch(e){
   if(uid&&auth?.currentUser?.uid===uid&&verifiedUid===uid&&![401,403].includes(e.status)&&e.code!=='permission-denied'){
     cloudRows=[];canManage=false;pendingRows=(await pending().catch(()=>[])).filter(r=>r.publisher===uid);if(auth.currentUser?.uid===uid&&verifiedUid===uid)render(false);
-  }else lock();
+  }else if(!auth?.currentUser||[401,403].includes(e.status)||e.code==='permission-denied')lock();
+  // Network or SDK failure must not cancel a running generation.
   status((e.message||'字型庫暫不可用')+' 已生成字型可從結果區下載。');
  }
  finally{refreshing=false;if(refreshAgain){refreshAgain=false;void refresh();}}
