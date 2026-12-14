@@ -16,6 +16,7 @@ onmessage=async({data})=>{
     if(!redraw.ok)throw Error('source redraw asset');
     py.FS.writeFile('source_redraw.py',new Uint8Array(await redraw.arrayBuffer()));
     py.FS.writeFile('photo.bin',new Uint8Array(data.bytes));
+    py.globals.set('stroke_samples_only',data.strokeSamplesOnly===true);
     const result=py.runPython(`
 import base64,io,json,sys
 sys.path.insert(0,'.')
@@ -29,7 +30,12 @@ def png(alpha):
 with Image.open('photo.bin') as im:
     if im.width*im.height>8_000_000:raise ValueError('PHOTO_TOO_LARGE')
     a=np.array(ImageOps.exif_transpose(im).convert('L'))
-groups,meta=prepare(a);result,scale=render(groups)
+groups,meta=prepare(a)
+if stroke_samples_only:
+    groups={k:rows[:3] for k,rows in groups.items()}
+    result={}
+else:
+    result,scale=render(groups)
 json.dumps(dict(meta=meta,groups={k:[dict(box=r['box'],image=png(r['alpha'])) for r in rows] for k,rows in groups.items()},glyphs={c:dict(reason=r['reason'],image=png(r['alpha']) if r['alpha'] is not None else None) for c,r in result.items()}),ensure_ascii=False)
 `);
     postMessage({result:JSON.parse(result)});

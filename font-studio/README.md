@@ -1,12 +1,13 @@
 # Font Studio · LF adapter
 
 
-## 2026-12-15｜AI 原稿筆畫分析候選
+## 2026-12-15｜真實 Gemini 驗證與原稿筆畫庫
 
-- [LinFamily 候選 PR #215](https://github.com/DX04L/LinFamily/pull/215)。Source-first 增加獨立分析按鈕。照片先轉為最長邊 1024 px 的 PNG，送交前逐次確認，並透過既有 Gateway 取得具原圖座標的筆畫描述。畫面標示模型判斷的可見筆畫與推論區域。現有 Classic、六字 Source-first v0.3、共用字型庫照原路徑執行。分析資料只在當次畫面顯示。
-- 最新 LF main 的 Gateway vendor 已有圖片序列化（造句用），與 Shared Engines 正本有差異。這輪直接重用 LF vendor（blob `c2d0b98df053fde5dcf35761115bb8612b3a5799`），未修改共用 Gateway。候選端點使用同一 Gemini 金鑰與 Font Studio 專用遞補名單，僅在部署確認該金鑰為免費層後啟用（`FONT_STUDIO_AI_FREE_TIER=verified`）。沒有開啟帳務或切換付費金鑰。
-- 實際本機測試：新端點 6 項與 LF 既有 AI endpoint suite 通過；Shared Engines Gateway baseline suite 通過；前端 3 個 JS 語法檢查通過。以 Edge 跑隔離瀏覽器 smoke，拒絕同意不送請求，同意後實際編碼 PNG 並顯示標框與筆畫描述。API、Firebase 與選圖控制器在隔離測試中使用替身。真實 Gemini 回應、正式登入、部署入口、實際費用與視覺品質待驗證。候選未合併及部署。
-- 下一步：以可分享的原稿局部取得真實模型回應；核對座標及筆畫類型，依原像素提取輪廓及保留自然變體，建立可追溯筆畫庫。再接結構骨架重建、AI 審核和修正，之後才擴字庫。回復點：LF `ba769167a70dcdf8f05c997ad485e50ee43f3d6b`。
+- [研究預覽 PR #215](https://github.com/DX04L/LinFamily/pull/215)。沿用既有 Gemini Gateway 與金鑰，無需 Font Studio 專用啟用旗標。整張圖請模型標座標的首次測試辨認出四類筆畫，但定位只有 1/4 達門檻。修正座標約定後兩次試跑仍遇到輸出不合格或服務錯誤，已將這條研究路線隔離在診斷分支。
+- 改用本機裁圖與固定 ID，讓模型判斷筆畫類型、曲率、粗細與末端形狀。[真實推論 #49337035197](https://github.com/DX04L/LinFamily/actions/runs/49337035197) 使用既有 Gemini API，`gemini-3.5-flash-lite` 在四張合成單筆畫中辨認橫、豎、撇、點 4/4（輸入 4453、可見輸出 209 tokens）。這是單批合成樣本，未驗證手稿風格或連筆拆解。
+- LF 分支重用 v0.3 樣本提取與重繪，一次最多六張分離橫／豎裁圖送 AI。位置由原稿與本機候選決定，模型回傳固定 ID。筆畫庫分開保留原稿 PNG 裁圖與重繪版本、來源 SHA-256／尺寸／像素框、模型與類型。不確定樣本留在待確認清單，不列入可用樣本。JSON 可供本機下載，不同步至共用字型庫。
+- 本機 6 項新端點測試、既有 LF AI endpoint 回歸與 JS 語法驗證通過。Edge 隔離測試用實際 PNG 編碼與 JSON 下載，worker 與伺服器回應使用替身。完整部署登入、真實手稿與多種類筆畫提取仍待驗證。候選未合併，Classic 與 v0.3 仍可切換。
+- 下一步以實際原稿檢驗筆畫庫，沿用 `stroke_first.py`／`stroke_geometry.py` 評估非橫豎筆畫與自然變體。用既有授權結構 guides 做小批重建，再接 AI 審核修正。回退點為 PR #215 前的 LF main。
 
 ## 2026-12-14 最新 Purpose 與 Codex 交接
 

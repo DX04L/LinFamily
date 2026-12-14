@@ -247,7 +247,7 @@ $('go').onclick=async()=>{
   try{
     const bytes=await file.arrayBuffer();
     if(rev!==revision)return;
-    worker=active=new Worker('source-proof-worker.js?v=3');
+    worker=active=new Worker('source-proof-worker.js?v=4');
     const result=await new Promise((resolve,reject)=>{
       worker.onerror=()=>reject(Error('原稿試樣引擎啟動失敗。'));
       worker.onmessage=({data})=>{
@@ -267,19 +267,36 @@ syncEngine();
 
 $('source-analyze').onclick=async()=>{
   if(generating||picker.isEditing()||!currentFile||$('engine-mode').value!=='source')return;
-  if(!confirm('將目前選取的影像縮至最長邊 1024 px 後送往 Google Gemini 免費服務。Google 可能使用提交內容改善服務。請先裁切所需局部，並僅提交可分享的原稿。是否繼續？'))return;
+  if(!confirm('將目前原稿中找到的最多六張筆畫局部裁圖送往 Google Gemini 免費服務。Google 可能使用提交內容改善服務。請先裁切所需局部，並僅提交可分享的原稿。是否繼續？'))return;
   const file=currentFile,rev=++revision,controller=new AbortController();
-  active={terminate:()=>controller.abort()};
+  let worker;
+  active={terminate:()=>{controller.abort();worker?.terminate();}};
   clearResult();busy(true);message('正在準備筆畫分析…');
   try{
     const token=await globalThis.FontStudioLibrary.analysisToken();
-    const {canvas,blob}=await globalThis.FontStudioStrokeAnalysis.prepare(file);
+    if(rev!==revision)return;
+    const bytes=await file.arrayBuffer();
+    if(rev!==revision)return;
+    worker=new Worker('source-proof-worker.js?v=4');
+    const proof=await new Promise((resolve,reject)=>{
+      controller.signal.addEventListener('abort',()=>reject(controller.signal.reason),{once:true});
+      worker.onerror=()=>reject(Error('筆畫試樣引擎啟動失敗。'));
+      worker.onmessage=({data})=>{
+        if(data.error)return reject(Error(data.error));
+        if(data.status)return message(data.status);
+        if(data.result)return resolve(data.result);
+      };
+      worker.postMessage({bytes,strokeSamplesOnly:true},[bytes]);
+    });
+    worker.terminate();
+    const prepared=await globalThis.FontStudioStrokeAnalysis.prepare(file,proof.groups);
     if(rev!==revision)return;
     message('Google Gemini 正在分析原稿筆畫…');
-    const result=await globalThis.FontStudioStrokeAnalysis.analyze(blob,token,controller.signal);
+    const result=await globalThis.FontStudioStrokeAnalysis.analyze(prepared,token,controller.signal);
     if(rev!==revision)return;
-    globalThis.FontStudioStrokeAnalysis.render($('source-ai-result'),canvas,result);
+    const library=globalThis.FontStudioStrokeAnalysis.makeLibrary(prepared,result);
+    globalThis.FontStudioStrokeAnalysis.render($('source-ai-result'),library);
     message('AI 筆畫分析完成。');
   }catch(e){if(rev===revision)message(e.message||'AI 筆畫分析未完成。');}
-  finally{if(rev===revision){active=null;busy(false);}}
+  finally{worker?.terminate();if(rev===revision){active=null;busy(false);}}
 };

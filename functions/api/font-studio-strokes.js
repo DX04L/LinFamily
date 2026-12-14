@@ -30,7 +30,17 @@ async function member(token) {
   return user.localId;
 }
 
-async function readCrop(request) {
+function validPng(data) {
+  if (typeof data !== 'string' || data.length < 44 || data.length > 280_000 || data.length % 4 !== 0 ||
+      !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return false;
+  const header = Uint8Array.from(atob(data.slice(0, 44)), c => c.charCodeAt(0));
+  if (![137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82].every((n,i) => header[i] === n)) return false;
+  const view = new DataView(header.buffer);
+  const width = view.getUint32(16), height = view.getUint32(20);
+  return width >= 8 && height >= 8 && width <= 256 && height <= 256;
+}
+
+async function readCrops(request) {
   if (!request.body || Number(request.headers.get('Content-Length')) > LIMIT) return null;
   const reader = request.body.getReader();
   const bytes = new Uint8Array(LIMIT);
@@ -44,20 +54,18 @@ async function readCrop(request) {
       size += value.length;
     }
   } finally { reader.releaseLock(); }
-  if (size < 33 || ![137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82].every((n, i) => bytes[i] === n)) return null;
-  const header = new DataView(bytes.buffer);
-  const width = header.getUint32(16), height = header.getUint32(20);
-  if (width < 16 || height < 16 || width > 1024 || height > 1024) return null;
-  let binary = '';
-  for (let i = 0; i < size; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + 8192, size)));
-  return { width, height, data: btoa(binary) };
+  let crops;
+  try { ({ crops } = JSON.parse(new TextDecoder().decode(bytes.subarray(0,size))) ?? {}); }
+  catch { return null; }
+  if (!Array.isArray(crops) || crops.length < 1 || crops.length > 6 || !crops.every(validPng)) return null;
+  return crops;
 }
 
 export async function onRequestPost({ request, env }) {
   const token = request.headers.get('Authorization')?.match(/^Bearer (\S+)$/i)?.[1];
   if (!token || token.length > 8192) return reply({ why: 'unauthenticated' }, 401);
   if (request.headers.get('X-Font-Studio-Consent') !== 'google-crop-v1') return reply({ why: 'consent' }, 400);
-  if (request.headers.get('Content-Type') !== 'image/png') return reply({ why: 'invalid_crop' }, 415);
+  if (request.headers.get('Content-Type') !== 'application/json') return reply({ why: 'invalid_crop' }, 415);
   try {
     const uid = await member(token);
     if (!uid) return reply({ why: 'forbidden' }, 403);
@@ -65,19 +73,20 @@ export async function onRequestPost({ request, env }) {
     if (!isAIConfigured(aiEnv)) {
       return reply({ why: 'not_configured' }, 503);
     }
-    const crop = await readCrop(request);
-    if (!crop) return reply({ why: 'invalid_crop' }, 400);
+    const crops = await readCrops(request);
+    if (!crops) return reply({ why: 'invalid_crop' }, 400);
     if (env.FONT_STUDIO_AI_LIMITER && !(await env.FONT_STUDIO_AI_LIMITER.limit({ key: uid })).success) {
       return reply({ why: 'quota' }, 429);
     }
+    const ids = new Set(crops.map((_, i) => i + 1));
     const result = await callAI(aiEnv, {
       task: 'font-studio-strokes', models: MODELS, timeoutMs: 15000, json: true, maxOutputTokens: 3000,
       system: strokePrompt,
-      parts: [{ image: { mime: 'image/png', data: crop.data } }],
-      accept: acceptStrokeAnalysis
+      parts: crops.flatMap((data, i) => [{ text: 'Image ' + (i + 1) }, { image: { mime: 'image/png', data } }]),
+      accept: text => acceptStrokeAnalysis(text, ids)
     });
     if (!result.ok) return reply({ why: result.why }, result.why === 'quota' ? 429 : 502);
-    return reply({ analysis: result.value, model: result.model, width: crop.width, height: crop.height, usage: result.usage });
+    return reply({ analysis: result.value, model: result.model, usage: result.usage });
   } catch {
     return reply({ why: 'service' }, 502);
   }
