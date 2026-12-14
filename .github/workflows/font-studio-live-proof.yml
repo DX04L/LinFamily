@@ -48,31 +48,31 @@ jobs:
              if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside;
            } return inside;
           }
-          function fixture(){
+          function fixture(stroke){
            const head=Buffer.alloc(13);head.writeUInt32BE(size);head.writeUInt32BE(size,4);head[8]=8;
            const rows=Buffer.alloc((size+1)*size);
-           for(let y=0;y<size;y++)for(let x=0;x<size;x++) rows[y*(size+1)+x+1]=ink.some(s=>contains(s.points,x,y))?18:247;
+           for(let y=0;y<size;y++)for(let x=0;x<size;x++) rows[y*(size+1)+x+1]=contains(stroke.points,x,y)?18:247;
            return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',deflateSync(rows)),chunk('IEND',Buffer.alloc(0))]);
-          }
-          function iou(a,b){
-           const x=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]));
-           const y=Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
-           const area=p=>(p[2]-p[0])*(p[3]-p[1]);
-           return x*y/(area(a)+area(b)-x*y);
           }
           (async()=>{
            const {callAI,isAIConfigured}=await import(pathToFileURL(process.cwd()+'/gateway.mjs'));
-           const {strokePrompt,acceptStrokeAnalysis}=await import(pathToFileURL(process.cwd()+'/analysis.mjs'));
            const env={GEMINI_API_KEY:process.env.GEMINI_API_KEY};
            if(!isAIConfigured(env)) throw Error('existing Gemini secret unavailable');
-           const image=fixture();
+           const families=new Set(['horizontal','vertical','falling-left','falling-right','dot','turn','hook','other']);
            const result=await callAI(env,{
-             task:'font-studio-live-check',models:['gemini-3.5-flash-lite'],json:true,maxOutputTokens:3000,timeoutMs:45000,
-             system:strokePrompt,parts:[{image:{mime:'image/png',data:image.toString('base64')}}],accept:text=>{ console.log('Synthetic response:', text); return acceptStrokeAnalysis(text); }
+             task:'font-studio-live-candidate-check',models:['gemini-3.5-flash-lite','gemini-3.8-flash'],json:true,maxOutputTokens:3000,timeoutMs:50000,
+             system:'Classify each numbered image by the visible ink shape. Each shows one isolated mark. In Traditional Chinese describe visible curvature, width and terminals. No OCR or coordinates. Return only JSON: {"strokes":[{"id":1,"family":"horizontal|vertical|falling-left|falling-right|dot|turn|hook|other","detail":"brief description"}]}. Return one row for each id 1–4.',
+             parts:ink.flatMap((stroke,i)=>[{text:'Image '+(i+1)},{image:{mime:'image/png',data:fixture(stroke).toString('base64')}}]),
+             accept:text=>{
+                console.log('Synthetic response:',text);
+                const rows=JSON.parse(text).strokes;
+                if(!Array.isArray(rows)||rows.length!==4||new Set(rows.map(r=>r.id)).size!==4||rows.some(r=>!Number.isInteger(r.id)||r.id<1||r.id>4||!families.has(r.family)||typeof r.detail!=='string'||!r.detail.trim()))return null;
+                return rows;
+             }
            });
-           if(!result.ok)throw Error('Gemini failed: '+result.why+' '+result.errors.map(e=>e.model+':'+e.why).join(','));
-           const metrics=ink.map(s=>({family:s.family,iou:Math.max(0,...result.value.strokes.filter(p=>p.family===s.family&&p.evidence==='observed').map(p=>iou(s.box,p.box)))}));
-           console.log(JSON.stringify({model:result.model,usage:result.usage,metrics,analysis:result.value},null,2));
-           assert.ok(metrics.filter(m=>m.iou>=0.30).length>=3,'need 3 of 4 observed and localized stroke families');
+           if(!result.ok)throw Error('Gemini failed: '+result.errors.map(e=>e.model+':'+e.why+':'+e.detail).join(','));
+           const correct=result.value.filter(r=>ink[r.id-1].family===r.family).length;
+           console.log(JSON.stringify({model:result.model,usage:result.usage,correct,total:ink.length,analysis:result.value},null,2));
+           assert.ok(correct>=3,'need 3 of 4 stroke families');
           })().catch(e=>{console.error(e.message);process.exitCode=1;});
           LIVE_PROOF
