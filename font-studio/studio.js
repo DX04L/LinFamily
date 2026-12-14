@@ -1,13 +1,14 @@
 'use strict'
 const $=id=>document.getElementById(id)
 let active, face, revision=0, supported, picker, currentPhoto=null, currentFile=null, ready=false, generating=false
+let sourceOriginalURL=null;
 const labelsByPhoto=new Map()
 let pageReview=null
 function message(s){$('msg').textContent=s}
 function busy(active){
   generating=active
   picker?.setDisabled(active)
-  for(const id of ['scope','labels','font-name']) $(id).disabled=active
+  for(const id of ['scope','labels','font-name','engine-mode']) $(id).disabled=active
   $('go').disabled=active||!picker?.getItems().length
   $('scan-pages').disabled=active||!picker?.getItems().length
   $('page-review').querySelectorAll('input,button,select').forEach(el=>el.disabled=active)
@@ -15,12 +16,13 @@ function busy(active){
   $('bar').removeAttribute('value')
 }
 function clearResult(){
+  clearSourceResult();
   $('result').hidden=true
   if(face) document.fonts.delete(face)
   for(const id of ['save','report']) URL.revokeObjectURL($(id).href)
 }
 function samePages(){return pageReview&&picker.getItems().length===pageReview.files.length&&picker.getItems().every((item,i)=>item.file===pageReview.files[i]);}
-function resetReview(){pageReview=null;$('page-review').replaceChildren();$('page-review').hidden=true;$('go').textContent='生成字體';}
+function resetReview(){pageReview=null;$('page-review').replaceChildren();$('page-review').hidden=true;$('go').textContent=$('engine-mode').value==='source'?'生成原稿試樣':'生成字體';}
 async function selectPhoto(item){
   if(pageReview&&!samePages())resetReview()
   $('scan-pages').disabled=!picker?.getItems().length
@@ -186,3 +188,75 @@ $('go').onclick=async()=>{
     if(rev===revision){busy(false);active=null}
   }
 }
+
+/* Source-first proof is deliberately isolated from Classic TTF and publication. */
+function clearSourceResult(){
+  $('source-result').hidden=true;
+  $('source-samples').replaceChildren();$('source-glyphs').replaceChildren();
+  $('source-original').removeAttribute('src');
+  if(sourceOriginalURL)URL.revokeObjectURL(sourceOriginalURL);
+  sourceOriginalURL=null;
+}
+function proofImage(uri,alt){
+  if(typeof uri!=='string'||!uri.startsWith('data:image/png;base64,'))throw Error('試樣影像格式錯誤。');
+  const img=document.createElement('img');img.src=uri;img.alt=alt;return img;
+}
+function renderSourceProof(result,file){
+  clearSourceResult();
+  const groups=result.groups||{};const glyphs=result.glyphs||{};
+  let count=0;
+  for(const d of ['horizontal','vertical'])for(const row of groups[d]||[]){
+    $('source-samples').append(proofImage(row.image,d==='horizontal'?'原稿橫筆':'原稿豎筆'));
+  }
+  for(const c of '一二三十工王'){
+    const card=document.createElement('div');card.className='source-card';
+    const title=document.createElement('b');title.textContent=c;card.append(title);
+    if(glyphs[c]?.image){card.append(proofImage(glyphs[c].image,c+' 重建字形'));count++;}
+    else {const p=document.createElement('p');p.textContent=glyphs[c]?.reason||'證據不足';card.append(p);}
+    $('source-glyphs').append(card);
+  }
+  $('source-summary').textContent='橫筆 '+(groups.horizontal?.length||0)+'、豎筆 '+(groups.vertical?.length||0)+'；生成 '+count+'/6 字。';
+  sourceOriginalURL=URL.createObjectURL(file);$('source-original').src=sourceOriginalURL;
+  $('source-result').hidden=false;$('source-result').scrollIntoView({behavior:'smooth'});
+}
+function syncEngine(){
+  const source=$('engine-mode').value==='source';
+  $('classic-settings').hidden=source;$('source-mode-note').hidden=!source;
+  $('scan-pages').hidden=source;
+  $('page-review').hidden=source||!pageReview;
+  $('go').textContent=source?'生成原稿試樣':'生成字體';
+}
+$('engine-mode').onchange=()=>{if(!generating){syncEngine();message('');}};
+const classicGenerate=$('go').onclick;
+$('go').onclick=async()=>{
+  if($('engine-mode').value!=='source')return classicGenerate();
+  if(generating||picker.isEditing()||!currentFile)return message('請先選取一張原稿照片。');
+  const file=currentFile, before=revision;
+  if(file.size>25*1024*1024)return message('請裁切至 25 MB 以內。');
+  try{
+    if(!globalThis.FontStudioLibrary)throw Error('無法驗證登入，請重新開啟 LF。');
+    await globalThis.FontStudioLibrary.authorize();
+  }catch(e){return message(e.message);}
+  if(generating||revision!==before||currentFile!==file||$('engine-mode').value!=='source')return;
+  const rev=++revision;clearResult();busy(true);message('正在載入原稿筆畫引擎…');
+  let worker;
+  try{
+    const bytes=await file.arrayBuffer();
+    if(rev!==revision)return;
+    worker=active=new Worker('source-proof-worker.js?v=1');
+    const result=await new Promise((resolve,reject)=>{
+      worker.onerror=()=>reject(Error('原稿試樣引擎啟動失敗。'));
+      worker.onmessage=({data})=>{
+        if(rev!==revision)return;
+        if(data.error)return reject(Error(data.error));
+        if(data.status)return message(data.status);
+        if(data.result)return resolve(data.result);
+      };
+      worker.postMessage({bytes},[bytes]);
+    });
+    if(rev!==revision)return;
+    renderSourceProof(result,file);message('原稿試樣完成；請比較原稿與重建字形。');
+  }catch(e){if(rev===revision)message(e.message||'原稿試樣未完成。');}
+  finally{worker?.terminate();if(rev===revision){active=null;busy(false);syncEngine();}}
+};
+syncEngine();
