@@ -322,12 +322,15 @@
       next = next || '';
       if (next === key) return;
       unsub?.(); unsub = null;
+      desk.resetLayouts?.();
       key = next; loaded = false; cards = [];
       watchLayouts();
       syncCards(); notice('');
       todoApi?.refresh?.();
       if (!key) return;
+      const active = key, activeSession = layoutSession;
       unsub = o.home().onSnapshot(snap => {
+        if (key !== active || layoutSession !== activeSession) return;
         if (snap.metadata.hasPendingWrites) return;
         if (!snap.exists) { if (!snap.metadata.fromCache) seed(); return; }
         cards = (Array.isArray(snap.data().cards) ? snap.data().cards : []).filter(c => c && c.id && CARD_TYPES[c.type] && !c.hidden);
@@ -344,9 +347,24 @@
     const ls = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } },
       set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} }, del: k => { try { localStorage.removeItem(k); } catch (_) {} } };
     let layoutUnsubs = [], layoutSession = 0, layoutWriteSeq = 0;
+    // A write promise can resolve before its listener catches up.
+    const awaitingEcho = new Map();
+    function canonical(value) {
+      return JSON.stringify(value, (_, v) => v && typeof v === 'object' && !Array.isArray(v)
+        ? Object.fromEntries(Object.keys(v).sort().map(k => [k,v[k]])) : v);
+    }
     function pushLayout(mode, map, t) {
+      const ck = L.cacheKey(mode, key);
+      const pending = {value:canonical(map), acknowledged:false};
+      awaitingEcho.set(ck, pending);
       const dk = L.cacheKey(mode, key) + ':dirty';
-      return L.ref(mode).set({ layout: map, updatedAt: ts() }).then(() => { if (ls.get(dk) === t) ls.del(dk); });
+      return L.ref(mode).set({ layout: map, updatedAt: ts() }).then(() => {
+        pending.acknowledged = true;
+        if (ls.get(dk) === t) ls.del(dk);
+      }, err => {
+        pending.failed = true;
+        throw err;
+      });
     }
     function saveLayout(mode, map) {
       if (!key) return;
@@ -354,9 +372,22 @@
       ls.set(ck, JSON.stringify(map)); ls.set(ck + ':dirty', t);
       return pushLayout(mode, map, t);
     }
+    // Firestore retries outstanding writes itself. Retry rejected writes only.
+    function reconnectLayouts() {
+      if (!L || !key) return;
+      for (const mode of MODES) {
+        const ck = L.cacheKey(mode,key), dirty = ls.get(ck + ':dirty');
+        if (!dirty || !awaitingEcho.get(ck)?.failed) continue;
+        let map;
+        try { map = JSON.parse(ls.get(ck)); } catch (_) { continue; }
+        if (map) pushLayout(mode,map,dirty).catch(err => console.warn('桌面排列補傳失敗',err));
+      }
+    }
+    if (L) globalThis.addEventListener?.('online', reconnectLayouts);
     function watchLayouts() {
       layoutUnsubs.forEach(f => f()); layoutUnsubs = [];
       const session = ++layoutSession;
+      awaitingEcho.clear();
       if (!L || !key) return;
       ls.set(LAST, key);
       MODES.forEach(mode => {
@@ -365,8 +396,34 @@
         if (cached) desk.setLayout(mode, cached);
         const dirty = ls.get(ck + ':dirty');
         if (cached && dirty) pushLayout(mode, cached, dirty).catch(err => console.warn('桌面排列補傳失敗', err));
-        layoutUnsubs.push(L.ref(mode).onSnapshot({includeMetadataChanges:true}, snap => {
+        layoutUnsubs.push(L.ref(mode).onSnapshot({includeMetadataChanges:true}, function receive(snap) {
           if (session !== layoutSession || snap.metadata.hasPendingWrites) return;
+          const data = snap.exists ? snap.data() : null;
+          const stamp = data?.updatedAt?.toMillis?.();
+          if (awaitingEcho.has(ck)) {
+            const pending = awaitingEcho.get(ck);
+            if (snap.metadata.fromCache) return;
+            if (canonical(data?.layout) !== pending.value) {
+              // A concurrent writer may supersede the edit before its echo arrives.
+              // Verify the current document directly before accepting a mismatch.
+              const ref = L.ref(mode);
+              if (pending.acknowledged && ref.get && !pending.checking) {
+                pending.checking = true;
+                ref.get({source:'server'}).then(current => {
+                  if (session !== layoutSession || awaitingEcho.get(ck) !== pending ||
+                      current.metadata.hasPendingWrites || current.metadata.fromCache) return;
+                  awaitingEcho.delete(ck);
+                  receive(current);
+                }).catch(() => {}).finally(() => { pending.checking = false; });
+              }
+              return;
+            }
+            awaitingEcho.delete(ck);
+          }
+          if (Number.isFinite(stamp) && !snap.metadata.fromCache) {
+            if (stamp < Number(ls.get(ck + ':confirmed'))) return;
+            ls.set(ck + ':confirmed', String(stamp));
+          }
           // Never overwrite a local edit made after the listener was attached.
           if (ls.get(ck + ':dirty')) return;
           // Firestore may initially emit an older cached document (or a cache miss).
