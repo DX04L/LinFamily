@@ -8,16 +8,15 @@ function fsMember() {
   return fsSigned() && m.get('active', true) == true && m.role in ['admin','viewer','user'] && (m.get('forceLogoutAt', null) == null || request.auth.token.auth_time * 1000 >= m.forceLogoutAt.toMillis());
 }
 function fsFont(id) { return firestore.get(/databases/(default)/documents/font_studio_fonts/$(id)).data; }
-match /font-studio/fonts/{file} {
-  function id() { return file.replace('[.]ttf$', ''); }
-  function validFile() { return file.matches('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[.]ttf'); }
+match /font-studio/fonts/{id}/font.ttf {
+  function validFile() { return id.matches('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'); }
   function canReadFont() {
-    let d = fsFont(id());
+    let d = fsFont(id);
     return (d.state == 'ready' && (fsSuper() || (fsMember() && d.hidden == false)))
       || (d.state == 'pending' && (fsSuper() || (fsMember() && d.publisher == request.auth.uid)));
   }
   function canCreateFont() {
-    let d = fsFont(id());
+    let d = fsFont(id);
     return (fsSuper() || fsMember()) && d.state == 'pending' && d.publisher == request.auth.uid
       && request.resource.size == d.size && request.resource.size >= 28 && request.resource.size <= 16777216
       && request.resource.contentType == 'font/ttf' && request.resource.metadata.sha256 == d.hash;
@@ -26,5 +25,5 @@ match /font-studio/fonts/{file} {
   allow list: if false;
   allow create: if validFile() && fsSigned() && canCreateFont();
   allow update: if false;
-  allow delete: if validFile() && fsSuper() && fsFont(id()).state == 'deleted';
+  allow delete: if validFile() && fsSuper() && fsFont(id).state == 'deleted';
 }
