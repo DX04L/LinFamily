@@ -15,6 +15,41 @@ service cloud.firestore {
     }
     function isAdmin() { return isSuper() || (isMember() && memberDoc().data.role == 'admin'); }
 
+
+    // Font Studio: common catalog; publisher is an internal upload reservation, not ownership.
+    function fsEnabled() { return get(/databases/$(database)/documents/font_studio_config/library).data.enabled == true; }
+    function fsMember() { return isSuper() || isMember(); }
+    function fsValid(id) {
+      let d = request.resource.data;
+      return id.matches('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+        && d.keys().hasOnly(['name','scope','created','size','hash','publisher','state','hidden','cleanupPending'])
+        && d.keys().hasAll(['name','scope','created','size','hash','publisher','state','hidden','cleanupPending'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 120
+        && d.scope in ['proof','moe','extended'] && d.created is int && d.created > 0
+        && d.size is int && d.size >= 28 && d.size <= 16777216
+        && d.hash is string && d.hash.matches('[0-9a-f]{64}')
+        && d.publisher == request.auth.uid && d.state == 'pending' && d.hidden == false && d.cleanupPending == false;
+    }
+    match /font_studio_config/library {
+      allow get: if fsMember();
+      allow list, write: if false;
+    }
+    match /font_studio_fonts/{id} {
+      allow get: if fsMember() && fsEnabled() && (isSuper() || resource.data.publisher == request.auth.uid || (resource.data.state == 'ready' && resource.data.hidden == false));
+      allow list: if fsMember() && fsEnabled() && (isSuper() || (resource.data.state == 'ready' && resource.data.hidden == false));
+      allow create: if fsMember() && fsEnabled() && fsValid(id);
+      allow update: if fsMember() && fsEnabled() && (
+        (resource.data.publisher == request.auth.uid && resource.data.state == 'pending'
+          && request.resource.data.state == 'ready' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state']))
+        || (isSuper() && resource.data.state == 'ready' && request.resource.data.hidden is bool
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hidden']))
+        || (isSuper() && resource.data.state in ['pending','ready','deleted']
+          && request.resource.data.state == 'deleted' && request.resource.data.hidden == true && request.resource.data.cleanupPending is bool
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','hidden','cleanupPending']))
+      );
+      allow delete: if false; // Tombstones prevent replay of a removed UUID.
+    }
+
     // ---- 快樂小學堂（learn-hannah）----
     // school_users/{email}：role student|guardian|admin、active、name；school_stats/{email}：每個題型答對／答錯彙總；school_backup/{email}：本機進度備份；school_ciquan/{email}：圈詞練習紀錄
     function schoolDoc() { return get(/databases/$(database)/documents/school_users/$(myEmail())); }
