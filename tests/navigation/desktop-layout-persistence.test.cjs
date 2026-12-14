@@ -5,12 +5,12 @@ for(const file of ['desk-cards.v1.js','desk-cards.app-folder.v1.js']) {
   const block=source.slice(source.indexOf('    const L = o.layout'),source.indexOf('    // 開頁面（還沒登入完成）'));
   const store=new Map(), listeners={}, writes=[], applied=[];
   const o={layout:{cacheKey:(m,k)=>m+':'+k,ref:m=>({
-   set:v=>new Promise(resolve=>writes.push({v,resolve})),
+   set:v=>new Promise((resolve,reject)=>writes.push({v,resolve,reject})),
    onSnapshot:(opts,cb,err)=>{assert.equal(opts.includeMetadataChanges,true);listeners[m]={cb,err};return ()=>{};}
   })}};
   const desk={setLayout:(m,v)=>applied.push([m,v])};
   const localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
-  const api=new Function('o','desk','localStorage','ts','initialKey','let key=initialKey; '+block+';return {watchLayouts,saveLayout,setKey:k=>key=k}')(o,desk,localStorage,()=>0,'A');
+  const api=new Function('o','desk','localStorage','ts','initialKey','let key=initialKey; '+block+';return {watchLayouts,saveLayout,reconnectLayouts,setKey:k=>key=k}')(o,desk,localStorage,()=>0,'A');
   const snap=(layout,fromCache=false,hasPendingWrites=false)=>({exists:layout!==null,data:()=>({layout}),metadata:{fromCache,hasPendingWrites}});
   const old={app:{x:0,y:0,w:1,h:1}},fresh={app:{x:2,y:3,w:1,h:1}};
   api.watchLayouts();const first=listeners.desktop.cb;
@@ -27,6 +27,12 @@ for(const file of ['desk-cards.v1.js','desk-cards.app-folder.v1.js']) {
   second(snap(old,true));assert.equal(applied.length,n2);
   second(snap(old));assert.equal(applied.length,n2,"delayed server snapshot after write acknowledgement");
   second(snap(fresh));assert.deepEqual(applied.at(-1)[1],fresh);
+  const offline=api.saveLayout('phone',fresh);
+  writes.at(-1).reject(new Error('offline'));await assert.rejects(offline);
+  const count=writes.length;
+  api.reconnectLayouts();api.reconnectLayouts();assert.equal(writes.length,count+1);
+  assert.deepEqual(writes.at(-1).v.layout,fresh);
+  writes.at(-1).resolve();await Promise.resolve();assert.ok(!store.has('phone:A:dirty'));
   api.setKey('B');api.watchLayouts();const n3=applied.length;
   second(snap(old));assert.equal(applied.length,n3);
  });
@@ -35,7 +41,7 @@ for(const file of ['desktop.v1.js','desktop.app-folder.v1.js']){
  test(file+' persists explicit drag and compact synchronously',()=>{
   const s=fs.readFileSync(path.join(__dirname,'../../shared/desktop',file),'utf8');
   assert.match(s,/justDragged = Date\.now\(\); derived = false; if \(el\) delete temp\[el\.getAttribute\('gs-id'\)\]; queueSave\(\); flushSave\(\)/);
-  assert.match(s,/compact: function \(\) \{ if \(!grid\) return; derived = false; grid\.compact\(\); queueSave\(\); flushSave\(\); \}/);
+  assert.match(s,/compact: function \(\) \{ if \(!grid \|\| !loaded\[mode\]\) return; derived = false; grid\.compact\(\); queueSave\(\); flushSave\(\); \}/);
  });
 }
 test('offline launcher checks UID before selecting shared owner and falls back to legacy UID',()=>{
