@@ -215,7 +215,7 @@ function renderSourceProof(result,file){
     else {const p=document.createElement('p');p.textContent=glyphs[c]?.reason||'證據不足';card.append(p);}
     $('source-glyphs').append(card);
   }
-  $('source-summary').textContent='橫筆 '+(groups.horizontal?.length||0)+'、豎筆 '+(groups.vertical?.length||0)+'；生成 '+count+'/6 字。'+(result.meta?' 排除不可靠筆畫 '+result.meta.rejected+' 個；局部 4 倍灰階取樣，'+result.meta.output_px+' px 輸出。':'');
+  $('source-summary').textContent='橫筆 '+(groups.horizontal?.length||0)+'、豎筆 '+(groups.vertical?.length||0)+'；生成 '+count+'/6 字。'+(result.meta?' 排除不可靠筆畫 '+result.meta.rejected+' 個；局部 4 倍灰階取樣，'+result.meta.output_px+' px 輸出；平滑重繪 '+(result.meta.redrawn||0)+' 個筆畫。':'');
   sourceOriginalURL=URL.createObjectURL(file);$('source-original').src=sourceOriginalURL;
   $('source-result').hidden=false;$('source-result').scrollIntoView({behavior:'smooth'});
 }
@@ -243,7 +243,7 @@ $('go').onclick=async()=>{
   try{
     const bytes=await file.arrayBuffer();
     if(rev!==revision)return;
-    worker=active=new Worker('source-proof-worker.js?v=2');
+    worker=active=new Worker('source-proof-worker.js?v=3');
     const result=await new Promise((resolve,reject)=>{
       worker.onerror=()=>reject(Error('原稿試樣引擎啟動失敗。'));
       worker.onmessage=({data})=>{

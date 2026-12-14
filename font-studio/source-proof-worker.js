@@ -5,19 +5,22 @@ onmessage=async({data})=>{
     importScripts(cdn+'pyodide.js');
     const py=await loadPyodide({indexURL:cdn});
     await py.loadPackage(['opencv-python','numpy','pillow']);
-    postMessage({status:'正在擷取原始墨跡、提高筆畫取樣解析度…'});
+    postMessage({status:'正在重繪筆畫輪廓、保留原稿粗細…'});
     const response=await fetch('source-proof/source_proof.py?v=607fc556',{credentials:'same-origin'});
     if(!response.ok)throw Error('source asset');
     py.FS.writeFile('source_proof.py',new Uint8Array(await response.arrayBuffer()));
     const refinement=await fetch('source-proof/source_resolution.py?v=39e0ede8',{credentials:'same-origin'});
     if(!refinement.ok)throw Error('source refinement asset');
     py.FS.writeFile('source_resolution.py',new Uint8Array(await refinement.arrayBuffer()));
+    const redraw=await fetch('source-proof/source_redraw.py?v=787fa852',{credentials:'same-origin'});
+    if(!redraw.ok)throw Error('source redraw asset');
+    py.FS.writeFile('source_redraw.py',new Uint8Array(await redraw.arrayBuffer()));
     py.FS.writeFile('photo.bin',new Uint8Array(data.bytes));
     const result=py.runPython(`
 import base64,io,json,sys
 sys.path.insert(0,'.')
 from PIL import Image,ImageOps
-from source_resolution import prepare,render
+from source_redraw import prepare,render
 import numpy as np
 def png(alpha):
     image=Image.fromarray(255-alpha.astype('uint8'))
