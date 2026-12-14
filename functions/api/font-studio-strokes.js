@@ -80,7 +80,7 @@ export async function onRequestPost({ request, env }) {
     }
     const ids = new Set(crops.map((_, i) => i + 1));
     const result = await callAI(aiEnv, {
-      task: 'font-studio-strokes', models: MODELS, timeoutMs: 15000, json: true, maxOutputTokens: 3000,
+      task: 'font-studio-strokes', models: MODELS, timeoutMs: 30000, json: true, maxOutputTokens: 3000,
       system: strokePrompt,
       parts: crops.flatMap((data, i) => [{ text: 'Image ' + (i + 1) }, { image: { mime: 'image/png', data } }]),
       accept: text => acceptStrokeAnalysis(text, ids)
