@@ -93,11 +93,11 @@ async function refresh(){
  }
  finally{refreshing=false;if(refreshAgain){refreshAgain=false;void refresh();}}
 }
-async function acceptGenerated(bytes,scope,publisher){
+async function acceptGenerated(bytes,scope,publisher,fontName){
  try{
   if(!publisher)throw Error('缺少已驗證的提交者');
   const created=Date.now(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
-  const record={id:crypto.randomUUID(),scope,created,publisher,hash,name:'Font Studio '+new Date(created).toLocaleString('zh-TW',{hour12:false}),blob:new Blob([bytes],{type:'font/ttf'})};
+  const record={id:crypto.randomUUID(),scope,created,publisher,hash,name:fontName||('Font Studio '+new Date(created).toLocaleString('zh-TW',{hour12:false})),blob:new Blob([bytes],{type:'font/ttf'})};
   await put(record);
   status('字型已暫存於本機，正在同步共用字型庫…');
   await refresh();

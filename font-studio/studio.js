@@ -7,7 +7,7 @@ function message(s){$('msg').textContent=s}
 function busy(active){
   generating=active
   picker?.setDisabled(active)
-  for(const id of ['scope','labels']) $(id).disabled=active
+  for(const id of ['scope','labels','font-name']) $(id).disabled=active
   $('go').disabled=active||!picker?.getItems().length
   $('scan-pages').disabled=active||!picker?.getItems().length
   $('page-review').querySelectorAll('input,button,select').forEach(el=>el.disabled=active)
@@ -106,6 +106,10 @@ $('go').onclick=async()=>{
   let member
   if(globalThis.FontStudioLibrary){try{member=await globalThis.FontStudioLibrary.authorize()}catch(e){return message(e.message)}}
   if(generating)return
+  const fontName=$('font-name').value.normalize('NFC').trim()
+  if(!fontName||[...fontName].length>64||/\p{C}/u.test(fontName)){
+    $('font-name').focus();return message('請輸入有效字體名稱（最多 64 字元）。')
+  }
   let text=$('labels').value.replace(/\s/g,'')
   if(pageReview&&!samePages())resetReview()
   if(!pageReview&&(!text||picker.getItems().length!==1||text.length>40))return scanPages(true)
@@ -137,7 +141,7 @@ $('go').onclick=async()=>{
     }
     if(rev!==revision)return
     message('正在載入本機字體引擎，首次使用需要一些時間…')
-    worker=active=new Worker('engine.js?v=0.5-preview3')
+    worker=active=new Worker('engine.js?v=0.5-preview4')
     const photo=body?await body.arrayBuffer():null
     if(rev!==revision)return
     const {report:r,bytes}=await new Promise((resolve,reject)=>{
@@ -150,8 +154,8 @@ $('go').onclick=async()=>{
         $('bar').value=data.done/data.total
         message('生成與檢查字形中　'+data.done+' / '+data.total)
       }
-      if(pages)worker.postMessage({pages,records,scope:$('scope').value,pageDiagnostics:pageReview.diagnostics,ocrModelFailures:pageReview.modelFailures},pages)
-      else worker.postMessage({photo,text,scope:$('scope').value},[photo])
+      if(pages)worker.postMessage({pages,records,fontName,scope:$('scope').value,pageDiagnostics:pageReview.diagnostics,ocrModelFailures:pageReview.modelFailures},pages)
+      else worker.postMessage({photo,text,fontName,scope:$('scope').value},[photo])
     })
     if(rev!==revision)return
       const font=await new FontFace('Studio'+rev,bytes).load()
@@ -160,15 +164,20 @@ $('go').onclick=async()=>{
       $('ink').style.fontFamily=font.family
       $('phrase').style.fontFamily=font.family
       $('result-size')?.oninput()
+      let filename=fontName.replace(/[<>:"/\\|?*]/g,'_').replace(/[. ]+$/g,'')||'FontStudio'
+      if(/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(filename))filename='Font-'+filename
+      $('save').download=filename+'.ttf'
+      $('report').download=filename+'-report.json'
       $('save').href=URL.createObjectURL(new Blob([bytes],{type:'font/ttf'}))
       $('report').href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}))
       supported=new Set(r.characters+' ')
       $('phrase').oninput()
       if(!pages)$('labels').value=r.sample_text
       $('summary').textContent='收錄中文 '+r.target_count+' 字，直接取樣 '+r.direct_count+' 字，降低強度 '+r.style_reduced.length+' 字，沿用基礎字形 '+r.style_fallback.length+' 字。'
+      $('summary').textContent+=' 幾何防護排除樣本 '+(r.rejected_geometry_samples?.length||0)+' 個；英數與符號沿用基礎字型。'
       $('result').hidden=false
-      void globalThis.FontStudioLibrary?.acceptGenerated(bytes,$('scope').value,member?.uid)
-      message(pages?'生成完成；已採用 '+r.sample_count+' 個有效樣本，生成時排除 '+r.rejected_samples.length+' 個不可靠樣本。':'生成完成，請核對辨識文字。')
+      void globalThis.FontStudioLibrary?.acceptGenerated(bytes,$('scope').value,member?.uid,r.font_name||fontName)
+      message(pages?'預覽生成完成；已採用 '+r.sample_count+' 個有效樣本，生成時排除 '+r.rejected_samples.length+' 個不可靠樣本。':'生成完成，請核對辨識文字。')
       $('result').scrollIntoView({behavior:'smooth'})
   }catch(e){
     if(rev===revision)message(e.message||'FS-GENERATE-008：生成失敗。')
