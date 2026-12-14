@@ -6,73 +6,106 @@ on:
 permissions:
   contents: read
 jobs:
-  live-proof:
+  live-font:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Fetch only the two reviewed modules
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch exact candidate source and standard dependencies
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p functions/api functions/_lib
-          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/ai-gateway.js?ref=33c3af4cb4762dc6d9952294ca5a5970ae781c97" --jq .content | base64 --decode > functions/_lib/ai-gateway.js
-          gh api "repos/$GITHUB_REPOSITORY/contents/functions/_lib/font-stroke-analysis.mjs?ref=33c3af4cb4762dc6d9952294ca5a5970ae781c97" --jq .content | base64 --decode > functions/_lib/font-stroke-analysis.mjs
-          gh api "repos/$GITHUB_REPOSITORY/contents/functions/api/font-studio-strokes.js?ref=33c3af4cb4762dc6d9952294ca5a5970ae781c97" --jq .content | base64 --decode > functions/api/font-studio-strokes.js
-      - name: Analyze one synthetic source crop
+          for file in functions/_lib/ai-gateway.js functions/_lib/font-stroke-analysis.mjs functions/api/font-studio-strokes.js font-studio/source-proof/source_proof.py font-studio/source-proof/source_redraw.py font-studio/source-proof/source_resolution.py font-studio/source-proof/source_font_proof.py font-studio/v05/delivery_quality.py; do
+            dest="$file"
+            if [[ "$file" = *.py ]]; then dest="${file##*/}"; fi
+            gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=5f6c39719b27aa5d3a92f15057e75aedb729c2d6" --jq .content | base64 --decode > "$dest"
+            test -s "$dest"
+          done
+          pip install opencv-python-headless==4.13.0.90 Pillow==12.0.0 fonttools==4.61.1
+          cat > fixture.py <<'PYTHON'
+          import base64, json, sys
+          import cv2
+          import numpy as np
+          from PIL import Image, ImageDraw
+          from source_redraw import prepare
+          from source_font_proof import candidates, reconstruct, compile_proof
+          def encode(gray):
+              return base64.b64encode(cv2.imencode('.png',gray)[1]).decode()
+          def page():
+              gray=np.full((512,512),255,np.uint8)
+              for x,y,w in [(38,65,125),(63,137,103),(101,213,150)]:
+                  cv2.fillPoly(gray,[np.array([[x,y],[x+w//2,y-5],[x+w,y],[x+w,y+10],[x,y+5]],np.int32)],0)
+              for x,y,h in [(320,25,128),(370,129,105),(420,270,150)]:
+                  cv2.fillPoly(gray,[np.array([[x,y],[x+10,y],[x+10,y+h],[x+2,y+h],[x+3,y+h//2]],np.int32)],0)
+              return gray
+          mode=sys.argv[1]; gray=page()
+          if mode=='crops':
+              groups,_=prepare(gray);out=[]
+              for family,rows in groups.items():
+                  for row in rows[:2]:
+                      x,y,r,b=row['box']
+                      out.append(dict(family=family,box=row['box'],data=encode(np.pad(gray[y:b,x:r],8,constant_values=255))))
+              print(json.dumps(out))
+          elif mode=='sheet':
+              boxes=json.loads(sys.argv[2])
+              first,_=candidates(gray,boxes)
+              rows=[(char,row['alpha']) for char,row in reconstruct(first).items() if row['alpha'] is not None]
+              rows=rows[:8]
+              sheet=Image.new('L',(448,224),255)
+              labels=ImageDraw.Draw(sheet)
+              for i,(_,alpha) in enumerate(rows):
+                  x=i%4*112;y=i//4*112
+                  sheet.paste(Image.fromarray(255-alpha).resize((88,88)),(x+12,y+18))
+                  labels.text((x+8,y+2),str(i+1),fill=0)
+              print(json.dumps(dict(chars=''.join(c for c,_ in rows),png=encode(np.asarray(sheet)))))
+          else:
+              boxes,approved=json.loads(sys.argv[2]),json.loads(sys.argv[3])
+              first,_=candidates(gray,boxes)
+              ttf,coverage=compile_proof(reconstruct(first),approved)
+              open('proof.ttf','wb').write(ttf)
+              print(json.dumps(dict(coverage=coverage,size=len(ttf))))
+          PYTHON
+      - name: Verify real Gemini through both candidate API tasks and compile the font
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          node <<'LIVE_PROOF'
-          const {deflateSync,crc32}=require('node:zlib');
-          const fs=require('node:fs');
+          node <<'NODE'
+          const {execFileSync}=require('node:child_process');
           const assert=require('node:assert/strict');
-          const {pathToFileURL}=require('node:url');
-          function chunk(name, data){
-           const value=Buffer.concat([Buffer.from(name),data]);
-           const size=Buffer.alloc(4), crc=Buffer.alloc(4);
-           size.writeUInt32BE(data.length);crc.writeUInt32BE(crc32(value));
-           return Buffer.concat([size,value,crc]);
-          }
-          const size=512;
-          const ink=[
-           {family:'horizontal',box:[100,155,430,245],points:[[52,107],[58,89],[140,98],[216,79],[220,93],[141,119],[58,125]]},
-           {family:'vertical',box:[665,95,760,460],points:[[341,53],[368,49],[371,124],[363,185],[388,229],[379,235],[352,193],[348,119]]},
-           {family:'falling-left',box:[110,550,420,885],points:[[192,282],[213,293],[178,353],[119,409],[59,452],[57,442],[103,395],[155,328]]},
-           {family:'dot',box:[635,660,735,795],points:[[325,337],[349,351],[376,390],[363,406],[348,402],[334,383]]}
-          ];
-          function contains(points,x,y){
-           let inside=false;
-           for(let i=0,j=points.length-1;i<points.length;j=i++){
-             const [a,b]=points[i],[c,d]=points[j];
-             if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside;
-           } return inside;
-          }
-          function fixture(stroke){
-           const xs=stroke.points.map(p=>p[0]),ys=stroke.points.map(p=>p[1]);
-           const left=Math.min(...xs)-8,top=Math.min(...ys)-8,w=Math.max(...xs)-left+9,h=Math.max(...ys)-top+9;
-           const head=Buffer.alloc(13);head.writeUInt32BE(w);head.writeUInt32BE(h,4);head[8]=8;
-           const rows=Buffer.alloc((w+1)*h);
-           for(let y=0;y<h;y++)for(let x=0;x<w;x++) rows[y*(w+1)+x+1]=contains(stroke.points,x+left,y+top)?18:247;
-           return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',deflateSync(rows)),chunk('IEND',Buffer.alloc(0))]).toString('base64');
-          }
+          const python=(...args)=>JSON.parse(execFileSync('python',['fixture.py',...args],{encoding:'utf8'}));
           (async()=>{
-           const {onRequestPost}=await import(pathToFileURL(process.cwd()+'/functions/api/font-studio-strokes.js'));
-           const provider=globalThis.fetch;
-           globalThis.fetch=(url,options)=>{
-             if(String(url).startsWith('https://identitytoolkit.googleapis.com/')) return Promise.resolve(Response.json({users:[{email:'test@example.test',localId:'isolated-fixture',emailVerified:true}]}));
-             if(String(url).startsWith('https://firestore.googleapis.com/')) return Promise.resolve(Response.json({fields:{role:{stringValue:'user'}}}));
-             return provider(url,options).then(response=>{ console.log('Gemini HTTP status:',response.status);return response; });
+           const {onRequestPost}=await import('./functions/api/font-studio-strokes.js');
+           const liveFetch=globalThis.fetch;
+           globalThis.fetch=(url,init)=>{
+             const address=String(url);
+             if(address.startsWith('https://identitytoolkit.googleapis.com/'))return Promise.resolve(Response.json({users:[{email:'test@example.test',localId:'fixture',emailVerified:true}]}));
+             if(address.startsWith('https://firestore.googleapis.com/'))return Promise.resolve(Response.json({fields:{role:{stringValue:'user'}}}));
+             return liveFetch(url,init);
            };
-           const request=new Request('https://example.test/api/font-studio-strokes',{method:'POST',headers:{'Authorization':'Bearer synthetic-test','Content-Type':'application/json','X-Font-Studio-Consent':'google-crop-v1'},body:JSON.stringify({crops:ink.map(fixture)})});
-           const response=await onRequestPost({request,env:{GEMINI_API_KEY:process.env.GEMINI_API_KEY}});
-           const body=await response.json();
-           console.log(JSON.stringify({status:response.status,...body}));
-           assert.equal(response.status,200);
-           const correct=body.analysis.strokes.filter(r=>r.evidence==='observed'&&r.family===ink[r.id-1].family).length;
-           console.log('Correct observed stroke families: '+correct+'/'+ink.length);
-           assert.ok(correct>=3);
+           async function send(payload) {
+             const request=new Request('https://example.test/api/font-studio-strokes',{method:'POST',headers:{Authorization:'Bearer test','Content-Type':'application/json','X-Font-Studio-Consent':'google-crop-v1'},body:JSON.stringify(payload)});
+             const res=await onRequestPost({request,env:{GEMINI_API_KEY:process.env.GEMINI_API_KEY}});
+             const body=await res.json();
+             console.log(JSON.stringify({status:res.status,...body}));
+             assert.equal(res.status,200);
+             return body;
+           }
+           const source=python('crops');
+           const analysis=await send({crops:source.map(row=>row.data)});
+           const accepted=analysis.analysis.strokes.filter(row=>row.evidence==='observed'&&source[row.id-1].family===row.family);
+           const boxes=JSON.stringify(accepted.map(row=>source[row.id-1].box));
+           assert.ok(new Set(accepted.map(r=>r.family)).size>=2,'need both families');
+           const sheet=python('sheet',boxes);
+           const review=await send({review:sheet.chars,crops:[sheet.png,...accepted.slice(0,4).map(row=>source[row.id-1].data)]});
+           const approved=review.analysis.glyphs.filter(row=>row.decision==='pass').map(row=>sheet.chars[row.id-1]);
+           const output=python('export',boxes,JSON.stringify(approved));
+           console.log('Real AI reviewed and exported font:',JSON.stringify(output));
+           assert.ok(output.coverage.length>=3);
           })().catch(e=>{console.error(e.message);process.exitCode=1;});
-          LIVE_PROOF
+          NODE
