@@ -16,7 +16,9 @@
       if (!snapshot) return;
       items = snapshot.items;
       const mode = matchMedia('(max-width:699px)').matches ? 'phone' : 'desktop';
-      layout = JSON.parse(localStorage.getItem('linfamily_layout_' + mode + '_' + user.uid));
+      const prefix = 'linfamily_layout_' + mode + '_';
+      const shared = localStorage.getItem(window.CLCLFOfflineDesk.key(user.uid) + ':owner') === 'darren';
+      layout = JSON.parse((shared && localStorage.getItem(prefix + 'darren')) || localStorage.getItem(prefix + user.uid));
     } catch (_) { return; }
     if (!Array.isArray(items)) return;
     const order = app => {

@@ -25,6 +25,7 @@ for(const file of ['desk-cards.v1.js','desk-cards.app-folder.v1.js']) {
   second(snap(old));assert.equal(applied.length,n2);
   writes[0].resolve();await p;writes[1].resolve();await Promise.resolve();
   second(snap(old,true));assert.equal(applied.length,n2);
+  second(snap(old));assert.equal(applied.length,n2,"delayed server snapshot after write acknowledgement");
   second(snap(fresh));assert.deepEqual(applied.at(-1)[1],fresh);
   api.setKey('B');api.watchLayouts();const n3=applied.length;
   second(snap(old));assert.equal(applied.length,n3);
@@ -37,3 +38,25 @@ for(const file of ['desktop.v1.js','desktop.app-folder.v1.js']){
   assert.match(s,/compact: function \(\) \{ if \(!grid\) return; derived = false; grid\.compact\(\); queueSave\(\); flushSave\(\); \}/);
  });
 }
+test('offline launcher checks UID before selecting shared owner and falls back to legacy UID',()=>{
+ const policy=require('../../js/offline-desktop-policy.js'), data=new Map();
+ const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+ let login;
+ const firebase={initializeApp(){},auth:()=>({onAuthStateChanged:cb=>login=cb})};
+ const window={firebase,CLCLFOfflineDesk:policy,addEventListener(){}};
+ const names=[], list={replaceChildren(){names.length=0},append(li){names.push(li.name)}};
+ const document={getElementById:()=>list,createElement:()=>({append(link){this.name=link.textContent}})};
+ new Function('window','firebase','document','localStorage','matchMedia','lfFirebaseConfig','location',
+   fs.readFileSync(path.join(__dirname,'../../js/offline-desktop.js'),'utf8'))(window,firebase,document,storage,()=>({matches:false}),{}, {href:'https://example.org/'});
+ const apps=['a','b'].map((name,pos)=>({id:name,name,pos,href:'/app'}));
+ for(const uid of ['one','two','other']){
+   policy.save(storage,uid,apps,Date.now());
+   if(uid!=='other')storage.setItem(policy.key(uid)+':owner','darren');
+ }
+ const show=uid=>{login({uid,emailVerified:true});return names.join('')};
+ storage.setItem('linfamily_layout_desktop_one',JSON.stringify({a:{x:1,y:0},b:{x:0,y:0}}));
+ assert.equal(show('one'),'ba');
+ storage.setItem('linfamily_layout_desktop_darren',JSON.stringify({a:{x:1,y:0},b:{x:0,y:0}}));
+ for(const uid of ['one','two'])assert.equal(show(uid),'ba');
+ assert.equal(show('other'),'ab');assert.equal(show('unknown'),'');
+});

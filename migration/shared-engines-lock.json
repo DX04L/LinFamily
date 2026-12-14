@@ -1,7 +1,7 @@
 {
   "source": "DX04L/shared-engines",
-  "revision": "0fae4483b14d686d3f206096a1cb0030faa75cf1",
-  "stage": "preview-only partial vendoring",
+  "revision": "0feaf51ace3ad4233856dc9adc61856ec2bc65ad",
+  "stage": "desktop candidate",
   "files": [
     {
       "path": "shared/desktop/desktop.v1.css",
@@ -13,7 +13,8 @@
     },
     {
       "path": "shared/desktop/desktop.v1.js",
-      "sha": "822b74c996afc7065db2f546750793588984f92d"
+      "version": "20261214-1",
+      "sha": "4b7e19232e0185dd5c5d6a7259e962f42e5710bd"
     },
     {
       "path": "shared/toolbar/toolbar.v1.css",
@@ -25,7 +26,7 @@
     },
     {
       "path": "shared/dialog/dialog-keyboard.v1.js",
-      "sha": "926044d7e62c011aee5d9cf18ead58cce0a4f199"
+      "sha": "d945ce8778c8d9a905432e6a6a409084ef0289fb"
     },
     {
       "path": "shared/desktop/dashboard-widgets.v1.css",
@@ -49,12 +50,35 @@
     },
     {
       "path": "shared/desktop/dashboard-todos.v1.js",
-      "sha": "dddbd7f25d0d9a5fef810eeef5abbb5eb61a2c7d"
+      "version": "20261213-reminder-candidate",
+      "sha": "4380549d3570cca48098ac76bcb37af555d383d8"
     },
     {
       "path": "shared/desktop/desk-cards.v1.js",
-      "sha": "a35d83cd75f48cb05ac3c9bf4370c9031dfc465b"
+      "version": "20261214-1",
+      "sha": "ed968ff6b5bc8aad0f22625d9dc824ea3dd95750"
+    },
+    {
+      "path": "shared/desktop/app-folder.v1.js",
+      "version": "13",
+      "sha": "cb22bb201a2a9b6dc636df432c916978af1b4c81"
+    },
+    {
+      "path": "shared/desktop/desktop.app-folder.v1.js",
+      "version": "20261214-1",
+      "sha": "dca487a586eff0c3b3c68894cfa3f1d522e63342"
+    },
+    {
+      "path": "shared/desktop/desk-cards.app-folder.v1.js",
+      "version": "20261214-1",
+      "sha": "d6fc5b07b180acdaebbeb935cc140aa01adaa398"
+    },
+    {
+      "path": "shared/desktop/app-entries.v1.js",
+      "version": "13-folder-launch",
+      "sha": "5733f9b818c6a4ddead2423f591d335a2663113b"
     }
   ],
-  "remaining": "Site-specific URL, auth, routing, APIs, app-entries, platform-ui, upload, quick-drop, assist and missing icon unchanged."
+  "remaining": "Site-specific URL, auth, routing, APIs, app-entries, platform-ui, upload, quick-drop, assist and missing icon unchanged.",
+  "desktopVersion": "20261214-1"
 }
