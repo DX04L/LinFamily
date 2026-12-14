@@ -355,19 +355,20 @@
     const LAST = L && 'clc_desk_last:' + L.cacheKey('desktop', '*');
     const ls = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } },
       set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} }, del: k => { try { localStorage.removeItem(k); } catch (_) {} } };
-    let layoutUnsubs = [];
+    let layoutUnsubs = [], layoutSession = 0, layoutWriteSeq = 0;
     function pushLayout(mode, map, t) {
       const dk = L.cacheKey(mode, key) + ':dirty';
       return L.ref(mode).set({ layout: map, updatedAt: ts() }).then(() => { if (ls.get(dk) === t) ls.del(dk); });
     }
     function saveLayout(mode, map) {
       if (!key) return;
-      const t = String(Date.now()), ck = L.cacheKey(mode, key);
+      const t = Date.now() + ':' + (++layoutWriteSeq), ck = L.cacheKey(mode, key);
       ls.set(ck, JSON.stringify(map)); ls.set(ck + ':dirty', t);
       return pushLayout(mode, map, t);
     }
     function watchLayouts() {
       layoutUnsubs.forEach(f => f()); layoutUnsubs = [];
+      const session = ++layoutSession;
       if (!L || !key) return;
       ls.set(LAST, key);
       MODES.forEach(mode => {
@@ -376,13 +377,18 @@
         if (cached) desk.setLayout(mode, cached);
         const dirty = ls.get(ck + ':dirty');
         if (cached && dirty) pushLayout(mode, cached, dirty).catch(err => console.warn('桌面排列補傳失敗', err));
-        layoutUnsubs.push(L.ref(mode).onSnapshot(snap => {
-          if (snap.metadata.hasPendingWrites) return;
-          if (cached && ls.get(ck + ':dirty')) return; // 本機還有沒上傳完的新排列
+        layoutUnsubs.push(L.ref(mode).onSnapshot({includeMetadataChanges:true}, snap => {
+          if (session !== layoutSession || snap.metadata.hasPendingWrites) return;
+          // Never overwrite a local edit made after the listener was attached.
+          if (ls.get(ck + ':dirty')) return;
+          // Firestore may initially emit an older cached document (or a cache miss).
+          // Keep our latest local layout until a server-confirmed snapshot arrives.
+          if (snap.metadata.fromCache && ls.get(ck)) return;
+          if (snap.metadata.fromCache && !snap.exists) return;
           const map = snap.exists ? snap.data().layout || null : null;
           if (map) ls.set(ck, JSON.stringify(map));
           desk.setLayout(mode, map);
-        }, err => { console.warn('桌面排列讀取失敗（沿用這台裝置的排列）', err); if (!cached) desk.setLayout(mode, null); }));
+        }, err => { if (session !== layoutSession) return; console.warn('桌面排列讀取失敗（沿用這台裝置的排列）', err); if (!ls.get(ck)) desk.setLayout(mode, null); }));
       });
     }
     // 開頁面（還沒登入完成）先用上次登入者在這台裝置的排列，loading 畫面就是最新排列
