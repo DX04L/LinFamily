@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261216-lf-probe-status', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
+  var V = '20261216-lf-text-status', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
   var mount = location.origin === 'https://clc-dx04.pages.dev' ? '/lf' : '';
   var API = mount + '/api/brain-dump';
   var RECEIPT_WIDGET = mount + '/js/brain-dump-receipts.lf.v1.js';
@@ -49,21 +49,33 @@
     document.body.prepend(notice);
   }
 
+  function within(work, ms, message, cancel) {
+    var timer;
+    return Promise.race([Promise.resolve().then(work), new Promise(function (_, reject) {
+      timer = setTimeout(function () { reject(new Error(message)); if (cancel) cancel(); }, ms);
+    })]).finally(function () { clearTimeout(timer); });
+  }
   async function probe(user, turn) {
+    var t;
     try {
-      var t = await user.getIdToken();
-      if (!t || !isCurrent(user, turn)) return 'signin';
-      var r = await fetch(API, {
-        method: 'POST', cache: 'no-store', redirect: 'error',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idToken: t, probe: true })
-      });
-      if (r.status === 401) return 'signin';
-      if (r.status === 403) return 'denied';
-      if (!r.ok) return 'unavailable';
-      var reply = await r.json();
-      if (reply?.ok !== true) return 'unavailable';
-      return reply.mode === 'authorization-only' ? 'authorization-only' : 'allowed';
+      t = await within(function () { return user.getIdToken(); }, 4000, 'auth_timeout');
+    } catch (_) { return 'auth-timeout'; }
+    if (!t || !isCurrent(user, turn)) return 'signin';
+    const controller = new AbortController();
+    try {
+      return await within(async function () {
+        var r = await fetch(API, {
+          method: 'POST', cache: 'no-store', redirect: 'error', signal: controller.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken: t, probe: true })
+        });
+        if (r.status === 401) return 'signin';
+        if (r.status === 403) return 'denied';
+        if (!r.ok) return 'unavailable';
+        var reply = await r.json();
+        if (reply?.ok !== true) return 'unavailable';
+        return reply.mode === 'authorization-only' ? 'authorization-only' : 'allowed';
+      }, 6000, 'probe_timeout', function () { controller.abort(); });
     } catch (_) { return 'unavailable'; }
   }
 
@@ -112,6 +124,7 @@
         if (access === 'authorization-only') status('這個帳號已通過個人 Brain Dump 權限驗證。此模式不會錄音或寫入資料。');
         else if (access === 'denied') status('這個帳號尚未獲得 Brain Dump 的使用權限。');
         else if (access === 'signin') status('登入已失效，請重新登入 LinFamily 後再試。');
+        else if (access === 'auth-timeout') status('無法及時確認 LinFamily 的登入狀態，沒有送出資料。', function () { if (isCurrent(user, turn)) refresh(user, turn, true); });
         else status('目前無法連線至 Brain Dump，請稍後重試。', function () { if (isCurrent(user, turn)) refresh(user, turn, true); });
       }
       return;
@@ -133,9 +146,19 @@
     }
   }
 
+  var started = Date.now(), initExpired = false;
+  var requested = new URLSearchParams(window.lfStartSearch || location.search).get('dump') === '1';
+  if (requested) status('正在等候 LinFamily 登入狀態…');
+  var initTimeout = setTimeout(function () {
+    initExpired = true;
+    if (requested) status('無法及時取得 LinFamily 的登入狀態，沒有送出資料。', function () { location.reload(); });
+  }, 8000);
   (function wait() {
+    if (initExpired || Date.now() - started >= 8000) return;
     if (!(window.firebase && firebase.apps && firebase.apps.length)) return setTimeout(wait, 200);
     firebase.auth().onAuthStateChanged(function (user) {
+      if (initExpired) return;
+      clearTimeout(initTimeout);
       var turn = ++generation;
       loading = false;
       anchor()?.remove('dump');

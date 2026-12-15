@@ -184,6 +184,12 @@
   function finishTextCapture(receipt) {
     try { if (localStorage.getItem(receipt.key) === receipt.id) localStorage.removeItem(receipt.key); } catch (_) {}
   }
+  function within(work, ms, message, cancel) {
+    var timer;
+    return Promise.race([Promise.resolve().then(work), new Promise(function (_, reject) {
+      timer = setTimeout(function () { reject(new Error(message)); if (cancel) cancel(); }, ms);
+    })]).finally(function () { clearTimeout(timer); });
+  }
   function save() {
     if (busy || rec) return;
     var rawText = $('.bd-text').value;
@@ -192,16 +198,27 @@
     var api = requestOptions.api;
     if (!api) { toast('未設定 LinFamily Brain Dump 連線，草稿已保留。'); return; }
     busy = true; refresh();
+    if (scopedText) $('.bd-status').textContent = '正在確認 LinFamily 登入狀態…';
     var capturePromise = scopedText ? textCaptureId(requestOptions.captureScope, rawText, selectedTag).catch(function () { throw new Error('無法安全保留收件編號，尚未送出；請保留草稿並重試。'); }) : Promise.resolve(null);
-    Promise.all([Promise.resolve(requestOptions.getToken && requestOptions.getToken()), take ? b64(take.blob) : '', capturePromise])
+    var tokenWork = function () { return requestOptions.getToken && requestOptions.getToken(); };
+    var token = scopedText ? within(tokenWork, 4000, '無法及時確認登入，尚未送出；草稿已保留。') : Promise.resolve().then(tokenWork);
+    Promise.all([token, take ? b64(take.blob) : '', capturePromise])
       .then(function (r) {
         if (!r[0] || requestOptions !== o) throw new Error('請先登入 LinFamily');
         capture = r[2];
         var payload = { idToken: r[0], text: capture ? rawText : text, tag: selectedTag, audio: r[1], mimeType: take ? take.mime : '' };
         if (capture) payload.captureId = capture.id;
-        return fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        var request = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) };
+        var read = async function () {
+          var res = await fetch(api, request);
+          return res.json().catch(function () { return { ok: false, error: '伺服器回應錯誤（' + res.status + '）' }; });
+        };
+        if (!scopedText) return read();
+        $('.bd-status').textContent = '正在送出文字並核對回執…';
+        var controller = new AbortController();
+        request.signal = controller.signal;
+        return within(read, 12000, '未收到回執，無法確認是否已存。草稿已保留；重試會使用同一個收件編號。', function () { controller.abort(); });
       })
-      .then(function (res) { return res.json().catch(function () { return { ok: false, error: '伺服器回應錯誤（' + res.status + '）' }; }); })
       .then(function (d) {
         if (!d.ok) throw new Error(d.error || '存檔失敗');
         if (capture && !d.reminder && d.captureId !== capture.id) throw new Error('未能核對收件回執；草稿已保留。');
