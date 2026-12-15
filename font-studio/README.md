@@ -1,5 +1,8 @@
 # Font Studio · LF adapter
 
+## 2026-12-15｜PARKED / Owner 暫停決議（優先於以下歷史）
+Font Studio 暫停開發及發布；下一次須 Owner 明確重新開案並先討論 Hybrid + FontDiffuser。[Ideas Incubator 暫停與 Hybrid FontDiffuser 研究正本](https://github.com/DX04L/ideas-incubator/blob/main/apps/font-studio/TODO.md)。保留所有引擎、測試、歷史及資料。實際手稿測試僅收錄丨、AI 403 未定位，未通過真實原稿驗收。以下「已發布」皆為暫停前歷史紀錄，非當前上架狀態。
+
 ## 2026-12-15｜Source-first 可安裝試作字型
 
 Source-first 的「生成本機試作字型」直接用原稿證據與結構檢查生成 TTF，可以離線式處理原稿且不送外部 AI（首次仍需下載執行資產）。「AI 製作試作字型」沿用原稿裁圖、筆畫庫及結構導引。最多試作十二字 `一二三十工王丨土士干丰井`，實際收錄以本輪有可靠筆畫並通過 AI 審核的字為準。第一輪採 v0.3 平滑輪廓。對需要修正的字使用同一批來源的 v0.2 原稿邊緣輪廓重建，最多複審一輪，保留第一輪通過的字。當 Gemini 無法使用，仍可選擇獨立的本機試作。畫面可試寫並下載 TTF；不以系統回退字型補缺字。輸出保存在本機，沒有加入共用字型庫。
