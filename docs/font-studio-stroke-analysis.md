@@ -16,3 +16,10 @@
 ## 可安裝字型試作
 
 保留原 Source-first 六字影像 proof、Classic、登入與共享庫，增加獨立本機 TTF。重用既有裁圖、輪廓重繪、結構 guides 與 FontBuilder 配置。AI 用於辨別筆畫及比較原稿；程式負責套用結構、檢查輪廓、限制最多一次替代輪廓複審及字型編譯。沒有變更共用 Gateway。測試範圍為 15 項既有影像回歸、3 項原生字型測試、LF endpoint suites 和 Edge 替身試寫流程。發布後核對 Pages SHA、入口與程式資產。需要撤回時立即回退這個 PR 保存的 Classic 和本機六字路徑。
+
+## 執行授權回顧（2026-12-15）
+
+- Host Permission：本機對 GitHub 的 Git 連線失敗，現有 GitHub 連接器可讀取精確來源與完成分支、提交和 PR。測試缺少原生視覺依賴時，以隔離 runner 驗證。未要求解除 Sandbox，未 clone 或同步 OneDrive。
+- Task Authorization：沿用 Owner 授權的既有 Gemini 免費 API 及限於 Font Studio 的研究發布。整合流程與正式域名檢查未修改 Firebase 控制台、權限、Firestore／Storage 規則或其他正式資料。將手稿送出給 Google 仍由上傳者在產品中同意。
+- Core AI Governance：以 PR、可追溯 base/head、適用回歸與部署證據發布。第一次正式瀏覽器 smoke 遇到 JS 回傳 HTML 及測試選擇器排除隱藏按鈕；第二次先確認部署資產字節及控制項，再以實際 Worker 通過。完整 Gemini 診斷的服務錯誤另列未通過。
+- AI Execution Behavior：早先把既有 Gemini 金鑰／帳務檢查當成常設前置，並新增 `FONT_STUDIO_AI_FREE_TIER` 設定。這些不是平台要求。發布版已移除該設定，沿用經 Owner 確認的現有綁定，依真實呼叫錯誤再診斷。後續依 Core AI 的 DEV-AUTONOMY-001 區分實際權限與可自行排除的工作。

@@ -8,6 +8,8 @@ Source-first 的「生成本機試作字型」直接用原稿證據與結構檢�
 - [原生 FontTools 測試](https://github.com/DX04L/shared-engines/actions/runs/49341397350)通過 18 項，含真實 TTF 重開、字元映射、Pillow 試寫與 15 項舊影像測試。LF 端點 7 項與既有 AI endpoint suite 通過。Edge 使用替身驗證裁圖、審核、修正、複審、FontFace、篩除未收錄字和下載。
 - [完整 AI 診斷](https://github.com/DX04L/LinFamily/actions/runs/49341935470)在筆畫 API 收到 provider 錯誤，未走完真實審核；本機試作不依賴 Gemini。小字集與合成資料只是研究試作。部署驗證、裝置安裝與真實原稿風格驗收各自記錄。未進行大字庫擴充。回退可還原本候選 PR，保留 Classic 既有流程。
 
+- **已發布並可試用。** LinFamily main `20a740437b9ddc9629235d1a892f23973cb968fc` 已部署到[正式入口](https://linfamily.pages.dev/font-studio/)。[正式網域 Chromium smoke #49431247208](https://github.com/DX04L/LinFamily/actions/runs/49431247208) 用實際發布的 Worker 和合成原稿產出並載入 12 字 TTF（5,132 bytes）。此驗證涵蓋本機編譯與瀏覽器載入。正式帳戶操作、作業系統安裝及真實手稿風格驗收各自待測。[完整 Gemini 診斷](https://github.com/DX04L/LinFamily/actions/runs/49341935470) 在筆畫分析遇到供應商服務錯誤，本機路徑可獨立試用。
+
 
 ## 2026-12-15｜真實 Gemini 驗證與原稿筆畫庫
 
