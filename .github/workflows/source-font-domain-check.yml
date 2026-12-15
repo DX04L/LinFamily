@@ -24,9 +24,11 @@ jobs:
       - name: Wait for the production asset revision
         run: |
           for i in $(seq 1 24); do
-            if curl -fsS --max-time 8 'https://linfamily.pages.dev/font-studio/?source-font-release=20a7404' | grep -F '0.6-source-font2'; then exit 0; fi
+            if curl -fsS --max-time 8 'https://linfamily.pages.dev/font-studio/?source-font-release=20a7404' | grep -Fq '0.6-source-font2' && curl -fsS --max-time 8 'https://linfamily.pages.dev/font-studio/stroke-analysis.js?v=5' | grep -Fq 'async function renderFont'; then exit 0; fi
             sleep 5
           done
+          curl -sS -D - -o /dev/null 'https://linfamily.pages.dev/font-studio/stroke-analysis.js?v=5'
+          curl -sS -D - -o /dev/null 'https://linfamily.pages.dev/font-studio/stroke-analysis.js?source-proof-diagnostic=1'
           exit 1
       - name: Use the actual published Worker and browser font loader
         run: |
@@ -40,7 +42,8 @@ jobs:
             page.on('response',r=>{if(r.status()>=400 && /pyodide|source-proof|source_font_proof/.test(r.url()))console.log('asset HTTP',r.status(),r.url());});
             page.on('console',msg=>{if(msg.type()==='error')console.log('[browser]',msg.text().slice(0,200));});
             await page.goto('https://linfamily.pages.dev/font-studio/',{waitUntil:'domcontentloaded',timeout:45000});
-            assert.equal(await page.getByRole('button',{name:'AI 製作試作字型'}).count(),1);
+            assert.equal(await page.locator('#source-analyze').textContent(),'AI 製作試作字型');
+           assert.equal(await page.evaluate(()=>typeof globalThis.FontStudioStrokeAnalysis?.renderFont),'function');
             const output=await page.evaluate(async()=>{
              const canvas=document.createElement('canvas');
              canvas.width=canvas.height=512;
