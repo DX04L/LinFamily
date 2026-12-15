@@ -198,6 +198,23 @@ service cloud.firestore {
 
     // 家庭留言板（Family 分頁）：名單內的人都能看、能發言
     function chatMember() { return isSuper() || isMember(); }
+    // Verified owner bindings: only the authenticated Superuser can bind their own real UID.
+    // Do not trust a mutable chat profile's email as an authorization source.
+    match /lf_chat_owner_aliases/{uid} {
+      allow read: if chatMember();
+      allow create: if isSuper() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email'])
+        && request.resource.data.keys().hasAll(['email'])
+        && request.resource.data.email == myEmail();
+      allow update: if isSuper() && request.auth.uid == uid
+        && request.resource.data == resource.data
+        && resource.data.email == myEmail();
+      allow delete: if false;
+    }
+    function verifiedChatOwner(uid) {
+      return exists(/databases/$(database)/documents/lf_chat_owner_aliases/$(uid))
+        && get(/databases/$(database)/documents/lf_chat_owner_aliases/$(uid)).data.email in supers();
+    }
     match /lf_chat_messages/{id} {
       allow read: if chatMember();
       allow create: if chatMember() && request.resource.data.uid == request.auth.uid
@@ -208,14 +225,20 @@ service cloud.firestore {
       // 本人可收回；其他人只能改自己的表情回應
       allow update: if chatMember() && (
         (resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.ts == resource.data.ts)
+        || (isSuper() && verifiedChatOwner(request.auth.uid) && verifiedChatOwner(resource.data.uid)
+          && resource.data.get('bot', '') != 'pinky'
+          && request.resource.data.unsent == true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unsent','text','img','stk','replyTo','mentions','reacts'])
+          && !request.resource.data.keys().hasAny(['text','img','stk','replyTo','mentions','reacts']))
         || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reacts']));
       allow delete: if isSuper();
     }
     match /lf_chat_profiles/{uid} {
       allow read: if chatMember();
       allow write: if chatMember() && request.auth.uid == uid;
-      // 兩個 Superuser 共用「我的帳號」：Superuser 可改另一個 Superuser 帳號的名稱、頭像（email 不能改）
-      allow update: if isSuper() && resource.data.email in supers() && request.resource.data.email == resource.data.email;
+      // Cross-alias edits require two verified bindings. Editable profiles are never identity evidence.
+      allow update: if isSuper() && verifiedChatOwner(request.auth.uid) && verifiedChatOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','av','at']);
     }
     match /lf_chat_reads/{uid} {
       allow read: if chatMember();

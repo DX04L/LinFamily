@@ -1,7 +1,7 @@
 import {test,before,after} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {initializeTestEnvironment,assertSucceeds,assertFails} from '@firebase/rules-unit-testing';
-import {collection,doc,setDoc,getDoc,getDocs,query,where,updateDoc,deleteDoc,serverTimestamp,Timestamp} from 'firebase/firestore';
+import {collection,doc,setDoc,getDoc,getDocs,query,where,updateDoc,deleteDoc,deleteField,serverTimestamp,Timestamp} from 'firebase/firestore';
 let env,a,b,outsider,unverified,inactive,anon;
 const projectId='demo-lf-messenger';
 const user=(id,email,verified=true)=>env.authenticatedContext(id,{email,email_verified:verified}).firestore();
@@ -118,4 +118,48 @@ test('named albums share references with family but only owner can edit',async()
   await assertSucceeds(updateDoc(path(a),{title:'Renamed',photoIds:['message2'],updatedAt:serverTimestamp()}));
   await assertFails(deleteDoc(path(b)));
   await assertSucceeds(deleteDoc(path(a)));
+});
+
+test('verified owner aliases bind only their own real UID and recall only verified aliases',async()=>{
+  const [primaryEmail,workEmail,thirdEmail]=JSON.parse(readFileSync('firestore.rules','utf8').match(/function supers\(\) \{ return (\[[^\]]+\])/)[1].replaceAll("'",'"'));
+  const primary=user('owner-primary',primaryEmail);
+  const workspace=user('owner-work',workEmail);
+  const henry=user('owner-henry',thirdEmail);
+  const unverifiedOwner=user('owner-unverified',thirdEmail,false);
+  const binding=(db,id)=>doc(db,'lf_chat_owner_aliases',id);
+  await assertFails(setDoc(binding(a,'a'),{email:primaryEmail}));
+  await assertFails(setDoc(binding(henry,'a'),{email:thirdEmail}));
+  await assertFails(setDoc(binding(henry,'owner-henry'),{email:primaryEmail}));
+  await assertFails(setDoc(binding(unverifiedOwner,'owner-unverified'),{email:thirdEmail}));
+  await assertSucceeds(setDoc(binding(primary,'owner-primary'),{email:primaryEmail}));
+  await assertSucceeds(setDoc(binding(workspace,'owner-work'),{email:workEmail}));
+  await assertSucceeds(setDoc(binding(henry,'owner-henry'),{email:thirdEmail}));
+  await assertSucceeds(setDoc(binding(henry,'owner-henry'),{email:thirdEmail}));
+  await assertFails(setDoc(binding(henry,'owner-primary'),{email:thirdEmail}));
+  await assertFails(deleteDoc(binding(henry,'owner-henry')));
+  await assertSucceeds(getDoc(binding(a,'owner-henry')));
+  await assertFails(getDoc(binding(outsider,'owner-henry')));
+  const msg=(db,id)=>doc(db,'lf_chat_messages',id);
+  await assertSucceeds(setDoc(msg(primary,'alias-own'),{uid:'owner-primary',text:'original',ts:serverTimestamp()}));
+  await assertSucceeds(setDoc(msg(a,'alias-fake'),{uid:'a',text:'ordinary',ts:serverTimestamp()}));
+  // Editable profile email is not proof of ownership.
+  await assertSucceeds(setDoc(doc(a,'lf_chat_profiles','a'),{email:primaryEmail,name:'fake'}));
+  const recall={unsent:true,text:deleteField()};
+  await assertFails(updateDoc(msg(henry,'alias-fake'),recall));
+  await assertFails(updateDoc(msg(a,'alias-own'),recall));
+  await assertFails(updateDoc(msg(henry,'alias-own'),{text:'forged'}));
+  await assertFails(updateDoc(msg(henry,'alias-own'),{...recall,uid:'owner-henry'}));
+  const unbound=user('owner-unbound',thirdEmail);
+  await assertFails(updateDoc(msg(unbound,'alias-own'),recall));
+  await assertFails(setDoc(binding(a,'a'),{email:primaryEmail,extra:true}));
+  await assertFails(updateDoc(doc(henry,'lf_chat_profiles','a'),{name:'not an owner'}));
+  await assertSucceeds(setDoc(doc(primary,'lf_chat_profiles','owner-primary'),{email:primaryEmail,name:'Primary'}));
+  await assertSucceeds(updateDoc(doc(henry,'lf_chat_profiles','owner-primary'),{name:'Changed owner display'}));
+  await assertFails(updateDoc(doc(henry,'lf_chat_profiles','owner-primary'),{layout:{w:300}}));
+  await assertFails(updateDoc(doc(henry,'lf_chat_profiles','owner-primary'),{email:thirdEmail}));
+  await assertSucceeds(setDoc(msg(primary,'alias-bot'),{uid:'owner-primary',bot:'pinky',text:'AI response',ts:serverTimestamp()}));
+  await assertFails(updateDoc(msg(henry,'alias-bot'),recall));
+  await assertSucceeds(updateDoc(msg(henry,'alias-own'),recall));
+  const retained=(await getDoc(msg(primary,'alias-own'))).data();
+  if(retained.uid!=='owner-primary'||retained.unsent!==true||'text' in retained)throw Error('original author must survive recall');
 });
