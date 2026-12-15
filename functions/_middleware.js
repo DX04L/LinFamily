@@ -6,8 +6,15 @@
 import { LF_HEAD_PREPEND, LF_HEAD_APPEND, shouldInjectLF } from './_lib/dx-mount.js';
 
 export async function onRequest({ request, next }) {
-  const res = await next();
   const url = new URL(request.url);
+  // Font Studio parked 2026-12-15: preserve source, stop live entry and dedicated AI calls.
+  if (/^\/(?:lf\/)?font-studio(?:\/|$)/.test(url.pathname)) {
+    return new Response('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Font Studio — 暫停</title><main style="font:1rem system-ui;padding:2rem"><h1>Font Studio 暫停開發</h1><p>研究成果已保留，待重新開案。</p></main></html>', {status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
+  }
+  if (/^\/(?:lf\/)?api\/font-studio-strokes\/?$/.test(url.pathname)) {
+    return Response.json({why:'parked'},{status:503,headers:{'Cache-Control':'no-store'}});
+  }
+  const res = await next();
   // Exact public read-only routes: no personal data or API responses.
   if (request.method === 'GET' && !url.search && ['/offline/','/family/temp/','/QT/offline/','/ebooks/kids-proverbs/','/learn-hannah/offline/'].includes(url.pathname) && res.status === 200 && /^text\/html\b/i.test(res.headers.get('content-type') || '') && !res.headers.has('set-cookie') && !/\b(?:private|no-store)\b/i.test(res.headers.get('cache-control') || '')) {
     const out = new Response(res.body, res); out.headers.set('X-CLC-Offline-Public','1'); out.headers.set('Cache-Control','public, max-age=0, must-revalidate');

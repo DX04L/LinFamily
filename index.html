@@ -861,7 +861,7 @@
       const firstHealth = isSuper() && myDesk && health && !mySeen.includes(health.id);
       apps = (firstHealth ? withHannahBank(items,health) : items).filter(a => !hiddenFor(a)).map(a =>
         a.id === 'health' && a.name === '健康準則' ? {...a,name:'Vital-X',icon:a.icon==='health/icon.svg'?'health/icon.svg?v=2':a.icon} : a);
-      if (!roleSettled && lastHome) apps = swapArcade(lastHome.items); // 還在確認登入：維持上次的主畫面
+      if (!roleSettled && lastHome) apps = swapArcade(lastHome.items).filter(a => !isParkedFontStudio(a)); // 還在確認登入：維持上次的主畫面
       if (confirmed && globalServer && deskServer && role && user && deskEmail && Snapshot) { lastHome = Snapshot.stamp({email:deskEmail,items:apps},SNAP_REV,deskEmail); Snapshot.write(localStorage,LAST_HOME_KEY,lastHome); }
       persistOfflineDesk();
       if (slots) { slots.render(); renderNews(); if (!$('panelAll').hidden) renderAll(); }
@@ -1051,7 +1051,16 @@
       }
       return out;
     }
+    function isParkedFontStudio(a) {
+      if (a.id === 'font-studio') return true;
+      try {
+        let url = new URL(a.url, location.href);
+        if (url.pathname.endsWith('/open.html')) url = new URL(url.searchParams.get('u') || '', url);
+        return [location.origin, 'https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'].includes(url.origin) && /^\/(?:lf\/)?font-studio(?:\/(?:index\.html)?)?$/.test(url.pathname);
+      } catch (_) { return false; }
+    }
     function hiddenFor(a) {
+      if (isParkedFontStudio(a)) return true;
       if (isArcadeLegacy(a)) return true;
       const g = globalApps.find(x => x.id === a.id);
       if (g && g.deleted) return true;
@@ -1059,8 +1068,8 @@
       if (isSuper()) return false;
       return g ? !isOpen(g) : isOwnSite(a);
     }
-    apps = swapArcade(apps.filter(a => !isOwnSite(a))); // 權限確認前先不放 DX、YA、SR（確認是 Superuser 才出現），避免打開時先閃出來
-    if (lastHome) apps = swapArcade(lastHome.items); // 這台裝置上次的主畫面（已照那個帳號的權限篩過）
+    apps = swapArcade(apps.filter(a => !isOwnSite(a) && !isParkedFontStudio(a))); // 權限確認前先不放 DX、YA、SR（確認是 Superuser 才出現），避免打開時先閃出來
+    if (lastHome) apps = swapArcade(lastHome.items).filter(a => !isParkedFontStudio(a)); // 這台裝置上次的主畫面（已照那個帳號的權限篩過）
     function tileHref(app) {
       const url = safeUrl(app.url); if (!url) return '#';
       let destination;
@@ -1361,25 +1370,7 @@
         }
         changed = true;
       }
-      const FONT_STUDIO = { id:'font-studio', name:'Font Studio', url:'font-studio/', icon:'font-studio/icon.svg', open:true, openMode:'inside', embeddable:true };
-      // Seed only the cabinet once. Preserve custom tiles and deletion markers.
-      if (!seeded.has(FONT_STUDIO.id)) {
-        seeded.add(FONT_STUDIO.id);
-        const existing = items.some(a => {
-          if (a.id === FONT_STUDIO.id) return true;
-          try {
-            const u = new URL(a.url, location.href);
-            return [location.origin, 'https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'].includes(u.origin)
-              && /^\/(?:lf\/)?font-studio(?:\/(?:index(?:\.html)?)?)?$/.test(u.pathname);
-          } catch (_) { return false; }
-        });
-        if (!existing) {
-          const occupied = new Set(items.map(a => a.pos));
-          let pos = 0; while (occupied.has(pos)) pos++;
-          items = items.concat({ ...FONT_STUDIO, pos });
-        }
-        changed = true;
-      }
+      // Font Studio parked by Owner 2026-12-15: keep stored records, do not seed or mutate them.
       return { items, seed: changed || !Array.isArray(d.seeded) || d.seeded.length !== seeded.size, seeded: Array.from(seeded) };
     }
     function seedIfNeeded() {
@@ -1546,7 +1537,7 @@
       if (sup && curTab === 'all' && !cabUnlocked()) { tb.setTab('apps', true); if (curTab !== 'apps') onTab('apps'); return; } // 重新整理停在 Apps 也要密碼
       const q = curTab === 'all' ? tb.value() : '';
       const matches = a => window.clcAppCabinet?.matches(a,q) ?? (!q || [a.name,a.url].some(v=>String(v||'').toLowerCase().includes(q.toLowerCase())));
-      const list = role ? window.clcSlotGridNormalize(globalApps).filter(a => !a.deleted && !isArcadeLegacy(a) && (sup ? !isYaSr(a) : !onDesk(a) && isOpen(a)) && matches(a)).sort((a, b) => a.pos - b.pos) : [];
+      const list = role ? window.clcSlotGridNormalize(globalApps).filter(a => !a.deleted && !isArcadeLegacy(a) && !isParkedFontStudio(a) && (sup ? !isYaSr(a) : !onDesk(a) && isOpen(a)) && matches(a)).sort((a, b) => a.pos - b.pos) : [];
       $('lfAllNote').textContent = !role ? '登入後，還沒加到主畫面的 App 會列在這裡。' : sup ? 'App 櫃的全部 App。右邊開關＝是否開放給其他帳號；長按（電腦按右鍵）可從 App 櫃永久刪除。' : list.length ? '還沒加到主畫面的 App（從主畫面移除的也會回到這裡）。' : '全部 App 都在你的主畫面了。';
       if (role && q && !list.length) $('lfAllNote').textContent = '找不到符合的 App';
       window.clcAppCabinet?.closeMenu?.();
