@@ -41,3 +41,18 @@ test('family ledger: one exact migration, authorized common read/append, origina
   await assertFails(getDoc(ledger(db)));await assertFails(setDoc(ledger(db),{hannahBank:next}));
  }
 });
+
+test('Isaac is an independent empty ledger and arbitrary ledger IDs stay private',async()=>{
+ const member=user(a), other=user(b), stranger=user('stranger@example.test');
+ const isaac=db=>doc(db,'hannah_bank','isaac');
+ const empty={hannahBank:{entries:[],recentLabels:[]}};
+ await assertFails(setDoc(isaac(member),{hannahBank:bank}));
+ await assertSucceeds(setDoc(isaac(member),empty));
+ await assertSucceeds(getDoc(isaac(other)));
+ await assertSucceeds(setDoc(isaac(member),{hannahBank:bank}));
+ const h=await assertSucceeds(getDoc(ledger(other)));
+ if(h.data().hannahBank.entries.length!==1)throw Error('Hannah changed');
+ await assertFails(getDoc(isaac(stranger)));
+ await assertFails(setDoc(doc(member,'hannah_bank','unknown'),empty));
+ await assertFails(getDoc(doc(member,'hannah_bank','unknown')));
+});
