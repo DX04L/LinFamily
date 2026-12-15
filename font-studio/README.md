@@ -5,7 +5,7 @@
 Source-first 的「生成本機試作字型」直接用原稿證據與結構檢查生成 TTF，可以離線式處理原稿且不送外部 AI（首次仍需下載執行資產）。「AI 製作試作字型」沿用原稿裁圖、筆畫庫及結構導引。最多試作十二字 `一二三十工王丨土士干丰井`，實際收錄以本輪有可靠筆畫並通過 AI 審核的字為準。第一輪採 v0.3 平滑輪廓。對需要修正的字使用同一批來源的 v0.2 原稿邊緣輪廓重建，最多複審一輪，保留第一輪通過的字。當 Gemini 無法使用，仍可選擇獨立的本機試作。畫面可試寫並下載 TTF；不以系統回退字型補缺字。輸出保存在本機，沒有加入共用字型庫。
 
 - 正本固定於 Shared Engines `f9914bfd15e76f804b39f8ef710faba3b80bf41e`。既有 Classic TTF 與六字影像預覽可切換比較。
-- [原生 FontTools 測試](https://github.com/DX04L/shared-engines/actions/runs/49341397350)通過 18 項，含真實 TTF 重開、字元映射、Pillow 試寫與 15 項舊影像測試。LF 端點 7 項與既有 AI endpoint suite 通過。Edge 使用替身驗證裁圖、審核、修正、複審、FontFace、篩除未收錄字和下載。
+- [原生 FontTools 測試](https://github.com/DX04L/shared-engines/actions/runs/49341397350)通過 23 項，含真實 TTF 重開、字元映射、Pillow 試寫與 20 項舊影像測試。LF 端點 7 項與既有 AI endpoint suite 通過。Edge 使用替身驗證裁圖、審核、修正、複審、FontFace、篩除未收錄字和下載。
 - [完整 AI 診斷](https://github.com/DX04L/LinFamily/actions/runs/49341935470)在筆畫 API 收到 provider 錯誤，未走完真實審核；本機試作不依賴 Gemini。小字集與合成資料只是研究試作。部署驗證、裝置安裝與真實原稿風格驗收各自記錄。未進行大字庫擴充。回退可還原本候選 PR，保留 Classic 既有流程。
 
 - **已發布並可試用。** LinFamily main `20a740437b9ddc9629235d1a892f23973cb968fc` 已部署到[正式入口](https://linfamily.pages.dev/font-studio/)。[正式網域 Chromium smoke #49431247208](https://github.com/DX04L/LinFamily/actions/runs/49431247208) 用實際發布的 Worker 和合成原稿產出並載入 12 字 TTF（5,132 bytes）。此驗證涵蓋本機編譯與瀏覽器載入。正式帳戶操作、作業系統安裝及真實手稿風格驗收各自待測。本機路徑可獨立試用。

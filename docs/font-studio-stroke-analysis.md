@@ -15,7 +15,7 @@
 
 ## 可安裝字型試作
 
-保留原 Source-first 六字影像 proof、Classic、登入與共享庫，增加獨立本機 TTF。重用既有裁圖、輪廓重繪、結構 guides 與 FontBuilder 配置。AI 用於辨別筆畫及比較原稿；程式負責套用結構、檢查輪廓、限制最多一次替代輪廓複審及字型編譯。沒有變更共用 Gateway。測試範圍為 15 項既有影像回歸、3 項原生字型測試、LF endpoint suites 和 Edge 替身試寫流程。發布後核對 Pages SHA、入口與程式資產。需要撤回時立即回退這個 PR 保存的 Classic 和本機六字路徑。
+保留原 Source-first 六字影像 proof、Classic、登入與共享庫，增加獨立本機 TTF。重用既有裁圖、輪廓重繪、結構 guides 與 FontBuilder 配置。AI 用於辨別筆畫及比較原稿；程式負責套用結構、檢查輪廓、限制最多一次替代輪廓複審及字型編譯。沒有變更共用 Gateway。測試範圍為 20 項既有影像回歸、3 項原生字型測試、LF endpoint suites 和 Edge 替身試寫流程。發布後核對 Pages SHA、入口與程式資產。需要撤回時立即回退這個 PR 保存的 Classic 和本機六字路徑。
 
 ## 執行授權回顧（2026-12-15）
 
