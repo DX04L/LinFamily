@@ -784,7 +784,7 @@
     // ---------- App 清單 ----------
     const CACHE_KEY = 'linfamily_apps_v2';
     const HANNAH = { id: 'hannah', name: "Hannah's Studio", url: 'HannahProjects/', icon: 'HannahProjects/apple-touch-icon.png', pos: 0 };
-    const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/apple-touch-icon.png' };
+    const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/kids-bank-icon.svg?v=1' };
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
@@ -998,6 +998,8 @@
       const span = document.createElement('span');
       span.className = 'lf-icon';
       let icon = bookwormDesktopIcon(app.url) || String(app.icon || app.iconUrl || '').trim() || window.clcAppEntries?.libraryIcon?.(app.url, app.name) || '';
+      // Managed family-bank tile: old saved cabinet/desktop icons cannot mask the shared identity.
+      if (app.id === HANNAH_BANK.id) icon = HANNAH_BANK.icon;
       // Repair the historical Second Brain icon URL, including already-saved cabinet records.
       if (icon === 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg' || (app.id === 'second-brain' && (!icon || icon === 'app-icons/second-brain.png' || isGoogleIcon(icon)))) icon = SECOND_BRAIN.icon;
       if (isGoogleIcon(icon)) icon = '';
@@ -1910,6 +1912,13 @@
   <script src="js/second-brain-home.js?v=20261212-home4" defer></script>
   <script src="js/lf-music.js?v=20261214-font-keepalive" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
   <script src="js/lf-dump.js?v=20261213-reminder-candidate" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
+  <script>
+  if (location.origin === 'https://linfamily.pages.dev' && location.pathname === '/' && location.search === '?dump=probe') {
+    var lfBrainDumpProbe = document.createElement('script');
+    lfBrainDumpProbe.src = '/js/lf-brain-dump-probe.js?v=1';
+    document.head.appendChild(lfBrainDumpProbe);
+  }
+  </script>
   <!-- Temporary LF-owned authorization diagnostic. Normal LF and DX use their existing routes. -->
   <script>
   if (location.origin === 'https://linfamily.pages.dev' && location.pathname === '/' &&
