@@ -6,7 +6,7 @@ const js=fs.readFileSync('js/lf-chat.js','utf8');
 const css=fs.readFileSync('css/lf-chat.css','utf8');
 test('recall eligibility ignores age and excludes other senders and bots',()=>{
   const fn=js.match(/function bulkEligible\(m\) \{[^\n]+\}/)[0];
-  const ctx=vm.createContext({me:{uid:'a'},hidden:new Set(),bulkMode:'unsend',isSuper:()=>false});
+  const ctx=vm.createContext({me:{uid:'a'},hidden:new Set(),bulkMode:'unsend',isSuper:()=>false,isMine:uid=>uid==='a'});
   vm.runInContext(fn,ctx);
   assert.equal(ctx.bulkEligible({uid:'a',id:'old',t:1}),true);
   assert.equal(ctx.bulkEligible({uid:'b',id:'other'}),false);
@@ -34,7 +34,7 @@ function composerFixture() {
   let writes=[],pending=[],notifications=[],alerts=[],pinky=[];
   const ctx=vm.createContext({
     me:{uid:'a'},chatSession:1,sendingText:null,replyInFlight:new Set(),reply:{id:'r',name:'Family',text:'reply'},
-    members:{b:{name:'B'}},prof:uid=>({name:uid}),FV:{serverTimestamp:()=>42},
+    members:{b:{name:'B'}},memberIds:()=>['b'],identity:()=>({keysFor:id=>[id]}),prof:uid=>({name:uid==='b'?'B':uid}),FV:{serverTimestamp:()=>42},
     db:{collection:()=>({add:d=>{writes.push(d);return new Promise((resolve,reject)=>pending.push({resolve,reject}));}})},
     input:{value:'  hello @B  '},grow:()=>{},sendIcon:()=>{},$:()=>({hidden:false}),
     setReply:m=>{ctx.reply=m;},toast:m=>alerts.push(m),console:{warn:()=>{}},setTimeout:()=>{},toBottom:()=>{},
@@ -237,4 +237,48 @@ test('calendar lead and foreground event reminder respect opt-in, time and sessi
   visible=true;user={uid:'b'};session++;reminder.sync();await reminder.check();assert.equal(alerts.length,1);assert.equal(reminder.preference(),false);
   const pending=api.createReminder({getUser:()=>user,getSession:()=>session,getVisible:()=>visible,read:()=>new Promise(r=>resolve=r),notify:s=>alerts.push(s),storage:{getItem:()=> '1'},clock:()=>now,schedule:()=>1,cancel:()=>{}});
   pending.sync();user={uid:'c'};session++;pending.stop();resolve(events);await new Promise(r=>setImmediate(r));assert.equal(alerts.length,1);
+});
+
+
+test('verified Messenger aliases share one logical person; profile email alone never grants identity',()=>{
+  const {create}=require('../../shared/auth/identity.v1.js');
+  const aliases={a:{email:'owner1@example.test'},b:{email:'owner2@example.test'},c:{email:'owner3@example.test'}};
+  const profiles={a:{name:'Owner'},b:{name:'Other owner name'},c:{name:'Henry'},fake:{email:'owner1@example.test',name:'Family'},normal:{name:'Normal'}};
+  const emails=['owner1@example.test','owner2@example.test','owner3@example.test'];
+  const i=create(aliases,profiles,emails);
+  assert.equal(i.same('a','c'),true); assert.equal(i.same('a','fake'),false);
+  assert.deepEqual(i.members(),['a','fake','normal']);
+  assert.equal(i.representative('b'),'a');
+  assert.equal(i.readAt('c',{a:10,b:20,c:5}),20);
+  assert.equal(i.countRead('normal',10,{a:10,b:20,c:5,fake:10}),2);
+  assert.equal(i.countRead('a',10,{a:10,b:20,c:5,fake:10}),1);
+  assert.deepEqual(i.reactions({a:'A',b:'B',normal:'A'}),{'person:owner':'A','uid:normal':'A'});
+  assert.equal(i.phone('c',{b:'legacy phone'}),'legacy phone');
+  assert.equal(create({},profiles,emails).members().length,5);
+});
+
+test('historical owner aliases are own from every verified session; impostor and bot stay separate',()=>{
+  const {create}=require('../../shared/auth/identity.v1.js');
+  const emails=['p@example.test','w@example.test','n@example.test'];
+  const profiles={p:{name:'Owner'},w:{name:'Historic alias'},n:{name:'New'},impostor:{email:emails[0],name:'Owner'}};
+  const aliases={p:{email:emails[0]},w:{email:emails[1]},n:{email:emails[2]},external:{email:'other@example.test'}};
+  const model=create(aliases,profiles,emails);
+  const fn=js.match(/function bulkEligible\(m\) \{[^\n]+\}/)[0];
+  for(const uid of ['p','w','n']){
+    const c=vm.createContext({me:{uid},hidden:new Set(),bulkMode:'unsend',isSuper:()=>true,isMine:sender=>model.same(sender,uid)});
+    vm.runInContext(fn,c);
+    for(const author of ['p','w','n']) assert.equal(c.bulkEligible({id:author,uid:author}),true);
+    assert.equal(c.bulkEligible({id:'x',uid:'impostor'}),false);
+    assert.equal(c.bulkEligible({id:'bot',uid:'w',bot:'pinky'}),false);
+    c.bulkMode='silent';
+    assert.equal(c.bulkEligible({id:'historic',uid:uid==='p'?'w':'p'}),false);
+  }
+  assert.equal(model.same('p','external'),false);
+  assert.equal(model.same('p','impostor'),false);
+  // No trusted binding means no cross-UID ownership, including after account switch.
+  assert.equal(create({},profiles,emails).same('p','w'),false);
+  assert.equal(create(aliases,profiles,emails.slice(0,1)).same('p','w'),false);
+  assert.match(js,/mine = !bot && isMine\(m.uid\)/);
+  assert.match(js,/s\.metadata\.fromCache \|\| s\.metadata\.hasPendingWrites/);
+  assert.match(js,/members = \{\}; ownerBindings = \{\}; ownerBindingsReady = false/);
 });

@@ -99,9 +99,15 @@
     const hidden = new Set(JSON.parse(localStorage.getItem('linfamily_chat_hidden') || '[]'));
     const isSuper = () => role === 'superuser';
     const SUP_EMAILS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']; // 三個 Superuser 共用「我的帳號」（名稱、頭像）
-    const supIds = () => Object.keys(members).filter(id => SUP_EMAILS.includes(String(members[id].email || '').toLowerCase()));
+    let ownerBindings = {}, ownerBindingsReady = false;
+    const identity = () => window.CLCIdentity.create(ownerBindings, members, SUP_EMAILS);
+    const supIds = () => me && isSuper() && identity().aliases.includes(me.uid) ? identity().aliases : [];
+    const isMine = uid => !!me && (uid === me.uid || (isSuper() && me.emailVerified && SUP_EMAILS.includes(String(me.email || '').toLowerCase()) && identity().same(uid, me.uid)));
+    const memberIds = () => identity().members();
+    const myReadAt = () => me ? identity().readAt(me.uid, reads) : 0;
+    const phoneFor = uid => identity().phone(uid, phones);
     const PINKY = { name: 'PINKY-L', av: 'pinky' }; // AI 小幫手 PINKY-L（訊息存成發問者的 uid + bot:'pinky'）
-    const prof = uid => members[uid] || { name: '家人', av: 'cat' };
+    const prof = uid => members[identity().representative(uid)] || members[uid] || { name: '家人', av: 'cat' };
 
     const I = d => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
     const IC = {
@@ -219,7 +225,7 @@
     function applyCollapsed(c, animate = false) {
       if (c === collapsed) return;
       collapsed = c; place();
-      if (!c) { box.classList.remove('is-collapsed'); fit(); firstOpen = true; myRead = seenTs = me ? (reads[me.uid] || 0) : 0; render(); markRead(); }
+      if (!c) { box.classList.remove('is-collapsed'); fit(); firstOpen = true; myRead = seenTs = myReadAt(); render(); markRead(); }
       dot();
       if (!animate || calm()) {
         ++warpId;
@@ -583,7 +589,7 @@
       } catch (e) { toast('清空失敗：' + ((e && e.code) || e)); }
     }
     function updateName() {
-      $('lfcMyName').textContent = me ? members[me.uid]?.name || me.displayName || me.email.split('@')[0] : '';
+      $('lfcMyName').textContent = me ? (members[identity().representative(me.uid)]?.name || me.displayName || me.email.split('@')[0]) : '';
     }
     const chatPhotos = () => msgs.filter(m => m.img && !m.unsent && !hidden.has(m.id));
     function updatePhotoPreview() {
@@ -608,19 +614,50 @@
         applyCollapsed(savedCollapsed);
       }, () => opt.toast('家庭桌面讀取失敗')));
       const col = n => db.collection(n);
-      unsubs.push(col('lf_chat_profiles').onSnapshot(s => {
+      const session = chatSession, authUid = me.uid, email = me.email.toLowerCase();
+      const current = () => me?.uid === authUid && chatSession === session;
+      const ownerLogin = isSuper() && me.emailVerified && SUP_EMAILS.includes(email);
+      let profilesReady = false, initializingProfile = false, bindingFailed = false;
+      const initializeProfile = () => {
+        if (!current() || !profilesReady || initializingProfile || members[authUid] || (ownerLogin && (!ownerBindingsReady || (!bindingFailed && !supIds().includes(authUid))))) return;
+        initializingProfile = true;
+        const twin = ownerLogin ? members[supIds().find(id => members[id])] : null;
+        const data = { name: twin?.name || me.displayName || email.split('@')[0], av: twin?.av || 'cat', email, at: FV.serverTimestamp() };
+        col('lf_chat_profiles').doc(authUid).set(data, { merge: true }).then(() => {
+          if (current() && !twin) { needPick = true; if (visible) { needPick = false; avatarPicker(true); } }
+        }).catch(e => { if (current()) console.warn('Messenger profile initialization unavailable', e); });
+      };
+      const releaseBindingWait = () => { ownerBindingsReady = true; initializeProfile(); updateName(); render(); dot(); };
+      // Only a verified current Firebase session can register its own UID. Server rules
+      // verify the token email. Cached/pending binding snapshots never establish aliases.
+      if (ownerLogin)
+        col('lf_chat_owner_aliases').doc(authUid).set({email}).catch(e => { if(current()) { bindingFailed = true; releaseBindingWait(); console.warn('Messenger owner binding unavailable', e); } });
+      unsubs.push(col('lf_chat_owner_aliases').onSnapshot({includeMetadataChanges:true}, s => {
+        if (!current() || s.metadata.fromCache || s.metadata.hasPendingWrites) return;
+        ownerBindings = Object.create(null);
+        s.forEach(d => ownerBindings[d.id] = d.data());
+        releaseBindingWait();
+        if (firstOpen) myRead = seenTs = Math.max(seenTs, myReadAt());
+        markRead();
+      }, e => {
+        if (!current()) return;
+        ownerBindings = {}; bindingFailed = true;
+        releaseBindingWait();
+        console.warn('Messenger owner bindings unavailable', e);
+      }));
+      unsubs.push(col('lf_chat_profiles').onSnapshot({includeMetadataChanges:true}, s => {
+        if (!current()) return;
         members = {}; s.forEach(d => members[d.id] = d.data());
+        if (!s.metadata.fromCache && !s.metadata.hasPendingWrites) profilesReady = true;
         updateName();
         if (!layLoaded && members[me.uid]) { layLoaded = true; const L = members[me.uid].layout; if (L && L.w) { lay = { x: L.x, w: L.w }; keepLay(); place(); } }
-        const twin = !members[me.uid] && isSuper() ? members[supIds()[0]] : null; // 另一個 Superuser 帳號已設定過：直接沿用同一份名稱、頭像
-        if (twin) col('lf_chat_profiles').doc(me.uid).set({ name: twin.name, av: twin.av, email: me.email.toLowerCase(), at: FV.serverTimestamp() }).catch(() => {});
-        else if (!members[me.uid]) col('lf_chat_profiles').doc(me.uid).set({ name: me.displayName || me.email.split('@')[0], av: 'cat', email: me.email.toLowerCase(), at: FV.serverTimestamp() }).then(() => { needPick = true; if (visible) { needPick = false; avatarPicker(true); } });
+        initializeProfile();
         render();
       }, err));
       unsubs.push(col('lf_chat_phones').onSnapshot(s => { phones = {}; s.forEach(d => phones[d.id] = d.data().phone || ''); }, err));
       unsubs.push(col('lf_chat_reads').onSnapshot(s => {
         reads = {}; s.forEach(d => reads[d.id] = ms(d.data({ serverTimestamps: 'estimate' }).at));
-        if (reads[me.uid] && firstOpen) myRead = seenTs = Math.max(seenTs, reads[me.uid]);
+        if (myReadAt() && firstOpen) myRead = seenTs = Math.max(seenTs, myReadAt());
         render(); dot();
       }, err));
       unsubs.push(col('lf_chat_meta').doc('pin').onSnapshot(d => { pin = d.exists && d.data().id ? d.data() : null; $('lfcPin').hidden = !pin; if (pin) $('lfcPinText').textContent = pin.name + '：' + pin.text; fit(); }, err));
@@ -641,15 +678,15 @@
     function markRead() {
       if (!visible || collapsed || document.hidden || !me || !msgs.length) return;
       const last = msgs[msgs.length - 1].t;
-      if ((reads[me.uid] || 0) >= last) return;
+      if (myReadAt() >= last) return;
       reads[me.uid] = last;
       db.collection('lf_chat_reads').doc(me.uid).set({ at: FV.serverTimestamp() }).catch(() => {});
     }
     document.addEventListener('visibilitychange', markRead);
     function dot() { // Family 分頁紅點：別人有新訊息、我還沒看
       if (!opt.tabDot || !me) return;
-      const mine = reads[me.uid] || 0;
-      const n = msgs.filter(m => m.uid !== me.uid && m.t > mine).length, unread = n > 0;
+      const mine = myReadAt();
+      const n = msgs.filter(m => !isMine(m.uid) && m.t > mine).length, unread = n > 0;
       opt.tabDot(visible ? 0 : n);
       const num = bubble.querySelector('.lfc-bnum'); num.hidden = !unread; num.textContent = n > 99 ? '99+' : n;
       badge(n);
@@ -715,31 +752,32 @@
       }
       return s;
     }
-    function readCount(m) { let n = 0; for (const uid in reads) if (uid !== me.uid && reads[uid] >= m.t) n++; return n; }
+    function readCount(m) { return identity().countRead(m.uid, m.t, reads); }
     function render() {
       if (!me || denied) return;
       updatePhotoPreview();
       const keep = nearBottom(), top = list.scrollTop, newest = msgs.length ? msgs[msgs.length - 1].id : '', fresh = newest !== lastId; lastId = newest;
-      const nm = msgs[msgs.length - 1], ownNew = !!nm && nm.uid === me.uid && nm.bot !== 'pinky';
+      const nm = msgs[msgs.length - 1], ownNew = !!nm && isMine(nm.uid) && nm.bot !== 'pinky';
       const frag = document.createDocumentFragment(); let lastDay = '', unreadMark = false;
       const shown = msgs.filter(m => !hidden.has(m.id));
       if (!shown.length) frag.append(h('<p class="lfc-empty">No messages yet — say hi to your family!</p>'));
       shown.forEach(m => {
         const dl = dayLabel(m.t);
         if (dl !== lastDay) { frag.append(h(`<div class="lfc-date"><span>${dl}</span></div>`)); lastDay = dl; }
-        if (!unreadMark && firstOpen && myRead && m.t > myRead && m.uid !== me.uid) { unreadMark = true; frag.append(h('<div class="lfc-sys lfc-unread" id="lfcUnreadMark"><span>以下為尚未閱讀的訊息</span></div>')); }
-        const bot = m.bot === 'pinky', p = bot ? PINKY : prof(m.uid), mine = !bot && m.uid === me.uid;
+        if (!unreadMark && firstOpen && myRead && m.t > myRead && !isMine(m.uid)) { unreadMark = true; frag.append(h('<div class="lfc-sys lfc-unread" id="lfcUnreadMark"><span>以下為尚未閱讀的訊息</span></div>')); }
+        const bot = m.bot === 'pinky', p = bot ? PINKY : prof(m.uid), mine = !bot && isMine(m.uid);
         if (m.unsent) { frag.append(h(`<div class="lfc-sys"><span>${esc(mine ? '你' : p.name)}已收回訊息</span></div>`)); return; }
         let body;
         if (m.img) body = `<div class="lfc-bub lfc-media"><img class="lfc-photo" src="${m.img}" alt="照片"></div>`;
         else if (m.stk) { body = `<div class="lfc-bub lfc-media lfc-stkbub"><div class="lfc-stk">${sticker(m.stk)}</div></div>`; }
         else body = `<div class="lfc-bub">${m.replyTo ? `<div class="lfc-quote" data-go="${esc(m.replyTo.id)}">${esc(m.replyTo.name)}：${esc(m.replyTo.text)}</div>` : ''}${textHtml(m)}${typeof m.itemId === 'string' && /^[A-Za-z0-9]{20}$/.test(m.itemId) ? `<button type="button" class="lfc-item-link" data-family-item="${esc(m.itemId)}">查看投票／活動</button>` : ''}</div>`;
-        const rc = {}; Object.values(m.reacts || {}).forEach(e => rc[e] = (rc[e] || 0) + 1);
-        const myE = (m.reacts || {})[me.uid];
+        const byPerson = identity().reactions(m.reacts || {});
+        const rc = {}; Object.values(byPerson).forEach(e => rc[e] = (rc[e] || 0) + 1);
+        const myE = byPerson[identity().key(me.uid)];
         const reacts = Object.keys(rc).length ? `<div class="lfc-reacts">${Object.keys(rc).map(e => `<span data-emo="${e}" class="${e === myE ? 'mine' : ''}">${e}${rc[e] > 1 ? ' ' + rc[e] : ''}</span>`).join('')}</div>` : '';
         const n = mine ? readCount(m) : 0;
         const meta = `<div class="lfc-meta">${mine && n ? '已讀 ' + n + '<br>' : ''}${hm(m.t)}</div>`;
-        const hit = !mine && (m.mentions || []).includes(me.uid);
+        const hit = !mine && (m.mentions || []).some(isMine);
         frag.append(h(`<div class="lfc-row${mine ? ' me' : ''}${hit ? ' hit' : ''}" data-id="${m.id}" data-ts="${ms(m.ts)}">
           ${mine ? '' : bot ? `<span class="lfc-av lfc-bot" data-at="PINKY-L" aria-label="PINKY-L">${face(p.av)}</span>` : `<button class="lfc-av" data-uid="${esc(m.uid)}" aria-label="${esc(p.name)}">${face(p.av)}</button>`}
           <div class="lfc-col">${mine ? '' : `<button class="lfc-name" data-at="${esc(p.name)}" title="@${esc(p.name)}">${esc(p.name)}</button>`}<div class="lfc-line">${body}${meta}</div>${reacts}</div></div>`));
@@ -829,7 +867,7 @@
       const token = {}, session = chatSession, uid = me.uid;
       sendingText = token; sendIcon(); $('lfcSugg').hidden = true;
       const current = () => chatSession === session && me?.uid === uid && sendingText === token;
-      const mentions = Object.keys(members).filter(uid => text.includes('@' + members[uid].name));
+      const mentions = memberIds().filter(uid => text.includes('@' + prof(uid).name)).flatMap(uid => identity().keysFor(uid));
       try {
         const ok = await send(mentions.length ? { text, mentions } : { text });
         if (current()) {
@@ -1444,7 +1482,7 @@
     function suggest() {
       const box = $('lfcSugg'), m = input.value.slice(0, input.selectionStart).match(/@([^\s@]*)$/);
       if (!m) { box.hidden = true; return; }
-      const q = m[1].toLowerCase(), hits = Object.keys(members).filter(uid => uid !== me.uid && members[uid].name.toLowerCase().includes(q));
+      const q = m[1].toLowerCase(), hits = memberIds().filter(uid => !isMine(uid) && members[uid].name.toLowerCase().includes(q));
       const pk = 'pinky-l'.includes(q);
       if (!hits.length && !pk) { box.hidden = true; return; }
       const pick = name => { const pos = input.selectionStart, before = input.value.slice(0, pos).replace(/@[^\s@]*$/, '@' + name + ' ');
@@ -1535,8 +1573,12 @@
 
     function react(id, emo) {
       const m = msgs.find(x => x.id === id); if (!m) return;
-      const cur = (m.reacts || {})[me.uid];
-      db.collection('lf_chat_messages').doc(id).update({ ['reacts.' + me.uid]: cur === emo ? FV.delete() : emo }).catch(() => toast('無法加上表情'));
+      if (!me) return;
+      const group = identity(), cur = group.reactions(m.reacts || {})[group.key(me.uid)];
+      const patch = {};
+      for (const uid of group.keysFor(me.uid)) if (uid !== me.uid && m.reacts?.[uid]) patch['reacts.' + uid] = FV.delete();
+      patch['reacts.' + me.uid] = cur === emo ? FV.delete() : emo;
+      db.collection('lf_chat_messages').doc(id).update(patch).catch(() => toast('無法加上表情'));
     }
 
     // ---------- 彈出層 ----------
@@ -1607,7 +1649,7 @@
         await navigator.clipboard.writeText(m.text); toast('已複製，可以貼到其他地方分享');
       } catch (e) { if (e && e.name !== 'AbortError') toast('無法分享'); }
     }
-    function bulkEligible(m) { return !!(me && m && !m.unsent && !hidden.has(m.id) && (bulkMode === 'del' || (m.uid === me.uid && !m.bot && (bulkMode !== 'silent' || isSuper())))); }
+    function bulkEligible(m) { return !!(me && m && !m.unsent && !hidden.has(m.id) && (bulkMode === 'del' || (isMine(m.uid) && !m.bot && (bulkMode !== 'silent' || (isSuper() && m.uid === me.uid))))); }
     function paintBulk() {
       for (const id of bulkIds) if (!bulkEligible(msgs.find(m => m.id === id))) bulkIds.delete(id);
       list.querySelectorAll('.lfc-row').forEach(row => {
@@ -1661,9 +1703,9 @@
     function actions(id) {
       const m = msgs.find(x => x.id === id), row = list.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!m || m.unsent || !row) return;
       if (navigator.vibrate) navigator.vibrate(15);
-      const mine = m.uid === me.uid, canUnsend = mine && !m.bot;
+      const mine = isMine(m.uid), canUnsend = mine && !m.bot;
       const keys = m.img ? ['reply', 'share', 'note', 'album', 'desktop'] : m.stk ? ['reply', 'note'] : ['reply', 'copy', 'share', 'note', 'pin'];
-      if (canUnsend) { keys.push('unsend'); if (isSuper()) keys.push('silent'); } keys.push('del');
+      if (canUnsend) { keys.push('unsend'); if (isSuper() && m.uid === me.uid) keys.push('silent'); } keys.push('del');
       const bg = h('<div class="lfc-pop-bg"></div>');
       const pop = h(`<div class="lfc-pop"><div class="lfc-emos">${EMOS.map(e => `<button data-e="${e}">${e}</button>`).join('')}</div>
         <div class="lfc-menu">${keys.map(k => `<button data-a="${k}" class="${k === 'del' || k === 'unsend' || k === 'silent' ? 'danger' : ''}">${MENU[k][1]}<span>${MENU[k][0]}</span></button>`).join('')}</div></div>`);
@@ -1690,16 +1732,22 @@
       });
     }
     function profile(uid) {
-      const p = prof(uid), ph = phones[uid] || '';
+      if (!me) return;
+      const session = chatSession, authUid = me.uid;
+      const p = prof(uid), ph = phoneFor(uid);
       const o = overlay(`<div class="lfc-big">${face(p.av)}</div><h3>${esc(p.name)}</h3><p>${ph ? esc(ph) : '尚未設定電話'}</p>
         ${ph ? `<a class="lfc-pbtn" href="tel:${esc(ph.replace(/[^\d+]/g, ''))}">📞 撥打電話</a>` : ''}
         ${isSuper() ? `<div class="lfc-field"><input id="lfcPh" type="tel" enterkeyhint="done" placeholder="手機號碼（只有 Superuser 能改）" value="${esc(ph)}"><button id="lfcPhSave">儲存</button></div>` : ''}
-        ${uid !== me.uid ? '<button class="lfc-pbtn" id="lfcAtBtn" style="background:var(--btn);color:var(--text)">＠ 提及</button>' : ''}
+        ${!isMine(uid) ? '<button class="lfc-pbtn" id="lfcAtBtn" style="background:var(--btn);color:var(--text)">＠ 提及</button>' : ''}
         <button class="lfc-gbtn" data-close>關閉</button>`);
-      if (uid !== me.uid) o.q('#lfcAtBtn').onclick = () => { o.close(); insertAt(p.name); };
+      if (!isMine(uid)) o.q('#lfcAtBtn').onclick = () => { o.close(); insertAt(p.name); };
       if (isSuper()) o.q('#lfcPh').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); o.q('#lfcPhSave').click(); } });
-      if (isSuper()) o.q('#lfcPhSave').onclick = () => db.collection('lf_chat_phones').doc(uid).set({ phone: o.q('#lfcPh').value.trim() })
-        .then(() => { toast('電話已儲存'); o.close(); }, () => toast('無法儲存（請確認 Firestore 規則已發布）'));
+      if (isSuper()) o.q('#lfcPhSave').onclick = () => {
+        if (me?.uid !== authUid || chatSession !== session || !isSuper()) return o.close();
+        const batch = db.batch(), phone = o.q('#lfcPh').value.trim();
+        identity().keysFor(uid).forEach(id => batch.set(db.collection('lf_chat_phones').doc(id), { phone }));
+        batch.commit().then(() => { toast('電話已儲存'); o.close(); }, () => toast('無法儲存（請確認 Firestore 規則已發布）'));
+      };
     }
     function memberList() {
       if (!me) return;
@@ -1709,14 +1757,14 @@
       const paint = () => {
         if (me?.uid !== uid || chatSession !== session) return o.close();
         const needle = input.value.trim().toLocaleLowerCase();
-        const ids = Object.keys(members).filter(id => !needle || (members[id].name || '').toLocaleLowerCase().includes(needle) || (phones[id] || '').includes(needle))
-          .sort((a,b) => (a === uid ? -1 : b === uid ? 1 : (members[a].name || '').localeCompare(members[b].name || '','zh-Hant')));
+        const ids = memberIds().filter(id => !needle || (members[id].name || '').toLocaleLowerCase().includes(needle) || phoneFor(id).includes(needle))
+          .sort((a,b) => (isMine(a) ? -1 : isMine(b) ? 1 : (members[a].name || '').localeCompare(members[b].name || '','zh-Hant')));
         list.replaceChildren();
         for (const id of ids) {
           const b = h('<button class="lfc-mem" type="button"><span class="lfc-av"></span><span class="lf-member-info"><strong></strong><small></small></span></button>');
           b.querySelector('.lfc-av').innerHTML = face(members[id].av);
-          b.querySelector('strong').textContent = (members[id].name || '家人') + (id === uid ? '（我）' : '');
-          b.querySelector('small').textContent = phones[id] || '尚未設定電話';
+          b.querySelector('strong').textContent = (members[id].name || '家人') + (isMine(id) ? '（我）' : '');
+          b.querySelector('small').textContent = phoneFor(id) || '尚未設定電話';
           b.onclick = () => { o.close(); if (me?.uid === uid && chatSession === session) profile(id); };
           list.append(b);
         }
@@ -1725,6 +1773,8 @@
       input.oninput = paint; paint();
     }
     function avatarPicker(first) {
+      if (!me) return;
+      const uid = me.uid, session = chatSession;
       const p = prof(me.uid); let pick = p.av;
       const o = overlay(`${first ? '<p style="margin-bottom:8px">歡迎來到 Lin Family！先選一個頭像吧</p>' : `<h3 style="margin:0 0 12px"><span style="display:inline-block;width:1.3em;height:1.3em;vertical-align:-0.3em">${face('cat', '', true)}</span> 我的帳號</h3>`}<div class="lfc-big" id="lfcCur">${face(pick)}</div>
         <div class="lfc-field"><input id="lfcName" maxlength="12" placeholder="顯示名稱" value="${esc(p.name)}"></div>
@@ -1746,10 +1796,11 @@
         const b = e.target.closest('[data-k]'); if (!b) return; pick = b.dataset.k; o.q('#lfcCur').innerHTML = face(pick); o.ov.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('on', x === b)); });
       o.q('#lfcName').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); o.q('#lfcAvSave').click(); } }); // Enter 儲存（注音選字中不算）
       o.q('#lfcAvSave').onclick = () => {
+        if (me?.uid !== uid || chatSession !== session) return o.close();
         const name = o.q('#lfcName').value.trim() || p.name;
         const batch = db.batch(), col = db.collection('lf_chat_profiles');
         batch.set(col.doc(me.uid), { name, av: pick, email: me.email.toLowerCase(), at: FV.serverTimestamp() }, { merge: true });
-        if (isSuper()) supIds().filter(id => id !== me.uid).forEach(id => batch.set(col.doc(id), { name, av: pick, at: FV.serverTimestamp() }, { merge: true })); // 另一個 Superuser 帳號一起改
+        if (isSuper()) supIds().filter(id => id !== me.uid && members[id]).forEach(id => batch.set(col.doc(id), { name, av: pick, at: FV.serverTimestamp() }, { merge: true })); // 另一個 Superuser 帳號一起改
         batch.commit().then(() => o.close(), () => toast('無法儲存頭像'));
       };
     }
@@ -1790,7 +1841,7 @@
           if (feature.open) feature.close();
           window.CLCQuickDrop?.close();
           setOptions(false);
-          members = {};
+          members = {}; ownerBindings = {}; ownerBindingsReady = false; reads = {}; phones = {}; needPick = false; layLoaded = false;
           msgs = []; older = []; noMore = false; loadingOlder = false; search('');
           updatePhotoPreview();
           let cachedCollapsed = false;
@@ -1826,7 +1877,7 @@
           clearTimeout(noticeTimer); notice.textContent = '';
           return;
         }
-        firstOpen = true; myRead = seenTs = me ? (reads[me.uid] || 0) : 0;
+        firstOpen = true; myRead = seenTs = myReadAt();
         familyDesk.relayout();
         fit(); render(); markRead();
         if (needPick) { needPick = false; avatarPicker(true); }
