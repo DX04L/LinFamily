@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Isaac Bank">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#4479b3"/><stop offset="1" stop-color="#173958"/></linearGradient><linearGradient id="coin" x2="0" y2="1"><stop stop-color="#ffe3a0"/><stop offset="1" stop-color="#f0ad48"/></linearGradient></defs>
+<rect width="180" height="180" rx="42" fill="url(#bg)"/>
+<path d="M24 128c20 23 47 29 82 27 28-2 43-12 51-29" stroke="#9ec6e8" stroke-width="2" opacity=".18" fill="none"/>
+<circle cx="90" cy="72" r="30" fill="url(#coin)" stroke="#ffebbc" stroke-width="3"/>
+<path d="M90 58v28m-10-22h14c13 0 13 10 0 10H86c-13 0-13 10 0 10h14" stroke="#9e6429" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M38 106l52-25 52 25-52 26z" fill="#d9ebfa" stroke="#f4faff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M38 107v33l52 24v-32z" fill="#8db9dc"/><path d="M142 107v33l-52 24v-32z" fill="#568bb8"/>
+<path d="M65 111l25-12 25 12" fill="none" stroke="#3a658e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 140v14" stroke="#eaf4fb" stroke-width="4" stroke-linecap="round"/>
+<path d="M139 34v14m-7-7h14" stroke="#f9d47f" stroke-width="4" stroke-linecap="round"/>
+</svg>
