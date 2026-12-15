@@ -1,40 +1,79 @@
-// LF-owned entry to the personal Brain Dump worker. No DX storage fallback.
-// Set BRAIN_DUMP_ENABLED=probe for authorization-only cutover verification.
-// The downstream Worker independently verifies the signed Firebase ID token and allowlist.
-const target='https://brain-dump.darren710404.workers.dev/api/dump';
-export async function relayDump(request,env,fetcher=fetch){
- const reply=(error,status)=>Response.json({ok:false,error},{status,headers:{'Cache-Control':'no-store'}});
- const u=new URL(request.url);
- if(u.origin!=='https://linfamily.pages.dev'||u.pathname!=='/api/brain-dump'||u.search)return reply('not_found',404);
- if(request.method!=='POST')return reply('method',405);
- if(request.headers.get('Origin')!==u.origin)return reply('origin',403);
- if(request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json')return reply('json',415);
- const mode=env.BRAIN_DUMP_ENABLED;
- if(mode!=='1'&&mode!=='probe')return reply('Brain Dump 尚未完成個人服務接線。',503);
- const limit=mode==='probe'?32*1024:15*1024*1024;
- if(Number(request.headers.get('Content-Length')||0)>limit)return reply('too_large',413);
+// Canonical LF Brain Dump relay: authorization-only release candidate. Capture is deliberately absent.
+const LF='https://linfamily.pages.dev';
+const WORKER='https://brain-dump.darren710404.workers.dev/api/dump';
+const PATH='/api/brain-dump';
+const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+const MAX_BODY_BYTES=20*1024;
+const MAX_WINDOW_MS=30*60*1000;
+const utc=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+const tokenShape=/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+
+function windowRemaining(setting,now) {
+ if(typeof setting!=='string')return 0;
+ const [start,end,...extra]=setting.split('/');
+ function parse(v){
+   if(typeof v!=='string'||!utc.test(v)||v.length!==20)return NaN;
+   const n=Date.parse(v);
+   return Number.isFinite(n)&&new Date(n).toISOString().replace('.000Z','Z')===v?n:NaN;
+ }
+ const a=parse(start),b=parse(end);
+ return extra.length===0&&Number.isFinite(a)&&Number.isFinite(b)&&b>a&&b-a<=MAX_WINDOW_MS&&now>=a&&now<b?b-now:0;
+}
+
+async function readSmall(request) {
+ if(Number(request.headers.get('Content-Length')||0)>MAX_BODY_BYTES)return null;
+ if(!request.body)return '';
+ const reader=request.body.getReader(), decoder=new TextDecoder('utf-8',{fatal:true});
+ let size=0,body='';
  try{
-  const body=await request.text();
-  if(new TextEncoder().encode(body).length>limit)return reply('too_large',413);
-  let value;try{value=JSON.parse(body)}catch{return reply('invalid_json',400)}
-  if(!value||typeof value.idToken!=='string'||value.idToken.length>16384||!(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value.idToken)))return reply('authentication',401);
-  let payload=body;
-  if(mode==='probe'){
-   if(value.probe!==true||Object.keys(value).length!==2)return reply('Brain Dump 目前只開放權限驗證，尚未開放寫入。',503);
-   payload=JSON.stringify({idToken:value.idToken,probe:true});
-  }
-  const response=await fetcher(target,{method:'POST',headers:{Origin:u.origin,'Content-Type':'application/json'},body:payload,redirect:'manual'});
-  if(response.status>=300&&response.status<400)return reply('upstream_redirect',502);
-  if(!/^application\/json\b/i.test(response.headers.get('Content-Type')||''))return reply('upstream_response',502);
-  const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
-  if(mode==='probe'){
-   if(response.status===401||response.status===403)return reply('authorization_denied',response.status);
-   if(!response.ok)return reply('probe_unavailable',502);
-   const confirmation=await response.json().catch(()=>null);
-   if(confirmation?.ok!==true)return reply('probe_unverified',502);
-   return Response.json({ok:true,mode:'authorization-only'},{headers});
-  }
-  return new Response(response.body,{status:response.status,headers});
- }catch{return reply('unavailable',503)}
+   for(;;){
+     const {value,done}=await reader.read();
+     if(done)return body+decoder.decode();
+     size+=value.byteLength;
+     if(size>MAX_BODY_BYTES){await reader.cancel();return null;}
+     body+=decoder.decode(value,{stream:true});
+   }
+ }finally{reader.releaseLock();}
+}
+
+export async function relayDump(request,env,fetcher=fetch,clock=Date.now){
+ const time=typeof clock==='function'?clock:()=>clock;
+ const result=(body,status)=>Response.json(body,{status,headers:HEADERS});
+ const fail=(error,status)=>result({ok:false,error},status);
+ const u=new URL(request.url);
+ if(u.origin!==LF||u.pathname!==PATH||u.search)return fail('not_found',404);
+ if(request.method!=='POST')return fail('method',405);
+ if(request.headers.get('Origin')!==LF)return fail('origin',403);
+ // DX's mounted proxy can normalize Origin, but it does not rewrite the browser Referer.
+ // Only this opt-in LF entry uses a fixed, privacy-preserving same-origin Referer.
+ if(request.headers.get('Referer')!==LF+'/?dump=probe')return fail('origin',403);
+ if(!windowRemaining(env.BRAIN_DUMP_LF_PROBE_WINDOW,time()))return fail('window_closed',503);
+ if(request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json')return fail('json',415);
+ let value;
+ try{
+   const raw=await readSmall(request);
+   if(raw===null)return fail('too_large',413);
+   value=JSON.parse(raw);
+ }catch{return fail('invalid_request',400);}
+ if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==2||value.probe!==true||
+    typeof value.idToken!=='string'||value.idToken.length>16384||!tokenShape.test(value.idToken))return fail('invalid_request',400);
+
+ const remaining=windowRemaining(env.BRAIN_DUMP_LF_PROBE_WINDOW,time());
+ if(!remaining)return fail('window_closed',503);
+ const ctrl=new AbortController();
+ const timer=setTimeout(()=>ctrl.abort(),Math.min(6000,remaining));
+ try{
+   const upstream=await fetcher(WORKER,{
+     method:'POST',headers:{Origin:LF,'Content-Type':'application/json'},
+     body:JSON.stringify({idToken:value.idToken,probe:true}),redirect:'error',signal:ctrl.signal
+   });
+   if(upstream.status===401||upstream.status===403)return fail('authorization_denied',upstream.status);
+   if(!upstream.ok||!/^application\/json\b/i.test(upstream.headers.get('Content-Type')||''))return fail('unverified',502);
+   const response=await upstream.json();
+   if(!windowRemaining(env.BRAIN_DUMP_LF_PROBE_WINDOW,time()))return fail('window_closed',503);
+   if(response?.ok!==true)return fail('unverified',502);
+   return result({ok:true,mode:'authorization-only'},200);
+ }catch{return fail('unavailable',503);}
+ finally{clearTimeout(timer);}
 }
 export const onRequest=({request,env})=>relayDump(request,env);

@@ -1,5 +1,50 @@
 # Font Studio · LF adapter
 
+## 2026-12-15｜PARKED / Owner 暫停決議（優先於以下歷史）
+Font Studio 暫停開發及發布；下一次須 Owner 明確重新開案並先討論 Hybrid + FontDiffuser。[Ideas Incubator 暫停與 Hybrid FontDiffuser 研究正本](https://github.com/DX04L/ideas-incubator/blob/main/apps/font-studio/TODO.md)。保留所有引擎、測試、歷史及資料。實際手稿測試僅收錄丨、AI 403 未定位，未通過真實原稿驗收。以下「已發布」皆為暫停前歷史紀錄，非當前上架狀態。
+
+## 2026-12-15｜Source-first 可安裝試作字型
+
+Source-first 的「生成本機試作字型」直接用原稿證據與結構檢查生成 TTF，可以離線式處理原稿且不送外部 AI（首次仍需下載執行資產）。「AI 製作試作字型」沿用原稿裁圖、筆畫庫及結構導引。最多試作十二字 `一二三十工王丨土士干丰井`，實際收錄以本輪有可靠筆畫並通過 AI 審核的字為準。第一輪採 v0.3 平滑輪廓。對需要修正的字使用同一批來源的 v0.2 原稿邊緣輪廓重建，最多複審一輪，保留第一輪通過的字。當 Gemini 無法使用，仍可選擇獨立的本機試作。畫面可試寫並下載 TTF；不以系統回退字型補缺字。輸出保存在本機，沒有加入共用字型庫。
+
+- 正本固定於 Shared Engines `f9914bfd15e76f804b39f8ef710faba3b80bf41e`。既有 Classic TTF 與六字影像預覽可切換比較。
+- [原生 FontTools 測試](https://github.com/DX04L/shared-engines/actions/runs/49341397350)通過 23 項，含真實 TTF 重開、字元映射、Pillow 試寫與 20 項舊影像測試。LF 端點 7 項與既有 AI endpoint suite 通過。Edge 使用替身驗證裁圖、審核、修正、複審、FontFace、篩除未收錄字和下載。
+- [完整 AI 診斷](https://github.com/DX04L/LinFamily/actions/runs/49341935470)在筆畫 API 收到 provider 錯誤，未走完真實審核；本機試作不依賴 Gemini。小字集與合成資料只是研究試作。部署驗證、裝置安裝與真實原稿風格驗收各自記錄。未進行大字庫擴充。回退可還原本候選 PR，保留 Classic 既有流程。
+
+- **已發布並可試用。** LinFamily main `20a740437b9ddc9629235d1a892f23973cb968fc` 已部署到[正式入口](https://linfamily.pages.dev/font-studio/)。[正式網域 Chromium smoke #49431247208](https://github.com/DX04L/LinFamily/actions/runs/49431247208) 用實際發布的 Worker 和合成原稿產出並載入 12 字 TTF（5,132 bytes）。此驗證涵蓋本機編譯與瀏覽器載入。正式帳戶操作、作業系統安裝及真實手稿風格驗收各自待測。本機路徑可獨立試用。
+
+- [真實 Gemini 合成測試 #49432353367](https://github.com/DX04L/LinFamily/actions/runs/49432353367)已完成筆畫分析、首審、替代輪廓複審和 TTF 匯出。Flash-Lite 正確辨認兩橫、兩豎，首審通過 8 字，替代輪廓複審未新增收錄，匯出 `一二三十工王丨土`（3,772 bytes）。測試透過與正式版相同的端點和輪廓、結構及編譯核心。Firebase 授權使用測試替身，審核拼版由測試程式產生。真實手稿及正式帳戶的完整 AI 頁面流程待實測。
+
+## 2026-12-15｜真實 Gemini 驗證與原稿筆畫庫
+
+- [研究預覽 PR #215](https://github.com/DX04L/LinFamily/pull/215)。沿用既有 Gemini Gateway 與金鑰，無需 Font Studio 專用啟用旗標。整張圖請模型標座標的首次測試辨認出四類筆畫，但定位只有 1/4 達門檻。修正座標約定後兩次試跑仍遇到輸出不合格或服務錯誤，已將這條研究路線隔離在診斷分支。
+- 改用本機裁圖與固定 ID，讓模型判斷筆畫類型、曲率、粗細與末端形狀。[真實推論 #49337035197](https://github.com/DX04L/LinFamily/actions/runs/49337035197) 使用既有 Gemini API，`gemini-3.5-flash-lite` 在四張合成單筆畫中辨認橫、豎、撇、點 4/4（輸入 4453、可見輸出 209 tokens）。這是單批合成樣本，未驗證手稿風格或連筆拆解。
+- LF 分支重用 v0.3 樣本提取與重繪，一次最多六張分離橫／豎裁圖送 AI。位置由原稿與本機候選決定，模型回傳固定 ID。筆畫庫分開保留原稿 PNG 裁圖與重繪版本、來源 SHA-256／尺寸／像素框、模型與類型。不確定樣本留在待確認清單，不列入可用樣本。JSON 可供本機下載，不同步至共用字型庫。
+- 本機 6 項新端點測試、既有 LF AI endpoint 回歸與 JS 語法驗證通過。Edge 隔離測試用實際 PNG 編碼與 JSON 下載，worker 與伺服器回應使用替身。完整部署登入、真實手稿與多種類筆畫提取仍待驗證。候選未合併，Classic 與 v0.3 仍可切換。
+- 實際產品端點試跑（Firebase 使用測試替身、Gemini 為真實呼叫）：[第一次](https://github.com/DX04L/LinFamily/actions/runs/49337869157)逾時；將每模型上限由 15 秒調至 30 秒後，[第二次](https://github.com/DX04L/LinFamily/actions/runs/49338050766)收到 Gemini HTTP 200，較緊的裁圖分類 2/4，未達 3/4 門檻。AI 類型與本機候選方向不一致時保留待確認記錄，避免納入筆畫庫。
+- 下一步以實際原稿檢驗筆畫庫，沿用 `stroke_first.py`／`stroke_geometry.py` 評估非橫豎筆畫與自然變體。用既有授權結構 guides 做小批重建，再接 AI 審核修正。回退點為 PR #215 前的 LF main。
+
+## 2026-12-14 最新 Purpose 與 Codex 交接
+
+**核心正本與完整交接：[Shared Engines / CODEX-HANDOFF.md](https://github.com/DX04L/shared-engines/blob/main/utilities/font-studio/CODEX-HANDOFF.md)**；[最新核心 README](https://github.com/DX04L/shared-engines/blob/main/utilities/font-studio/README.md)。交接提交 488d715ff663f4837a0251f018a00a619076fa6f。優先於本頁歷史 contract。
+
+Purpose：從圖片拆解與學習筆畫，盡量保持原稿的風格，套用至結構相近的字形骨架，生成一眼可辨模仿來源的新字型。OCR 非必要；AI 負責需要視覺理解、筆畫判斷、重繪及風格審核的工作，程式負責可靠的影像處理、批次重建、修正及 TTF。允許推翻無效的既有實作。優先沿用既有 AI Gateway（目前 text/audio；尚缺 image parts）；API 管控中樞另案。
+
+目前 adapter：Classic Preview 4 完整 TTF 路徑（風格未獲使用者接受），Source-first v0.3 六字 raster 試樣（PR #212，程式基線 3c9563fd757fcfaa38ddc43f356bf76001c2fa9e）。v0.3 本機合成測試記錄 15/15，實際原稿、線上部署及瀏覽器未驗證；尚未接 AI 或完整 Source-first TTF。使用者已指出 v0.2 抖動、樣本不足及過度工整的問題。下一步先接通 Gateway 影像輸入，再做 AI 筆畫庫、結構重建、小字集可視對比及 AI 審核。研究 preview 可合併 main，保留引擎切換、登入、共用字型庫及回退；共用 Gateway 依正式產品回歸門禁。
+
+以下為歷史與現有 adapter 契約，不應覆蓋最新 Purpose。
+
+
+## 共用字型庫與背景生成（2026-12-14，Firebase 決議）
+
+- 共用唯一字型庫，不依帳號分庫。授權 LF 會員可生成、試寫、下載；只有現有三位 Superuser 可隱藏、取消隱藏、刪除。提交者 UID 僅保護尚未完成的同步交易，不是完成字型的所有權。只同步 TTF，不上傳照片或報告，不採 Quick Drop 或 R2。
+- Firebase Auth 沿用 LF 專案 LOCAL session；Firestore `font_studio_fonts/{uuid}` 索引；Firebase Storage `font-studio/fonts/{uuid}/font.ttf` 檔案；IndexedDB 保留已完成、待同步 TTF，使用原提交帳號重試。以 SDK getBlob 受規則保護的下載，不提供公開下載 URL。
+- **啟用前置作業**：發布根目錄 firestore.rules；將 `firebase-storage.rules.fragment` 合併進現有 Storage 規則，勿覆蓋其他 App；審查所有重疊 allow，確認 Blaze、bucket、CORS、Firestore cross-service IAM，並驗證 Visitor、會員、Superuser 權限。管理者在 Firebase Console 建立 `font_studio_config/library`，欄位 `enabled: true`（boolean）。未啟用先保存本機待同步字型，不寫 Storage。單檔 16 MiB，無全庫配額；需確認帳單與容量。刪除先撤下索引並保留 tombstone，物件刪除失敗可重試，防止原 UUID 復活。已下載檔案無法撤回。
+- LF 外殼保留一個原本的 Font Studio frame，站內切換不主動中止，登出清除。重新整理、關閉 PWA、系統凍結仍可能中斷，尚無中途 checkpoint。已完成字型選擇、試寫、12–96 px、下載與管理。
+- 本輪在內建 JS 環境執行 8 項 Firebase adapter 模擬測試、11 項既有自動選樣／生成回歸測試、4 項 LF frame 保留測試及 1 項 UI 選字／大小／登出測試，共 24 項通過。測試替身不等於真正 Firebase rules emulator 或瀏覽器驗收。未使用 GitHub Actions。
+- PR #195 R2 候選已由本 Firebase 方案取代，不部署 R2/Worker/DO。Stroke-first 生成引擎不變。main 合併不等於 Firebase 規則發布；Firebase 實機同步、Rules 模擬器／編譯與手機完整生成均待驗收。
+
+
 ## Current development contract — Stroke-first Engine (2026-12-13)
 
 **Goal:** learn the writing style from photographs (handwriting, calligraphy, historical pages or printed samples) and reconstruct unseen Traditional Chinese glyphs on a suitable licensed skeleton. Output installable TTF for MOE 4,808 and extended 13,000. Reading the text is not the objective.
@@ -19,6 +64,20 @@ No further investment in compulsory OCR, complex reading order, mandatory per-ch
 **Current release distinction:** LF Preview 2 auto-skips unreliable labels and proceeds when four distinct labelled samples remain. Preview 3 patch isolates recoverable photo/OCR/layout failures and makes optional sample previews lazy; still uses the existing labelled generator. The independent stroke extractor is a research-stage module, not yet an integrated OCR-free generator. FS-OCR-003 is a generic former catch-all; reproduced worker-teardown failure is one possible cause, not confirmed as the specific phone error. No full real-browser TTF or deployment acceptance claimed.
 
 ---
+
+## Preview 4 delivery hardening candidate (2026-12-13)
+- User-supplied Luxun V1 failure: TTF had 4,808 CJK cmap entries, but 月 was only 75/1000 em wide. Presence of a contour is not proof of glyph correctness. No private image or TTF committed.
+- Add explicit Unicode font family input, propagate it to Python and TTF family/full/typographic/PostScript names; safe download filename and named JSON report. No random family name. Existing layout retained apart from requested field.
+- Geometry checks relative to the selected base before style fitting, reject gross aspect/extent/ink/skeleton mismatch; automatic reviewed OCR crops no longer directly replace glyphs. Inferred masks with gross geometric mismatch revert to base and are counted; identical masks count as fallback. This remains a provisional heuristic, not semantic validation, and selection happens before these filters. Valid but substantially different calligraphy may be rejected. No claim of OCR-free generation or style-quality acceptance.
+- Native isolated module 5/5 tests passed (synthetic collapsed moon, natural narrow shapes, empty/wrong skeleton, names and actual Unicode TTF reopen). Exact module blob 3319d8febd7f4c5b2c65e0bd34a55f34612a76d4, test 535005cdf7e35a03d91d27c24eff2914206b1de9. Full adapter, real WASM/browser and real photo/full repertoire remain unverified; do not release as a successful learned font. No Actions triggered intentionally. Core Stroke-first research PR #25 remains separate.
+
+## Preview 4 native compiler/name-table acceptance follow-up (2026-12-14)
+- Reviewed current PR #196 source, including UI/worker name propagation, sample filtering and glyph fallback. Reconstructed the exact glyph/compile_font/compile_glyphs source excerpt (Git blob f9c2b93ee2878d1c05c8ef2a80bc8e402682533f, independently matched to the source slice on GitHub), exact delivery_quality.py (3319d8febd7f4c5b2c65e0bd34a55f34612a76d4) and repertoire.py (335cf005caa2359ed84c8dcd9591ce9062c29425). Executed them in native Python with real fontTools, OpenCV, Pillow and local Noto Sans TC TTC face 3, an eight-character digital glyph fixture, a small MOE import fixture and local Debian license text; no style-fit or generator mock was presented as a full generation test.
+- Four actual temporary TTF exports/reopens passed: two different Chinese family names, decomposed accented Latin normalized to NFC, and the maximum 64-character Latin name. Name table IDs 1/4/6/16/17 verified against expected family/full/PostScript/typographic family/subfamily; different Chinese names produced different ASCII PostScript names; all within 63 characters. Each export had 137 cmap entries (eight CJK and 129 symbols incl. space), zero missing/invalid contours under existing repertoire.audit and a nonempty Pillow render of 月. The output filenames were output0.ttf through output3.ttf, independent of internal names. This proves the native compiler/name-table path with real symbol inclusion, not OS installation, full repertoire, actual style fitting or Pyodide integration.
+- Git checkout failed DNS again; deployed assets and real browser runtime not exercised. Keep PR draft; full worker and genuine image/style acceptance remain required. No production change, no Actions intentionally triggered, no private photos or TTF committed. Stroke-first research remains separate: Shared Engines PR #25, commit 9ff98272cde8a809fd66abcc8d443dd8a7d48a31.
+
+## 2026-12-14 integration
+- Preserve Firebase shared library, authorization, background keepalive and size controls from main; pass the verified export family name to the shared library metadata. No Firebase rules changes. User accepts continuous development releases after technical verification; final style acceptance remains on the actual website. Exact engine and Python sources retained from PR #196; merged JS syntax and control presence checked. Mock UI/worker integration: five cases passed (manual and page flow, NFC normalization, blank/control-character rejection, reserved filename); library metadata preserves the custom family name and publisher. Full Pyodide/device run remains unverified.
 
 ## Historical implementation and validation notes
 
@@ -138,3 +197,14 @@ Canonical status: https://github.com/DX04L/shared-engines/blob/feature/font-stud
 - Ruled pages now leave OCR rows unchecked regardless of reported confidence. Geometry boxes attach an OCR suggestion only when coverage matches uniquely in both directions; broad or ambiguous OCR rectangles no longer suppress independent geometry boxes. Ordinary unruled page behavior unchanged. All 10 actual Node geometry tests passed (updated repo test blob 344227cf20042c8b60382c096e34f4433e35011b, local import adjusted). Page-review.js blob 1676bad3b3f82305f1d18fc9984f23ebc4b7482e blocks substantially overlapping checked regions, including contained crops, before sending records; 5 isolated JS reviewedRecords cases passed.
 - Added same-page overlapping-region guard to canonical and LF page_samples.py, exact Git blob 3fa23fe5642553792d9bf028d5aa83776de954ce. For accepted valid crops only, intersection >=65% of smaller rectangle raises FS-SAMPLE-006; equal coordinates on different pages permitted. The browser also checks selected regions. Native extraction-only test reconstructed exact old module a254f2805f6fd542b5d27011a03db50a69f51b53 then patched; used a small local shim containing the exact canonical normalize function, with generate_samples disabled, NOT the full generator. 37 visually labelled screenshot crops (36 distinct labels, both 一) successfully normalized to 160x160, zero extraction rejections. Duplicate conflicting crop raised FS-SAMPLE-006. Six native test_page_regions.py tests passed, exact Git blob 2bdff78464eb21ebe249fe7c4d2b0a30462f1cff, including pixel-identical normalized masks for identical synthetic glyph tiles pasted horizontally vs vertically and reversed record order. This is extraction invariance, not a full style-fit or TTF invariance test.
 - LF HTML, studio and worker version candidate13; ruled-layout v2, page-review v5. Exact worker 2069d3d6143912a0573f22dd31117c9121025386: four mocked worker scenarios passed (normal, missing page_samples, missing base_selection, overlapping-region Python exception); two mocked scanFontPages cases with real geometry and empty/unavailable OCR passed; cache/script order checked. No actual WASM runtime. No changes to CSS/layout, no photos/transcription/derived font artifacts committed. No Actions, no main merge/deployment; production hotfix #186 remains independent. Direct checkout still blocked by DNS. Remaining release gates: reconcile with current main, full candidate13 TTF generation and browser/device run, real original high-res image OCR, licensed skeleton intake and genuine semantic stroke/component learning.
+
+
+## Source-first experimental engine switch (2026-12-14)
+Owner authorizes direct main research previews. Classic Preview 4 remains default and unchanged generation/publication logic. Source-first uses selected original image locally, separate worker, six raster glyphs, no OCR/TTF/library writes; requires existing LF member authorization. Core snapshot Shared Engines main 03f81a1d8db462f2ee6c966656d720038c1817cf / source_proof.py blob 607fc55687c0874ef72f1101867f3da8d3e769fc. No changes to access policy. Native core five tests rerun passed; browser/Pyodide and deployed site not yet verified. Scope limited to isolated horizontal/vertical source strokes; missing evidence shown explicitly.
+
+## Source-first 0.2 — improved sampling and hybrid AI direction (2026-12-14)
+Core snapshot Shared Engines ea317b0b55d6daf30eb7078653670dae6a519738, source_resolution.py blob 39e0ede8b811651516e1fa88879766513f841d25. Replaces nearest-neighbor binary enlargement with 4x grayscale crop interpolation and soft-edge coverage, 768px raster proof, conservative branch rejection. Native core regression 10/10 passed on synthetic fixtures; real original manuscript not available (user supplied a screenshot). Not learned AI super-resolution or verified semantic stroke identification. No changes to Classic, login or library. Browser and deployment not yet verified.
+Owner directive: automate reliably deterministic steps; where source interpretation, ambiguous stroke decomposition, style judgment, or plausible reconstruction require multimodal AI, use AI assistance rather than force an inadequate geometric heuristic. Preserve observed pixels, flag inferred details, keep AI outputs subject to deterministic structure and contour checks. Provider/model, source privacy consent and authorized AI gateway integration must be resolved before sending original images externally. No AI runtime call implemented by this update.
+
+## Source-first v0.3 (2026-12-14)
+Shared Engines 2b1c2506ca925d37bfc6ea481d4747594fef1478 / source_redraw.py 787fa85293b3302a3db236cb37932adf8f2f21d9. Source-first now smooths short-scale centerline jitter independently of source width, retains taper and broad curvature, and rejects unsafe contour redraw. 15/15 local synthetic unit/regression tests passed, JS syntax checked; real manuscript and deployed browser unverified. No AI inference or semantic decomposition, no newly synthesized variants, no TTF changes. Classic/auth/library unchanged.

@@ -1,5 +1,5 @@
 const test=require('node:test'), a=require('node:assert/strict');
-const {ease,pose,direction,limbRotation,smallMenuShift,dockBottomClearance,pawPerspective,pickPart,interactionMotion,coordinatedAngle,shortPartClick}=require('../../js/pinky-appearance.v36.js');
+const {ease,pose,direction,limbRotation,smallMenuShift,dockBottomClearance,dockTopClearance,pawPerspective,pickPart,interactionMotion,coordinatedAngle,shortPartClick}=require('../../js/pinky-appearance.v36.js');
 test('approved D curve has no center dwell and collects 97 ordered poses',()=>{
  const seen=[];
  for(let i=0;i<=20000;i++){
@@ -128,5 +128,21 @@ test('edge docking reserves the entire native fan and no more than one rounding 
      if(requestedTop<=maxTop) a.equal(placedTop,requestedTop);
      else a.ok(bottomDot>height-53-safe);
    }
+ }
+});
+
+test('upper and lower docking limits preserve the full four-dot arc and valid positions',()=>{
+ const reach=88*Math.sin(3*Math.asin(69/176));
+ for(const height of [280,380,640,820,1080])for(const safe of [0,16,34]){
+  const lo=dockTopClearance(),hi=height-dockBottomClearance()-safe;
+  for(const raw of [8,20,45,95,130,height/2,height-60,height-8]){
+   const top=Math.max(8,Math.min(Math.max(raw,lo),hi));
+   a.ok(top>=8);
+   if(hi<lo) continue; // Full-size arc cannot fit in this viewport.
+   a.ok(top+24-reach>=36 && top+24+reach<=height-52-safe);
+   if(raw>=lo && raw<=hi) a.equal(top,raw);
+   if(raw<lo) a.equal(top,lo);
+   if(raw>hi) a.equal(top,hi);
+  }
  }
 });

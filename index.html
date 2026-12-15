@@ -479,9 +479,9 @@
   </dialog>
 
   <script src="./shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
-  <script src="./shared/desktop/desktop.v1.js?v=38"></script>
+  <script src="./shared/desktop/desktop.v1.js?v=20261214-2"></script>
   <script src="shared/desktop/scroll-chain.v2.js?v=2.0.0" data-scroll-chain-roots="#lfApps,#lfFamilyDesk" defer></script>
-  <script src="https://clc-dx04.pages.dev/shared/desktop/app-entries.v1.js?v=13-folder-launch"></script>
+  <script src="./shared/desktop/app-entries.v1.js?v=13-folder-launch"></script>
   <script src="./shared/desktop/app-cabinet.v1.js?v=3"></script>
   <script src="https://clc-dx04.pages.dev/shared/platform/platform-ui.v1.js?v=1" data-platform-site="lf"></script>
   <script>
@@ -507,7 +507,7 @@
   <script src="./shared/reminders/rollout.js?v=1"></script>
   <link rel="stylesheet" href="./shared/reminders/todo-bridge.css?v=1">
   <script src="./shared/desktop/dashboard-todos.v1.js?v=20261213-reminder-candidate"></script>
-  <script src="./shared/desktop/desk-cards.v1.js?v=4"></script>
+  <script src="./shared/desktop/desk-cards.v1.js?v=20261214-2"></script>
   <!-- App Folder v1.8: enabled by default; appFolder=0 is the session rollback. -->
   <script>
     (function(){
@@ -518,7 +518,7 @@
       window.clcAppFolderLegacyDesktop=window.clcDesktop;
       var base='./shared/desktop/';
       document.write('<link rel="stylesheet" href="'+base+'app-folder.v1.css?v=14">');
-      ['app-folder.v1.js?v=13','desktop.app-folder.v1.js?v=10','desk-cards.app-folder.v1.js?v=1'].forEach(function(p){document.write('<script src="'+base+p+'"><\/script>');});
+      ['app-folder.v1.js?v=13','desktop.app-folder.v1.js?v=20261214-2','desk-cards.app-folder.v1.js?v=20261214-2'].forEach(function(p){document.write('<script src="'+base+p+'"><\/script>');});
     })();
   </script>
   <script>
@@ -861,7 +861,7 @@
       const firstHealth = isSuper() && myDesk && health && !mySeen.includes(health.id);
       apps = (firstHealth ? withHannahBank(items,health) : items).filter(a => !hiddenFor(a)).map(a =>
         a.id === 'health' && a.name === '健康準則' ? {...a,name:'Vital-X',icon:a.icon==='health/icon.svg'?'health/icon.svg?v=2':a.icon} : a);
-      if (!roleSettled && lastHome) apps = swapArcade(lastHome.items); // 還在確認登入：維持上次的主畫面
+      if (!roleSettled && lastHome) apps = swapArcade(lastHome.items).filter(a => !isParkedFontStudio(a)); // 還在確認登入：維持上次的主畫面
       if (confirmed && globalServer && deskServer && role && user && deskEmail && Snapshot) { lastHome = Snapshot.stamp({email:deskEmail,items:apps},SNAP_REV,deskEmail); Snapshot.write(localStorage,LAST_HOME_KEY,lastHome); }
       persistOfflineDesk();
       if (slots) { slots.render(); renderNews(); if (!$('panelAll').hidden) renderAll(); }
@@ -872,7 +872,9 @@
         const items = window.clcSlotGridNormalize(apps).map(a => {
           const {href,newTab}=lfLink(a);return {id:a.id,name:a.name,href,newTab,pos:a.pos};
         });
-        window.CLCLFOfflineDesk?.save(localStorage,user.uid,items,offlineRoleVerifiedAt);
+        if (window.CLCLFOfflineDesk?.save(localStorage,user.uid,items,offlineRoleVerifiedAt)) {
+          localStorage.setItem(window.CLCLFOfflineDesk.key(user.uid) + ':owner', ownerId());
+        }
       } catch (_) {}
     }
     // 一次性：把個人帳號原本的卡片、待辦、排列搬到三個帳號共用的 users/darren（做過會在 home 記 mergedFrom，不再做）
@@ -901,7 +903,15 @@
             batch.set(shared.collection('todos').doc('~' + aid + '~' + iid), { title: String(t.title).slice(0, 200), due: t.due || '', time: t.time || '', tag: t.tag || '', done: !!t.done, doneAt: t.doneAt || null, createdAt: t.createdAt || ts, updatedAt: t.updatedAt || ts });
           });
         });
-        [['desktop', od], ['phone', op]].forEach(([m, snap]) => { if (snap.exists && snap.data().layout) batch.set(shared.collection('desktop').doc(m), { layout: snap.data().layout, updatedAt: ts }); });
+        // Legacy imports may fill missing layouts only. A concurrent edit wins.
+        await Promise.all([od, op].map(async (source, i) => {
+          if (!source?.exists || !source.data().layout) return;
+          const mode = i ? 'phone' : 'desktop', ref = shared.collection('desktop').doc(mode);
+          await db.runTransaction(async tx => {
+            const current = await tx.get(ref);
+            if (!current.exists) tx.set(ref, {layout: source.data().layout, updatedAt: ts});
+          });
+        }));
         batch.set(shared.collection('desktop').doc('home'), { cards, mergedFrom: user.uid, updatedAt: ts }, { merge: true });
         await batch.commit();
       } catch (err) { console.warn('合併兩個帳號的桌面失敗', err); deskKit.notice('合併兩個帳號的桌面失敗：' + deskKit.errText(err)); }
@@ -1041,7 +1051,16 @@
       }
       return out;
     }
+    function isParkedFontStudio(a) {
+      if (a.id === 'font-studio') return true;
+      try {
+        let url = new URL(a.url, location.href);
+        if (url.pathname.endsWith('/open.html')) url = new URL(url.searchParams.get('u') || '', url);
+        return [location.origin, 'https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'].includes(url.origin) && /^\/(?:lf\/)?font-studio(?:\/(?:index\.html)?)?$/.test(url.pathname);
+      } catch (_) { return false; }
+    }
     function hiddenFor(a) {
+      if (isParkedFontStudio(a)) return true;
       if (isArcadeLegacy(a)) return true;
       const g = globalApps.find(x => x.id === a.id);
       if (g && g.deleted) return true;
@@ -1049,8 +1068,8 @@
       if (isSuper()) return false;
       return g ? !isOpen(g) : isOwnSite(a);
     }
-    apps = swapArcade(apps.filter(a => !isOwnSite(a))); // 權限確認前先不放 DX、YA、SR（確認是 Superuser 才出現），避免打開時先閃出來
-    if (lastHome) apps = swapArcade(lastHome.items); // 這台裝置上次的主畫面（已照那個帳號的權限篩過）
+    apps = swapArcade(apps.filter(a => !isOwnSite(a) && !isParkedFontStudio(a))); // 權限確認前先不放 DX、YA、SR（確認是 Superuser 才出現），避免打開時先閃出來
+    if (lastHome) apps = swapArcade(lastHome.items).filter(a => !isParkedFontStudio(a)); // 這台裝置上次的主畫面（已照那個帳號的權限篩過）
     function tileHref(app) {
       const url = safeUrl(app.url); if (!url) return '#';
       let destination;
@@ -1351,25 +1370,7 @@
         }
         changed = true;
       }
-      const FONT_STUDIO = { id:'font-studio', name:'Font Studio', url:'font-studio/', icon:'font-studio/icon.svg', open:true, openMode:'inside', embeddable:true };
-      // Seed only the cabinet once. Preserve custom tiles and deletion markers.
-      if (!seeded.has(FONT_STUDIO.id)) {
-        seeded.add(FONT_STUDIO.id);
-        const existing = items.some(a => {
-          if (a.id === FONT_STUDIO.id) return true;
-          try {
-            const u = new URL(a.url, location.href);
-            return [location.origin, 'https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'].includes(u.origin)
-              && /^\/(?:lf\/)?font-studio(?:\/(?:index(?:\.html)?)?)?$/.test(u.pathname);
-          } catch (_) { return false; }
-        });
-        if (!existing) {
-          const occupied = new Set(items.map(a => a.pos));
-          let pos = 0; while (occupied.has(pos)) pos++;
-          items = items.concat({ ...FONT_STUDIO, pos });
-        }
-        changed = true;
-      }
+      // Font Studio parked by Owner 2026-12-15: keep stored records, do not seed or mutate them.
       return { items, seed: changed || !Array.isArray(d.seeded) || d.seeded.length !== seeded.size, seeded: Array.from(seeded) };
     }
     function seedIfNeeded() {
@@ -1536,7 +1537,7 @@
       if (sup && curTab === 'all' && !cabUnlocked()) { tb.setTab('apps', true); if (curTab !== 'apps') onTab('apps'); return; } // 重新整理停在 Apps 也要密碼
       const q = curTab === 'all' ? tb.value() : '';
       const matches = a => window.clcAppCabinet?.matches(a,q) ?? (!q || [a.name,a.url].some(v=>String(v||'').toLowerCase().includes(q.toLowerCase())));
-      const list = role ? window.clcSlotGridNormalize(globalApps).filter(a => !a.deleted && !isArcadeLegacy(a) && (sup ? !isYaSr(a) : !onDesk(a) && isOpen(a)) && matches(a)).sort((a, b) => a.pos - b.pos) : [];
+      const list = role ? window.clcSlotGridNormalize(globalApps).filter(a => !a.deleted && !isArcadeLegacy(a) && !isParkedFontStudio(a) && (sup ? !isYaSr(a) : !onDesk(a) && isOpen(a)) && matches(a)).sort((a, b) => a.pos - b.pos) : [];
       $('lfAllNote').textContent = !role ? '登入後，還沒加到主畫面的 App 會列在這裡。' : sup ? 'App 櫃的全部 App。右邊開關＝是否開放給其他帳號；長按（電腦按右鍵）可從 App 櫃永久刪除。' : list.length ? '還沒加到主畫面的 App（從主畫面移除的也會回到這裡）。' : '全部 App 都在你的主畫面了。';
       if (role && q && !list.length) $('lfAllNote').textContent = '找不到符合的 App';
       window.clcAppCabinet?.closeMenu?.();
@@ -1907,12 +1908,28 @@
   </script>
   <script src="js/lf-pull-refresh.js?v=20261206-2" defer></script>
   <script src="js/second-brain-home.js?v=20261212-home4" defer></script>
-  <script src="js/lf-music.js?v=20261213-folder-launch" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
-  <script src="js/lf-dump.js?v=78b99f2d" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
+  <script src="js/lf-music.js?v=20261214-font-keepalive" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
+  <script src="js/lf-dump.js?v=20261213-reminder-candidate" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
+  <script>
+  if (location.origin === 'https://linfamily.pages.dev' && location.pathname === '/' && location.search === '?dump=probe') {
+    var lfBrainDumpProbe = document.createElement('script');
+    lfBrainDumpProbe.src = '/js/lf-brain-dump-probe.js?v=1';
+    document.head.appendChild(lfBrainDumpProbe);
+  }
+  </script>
+  <!-- Temporary LF-owned authorization diagnostic. Normal LF and DX use their existing routes. -->
+  <script>
+  if (location.origin === 'https://linfamily.pages.dev' && location.pathname === '/' &&
+      new URL(location.href).searchParams.get('dump-auth') === '1') {
+    var lfBrainDumpAuthCheck = document.createElement('script');
+    lfBrainDumpAuthCheck.src = '/js/lf-brain-dump-auth.js?v=1';
+    document.body.appendChild(lfBrainDumpAuthCheck);
+  }
+  </script>
 
 <link rel="stylesheet" href="shared/engines/pinky-l/assistant.v1.css">
 <script src="/dx/shared/widgets/assist/pinky-l-cat.v1.js?v=1" defer></script>
-<script src="js/pinky-appearance.v36.js?v=97-4-parts5-dock1" defer></script>
+<script src="js/pinky-appearance.v36.js?v=97-4-parts5-dock2" defer></script>
 <script src="/dx/shared/widgets/assist/assist-bubble.v1.js?v=33" defer></script>
 <script src="shared/engines/pinky-l/assistant.v1.js" defer></script>
 <script src="shared/engines/pinky-l/onboarding.v1.js" defer></script>

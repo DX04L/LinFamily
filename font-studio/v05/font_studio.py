@@ -11,6 +11,7 @@ import stroke_style, alignment, repertoire
 import shape_style
 import topology_guard
 import input_quality
+from delivery_quality import name_records, geometry_issue, sample_issue
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 N=160
@@ -114,8 +115,7 @@ def compile_glyphs(outlines,path,name,symbols=None):
     fb=FontBuilder(1000,isTTF=True); fb.setupGlyphOrder(list(glyphs)); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics({k:(1000,getattr(g,'xMin',0)) for k,g in glyphs.items()} | metrics)
     fb.setupHorizontalHeader(ascent=850,descent=-150)
-    ps=re.sub('[^A-Za-z0-9]','',name) or 'FontStudioPilot'
-    fb.setupNameTable({'familyName':name,'styleName':'Regular','uniqueFontIdentifier':ps+'-Pilot','fullName':name+' Regular','psName':ps+'-Regular','version':'Version 0.4'} | names)
+    fb.setupNameTable(name_records(name) | names)
     fb.setupOS2(sTypoAscender=850,sTypoDescender=-150,usWinAscent=850,usWinDescent=150); fb.setupPost(); fb.save(path)
 
 def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guard_topology=False,delivery=False,progress=None):
@@ -174,6 +174,20 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
         labels=''.join(labels[i] for i in accepted)
         samples=[samples[i] for i in accepted]
         wanted=list(dict.fromkeys((target or "")+labels))
+    # Reject catastrophic sample geometry before fitting. Never force uncertain
+    # reviewed OCR crops into the output cmap as observed glyphs.
+    selected_indices=accepted
+    checks=[sample_issue(a,b,distance) for a,b in zip(samples,bases)]
+    rejected_geometry=[dict(index=selected_indices[i],reason=reason) for i,reason in enumerate(checks) if reason]
+    keep=[i for i,reason in enumerate(checks) if not reason]
+    labels=''.join(labels[i] for i in keep)
+    samples=[samples[i] for i in keep]
+    bases=[bases[i] for i in keep]
+    if len(set(labels))<4 and reviewed:
+        raise ValueError('FS-SAMPLE-004: too few geometrically reliable samples')
+    if not samples:
+        raise ValueError('FS-SAMPLE-001: no geometrically reliable samples')
+    wanted=list(dict.fromkeys((target or "")+labels))
     if full_cjk: wanted=list(dict.fromkeys(labels+"".join(chr(cp) for cp in sorted(cmap) if 0x3400<=cp<=0x9fff)))
     ratios=np.clip(np.median([width(a)/width(b) for a,b in zip(samples,bases)],axis=0),.4,2.4)
     shape=shape_style.fit(samples,bases)
@@ -206,7 +220,8 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
             group=[b for c,b in zip(labels,samples) if c==char]
             if len(group)>1:
                 known[char]=min(group,key=lambda a:sum(distance(a,b) for b in group))
-    generated={}; missing=[]; direct=[]; inferred=[]; reduced=[]; fallback=[]
+    if reviewed: known={}
+    generated={}; missing=[]; direct=[]; inferred=[]; reduced=[]; fallback=[]; geometry_fallback=[]
     registered=[]
     for i,c in enumerate(wanted):
         if progress and i%32==0: progress(i,len(wanted))
@@ -226,14 +241,22 @@ def generate_samples(labels,samples,candidates,target,output,name='Font Studio P
                 if field is not None: registered.append(c)
                 specific=dict(shape,alignment=dict(shape['alignment'],local=field))
                 mask_out,strength=topology_guard.guarded_apply(base,specific,profile)
-                generated[c]=glyph(mask_out)
-            else: generated[c],strength=glyph(stroke_style.apply(shape_style.warp(base,shape['shear']),profile)),1.
+                pass
+            else: mask_out,strength=stroke_style.apply(shape_style.warp(base,shape['shear']),profile),1.
+            issue=geometry_issue(mask_out,base)
+            if issue:
+                geometry_fallback.append(dict(char=c,reason=issue))
+                mask_out,strength=base,0.
+            if np.array_equal(mask_out,base): strength=0.
+            generated[c]=glyph(mask_out)
             inferred.append(c)
             if strength==0: fallback.append(c)
             elif strength<1: reduced.append({'char':c,'strength':strength})
         else: missing.append(c)
     compile_glyphs(generated,output,name,(path,index) if delivery else None)
     report={'version':'0.4','transcription_source':source_type,'ocr_min_word_confidence':ocr_confidence,'topology_guard_enabled':guard_topology,'style_full_count':len(inferred)-len(reduced)-len(fallback),'style_reduced':reduced,'style_fallback':fallback,'shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'charset_scope':'selected base font BMP CJK (U+3400–U+9FFF)' if full_cjk else 'explicit target','target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
+    report.update(font_name=name_records(name)['familyName'], rejected_geometry_samples=rejected_geometry,
+                  geometry_fallback=geometry_fallback, quality_status='preview-unverified-style')
     if reviewed:
         report['base_selection']=candidate_diagnostics
         report['excluded_base_sample_indices']=excluded

@@ -1,0 +1,29 @@
+// Font Studio only. INSERT these functions + match inside the existing
+// service firebase.storage / match /b/{bucket}/o block. Do NOT replace live
+// Storage rules for unrelated products. Review overlapping broad grants.
+function fsSigned() { return request.auth != null && request.auth.token.email_verified == true; }
+function fsSuper() { return fsSigned() && request.auth.token.email.lower() in ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']; }
+function fsMember() {
+  let m = firestore.get(/databases/(default)/documents/admin_users/$(request.auth.token.email.lower())).data;
+  return fsSigned() && m.get('active', true) == true && m.role in ['admin','viewer','user'] && (m.get('forceLogoutAt', null) == null || request.auth.token.auth_time * 1000 >= m.forceLogoutAt.toMillis());
+}
+function fsFont(id) { return firestore.get(/databases/(default)/documents/font_studio_fonts/$(id)).data; }
+match /font-studio/fonts/{id}/font.ttf {
+  function validFile() { return id.matches('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'); }
+  function canReadFont() {
+    let d = fsFont(id);
+    return (d.state == 'ready' && (fsSuper() || (fsMember() && d.hidden == false)))
+      || (d.state == 'pending' && (fsSuper() || (fsMember() && d.publisher == request.auth.uid)));
+  }
+  function canCreateFont() {
+    let d = fsFont(id);
+    return (fsSuper() || fsMember()) && d.state == 'pending' && d.publisher == request.auth.uid
+      && request.resource.size == d.size && request.resource.size >= 28 && request.resource.size <= 16777216
+      && request.resource.contentType == 'font/ttf' && request.resource.metadata.sha256 == d.hash;
+  }
+  allow get: if validFile() && fsSigned() && canReadFont();
+  allow list: if false;
+  allow create: if validFile() && fsSigned() && canCreateFont();
+  allow update: if false;
+  allow delete: if validFile() && fsSuper() && fsFont(id).state == 'deleted';
+}

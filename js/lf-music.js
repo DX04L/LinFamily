@@ -180,7 +180,52 @@
   };
   // 框換網址一律用 location.replace：直接改 frame.src 會在瀏覽紀錄多塞一筆（關框塞 about:blank、開下一個又一筆），
   // 按返回會先退到白頁、要按第二次才回去（2026-11-30 Henry 回報）
-  function navFrame(href) { try { frame.contentWindow.location.replace(href); } catch (_) { frame.src = href; } }
+  // Keep one Font Studio frame attached while visiting other LF apps.
+  var parkedFontFrame = null;
+  function fontStudioHref(href) {
+    try {
+      var u = new URL(href, location.href);
+      if (u.origin !== location.origin) return false;
+      if (/\/open(?:\.html)?$/.test(u.pathname)) {
+        u = new URL(u.searchParams.get('u') || '');
+        if (u.origin !== location.origin) return false;
+      }
+      return /^\/(?:lf\/)?font-studio(?:\/(?:index(?:\.html)?)?)?$/.test(u.pathname);
+    } catch (_) { return false; }
+  }
+  function frameHref(f) {
+    if (!f) return '';
+    if(f.__lfNavigating)return f.__lfTargetHref||'';
+    try { var current=f.contentWindow.location.href; if (current!=='about:blank') return current; } catch (_) {}
+    return f.__lfTargetHref || '';
+  }
+  function makeShellFrame() {
+    var nf=document.createElement('iframe');
+    nf.title='App';nf.setAttribute('allow','fullscreen; clipboard-write; geolocation; camera; microphone');
+    shell.appendChild(nf);bindFrame(nf);return nf;
+  }
+  function discardParkedFont() {
+    if (parkedFontFrame) { parkedFontFrame.remove(); parkedFontFrame=null; }
+  }
+  function rawNav(href) {
+    frame.__lfTargetHref=href;frame.__lfNavigating=true;frame.__loadAt=0;
+    try { frame.contentWindow.location.replace(href); } catch (_) { frame.src=href; }
+  }
+  function navFrame(href, force) {
+    var targetFont=fontStudioHref(href), currentFont=fontStudioHref(frameHref(frame));
+    if(!force&&targetFont&&currentFont){loaded=!!frame.__loadAt;settle();return;}
+    if(!force&&targetFont&&parkedFontFrame){
+      var previous=frame;
+      frame=parkedFontFrame;parkedFontFrame=null;frame.style.display='';
+      previous.remove();showState(frame,true);loaded=!!frame.__loadAt;rememberBg(frame);settle();return;
+    }
+    if(!force&&currentFont&&!targetFont){
+      discardParkedFont();parkedFontFrame=frame;
+      parkedFontFrame.style.display='none';showState(parkedFontFrame,false);
+      frame=makeShellFrame();
+    }
+    rawNav(href);
+  }
   // 框裡的下拉重新整理：瀏覽器內建的在 iframe 裡不會動（2026-12-01 Henry 回報 YA 不能下拉），所以自己接。
   // 頁面捲到頂、手指往下拉夠遠放開 → 只重新載入框裡這一頁（音樂在外面，不會斷）
   var ptrInd;
@@ -244,6 +289,7 @@
   function bindFrame(f) {
     f.addEventListener('load', function () {
       var cur = 'x'; try { cur = f.contentWindow.location.href; } catch (_) {}
+      f.__lfNavigating=false;
       if (f === frame && cur !== 'about:blank') { loaded = true; settle(); }
       if (cur === 'about:blank') { f.__trackPromoting = null; return; }
       if (!homeKey(cur)) f.__trackPromoting = null;
@@ -344,6 +390,7 @@
   var swapping = null;
   window.lfShellSwap = function (href) {
     if (!shell || shell.hidden || swapping) return false;
+    if(fontStudioHref(frameHref(frame))||fontStudioHref(href)){openAppShell(href,false);return true;}
     var old = frame, nf, poll = 0;
     {
       nf = document.createElement('iframe');
@@ -396,7 +443,7 @@
   }
   // Legacy same-origin child launchers can ask the native shell to open the fixed portal route.
   window.lfOpenSecondBrain=function(path){if(!['/','/management','/architecture'].includes(path))return false;openApp('/api/second-brain'+path,false);return true};
-  window.addEventListener('clc-entry-logout',function(){if(sbSession?.isActive())closeApp()});
+  window.addEventListener('clc-entry-logout',function(){discardParkedFont();if(fontStudioHref(frameHref(frame))||sbSession?.isActive())closeApp(true)});
   function openAppShell(href, replace) {
     if (mobileTrack() && mainStation(href)) {
       if (window.lfRoleState === 'pending') { pendingOpen = { href: href, replace: replace }; return; }
@@ -418,7 +465,7 @@
       assist().add({ id: 'home', order: 0, label: '回 LinFamily 主畫面', icon: HOME, onSelect: closeApp });
     });
   }
-  function closeApp() {
+  function closeApp(force) {
     sbSession?.end();
     pendingOpen = null;
     if (!shell) {
@@ -429,7 +476,7 @@
     if (swapping) swapping.cancel();
     resetShellLoad(false);
     shell.classList.remove('lf-loading');
-    shell.hidden = true; navFrame('about:blank'); document.documentElement.style.overflow = '';
+    shell.hidden = true; navFrame('about:blank',force===true); document.documentElement.style.overflow = '';
     if (ab) ab.remove('home');
     var u = new URL(location.href); u.searchParams.delete('app'); u.searchParams.delete('music');
     history.replaceState(null, '', u.href);
@@ -447,7 +494,7 @@
     try { return new URL(url.searchParams.get('u')||'').origin==='https://hymn-system.pages.dev'; } catch (_) { return false; }
   }
   function allowed(url) {
-    return isSecondBrainLauncher(url) || (location.origin==='https://linfamily.pages.dev'&&url.origin===location.origin&&/^\/api\/second-brain\/(?:management|architecture)?$/.test(url.pathname)) || isHymnLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
+    return fontStudioHref(url.href) || (parkedFontFrame&&url.origin===location.origin&&/\/open(?:\.html)?$/.test(url.pathname)&&!!url.searchParams.get('u')) || isSecondBrainLauncher(url) || (location.origin==='https://linfamily.pages.dev'&&url.origin===location.origin&&/^\/api\/second-brain\/(?:management|architecture)?$/.test(url.pathname)) || isHymnLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
   }
 
   document.addEventListener('click', function (e) {
@@ -480,7 +527,7 @@
       app = trackHref(app);
       // 滑過站之後按返回：回上一站（重新載入，骨架蓋著）
       var cur = ''; try { cur = frame.contentWindow.location.href; } catch (_) {}
-      if (cur && (siteKey(cur) !== siteKey(app) || (trackKey(app) && trackKey(cur) !== trackKey(app)))) { resetShellLoad(true); presetBg(app); navFrame(app); }
+      if (cur && (fontStudioHref(cur)!==fontStudioHref(app) || siteKey(cur) !== siteKey(app) || (trackKey(app) && trackKey(cur) !== trackKey(app)))) { resetShellLoad(true); presetBg(app); navFrame(app); }
     }
     else closeApp();
   });
@@ -494,6 +541,7 @@
   })();
 
   libs().then(whenFirebase).then(function () {
-    firebase.auth().onAuthStateChanged(function (user) { if (user && !mp) mount(user).catch(function (e) { console.warn('[音樂] 掛載失敗', e); }); });
+    var lastAuthUid;
+    firebase.auth().onAuthStateChanged(function (user) { if(!user||(lastAuthUid&&user.uid!==lastAuthUid)){discardParkedFont();if(fontStudioHref(frameHref(frame)))closeApp(true);}lastAuthUid=user?.uid;if (user && !mp) mount(user).catch(function (e) { console.warn('[音樂] 掛載失敗', e); }); });
   }).catch(function (e) { console.warn('[音樂] 程式載入失敗', e); });
 })();

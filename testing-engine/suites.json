@@ -2,6 +2,8 @@
   "version": 1,
   "repo": "DX04L/LinFamily",
   "suites": [
+    {"id": "desktop-vendor", "path": "tests/navigation/desktop-vendor.test.cjs", "kind": "node-test", "profile": "unit", "level": "L2", "timeoutSeconds": 60},
+    {"id": "desktop-layout-persistence", "path": "tests/navigation/desktop-layout-persistence.test.cjs", "kind": "node-test", "profile": "unit", "level": "L2", "timeoutSeconds": 60},
     {
       "id": "share-url",
       "path": "tests/navigation/share-url.test.cjs",

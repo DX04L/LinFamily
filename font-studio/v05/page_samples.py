@@ -66,6 +66,8 @@ def generate_pages(pages,records,candidates,target,output,name,progress=None):
     report=generate_samples(labels,samples,candidates,target,output,name,True,True,progress)
     for i in report.get('excluded_base_sample_indices',[]):
         rejected.append({'index':source_indices[i],'reason':'selected base does not cover character'})
+    for item in report.get('rejected_geometry_samples',[]):
+        rejected.append({'index':source_indices[item['index']],'reason':item['reason']})
     report.update(version='0.5-candidate',page_count=len(pages),sample_count=report.get('accepted_sample_count',len(labels)),
                   rejected_samples=rejected,
                   limitations='reviewed OCR boxes; style geometry and topology guard, not full semantic stroke extraction')
