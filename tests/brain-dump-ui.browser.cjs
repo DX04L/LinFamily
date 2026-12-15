@@ -1,6 +1,6 @@
 // No-write Playwright regression for the exact coordinated LF/Pinky-L draft.
 // Run from the LF checkout with Playwright installed and BRAIN_DUMP_PINKY_ROOT
-// pointing to the existing Pinky-L checkout at 7f38861 (or identical files).
+// pointing to the existing Pinky-L checkout for the LF-isolated widget draft (or identical files).
 // Set BRAIN_DUMP_CORE_ROOT to the exact Core AI #29 draft checkout at 14c427d.
 // Optionally set CHROMIUM_EXECUTABLE and PLAYWRIGHT_MODULE for an existing runner.
 
@@ -16,9 +16,9 @@ const core = process.env.BRAIN_DUMP_CORE_ROOT;
 if(!core) throw Error('Set BRAIN_DUMP_CORE_ROOT to the existing Core AI #29 checkout');
 if(!pinky) throw Error('Set BRAIN_DUMP_PINKY_ROOT to the existing canonical Pinky-L checkout');
 const files = {
- 'adapter.js':[lf,'js/lf-dump.js','a5e8ac57f8911530f15be9cf158ce97c84194919'],
+ 'adapter.js':[lf,'js/lf-dump.js','4f600c9317603a95ad1027da4572464d824f65e7'],
  'assist.js':[pinky,'widget/assist-bubble.v1.js','5299da2bcdb6e6164332de35330f3d23787a5923'],
- 'dump.js':[pinky,'dump/brain-dump.v1.js','65e234cd597d43ca670ab05439434ed4e5d76dd4'],
+ 'dump.js':[lf,'js/brain-dump-receipts.lf.v1.js','e8c75a014d391402d6ec7fbadec7d81a8461d706'],
  'dump.css':[pinky,'dump/brain-dump.v1.css','2937843a0faee0c788cd509707b65a3090bbd967'],
  'music.css':[pinky,'music/music-player.v1.css','d4a2b9fbaf0fd0096b5103880574c5942f7448b9']
 };
@@ -29,6 +29,7 @@ for(const [alias,[root,name,sha]] of Object.entries(files)){
  assert.equal(got,sha,'Unexpected fixture source: '+name);
  assets[alias]=content;
 }
+assert.deepEqual(assets['dump.js'],fs.readFileSync(path.join(pinky,'dump/brain-dump-receipts.lf.v1.js')),'LF-local receipt widget differs from canonical source');
 const coreSource=path.join(core,'services/brain-dump/inbox-write.mjs');
 const coreBytes=fs.readFileSync(coreSource);
 assert.equal(createHash('sha1').update('blob '+coreBytes.length+String.fromCharCode(0)).update(coreBytes).digest('hex'),'70e277b21390484cf36396b0d5778d733da5dd46','Unexpected canonical INBOX helper source');
@@ -37,30 +38,38 @@ const html = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><m
 const paths = {
  '/adapter.js':'adapter.js',
  '/assist.js':'assist.js',
- '/shared/widgets/dump/brain-dump.v1.js':'dump.js',
+ '/js/brain-dump-receipts.lf.v1.js':'dump.js',
+ '/lf/js/brain-dump-receipts.lf.v1.js':'dump.js',
  '/shared/widgets/dump/brain-dump.v1.css':'dump.css',
  '/shared/widgets/music/music-player.v1.css':'music.css'
 };
-const run = async (browser,width,{deep=false,states=[],outcome='widget'}={})=>{
+const run = async (browser,width,{deep=false,states=[],outcome='widget',mounted=false}={})=>{
  const ctx=await browser.newContext({viewport:{width,height:780},serviceWorkers:'block'});
  let probes=0,saves=0,inboxWrites=0,revision=1,md='# Fixture inbox\n\n## 待整理\n';
- const ids=[];
+ const ids=[]; const widgetLoads=[];
+ const entryOrigin=mounted?'https://clc-dx04.pages.dev':'https://linfamily-fixture.invalid';
+ const entryPath=mounted?'/lf/':'/';
+ const relayPath=mounted?'/lf/api/brain-dump':'/api/brain-dump';
+ const widgetPath=mounted?'/lf/js/brain-dump-receipts.lf.v1.js':'/js/brain-dump-receipts.lf.v1.js';
  const troubles=[];
  await ctx.addInitScript(()=>{
    const actor={uid:'fixture-only',getIdToken:async()=> 'fixture-token-never-a-real-account'};
    const auth={currentUser:actor,onAuthStateChanged(cb){setTimeout(()=>cb(actor),0)}};
    window.firebase={apps:[1],auth:()=>auth};
+   window.CLCDump={open(){throw Error('Fixture used the shared DX Reminder widget');}};
  });
  await ctx.route('**/*',async route=>{
    const request=route.request(),u=new URL(request.url()),path=u.pathname;
    const source = u.origin==='https://linfamily-fixture.invalid' || u.origin==='https://clc-dx04.pages.dev';
+   if(path==='/shared/widgets/dump/brain-dump.v1.js')throw Error('LF must not request shared DX widget script');
    if (source && paths[path] && request.method()==='GET') {
      const file=paths[path];
+     if(file==='dump.js'){assert.equal(u.origin,entryOrigin); assert.equal(path,widgetPath); widgetLoads.push(path);}
      return route.fulfill({status:200,contentType:file.endsWith('.css')?'text/css':'application/javascript; charset=utf-8',body:assets[file]});
    }
-   if(u.origin==='https://linfamily-fixture.invalid' && path==='/' && request.method()==='GET')
+   if(u.origin===entryOrigin && path===entryPath && request.method()==='GET')
      return route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html});
-   if(u.origin==='https://linfamily-fixture.invalid' && path==='/api/brain-dump' && request.method()==='POST'){
+   if(u.origin===entryOrigin && path===relayPath && request.method()==='POST'){
      const body=request.postDataJSON(); assert.equal(body.idToken,'fixture-token-never-a-real-account');
      if(body.probe===true){const status=states[probes++]??200;return route.fulfill({status,json:{ok:status===200}});}
      saves++; assert.equal(body.text,'fixture draft only');
@@ -87,7 +96,7 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget'}={})=>{
    return route.abort(); // no real network, even for accidental asset loads
  });
  const page = await ctx.newPage(); page.on('pageerror',error=>troubles.push(error.message));
- await page.goto('https://linfamily-fixture.invalid/'+(deep?'?dump=1&keep=ok':''));
+ await page.goto(entryOrigin+entryPath+(deep?'?dump=1&keep=ok':''));
  page.setDefaultTimeout(6500);
  if(outcome==='denied'){
    await page.getByRole('status').filter({hasText:'尚未獲得 Brain Dump'}).waitFor();
@@ -128,6 +137,7 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget'}={})=>{
    }
  }
  assert.ok(probes>=1); assert.deepEqual(troubles,[]);
+ if(outcome!=='denied')assert.ok(widgetLoads.includes(widgetPath));
  await ctx.close(); console.log('PASS '+outcome+' at '+width+'px; probes '+probes+', intercepted save '+saves);
 };
 (async()=>{
@@ -137,6 +147,7 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget'}={})=>{
    await run(browser,390,{deep:true,states:[403],outcome:'denied'});
    await run(browser,390,{deep:true,states:[503,200],outcome:'retry'});
    await run(browser,390,{outcome:'receipts'});
+   await run(browser,390,{mounted:true});
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1});
 
