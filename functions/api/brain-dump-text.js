@@ -6,7 +6,7 @@ const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const MAX=256*1024;
 const codes=new Map([
  ['request_invalid',400],['origin_denied',403],['authorization_denied',403],['request_too_large',413],
- ['capture_conflict',409],['receipt_unconfirmed',502],['auth_unavailable',503],['storage_unavailable',503],['service_unavailable',503]
+ ['write_disabled',503],['capture_conflict',409],['receipt_unconfirmed',502],['auth_unavailable',503],['storage_unavailable',503],['service_unavailable',503]
 ]);
 const result=(body,status)=>Response.json(body,{status,headers:HEADERS});
 const fail=(error,status)=>result({ok:false,error},status);
@@ -31,9 +31,13 @@ export async function relayNativeLFText(request,env,send=fetch){
  const u=new URL(request.url);
  if(u.origin!==CANONICAL||u.pathname!==PATH||u.search)return fail('route_invalid',404);
  if(request.method!=='POST')return fail('method_invalid',405);
- if(request.headers.get('Origin')!==CANONICAL||request.headers.get('Referer')!==CANONICAL+'/brain-dump/')return fail('origin_denied',403);
+ // Referer can be shortened/omitted by app windows or privacy policy; it is not an auth boundary.
+ // Browser Origin is still exact. When Fetch Metadata is supplied it may only indicate same-origin.
+ const fetchSite=request.headers.get('Sec-Fetch-Site');
+ if(request.headers.get('Origin')!==CANONICAL||(fetchSite!==null&&fetchSite!=='same-origin'))return fail('origin_denied',403);
  if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type')||''))return fail('request_invalid',415);
- if(env.BRAIN_DUMP_NATIVE_LF!=='text-v1')return fail('service_unavailable',503);
+ const mode=env.BRAIN_DUMP_NATIVE_LF;
+ if(!['probe-only','text-v1'].includes(mode))return fail('service_unavailable',503);
  let value;
  try {const raw=await body(request);if(raw===null)return fail('request_too_large',413);value=JSON.parse(raw);}
  catch{return fail('request_invalid',400);}
@@ -42,6 +46,7 @@ export async function relayNativeLFText(request,env,send=fetch){
  const isProbe=keys==='idToken,probe'&&value.probe===true;
  const isText=keys==='captureId,idToken,tag,text'&&typeof value.captureId==='string'&&uuid.test(value.captureId)&&typeof value.text==='string'&&value.text.length<=20000&&value.text.trim()&&['','devotion','idea'].includes(value.tag);
  if(!isProbe&&!isText)return fail('request_invalid',400);
+ if(isText&&mode!=='text-v1')return fail('write_disabled',503);
  const ctrl=new AbortController();
  const timer=setTimeout(()=>ctrl.abort(),10000);
  try {
@@ -52,7 +57,7 @@ export async function relayNativeLFText(request,env,send=fetch){
      if(codes.get(reply?.error)===response.status)return fail(reply.error,response.status);
      return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);
    }
-   if(isProbe&&reply?.ok===true&&reply.mode==='text-v1')return result({ok:true,mode:'text-v1'},200);
+   if(isProbe&&reply?.ok===true&&['probe-only','text-v1'].includes(reply.mode))return result({ok:true,mode:mode==='text-v1'&&reply.mode==='text-v1'?'text-v1':'probe-only'},200);
    if(isText&&reply?.ok===true&&reply.captureId===value.captureId)return result({ok:true,captureId:reply.captureId,replayed:reply.replayed===true},200);
    return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);
  }catch{return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);}

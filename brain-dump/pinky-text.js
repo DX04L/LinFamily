@@ -13,6 +13,7 @@
   origin_denied:'這個入口無法確認為 LinFamily 正式入口。',
   auth_unavailable:'暫時無法驗證登入；沒有送出文字。',
   service_unavailable:'個人 Brain Dump 暫時無法連線。',
+  write_disabled:'目前只開放權限檢查，未開放寫入。草稿已保留。',
   storage_unavailable:'暫時無法連到收件匣，尚未存檔。',
   receipt_unconfirmed:'沒有收到回執，無法確認是否存檔；草稿已保留，可用同一編號重試。',
   capture_conflict:'這個編號已用於另一筆內容；未覆寫，請保留草稿。',
@@ -40,7 +41,7 @@
   try{
    response=await within(async()=>{
     const reply=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',redirect:'error',
-      referrer:SITE+PAGE,referrerPolicy:'same-origin',signal:controller.signal,body:JSON.stringify(payload)});
+      referrerPolicy:'same-origin',signal:controller.signal,body:JSON.stringify(payload)});
     return {ok:reply.ok,body:await reply.json()};
    },12000,kind==='probe'?'service_unavailable':'receipt_unconfirmed',()=>controller.abort());
   }catch{throw new Error(kind==='probe'?'service_unavailable':'receipt_unconfirmed');}
@@ -63,6 +64,7 @@
    const idToken=await sessionToken(user,seen);
    const reply=await fetchMode({idToken,probe:true},'probe');
    if(!same(user,seen))return;
+   if(reply.mode==='probe-only'){ui('已通過權限檢查；目前尚未開放文字寫入。');button.disabled=true;return;}
    if(reply.mode!=='text-v1')throw new Error('service_unavailable');
    active=user;
    try{
