@@ -6,6 +6,40 @@ const entryFields = form.elements;
 const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
 const LEGACY_OWNER = 'darren710404@gmail.com';
 const defaultLabels = ['零用錢', '獎學金'];
+const BANKS = Object.freeze({
+  hannah: { doc: 'family', title: 'Hannah Bank', icon: 'apple-touch-icon.png', color: '#f4edf9' },
+  isaac: { doc: 'isaac', title: 'Isaac Bank', icon: 'isaac-icon.svg', color: '#e9f3fc' }
+});
+let selectedBank = location.hash === '#isaac' ? 'isaac' : 'hannah';
+let signedEmail = '', writing = false;
+function applyBank() {
+  const bank = BANKS[selectedBank];
+  document.documentElement.dataset.bank = selectedBank;
+  document.title = bank.title;
+  $('bank-title').textContent = bank.title;
+  $('bank-icon').src = bank.icon;
+  document.querySelector('meta[name="theme-color"]').content = bank.color;
+  document.querySelector('link[rel="icon"]').href = selectedBank === 'isaac' ? bank.icon : 'favicon.png';
+  document.querySelectorAll('[data-bank-choice]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.bankChoice === selectedBank));
+  });
+}
+function setWriting(active) {
+  writing = active;
+  document.querySelectorAll('[data-bank-choice]').forEach(button => { button.disabled = active; });
+}
+function selectBank(key) {
+  if (!BANKS[key] || key === selectedBank || writing) return;
+  selectedBank = key;
+  history.replaceState(null, '', key === 'isaac' ? '#isaac' : '#hannah');
+  applyBank();
+  setEditMode(false);
+  if (db) watchLedger(signedEmail);
+}
+document.querySelectorAll('[data-bank-choice]').forEach(button => {
+  button.onclick = () => selectBank(button.dataset.bankChoice);
+});
+applyBank();
 
 function totals(rows) {
   return rows.reduce((sum, row) => {
@@ -102,7 +136,7 @@ function openEntry(row) {
 
 async function changeEntry(remove = false) {
   const previous = editing;
-  if (!ref || ((previous || remove) && (!canEdit || !editMode))) return;
+  if (writing || !ref || ((previous || remove) && (!canEdit || !editMode))) return;
   const row = {
     id: previous?.id || crypto.randomUUID(),
     kind: entryFields.kind.value,
@@ -118,6 +152,7 @@ async function changeEntry(remove = false) {
   }
   const active = session;
   const controls = Array.from(form.querySelectorAll('button'));
+  setWriting(true);
   controls.forEach(button => { button.disabled = true; });
   try {
     await save(current => {
@@ -136,6 +171,7 @@ async function changeEntry(remove = false) {
     if (active === session) form.querySelector('.message').textContent = error.message || '儲存失敗，請再試一次。';
   } finally {
     controls.forEach(button => { button.disabled = false; });
+    setWriting(false);
   }
 }
 
@@ -176,6 +212,7 @@ async function start() {
   };
   auth.onAuthStateChanged(user => {
     const email = user?.emailVerified && user.email ? user.email.toLowerCase() : '';
+    signedEmail = email;
     canEdit = SUPERUSERS.includes(email);
     setEditMode(false);
     watchLedger(email);
@@ -203,12 +240,20 @@ async function initializeFamilyLedger(db, sharedRef) {
     tx.set(sharedRef, { hannahBank: bank });
   });
 }
+async function initializeIsaacLedger(db, sharedRef) {
+  return db.runTransaction(async tx => {
+    const shared = await tx.get(sharedRef);
+    if (!shared.exists) tx.set(sharedRef, { hannahBank: { entries: [], recentLabels: [] } });
+  });
+}
 function watchLedger(email) {
   const active = ++session;
+  const bankKey = selectedBank;
   unsubscribe?.();
   ref = null;
   entries = [];
   recentLabels = [];
+  editing = null;
   entryDialog.close();
   $('entries').replaceChildren();
   $('notice').textContent = '';
@@ -217,18 +262,18 @@ function watchLedger(email) {
     return;
   }
   gate('正在讀取帳本…');
-  const accountRef = db.collection('hannah_bank').doc('family');
+  const accountRef = db.collection('hannah_bank').doc(BANKS[bankKey].doc);
   let renamingOldPrizes = false, initializing = false;
   // Wait for server authorization before showing a cached family ledger.
   unsubscribe = accountRef.onSnapshot({ includeMetadataChanges: true }, snap => {
     if (active !== session || snap.metadata.fromCache) return;
     if (!snap.exists) {
       ref = null;
-      if (!canEdit) { gate('家庭共用帳本尚未初始化，請家長先開啟一次 Hannah Bank。'); return; }
+      if (bankKey === 'hannah' && !canEdit) { gate('家庭共用帳本尚未初始化，請家長先開啟一次 Hannah Bank。'); return; }
       if (initializing) return;
       initializing = true;
-      gate('正在移轉原始帳本…');
-      initializeFamilyLedger(db, accountRef).catch(error => {
+      gate(bankKey === 'hannah' ? '正在移轉原始帳本…' : '正在建立 Isaac 的新帳本…');
+      (bankKey === 'hannah' ? initializeFamilyLedger(db, accountRef) : initializeIsaacLedger(db, accountRef)).catch(error => {
         if (active === session) gate(error.message || '帳本移轉未完成，請重新整理。');
       }).finally(() => { initializing = false; });
       return;
@@ -243,7 +288,7 @@ function watchLedger(email) {
     $('add').disabled = false;
     entries = bank.entries;
     recentLabels = bank.recentLabels || [];
-    if (canEdit && !renamingOldPrizes && entries.some(isOldTestPrize)) {
+    if (bankKey === 'hannah' && canEdit && !renamingOldPrizes && entries.some(isOldTestPrize)) {
       renamingOldPrizes = true;
       save(renameOldTestPrizes).catch(() => {
         if (active === session) $('notice').textContent = '舊帳名稱同步未完成，重新開啟帳本時會重試。';
@@ -258,7 +303,7 @@ function watchLedger(email) {
     entryDialog.close();
     // Staged rollout: if new rules are not deployed yet, an authorized superuser
     // can still see the original ledger, but cannot fork it with old-path writes.
-    if (canEdit && error?.code === 'permission-denied') {
+    if (bankKey === 'hannah' && canEdit && error?.code === 'permission-denied') {
       try {
         const old = await db.collection('linfamily_desktops').doc(LEGACY_OWNER).get({ source: 'server' });
         const bank = old.data()?.hannahBank;
@@ -272,7 +317,7 @@ function watchLedger(email) {
         }
       } catch (_) {}
     }
-    if (active === session) gate('無法開啟共用帳本。請確認 LinFamily 權限及家庭帳本規則已啟用。', true);
+    if (active === session) gate(bankKey === 'isaac' ? '無法開啟 Isaac Bank。請確認 LinFamily 登入權限及 Isaac 帳本規則已啟用。' : '無法開啟共用帳本。請確認 LinFamily 權限及家庭帳本規則已啟用。', true);
   });
 }
 if (document.readyState === 'loading') await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
