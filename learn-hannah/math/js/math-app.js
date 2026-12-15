@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205v16';
+  const APP_VER = document.currentScript?.src.match(/[?&]v=(\d{8}v\d+)(?:&|$)/)?.[1] || 'unversioned';
   const GOAL = 50;
   const MAX_HEARTS = 3;
   const STORE_KEY = 'linfamily_learn_math_3a_u5_v2';
@@ -292,9 +292,7 @@
     ov.innerHTML = `<div class="cb-stars">${stars}</div><div class="cb-text">${big ? '🏆 ' : ''}${esc(label)}</div>
       <img class="cb-one" src="${STK}${img}.webp" alt="${who}">`;
     document.body.append(ov);
-    const off = () => ov.remove();
-    ov.onclick = off;
-    setTimeout(off, big ? 4400 : 3400);
+    setTimeout(() => ov.remove(), big ? 4400 : 3400);
   }
 
   // ---------- SVG 幾何繪圖引擎 ----------
@@ -2094,26 +2092,35 @@
     $('#resumeLife').onclick=()=>{if(spendHeart(p)){saveProg(p);playView();}};
     $('#resumeReset').onclick=()=>{restartRound(p,true);saveProg(p);playView();};
   }
-  let updating=false;
   function versionRank(v){const m=/^(\d{8})v(\d+)$/.exec(v);return m?Number(m[1])*1000+Number(m[2]):-1;}
   async function nextQuestionSafely(){
-    if(updating)return;
-    updating=true;
-    const btn=$('#nextBtn');if(btn)btn.disabled=true;
+    const btn = $('#nextBtn');
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
     try{
       const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),900);
       try{
         const u=new URL('angle.html',location.href);
         const res=await fetch(u,{cache:'no-store',signal:ctl.signal});
         if(res.ok){
-          const html=await res.text(),m=/math-app\.js\?v=(\d{8}v\d+)/.exec(html);
-          if(m&&versionRank(m[1])>versionRank(APP_VER)){
-            const dest=new URL(location.href);dest.searchParams.set('mathv',m[1]);location.replace(dest.href);return;
+          const html=await res.text(),m=/math-app\.js\?v=(\d{8}v\d+)(?=["'])/.exec(html);
+          if (!btn.isConnected) return;
+          if (m && versionRank(m[1]) > versionRank(APP_VER)) {
+            const dest = new URL(location.href);
+            // A stale page can still load after a refresh. Try each advertised version once.
+            if (dest.searchParams.get('mathv') !== m[1]) {
+              dest.searchParams.set('mathv', m[1]);
+              location.replace(dest.href);
+              return;
+            }
           }
         }
       }finally{clearTimeout(timer);}
     }catch(_){}
-    updating=false;playView();
+    if (btn.isConnected) {
+      btn.disabled = false;
+      playView();
+    }
   }
 
   // ---------- 路由 ----------

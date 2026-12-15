@@ -2,9 +2,9 @@ name: Learn Hannah Chinese adaptive regression
 on:
   push:
     branches: [main, 'learn-chinese-*']
-    paths: ['learn-hannah/chinese/3gd/**', 'learn-hannah/math/**', 'learn-hannah/school/**', 'tests/math-*.test.cjs', 'functions/api/learn-coach.js', 'functions/api/learn-ciquan.js', 'tests/chinese-*.test.cjs', '.github/workflows/chinese-adaptive.yml']
+    paths: ['learn-hannah/chinese/3gd/**', 'learn-hannah/math/**', 'learn-hannah/school/**', 'tests/math-*.test.cjs', 'functions/api/learn-coach.js', 'functions/api/learn-ciquan.js', 'tests/chinese-*.test.cjs', 'tests/school-next-question-ui.test.cjs', '.github/workflows/chinese-adaptive.yml']
   pull_request:
-    paths: ['learn-hannah/chinese/3gd/**', 'learn-hannah/math/**', 'learn-hannah/school/**', 'tests/math-*.test.cjs', 'functions/api/learn-coach.js', 'functions/api/learn-ciquan.js', 'tests/chinese-*.test.cjs', '.github/workflows/chinese-adaptive.yml']
+    paths: ['learn-hannah/chinese/3gd/**', 'learn-hannah/math/**', 'learn-hannah/school/**', 'tests/math-*.test.cjs', 'functions/api/learn-coach.js', 'functions/api/learn-ciquan.js', 'tests/chinese-*.test.cjs', 'tests/school-next-question-ui.test.cjs', '.github/workflows/chinese-adaptive.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,5 +53,6 @@ jobs:
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/learn-server.log 2>&1 &
           node tests/chinese-adaptive-ui.test.cjs
+          node --test tests/school-next-question-ui.test.cjs
           node tests/chinese-ciquan.test.cjs
           node tests/school-exam-ui.test.cjs
