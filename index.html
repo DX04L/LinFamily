@@ -1911,7 +1911,13 @@
   <script src="js/lf-pull-refresh.js?v=20261206-2" defer></script>
   <script src="js/second-brain-home.js?v=20261212-home4" defer></script>
   <script src="js/lf-music.js?v=20261214-font-keepalive" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
-  <script src="js/lf-dump.js?v=20261213-reminder-candidate" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
+  <script>
+  {
+    const dumpEntry = document.createElement('script');
+    dumpEntry.src = location.origin === 'https://linfamily.pages.dev' ? '/brain-dump/pinky-launcher.js?v=1' : 'js/lf-dump.js?v=20261213-reminder-candidate';
+    document.body.appendChild(dumpEntry);
+  }
+  </script>
   <script>
   if (location.origin === 'https://linfamily.pages.dev' && location.pathname === '/' && location.search === '?dump=probe') {
     var lfBrainDumpProbe = document.createElement('script');
