@@ -85,21 +85,178 @@ function form(){
  const startedAt=Date.now(),session={id:idOf(),result,ans:{},i:0,startedAt,deadline:startedAt+chosenMinutes*60000};paper(session);
  }catch(e){msg.textContent='題庫載入失敗：'+e.message;btn.disabled=false;}};
 }
-function paper(session){
- const {result}=session,Q=result.questions,ans=session.ans;let i=session.i||0,finished=false,timer;
- const persist=()=>{session.i=i;const local=readLocal();local.active=session;writeLocal(local);};
- function tick(){if(finished)return;const left=SchoolExam.remaining(session.deadline),clock=document.getElementById('exam-clock');if(clock){clock.textContent=SchoolExam.fmt(left);clock.classList.toggle('exam-clock-low',left<=300);}if(!left)finish(true);}
- function render(){if(finished)return;const q=Q[i];root.innerHTML='<section class="card"><div class="exam-row exam-top"><strong>'+E(modeLabels[result.mode]||modeLabels.mixed)+'｜第 '+(i+1)+' / '+Q.length+' 題</strong><strong id="exam-clock" class="exam-clock" aria-label="剩餘時間"></strong></div><p class="muted">已作答 '+Object.keys(ans).length+' 題'+(result.mode==='mixed'?'・錯題配額 '+Math.round(result.ratio*100)+'%':result.mode==='coverage'?'・涵蓋 '+result.covered+' 種可用題型':'')+'</p><progress max="'+Q.length+'" value="'+Object.keys(ans).length+'"></progress><h2 class="exam-question '+(q.plain?'plain':'zy')+'">'+questionText(q.q)+'</h2>'+
- q.opts.map((o,j)=>'<label class="exam-opt"><input type="radio" name="answer" value="'+j+'" '+(ans[i]===j?'checked':'')+'><span class="'+(q.plain||q.optsPlain?'plain':'zy')+'">'+questionText(o)+'</span></label>').join('')+
- '<div class="exam-row"><button class="btn ghost" id="prev" '+(!i?'disabled':'')+'>上一題</button><button class="btn" id="next" '+(i===Q.length-1?'disabled':'')+'>下一題</button><button class="btn ghost" id="submit">交卷</button></div></section>';
- root.querySelectorAll('input').forEach(x=>x.onchange=()=>{if(SchoolExam.remaining(session.deadline)===0){finish(true);return;}ans[i]=+x.value;root.querySelector('progress').value=Object.keys(ans).length;persist();});
- document.getElementById('prev').onclick=()=>{i--;persist();render();};document.getElementById('next').onclick=()=>{i++;persist();render();};document.getElementById('submit').onclick=()=>{if(Object.keys(ans).length<Q.length&&!confirm('尚有未答題目，確定交卷？'))return;finish(false);};tick();}
- async function finish(expired){if(finished)return;finished=true;clearInterval(timer);document.removeEventListener('visibilitychange',tick);const p=SchoolExam.snapshot(sub,result,ans,session.startedAt,session.deadline,Math.min(Date.now(),session.deadline),session.id);const localOK=cachePaper(p);review(p,expired?'時間到，自動交卷。':'已交卷。');const status=document.getElementById('sync');status.textContent='儲存試卷與作答彙總中…';try{await syncPaper(p);if(status.isConnected)status.textContent='試卷及作答紀錄已同步，可從歷次試卷複習。';}catch(e){if(status.isConnected)status.textContent=localOK?'已保存在這台裝置；雲端同步未完成，重新連線或開啟歷次試卷時會重試。':'本機及雲端儲存均未確認，請先保留此頁。';}}
- persist();timer=setInterval(tick,250);document.addEventListener('visibilitychange',tick);render();
+function paper(session) {
+ const { result, ans } = session;
+ const questions = result.questions;
+ let current = session.i || 0, finished = false, timer;
+ const answered = index => Object.hasOwn(ans, index);
+ const answerCount = () => Object.keys(ans).length;
+ const persist = () => {
+   session.i = current;
+   const local = readLocal();
+   local.active = session;
+   writeLocal(local);
+ };
+ const scope = result.mode === 'mixed'
+   ? '・錯題配額 '+Math.round(result.ratio * 100)+'%'
+   : result.mode === 'coverage' ? '・涵蓋 '+result.covered+' 種可用題型' : '';
+ root.innerHTML = `<section class="card">
+   <div class="exam-row exam-top">
+     <strong>${E(modeLabels[result.mode] || modeLabels.mixed)}｜第 <span id="exam-current"></span> / ${questions.length} 題</strong>
+     <strong id="exam-clock" class="exam-clock" aria-label="剩餘時間"></strong>
+   </div>
+   <p class="muted">已作答 <span id="exam-answered"></span> / ${questions.length} 題${scope}</p>
+   <progress max="${questions.length}" aria-label="作答進度"></progress>
+   <nav class="exam-index" id="exam-index" aria-label="依題號跳題">
+     ${questions.map((_, index) => `<button type="button" data-question-index="${index}">${index + 1}<span aria-hidden="true">✓</span></button>`).join('')}
+   </nav>
+   <div id="exam-question"></div>
+   <div class="exam-row">
+     <button type="button" class="btn ghost" id="prev">上一題</button>
+     <button type="button" class="btn" id="next"></button>
+     <button type="button" class="btn ghost" id="submit">交卷</button>
+   </div>
+ </section>`;
+ const indexList = root.querySelector('#exam-index');
+ const numbers = [...indexList.children];
+ const clock = root.querySelector('#exam-clock');
+ const currentLabel = root.querySelector('#exam-current');
+ const answeredLabel = root.querySelector('#exam-answered');
+ const progress = root.querySelector('progress');
+ const question = root.querySelector('#exam-question');
+ const prev = root.querySelector('#prev'), next = root.querySelector('#next');
+
+ function updateNumber(index) {
+   const button = numbers[index], hasAnswer = answered(index);
+   button.dataset.answered = String(hasAnswer);
+   button.setAttribute('aria-label', '第 '+(index + 1)+' 題，'+(hasAnswer ? '已作答' : '未作答'));
+   if (index === current) button.setAttribute('aria-current', 'step');
+   else button.removeAttribute('aria-current');
+ }
+ function updateProgress() {
+   answeredLabel.textContent = answerCount();
+   progress.value = answerCount();
+ }
+ function forwardIndex() {
+   if (current < questions.length - 1) return current + 1;
+   return questions.findIndex((_, index) => index !== current && !answered(index));
+ }
+ function updateControls() {
+   const forward = forwardIndex();
+   prev.disabled = current === 0;
+   next.disabled = forward < 0;
+   next.textContent = current === questions.length - 1 && forward >= 0
+     ? '回到未作答題'
+     : answered(current) ? '下一題' : '先跳過';
+ }
+ function showCurrentNumber() {
+   const button = numbers[current].getBoundingClientRect();
+   const list = indexList.getBoundingClientRect();
+   if (button.top < list.top) indexList.scrollTop += button.top - list.top;
+   else if (button.bottom > list.bottom) indexList.scrollTop += button.bottom - list.bottom;
+ }
+ function render() {
+   const q = questions[current];
+   const optionFont = q.plain || q.optsPlain ? 'plain' : 'zy';
+   currentLabel.textContent = current + 1;
+   question.innerHTML = `<h2 class="exam-question ${q.plain ? 'plain' : 'zy'}" tabindex="-1">${questionText(q.q)}</h2>
+     ${q.opts.map((option, index) => `<label class="exam-opt">
+       <input type="radio" name="answer" value="${index}" ${ans[current] === index ? 'checked' : ''}>
+       <span class="${optionFont}">${questionText(option)}</span>
+     </label>`).join('')}`;
+   updateControls();
+   showCurrentNumber();
+ }
+ function goTo(index) {
+   if (finished || !Number.isInteger(index) || index < 0 || index >= questions.length || index === current) return;
+   if (!SchoolExam.remaining(session.deadline)) return finish(true);
+   const previous = current;
+   current = index;
+   persist();
+   updateNumber(previous);
+   updateNumber(current);
+   render();
+   root.scrollIntoView({ block:'start' });
+   question.querySelector('h2').focus({ preventScroll:true });
+ }
+ indexList.onclick = event => {
+   const button = event.target.closest('button[data-question-index]');
+   if (button) goTo(Number(button.dataset.questionIndex));
+ };
+ prev.onclick = () => goTo(current - 1);
+ next.onclick = () => goTo(forwardIndex());
+ question.onchange = event => {
+   if (finished || !event.target.matches('input[name="answer"]')) return;
+   if (!SchoolExam.remaining(session.deadline)) return finish(true);
+   ans[current] = Number(event.target.value);
+   persist();
+   updateNumber(current);
+   updateProgress();
+   updateControls();
+ };
+ root.querySelector('#submit').onclick = () => {
+   if (answerCount() < questions.length && !confirm('尚有未答題目，確定交卷？')) return;
+   finish(!SchoolExam.remaining(session.deadline));
+ };
+ function tick() {
+   if (finished) return;
+   const left = SchoolExam.remaining(session.deadline);
+   clock.textContent = SchoolExam.fmt(left);
+   clock.classList.toggle('exam-clock-low', left <= 300);
+   if (!left) finish(true);
+ }
+ async function finish(expired) {
+   if (finished) return;
+   finished = true;
+   clearInterval(timer);
+   document.removeEventListener('visibilitychange', tick);
+   const paper = SchoolExam.snapshot(sub, result, ans, session.startedAt, session.deadline, Math.min(Date.now(), session.deadline), session.id);
+   const localOK = cachePaper(paper);
+   review(paper, expired ? '時間到，自動交卷。' : '已交卷。');
+   const status = document.getElementById('sync');
+   status.textContent = '儲存試卷與作答彙總中…';
+   try {
+     await syncPaper(paper);
+     if (status.isConnected) status.textContent = '試卷及作答紀錄已同步，可從歷次試卷複習。';
+   } catch (e) {
+     if (status.isConnected) status.textContent = localOK ? '已保存在這台裝置；雲端同步未完成，重新連線或開啟歷次試卷時會重試。' : '本機及雲端儲存均未確認，請先保留此頁。';
+   }
+ }
+ persist();
+ numbers.forEach((_, index) => updateNumber(index));
+ updateProgress();
+ render();
+ timer = setInterval(tick, 250);
+ document.addEventListener('visibilitychange', tick);
+ tick();
 }
-function review(p,note='歷次試卷'){
- root.innerHTML='<section class="card"><h2>'+E(modeLabels[p.mode]||'模擬考')+'｜'+p.score+' 分</h2><p>'+E(note)+' 答對 '+p.correct+' / '+p.total+' 題・用時 '+SchoolExam.fmt(p.elapsedSeconds)+'</p><p>'+E(new Date(p.finishedAt).toLocaleString('zh-TW'))+'</p><p id="sync" role="status"></p><div class="exam-row"><button class="btn" id="again">重新組卷</button><button class="btn ghost" id="history">歷次試卷</button></div></section>'+p.questions.map((q,j)=>'<article class="card zy exam-review"><strong>'+(j+1)+'. '+(q.selected===q.a?'✓ 答對':q.selected===null?'未作答':'需複習')+'</strong><p>'+questionText(q.q)+'</p><p>你的答案：'+questionText(q.opts[q.selected]??'未作答')+'</p><p>正確答案：'+questionText(q.opts[q.a])+'</p><p>'+questionText(q.ex)+'</p></article>').join('');
- document.getElementById('again').onclick=form;document.getElementById('history').onclick=history;
+function review(p, note = '歷次試卷') {
+ const wrong = [], unanswered = [], correct = [];
+ p.questions.forEach((q, index) => {
+   const question = `<article class="card zy exam-review">
+     <h4>第 ${index + 1} 題</h4>
+     <p>${questionText(q.q)}</p>
+     <p>你的答案：${questionText(q.opts[q.selected] ?? '未作答')}</p>
+     <p>正確答案：${questionText(q.opts[q.a])}</p>
+     ${q.ex ? `<p>解析：${questionText(q.ex)}</p>` : ''}
+   </article>`;
+   if (q.selected === null) unanswered.push(question);
+   else if (q.selected === q.a) correct.push(question);
+   else wrong.push(question);
+ });
+ root.innerHTML = `<section class="card">
+   <h2>${E(modeLabels[p.mode] || '模擬考')}｜${p.score} 分</h2>
+   <p>${E(note)} 答對 ${p.correct} / ${p.total} 題・答錯 ${wrong.length} 題・未作答 ${unanswered.length} 題・用時 ${SchoolExam.fmt(p.elapsedSeconds)}</p>
+   <p>${E(new Date(p.finishedAt).toLocaleString('zh-TW'))}</p>
+   <p id="sync" role="status"></p>
+   <div class="exam-row"><button class="btn" id="again">重新組卷</button><button class="btn ghost" id="history">歷次試卷</button></div>
+ </section>
+ ${wrong.length ? `<section id="exam-review-wrong"><h3>錯題解析</h3>${wrong.join('')}</section>` : ''}
+ ${unanswered.length ? `<section id="exam-review-unanswered"><h3>未作答題目</h3>${unanswered.join('')}</section>` : ''}
+ ${correct.length ? `<details id="exam-review-correct"><summary>查看答對題目（${correct.length} 題）</summary>${correct.join('')}</details>` : ''}`;
+ document.getElementById('again').onclick = form;
+ document.getElementById('history').onclick = history;
+ root.scrollIntoView({ block:'start' });
 }
 async function history(){
  root.innerHTML='<section class="card"><h2>歷次試卷・複習</h2><button class="btn ghost" id="back">返回組卷</button><p id="history-msg" role="status">讀取中…</p><div id="history-list"></div><button class="btn ghost" id="more" hidden>載入更多</button></section>';
