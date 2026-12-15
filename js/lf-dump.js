@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261216-lf-isolated-receipts', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
+  var V = '20261216-lf-probe-status', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
   var mount = location.origin === 'https://clc-dx04.pages.dev' ? '/lf' : '';
   var API = mount + '/api/brain-dump';
   var RECEIPT_WIDGET = mount + '/js/brain-dump-receipts.lf.v1.js';
@@ -62,7 +62,8 @@
       if (r.status === 403) return 'denied';
       if (!r.ok) return 'unavailable';
       var reply = await r.json();
-      return reply?.ok === true ? 'allowed' : 'unavailable';
+      if (reply?.ok !== true) return 'unavailable';
+      return reply.mode === 'authorization-only' ? 'authorization-only' : 'allowed';
     } catch (_) { return 'unavailable'; }
   }
 
@@ -108,7 +109,8 @@
       mem(null);
       anchor()?.remove('dump');
       if (shouldOpen) {
-        if (access === 'denied') status('這個帳號尚未獲得 Brain Dump 的使用權限。');
+        if (access === 'authorization-only') status('這個帳號已通過個人 Brain Dump 權限驗證。此模式不會錄音或寫入資料。');
+        else if (access === 'denied') status('這個帳號尚未獲得 Brain Dump 的使用權限。');
         else if (access === 'signin') status('登入已失效，請重新登入 LinFamily 後再試。');
         else status('目前無法連線至 Brain Dump，請稍後重試。', function () { if (isCurrent(user, turn)) refresh(user, turn, true); });
       }
