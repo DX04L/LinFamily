@@ -16,7 +16,7 @@ const core = process.env.BRAIN_DUMP_CORE_ROOT;
 if(!core) throw Error('Set BRAIN_DUMP_CORE_ROOT to the existing Core AI #29 checkout');
 if(!pinky) throw Error('Set BRAIN_DUMP_PINKY_ROOT to the existing canonical Pinky-L checkout');
 const files = {
- 'adapter.js':[lf,'js/lf-dump.js','4f600c9317603a95ad1027da4572464d824f65e7'],
+ 'adapter.js':[lf,'js/lf-dump.js','b90749283d189b6a00e65baa10cb1949008097af'],
  'assist.js':[pinky,'widget/assist-bubble.v1.js','5299da2bcdb6e6164332de35330f3d23787a5923'],
  'dump.js':[lf,'js/brain-dump-receipts.lf.v1.js','e8c75a014d391402d6ec7fbadec7d81a8461d706'],
  'dump.css':[pinky,'dump/brain-dump.v1.css','2937843a0faee0c788cd509707b65a3090bbd967'],
@@ -71,7 +71,7 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget',mounted=
      return route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html});
    if(u.origin===entryOrigin && path===relayPath && request.method()==='POST'){
      const body=request.postDataJSON(); assert.equal(body.idToken,'fixture-token-never-a-real-account');
-     if(body.probe===true){const status=states[probes++]??200;return route.fulfill({status,json:{ok:status===200}});}
+     if(body.probe===true){const status=states[probes++]??200;return route.fulfill({status,json:outcome==='diagnostic'?{ok:true,mode:'authorization-only'}:{ok:status===200}});}
      saves++; assert.equal(body.text,'fixture draft only');
      assert.match(body.captureId,/^[0-9a-f-]{36}$/);
      if(outcome==='receipts'){
@@ -98,7 +98,12 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget',mounted=
  const page = await ctx.newPage(); page.on('pageerror',error=>troubles.push(error.message));
  await page.goto(entryOrigin+entryPath+(deep?'?dump=1&keep=ok':''));
  page.setDefaultTimeout(6500);
- if(outcome==='denied'){
+ if(outcome==='diagnostic'){
+   await page.getByRole('status').filter({hasText:'已通過個人 Brain Dump 權限驗證'}).waitFor();
+   assert.equal(await page.getByRole('dialog',{name:'Brain Dump'}).count(),0);
+   assert.equal(await page.locator('.bd-text').count(),0);
+   assert.equal(widgetLoads.length,0); assert.equal(saves,0); assert.equal(probes,1);
+ }else if(outcome==='denied'){
    await page.getByRole('status').filter({hasText:'尚未獲得 Brain Dump'}).waitFor();
    assert.equal(await page.getByRole('menuitem',{name:'Brain Dump',exact:true}).count(),0);
    assert.equal(await page.locator('.bd-text').count(),0);
@@ -137,7 +142,7 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget',mounted=
    }
  }
  assert.ok(probes>=1); assert.deepEqual(troubles,[]);
- if(outcome!=='denied')assert.ok(widgetLoads.includes(widgetPath));
+ if(outcome!=='denied'&&outcome!=='diagnostic')assert.ok(widgetLoads.includes(widgetPath));
  await ctx.close(); console.log('PASS '+outcome+' at '+width+'px; probes '+probes+', intercepted save '+saves);
 };
 (async()=>{
@@ -148,6 +153,7 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget',mounted=
    await run(browser,390,{deep:true,states:[503,200],outcome:'retry'});
    await run(browser,390,{outcome:'receipts'});
    await run(browser,390,{mounted:true});
+   await run(browser,390,{deep:true,outcome:'diagnostic'});
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1});
 
