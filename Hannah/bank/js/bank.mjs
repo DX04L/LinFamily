@@ -19,7 +19,7 @@ function applyBank() {
   $('bank-title').textContent = bank.title;
   $('bank-icon').src = bank.icon;
   document.querySelector('meta[name="theme-color"]').content = bank.color;
-  document.querySelector('link[rel="icon"]').href = selectedBank === 'isaac' ? bank.icon : 'favicon.png';
+  // The outer favicon represents both children; only the in-app brand changes.
   document.querySelectorAll('[data-bank-choice]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.bankChoice === selectedBank));
   });
