@@ -24,7 +24,7 @@ jobs:
       - name: Wait for the production asset revision
         run: |
           for i in $(seq 1 24); do
-            if curl -fsS --max-time 8 'https://linfamily.pages.dev/font-studio/?source-font-release=20a7404' | grep -Fq '0.6-source-font2' && curl -fsS --max-time 8 'https://linfamily.pages.dev/font-studio/stroke-analysis.js?v=5' | grep -Fq 'async function renderFont'; then exit 0; fi
+            if curl -fsS --max-time 8 'https://linfamily.pages.dev/font-studio/?source-font-release=4189295' | grep -Fq 'Source-first · 原稿小字集試作' && curl -fsS --max-time 8 'https://linfamily.pages.dev/font-studio/stroke-analysis.js?v=5' | grep -Fq 'async function renderFont'; then exit 0; fi
             sleep 5
           done
           curl -sS -D - -o /dev/null 'https://linfamily.pages.dev/font-studio/stroke-analysis.js?v=5'
