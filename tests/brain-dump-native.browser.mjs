@@ -121,7 +121,9 @@ const opening=lfIndex.match(/<script>\s*\{\s*const dumpEntry = document\.createE
 assert.ok(opening,'Exact canonical LF dispatcher exists in the candidate homepage');
 for(const deep of ['', '?dump=1']){
  const context=await browser.newContext({serviceWorkers:'block'});
- const p=await context.newPage();const requests=[];
+ const p=await context.newPage();const requests=[],errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await context.addInitScript(()=>{window.CLCAssist={get(){throw Error('Native launcher tried to mount a shared DX widget');}}});
  await context.route('**/*',async route=>{
   const u=new URL(route.request().url());requests.push(u.href);
   assert.equal(u.origin,site);
@@ -134,7 +136,7 @@ for(const deep of ['', '?dump=1']){
  if(!deep)await p.getByRole('link',{name:'Brain Dump',exact:true}).click();
  await p.getByRole('heading',{name:'Fixture native Brain Dump destination'}).waitFor();
  assert.equal(p.url(),uri);
- assert.ok(!requests.some(u=>u.includes('lf-dump.js')||u.includes('clc-dx04')));
+ assert.ok(!requests.some(u=>u.includes('lf-dump.js')||u.includes('clc-dx04')));assert.deepEqual(errors,[]);
  await context.close();console.log('PASS homepage dispatcher',deep||'click');
 }
 }finally{await browser.close();}

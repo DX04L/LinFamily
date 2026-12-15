@@ -15,6 +15,8 @@
     else document.body.prepend(homeEntry);
     // Optionally add the same navigation to the already available shell; never load it here.
     var join = function () {
+      // An unmounted shared library is not a dependency: never instantiate its avatar here.
+      if (!document.querySelector('.cab-main')) return false;
       var bubble = window.CLCAssist && window.CLCAssist.get({key:'clc_assist'});
       if (!bubble) return false;
       bubble.add({
