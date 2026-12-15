@@ -19,6 +19,7 @@ test('readiness mode forwards only the non-writing probe to the fixed private Wo
    return Response.json({ok:true,routeSource:'fixture'});
  });
  assert.equal(r.status,200); assert.equal(r.headers.get('Cache-Control'),'no-store');
+ assert.deepEqual(await r.json(),{ok:true,mode:'authorization-only'});
  assert.deepEqual(received,{url:'https://brain-dump.darren710404.workers.dev/api/dump',payload:{...token,probe:true},redirect:'manual'});
 });
 test('readiness mode does not send capture, reminder, or unrecognized request fields',async()=>{
@@ -35,4 +36,12 @@ test('readiness mode preserves private Worker denial and rejects oversized new r
  assert.equal((await relayDump(req({body}),probeEnv,async()=>{calls++;return Response.json({ok:false},{status:403});})).status,403);
  assert.equal((await relayDump(req({body:' '.repeat(33*1024)}),probeEnv,async()=>{calls++;return Response.json({ok:true});})).status,413);
  assert.equal(calls,1);
+});
+
+test('readiness mode fails closed when there is no explicit upstream authorization',async()=>{
+ const body=JSON.stringify({...token,probe:true});
+ for(const response of [Response.json({ok:false}),Response.json({mode:'authorization-only'}),Response.json({ok:true},{status:500})]){
+   const r=await relayDump(req({body}),probeEnv,()=>response);
+   assert.equal(r.status,502); assert.equal((await r.json()).ok,false);
+ }
 });
