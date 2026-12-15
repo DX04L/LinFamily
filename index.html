@@ -1910,6 +1910,13 @@
   <script src="js/second-brain-home.js?v=20261212-home4" defer></script>
   <script src="js/lf-music.js?v=20261214-font-keepalive" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
   <script src="js/lf-dump.js?v=20261213-reminder-candidate" defer></script><!-- 小助理鈕 🎙️ Brain Dump（共用 clc-dx04/shared/widgets/dump） -->
+  <script>
+  if (location.origin === 'https://linfamily.pages.dev' && location.pathname === '/' && location.search === '?dump=probe') {
+    var lfBrainDumpProbe = document.createElement('script');
+    lfBrainDumpProbe.src = '/js/lf-brain-dump-probe.js?v=1';
+    document.head.appendChild(lfBrainDumpProbe);
+  }
+  </script>
   <!-- Temporary LF-owned authorization diagnostic. Normal LF and DX use their existing routes. -->
   <script>
   if (location.origin === 'https://linfamily.pages.dev' && location.pathname === '/' &&
