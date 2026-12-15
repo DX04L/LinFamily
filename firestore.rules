@@ -164,7 +164,7 @@ service cloud.firestore {
     }
 
     // Hannah Bank: private family ledger, independent of desktop documents.
-    match /hannah_bank/family {
+    match /hannah_bank/{ledgerId} {
       function bankMember() { return isSuper() || isMember(); }
       function bankShape() {
         let d = request.resource.data;
@@ -192,9 +192,12 @@ service cloud.firestore {
           && row.date is string && row.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
           && row.created is int && row.created > 0;
       }
-      allow get: if bankMember();
-      allow create: if isSuper() && bankShape() && request.resource.data.hannahBank == originalBank();
-      allow update: if bankMember() && bankShape() && (isSuper() || validAppend());
+      allow get: if ledgerId in ['family','isaac'] && bankMember();
+      allow create: if bankShape() && (
+        (ledgerId == 'family' && isSuper() && request.resource.data.hannahBank == originalBank())
+        || (ledgerId == 'isaac' && bankMember() && request.resource.data.hannahBank == {'entries': [], 'recentLabels': []})
+      );
+      allow update: if ledgerId in ['family','isaac'] && bankMember() && bankShape() && (isSuper() || validAppend());
       allow list, delete: if false;
     }
 
