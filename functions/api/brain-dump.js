@@ -26,7 +26,15 @@ export async function relayDump(request,env,fetcher=fetch){
   const response=await fetcher(target,{method:'POST',headers:{Origin:u.origin,'Content-Type':'application/json'},body:payload,redirect:'manual'});
   if(response.status>=300&&response.status<400)return reply('upstream_redirect',502);
   if(!/^application\/json\b/i.test(response.headers.get('Content-Type')||''))return reply('upstream_response',502);
-  return new Response(response.body,{status:response.status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+  const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+  if(mode==='probe'){
+   if(response.status===401||response.status===403)return reply('authorization_denied',response.status);
+   if(!response.ok)return reply('probe_unavailable',502);
+   const confirmation=await response.json().catch(()=>null);
+   if(confirmation?.ok!==true)return reply('probe_unverified',502);
+   return Response.json({ok:true,mode:'authorization-only'},{headers});
+  }
+  return new Response(response.body,{status:response.status,headers});
  }catch{return reply('unavailable',503)}
 }
 export const onRequest=({request,env})=>relayDump(request,env);
