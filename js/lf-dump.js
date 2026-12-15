@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261214-lf-dump-candidate', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
+  var V = '20261216-lf-text-receipts', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
   var API = location.origin === 'https://clc-dx04.pages.dev' ? '/lf/api/brain-dump' : '/api/brain-dump';
   var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>';
@@ -86,13 +86,14 @@
     await lib();
     if (!isCurrent(user, turn)) return;
     var a = anchor();
+    if (window.CLCDump?.textCaptureReceipts !== 1) throw new Error('Brain Dump 文字收件元件尚未更新');
     window.CLCDump.open({
       getToken: async function () {
         if (!isCurrent(user, turn)) return '';
         var t = await user.getIdToken();
         return isCurrent(user, turn) ? t : '';
       },
-      api: API, anchor: a, onOpenChange: function (v) { if (a) a.hide(v); }
+      api: API, captureScope: user.uid, anchor: a, onOpenChange: function (v) { if (a) a.hide(v); }
     });
   }
 
