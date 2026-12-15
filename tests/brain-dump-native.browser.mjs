@@ -9,7 +9,7 @@ const core=process.env.CORE_NATIVE_ROOT;
 if(!core)throw Error('Provide CORE_NATIVE_ROOT with the exact draft Brain Dump service directory');
 const asModule=async path=>import('data:text/javascript;base64,'+readFileSync(path).toString('base64'));
 const gate=await asModule(lf+'/functions/api/brain-dump-text.js');
-const svc=await import(pathToFileURL(core+'/native-text.mjs').href);
+const {createNativeWorker}=await import(pathToFileURL(core+'/native-worker.mjs').href);
 const {appendTextCapture}=await import(pathToFileURL(core+'/inbox-write.mjs').href);
 const site='https://linfamily.pages.dev', uri=site+'/brain-dump/';
 const rootAssets={};
@@ -50,8 +50,8 @@ for(const [subject,width,dropReply,probeOnly] of [['holder-a',1280,false],['hold
     assert.equal(headers.referer,uri);assert.equal(headers.origin,site);assert.equal(v.idToken,subject+'.mock.signature');
     if(v.probe!==true)received.push(v.captureId);
     const reply=await gate.relayNativeLFText(new Request(req.url(),{method:req.method(),headers,body:req.postData()}),env,async (target,options)=>{
-      assert.equal(target,'https://brain-dump.darren710404.workers.dev/api/dump/text-v1');
-      return svc.relayNativeText(new Request(target,options),probeOnly?{...env,BRAIN_DUMP_NATIVE_LF:'probe-only'}:env,{verify,append:x=>appendTextCapture({...x,fetcher:async (_gh,p)=>{
+      assert.equal(target,'https://brain-dump-native-lf.darren710404.workers.dev/api/dump/text-v1');
+      const native=createNativeWorker({verify,append:x=>appendTextCapture({...x,fetcher:async (_gh,p)=>{
        const sha=reader.rev.toString(16).padStart(40,'0');
        if(p.method==='PUT'){
          const update=JSON.parse(p.body);assert.equal(update.sha,sha);reader.rev++;reader.puts++;
@@ -59,6 +59,7 @@ for(const [subject,width,dropReply,probeOnly] of [['holder-a',1280,false],['hold
        }
        return Response.json({encoding:'base64',sha,content:Buffer.from(reader.text).toString('base64')});
       }})});
+      return native.fetch(new Request(target,options),probeOnly?{...env,BRAIN_DUMP_NATIVE_LF:'probe-only'}:env);
     });
     if(dropReply&&received.length===1&&v.probe!==true)return route.abort();
     return route.fulfill({status:reply.status,contentType:'application/json',body:await reply.text()});
