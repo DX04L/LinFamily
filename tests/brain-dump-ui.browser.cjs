@@ -1,15 +1,19 @@
 // No-write Playwright regression for the exact coordinated LF/Pinky-L draft.
 // Run from the LF checkout with Playwright installed and BRAIN_DUMP_PINKY_ROOT
 // pointing to the existing Pinky-L checkout at 7f38861 (or identical files).
+// Set BRAIN_DUMP_CORE_ROOT to the exact Core AI #29 draft checkout at 14c427d.
 // Optionally set CHROMIUM_EXECUTABLE and PLAYWRIGHT_MODULE for an existing runner.
 
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
+const {pathToFileURL} = require('node:url');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const lf = process.env.BRAIN_DUMP_LF_ROOT || path.resolve(__dirname,'..');
 const pinky = process.env.BRAIN_DUMP_PINKY_ROOT;
+const core = process.env.BRAIN_DUMP_CORE_ROOT;
+if(!core) throw Error('Set BRAIN_DUMP_CORE_ROOT to the existing Core AI #29 checkout');
 if(!pinky) throw Error('Set BRAIN_DUMP_PINKY_ROOT to the existing canonical Pinky-L checkout');
 const files = {
  'adapter.js':[lf,'js/lf-dump.js','a5e8ac57f8911530f15be9cf158ce97c84194919'],
@@ -25,6 +29,10 @@ for(const [alias,[root,name,sha]] of Object.entries(files)){
  assert.equal(got,sha,'Unexpected fixture source: '+name);
  assets[alias]=content;
 }
+const coreSource=path.join(core,'services/brain-dump/inbox-write.mjs');
+const coreBytes=fs.readFileSync(coreSource);
+assert.equal(createHash('sha1').update('blob '+coreBytes.length+String.fromCharCode(0)).update(coreBytes).digest('hex'),'70e277b21390484cf36396b0d5778d733da5dd46','Unexpected canonical INBOX helper source');
+const canonical=import(pathToFileURL(coreSource).href);
 const html = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LF fixture</title></head><body><main>LinFamily fixture</main><script src="/assist.js"></script><script src="/adapter.js" defer></script></body></html>';
 const paths = {
  '/adapter.js':'adapter.js',
@@ -35,7 +43,8 @@ const paths = {
 };
 const run = async (browser,width,{deep=false,states=[],outcome='widget'}={})=>{
  const ctx=await browser.newContext({viewport:{width,height:780},serviceWorkers:'block'});
- let probes=0,saves=0;
+ let probes=0,saves=0,inboxWrites=0,revision=1,md='# Fixture inbox\n\n## 待整理\n';
+ const ids=[];
  const troubles=[];
  await ctx.addInitScript(()=>{
    const actor={uid:'fixture-only',getIdToken:async()=> 'fixture-token-never-a-real-account'};
@@ -56,6 +65,23 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget'}={})=>{
      if(body.probe===true){const status=states[probes++]??200;return route.fulfill({status,json:{ok:status===200}});}
      saves++; assert.equal(body.text,'fixture draft only');
      assert.match(body.captureId,/^[0-9a-f-]{36}$/);
+     if(outcome==='receipts'){
+       ids.push(body.captureId); assert.equal(body.captureId,ids[0]);
+       const {textCaptureReceipt,appendTextCapture}=await canonical;
+       const receipt=await textCaptureReceipt({scope:'synthetic-owner',captureId:body.captureId,rawText:body.text,rawTag:body.tag});
+       assert.ok(receipt.marker);
+       const sha=()=>String(revision).padStart(40,'0');
+       const result=await appendTextCapture({token:'unused-fixture',line:'- fixture draft only',receipt,fetcher:async(_url,opts)=>{
+         if(opts.method!=='PUT')return Response.json({encoding:'base64',sha:sha(),content:Buffer.from(md).toString('base64')});
+         const command=JSON.parse(opts.body); assert.equal(command.sha,sha());
+         inboxWrites++; revision++; md=Buffer.from(command.content,'base64').toString('utf8');
+         return Response.json({ok:true});
+       }});
+       assert.equal(result.ok,true);
+       if(saves===1)return route.fulfill({status:200,json:{...result,captureId:'00000000-0000-4000-8000-000000000000'}});
+       assert.equal(result.replayed,true);
+       return route.fulfill({status:200,json:result});
+     }
      return route.fulfill({status:503,json:{ok:false,error:'測試：未寫入'}});
    }
    return route.abort(); // no real network, even for accidental asset loads
@@ -81,9 +107,25 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget'}={})=>{
    const textarea=panel.getByRole('textbox',{name:'文字內容'}); await textarea.waitFor(); await textarea.fill('fixture draft only');
    const rect=await textarea.boundingBox(); assert.ok(rect && rect.x>=0 && rect.x+rect.width<=width+1);
    await panel.getByRole('button',{name:'存進收件匣'}).first().click();
-   await page.getByText('測試：未寫入',{exact:true}).waitFor();
-   assert.equal(await textarea.inputValue(),'fixture draft only');
-   assert.equal(saves,1); assert.equal(await page.evaluate(()=>localStorage.getItem('clc_dump_draft')),'fixture draft only');
+   if(outcome==='receipts'){
+     await page.getByText('未能核對收件回執；草稿已保留。',{exact:true}).waitFor();
+     assert.equal(await textarea.inputValue(),'fixture draft only');
+     await page.reload();
+     await page.getByRole('button',{name:'PINKY-L 快捷選單',exact:true}).click();
+     await page.getByRole('menuitem',{name:'Brain Dump',exact:true}).click();
+     await panel.getByRole('button',{name:'展開大卡片'}).click();
+     assert.equal(await textarea.inputValue(),'fixture draft only');
+     await panel.getByRole('button',{name:'存進收件匣'}).first().click();
+     await page.getByText('已存進收件匣',{exact:true}).waitFor();
+     assert.equal(await textarea.inputValue(),'');
+     assert.equal(saves,2);
+     assert.equal(inboxWrites,1);
+     assert.equal(ids[0],ids[1]);
+   }else{
+     await page.getByText('測試：未寫入',{exact:true}).waitFor();
+     assert.equal(await textarea.inputValue(),'fixture draft only');
+     assert.equal(saves,1); assert.equal(await page.evaluate(()=>localStorage.getItem('clc_dump_draft')),'fixture draft only');
+   }
  }
  assert.ok(probes>=1); assert.deepEqual(troubles,[]);
  await ctx.close(); console.log('PASS '+outcome+' at '+width+'px; probes '+probes+', intercepted save '+saves);
@@ -94,6 +136,7 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget'}={})=>{
    await run(browser,1280); await run(browser,390);
    await run(browser,390,{deep:true,states:[403],outcome:'denied'});
    await run(browser,390,{deep:true,states:[503,200],outcome:'retry'});
+   await run(browser,390,{outcome:'receipts'});
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1});
 
