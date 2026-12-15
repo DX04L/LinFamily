@@ -1,6 +1,6 @@
 // No-write Playwright regression for the exact coordinated LF/Pinky-L draft.
 // Run from the LF checkout with Playwright installed and BRAIN_DUMP_PINKY_ROOT
-// pointing to the existing Pinky-L checkout at 71092a0 (or identical files).
+// pointing to the existing Pinky-L checkout at 7f38861 (or identical files).
 // Optionally set CHROMIUM_EXECUTABLE and PLAYWRIGHT_MODULE for an existing runner.
 
 const fs = require('node:fs');
@@ -12,9 +12,9 @@ const lf = process.env.BRAIN_DUMP_LF_ROOT || path.resolve(__dirname,'..');
 const pinky = process.env.BRAIN_DUMP_PINKY_ROOT;
 if(!pinky) throw Error('Set BRAIN_DUMP_PINKY_ROOT to the existing canonical Pinky-L checkout');
 const files = {
- 'adapter.js':[lf,'js/lf-dump.js','e675bc3c531d736483730f86dc8aac981a2afc00'],
+ 'adapter.js':[lf,'js/lf-dump.js','a5e8ac57f8911530f15be9cf158ce97c84194919'],
  'assist.js':[pinky,'widget/assist-bubble.v1.js','5299da2bcdb6e6164332de35330f3d23787a5923'],
- 'dump.js':[pinky,'dump/brain-dump.v1.js','ca852ec346c6d9116bfbde09f4fd2d15c4a9675a'],
+ 'dump.js':[pinky,'dump/brain-dump.v1.js','65e234cd597d43ca670ab05439434ed4e5d76dd4'],
  'dump.css':[pinky,'dump/brain-dump.v1.css','2937843a0faee0c788cd509707b65a3090bbd967'],
  'music.css':[pinky,'music/music-player.v1.css','d4a2b9fbaf0fd0096b5103880574c5942f7448b9']
 };
@@ -55,6 +55,7 @@ const run = async (browser,width,{deep=false,states=[],outcome='widget'}={})=>{
      const body=request.postDataJSON(); assert.equal(body.idToken,'fixture-token-never-a-real-account');
      if(body.probe===true){const status=states[probes++]??200;return route.fulfill({status,json:{ok:status===200}});}
      saves++; assert.equal(body.text,'fixture draft only');
+     assert.match(body.captureId,/^[0-9a-f-]{36}$/);
      return route.fulfill({status:503,json:{ok:false,error:'測試：未寫入'}});
    }
    return route.abort(); // no real network, even for accidental asset loads
