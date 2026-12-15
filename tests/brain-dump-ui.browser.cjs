@@ -1,0 +1,98 @@
+// No-write Playwright regression for the exact coordinated LF/Pinky-L draft.
+// Run from the LF checkout with Playwright installed and BRAIN_DUMP_PINKY_ROOT
+// pointing to the existing Pinky-L checkout at 71092a0 (or identical files).
+// Optionally set CHROMIUM_EXECUTABLE and PLAYWRIGHT_MODULE for an existing runner.
+
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const {createHash} = require('node:crypto');
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const lf = process.env.BRAIN_DUMP_LF_ROOT || path.resolve(__dirname,'..');
+const pinky = process.env.BRAIN_DUMP_PINKY_ROOT;
+if(!pinky) throw Error('Set BRAIN_DUMP_PINKY_ROOT to the existing canonical Pinky-L checkout');
+const files = {
+ 'adapter.js':[lf,'js/lf-dump.js','e675bc3c531d736483730f86dc8aac981a2afc00'],
+ 'assist.js':[pinky,'widget/assist-bubble.v1.js','5299da2bcdb6e6164332de35330f3d23787a5923'],
+ 'dump.js':[pinky,'dump/brain-dump.v1.js','ca852ec346c6d9116bfbde09f4fd2d15c4a9675a'],
+ 'dump.css':[pinky,'dump/brain-dump.v1.css','2937843a0faee0c788cd509707b65a3090bbd967'],
+ 'music.css':[pinky,'music/music-player.v1.css','d4a2b9fbaf0fd0096b5103880574c5942f7448b9']
+};
+const assets = {};
+for(const [alias,[root,name,sha]] of Object.entries(files)){
+ const content=fs.readFileSync(path.join(root,name));
+ const got=createHash('sha1').update('blob '+content.length+String.fromCharCode(0)).update(content).digest('hex');
+ assert.equal(got,sha,'Unexpected fixture source: '+name);
+ assets[alias]=content;
+}
+const html = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LF fixture</title></head><body><main>LinFamily fixture</main><script src="/assist.js"></script><script src="/adapter.js" defer></script></body></html>';
+const paths = {
+ '/adapter.js':'adapter.js',
+ '/assist.js':'assist.js',
+ '/shared/widgets/dump/brain-dump.v1.js':'dump.js',
+ '/shared/widgets/dump/brain-dump.v1.css':'dump.css',
+ '/shared/widgets/music/music-player.v1.css':'music.css'
+};
+const run = async (browser,width,{deep=false,states=[],outcome='widget'}={})=>{
+ const ctx=await browser.newContext({viewport:{width,height:780},serviceWorkers:'block'});
+ let probes=0,saves=0;
+ const troubles=[];
+ await ctx.addInitScript(()=>{
+   const actor={uid:'fixture-only',getIdToken:async()=> 'fixture-token-never-a-real-account'};
+   const auth={currentUser:actor,onAuthStateChanged(cb){setTimeout(()=>cb(actor),0)}};
+   window.firebase={apps:[1],auth:()=>auth};
+ });
+ await ctx.route('**/*',async route=>{
+   const request=route.request(),u=new URL(request.url()),path=u.pathname;
+   const source = u.origin==='https://linfamily-fixture.invalid' || u.origin==='https://clc-dx04.pages.dev';
+   if (source && paths[path] && request.method()==='GET') {
+     const file=paths[path];
+     return route.fulfill({status:200,contentType:file.endsWith('.css')?'text/css':'application/javascript; charset=utf-8',body:assets[file]});
+   }
+   if(u.origin==='https://linfamily-fixture.invalid' && path==='/' && request.method()==='GET')
+     return route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html});
+   if(u.origin==='https://linfamily-fixture.invalid' && path==='/api/brain-dump' && request.method()==='POST'){
+     const body=request.postDataJSON(); assert.equal(body.idToken,'fixture-token-never-a-real-account');
+     if(body.probe===true){const status=states[probes++]??200;return route.fulfill({status,json:{ok:status===200}});}
+     saves++; assert.equal(body.text,'fixture draft only');
+     return route.fulfill({status:503,json:{ok:false,error:'測試：未寫入'}});
+   }
+   return route.abort(); // no real network, even for accidental asset loads
+ });
+ const page = await ctx.newPage(); page.on('pageerror',error=>troubles.push(error.message));
+ await page.goto('https://linfamily-fixture.invalid/'+(deep?'?dump=1&keep=ok':''));
+ page.setDefaultTimeout(6500);
+ if(outcome==='denied'){
+   await page.getByRole('status').filter({hasText:'尚未獲得 Brain Dump'}).waitFor();
+   assert.equal(await page.getByRole('menuitem',{name:'Brain Dump',exact:true}).count(),0);
+   assert.equal(await page.locator('.bd-text').count(),0);
+   assert.equal(new URL(page.url()).search,'?keep=ok');
+ } else {
+   if(outcome==='retry'){
+     await page.getByRole('status').filter({hasText:'目前無法連線'}).waitFor();
+     await page.getByRole('button',{name:'重試 Brain Dump'}).click();
+   } else {
+     await page.getByRole('button',{name:'PINKY-L 快捷選單',exact:true}).click();
+     await page.getByRole('menuitem',{name:'Brain Dump',exact:true}).click();
+   }
+   const panel=page.getByRole('dialog',{name:'Brain Dump'}); await panel.waitFor();
+   await panel.getByRole('button',{name:'展開大卡片'}).click();
+   const textarea=panel.getByRole('textbox',{name:'文字內容'}); await textarea.waitFor(); await textarea.fill('fixture draft only');
+   const rect=await textarea.boundingBox(); assert.ok(rect && rect.x>=0 && rect.x+rect.width<=width+1);
+   await panel.getByRole('button',{name:'存進收件匣'}).first().click();
+   await page.getByText('測試：未寫入',{exact:true}).waitFor();
+   assert.equal(await textarea.inputValue(),'fixture draft only');
+   assert.equal(saves,1); assert.equal(await page.evaluate(()=>localStorage.getItem('clc_dump_draft')),'fixture draft only');
+ }
+ assert.ok(probes>=1); assert.deepEqual(troubles,[]);
+ await ctx.close(); console.log('PASS '+outcome+' at '+width+'px; probes '+probes+', intercepted save '+saves);
+};
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
+ try{
+   await run(browser,1280); await run(browser,390);
+   await run(browser,390,{deep:true,states:[403],outcome:'denied'});
+   await run(browser,390,{deep:true,states:[503,200],outcome:'retry'});
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1});
+
