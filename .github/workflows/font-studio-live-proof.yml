@@ -24,7 +24,7 @@ jobs:
           for file in functions/_lib/ai-gateway.js functions/_lib/font-stroke-analysis.mjs functions/api/font-studio-strokes.js font-studio/source-proof/source_proof.py font-studio/source-proof/source_redraw.py font-studio/source-proof/source_resolution.py font-studio/source-proof/source_font_proof.py font-studio/v05/delivery_quality.py; do
             dest="$file"
             if [[ "$file" = *.py ]]; then dest="${file##*/}"; fi
-            gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=5f6c39719b27aa5d3a92f15057e75aedb729c2d6" --jq .content | base64 --decode > "$dest"
+            gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=20a740437b9ddc9629235d1a892f23973cb968fc" --jq .content | base64 --decode > "$dest"
             test -s "$dest"
           done
           pip install opencv-python-headless==4.13.0.90 Pillow==12.0.0 fonttools==4.61.1
@@ -52,22 +52,25 @@ jobs:
                       x,y,r,b=row['box']
                       out.append(dict(family=family,box=row['box'],data=encode(np.pad(gray[y:b,x:r],8,constant_values=255))))
               print(json.dumps(out))
-          elif mode=='sheet':
+          elif mode in ('sheet','repair'):
               boxes=json.loads(sys.argv[2])
-              first,_=candidates(gray,boxes)
-              rows=[(char,row['alpha']) for char,row in reconstruct(first).items() if row['alpha'] is not None]
+              first,second=candidates(gray,boxes)
+              approved=set(json.loads(sys.argv[3])) if mode=='repair' else set()
+              rows=[(char,row['alpha']) for char,row in reconstruct(second if mode=='repair' else first).items() if row['alpha'] is not None and char not in approved]
               rows=rows[:8]
               sheet=Image.new('L',(448,224),255)
               labels=ImageDraw.Draw(sheet)
               for i,(_,alpha) in enumerate(rows):
                   x=i%4*112;y=i//4*112
-                  sheet.paste(Image.fromarray(255-alpha).resize((88,88)),(x+12,y+18))
+                  sheet.paste(Image.fromarray(255-alpha).resize((88,88),Image.Resampling.LANCZOS),(x+12,y+18))
                   labels.text((x+8,y+2),str(i+1),fill=0)
               print(json.dumps(dict(chars=''.join(c for c,_ in rows),png=encode(np.asarray(sheet)))))
           else:
-              boxes,approved=json.loads(sys.argv[2]),json.loads(sys.argv[3])
-              first,_=candidates(gray,boxes)
-              ttf,coverage=compile_proof(reconstruct(first),approved)
+              boxes,approved,first_approved=map(json.loads,sys.argv[2:5])
+              first,second=candidates(gray,boxes)
+              first_rows=reconstruct(first)
+              selected=reconstruct(second)|{char:first_rows[char] for char in first_approved}
+              ttf,coverage=compile_proof(selected,approved)
               open('proof.ttf','wb').write(ttf)
               print(json.dumps(dict(coverage=coverage,size=len(ttf))))
           PYTHON
@@ -101,10 +104,18 @@ jobs:
            const accepted=analysis.analysis.strokes.filter(row=>row.evidence==='observed'&&source[row.id-1].family===row.family);
            const boxes=JSON.stringify(accepted.map(row=>source[row.id-1].box));
            assert.ok(new Set(accepted.map(r=>r.family)).size>=2,'need both families');
-           const sheet=python('sheet',boxes);
-           const review=await send({review:sheet.chars,crops:[sheet.png,...accepted.slice(0,4).map(row=>source[row.id-1].data)]});
-           const approved=review.analysis.glyphs.filter(row=>row.decision==='pass').map(row=>sheet.chars[row.id-1]);
-           const output=python('export',boxes,JSON.stringify(approved));
+           const sourceCrops=accepted.slice(0,4).map(row=>source[row.id-1].data);
+           async function reviewSheet(sheet){
+              if(!sheet.chars)return [];
+              const review=await send({review:sheet.chars,crops:[sheet.png,...sourceCrops]});
+              return review.analysis.glyphs.filter(row=>row.decision==='pass').map(row=>sheet.chars[row.id-1]);
+           }
+           const first=await reviewSheet(python('sheet',boxes));
+           const second=await reviewSheet(python('repair',boxes,JSON.stringify(first)));
+           console.log('Review passed in first / repair rounds:',first.length,second.length);
+           const approved=[...first,...second];
+           assert.ok(approved.length>0,'both genuine AI reviews withheld every synthetic proof glyph');
+           const output=python('export',boxes,JSON.stringify(approved),JSON.stringify(first));
            console.log('Real AI reviewed and exported font:',JSON.stringify(output));
            assert.ok(output.coverage.length>=3);
           })().catch(e=>{console.error(e.message);process.exitCode=1;});
