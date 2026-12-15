@@ -8,8 +8,10 @@
  */
 (function () {
   'use strict';
-  var V = '20261216-lf-text-receipts', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
-  var API = location.origin === 'https://clc-dx04.pages.dev' ? '/lf/api/brain-dump' : '/api/brain-dump';
+  var V = '20261216-lf-isolated-receipts', BASE = 'https://clc-dx04.pages.dev/shared/', OK = 'clc_dump_ok';
+  var mount = location.origin === 'https://clc-dx04.pages.dev' ? '/lf' : '';
+  var API = mount + '/api/brain-dump';
+  var RECEIPT_WIDGET = mount + '/js/brain-dump-receipts.lf.v1.js';
   var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>';
   var libP = null, assistP = null, generation = 0, attempt = 0, hrefHandled = false;
@@ -22,7 +24,7 @@
     var css = function (f) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + f + '?v=' + V; document.head.appendChild(l); };
     if (!document.querySelector('link[href*="music-player.v1.css"]')) css('widgets/music/music-player.v1.css');
     if (!document.querySelector('link[href*="brain-dump.v1.css"]')) css('widgets/dump/brain-dump.v1.css');
-    return (libP = js(BASE + 'widgets/dump/brain-dump.v1.js?v=' + V).catch(function (e) { libP = null; throw e; }));
+    return (libP = js(RECEIPT_WIDGET + '?v=' + V).catch(function (e) { libP = null; throw e; }));
   }
   function isCurrent(user, turn) {
     return generation === turn && firebase.auth().currentUser?.uid === user.uid;
@@ -86,8 +88,8 @@
     await lib();
     if (!isCurrent(user, turn)) return;
     var a = anchor();
-    if (window.CLCDump?.textCaptureReceipts !== 1) throw new Error('Brain Dump 文字收件元件尚未更新');
-    window.CLCDump.open({
+    if (window.LFReceiptDump?.textCaptureReceipts !== 1) throw new Error('Brain Dump 文字收件元件尚未更新');
+    window.LFReceiptDump.open({
       getToken: async function () {
         if (!isCurrent(user, turn)) return '';
         var t = await user.getIdToken();
@@ -135,7 +137,7 @@
       var turn = ++generation;
       loading = false;
       anchor()?.remove('dump');
-      if (window.CLCDump?.isOpen()) window.CLCDump.close();
+      if (window.LFReceiptDump?.isOpen()) window.LFReceiptDump.close();
       mem(null);
       status('');
       if (!hrefHandled) {
