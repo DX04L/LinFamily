@@ -11,11 +11,24 @@ const retired=html.slice(r0,r1)+'\n'+html.slice(w0,w1);
 assert.ok(match&&christmas&&fn.includes('SECOND_BRAIN')&&g3&&retired.includes('swapRetired'));
 const hymn=html.match(/const HYMN_SYSTEM = (\{[^\n]+\});/)[1];
 const arcade=html.split("\n").filter(l=>/function is(?:RetroArcade|ArcadeLegacy)\(/.test(l)).join("\n");
-const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const HEALTH="+health+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud');
-const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio']};
+const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const HEALTH="+health+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
+const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder']};
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('private cabinet seed preserves existing positions and opens inside LF',()=>{const r=plain(seed(base));assert.deepEqual(r.items[0],base.items[0]);const a=r.items[1];assert.equal(a.id,'second-brain');assert.equal(a.open,false);assert.equal(a.openMode,'inside');assert.equal(a.embeddable,true);assert.ok(r.seeded.includes(a.id));assert.equal(r.items.length,2);assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,2);assert.equal(plain(seed({items:base.items,seeded:r.seeded})).items.length,1)});
 test('existing entry by URL is preserved',()=>{const entry={id:'custom',name:'Custom',url:'https://second-brain-portal.darren710404.workers.dev',pos:8};const r=plain(seed({...base,items:[...base.items,entry]}));assert.deepEqual(r.items,[...base.items,entry]);});
+
+test('Reminder has its own one-time private seed and does not change existing positions',()=>{
+ const withoutReminder={...base,seeded:base.seeded.filter(id=>id!=='reminder').concat('second-brain')};
+ const r=plain(seed(withoutReminder));
+ assert.deepEqual(r.items[0],base.items[0]);
+ assert.deepEqual(r.items[1],{id:'reminder',name:'Reminder',url:'reminder/',icon:'reminder/icon.svg',open:false,openMode:'inside',embeddable:true,pos:0});
+ assert.equal(r.items.length,2);
+ assert.ok(r.seeded.includes('reminder'));
+ assert.deepEqual(plain(seed({items:r.items,seeded:r.seeded})).items,r.items);
+ assert.deepEqual(plain(seed({items:base.items,seeded:r.seeded})).items,base.items);
+ const existing={id:'custom-reminder',name:'Custom reminder',url:'https://linfamily.pages.dev/reminder/',pos:9};
+ assert.deepEqual(plain(seed({...withoutReminder,items:[...base.items,existing]})).items,[...base.items,existing]);
+});
 
 test('fixed relay denies unauthenticated and arbitrary requests; forwards only signed-session credential',async()=>{
  const {relay}=await import('../../functions/_lib/second-brain-relay.mjs');
@@ -44,11 +57,15 @@ test('LF private launcher stays in the existing shell even without DX mount boot
  const music=fs.readFileSync(new URL('file://'+__dirname+'/../../js/lf-music.js'),'utf8');
  const fn=music.slice(music.indexOf('function isSecondBrainLauncher('),music.indexOf("document.addEventListener('click'",music.indexOf('function isSecondBrainLauncher(')));
  const host='https://linfamily.pages.dev',remote='https://second-brain-portal.darren710404.workers.dev';
- const allow=vm.runInNewContext(fn+';allowed',{URL,location:{origin:host},SHELL_OK:false,CP:{v:x=>x}});
+ const fontHelper=music.slice(music.indexOf('function fontStudioHref('),music.indexOf('function frameHref('));
+ assert.ok(fontHelper.includes('new URL'));
+ const allow=vm.runInNewContext(fontHelper+'\n'+fn+';allowed',{URL,location:{origin:host,href:host+'/'},parkedFontFrame:null,SHELL_OK:false,CP:{v:x=>x}});
  const url=(p,u)=>new URL(host+p+'?'+new URLSearchParams({u}));
  assert.ok(allow(url('/open.html',remote+'/')));assert.ok(allow(url('/open',remote+'/management')));
  assert.equal(allow(url('/open',remote+'/api/catalog')),false);assert.equal(allow(url('/open','https://evil.example/')),false);
  assert.equal(allow(new URL(host+'/QT/')),false);
+ assert.equal(allow(new URL(host+'/font-studio/')),true,'existing same-origin shell routing remains intact; separate parking gate controls access');
+ assert.equal(allow(url('/open','https://evil.example/font-studio/')),false);
  const open=fs.readFileSync(new URL('file://'+__dirname+'/../../open.html'),'utf8');
  assert.match(open,/if\(window.top===window\).*location.replace\(home.href\)/);
  const index=fs.readFileSync(new URL('file://'+__dirname+'/../../index.html'),'utf8');
