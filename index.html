@@ -279,11 +279,22 @@
     html.lf-has-wall body { background:transparent; }
     html.lf-has-wall { background:var(--bg); }
     .lf-color-mode { display:grid; gap:4px; }
-    .lf-color-mode input { width:100%; min-height:32px; margin:0; accent-color:var(--teal); }
+    .lf-color-mode input { appearance:none; -webkit-appearance:none; width:100%; height:32px; margin:0; padding:0; border:0; background:transparent; cursor:pointer; touch-action:pan-y; }
+    .lf-color-mode input::-webkit-slider-runnable-track { height:6px; border-radius:6px; background:linear-gradient(to right,var(--teal) 0 var(--lf-progress,0%),var(--border) var(--lf-progress,0%) 100%); }
+    .lf-color-mode input::-moz-range-track { height:6px; border-radius:6px; background:linear-gradient(to right,var(--teal) 0 var(--lf-progress,0%),var(--border) var(--lf-progress,0%) 100%); }
+    .lf-color-mode input::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:22px; height:22px; margin-top:-8px; border:1px solid rgba(0,0,0,.16); border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+    .lf-color-mode input::-moz-range-thumb { width:22px; height:22px; box-sizing:border-box; border:1px solid rgba(0,0,0,.16); border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.2); }
     .lf-color-scale { display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); }
-    html[data-lf-shade="1"] { --bg:#CCD2CF; --surface:#E8ECE9; --muted:#46544F; }
-    html[data-lf-shade="2"] { --bg:#AAB3AE; --surface:#CED5D0; --muted:#34423D; --teal:#24574B; }
-    html[data-lf-shade="3"] { --bg:#414A47; --surface:#343D3D; --muted:#CBD5D0; }
+    /* Continuous desktop palette; binary dark class remains for legacy consumers. */
+    html[data-lf-shade] { --bg:var(--lf-bg); --surface:var(--lf-surface); --text:var(--lf-text); --muted:var(--lf-muted); --teal:var(--lf-teal); --border:var(--lf-border); --btn:var(--lf-btn); --btn-h:var(--lf-btn-h); }
+    html[data-lf-shade] .lf-btn { background:var(--btn); color:var(--text); border-color:var(--border); }
+    html[data-lf-shade] .lf-btn:hover { background:var(--btn-h); }
+    html[data-lf-shade] .lf-menu { background:var(--surface); border-color:var(--border); }
+    html[data-lf-shade] .lf-menu button:not(.lf-danger) { color:var(--text); }
+    html[data-lf-shade] .lf-menu button:hover { background:var(--btn-h); }
+    html[data-lf-shade] .lf-menu .lf-sep, html[data-lf-shade] .lf-menu .lf-menu-head { border-color:var(--border); }
+    html[data-lf-shade] .lf-search { background:var(--btn); }
+    html.lf-shade-preview body { transition:none; }
     .lf-look-sec { font-size:13px; font-weight:700; color:var(--muted); margin:4px 0 0; }
     .lf-swatches { display:flex; flex-wrap:wrap; gap:10px; }
     .lf-swatch { width:44px; height:44px; border-radius:50%; border:3px solid transparent; cursor:pointer; padding:0; box-shadow:0 0 0 1px var(--border) inset; }
@@ -461,7 +472,7 @@
       <h3>背景主題</h3>
       <label class="lf-look-sec" for="lfColorMode">深淺色</label>
       <div class="lf-color-mode">
-        <input id="lfColorMode" type="range" min="0" max="4" step="1" value="0" aria-valuetext="最淺">
+        <input id="lfColorMode" type="range" min="0" max="100" step="0.1" value="0" aria-valuetext="0%">
         <div class="lf-color-scale" aria-hidden="true"><span>最淺</span><span>最深</span></div>
       </div>
       <p class="lf-look-sec">主題顏色</p>
@@ -1720,7 +1731,7 @@
       sunset: { name:'落日', css:'linear-gradient(160deg,#F6C28B,#E58C8A 55%,#7A6BB0)' },
       night:  { name:'夜空', css:'radial-gradient(ellipse at 30% 20%,#2A3A5E,#0B1020 70%)' }
     };
-    const validShade = value => Number.isInteger(value) && value >= 0 && value <= 4;
+    const validShade = value => Number.isFinite(value) && value >= 0 && value <= 4;
     const defaultShade = () => matchMedia('(prefers-color-scheme: dark)').matches ? 4 : 0;
     let look = { theme:'pine', wall:'none', wallImg:'', colorShade:defaultShade() };
     const lookKey = () => 'linfamily_look_' + (user ? deskId() : '');
@@ -1783,24 +1794,42 @@
       } catch (err) { $('lfLookMsg').textContent = '這張照片無法使用，請換一張。'; }
     });
     const colorMode = $('lfColorMode');
-    const shadeNames = ['最淺', '淺色', '中間', '深色', '最深'];
     function renderColorMode(shade = look.colorShade) {
-      colorMode.value = shade;
-      colorMode.setAttribute('aria-valuetext', shadeNames[shade]);
+      const percent = Math.round(shade * 250) / 10;
+      colorMode.value = percent;
+      colorMode.style.setProperty('--lf-progress', percent + '%');
+      colorMode.setAttribute('aria-valuetext', percent + '%');
     }
     function paintColorMode(shade) {
-      const root = document.documentElement;
+      const root = document.documentElement, t = THEMES[look.theme] || THEMES.pine;
+      const mix = (a,b,p) => 'color-mix(in srgb, ' + a + ' ' + (100-p*100) + '%, ' + b + ')';
+      const between = colors => { const i = Math.min(3, Math.floor(shade)); return mix(colors[i], colors[i+1], shade-i); };
+      const set = (key,value) => root.style.setProperty('--lf-'+key,value);
+      set('bg', between([t.cloud,'#CCD2CF','#AAB3AE','#414A47','#161716']));
+      set('surface', between(['#FFFFFF','#E8ECE9','#CED5D0','#343D3D','#161924']));
+      // Foreground polarity must switch to maintain legibility on middle tones.
+      const dark = shade >= 2.65;
+      set('text', dark ? '#F1F1EF' : '#1C1C1C');
+      set('muted', dark ? '#E0E8E4' : '#34423D');
+      set('teal', dark ? t.sage : mix(t.pine,'#24574B',Math.min(1,shade/2)));
+      set('border', dark ? 'rgba(255,255,255,.12)' : 'rgba(28,28,28,.12)');
+      set('btn', dark ? 'rgba(255,255,255,.06)' : 'rgba(28,28,28,.06)');
+      set('btn-h', dark ? 'rgba(255,255,255,.11)' : 'rgba(28,28,28,.11)');
       root.dataset.lfShade = shade;
-      root.classList.toggle('dark', shade >= 3);
+      root.classList.toggle('dark', dark);
       renderColorMode(shade);
     }
-    colorMode.addEventListener('input', () => paintColorMode(colorMode.valueAsNumber));
+    colorMode.addEventListener('input', () => {
+      document.documentElement.classList.add('lf-shade-preview');
+      paintColorMode(colorMode.valueAsNumber / 25);
+    });
     colorMode.addEventListener('change', () => {
-      const shade = colorMode.valueAsNumber;
+      document.documentElement.classList.remove('lf-shade-preview');
+      const shade = colorMode.valueAsNumber / 25;
       if (!role || !user || !db || !validShade(shade)) return paintColorMode(look.colorShade);
       // Compatibility cache for LF subpages that still render a binary theme.
-      try { localStorage.setItem('linfamily_theme', shade >= 3 ? 'dark' : 'light'); } catch (_) {}
-      void saveLook({ colorShade: shade });
+      try { localStorage.setItem('linfamily_theme', shade >= 2.65 ? 'dark' : 'light'); } catch (_) {}
+      if (shade !== look.colorShade) void saveLook({ colorShade: shade });
     });
     $('lfThemeClose').addEventListener('click', () => $('lfThemeDialog').close());
     if (window.clcDialogBackdropClose) window.clcDialogBackdropClose($('lfThemeDialog'));
