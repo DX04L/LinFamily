@@ -51,11 +51,17 @@
     var doc = db.collection('users').doc(user.uid).collection('music').doc('playlists');
     // 家人共用清單：music_shared/{清單id}，每份一個文件，所有 LF 會員都能看、能新增、能改內容；
     // 刪除只限建立者（createdBy）或 Superuser。舊的 music_shared/family 直接當其中一份（沒有建立者，只有 Superuser 能刪）。
-    var shared = db.collection('music_shared'), famJson = {};
+    var shared = db.collection('music_shared'), famJson = {}, loaded = false;
+    function assertOwner() {
+      var active = firebase.auth().currentUser;
+      if (!active || active.uid !== user.uid) throw new Error('音樂清單帳號已切換');
+    }
     var pack = function (l) { return JSON.stringify({ name: l.name, items: l.items }); };
     var lists = CLCMusicLists.create({
       load: function () {
-        return Promise.all([doc.get(), shared.get().catch(function () { return null; })]).then(function (r) {
+        loaded = false;
+        return Promise.all([doc.get({ source: 'server' }), shared.get({ source: 'server' })]).then(function (r) {
+          assertOwner();
           var d = r[0].exists ? r[0].data() : { lists: [], current: '' }, fam = [];
           if (r[1]) r[1].forEach(function (s) { var f = s.data(); fam.push({ id: s.id, name: f.name || '家人共用', items: f.items || [], shared: true, createdBy: f.createdBy || '' }); });
           famJson = {}; fam.forEach(function (l) { famJson[l.id] = pack(l); });
@@ -63,19 +69,22 @@
           if (r[1] && !fam.some(function (l) { return l.id === 'family'; })) fam.unshift({ id: 'family', name: '家人共用', items: [], shared: true, createdBy: '' });
           var own = (d.lists || []).filter(function (l) { return l.id !== 'family' && !l.shared; });
           if (!own.length) own.push({ id: 'my' + Date.now().toString(36), name: '我的清單', items: [] });
+          loaded = true;
           return { lists: own.concat(fam), current: d.current || '' };
         });
       },
       save: function (d) {
+        if (!loaded) return Promise.reject(new Error('音樂清單尚未成功讀取'));
+        try { assertOwner(); } catch (e) { return Promise.reject(e); }
         var jobs = [], seen = {};
         d.lists.forEach(function (l) {
           if (!l.shared) return; seen[l.id] = 1; var j = pack(l);
           if (famJson[l.id] === j) return;
           var v = { name: l.name, items: l.items, updatedAt: TS(), updatedBy: user.uid };
           if (famJson[l.id] == null) { v.createdBy = l.createdBy = user.uid; v.createdAt = TS(); }
-          famJson[l.id] = j; jobs.push(shared.doc(l.id).set(v, { merge: true }));
+          jobs.push(shared.doc(l.id).set(v, { merge: true }).then(function () { famJson[l.id] = j; }));
         });
-        Object.keys(famJson).forEach(function (id) { if (!seen[id]) { delete famJson[id]; jobs.push(shared.doc(id).delete()); } });
+        Object.keys(famJson).forEach(function (id) { if (!seen[id]) { jobs.push(shared.doc(id).delete().then(function () { delete famJson[id]; })); } });
         jobs.push(doc.set({ lists: d.lists.filter(function (l) { return !l.shared; }), current: d.current, updatedAt: TS() }));
         return Promise.all(jobs);
       }
