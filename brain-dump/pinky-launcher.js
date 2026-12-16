@@ -24,9 +24,10 @@ function libs(){
  return loading=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/brain-dump/original-brain-dump.v1.js?v=1';s.onload=ok;s.onerror=()=>{loading=null;no(Error('Brain Dump UI load failed'));};document.head.appendChild(s);});
 }
 async function open(){
- const u=auth?.currentUser,e=epoch;if(!u||approved!==u.uid||!current(u,e))return;
+ const u=auth?.currentUser,e=epoch;if(!u||!current(u,e))return;
  try{await libs();if(!current(u,e))return;
  window.CLCDump.open({anchor,onOpenChange:v=>anchor.hide(v),saveText:async(text,tag)=>{
+ const probe=await call(u,e,{probe:true});if(probe.mode!=='text-v1')throw Error('目前尚未開放文字寫入，草稿保留');
  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([text,tag])));
  const key='pinky-l:lf-native:owner-identity-001:capture:'+Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
  localStorage.setItem('pinky-l:lf-native:owner-identity-001:draft',JSON.stringify({text,tag}));
@@ -37,13 +38,11 @@ async function open(){
  }catch(e){console.warn('[Brain Dump]',e.message);}
 }
 function clear(){epoch++;approved=null;if(registered)anchor?.remove('dump');registered=false;window.CLCDump?.reset();}
-let checking=false;
 async function sync(){
  if(!auth&&window.firebase?.apps?.length){auth=window.firebase.auth();auth.onAuthStateChanged(()=>{clear();sync();});}
  if(!role()){if(registered||approved)clear();return;}
  if(!window.CLCAssist||!document.querySelector('.cab-main'))return;
  anchor=window.CLCAssist.get({key:'clc_assist'});const u=auth.currentUser,e=epoch;
- if(approved!==u.uid){if(checking)return;checking=true;try{const d=await call(u,e,{probe:true});if(d.mode!=='text-v1'||!current(u,e))return;approved=u.uid;}catch{return;}finally{checking=false;}}
  if(!current(u,e))return;
  if(!registered){anchor.add({id:'dump',order:2,label:'Brain Dump',icon:MIC,onSelect:open});registered=true;}
  if(requested){requested=false;const url=new URL(location.href);url.searchParams.delete('dump');history.replaceState(history.state,'',url.href);open();}
