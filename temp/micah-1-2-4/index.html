@@ -6,9 +6,10 @@
 <meta name="theme-color" content="#1c1c1c">
 <meta name="description" content="彌迦書 1:2–4｜手機經文背誦訓練">
 <title>彌迦書 1:2–4｜經文記憶</title>
-<link rel="stylesheet" href="style.css?v=1">
-<script defer src="js/memory.js?v=1"></script>
-<script defer src="js/trainer.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="js/memory.js?v=2"></script>
+<script defer src="js/modes.js?v=2"></script>
+<script defer src="js/trainer.js?v=2"></script>
 </head>
 <body>
 <header class="top">
@@ -16,57 +17,69 @@
     <div class="brand"><span class="brandmark" aria-hidden="true">✦</span><div>經文記憶<span>彌迦書 1:2–4</span></div></div>
     <button id="theme" class="icon-btn" aria-label="切換深淺模式" title="切換深淺模式">◐</button>
   </div>
-  <div class="progress-row"><span id="pageLabel">讀經</span><span id="progressLabel">1 / 8</span></div>
+  <div class="progress-row"><span id="pageLabel">選擇模式</span><span id="progressLabel">1 / 19</span></div>
   <div class="progress-track"><div id="progressFill"></div></div>
 </header>
-<main id="pages">
-  <section class="page" id="page-0" aria-labelledby="title-0">
+<main id="pages" aria-label="經文記憶卡片">
+  <section class="page" id="overview" aria-labelledby="title-overview" data-mode="overview"></section>
+  <section class="page" data-mode="read" id="page-0" aria-labelledby="title-0">
     <div class="eyebrow">彌迦書 · CUNP-神</div>
     <h1 id="title-0">把經文<br>記在心裡。</h1>
-    <p class="lead">先讀一遍，出聲讀第二遍。接著滑下去，把每個畫面變成你自己的記憶。</p>
+    <p class="lead">先讀一遍，出聲讀第二遍。左右滑動翻卡，或直接跳到想練習的模式。</p>
     <div class="verse-card hero" id="fullVerse"></div>
     <div class="actions"><button class="secondary" id="readAloud">🔊 朗讀經文</button><button class="primary" data-go="1">開始記憶 →</button></div>
     <div class="review-summary" id="reviewSummary" aria-live="polite"></div>
   </section>
-  <section class="page" id="page-1" aria-labelledby="title-1">
+  <section class="page" data-mode="palace" id="page-1" aria-labelledby="title-1">
     <div class="eyebrow">聯想記憶 · Memory Palace</div>
     <h2 id="title-1">走一次記憶路線</h2>
     <p class="lead">想像你從廣場走到聖殿門口，再走到山坡。每個地方停 5 秒，閉眼看見動作。</p>
     <div id="palace" class="palace"></div>
     <div class="tip"><strong>心中走一遍：</strong> 廣場聽見證 → 聖殿出降臨 → 山谷蠟水。不要看文字，說出三個畫面。</div>
-    <button class="primary wide" data-go="2">開始逐節練習 →</button>
+    <button class="primary wide" data-go="img2">圖像記憶 →</button>
   </section>
-  <section class="page" id="page-2" aria-labelledby="title-2"></section>
-  <section class="page" id="page-3" aria-labelledby="title-3"></section>
-  <section class="page" id="page-4" aria-labelledby="title-4"></section>
-  <section class="page" id="page-5" aria-labelledby="title-5">
+  <section class="page" id="img2" data-mode="image"></section>
+  <section class="page" id="img3" data-mode="image"></section>
+  <section class="page" id="img4" data-mode="image"></section>
+  <section class="page" id="story" data-mode="chain"></section>
+  <section class="page" id="sound" data-mode="sound"></section>
+  <section class="page" id="body" data-mode="body"></section>
+  <section class="page" id="rhythm" data-mode="rhythm"></section>
+  <section class="page" data-mode="mask" id="page-2" aria-labelledby="title-2"></section>
+  <section class="page" data-mode="mask" id="page-3" aria-labelledby="title-3"></section>
+  <section class="page" data-mode="mask" id="page-4" aria-labelledby="title-4"></section>
+  <section class="page" id="contrast" data-mode="contrast"></section>
+  <section class="page" id="order" data-mode="order"></section>
+  <section class="page" id="reverse" data-mode="reverse"></section>
+  <section class="page" data-mode="link" id="page-5" aria-labelledby="title-5">
     <div class="eyebrow">串聯測驗 · Link the chain</div>
     <h2 id="title-5">下一句是什麼？</h2>
     <p class="lead">先說出下一句，再選答案。特別練習兩節之間容易卡住的轉折。</p>
     <div class="exercise" id="linkExercise"></div>
   </section>
-  <section class="page" id="page-6" aria-labelledby="title-6">
+  <section class="page" data-mode="drill" id="page-6" aria-labelledby="title-6">
     <div class="eyebrow">主動回想 · Active recall</div>
     <h2 id="title-6">把提示收起來</h2>
     <p class="lead">隨機抽句。正確無提示才能穩固；錯過的句子會隔幾題再出現。</p>
     <div class="exercise" id="drillExercise"></div>
   </section>
-  <section class="page final-page" id="page-7" aria-labelledby="title-7">
+  <section class="page final-page" data-mode="final" id="page-7" aria-labelledby="title-7">
     <div class="eyebrow">最終挑戰 · Free recall</div>
     <h2 id="title-7">完全無提示背誦</h2>
-    <p class="lead">彌迦書 1:2–4。請背出完整經文，不能看前面的內容。</p>
+    <p class="lead">彌迦書 1:2–4。請背出完整經文，不能看其他卡片的內容。</p>
     <div class="exercise" id="finalExercise"></div>
     <div id="reviewPlan"></div>
   </section>
 </main>
 <nav class="bottom" aria-label="訓練導航">
   <div class="bottom-inner">
-    <button class="secondary prev" id="prev" aria-label="上一頁">← 上一頁</button>
-    <button id="stepMenu" class="step-menu" aria-label="選擇訓練頁">☰</button>
-    <button class="primary next" id="next">下一頁 →</button>
+    <button class="secondary prev" id="prev" aria-label="上一張卡片">←</button>
+    <button id="stepMenu" class="step-menu" aria-label="選擇記憶模式">☰ 模式</button>
+    <button id="skip" class="secondary" aria-label="跳過此記憶模式">跳過</button>
+    <button class="primary next" id="next">下一張 →</button>
   </div>
 </nav>
-<dialog id="menu"><div class="dialog-head"><h2>訓練路線</h2><button class="icon-btn" id="closeMenu" aria-label="關閉">×</button></div><div id="menuList"></div></dialog>
+<dialog id="menu"><div class="dialog-head"><h2>選擇記憶模式</h2><button class="icon-btn" id="closeMenu" aria-label="關閉">×</button></div><div id="menuList"></div></dialog>
 <noscript>這個練習頁需要啟用 JavaScript。</noscript>
 </body>
 </html>
