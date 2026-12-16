@@ -52,6 +52,24 @@
     // 家人共用清單：music_shared/{清單id}，每份一個文件，所有 LF 會員都能看、能新增、能改內容；
     // 刪除只限建立者（createdBy）或 Superuser。舊的 music_shared/family 直接當其中一份（沒有建立者，只有 Superuser 能刪）。
     var shared = db.collection('music_shared'), baseline = null, loaded = false, virtual = Object.create(null);
+    // One journal per authenticated UID and browser tab, surviving reloads in that tab.
+    // Firebase remains authoritative; the journal is only an unacknowledged local delta.
+    var journalKey = null;
+    try {
+      var tabKey = 'lf.music.tab', tabId = sessionStorage.getItem(tabKey);
+      if (!tabId) { tabId = Date.now().toString(36) + Math.random().toString(36).slice(2); sessionStorage.setItem(tabKey, tabId); }
+      journalKey = 'lf.music.pending.v1:' + user.uid + ':' + tabId;
+    } catch (_) {}
+    function journalRead() {
+      if (!journalKey) return null;
+      try { var j = JSON.parse(localStorage.getItem(journalKey) || 'null'); return j && j.uid === user.uid && j.before && j.after && Array.isArray(j.before.lists) && Array.isArray(j.after.lists) ? j : null; }
+      catch (e) { console.warn('[音樂] 暫存讀取失敗', e); return null; }
+    }
+    function journalWrite(j) {
+      if (!journalKey) return;
+      try { if (j) localStorage.setItem(journalKey, JSON.stringify(j)); else localStorage.removeItem(journalKey); }
+      catch (e) { console.warn('[音樂] 暫存寫入失敗', e); }
+    }
     function assertOwner() {
       var active = firebase.auth().currentUser;
       if (generation !== mountGeneration || !active || active.uid !== user.uid) throw new Error('音樂清單帳號已切換');
@@ -106,6 +124,8 @@
           var own = ownLists(d);
           if (!own.length) { var id = 'my' + Date.now().toString(36); virtual[id] = true; own.push({ id: id, name: '我的清單', items: [] }); }
           var result = { lists: own.concat(fam), current: d.current || '' };
+          var pending = journalRead();
+          if (pending) { baseline = copy(pending.before); virtual = Object.assign(Object.create(null), pending.virtual || {}); loaded = true; return Object.assign(copy(pending.after), { pending: true }); }
           baseline = copy(result); loaded = true; return result;
         });
       },
@@ -113,11 +133,12 @@
         var timer, stopped = false;
         function changed(s) { if (stopped || (s && s.metadata && (s.metadata.hasPendingWrites || s.metadata.fromCache))) return; clearTimeout(timer); timer = setTimeout(function () { if (!stopped) notify(); }, 180); }
         function error(e) { console.warn('[音樂] 同步監聽失敗', e); }
-        var offOwn = doc.onSnapshot(changed, error), offShared = shared.onSnapshot(changed, error);
+        var offOwn = doc.onSnapshot({ includeMetadataChanges: true }, changed, error), offShared = shared.onSnapshot({ includeMetadataChanges: true }, changed, error);
         var focus = function () { changed(); };
         window.addEventListener('focus', focus); window.addEventListener('online', focus);
         return function () { stopped = true; clearTimeout(timer); offOwn(); offShared(); window.removeEventListener('focus', focus); window.removeEventListener('online', focus); };
       },
+      stage: function (d) { if (loaded) { assertOwner(); journalWrite({ uid: user.uid, before: copy(baseline), after: copy(d), virtual: copy(virtual) }); } },
       save: function (d) {
         if (!loaded) return Promise.reject(new Error('音樂清單尚未成功讀取'));
         try { assertOwner(); } catch (e) { return Promise.reject(e); }
@@ -147,7 +168,19 @@
               tx.set(ref, v, { merge: true });
             });
           });
-        }).then(function () { baseline = copy(d); ids.forEach(function (id) { delete virtual[id]; }); if (ownChanged) ownLists(d).forEach(function (l) { delete virtual[l.id]; }); });
+        }).then(function () {
+          ids.forEach(function (id) { delete virtual[id]; });
+          if (ownChanged) {
+            var oldOwn = byId(ownLists(before));
+            ownLists(d).forEach(function (l) { if (!eq(oldOwn[l.id], l)) delete virtual[l.id]; });
+          }
+          baseline = copy(d);
+          var pending = journalRead();
+          if (pending) {
+            if (eq(pending.after, d)) journalWrite(null);
+            else journalWrite({ uid: user.uid, before: copy(baseline), after: pending.after, virtual: copy(virtual) });
+          }
+        });
       }
     });
     var fz = window.CLCFuzzy ? CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').catch(function (e) { console.warn('[音樂] 拼音表載入失敗，改用一般搜尋', e); return null; }) : Promise.resolve(null);
