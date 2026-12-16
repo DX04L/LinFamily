@@ -1959,8 +1959,8 @@
   <script>
   {
     const dumpEntry = document.createElement('script');
-    dumpEntry.src = location.origin === 'https://linfamily.pages.dev' ? '/brain-dump/pinky-launcher.js?v=4' : 'js/lf-dump.js?v=20261213-reminder-candidate';
-    document.body.appendChild(dumpEntry);
+    dumpEntry.src = location.origin === 'https://linfamily.pages.dev' ? '/brain-dump/pinky-launcher.js?v=5' : '';
+    if (dumpEntry.getAttribute('src')) document.body.appendChild(dumpEntry);
   }
   </script>
   <script>
