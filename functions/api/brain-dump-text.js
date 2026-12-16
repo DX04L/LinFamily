@@ -50,7 +50,8 @@ export async function relayNativeLFText(request,env,send=fetch){
  const ctrl=new AbortController();
  const timer=setTimeout(()=>ctrl.abort(),10000);
  try {
-   const response=await send(TARGET,{method:'POST',headers:{Origin:CANONICAL,'Content-Type':'application/json'},body:JSON.stringify(value),signal:ctrl.signal,redirect:'error'});
+   const response=await send(TARGET,{method:'POST',headers:{Origin:CANONICAL,'Content-Type':'application/json'},body:JSON.stringify(value),signal:ctrl.signal,redirect:'manual'});
+   if(response.status>=300&&response.status<400)return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);
    if(!/^application\/json(?:\s*;|$)/i.test(response.headers.get('Content-Type')||''))return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);
    const reply=await response.json();
    if(!response.ok){
