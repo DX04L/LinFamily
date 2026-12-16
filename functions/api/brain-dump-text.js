@@ -1,7 +1,7 @@
 // LinFamily same-origin gateway for text-only Brain Dump. No DX fallback.
 const CANONICAL='https://linfamily.pages.dev';
 const PATH='/api/brain-dump-text';
-const TARGET='https://brain-dump-native-lf.darren710404.workers.dev/api/dump/text-v1';
+const TARGET='https://brain-dump.darren710404.workers.dev/api/dump/text-v1';
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const MAX=256*1024;
 const codes=new Map([

@@ -17,3 +17,12 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 [data-save]{justify-self:start}
 .bd-expanded textarea{min-height:55dvh}
 @media(max-width:600px){.bd-workspace{width:calc(100% - 1.5rem)}.bd-expanded{position:fixed;inset:0;z-index:5;margin:0;overflow:auto;align-content:start;background:Canvas}.bd-expanded textarea{min-height:55dvh}}
+
+/* Same-origin editor inside the original Pinky card's expanded side panel. */
+html.bd-embedded body{background:Canvas;color:CanvasText}
+html.bd-embedded .bd-workspace{width:100%;min-height:100dvh;padding:.6rem .75rem;box-sizing:border-box}
+html.bd-embedded nav,html.bd-embedded .bd-heading,html.bd-embedded [data-size],html.bd-embedded [data-close]{display:none!important}
+html.bd-embedded .bd-card{margin:.5rem 0;border:0;padding:0;gap:.75rem}
+html.bd-embedded textarea{min-height:42dvh;resize:vertical}
+html.bd-embedded [data-save]{width:100%;border:0;background:#007e8a;color:white;border-radius:12px;font-weight:700}
+html.bd-embedded [data-open][hidden]{display:none!important}
