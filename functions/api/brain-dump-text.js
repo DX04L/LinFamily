@@ -63,4 +63,8 @@ export async function relayNativeLFText(request,env,send=fetch){
  }catch{return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);}
  finally{clearTimeout(timer);}
 }
-export const onRequest=({request,env})=>relayNativeLFText(request,env);
+export const onRequest=({request,env})=>relayNativeLFText(request,env,(url,init)=>{
+ const service=env.BRAIN_DUMP_SERVICE;
+ if(!service)return fail('service_unavailable',503);
+ return service.fetch(new Request(url,init));
+});
