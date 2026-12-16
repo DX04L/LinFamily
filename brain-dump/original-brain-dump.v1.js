@@ -127,8 +127,14 @@
     refresh();
   }
 
+  var recordingEpoch = 0, openingMic = false;
   function startRec() {
+    if (openingMic || rec) return;
+    openingMic = true;
+    var epoch = recordingEpoch;
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      openingMic = false;
+      if (epoch !== recordingEpoch) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
       var type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].filter(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); })[0];
       rec = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream);
       chunks = [];
@@ -137,12 +143,13 @@
         stream.getTracks().forEach(function (t) { t.stop(); });
         var sec = (Date.now() - started) / 1000, mime = rec.mimeType || type || 'audio/webm';
         rec = null; clearInterval(timer);
+        if (epoch !== recordingEpoch) { refresh(); return; }
         setClip(chunks.length ? { blob: new Blob(chunks, { type: mime }), mime: mime, sec: sec } : null);
       };
       rec.start(1000); started = Date.now();
       timer = setInterval(function () { if ((Date.now() - started) / 1000 >= MAX_SEC) stopRec(); refresh(); }, 500);
       refresh();
-    }).catch(function () { toast('請允許瀏覽器使用麥克風，或按 ☰ 打字。'); });
+    }).catch(function () { openingMic = false; if (epoch !== recordingEpoch) return; toast('請允許瀏覽器使用麥克風，或按 ☰ 打字。'); });
   }
   function stopRec() { if (rec && rec.state !== 'inactive') rec.stop(); }
 
@@ -155,19 +162,25 @@
   }
   function save() {
     if (busy || rec) return;
-    if (clip) { toast('語音寫入尚未開放；錄音仍保留，可試聽。'); return; }
-    var text = $('.bd-text').value, selection = tag, session = o;
-    if (!text.trim() || !session.saveText) return;
+    var text = $('.bd-text').value, selection = tag, session = o, recording = clip, epoch = recordingEpoch;
+    if ((!text.trim() && !recording) || !session.saveText) return;
     busy = true; refresh();
-    Promise.resolve().then(function () { return session.saveText(text, selection); })
+    Promise.resolve().then(async function () {
+        if (!recording) return session.saveText(text, selection);
+        if (recording.blob.size > 3 * 1024 * 1024) throw Error('錄音超過 3 MB，請縮短後重錄。');
+        var mime = recording.mime.split(';')[0].toLowerCase();
+        if (!['audio/webm','audio/mp4','audio/ogg'].includes(mime)) throw Error('此錄音格式無法送出，錄音已保留。');
+        return session.saveText(text, selection, {audio:await b64(recording.blob),mime:mime});
+      })
       .then(function () {
-        if (session !== o) return;
+        if (epoch !== recordingEpoch) return;
+        if (recording && clip === recording) setClip(null);
         if ($('.bd-text').value === text && tag === selection) {
           $('.bd-text').value = ''; tag = ''; store('');
         }
         if (o.anchor && o.anchor.emote) o.anchor.emote('success', 2200);
         toast('已確認存入個人收件匣');
-      }).catch(function (e) { if (session === o) toast(e.message || '未確認存檔，草稿保留'); })
+      }).catch(function (e) { if (epoch === recordingEpoch) toast(e.message || '未確認存檔，草稿保留'); })
       .finally(function () { busy = false; refresh(); });
   }
 
@@ -211,6 +224,6 @@
     if (had && o.anchor && o.anchor.el) o.anchor.el.focus();
   }
 
-  function reset() { if (!panel) return; close(); stopRec(); setClip(null); $('.bd-text').value = ''; tag = ''; o = {}; }
+  function reset() { recordingEpoch++; if (!panel) return; close(); stopRec(); setClip(null); $('.bd-text').value = ''; tag = ''; o = {}; }
   root.CLCDump = { open: open, close: close, reset: reset, isOpen: function () { return !!panel && panel.classList.contains('mp-open'); } };
 })(window);
