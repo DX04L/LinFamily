@@ -1,7 +1,6 @@
 (function(){
 'use strict';
 const M=window.MicahMemory, $=id=>document.getElementById(id);
-const names=['讀經','記憶路線','第 2 節','第 3 節','第 4 節','串聯測驗','主動回想','無提示背誦'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='linfamily_temp_micah_124_v1', THEME='linfamily_temp_micah_124_theme';
 let store={stats:M.blankStats(),turn:0,review:{},bestTyped:null,bestOral:null,attempts:0};
@@ -31,7 +30,7 @@ $('palace').innerHTML=M.verses.map(v=>'<article class="route-card"><div class="r
 const stage={};
 M.verses.forEach((v,i)=>{
   const page=$('page-'+(i+2));stage[v.n]={mode:0,revealed:new Set()};
-  page.innerHTML='<div class="eyebrow">分段記憶 · 第 '+v.n+' 節</div><h2 id="title-'+(i+2)+'">'+v.title+'</h2><div class="cue-block"><span class="small">'+v.symbol+' 在心中看見畫面</span><div class="big">'+v.anchor+'</div></div><p class="lead" id="verse-instruction-'+v.n+'">出聲讀每一小句。再把第 1、2 句連起來，逐句累加。</p><div class="verse-training" id="verse-chunks-'+v.n+'"></div><div class="actions"><button class="secondary" id="cycle-'+v.n+'">只看首字提示</button><button class="primary" data-go="'+(i+3)+'">下一關 →</button></div><div class="tip"><strong>易混淆：</strong> '+v.contrast+'</div><p class="small">練法：遮住文字 → 說出整節 → 點句子核對 → 再遮住，連續兩次順暢再前進。</p>';
+  page.innerHTML='<div class="eyebrow">分段記憶 · 第 '+v.n+' 節</div><h2 id="title-'+(i+2)+'">'+v.title+'</h2><div class="cue-block"><span class="small">'+v.symbol+' 在心中看見畫面</span><div class="big">'+v.anchor+'</div></div><p class="lead" id="verse-instruction-'+v.n+'">出聲讀每一小句。再把第 1、2 句連起來，逐句累加。</p><div class="verse-training" id="verse-chunks-'+v.n+'"></div><div class="actions"><button class="secondary" id="cycle-'+v.n+'">只看首字提示</button><button class="primary" data-go="'+(i===2?'contrast':i+3)+'">下一張 →</button></div><div class="tip"><strong>易混淆：</strong> '+v.contrast+'</div><p class="small">練法：遮住文字 → 說出整節 → 點句子核對 → 再遮住，連續兩次順暢再前進。</p>';
   function render(){
     const s=stage[v.n];
     $('verse-chunks-'+v.n).innerHTML=v.chunks.map((c,j)=>{
@@ -135,22 +134,62 @@ function renderReview(){
   $('reviewPlan').innerHTML='<div class="review-plan"><strong>下一次複習：'+dueText+'</strong><br>通過後依 10 分鐘、1 天、3 天、7 天、14 天、30 天逐步拉長間隔；未通過，2 分鐘後再背。<br>練習紀錄僅保留在目前瀏覽器。</div>';
 }
 showFinal();renderReview();
-// Native vertical scrolling with sticky progress and explicit accessible navigation.
-const pages=[...document.querySelectorAll('.page')];let active=0,raf=0;
+// V2 horizontal card navigation. Native scroll snap follows the finger, while preserving
+// vertical reading and input inside each card. Far jumps are immediate, adjacent cards glide.
+const catalog=window.MicahModes.setup(M),deck=$('pages');
+const pages=[...deck.querySelectorAll('.page')],groups=pages.map(p=>p.dataset.mode);
+let active=-1,raf=0;
+pages.forEach(p=>{
+  const wrap=document.createElement('div');wrap.className='card-content';
+  while(p.firstChild)wrap.appendChild(p.firstChild);p.appendChild(wrap);
+  if(!p.hasAttribute('aria-labelledby'))p.setAttribute('aria-labelledby','title-'+p.id);
+});
 function updateActive(){
-  const header=document.querySelector('.top').offsetHeight;
-  const target=header+Math.min(110,window.innerHeight*.22);let selected=0;
-  for(let i=0;i<pages.length;i++)if(pages[i].getBoundingClientRect().top<=target)selected=i;
-  if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-10)selected=pages.length-1;
-  active=selected;$('pageLabel').textContent=names[active];$('progressLabel').textContent=(active+1)+' / '+pages.length;$('progressFill').style.width=((active+1)/pages.length*100)+'%';$('prev').disabled=active===0;$('next').disabled=active===7;
-  $('menuList').querySelectorAll('[data-go]').forEach(b=>{if(Number(b.dataset.go)===active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  const index=Math.max(0,Math.min(pages.length-1,Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth))));
+  const changed=index!==active;active=index;
+  const page=pages[active];
+  $('pageLabel').textContent=catalog.titles[page.id]||page.id;
+  $('progressLabel').textContent=(active+1)+' / '+pages.length;
+  $('progressFill').style.width=((active+1)/pages.length*100)+'%';
+  $('prev').disabled=active===0;$('next').textContent=active===pages.length-1?'回到模式':'下一張 →';
+  $('skip').disabled=active===pages.length-1;
+  // Inactive cards stay laid out for the swipe transition but cannot steal keyboard focus.
+  pages.forEach((p,i)=>{p.inert=i!==active;});
+  $('menuList').querySelectorAll('[data-go]').forEach(b=>{if(b.dataset.go===page.id)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  if(changed){
+    if(page.id!=='page-0'&&speaking){speechSynthesis.cancel();speaking=false;speech.textContent='🔊 朗讀經文';}
+    if(page.id!=='page-7'&&started!==null){stopTimer();showFinal();}
+    if(page.id==='page-7')renderReview();
+    document.dispatchEvent(new CustomEvent('micah:cardchange',{detail:page.id}));
+  }
 }
-function go(i){if(!pages[i])return;pages[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});if(i===7)renderReview();}
-$('menuList').innerHTML=names.map((n,i)=>'<button data-go="'+i+'">'+(i+1)+'. '+n+'</button>').join('');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if($('menu').open)$('menu').close();go(Number(b.dataset.go));}});
-$('next').onclick=()=>go(active+1);$('prev').onclick=()=>go(active-1);
+function goIndex(i){
+  if(!pages[i])return;
+  const preferReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const behavior=preferReduced||Math.abs(i-active)>1?'instant':'smooth';
+  deck.scrollTo({left:i*deck.clientWidth,behavior});
+  if(behavior==='instant')updateActive();
+}
+function go(target){
+  const id=/^\d+$/.test(String(target))?'page-'+target:String(target);
+  const i=pages.findIndex(p=>p.id===id);if(i>=0)goIndex(i);
+}
+$('menuList').innerHTML=pages.map(p=>'<button data-go="'+p.id+'">'+esc(catalog.titles[p.id]||p.id)+'</button>').join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if($('menu').open)$('menu').close();go(b.dataset.go);}});
+$('next').onclick=()=>goIndex(active===pages.length-1?0:active+1);
+$('prev').onclick=()=>goIndex(active-1);
+$('skip').onclick=()=>goIndex(window.MicahModes.skipIndex(groups,active));
 $('stepMenu').onclick=()=>$('menu').showModal();$('closeMenu').onclick=()=>$('menu').close();
-window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;updateActive();});},{passive:true});
-function resize(){document.documentElement.style.setProperty('--top',document.querySelector('.top').offsetHeight+'px');updateActive();}
-window.addEventListener('resize',resize);resize();
+deck.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;updateActive();});},{passive:true});
+deck.addEventListener('scrollend',updateActive);
+window.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||$('menu').open||e.target.closest('input,textarea,select,[contenteditable],button'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();goIndex(active+(e.key==='ArrowRight'?1:-1));}
+});
+let lastWidth=deck.clientWidth;
+window.addEventListener('resize',()=>{
+  if(deck.clientWidth!==lastWidth){lastWidth=deck.clientWidth;deck.scrollTo({left:Math.max(0,active)*lastWidth,behavior:'instant'});}
+  updateActive();
+});
+deck.scrollTo({left:0,behavior:'instant'});updateActive();
 })();
