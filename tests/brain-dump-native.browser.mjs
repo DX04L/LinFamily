@@ -50,7 +50,7 @@ for(const [subject,width,dropReply,probeOnly] of [['holder-a',1280,false],['hold
     assert.equal(headers.referer,uri);assert.equal(headers.origin,site);assert.equal(v.idToken,subject+'.mock.signature');
     if(v.probe!==true)received.push(v.captureId);
     const reply=await gate.relayNativeLFText(new Request(req.url(),{method:req.method(),headers,body:req.postData()}),env,async (target,options)=>{
-      assert.equal(target,'https://brain-dump-native-lf.darren710404.workers.dev/api/dump/text-v1');
+      assert.equal(target,'https://brain-dump.darren710404.workers.dev/api/dump/text-v1');
       const native=createNativeWorker({verify,append:x=>appendTextCapture({...x,fetcher:async (_gh,p)=>{
        const sha=reader.rev.toString(16).padStart(40,'0');
        if(p.method==='PUT'){
@@ -59,7 +59,8 @@ for(const [subject,width,dropReply,probeOnly] of [['holder-a',1280,false],['hold
        }
        return Response.json({encoding:'base64',sha,content:Buffer.from(reader.text).toString('base64')});
       }})});
-      return native.fetch(new Request(target,options),probeOnly?{...env,BRAIN_DUMP_NATIVE_LF:'probe-only'}:env);
+      // The isolated fixture worker retains its provisional origin; the real relay target is asserted above.
+      return native.fetch(new Request('https://brain-dump-native-lf.darren710404.workers.dev/api/dump/text-v1',options),probeOnly?{...env,BRAIN_DUMP_NATIVE_LF:'probe-only'}:env);
     });
     if(dropReply&&received.length===1&&v.probe!==true)return route.abort();
     return route.fulfill({status:reply.status,contentType:'application/json',body:await reply.text()});
@@ -124,20 +125,30 @@ for(const deep of ['', '?dump=1']){
  const context=await browser.newContext({serviceWorkers:'block'});
  const p=await context.newPage();const requests=[],errors=[];
  p.on('pageerror',e=>errors.push(e.message));
- await context.addInitScript(()=>{window.CLCAssist={get(){throw Error('Native launcher tried to mount a shared DX widget');}}});
+ await context.addInitScript(()=>{
+  window.lfRoleState='superuser';
+  const user={emailVerified:true,uid:'synthetic-owner'};
+  window.firebase={apps:[{}],auth:()=>({currentUser:user,onAuthStateChanged(cb){cb(user);return()=>{};}})};
+  const shell={add(item){if(document.querySelector('[data-fixture-pinky]'))return;const b=document.createElement('button');b.setAttribute('data-fixture-pinky','');b.textContent=item.label;b.onclick=item.onSelect;document.querySelector('.cab-main').append(b);},
+    remove(){document.querySelector('[data-fixture-pinky]')?.remove();},hide(){},pos:()=>({side:'left'}),rect:()=>({width:44,bottom:500})};
+  window.CLCAssist={get:()=>shell};
+ });
  await context.route('**/*',async route=>{
   const u=new URL(route.request().url());requests.push(u.href);
   assert.equal(u.origin,site);
-  if(u.pathname==='/')return route.fulfill({status:200,contentType:'text/html',body:'<body><div id="lfToolbar"></div>'+opening+'</body>'});
+  if(u.pathname==='/')return route.fulfill({status:200,contentType:'text/html',body:'<body><div id="lfToolbar"></div><div class="cab-main"></div>'+opening+'</body>'});
   if(u.pathname==='/brain-dump/pinky-launcher.js')return route.fulfill({status:200,contentType:'application/javascript',body:rootAssets['pinky-launcher.js']});
   if(u.pathname==='/brain-dump/')return route.fulfill({status:200,contentType:'text/html',body:'<h1>Fixture native Brain Dump destination</h1>'});
   return route.abort();
  });
  await p.goto(site+'/'+deep);
- if(!deep)await p.getByRole('link',{name:'Brain Dump',exact:true}).click();
- await p.getByRole('heading',{name:'Fixture native Brain Dump destination'}).waitFor();
- assert.equal(p.url(),uri);
+ if(!deep)await p.locator('[data-fixture-pinky]').click();
+ const dock=p.getByRole('dialog',{name:'Brain Dump'});await dock.waitFor();
+ assert.equal(await p.locator('#lfToolbar a').count(),0);
+ await dock.locator('[data-lf-bd-expand]').click();
+ await p.frameLocator('iframe[title="Brain Dump 文字收件"]').getByRole('heading',{name:'Fixture native Brain Dump destination'}).waitFor();
+ assert.equal(new URL(p.url()).pathname,'/');
  assert.ok(!requests.some(u=>u.includes('lf-dump.js')||u.includes('clc-dx04')));assert.deepEqual(errors,[]);
- await context.close();console.log('PASS homepage dispatcher',deep||'click');
+ await context.close();console.log('PASS homepage Pinky card and side panel',deep||'click');
 }
 }finally{await browser.close();}

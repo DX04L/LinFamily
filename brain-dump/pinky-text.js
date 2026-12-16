@@ -3,6 +3,8 @@
  'use strict';
  const SITE='https://linfamily.pages.dev', PAGE='/brain-dump/', API='/api/brain-dump-text';
  if(location.origin!==SITE||location.pathname!==PAGE)return;
+ const embedded=new URLSearchParams(location.search).get('embedded')==='1';
+ if(embedded){document.documentElement.classList.add('bd-embedded');const theme=new URLSearchParams(location.search).get('theme');if(['dark','light'].includes(theme))document.documentElement.style.colorScheme=theme;}
  const output=document.querySelector('[data-status]'), button=document.querySelector('[data-open]');
  const panel=document.querySelector('[data-panel]'), text=document.querySelector('[data-draft]'), tag=document.querySelector('[data-tag]');
  const save=document.querySelector('[data-save]'), close=document.querySelector('[data-close]'), size=document.querySelector('[data-size]');
@@ -56,7 +58,7 @@
  }
  async function allow(user){
   const seen=++turn;
-  active=null;panel.hidden=true;button.disabled=!user;text.value='';tag.value='';busy=false;sync();
+  active=null;panel.hidden=true;button.hidden=false;button.disabled=!user;text.value='';tag.value='';busy=false;sync();
   if(!user){ui('請先在 LinFamily 首頁登入，再回到 Brain Dump。');return;}
   button.disabled=true;
   ui('正在確認 LinFamily 登入與 Brain Dump 權限…');
@@ -71,7 +73,7 @@
     const saved=JSON.parse(localStorage.getItem(DRAFT)||'null');
     if(saved){text.value=typeof saved.text==='string'?saved.text:'';tag.value=['devotion','idea'].includes(saved.tag)?saved.tag:'';}
    }catch{}
-   button.disabled=false;panel.hidden=false;ui('文字收件已就緒。語音及自動整理尚未開放。');sync();
+   button.disabled=false;button.hidden=embedded;panel.hidden=false;ui('文字收件已就緒。語音及自動整理尚未開放。');sync();
   }catch(err){
    if(same(user,seen)){ui(descriptions[err.message]||descriptions.service_unavailable);button.disabled=false;}
   }

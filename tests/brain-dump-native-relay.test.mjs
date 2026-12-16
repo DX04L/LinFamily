@@ -18,7 +18,7 @@ function req({address=url,source=origin,metadata,referrer,payload=probe}={}){
 }
 const never=()=>assert.fail('No request should reach the personal Worker');
 const outcome=mode=>async (target,config)=>{
-  assert.equal(target,'https://brain-dump-native-lf.darren710404.workers.dev/api/dump/text-v1');
+  assert.equal(target,'https://brain-dump.darren710404.workers.dev/api/dump/text-v1');
   assert.deepEqual(JSON.parse(config.body),probe);
   return Response.json({ok:true,mode,raw:'not forwarded back'});
 };
