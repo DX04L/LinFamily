@@ -16,7 +16,7 @@
   // LF 網域掛載 DX（/dx/，2026-12-06 平台搬遷）時同樣是同網域外殼；路徑一律用 DX 的虛擬路徑判斷（clc-dx04 vault.v1.js 的 CLCPath）
   var CP = window.CLCPath || { mount: '', v: function (p) { return p; }, r: function (p) { return p; } };
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev' || !!CP.mount;
-  var mp = null, shell = null, frame = null, ab = null;
+  var mp = null, shell = null, frame = null, ab = null, mountGeneration = 0;
   // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
   var START = window.lfStartSearch = location.search;
   var SV = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
@@ -46,15 +46,15 @@
     });
   }
 
-  function mount(user) {
+  function mount(user, generation) {
     var db = firebase.firestore(), TS = firebase.firestore.FieldValue.serverTimestamp;
     var doc = db.collection('users').doc(user.uid).collection('music').doc('playlists');
     // 家人共用清單：music_shared/{清單id}，每份一個文件，所有 LF 會員都能看、能新增、能改內容；
     // 刪除只限建立者（createdBy）或 Superuser。舊的 music_shared/family 直接當其中一份（沒有建立者，只有 Superuser 能刪）。
-    var shared = db.collection('music_shared'), baseline = null, loaded = false;
+    var shared = db.collection('music_shared'), baseline = null, loaded = false, virtual = Object.create(null);
     function assertOwner() {
       var active = firebase.auth().currentUser;
-      if (!active || active.uid !== user.uid) throw new Error('音樂清單帳號已切換');
+      if (generation !== mountGeneration || !active || active.uid !== user.uid) throw new Error('音樂清單帳號已切換');
     }
     var copy = function (v) { return JSON.parse(JSON.stringify(v)); };
     var eq = function (a, b) { return JSON.stringify(a) === JSON.stringify(b); };
@@ -76,7 +76,7 @@
       return ordered.filter(function (id, i) { return m[id] && ordered.indexOf(id) === i; }).map(function (id) { return m[id]; });
     }
     function mergeList(b, a, remote) {
-      if (!remote) { if (!b || !b.items.length) return copy(a); conflict(); }
+      if (!remote) { if (!b || virtual[b.id]) return copy(a); conflict(); }
       if (!b) return Object.assign({}, remote, { items: mergeItems([], a.items, remote.items || []) });
       var result = Object.assign({}, remote);
       if (b.name !== a.name) { if (remote.name !== b.name && remote.name !== a.name) conflict(); result.name = a.name; }
@@ -101,12 +101,22 @@
           var d = r[0].exists ? r[0].data() : { lists: [], current: '' }, fam = [];
           if (r[0].exists && !Array.isArray(d.lists)) throw new Error('音樂清單格式無效');
           r[1].forEach(function (s) { var f = s.data(); if (!Array.isArray(f.items)) throw new Error('共用清單格式無效'); fam.push({ id: s.id, name: f.name || '家人共用', items: f.items, shared: true, createdBy: f.createdBy || '' }); });
-          if (!fam.some(function (l) { return l.id === 'family'; })) fam.unshift({ id: 'family', name: '家人共用', items: [], shared: true, createdBy: '' });
+          virtual = Object.create(null);
+          if (!fam.some(function (l) { return l.id === 'family'; })) { virtual.family = true; fam.unshift({ id: 'family', name: '家人共用', items: [], shared: true, createdBy: '' }); }
           var own = ownLists(d);
-          if (!own.length) own.push({ id: 'my' + Date.now().toString(36), name: '我的清單', items: [] });
+          if (!own.length) { var id = 'my' + Date.now().toString(36); virtual[id] = true; own.push({ id: id, name: '我的清單', items: [] }); }
           var result = { lists: own.concat(fam), current: d.current || '' };
           baseline = copy(result); loaded = true; return result;
         });
+      },
+      subscribe: function (notify) {
+        var timer, stopped = false;
+        function changed(s) { if (stopped || (s && s.metadata && (s.metadata.hasPendingWrites || s.metadata.fromCache))) return; clearTimeout(timer); timer = setTimeout(function () { if (!stopped) notify(); }, 180); }
+        function error(e) { console.warn('[音樂] 同步監聽失敗', e); }
+        var offOwn = doc.onSnapshot(changed, error), offShared = shared.onSnapshot(changed, error);
+        var focus = function () { changed(); };
+        window.addEventListener('focus', focus); window.addEventListener('online', focus);
+        return function () { stopped = true; clearTimeout(timer); offOwn(); offShared(); window.removeEventListener('focus', focus); window.removeEventListener('online', focus); };
       },
       save: function (d) {
         if (!loaded) return Promise.reject(new Error('音樂清單尚未成功讀取'));
@@ -137,11 +147,12 @@
               tx.set(ref, v, { merge: true });
             });
           });
-        }).then(function () { baseline = copy(d); });
+        }).then(function () { baseline = copy(d); ids.forEach(function (id) { delete virtual[id]; }); if (ownChanged) ownLists(d).forEach(function (l) { delete virtual[l.id]; }); });
       }
     });
     var fz = window.CLCFuzzy ? CLCFuzzy.load('https://clc-dx04.pages.dev/ya/lyrics-db/pinyin-map.json').catch(function (e) { console.warn('[音樂] 拼音表載入失敗，改用一般搜尋', e); return null; }) : Promise.resolve(null);
     return fz.then(function (fuzzy) {
+      assertOwner();
       var a = assist();
       mp = CLCMusicPlayer.mount({ lists: lists, fuzzy: fuzzy,
         anchor: { rect: a.rect, pos: a.pos, focus: function () { a.el.focus(); } },
@@ -167,7 +178,7 @@
           document.documentElement.classList.toggle('lf-music-playing', on);
           document.documentElement.style.overscrollBehaviorY = document.body.style.overscrollBehaviorY = on ? 'none' : '';
         } });
-      a.add({ id: 'music', order: 1, label: '音樂', icon: NOTE, onSelect: function () { mp.open(); } });
+      a.add({ id: 'music', order: 1, label: '音樂', icon: NOTE, onSelect: function () { if (mp) mp.open(); } });
       if (new URLSearchParams(START).get('music') === '1') mp.open();
     });
   }
@@ -601,7 +612,20 @@
   })();
 
   libs().then(whenFirebase).then(function () {
-    var lastAuthUid;
-    firebase.auth().onAuthStateChanged(function (user) { if(!user||(lastAuthUid&&user.uid!==lastAuthUid)){discardParkedFont();if(fontStudioHref(frameHref(frame)))closeApp(true);}lastAuthUid=user?.uid;if (user && !mp) mount(user).catch(function (e) { console.warn('[音樂] 掛載失敗', e); }); });
+    var lastAuthUid, mounting = false;
+    firebase.auth().onAuthStateChanged(function (user) {
+      var next = user && user.uid;
+      if (!user || (lastAuthUid && next !== lastAuthUid)) { discardParkedFont(); if (fontStudioHref(frameHref(frame))) closeApp(true); }
+      if (next !== lastAuthUid) {
+        mountGeneration++; mounting = false;
+        if (mp) { if (!mp.destroy) { location.reload(); return; } mp.destroy(); mp = null; }
+        if (ab) ab.remove('music');
+        lastAuthUid = next;
+      }
+      if (user && !mp && !mounting) {
+        var generation = mountGeneration; mounting = true;
+        mount(user, generation).catch(function (e) { console.warn('[音樂] 掛載失敗', e); }).finally(function () { if (generation === mountGeneration) mounting = false; });
+      }
+    });
   }).catch(function (e) { console.warn('[音樂] 程式載入失敗', e); });
 })();
