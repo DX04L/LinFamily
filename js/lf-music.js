@@ -12,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var V = '20261201v32', BASE = 'https://clc-dx04.pages.dev/shared/';
+  var V = '20261216-music-save-v1', BASE = 'https://clc-dx04.pages.dev/shared/';
   // LF 網域掛載 DX（/dx/，2026-12-06 平台搬遷）時同樣是同網域外殼；路徑一律用 DX 的虛擬路徑判斷（clc-dx04 vault.v1.js 的 CLCPath）
   var CP = window.CLCPath || { mount: '', v: function (p) { return p; }, r: function (p) { return p; } };
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev' || !!CP.mount;
