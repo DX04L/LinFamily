@@ -278,9 +278,12 @@
     .lf-wall[hidden] { display:none; }
     html.lf-has-wall body { background:transparent; }
     html.lf-has-wall { background:var(--bg); }
-    .lf-color-mode { display:flex; gap:8px; }
-    .lf-color-mode .lf-btn { width:auto; padding:0 14px; }
-    .lf-color-mode button[aria-pressed="true"] { background:var(--pine); color:#fff; border-color:var(--pine); }
+    .lf-color-mode { display:grid; gap:4px; }
+    .lf-color-mode input { width:100%; min-height:32px; margin:0; accent-color:var(--teal); }
+    .lf-color-scale { display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); }
+    html[data-lf-shade="1"] { --bg:#CCD2CF; --surface:#E8ECE9; --muted:#46544F; }
+    html[data-lf-shade="2"] { --bg:#AAB3AE; --surface:#CED5D0; --muted:#34423D; --teal:#24574B; }
+    html[data-lf-shade="3"] { --bg:#414A47; --surface:#343D3D; --muted:#CBD5D0; }
     .lf-look-sec { font-size:13px; font-weight:700; color:var(--muted); margin:4px 0 0; }
     .lf-swatches { display:flex; flex-wrap:wrap; gap:10px; }
     .lf-swatch { width:44px; height:44px; border-radius:50%; border:3px solid transparent; cursor:pointer; padding:0; box-shadow:0 0 0 1px var(--border) inset; }
@@ -456,10 +459,10 @@
   <dialog class="lf-dialog" id="lfThemeDialog">
     <div class="lf-dialog-body">
       <h3>背景主題</h3>
-      <p class="lf-look-sec" id="lfColorModeLabel">深淺色</p>
-      <div class="lf-color-mode" id="lfColorMode" role="group" aria-labelledby="lfColorModeLabel">
-        <button type="button" class="lf-btn" data-mode="light" aria-pressed="false">淺色</button>
-        <button type="button" class="lf-btn" data-mode="dark" aria-pressed="false">深色</button>
+      <label class="lf-look-sec" for="lfColorMode">深淺色</label>
+      <div class="lf-color-mode">
+        <input id="lfColorMode" type="range" min="0" max="4" step="1" value="0" aria-valuetext="最淺">
+        <div class="lf-color-scale" aria-hidden="true"><span>最淺</span><span>最深</span></div>
       </div>
       <p class="lf-look-sec">主題顏色</p>
       <div class="lf-swatches" id="lfSwatches"></div>
@@ -752,13 +755,6 @@
       else if (act === 'switch') { if (window.CLCPush) window.CLCPush.forget(); login(); } // 直接登入另一個帳號（一律跳出帳號選單），會取代目前的登入
       else if (act === 'account') { if (window.lfChatApi) window.lfChatApi.account(); }
     });
-    function setColorMode(dark) {
-      document.documentElement.classList.toggle('dark', dark);
-      $('metaThemeColor').setAttribute('content', '#1C1C1C');
-      try { localStorage.setItem('linfamily_theme', dark ? 'dark' : 'light'); } catch (_) {}
-      renderColorMode();
-    }
-
     // ---------- 安裝（PWA） ----------
     let deferredPrompt = window.__lfBIP || null;
     const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -926,6 +922,7 @@
       lastHome = email ? freshHome(email) : null;
       deskKit.start(email && db ? ownerId() : '');
       if (email && db && isSuper() && user.email.toLowerCase() === ME_EMAIL) mergeMyAccounts();
+      applyLook({});
       if (email && lastHome) try { const c = JSON.parse(localStorage.getItem('linfamily_look_' + email) || 'null'); if (c) applyLook(c); } catch (_) {} // 先用上次的主題，不閃預設色
       if (email) {
         if (lastHome) try { const c = JSON.parse(localStorage.getItem(deskKey()) || 'null'); if (Array.isArray(c)) myDesk = c; } catch (_) {}
@@ -1723,7 +1720,9 @@
       sunset: { name:'落日', css:'linear-gradient(160deg,#F6C28B,#E58C8A 55%,#7A6BB0)' },
       night:  { name:'夜空', css:'radial-gradient(ellipse at 30% 20%,#2A3A5E,#0B1020 70%)' }
     };
-    let look = { theme:'pine', wall:'none', wallImg:'' };
+    const validShade = value => Number.isInteger(value) && value >= 0 && value <= 4;
+    const defaultShade = () => matchMedia('(prefers-color-scheme: dark)').matches ? 4 : 0;
+    let look = { theme:'pine', wall:'none', wallImg:'', colorShade:defaultShade() };
     const lookKey = () => 'linfamily_look_' + (user ? deskId() : '');
     function paintLook() {
       const t = THEMES[look.theme] || THEMES.pine, st = document.documentElement.style;
@@ -1731,10 +1730,11 @@
       const img = look.wall === 'img' && look.wallImg ? 'url("' + look.wallImg + '")' : (WALLS[look.wall] || WALLS.none).css;
       $('lfWall').style.backgroundImage = img || 'none'; $('lfWall').hidden = !img;
       document.documentElement.classList.toggle('lf-has-wall', !!img);
+      paintColorMode(look.colorShade);
       if ($('lfThemeDialog').open) renderLook();
     }
     function applyLook(d, fromServer) {
-      look = { theme: THEMES[d.theme] ? d.theme : 'pine', wall: d.wall === 'img' || WALLS[d.wall] ? d.wall : 'none', wallImg: d.wallImg || '' };
+      look = { theme: THEMES[d.theme] ? d.theme : 'pine', wall: d.wall === 'img' || WALLS[d.wall] ? d.wall : 'none', wallImg: d.wallImg || '', colorShade: validShade(d.colorShade) ? d.colorShade : defaultShade() };
       paintLook();
       if (fromServer) try { localStorage.setItem(lookKey(), JSON.stringify(look)); } catch (_) {}
     }
@@ -1783,15 +1783,24 @@
       } catch (err) { $('lfLookMsg').textContent = '這張照片無法使用，請換一張。'; }
     });
     const colorMode = $('lfColorMode');
-    function renderColorMode() {
-      const mode = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-      colorMode.querySelectorAll('[data-mode]').forEach(button => {
-        button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-      });
+    const shadeNames = ['最淺', '淺色', '中間', '深色', '最深'];
+    function renderColorMode(shade = look.colorShade) {
+      colorMode.value = shade;
+      colorMode.setAttribute('aria-valuetext', shadeNames[shade]);
     }
-    colorMode.addEventListener('click', e => {
-      const button = e.target.closest('button[data-mode]');
-      if (button) setColorMode(button.dataset.mode === 'dark');
+    function paintColorMode(shade) {
+      const root = document.documentElement;
+      root.dataset.lfShade = shade;
+      root.classList.toggle('dark', shade >= 3);
+      renderColorMode(shade);
+    }
+    colorMode.addEventListener('input', () => paintColorMode(colorMode.valueAsNumber));
+    colorMode.addEventListener('change', () => {
+      const shade = colorMode.valueAsNumber;
+      if (!role || !user || !db || !validShade(shade)) return paintColorMode(look.colorShade);
+      // Compatibility cache for LF subpages that still render a binary theme.
+      try { localStorage.setItem('linfamily_theme', shade >= 3 ? 'dark' : 'light'); } catch (_) {}
+      void saveLook({ colorShade: shade });
     });
     $('lfThemeClose').addEventListener('click', () => $('lfThemeDialog').close());
     if (window.clcDialogBackdropClose) window.clcDialogBackdropClose($('lfThemeDialog'));
