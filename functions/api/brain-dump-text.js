@@ -63,8 +63,19 @@ export async function relayNativeLFText(request,env,send=fetch){
  }catch{return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);}
  finally{clearTimeout(timer);}
 }
-export const onRequest=({request,env})=>relayNativeLFText(request,env,(url,init)=>{
- const service=env.BRAIN_DUMP_SERVICE;
- if(!service)return fail('service_unavailable',503);
- return service.fetch(new Request(url,init));
-});
+export async function onRequest({request,env}){
+ let stage='gateway';
+ const response=await relayNativeLFText(request,env,async (url,init)=>{
+   const service=env.BRAIN_DUMP_SERVICE;
+   if(typeof service?.fetch!=='function'){
+     stage='binding-missing';
+     return fail('service_unavailable',503);
+   }
+   stage='binding-call';
+   const upstream=await service.fetch(new Request(url,init));
+   stage='worker-'+upstream.status;
+   return upstream;
+ });
+ if(response.status===503||response.status===502)response.headers.set('X-Brain-Dump-Stage',stage);
+ return response;
+}
