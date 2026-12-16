@@ -72,9 +72,21 @@ export async function onRequest({request,env}){
      return fail('service_unavailable',503);
    }
    stage='binding-call';
-   const upstream=await service.fetch(new Request(url,init));
-   stage='worker-'+upstream.status;
-   return upstream;
+   try{
+     const upstream=await service.fetch(url,init);
+     stage='worker-'+upstream.status;
+     return upstream;
+   }catch(error){
+     const name=['TypeError','AbortError','Error'].includes(error?.name)?error.name:'UnknownError';
+     const message=String(error?.message||'');
+     const reason=/not (?:found|deployed)|no such service/i.test(message)?'target-unavailable':
+       /overload|limit/i.test(message)?'runtime-limit':
+       /invalid|unsupported/i.test(message)?'invalid-request':
+       /internal/i.test(message)?'runtime-error':'unclassified';
+     stage='binding-'+name.toLowerCase()+'-'+reason;
+     console.warn('BrainDump binding failed',stage);
+     throw error;
+   }
  });
  if(response.status===503||response.status===502)response.headers.set('X-Brain-Dump-Stage',stage);
  return response;
