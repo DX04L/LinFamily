@@ -3,10 +3,11 @@ const CANONICAL='https://linfamily.pages.dev';
 const PATH='/api/brain-dump-text';
 const TARGET='https://brain-dump.darren710404.workers.dev/api/dump/text-v1';
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
-const MAX=256*1024;
+const MAX_AUDIO=4*1024*1024;
+const MAX=MAX_AUDIO+256*1024;
 const codes=new Map([
  ['request_invalid',400],['origin_denied',403],['authorization_denied',403],['request_too_large',413],
- ['write_disabled',503],['capture_conflict',409],['receipt_unconfirmed',502],['auth_unavailable',503],['storage_unavailable',503],['service_unavailable',503]
+ ['transcription_unavailable',503],['write_disabled',503],['capture_conflict',409],['receipt_unconfirmed',502],['auth_unavailable',503],['storage_unavailable',503],['service_unavailable',503]
 ]);
 const result=(body,status)=>Response.json(body,{status,headers:HEADERS});
 const fail=(error,status)=>result({ok:false,error},status);
@@ -45,10 +46,14 @@ export async function relayNativeLFText(request,env,send=fetch){
  const keys=Object.keys(value).sort().join(',');
  const isProbe=keys==='idToken,probe'&&value.probe===true;
  const isText=keys==='captureId,idToken,tag,text'&&typeof value.captureId==='string'&&uuid.test(value.captureId)&&typeof value.text==='string'&&value.text.length<=20000&&value.text.trim()&&['','devotion','idea'].includes(value.tag);
- if(!isProbe&&!isText)return fail('request_invalid',400);
- if(isText&&mode!=='text-v1')return fail('write_disabled',503);
+ const isVoice=keys==='audio,captureId,idToken,mime,tag,text'&&typeof value.captureId==='string'&&uuid.test(value.captureId)&&
+   typeof value.text==='string'&&value.text.length<=20000&&['','devotion','idea'].includes(value.tag)&&
+   ['audio/webm','audio/mp4','audio/ogg'].includes(value.mime)&&typeof value.audio==='string'&&
+   value.audio.length>0&&value.audio.length<=MAX_AUDIO&&value.audio.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(value.audio);
+ if(!isProbe&&!isText&&!isVoice)return fail('request_invalid',400);
+ if((isText||isVoice)&&mode!=='text-v1')return fail('write_disabled',503);
  const ctrl=new AbortController();
- const timer=setTimeout(()=>ctrl.abort(),10000);
+ const timer=setTimeout(()=>ctrl.abort(),isVoice?50000:10000);
  try {
    const response=await send(TARGET,{method:'POST',headers:{Origin:CANONICAL,'Content-Type':'application/json'},body:JSON.stringify(value),signal:ctrl.signal,redirect:'manual'});
    if(response.status>=300&&response.status<400)return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);
@@ -58,8 +63,8 @@ export async function relayNativeLFText(request,env,send=fetch){
      if(codes.get(reply?.error)===response.status)return fail(reply.error,response.status);
      return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);
    }
-   if(isProbe&&reply?.ok===true&&['probe-only','text-v1'].includes(reply.mode))return result({ok:true,mode:mode==='text-v1'&&reply.mode==='text-v1'?'text-v1':'probe-only'},200);
-   if(isText&&reply?.ok===true&&reply.captureId===value.captureId)return result({ok:true,captureId:reply.captureId,replayed:reply.replayed===true},200);
+   if(isProbe&&reply?.ok===true&&['probe-only','text-v1'].includes(reply.mode))return result({ok:true,mode:mode==='text-v1'&&reply.mode==='text-v1'?'text-v1':'probe-only',...(reply.voice===true&&mode==='text-v1'?{voice:true}:{})},200);
+   if((isText||isVoice)&&reply?.ok===true&&reply.captureId===value.captureId)return result({ok:true,captureId:reply.captureId,replayed:reply.replayed===true},200);
    return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);
  }catch{return fail(isProbe?'service_unavailable':'receipt_unconfirmed',isProbe?503:502);}
  finally{clearTimeout(timer);}
