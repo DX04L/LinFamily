@@ -13,7 +13,13 @@ async function call(u,e,payload){
  const c=new AbortController(),timer=setTimeout(()=>c.abort(),payload.audio?55000:12000);
  try{
  const r=await fetch('/api/brain-dump-text',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',redirect:'error',signal:c.signal,body:JSON.stringify({idToken,...payload})});
- const d=await r.json();if(current(u,e)&&d.error==='transcription_unavailable')throw Error('錄音轉錄失敗，原稿與錄音已保留');if(!r.ok||d.ok!==true||!current(u,e))throw Error('未確認授權或存檔，草稿保留');return d;
+ const d=await r.json().catch(()=>({}));if(current(u,e)&&d.error==='transcription_unavailable')throw Error('錄音轉錄失敗，原稿與錄音已保留');
+ if(!r.ok||d.ok!==true||!current(u,e)){
+  // Show only the public error code and gateway stage (no token or body) so a failure can be traced.
+  const code=/^[a-z_]{1,40}$/.test(d.error||'')?d.error:'http_'+r.status,stage=(r.headers.get('X-Brain-Dump-Stage')||'').replace(/[^a-z0-9-]/g,'').slice(0,60);
+  throw Error('未確認授權或存檔，草稿保留（'+(payload.probe?'probe':'save')+'：'+(current(u,e)?code:'session_changed')+(stage?'／'+stage:'')+'）');
+ }
+ return d;
  }finally{clearTimeout(timer);}
 }
 function libs(){
