@@ -52,6 +52,8 @@
     if (hymn || frameless) document.querySelector('header').dataset.off = '1';
     if (hymn || frameless || p.get('layout') === 'app') {
       document.querySelector('header').hidden = true;
+      // 站內開啟＝當成 LF 的一頁：外站也要加 data-off，否則 frame-refresh.js 偵測到跨網域會把白條顯示回來（2026-12-17 Henry 回報 Bible Study）。
+      document.querySelector('header').dataset.off = '1';
     }
     document.getElementById('t').textContent = document.title = (p.get('n') || new URL(u).hostname).slice(0, 30);
     document.body.dataset.lfShareUrl = u;
