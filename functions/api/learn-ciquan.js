@@ -3,7 +3,7 @@
 import { callAI, isAIConfigured } from '../_lib/ai-gateway.js';
 const FB_PROJECT='linfamily-31cb6';
 const FB_KEY='AIzaSyBPcURIjgwtEVi_nTaZT569e_nwJb4IsUs';
-const SUPER=['darren710404@gmail.com','darren.lin@twclc.org','henrylin710404@gmail.com'];
+const SUPER=/*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
 const MODELS=['gemini-2.5-flash','gemini-3.5-flash-lite','gemini-3.5-flash'];
 const json=(b,s=200)=>new Response(JSON.stringify(b),{status:s,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 const docUrl=(c,e)=>'https://firestore.googleapis.com/v1/projects/'+FB_PROJECT+'/databases/(default)/documents/'+c+'/'+encodeURIComponent(e);

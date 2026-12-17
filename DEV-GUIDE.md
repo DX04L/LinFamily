@@ -22,7 +22,8 @@
 - 共用憑證為 Google 規定的 1 小時效期，超過要在該站自己按一次登入。
 
 ## 3. 權限
-- Superuser：LF／DX 固定三位（前端、後端與 Firestore 規則須一致）：`darren710404@gmail.com`、`darren.lin@twclc.org`、`henrylin710404@gmail.com`。三個 Google 登入身分共用原有 owner 桌面，不另建桌面；YA／SR 權限不在此次變更範圍。
+- Superuser：三位，是同一個人（Daddy），在 LF、DX、YA、SR 都是 Superuser（2026-12-17 Henry 決定，取代先前「YA／SR 不在範圍」）：`darren710404@gmail.com`、`darren.lin@twclc.org`、`henrylin710404@gmail.com`。三個 Google 登入身分共用原有 owner 桌面，不另建桌面。
+- 名單唯一來源是 [Identity Engine](https://github.com/DX04L/shared-engines/blob/main/auth/identity/README.md) 的 `people.json`。本 repo 標了 `@identity` 的名單（前端、Rules、Functions）由 `shared/identity/sync.mjs` 產生，不要手改；CI（`identity-sync.yml`）會擋手改。加減帳號：改 `people.json` → 在本 repo 跑 `node ../shared-engines/auth/identity/sync.mjs write --repo . --vendor shared/identity` → PR → 部署 Rules。
 - 其他人存在 Firestore `admin_users/{email}`：`role: admin | viewer | user`（user：可登入 LF，不能開 DX／YA／SR，登入也不往下帶）、`active: true/false`。
 - 權限管理是**獨立頁面**（不是彈出視窗），左上角「‹ 返回」；只有 Superuser 看得到內容。版面與字體大小照 DX 的 `admin-users.html`。
 

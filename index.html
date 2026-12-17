@@ -568,7 +568,7 @@
     if (location.origin === 'https://linfamily.pages.dev') Object.defineProperty(window,'lfSecondBrainAuth',{value:()=>auth,configurable:false});
     function clearSecondBrainSession(){if(location.origin==='https://linfamily.pages.dev')void fetch('/api/second-brain/session',{method:'POST',credentials:'same-origin',cache:'no-store',keepalive:true,headers:{'Content-Type':'application/json'},body:'{"logout":true}'}).catch(()=>{});}
     // Superuser 固定名單（沿用舊版）
-    const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
+    const SUPERUSERS = /*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const $ = id => document.getElementById(id);
     function toast(msg) {

@@ -22,7 +22,7 @@
   let rankTab = 'motion';
   let pendingMotion = false;
   let superDb = null;        // set when an LF super user is signed in on this browser
-  const SUPERS = ['darren710404@gmail.com','darren.lin@twclc.org','henrylin710404@gmail.com'];
+  const SUPERS = /*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
   // Plain line icons for the super user's edit/delete buttons.
   const ICON_PEN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
   const ICON_TRASH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';

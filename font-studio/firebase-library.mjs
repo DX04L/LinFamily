@@ -1,6 +1,6 @@
 // Firebase-only shared catalog. No public download URL, no account-specific catalog.
 const LIMIT=16*1024*1024, COL='font_studio_fonts', CFG='font_studio_config';
-const SUPER=new Set(['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']);
+const SUPER=new Set(/*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/);
 export function createLibrary({auth,db,storage,f,s}){
  const col=f.collection(db,COL),doc=id=>f.doc(db,COL,id),object=id=>s.ref(storage,'font-studio/fonts/'+id+'/font.ttf');
  const error=(message,status)=>Object.assign(Error(message),{status});

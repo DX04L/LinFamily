@@ -1,6 +1,6 @@
 // Learn Hannah | authenticated, bounded Gemini guidance. No score/heart changes.
 const FB_PROJECT='linfamily-31cb6';
-const SUPER=['darren710404@gmail.com','darren.lin@twclc.org'];
+const SUPER=/*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
 import { isAIConfigured } from '../_lib/ai-gateway.js';
 import { generateReadingReply, transcribeReadingAudio } from '../_lib/reading-ai.js';
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});

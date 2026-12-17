@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createLibrary} from '../font-studio/firebase-library.mjs';
 import fs from 'node:fs';
 const rules=fs.readFileSync(new URL('../firestore.rules',import.meta.url),'utf8');
-const superEmail=rules.match(/function supers\(\) \{ return \['([^']+)'/)[1];
+const superEmail=rules.match(/function supers\(\) \{ return (?:\/\*@identity [^*]+\*\/)?\['([^']+)'/)[1];
 const id='00000000-0000-4000-8000-000000000001';
 function setup(){
  const data=new Map([['admin_users/member@example.test',{active:true,role:'user'}],['admin_users/other@example.test',{active:true,role:'viewer'}],['font_studio_config/library',{enabled:true}]]),objects=new Map();

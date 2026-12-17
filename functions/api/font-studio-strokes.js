@@ -26,7 +26,7 @@ function acceptReview(text, count) {
 
 const PROJECT = 'linfamily-31cb6';
 const FB_KEY = 'AIzaSyBPcURIjgwtEVi_nTaZT569e_nwJb4IsUs';
-const SUPER = new Set(['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']);
+const SUPER = new Set(/*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/);
 const LIMIT = 1024 * 1024;
 const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 const reply = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
