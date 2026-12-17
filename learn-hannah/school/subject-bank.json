@@ -104,6 +104,24 @@
       "term": "b",
       "kind": "publisher-curriculum-reference",
       "url": "https://digitalmaster.knsh.com.tw/all/ezpie/list.html?f=e1122-society"
+    },
+    "socYap113mid": {
+      "school": "高雄永安國小",
+      "year": 113,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "text-evidence-only",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/113%E4%B8%8A%E4%B8%89%E5%B9%B4%E7%B4%9A%E7%A4%BE%E6%9C%83%E6%9C%9F%E4%B8%AD%E8%80%83%E9%A1%8C%E7%9B%AE%E5%8D%B7.pdf#page=1"
+    },
+    "socYap114": {
+      "school": "高雄永安國小",
+      "year": 114,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "text-evidence-only",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/114%E4%B8%89%E4%B8%8A%E7%A4%BE%E6%9C%83%E6%9C%9F%E6%9C%AB%E8%A9%95%E9%87%8F.pdf"
     }
   },
   "units": {
@@ -2463,6 +2481,31 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u4-yap114-01",
+        "parentPatternId": "soc-a-u4-school-public-property",
+        "skill": "依公告處理共用器材缺件",
+        "level": 3,
+        "q": "班級向器材室借了兩盒量尺。公告寫著：「還之前一起清點；少件先告訴值班老師，下一組可先借備用。」下課時，小安發現甲盒少了一把，下一組已在等。哪一個做法最符合公告，也讓下一組能開始活動？",
+        "opts": [
+          "先把甲盒還回去，不提少了一把。",
+          "從下一組的盒子拿一把補上，再把甲盒還回去。",
+          "先跟值班老師說明，請老師協助下一組借備用，大家再一起找少的量尺。",
+          "等下一組也開始找量尺，自己先離開，不告訴值班老師。"
+        ],
+        "a": 2,
+        "ex": "公告要求少件先告訴值班老師，並讓下一組先借備用；這樣同時遵守兩項規則。其他組的器材不能私自調動，隱瞞或離開也不負責。",
+        "sourceEvidence": [
+          {
+            "source": "socYap114",
+            "locator": "p1 I.10、p2 II.11（共用物品與共同維護）"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-source-text-checked"
       }
     ],
     "sci-a-u1": [
@@ -3869,6 +3912,31 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u1-yap113mid-01",
+        "parentPatternId": "soc-a-u1-family-change",
+        "skill": "分辨同住與照顧安排的變動",
+        "level": 3,
+        "q": "小瑜原本和外婆一起住，平日放學由外婆接送。外婆最近搬到另一個社區住，和小瑜仍約好週末見面；家裡的新安排是週一到週五由舅舅接送。只依這些資料，哪個結論有證據？",
+        "opts": [
+          "目前同住與接送的安排都改了。",
+          "小瑜和外婆不再是家人。",
+          "外婆週末也不會見小瑜。",
+          "舅舅也搬進來同住。"
+        ],
+        "a": 0,
+        "ex": "題目寫明外婆搬出、平日改由舅舅接送，所以同住與接送都改了；不住在一起仍是家人，週末約定和舅舅住哪裡都不能從接送推定。",
+        "sourceEvidence": [
+          {
+            "source": "socYap113mid",
+            "locator": "p1 二.1（重寫比較基準）"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-source-text-checked"
       }
     ],
     "soc-a-u2": [

@@ -6,6 +6,17 @@
 
 本次沒有遷移或寫入真實學習資料。隔離瀏覽器用測試資料確認四科可交卷，也確認新增試卷後舊試卷保持不變。下方的分支試做、合併待辦和當時未開放的說明都是**發布前的歷史紀錄**，不是現在正式站的操作指示。
 
+## 12/18 批次：兩道社會三上候選入庫（PR 待合併）
+
+基準 main `59abf77`，`subject-bank.json` 原 blob `2d5e8c3`。依 [12/16 研究快照](https://github.com/DX04L/LinFamily/blob/47d0389d125670791009101f0f1b0645fd40ddbe/learn-hannah/school/GRADE3-2026-12-12-SOURCE-FOLLOWUP.md) 的題文與正答，各在單元末端追加一題，沿用既有家族，不改舊題、舊 ID、統計 key 或頻率：
+
+| 新 ID | 家族 | 難度 | 來源定位 |
+|---|---|---|---|
+| `soc-a-u1-yap113mid-01` | `soc-a-u1-family-change` | 3 | 高雄永安 113 三上社會期中（康軒）p1 二.1，重寫比較基準 |
+| `soc-a-u4-yap114-01` | `soc-a-u4-school-public-property` | 3 | 高雄永安 114 三上社會期末（康軒）p1 I.10、p2 II.11 |
+
+兩卷都沒有校方答本，來源標 `text-evidence-only`；正答屬原創題本身，`freq` 維持 0。社會三上 90→92、自然社會總量 336→338；三上期末社會池（U3＋U4）44→45，難度 2 易／40 中／3 難。合併並部署前，正式站仍是 336 題。
+
 ## 歷屆研究續作（與正式題庫分開）
 
 [來源續作與紙筆練習](https://github.com/DX04L/LinFamily/blob/40c74fa790b2f2a907ffb3e3929fcf63b318952a/learn-hannah/school/GRADE3-2026-12-12-SOURCE-FOLLOWUP.md)已補彰化成功國小 112 三下翰林自然第三次評量。下表只將來源對照既有命題家族，不修改正式題目或新增考頻：

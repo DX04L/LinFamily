@@ -44,8 +44,10 @@ const originalUpper={
     "7d590f2b517f55d82547ef54ba82108fadace8b7c67582fac51b2391cac3a079"
   ]
 };
-const totals={science:{a:88,b:60},society:{a:90,b:98}};
-const added={science:{a:12,b:12},society:{a:10,b:14}};
+const totals={science:{a:88,b:60},society:{a:92,b:98}};
+const added={science:{a:12,b:12},society:{a:12,b:14}};
+// 2026-12-18: one verified Kaohsiung Yong'an-derived item appended to each of these units.
+const laterAdded={'soc-a-u1':1,'soc-a-u4':1};
 const groupCounts={science:{a:41,b:16},society:{a:34,b:29}};
 test('all four grade-three groups have exact totals, preserved originals, and valid candidate items',()=>{
   const seenId=new Set(),seenStem=new Set();
@@ -53,7 +55,7 @@ test('all four grade-three groups have exact totals, preserved originals, and va
   for(const subject of subjects)for(const [unit,,term] of S.all(subject)){
     const items=B.units[unit]||[];
     const oldCount=term==='a'?originalUpper[unit][0]:12;
-    const extra=subject==='science'?3:2;
+    const extra=(subject==='science'?3:2)+(laterAdded[unit]||0);
     assert.equal(items.length,oldCount+extra,unit);
     if(term==='a')assert.equal(crypto.createHash('sha256').update(JSON.stringify(items.slice(0,oldCount))).digest('hex'),originalUpper[unit][1],unit+' prior rows changed');
     counts[subject][term]+=items.length;expanded[subject][term]+=items.length-oldCount;
