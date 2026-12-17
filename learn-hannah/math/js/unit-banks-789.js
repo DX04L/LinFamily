@@ -72,4 +72,6 @@ function bank(unit,lv,data){
  }
  return B;
 }
-const slug=location.pathname.split('/').filter(Boolean).filter(x=>x!=='index.html').pop();if(!configs[slug])throw Error('Unknown unit');window.MATH_LESSON={...configs[slug],slug,bank:l=>bank(slug,l,window.MATH_SOURCE_DATA)};})();
+// Shared with the school mock exam, which reuses these builders without a unit page.
+window.MATH_UNIT_BANK_789=(slug,l)=>configs[slug]?bank(slug,l,window.MATH_SOURCE_DATA):[];
+const slug=location.pathname.split('/').filter(Boolean).filter(x=>x!=='index.html').pop();if(configs[slug])window.MATH_LESSON={...configs[slug],slug,bank:l=>bank(slug,l,window.MATH_SOURCE_DATA)};else if(!/\/school\//.test(location.pathname))throw Error('Unknown unit');})();
