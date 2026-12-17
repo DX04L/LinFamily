@@ -27,6 +27,9 @@ function expected(q,opts){let m;
   for(const f of ['5-compare','5-quad','5-class'])assert(fam.angle.has(f),f);for(const f of ['6-count','6-shape','6-order','6-perim-confuse'])assert(fam.area.has(f),f);
   for(const l of pools)for(const x of l.items){assert.equal(new Set(x.opts).size,x.opts.length,x.q);const e=expected(x.q,x.opts);if(['5-class','6-order','6-perim-confuse'].includes(x.f)||e!==null){assert.notEqual(e,null,'unverified template: '+x.q);assert.equal(x.ans,e,x.q);checked++;}}}
  assert(checked>=1500,'checked '+checked);
+ // Every math exam item carries a 1–3 level (Lv1–2/3/4–5); coverage keys are unaffected by levels.
+ const mlv=await pm.evaluate(()=>window.__inv.officialLessons.map(l=>({id:l[0],levels:window.__inv.math(l).map(q=>q.level)})));
+ for(const l of mlv){assert(l.levels.every(x=>[1,2,3].includes(x)),l.id+' missing math level');assert(new Set(l.levels).size>=2,l.id+' single level');}
  await pm.locator('#lessons').waitFor();for(const id of ['angle','area'])await pm.locator(`#lessons input[value="${id}"]`).check();
  await pm.locator('[name=mode][value=coverage]').check();await pm.locator('#start').click();await pm.locator('#exam-clock').waitFor();
  const paper=await pm.evaluate(()=>{const k=Object.keys(localStorage).find(k=>k.startsWith('school_exam_v1_')&&k.endsWith('_math'));return JSON.parse(localStorage.getItem(k)).active.result;});
@@ -37,5 +40,5 @@ function expected(q,opts){let m;
  // Science/society upper term: each unit now has at least two easy and two hard items, final pools included.
  for(const sub of ['science','society']){const p=await page(sub);const r=await p.evaluate(async sub=>{const out={};for(const l of window.__inv.officialLessons.filter(l=>l[2]==='a')){const pool=await window.__inv.contentBank(l[0]);out[l[0]]=pool.map(q=>q.level);}return out;},sub);
   for(const [id,levels] of Object.entries(r)){const n=k=>levels.filter(x=>x===k).length;assert(n(3)>=2,id+' hard');if(!/project/.test(id))assert(n(1)>=2,id+' easy');}}
- assert.deepEqual(errs,[]);console.log('PASS grade-3 gaps: '+checked+' angle/area items verified; Chinese levels; science/society easy-hard floors');
+ assert.deepEqual(errs,[]);console.log('PASS grade-3 gaps: '+checked+' angle/area items verified; math levels on all '+mlv.length+' units; Chinese levels; science/society easy-hard floors');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});
