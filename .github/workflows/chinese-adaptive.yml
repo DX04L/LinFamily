@@ -59,3 +59,4 @@ jobs:
           node tests/school-exam-ui.test.cjs
           node tests/math-3a-789-exam-20261218.test.cjs
           node tests/school-grade3-gaps-20261218.test.cjs
+          node tests/school-exam-figures-20261218.test.cjs
