@@ -17,7 +17,7 @@
   var CP = window.CLCPath || { mount: '', v: function (p) { return p; }, r: function (p) { return p; } };
   var SHELL_OK = location.origin === 'https://clc-dx04.pages.dev' || !!CP.mount;
   var mp = null, shell = null, frame = null, ab = null, mountGeneration = 0;
-  // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）；lf-dump.js 也看這個
+  // 一進來的網址參數先記下來（開框時會把網址改成 ?app=…，music=1、dump=1 會被洗掉）
   var START = window.lfStartSearch = location.search;
   var SV = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   var HOME = SV('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>');
