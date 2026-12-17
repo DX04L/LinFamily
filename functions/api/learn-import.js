@@ -2,7 +2,7 @@
 import { callAI, isAIConfigured } from '../_lib/ai-gateway.js';
 const FB_PROJECT='linfamily-31cb6';
 const FB_KEY='AIzaSyBPcURIjgwtEVi_nTaZT569e_nwJb4IsUs';
-const SUPER=['darren710404@gmail.com','darren.lin@twclc.org'];
+const SUPER=/*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
 const SKILLS=['sec','idea','chars','ci','poly','pun','split','doctor','make'];
 const LABELS={sec:'課文理解',idea:'歸納大意',chars:'生字字形',ci:'圈詞詞義',poly:'一字多音',pun:'諧音',split:'拆詞',doctor:'句子醫生',make:'句型造句'};
 const MODELS=['gemini-2.5-flash','gemini-3.5-flash-lite','gemini-3.5-flash'];

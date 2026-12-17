@@ -3,7 +3,7 @@ const money = new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD
 const dateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' });
 const form = $('entry-form'), entryDialog = $('entry-dialog');
 const entryFields = form.elements;
-const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
+const SUPERUSERS = /*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
 const LEGACY_OWNER = 'darren710404@gmail.com';
 const defaultLabels = ['零用錢', '獎學金'];
 const BANKS = Object.freeze({

@@ -45,7 +45,7 @@
       auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
     } catch (err) { console.warn('Firebase 無法啟動', err); }
 
-    const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
+    const SUPERUSERS = /*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
     const now = () => firebase.firestore.FieldValue.serverTimestamp();
     const users = () => db.collection('admin_users'), names = () => db.collection('admin_user_names');
     const secRef = () => db.collection('linfamily_settings').doc('security');
