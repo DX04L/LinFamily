@@ -44,7 +44,7 @@ const {chromium}=require('playwright');
    // Substitute only the host's concrete email policy with a synthetic one.
    // The full actual chat DOM and identity implementation are executed.
    const source=fs.readFileSync('js/lf-chat.js','utf8');
-   const chatSource=source.replace(/const SUP_EMAILS = \[[^\]]+\]/,"const SUP_EMAILS = ['one@example.test','two@example.test','three@example.test']");
+   const chatSource=source.replace(/const SUP_EMAILS = (?:\/\*@identity [^*]+\*\/)?\[[^\]]+\](?:\/\*@end\*\/)?/,"const SUP_EMAILS = ['one@example.test','two@example.test','three@example.test']");
    assert.notEqual(chatSource,source);
    await page.addScriptTag({content:chatSource});
    await page.evaluate(()=>{window.chat=lfChatInit(document.getElementById('chat'),{db,desktop:document.getElementById('desktop'),toast(){},tabDot(){}})});
