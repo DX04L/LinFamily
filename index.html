@@ -1193,6 +1193,44 @@
       selectTab: tab => tb.setTab(tab, true),
       prepareTab: tab => tab === 'family' ? window.lfChatApi?.prepareSwipe?.() : desk.relayout()
     });
+    // 電腦版：滑鼠移到畫面左右邊緣，才淡淡出現 ‹ › 箭頭，在 Home 與 Family 之間切換（樣式、大小、位置同 DX 的 clc-edge-arrow）。
+    // 只在 Home／Family 兩個分頁出現；之後加新分頁，把它加進 ARROW_TABS 即可。
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const ARROW_TABS = ['apps', 'family'];
+      const welcomeEl = document.getElementById('lfWelcome');
+      const canArrow = () => ARROW_TABS.includes(curTab) && !!welcomeEl && welcomeEl.hidden &&
+        !document.querySelector('dialog[open], .is-dragging, #lfMenu:not([hidden])');
+      const other = () => (curTab === 'apps' ? 'family' : 'apps');
+      const mk = side => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'clc-edge-arrow'; b.textContent = side === 'left' ? '‹' : '›';
+        b.style.cssText = `position:fixed;top:60px;${side}:0;transform:translate(${side === 'left' ? '-100%' : '100%'},0);z-index:2147482000;width:40px;height:72px;border:0;` +
+          `border-radius:${side === 'left' ? '0 14px 14px 0' : '14px 0 0 14px'};padding:0;` +
+          'background:rgba(15,23,42,.35);color:#fff;font:400 34px/1 Arial,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s ease-out,background .15s;';
+        b.dataset.side = side;
+        b.addEventListener('mouseenter', () => { b.style.background = 'rgba(15,23,42,.6)'; });
+        b.addEventListener('mouseleave', () => { b.style.background = 'rgba(15,23,42,.35)'; });
+        b.addEventListener('click', () => { if (canArrow()) { hideArrows(); tb.setTab(other(), true); } });
+        document.documentElement.appendChild(b);
+        return b;
+      };
+      const arrowL = mk('left'), arrowR = mk('right');
+      const showArrow = (b, on) => {
+        b.style.opacity = on ? '.75' : '0'; b.style.pointerEvents = on ? 'auto' : 'none';
+        b.style.transform = `translate(${on ? '0' : (b.dataset.side === 'left' ? '-100%' : '100%')},0)`;
+        if (on) b.style.top = ((document.getElementById('lfToolbar')?.getBoundingClientRect().bottom || 48) + 10) + 'px';
+      };
+      function hideArrows() { showArrow(arrowL, false); showArrow(arrowR, false); }
+      const EDGE = 72; // 離邊緣多少 px 內才出現
+      document.addEventListener('mousemove', e => {
+        if (!canArrow()) return hideArrows();
+        const label = '切換到 ' + (other() === 'family' ? 'Family' : 'Home');
+        arrowL.title = arrowR.title = label; arrowL.setAttribute('aria-label', label); arrowR.setAttribute('aria-label', label);
+        showArrow(arrowL, e.clientX <= EDGE);
+        showArrow(arrowR, e.clientX >= innerWidth - EDGE);
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', hideArrows);
+    }
     // 家庭留言板（Family 分頁）：有新訊息時 Family 分頁標籤亮紅點
     window.lfChatApi = db && window.lfChatInit ? window.lfChatInit($('lfChat'), { db, desktop: $('lfFamilyDesk'), toast, badgeExtra: () => { try { return newApps().length; } catch (_) { return 0; } }, tabDot: on => {
       const b = $('lfToolbar').querySelector('.lfc-tabdot')?.parentElement || Array.from($('lfToolbar').querySelectorAll('button, [role="tab"]')).find(x => x.textContent.trim() === 'Family'); // 已有紅點時文字會變成「Family1」，先找紅點
