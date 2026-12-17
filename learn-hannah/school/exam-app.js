@@ -57,6 +57,12 @@ for(let lv=1;lv<=5;lv++)for(const b of window.MATH_PAIRED_BUILDERS?.(u,lv)||[])f
 if(u>=1&&u<=4){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of First3ABank(u,lv)){let q=b.build();if(q.type==='choice')mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex,b.key,lv);else mk(q.parentPatternId,b.skill,q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,lv);}return out;}
 if(u>=35&&u<=39){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of Final3BBank(u-30,lv)){let q=b.build();if(q.type==='choice')mk(q.parentPatternId,b.skill,q.examText||q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex,b.key,lv);else mk(q.parentPatternId,b.skill,q.examText||q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,lv);}return out;}
 if(u>=32&&u<=34){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of Midterm3BBank(u-30,lv)){let q=b.build();if(q.type==='choice'){mk(q.parentPatternId,b.skill,q.examText||q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex,b.key,lv);}else if(q.type==='number'){mk(q.parentPatternId,b.skill,q.examText||q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,lv);}}return out;}
+if(u>=7&&u<=9&&window.MATH_UNIT_BANK_789){
+ // Keep the original quick templates below, then add the unit app's own choice/number builders.
+ // Families follow the research pattern bank; unmatched builders get a unit-scoped family.
+ // Picture-based items stay in the unit app because the exam renders text only.
+ for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of window.MATH_UNIT_BANK_789(id,lv).concat(window.MATH_PATTERN_BUILDERS?.(u,lv)||[])){const q=b.build(),p=q.parentPatternId||window.MATH_PATTERN_MATCH?.(u,b.key)?.[0]?.patternId||u+'-'+b.key.replace(/^curr-/,'');if(q.media)continue;if(q.type==='choice')mk(p,b.skill,q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex,b.key,lv);else if(q.type==='number')mk(p,b.skill,q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,lv);}
+}
 if(u===31){for(let i=0;i<10;i++)for(let lv=1;lv<=5;lv++)for(const b of FractionAddBank(lv)){let q=b.build();mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,i)=>i!==q.a),q.ex);}return out;}
 for(let i=0;i<60;i++){let a=R(2,12),b=R(2,12),d=R(3,12),n=R(1,d-1),k=R(2,9);
 if(u===5){mk('5-compare','compare','兩個角張開程度相同，第一個角的邊長 '+a+' 公分，第二個角的邊長 '+b+' 公分。哪個角較大？','一樣大',['第一個','第二個'],'角大小與邊長無關。');mk('5-quad','shape','四邊都是 '+a+' 公分、四個角都是直角的圖形是？','正方形',['三角形','圓形','一般菱形'],'四邊等長且四角直角。');}
