@@ -81,7 +81,7 @@ test('upstream denial, redirects, and nonconfirmation stay fail-closed without r
  }
 });
 test('ordinary LF and DX pages do not load the diagnostic script or replace existing Brain Dump entry',()=>{
- assert.match(main,/js\/lf-dump\.js\?v=20261213-reminder-candidate/);
+ assert.match(main,/brain-dump\/pinky-launcher\.js\?v=\d+/);
  const loader=main.match(/<!-- Temporary LF-owned authorization diagnostic[^]*?<script>([^]*?)<\/script>/)?.[1];
  assert.ok(loader);
  for(const [url,count] of [[site+'/',0],[site+'/?dump=1',0],['https://clc-dx04.pages.dev/lf/?dump-auth=1',0],[marker,1]]){

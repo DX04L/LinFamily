@@ -95,5 +95,5 @@ test('ordinary LF/DX, alternate old route, and mixed query never load the client
  for(const url of [lf+'/',lf+'/?dump=1',lf+'/?dump-auth=1',lf+'/?dump=probe&extra=1','https://clc-dx04.pages.dev/lf/?dump=probe']){
   const r=await uiFixture(url);assert.equal(r.nodes.length,0);assert.equal(r.hits.length,0);
  }
- const index=await read('index.html');assert.match(index,/js\/lf-dump\.js\?v=20261213-reminder-candidate/);assert.match(index,/location\.search === '\?dump=probe'/);
+ const index=await read('index.html');assert.match(index,/brain-dump\/pinky-launcher\.js\?v=\d+/);assert.match(index,/location\.search === '\?dump=probe'/);
 });
