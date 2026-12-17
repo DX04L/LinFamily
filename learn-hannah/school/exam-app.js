@@ -8,6 +8,7 @@ function questionText(value) {
    ? text.replace(/(\p{Script=Han})\{(\d)\}/gu, (_, char, n) => char + String.fromCodePoint(0xE01E0 + Number(n)))
    : text;
 }
+function figureHtml(q){const svg=q.fig&&window.ExamFigures?ExamFigures.draw(q.fig):'';return svg?'<div class="exam-fig">'+svg+'</div>':'';}
 const officialLessons=SchoolSubjects.isNew(sub)?SchoolSubjects.all(sub).filter(l=>SchoolSubjects.ready.includes(l[0])):sub==='math'?[["a-u1","一、10000以內的數（試行）","a",1],["a-u2","二、四位數的加減（試行）","a",2],["a-u3","三、毫米（試行）","a",3],["a-u4","四、乘法（試行）","a",4],['angle','五、角','a',5],['area','六、面積','a',6],['division','七、除法','a',7],['capacity','八、公升和毫升','a',8],['fraction','九、分數','a',9],['fraction-add','一、分數的加減（試行）','b',31],['b-division','二、除法（試行）','b',32],['b-pattern','三、尋找規律（試行）','b',33],['b-weight','四、公斤和公克（試行）','b',34],["b-decimal","五、小數（試行）","b",35],["b-circle","六、圓（試行）","b",36],["b-multiply-divide","七、乘法與除法（試行）","b",37],["b-time","八、時間（試行）","b",38],["b-statistics","九、統計表（試行）","b",39]]:[["l01","第1課 你好，新朋友（試行）","a"],["l02","第2課 我們的約定（試行）","a"],["l03","第3課 下課十分鐘（試行）","a"],["l04","第4課 一顆黑點（試行）","a"],["l05","第5課 火大了（試行）","a"],["l06","第6課 我該怎麼辦？（試行）","a"],["l07","第7課 最年輕的奶奶（試行）","a"],["l08","第8課 魔「髮」哥哥","a"],["l09","第9課 穿白袍的醫生伯伯","a"],["l10","第10課 唉呀！誤會大了（試行）","a"],["l11","第11課 石虎的告白","a"],["l12","第12課 昆蟲的保命妙招","a"],["b-l01","第1課 最美的模樣（試行）","b"],["b-l02","第2課 玩玩具（試行）","b"],["b-l03","第3課 愛玉的變身術（試行）","b"],["b-l04","第4課 楊修猜字（試行）","b"],["b-l05","第5課 唱反調（試行）","b"],["b-l06","第6課 一飛沖天（試行）","b"],["b-l07","第7課 井仔腳鹽田（試行）","b"],["b-l08","第8課 和魚一起游泳（試行）","b"],["b-l09","第9課 三峽老街樂藍染（試行）","b"],["b-l10","第10課 地球的眼淚（試行）","b"],["b-l11","第11課 枯木是大飯店（試行）","b"],["b-l12","第12課 騎樓（試行）","b"]];
 if(sub==='chinese')root.classList.add('edu-chinese-exam');
 document.querySelector('header a').href=SchoolSubjects.isNew(sub)?'subject.html?subject='+sub:sub==='math'?'../math/':'../chinese/3gd/';
@@ -53,7 +54,7 @@ return out;
 }
 const patterns=window.MATH_PATTERN_BANK.patterns;
 function math(l){let [id,name,term,u]=l,out=[];// levelOnly records a builder's Lv1–5 without touching coverage keys; level maps Lv1–2/3/4–5 to 1/2/3.
-const mk=(p,skill,q,yes,no,ex,builderKey,difficulty,levelOnly)=>{const lv5=Number.isInteger(difficulty)?difficulty:levelOnly;let opts=[String(yes),...new Set(no.map(String).filter(x=>x!==String(yes)))];if(opts.length<2)return;let f=patterns.find(x=>x.patternId===p);const type=builderKey||skill||p,suffix='-'+difficulty,coverage=Number.isInteger(difficulty)&&difficulty>=1&&difficulty<=5&&type.endsWith(suffix)?type.slice(0,-suffix.length):type;out.push(attach({id:id+'-'+out.length,lesson:id,family:p,coverageKey:p+'__'+coverage,q,opts,a:0,ex,...(Number.isInteger(lv5)&&lv5>=1&&lv5<=5?{mathLevel:lv5,level:lv5<=2?1:lv5===3?2:3}:{}),freq:f?.frequency||0,researchPriority:window.MATH_PAIRED_PRIORITY?.(u,builderKey||'')||0},'math__'+id+'__'+p,'math__'+id+'__'+skill));};
+const mk=(p,skill,q,yes,no,ex,builderKey,difficulty,levelOnly,fig)=>{const lv5=Number.isInteger(difficulty)?difficulty:levelOnly;let opts=[String(yes),...new Set(no.map(String).filter(x=>x!==String(yes)))];if(opts.length<2)return;let f=patterns.find(x=>x.patternId===p);const type=builderKey||skill||p,suffix='-'+difficulty,coverage=Number.isInteger(difficulty)&&difficulty>=1&&difficulty<=5&&type.endsWith(suffix)?type.slice(0,-suffix.length):type;out.push(attach({id:id+'-'+out.length,lesson:id,family:p,coverageKey:p+'__'+coverage,q,opts,a:0,ex,...(fig?{fig}:{}),...(Number.isInteger(lv5)&&lv5>=1&&lv5<=5?{mathLevel:lv5,level:lv5<=2?1:lv5===3?2:3}:{}),freq:f?.frequency||0,researchPriority:window.MATH_PAIRED_PRIORITY?.(u,builderKey||'')||0},'math__'+id+'__'+p,'math__'+id+'__'+skill));};
 for(let lv=1;lv<=5;lv++)for(const b of window.MATH_PAIRED_BUILDERS?.(u,lv)||[])for(let i=0;i<12;i++){const q=b.build();mk(q.parentPatternId,b.skill,q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,undefined,lv);}
 if(u>=1&&u<=4){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of First3ABank(u,lv)){let q=b.build();if(q.type==='choice')mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex,b.key,lv);else mk(q.parentPatternId,b.skill,q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,lv);}return out;}
 if(u>=35&&u<=39){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of Final3BBank(u-30,lv)){let q=b.build();if(q.type==='choice')mk(q.parentPatternId,b.skill,q.examText||q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex,b.key,lv);else mk(q.parentPatternId,b.skill,q.examText||q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,lv);}return out;}
@@ -69,7 +70,7 @@ for(let i=0;i<60;i++){let a=R(2,12),b=R(2,12),d=R(3,12),n=R(1,d-1),k=R(2,9);
 if(u===5){mk('5-compare','compare','兩個角張開程度相同，第一個角的邊長 '+a+' 公分，第二個角的邊長 '+b+' 公分。哪個角較大？','一樣大',['第一個','第二個'],'角大小與邊長無關。',undefined,undefined,1);mk('5-quad','shape','四邊都是 '+a+' 公分、四個角都是直角的圖形是？','正方形',['三角形','圓形','一般菱形'],'四邊等長且四角直角。',undefined,undefined,1);}
 if(u===6){mk('6-count','count','每格 1 平方公分，有 '+a+' 個完整格及 '+2*b+' 個半格，總面積？',a+b,[a+2*b,a,b],'兩個半格合成一格。',undefined,undefined,2);mk('6-shape','shape','兩張不重疊紙片面積分別為 '+a+'、'+b+' 平方公分，拼合後面積？',a+b,[a*b,a,b],'面積相加。',undefined,undefined,2);}
 // 2026-12-18: text-only templates for research families that the quick templates above missed.
-// Picture-based angle and area items stay in the unit apps.
+// 2026-12-18 figures: picture items carry a short `fig` spec drawn by exam-figures.js; papers save the spec, not the image.
 if(u===5){const h=[1,2,3,4,5,9,10,11][R(0,7)],small=Math.min(h,12-h)*30,cls=small<90?'比直角小':small===90?'直角':'比直角大';mk('5-class','class','時鐘在 '+h+' 點整時，長針和短針夾出比較小的那個角，和直角比起來是？',cls,['比直角小','直角','比直角大'].filter(x=>x!==cls),'每一大格是 30 度，'+h+' 點整兩針之間較小的角是 '+small+' 度；直角是 90 度。','clock',undefined,3);
 const side=['內側','正好在三角板的另一邊上','外側'][R(0,2)],ans={'內側':'比直角小','正好在三角板的另一邊上':'直角','外側':'比直角大'}[side];mk('5-class','class','把三角板的直角頂點對準一個角的頂點，一邊貼齊。角的另一邊落在三角板直角的'+side+'，這個角是？',ans,['比直角小','直角','比直角大'].filter(x=>x!==ans),'另一邊在直角內側是比直角小，重合是直角，在外側是比直角大。','triangle-ruler',undefined,2);
 mk('5-class','class',['長方形','正方形'][R(0,1)]+'有幾個直角？','4',['2','3','0'],'長方形和正方形的 4 個角都是直角。','count-right',undefined,1);
@@ -80,6 +81,23 @@ mk('6-order','order','每格 1 平方公分，兩個半格合成一格。'+names
 let L1,W1,L2,W2;do{L1=R(3,9);W1=R(1,L1-1);const p=L1+W1;L2=R(Math.floor(p/2)+1,p-1);W2=p-L2;}while(W2<1||L2===L1||L2*W2===L1*W1);
 mk('6-perim-confuse','perimeter','長方形甲長 '+L1+' 公分、寬 '+W1+' 公分；長方形乙長 '+L2+' 公分、寬 '+W2+' 公分。哪個說法正確？','周長相同，但面積不同',['周長相同，所以面積一定相同','面積相同，但周長不同','周長和面積都不同'],'兩個周長都是 '+2*(L1+W1)+' 公分；面積分別是 '+L1*W1+' 和 '+L2*W2+' 平方公分。','same-perimeter',undefined,4);
 mk('6-perim-confuse','unit','邊長 '+a+' 公分的正方形，面積是多少？',a*a+' 平方公分',[a*a+' 公分',4*a+' 公分',4*a+' 平方公分'],a+'×'+a+'＝'+a*a+'，面積單位是平方公分；'+4*a+' 公分是周長。','square-area',undefined,3);}
+if(u===5&&window.ExamFigures){const d=[30,45,60,90,120,135,150][R(0,6)],cls=d<90?'比直角小':d===90?'直角':'比直角大';
+mk('5-class','class','看圖，這個角和直角比起來是？',cls,['比直角小','直角','比直角大'].filter(x=>x!==cls),'把三角板的直角對準這個角的頂點和一條邊，另一條邊'+(d<90?'落在直角內側，比直角小':d===90?'剛好和直角重合，是直角':'落在直角外側，比直角大')+'。','pic-classify',undefined,2,'ang|'+d+','+R(0,11)*30+','+R(40,56));
+const ds=[30,50,70,95,115,140].sort(()=>Math.random()-.5).slice(0,4),lens=[56,50,44,38].sort(()=>Math.random()-.5),big=ds.indexOf(Math.max(...ds)),shortest=lens.indexOf(38);[lens[big],lens[shortest]]=[lens[shortest],lens[big]];
+mk('5-compare','compare','看圖，哪一個角最大？','角'+(big+1),[1,2,3,4].filter(n=>n!==big+1).map(n=>'角'+n),'角的大小看兩條邊張開的程度，和邊畫得多長無關；角'+(big+1)+'張得最開。','pic-compare',undefined,3,'ang|'+ds.map((x,j)=>x+','+R(0,11)*30+','+lens[j]).join(';'));
+const e=[40,60,80,100,120][R(0,4)];mk('5-compare','compare','看圖，角1 和角2 哪一個比較大？','一樣大',['角1','角2'],'兩個角張開的程度一樣，只是邊畫的長短不同，所以一樣大。','pic-equal',undefined,3,'ang|'+e+','+R(0,11)*30+',58;'+e+','+R(0,11)*30+',30');
+const x0=R(0,2),y0=R(0,1),w=R(3,5),h=R(2,4),sh=[['4',[[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]]],['2',[[x0,y0],[x0+w-1,y0],[x0+w+1,y0+h],[x0,y0+h]]],['1',[[x0,y0],[x0,y0+h],[x0+w,y0+h]]],['0',[[x0+1,y0],[x0+w+1,y0],[x0+w,y0+h],[x0,y0+h]]]][R(0,3)];
+mk('5-class','class','看點格紙上的圖形，它有幾個直角？',sh[0],['4','2','1','0'].filter(x=>x!==sh[0]),'沿著格線的橫邊和直邊相交，才是直角；可以用三角板的直角對對看。','pic-count-right',undefined,2,'poly|'+sh[1].map(p=>p.join(',')).join(' '));
+const qw=R(3,6),qh=R(2,4),rect=qw!==qh&&R(0,1)===0,qp=rect?[[1,1],[1+qw,1],[1+qw,1+qh],[1,1+qh]]:[[2,1],[2+qw,1],[1+qw,1+qh],[1,1+qh]];
+mk('5-quad','shape','看點格紙上的圖形，它是哪一種？',rect?'長方形':'都不是',['正方形','長方形','都不是'].filter(x=>x!==(rect?'長方形':'都不是')),rect?'四個角都是直角，但長邊和短邊不一樣長，所以是長方形。':'它的角不是直角，所以不是正方形，也不是長方形。','pic-quad',undefined,2,'poly|'+qp.map(p=>p.join(',')).join(' '));}
+if(u===6&&window.ExamFigures){const gw=R(3,7),gh=R(2,5),cells=Array.from({length:gh},()=>Array(gw).fill('1')),pos=[...Array(gw*gh).keys()].sort(()=>Math.random()-.5),blanks=R(1,3),halves=2*R(0,gw*gh-blanks>=5?2:1);pos.slice(0,blanks).forEach(k=>cells[k/gw|0][k%gw]='0');pos.slice(blanks,blanks+halves).forEach(k=>cells[k/gw|0][k%gw]=R(0,1)?'h':'j');
+const full=gw*gh-blanks-halves,area=full+halves/2;mk('6-count','count','看圖，每格 1 平方公分，綠色部分的面積是多少平方公分？',area,[full+halves,full,area+1,gw*gh],halves?'兩個半格合成 1 格：'+full+' 個整格和 '+halves+' 個半格，'+full+'＋'+halves/2+'＝'+area+' 平方公分。':'數一數，共 '+area+' 個綠色整格，'+area+' 平方公分。','pic-count',undefined,halves?2:1,'grid|'+cells.map(r=>r.join('')).join('/'));
+const nm=['甲','乙','丙','丁'];let shapes;do{shapes=nm.map(()=>{const w=R(2,5),h=R(2,4),k=R(0,Math.min(2,w-1)),rs=Array.from({length:h},(_,y)=>y===h-1?'1'.repeat(w-k)+'0'.repeat(k):'1'.repeat(w));return {rs,box:w*h,area:w*h-k};});}while(new Set(shapes.map(x=>x.area)).size<4);
+const up=R(0,1)===0,ix=[0,1,2,3],ord=[...ix].sort((x,y)=>up?shapes[x].area-shapes[y].area:shapes[y].area-shapes[x].area),sym=up?'＜':'＞',t=o=>o.map(j=>nm[j]).join(sym),sw=[...ord];[sw[1],sw[2]]=[sw[2],sw[1]];const sw2=[...ord];[sw2[0],sw2[1]]=[sw2[1],sw2[0]];
+const figs='grid|'+shapes.map((x,j)=>nm[j]+':'+x.rs.join('/')).join(';');
+mk('6-order','order','看圖，每格 1 平方公分。把甲、乙、丙、丁的面積'+(up?'由小排到大':'由大排到小')+'，正確的是？',t(ord),[t([...ord].reverse()),t(sw),t(sw2)],nm.map((n,j)=>n+' '+shapes[j].area+' 平方公分').join('，')+'。','pic-order',undefined,4,figs);
+const pairs=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)pairs.push([i,j]);const sum=p=>shapes[p[0]].area+shapes[p[1]].area,good=pairs.filter(p=>pairs.filter(q=>sum(q)===sum(p)).length===1);
+if(good.length){const pr=good[R(0,good.length-1)],lab=p=>nm[p[0]]+'和'+nm[p[1]];mk('6-shape','shape','看圖，每格 1 平方公分。哪兩張紙片的面積合起來是 '+sum(pr)+' 平方公分？',lab(pr),pairs.filter(p=>p!==pr).sort(()=>Math.random()-.5).slice(0,3).map(lab),lab(pr)+'：'+shapes[pr[0]].area+'＋'+shapes[pr[1]].area+'＝'+sum(pr)+' 平方公分。','pic-pair',undefined,4,figs);}}
 if(u===7){let rem=R(0,d-1);mk('7-compute','calc',(d*k+rem)+' ÷ '+d+' 的商和餘數？',k+' 餘 '+rem,[k+1+' 餘 '+rem,k+' 餘 '+(rem+1),k-1+' 餘 '+rem],'除數×商＋餘數＝被除數。',undefined,undefined,3);mk('7-application','apply','有 '+(d*k+rem)+' 個球，每袋裝 '+d+' 個，至少需要幾袋？',k+(rem>0?1:0),[k,k+2,k-1],'有餘數就要再用一袋。',undefined,undefined,4);}
 if(u===8){let ml=R(1,999);mk('8-convert','convert',a+' 公升 '+ml+' 毫升等於多少毫升？',a*1000+ml,[a*100+ml,a+ml,a*1000-ml],'1 公升＝1000 毫升。','curr-combine',undefined,2);mk('8-calc','calc',a+' 公升加 '+b+' 公升是多少毫升？',(a+b)*1000,[(a+b)*100,a+b,a*1000+b],'先相加再換算。',undefined,undefined,3);}
 if(u===9){mk('9-symbol','symbol','一個整體平分 '+d+' 份，取 '+n+' 份，表示多少？',n+'/'+d,[d+'/'+n,n+'/'+(d+1),d+'/'+d],'分母表示等分數。',undefined,undefined,1);mk('9-quantity','quantity','一盒 '+d*k+' 顆球平分 '+d+' 份，取 '+n+'/'+d+' 盒，取幾顆？',n*k,[n,d*k,k],'每份 '+k+' 顆，取 '+n+' 份。',undefined,undefined,3);}}
@@ -178,7 +196,7 @@ function paper(session) {
    const q = questions[current];
    const optionFont = q.plain || q.optsPlain ? 'plain' : 'zy';
    currentLabel.textContent = current + 1;
-   question.innerHTML = `<h2 class="exam-question ${q.plain ? 'plain' : 'zy'}" tabindex="-1">${questionText(q.q)}</h2>
+   question.innerHTML = `<h2 class="exam-question ${q.plain ? 'plain' : 'zy'}" tabindex="-1">${questionText(q.q)}</h2>${figureHtml(q)}
      ${q.opts.map((option, index) => `<label class="exam-opt">
        <input type="radio" name="answer" value="${index}" ${ans[current] === index ? 'checked' : ''}>
        <span class="${optionFont}">${questionText(option)}</span>
@@ -254,7 +272,7 @@ function review(p, note = '歷次試卷') {
  p.questions.forEach((q, index) => {
    const question = `<article class="card zy exam-review">
      <h4>第 ${index + 1} 題</h4>
-     <p>${questionText(q.q)}</p>
+     <p>${questionText(q.q)}</p>${figureHtml(q)}
      <p>你的答案：${questionText(q.opts[q.selected] ?? '未作答')}</p>
      <p>正確答案：${questionText(q.opts[q.a])}</p>
      ${q.ex ? `<p>解析：${questionText(q.ex)}</p>` : ''}
