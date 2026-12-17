@@ -36,7 +36,7 @@ const json=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)th
 async function chinese(id){
 const bank=await json('../chinese/3gd/question-bank/'+id+'.json'),L=await json('../chinese/3gd/lessons/'+id+'.json'),out=[];
 if(bank.schema==='edu-practice-bank-v1'){L.practiceBank=bank;for(const q of LearnChineseAdaptive.pool(L).filter(q=>q.t==='choice')){const k='chinese__'+id+'__'+(q.familyId||q.parentPatternId||q.id);out.push(attach({...q,id:id+'-'+q.id,lesson:id,family:q.familyId||q.parentPatternId||q.id,coverageKey:q.parentPatternId||q.familyId||q.id.replace(/-\d+$/,''),freq:0,researchPriority:q.patternPriority||0},k,'chinese__'+id+'__'+q.id));}}else {
-for(const e of bank.items)for(const x of [{id:e.id,question:e.question},...(e.derived||[])]){const q=x.question;if(q.t!=='choice')continue;out.push(attach({...q,id:x.id,lesson:id,family:e.id,coverageKey:e.parentPatternId||q.parentPatternId||e.id,freq:new Set((e.sources||[]).map(s=>s.source)).size},'chinese__'+id+'__'+e.id,'chinese__'+id+'__'+x.id));}
+for(const e of bank.items)for(const x of [{id:e.id,question:e.question},...(e.derived||[])]){const q=x.question;if(q.t!=='choice')continue;out.push(attach({...q,level:q.level??x.level??e.level,id:x.id,lesson:id,family:e.id,coverageKey:e.parentPatternId||q.parentPatternId||e.id,freq:new Set((e.sources||[]).map(s=>s.source)).size},'chinese__'+id+'__'+e.id,'chinese__'+id+'__'+x.id));}
 // Include independently traceable pattern-bank choices already used by the lesson.
 // Keep existing external item IDs and order; namespace only the newly reachable items.
 const existing=new Set(out.map(q=>q.q)), evidence=new Set((L.patternBank?.patterns||[]).filter(p=>p.evidence?.some(e=>e.locator&&L.patternBank.sources?.[e.sourceId])).map(p=>p.patternId));
@@ -67,6 +67,18 @@ if(u===31){for(let i=0;i<10;i++)for(let lv=1;lv<=5;lv++)for(const b of FractionA
 for(let i=0;i<60;i++){let a=R(2,12),b=R(2,12),d=R(3,12),n=R(1,d-1),k=R(2,9);
 if(u===5){mk('5-compare','compare','兩個角張開程度相同，第一個角的邊長 '+a+' 公分，第二個角的邊長 '+b+' 公分。哪個角較大？','一樣大',['第一個','第二個'],'角大小與邊長無關。');mk('5-quad','shape','四邊都是 '+a+' 公分、四個角都是直角的圖形是？','正方形',['三角形','圓形','一般菱形'],'四邊等長且四角直角。');}
 if(u===6){mk('6-count','count','每格 1 平方公分，有 '+a+' 個完整格及 '+2*b+' 個半格，總面積？',a+b,[a+2*b,a,b],'兩個半格合成一格。');mk('6-shape','shape','兩張不重疊紙片面積分別為 '+a+'、'+b+' 平方公分，拼合後面積？',a+b,[a*b,a,b],'面積相加。');}
+// 2026-12-18: text-only templates for research families that the quick templates above missed.
+// Picture-based angle and area items stay in the unit apps.
+if(u===5){const h=[1,2,3,4,5,9,10,11][R(0,7)],small=Math.min(h,12-h)*30,cls=small<90?'比直角小':small===90?'直角':'比直角大';mk('5-class','class','時鐘在 '+h+' 點整時，長針和短針夾出比較小的那個角，和直角比起來是？',cls,['比直角小','直角','比直角大'].filter(x=>x!==cls),'每一大格是 30 度，'+h+' 點整兩針之間較小的角是 '+small+' 度；直角是 90 度。','clock');
+const side=['內側','正好在三角板的另一邊上','外側'][R(0,2)],ans={'內側':'比直角小','正好在三角板的另一邊上':'直角','外側':'比直角大'}[side];mk('5-class','class','把三角板的直角頂點對準一個角的頂點，一邊貼齊。角的另一邊落在三角板直角的'+side+'，這個角是？',ans,['比直角小','直角','比直角大'].filter(x=>x!==ans),'另一邊在直角內側是比直角小，重合是直角，在外側是比直角大。','triangle-ruler');
+mk('5-class','class',['長方形','正方形'][R(0,1)]+'有幾個直角？','4',['2','3','0'],'長方形和正方形的 4 個角都是直角。','count-right');
+mk('5-compare','compare','把一個角的兩條邊都延長 '+a+' 公分，張開的程度不變，這個角會？','不變',['變大','變小'],'角的大小看兩邊張開的程度，和邊的長短無關。','extend');}
+if(u===6){const names=['甲','乙','丙','丁'];let full,half,area;do{full=names.map(()=>R(4,12));half=names.map(()=>2*R(0,3));area=full.map((f,j)=>f+half[j]/2);}while(new Set(area).size<4||new Set(full).size<4||names.map((_,j)=>j).sort((x,y)=>full[x]-full[y]).join()===names.map((_,j)=>j).sort((x,y)=>area[x]-area[y]).join());
+const up=R(0,1)===0,ord=names.map((_,j)=>j).sort((x,y)=>up?area[x]-area[y]:area[y]-area[x]),sym=up?'＜':'＞',txt=o=>o.map(j=>names[j]).join(sym),byFull=names.map((_,j)=>j).sort((x,y)=>up?full[x]-full[y]:full[y]-full[x]),swap=[...ord];[swap[1],swap[2]]=[swap[2],swap[1]];
+mk('6-order','order','每格 1 平方公分，兩個半格合成一格。'+names.map((n,j)=>n+'有 '+full[j]+' 個完整格'+(half[j]?'和 '+half[j]+' 個半格':'')).join('，')+'。把面積'+(up?'由小排到大':'由大排到小')+'，正確的是？',txt(ord),[txt([...ord].reverse()),txt(byFull),txt(swap)],names.map((n,j)=>n+' '+area[j]+' 平方公分').join('，')+'。','order');
+let L1,W1,L2,W2;do{L1=R(3,9);W1=R(1,L1-1);const p=L1+W1;L2=R(Math.floor(p/2)+1,p-1);W2=p-L2;}while(W2<1||L2===L1||L2*W2===L1*W1);
+mk('6-perim-confuse','perimeter','長方形甲長 '+L1+' 公分、寬 '+W1+' 公分；長方形乙長 '+L2+' 公分、寬 '+W2+' 公分。哪個說法正確？','周長相同，但面積不同',['周長相同，所以面積一定相同','面積相同，但周長不同','周長和面積都不同'],'兩個周長都是 '+2*(L1+W1)+' 公分；面積分別是 '+L1*W1+' 和 '+L2*W2+' 平方公分。','same-perimeter');
+mk('6-perim-confuse','unit','邊長 '+a+' 公分的正方形，面積是多少？',a*a+' 平方公分',[a*a+' 公分',4*a+' 公分',4*a+' 平方公分'],a+'×'+a+'＝'+a*a+'，面積單位是平方公分；'+4*a+' 公分是周長。','square-area');}
 if(u===7){let rem=R(0,d-1);mk('7-compute','calc',(d*k+rem)+' ÷ '+d+' 的商和餘數？',k+' 餘 '+rem,[k+1+' 餘 '+rem,k+' 餘 '+(rem+1),k-1+' 餘 '+rem],'除數×商＋餘數＝被除數。');mk('7-application','apply','有 '+(d*k+rem)+' 個球，每袋裝 '+d+' 個，至少需要幾袋？',k+(rem>0?1:0),[k,k+2,k-1],'有餘數就要再用一袋。');}
 if(u===8){let ml=R(1,999);mk('8-convert','convert',a+' 公升 '+ml+' 毫升等於多少毫升？',a*1000+ml,[a*100+ml,a+ml,a*1000-ml],'1 公升＝1000 毫升。','curr-combine');mk('8-calc','calc',a+' 公升加 '+b+' 公升是多少毫升？',(a+b)*1000,[(a+b)*100,a+b,a*1000+b],'先相加再換算。');}
 if(u===9){mk('9-symbol','symbol','一個整體平分 '+d+' 份，取 '+n+' 份，表示多少？',n+'/'+d,[d+'/'+n,n+'/'+(d+1),d+'/'+d],'分母表示等分數。');mk('9-quantity','quantity','一盒 '+d*k+' 顆球平分 '+d+' 份，取 '+n+'/'+d+' 盒，取幾顆？',n*k,[n,d*k,k],'每份 '+k+' 顆，取 '+n+' 份。');}}
