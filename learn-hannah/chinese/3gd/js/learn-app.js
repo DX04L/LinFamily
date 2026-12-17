@@ -9,7 +9,7 @@
   const $ = s => document.querySelector(s);
   const app = $('#app');
   const APP_VER = '20261209-paired6';
-  const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
+  const SUPERUSERS = /*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
   const store = {
@@ -586,8 +586,7 @@
     ov.innerHTML = `<div class="cb-stars">${stars}</div><div class="cb-text">${big ? '🏆 ' : ''}${pick(cheer ? ENCOURAGE : CHEERS)}</div>
       <img class="cb-one" src="${STK}${img}.webp" alt="">`;
     document.body.append(ov);
-    const off = () => ov.remove();
-    ov.onclick = off; setTimeout(off, big ? 4200 : 3400);
+    setTimeout(() => ov.remove(), big ? 4200 : 3400);
   }
 
   // ---------- 闖關 ----------

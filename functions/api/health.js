@@ -3,7 +3,7 @@ import { callAI, isAIConfigured } from '../_lib/ai-gateway.js';
 
 const PROJECT = 'linfamily-31cb6';
 // Same LF permissions as pinky-assistant.js and firestore.rules, excluding school-only accounts.
-const SUPER = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'];
+const SUPER = /*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
 const KEYS = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 const MAX_BODY = 1610000;
 const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };

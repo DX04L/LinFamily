@@ -5,7 +5,7 @@ service cloud.firestore {
 
     function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
     function myEmail() { return request.auth.token.email.lower(); }
-    function supers() { return ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']; }
+    function supers() { return /*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/; }
     function isSuper() { return signedIn() && myEmail() in supers(); }
     function memberDoc() { return get(/databases/$(database)/documents/admin_users/$(myEmail())); }
     function isMember() {
@@ -141,6 +141,26 @@ service cloud.firestore {
       allow delete: if isSuper();
     }
 
+    // Bible Study（DX04L/BibleStudy，GitHub Pages）：公開讀取已發布的系列／講道；只有 LF admin 能寫入與看草稿。
+    function bsText(v, max) { return v is string && v.size() <= max; }
+    match /bible_study_series/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update: if isAdmin() && id.matches('[a-z0-9-]{2,40}')
+        && request.resource.data.keys().hasOnly(['name','title','subtitle','tagline','pageTitle','bgImage','accent','dark','order','published','updatedAt','updatedBy'])
+        && request.resource.data.published is bool && request.resource.data.order is number
+        && bsText(request.resource.data.get('name', ''), 80) && bsText(request.resource.data.get('title', ''), 80);
+      allow delete: if isAdmin();
+    }
+    match /bible_study_sermons/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update: if isAdmin() && id.matches('[A-Za-z0-9_-]{1,60}')
+        && request.resource.data.keys().hasOnly(['seriesId','order','chapter','title','verse','desc','date','published','parts','updatedAt','updatedBy'])
+        && request.resource.data.seriesId is string && request.resource.data.published is bool && request.resource.data.order is number
+        && bsText(request.resource.data.title, 200) && bsText(request.resource.data.get('desc', ''), 4000)
+        && request.resource.data.parts is list && request.resource.data.parts.size() <= 20;
+      allow delete: if isAdmin();
+    }
+
     match /admin_users/{email} {
       allow get: if signedIn() && (myEmail() == email || isSuper());
       allow list, delete: if isSuper();
@@ -161,6 +181,44 @@ service cloud.firestore {
     // 個人桌面（主畫面排列、背景主題）：只有本人（且在名單內）可讀寫；Superuser 可讀寫全部
     match /linfamily_desktops/{email} {
       allow read, write: if isSuper() || (isMember() && myEmail() == email);
+    }
+
+    // Hannah Bank: private family ledger, independent of desktop documents.
+    match /hannah_bank/{ledgerId} {
+      function bankMember() { return isSuper() || isMember(); }
+      function bankShape() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['hannahBank']) && d.hannahBank is map
+          && d.hannahBank.entries is list
+          && d.hannahBank.get('recentLabels', []) is list
+          && d.hannahBank.get('recentLabels', []).size() <= 30;
+      }
+      function originalBank() {
+        let owner = 'darren710404@gmail.com';
+        return get(/databases/$(database)/documents/linfamily_desktops/$(owner)).data.hannahBank;
+      }
+      function validAppend() {
+        let old = resource.data.hannahBank.entries;
+        let next = request.resource.data.hannahBank.entries;
+        let row = next[old.size()];
+        return next.size() == old.size() + 1 && next == old.concat([row])
+          && request.resource.data.hannahBank.diff(resource.data.hannahBank).affectedKeys().hasOnly(['entries', 'recentLabels'])
+          && row.keys().hasAll(['id','kind','label','amount','date','created'])
+          && row.keys().hasOnly(['id','kind','label','amount','date','created'])
+          && row.id is string && row.id.matches('^[a-f0-9-]{36}$')
+          && row.kind in ['income','expense']
+          && row.label is string && row.label.size() > 0 && row.label.size() <= 100
+          && row.amount is int && row.amount > 0 && row.amount <= 99999999
+          && row.date is string && row.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && row.created is int && row.created > 0;
+      }
+      allow get: if ledgerId in ['family','isaac'] && bankMember();
+      allow create: if bankShape() && (
+        (ledgerId == 'family' && isSuper() && request.resource.data.hannahBank == originalBank())
+        || (ledgerId == 'isaac' && bankMember() && request.resource.data.hannahBank == {'entries': [], 'recentLabels': []})
+      );
+      allow update: if ledgerId in ['family','isaac'] && bankMember() && bankShape() && (isSuper() || validAppend());
+      allow list, delete: if false;
     }
 
     // 共用桌面（shared/desktop）：users/{uid}/desktop/{home|desktop|phone}（home＝卡片清單，另兩個＝排列），只有本人可讀寫

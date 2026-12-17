@@ -1,6 +1,13 @@
 (async function examApp(){
 'use strict';
 const root=document.getElementById('exam'),sub=SchoolSubjects.subject(new URLSearchParams(location.search).get('subject')),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function questionText(value) {
+ const text = E(value);
+ // Use the same {n} variation selectors as the Chinese lessons.
+ return sub === 'chinese'
+   ? text.replace(/(\p{Script=Han})\{(\d)\}/gu, (_, char, n) => char + String.fromCodePoint(0xE01E0 + Number(n)))
+   : text;
+}
 const officialLessons=SchoolSubjects.isNew(sub)?SchoolSubjects.all(sub).filter(l=>SchoolSubjects.ready.includes(l[0])):sub==='math'?[["a-u1","一、10000以內的數（試行）","a",1],["a-u2","二、四位數的加減（試行）","a",2],["a-u3","三、毫米（試行）","a",3],["a-u4","四、乘法（試行）","a",4],['angle','五、角','a',5],['area','六、面積','a',6],['division','七、除法','a',7],['capacity','八、公升和毫升','a',8],['fraction','九、分數','a',9],['fraction-add','一、分數的加減（試行）','b',31],['b-division','二、除法（試行）','b',32],['b-pattern','三、尋找規律（試行）','b',33],['b-weight','四、公斤和公克（試行）','b',34],["b-decimal","五、小數（試行）","b",35],["b-circle","六、圓（試行）","b",36],["b-multiply-divide","七、乘法與除法（試行）","b",37],["b-time","八、時間（試行）","b",38],["b-statistics","九、統計表（試行）","b",39]]:[["l01","第1課 你好，新朋友（試行）","a"],["l02","第2課 我們的約定（試行）","a"],["l03","第3課 下課十分鐘（試行）","a"],["l04","第4課 一顆黑點（試行）","a"],["l05","第5課 火大了（試行）","a"],["l06","第6課 我該怎麼辦？（試行）","a"],["l07","第7課 最年輕的奶奶（試行）","a"],["l08","第8課 魔「髮」哥哥","a"],["l09","第9課 穿白袍的醫生伯伯","a"],["l10","第10課 唉呀！誤會大了（試行）","a"],["l11","第11課 石虎的告白","a"],["l12","第12課 昆蟲的保命妙招","a"],["b-l01","第1課 最美的模樣（試行）","b"],["b-l02","第2課 玩玩具（試行）","b"],["b-l03","第3課 愛玉的變身術（試行）","b"],["b-l04","第4課 楊修猜字（試行）","b"],["b-l05","第5課 唱反調（試行）","b"],["b-l06","第6課 一飛沖天（試行）","b"],["b-l07","第7課 井仔腳鹽田（試行）","b"],["b-l08","第8課 和魚一起游泳（試行）","b"],["b-l09","第9課 三峽老街樂藍染（試行）","b"],["b-l10","第10課 地球的眼淚（試行）","b"],["b-l11","第11課 枯木是大飯店（試行）","b"],["b-l12","第12課 騎樓（試行）","b"]];
 if(sub==='chinese')root.classList.add('edu-chinese-exam');
 document.querySelector('header a').href=SchoolSubjects.isNew(sub)?'subject.html?subject='+sub:sub==='math'?'../math/':'../chinese/3gd/';
@@ -29,7 +36,7 @@ const json=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)th
 async function chinese(id){
 const bank=await json('../chinese/3gd/question-bank/'+id+'.json'),L=await json('../chinese/3gd/lessons/'+id+'.json'),out=[];
 if(bank.schema==='edu-practice-bank-v1'){L.practiceBank=bank;for(const q of LearnChineseAdaptive.pool(L).filter(q=>q.t==='choice')){const k='chinese__'+id+'__'+(q.familyId||q.parentPatternId||q.id);out.push(attach({...q,id:id+'-'+q.id,lesson:id,family:q.familyId||q.parentPatternId||q.id,coverageKey:q.parentPatternId||q.familyId||q.id.replace(/-\d+$/,''),freq:0,researchPriority:q.patternPriority||0},k,'chinese__'+id+'__'+q.id));}}else {
-for(const e of bank.items)for(const x of [{id:e.id,question:e.question},...(e.derived||[])]){const q=x.question;if(q.t!=='choice')continue;out.push(attach({...q,id:x.id,lesson:id,family:e.id,coverageKey:e.parentPatternId||q.parentPatternId||e.id,freq:new Set((e.sources||[]).map(s=>s.source)).size},'chinese__'+id+'__'+e.id,'chinese__'+id+'__'+x.id));}
+for(const e of bank.items)for(const x of [{id:e.id,question:e.question},...(e.derived||[])]){const q=x.question;if(q.t!=='choice')continue;out.push(attach({...q,level:q.level??x.level??e.level,id:x.id,lesson:id,family:e.id,coverageKey:e.parentPatternId||q.parentPatternId||e.id,freq:new Set((e.sources||[]).map(s=>s.source)).size},'chinese__'+id+'__'+e.id,'chinese__'+id+'__'+x.id));}
 // Include independently traceable pattern-bank choices already used by the lesson.
 // Keep existing external item IDs and order; namespace only the newly reachable items.
 const existing=new Set(out.map(q=>q.q)), evidence=new Set((L.patternBank?.patterns||[]).filter(p=>p.evidence?.some(e=>e.locator&&L.patternBank.sources?.[e.sourceId])).map(p=>p.patternId));
@@ -50,10 +57,28 @@ for(let lv=1;lv<=5;lv++)for(const b of window.MATH_PAIRED_BUILDERS?.(u,lv)||[])f
 if(u>=1&&u<=4){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of First3ABank(u,lv)){let q=b.build();if(q.type==='choice')mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex,b.key,lv);else mk(q.parentPatternId,b.skill,q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,lv);}return out;}
 if(u>=35&&u<=39){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of Final3BBank(u-30,lv)){let q=b.build();if(q.type==='choice')mk(q.parentPatternId,b.skill,q.examText||q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex,b.key,lv);else mk(q.parentPatternId,b.skill,q.examText||q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,lv);}return out;}
 if(u>=32&&u<=34){for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of Midterm3BBank(u-30,lv)){let q=b.build();if(q.type==='choice'){mk(q.parentPatternId,b.skill,q.examText||q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex,b.key,lv);}else if(q.type==='number'){mk(q.parentPatternId,b.skill,q.examText||q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,lv);}}return out;}
+if(u>=7&&u<=9&&window.MATH_UNIT_BANK_789){
+ // Keep the original quick templates below, then add the unit app's own choice/number builders.
+ // Families follow the research pattern bank; unmatched builders get a unit-scoped family.
+ // Picture-based items stay in the unit app because the exam renders text only.
+ for(let i=0;i<12;i++)for(let lv=1;lv<=5;lv++)for(const b of window.MATH_UNIT_BANK_789(id,lv).concat(window.MATH_PATTERN_BUILDERS?.(u,lv)||[])){const q=b.build(),p=q.parentPatternId||window.MATH_PATTERN_MATCH?.(u,b.key)?.[0]?.patternId||u+'-'+b.key.replace(/^curr-/,'');if(q.media)continue;if(q.type==='choice')mk(p,b.skill,q.q,q.opts[q.a],q.opts.filter((_,j)=>j!==q.a),q.ex,b.key,lv);else if(q.type==='number')mk(p,b.skill,q.q,q.ans,[q.ans+1,q.ans+10,Math.max(0,q.ans-1)],q.ex,b.key,lv);}
+}
 if(u===31){for(let i=0;i<10;i++)for(let lv=1;lv<=5;lv++)for(const b of FractionAddBank(lv)){let q=b.build();mk(q.parentPatternId,b.skill,q.q,q.opts[q.a],q.opts.filter((_,i)=>i!==q.a),q.ex);}return out;}
 for(let i=0;i<60;i++){let a=R(2,12),b=R(2,12),d=R(3,12),n=R(1,d-1),k=R(2,9);
 if(u===5){mk('5-compare','compare','兩個角張開程度相同，第一個角的邊長 '+a+' 公分，第二個角的邊長 '+b+' 公分。哪個角較大？','一樣大',['第一個','第二個'],'角大小與邊長無關。');mk('5-quad','shape','四邊都是 '+a+' 公分、四個角都是直角的圖形是？','正方形',['三角形','圓形','一般菱形'],'四邊等長且四角直角。');}
 if(u===6){mk('6-count','count','每格 1 平方公分，有 '+a+' 個完整格及 '+2*b+' 個半格，總面積？',a+b,[a+2*b,a,b],'兩個半格合成一格。');mk('6-shape','shape','兩張不重疊紙片面積分別為 '+a+'、'+b+' 平方公分，拼合後面積？',a+b,[a*b,a,b],'面積相加。');}
+// 2026-12-18: text-only templates for research families that the quick templates above missed.
+// Picture-based angle and area items stay in the unit apps.
+if(u===5){const h=[1,2,3,4,5,9,10,11][R(0,7)],small=Math.min(h,12-h)*30,cls=small<90?'比直角小':small===90?'直角':'比直角大';mk('5-class','class','時鐘在 '+h+' 點整時，長針和短針夾出比較小的那個角，和直角比起來是？',cls,['比直角小','直角','比直角大'].filter(x=>x!==cls),'每一大格是 30 度，'+h+' 點整兩針之間較小的角是 '+small+' 度；直角是 90 度。','clock');
+const side=['內側','正好在三角板的另一邊上','外側'][R(0,2)],ans={'內側':'比直角小','正好在三角板的另一邊上':'直角','外側':'比直角大'}[side];mk('5-class','class','把三角板的直角頂點對準一個角的頂點，一邊貼齊。角的另一邊落在三角板直角的'+side+'，這個角是？',ans,['比直角小','直角','比直角大'].filter(x=>x!==ans),'另一邊在直角內側是比直角小，重合是直角，在外側是比直角大。','triangle-ruler');
+mk('5-class','class',['長方形','正方形'][R(0,1)]+'有幾個直角？','4',['2','3','0'],'長方形和正方形的 4 個角都是直角。','count-right');
+mk('5-compare','compare','把一個角的兩條邊都延長 '+a+' 公分，張開的程度不變，這個角會？','不變',['變大','變小'],'角的大小看兩邊張開的程度，和邊的長短無關。','extend');}
+if(u===6){const names=['甲','乙','丙','丁'];let full,half,area;do{full=names.map(()=>R(4,12));half=names.map(()=>2*R(0,3));area=full.map((f,j)=>f+half[j]/2);}while(new Set(area).size<4||new Set(full).size<4||names.map((_,j)=>j).sort((x,y)=>full[x]-full[y]).join()===names.map((_,j)=>j).sort((x,y)=>area[x]-area[y]).join());
+const up=R(0,1)===0,ord=names.map((_,j)=>j).sort((x,y)=>up?area[x]-area[y]:area[y]-area[x]),sym=up?'＜':'＞',txt=o=>o.map(j=>names[j]).join(sym),byFull=names.map((_,j)=>j).sort((x,y)=>up?full[x]-full[y]:full[y]-full[x]),swap=[...ord];[swap[1],swap[2]]=[swap[2],swap[1]];
+mk('6-order','order','每格 1 平方公分，兩個半格合成一格。'+names.map((n,j)=>n+'有 '+full[j]+' 個完整格'+(half[j]?'和 '+half[j]+' 個半格':'')).join('，')+'。把面積'+(up?'由小排到大':'由大排到小')+'，正確的是？',txt(ord),[txt([...ord].reverse()),txt(byFull),txt(swap)],names.map((n,j)=>n+' '+area[j]+' 平方公分').join('，')+'。','order');
+let L1,W1,L2,W2;do{L1=R(3,9);W1=R(1,L1-1);const p=L1+W1;L2=R(Math.floor(p/2)+1,p-1);W2=p-L2;}while(W2<1||L2===L1||L2*W2===L1*W1);
+mk('6-perim-confuse','perimeter','長方形甲長 '+L1+' 公分、寬 '+W1+' 公分；長方形乙長 '+L2+' 公分、寬 '+W2+' 公分。哪個說法正確？','周長相同，但面積不同',['周長相同，所以面積一定相同','面積相同，但周長不同','周長和面積都不同'],'兩個周長都是 '+2*(L1+W1)+' 公分；面積分別是 '+L1*W1+' 和 '+L2*W2+' 平方公分。','same-perimeter');
+mk('6-perim-confuse','unit','邊長 '+a+' 公分的正方形，面積是多少？',a*a+' 平方公分',[a*a+' 公分',4*a+' 公分',4*a+' 平方公分'],a+'×'+a+'＝'+a*a+'，面積單位是平方公分；'+4*a+' 公分是周長。','square-area');}
 if(u===7){let rem=R(0,d-1);mk('7-compute','calc',(d*k+rem)+' ÷ '+d+' 的商和餘數？',k+' 餘 '+rem,[k+1+' 餘 '+rem,k+' 餘 '+(rem+1),k-1+' 餘 '+rem],'除數×商＋餘數＝被除數。');mk('7-application','apply','有 '+(d*k+rem)+' 個球，每袋裝 '+d+' 個，至少需要幾袋？',k+(rem>0?1:0),[k,k+2,k-1],'有餘數就要再用一袋。');}
 if(u===8){let ml=R(1,999);mk('8-convert','convert',a+' 公升 '+ml+' 毫升等於多少毫升？',a*1000+ml,[a*100+ml,a+ml,a*1000-ml],'1 公升＝1000 毫升。','curr-combine');mk('8-calc','calc',a+' 公升加 '+b+' 公升是多少毫升？',(a+b)*1000,[(a+b)*100,a+b,a*1000+b],'先相加再換算。');}
 if(u===9){mk('9-symbol','symbol','一個整體平分 '+d+' 份，取 '+n+' 份，表示多少？',n+'/'+d,[d+'/'+n,n+'/'+(d+1),d+'/'+d],'分母表示等分數。');mk('9-quantity','quantity','一盒 '+d*k+' 顆球平分 '+d+' 份，取 '+n+'/'+d+' 盒，取幾顆？',n*k,[n,d*k,k],'每份 '+k+' 顆，取 '+n+' 份。');}}
@@ -78,19 +103,178 @@ function form(){
  const startedAt=Date.now(),session={id:idOf(),result,ans:{},i:0,startedAt,deadline:startedAt+chosenMinutes*60000};paper(session);
  }catch(e){msg.textContent='題庫載入失敗：'+e.message;btn.disabled=false;}};
 }
-function paper(session){
- const {result}=session,Q=result.questions,ans=session.ans;let i=session.i||0,finished=false,timer;
- const persist=()=>{session.i=i;const local=readLocal();local.active=session;writeLocal(local);};
- function tick(){if(finished)return;const left=SchoolExam.remaining(session.deadline),clock=document.getElementById('exam-clock');if(clock){clock.textContent=SchoolExam.fmt(left);clock.classList.toggle('exam-clock-low',left<=300);}if(!left)finish(true);}
- function render(){if(finished)return;const q=Q[i];root.innerHTML='<section class="card"><div class="exam-row exam-top"><strong>'+E(modeLabels[result.mode]||modeLabels.mixed)+'｜第 '+(i+1)+' / '+Q.length+' 題</strong><strong id="exam-clock" class="exam-clock" aria-label="剩餘時間"></strong></div><p class="muted">已作答 '+Object.keys(ans).length+' 題'+(result.mode==='mixed'?'・錯題配額 '+Math.round(result.ratio*100)+'%':result.mode==='coverage'?'・涵蓋 '+result.covered+' 種可用題型':'')+'</p><progress max="'+Q.length+'" value="'+Object.keys(ans).length+'"></progress><h2>'+E(q.q)+'</h2>'+q.opts.map((o,j)=>'<label class="exam-opt"><input type="radio" name="answer" value="'+j+'" '+(ans[i]===j?'checked':'')+'>'+E(o)+'</label>').join('')+'<div class="exam-row"><button class="btn ghost" id="prev" '+(!i?'disabled':'')+'>上一題</button><button class="btn" id="next" '+(i===Q.length-1?'disabled':'')+'>下一題</button><button class="btn ghost" id="submit">交卷</button></div></section>';
- root.querySelectorAll('input').forEach(x=>x.onchange=()=>{if(SchoolExam.remaining(session.deadline)===0){finish(true);return;}ans[i]=+x.value;root.querySelector('progress').value=Object.keys(ans).length;persist();});
- document.getElementById('prev').onclick=()=>{i--;persist();render();};document.getElementById('next').onclick=()=>{i++;persist();render();};document.getElementById('submit').onclick=()=>{if(Object.keys(ans).length<Q.length&&!confirm('尚有未答題目，確定交卷？'))return;finish(false);};tick();}
- async function finish(expired){if(finished)return;finished=true;clearInterval(timer);document.removeEventListener('visibilitychange',tick);const p=SchoolExam.snapshot(sub,result,ans,session.startedAt,session.deadline,Math.min(Date.now(),session.deadline),session.id);const localOK=cachePaper(p);review(p,expired?'時間到，自動交卷。':'已交卷。');const status=document.getElementById('sync');status.textContent='儲存試卷與作答彙總中…';try{await syncPaper(p);if(status.isConnected)status.textContent='試卷及作答紀錄已同步，可從歷次試卷複習。';}catch(e){if(status.isConnected)status.textContent=localOK?'已保存在這台裝置；雲端同步未完成，重新連線或開啟歷次試卷時會重試。':'本機及雲端儲存均未確認，請先保留此頁。';}}
- persist();timer=setInterval(tick,250);document.addEventListener('visibilitychange',tick);render();
+function paper(session) {
+ const { result, ans } = session;
+ const questions = result.questions;
+ let current = session.i || 0, finished = false, timer;
+ const answered = index => Object.hasOwn(ans, index);
+ const answerCount = () => Object.keys(ans).length;
+ const persist = () => {
+   session.i = current;
+   const local = readLocal();
+   local.active = session;
+   writeLocal(local);
+ };
+ const scope = result.mode === 'mixed'
+   ? '・錯題配額 '+Math.round(result.ratio * 100)+'%'
+   : result.mode === 'coverage' ? '・涵蓋 '+result.covered+' 種可用題型' : '';
+ root.innerHTML = `<section class="card">
+   <div class="exam-row exam-top">
+     <strong>${E(modeLabels[result.mode] || modeLabels.mixed)}｜第 <span id="exam-current"></span> / ${questions.length} 題</strong>
+     <strong id="exam-clock" class="exam-clock" aria-label="剩餘時間"></strong>
+   </div>
+   <p class="muted">已作答 <span id="exam-answered"></span> / ${questions.length} 題${scope}</p>
+   <progress max="${questions.length}" aria-label="作答進度"></progress>
+   <nav class="exam-index" id="exam-index" aria-label="依題號跳題">
+     ${questions.map((_, index) => `<button type="button" data-question-index="${index}">${index + 1}<span aria-hidden="true">✓</span></button>`).join('')}
+   </nav>
+   <div id="exam-question"></div>
+   <div class="exam-row">
+     <button type="button" class="btn ghost" id="prev">上一題</button>
+     <button type="button" class="btn" id="next"></button>
+     <button type="button" class="btn ghost" id="submit">交卷</button>
+   </div>
+ </section>`;
+ const indexList = root.querySelector('#exam-index');
+ const numbers = [...indexList.children];
+ const clock = root.querySelector('#exam-clock');
+ const currentLabel = root.querySelector('#exam-current');
+ const answeredLabel = root.querySelector('#exam-answered');
+ const progress = root.querySelector('progress');
+ const question = root.querySelector('#exam-question');
+ const prev = root.querySelector('#prev'), next = root.querySelector('#next');
+
+ function updateNumber(index) {
+   const button = numbers[index], hasAnswer = answered(index);
+   button.dataset.answered = String(hasAnswer);
+   button.setAttribute('aria-label', '第 '+(index + 1)+' 題，'+(hasAnswer ? '已作答' : '未作答'));
+   if (index === current) button.setAttribute('aria-current', 'step');
+   else button.removeAttribute('aria-current');
+ }
+ function updateProgress() {
+   answeredLabel.textContent = answerCount();
+   progress.value = answerCount();
+ }
+ function forwardIndex() {
+   if (current < questions.length - 1) return current + 1;
+   return questions.findIndex((_, index) => index !== current && !answered(index));
+ }
+ function updateControls() {
+   const forward = forwardIndex();
+   prev.disabled = current === 0;
+   next.disabled = forward < 0;
+   next.textContent = current === questions.length - 1 && forward >= 0
+     ? '回到未作答題'
+     : answered(current) ? '下一題' : '先跳過';
+ }
+ function showCurrentNumber() {
+   const button = numbers[current].getBoundingClientRect();
+   const list = indexList.getBoundingClientRect();
+   if (button.top < list.top) indexList.scrollTop += button.top - list.top;
+   else if (button.bottom > list.bottom) indexList.scrollTop += button.bottom - list.bottom;
+ }
+ function render() {
+   const q = questions[current];
+   const optionFont = q.plain || q.optsPlain ? 'plain' : 'zy';
+   currentLabel.textContent = current + 1;
+   question.innerHTML = `<h2 class="exam-question ${q.plain ? 'plain' : 'zy'}" tabindex="-1">${questionText(q.q)}</h2>
+     ${q.opts.map((option, index) => `<label class="exam-opt">
+       <input type="radio" name="answer" value="${index}" ${ans[current] === index ? 'checked' : ''}>
+       <span class="${optionFont}">${questionText(option)}</span>
+     </label>`).join('')}`;
+   updateControls();
+   showCurrentNumber();
+ }
+ function goTo(index) {
+   if (finished || !Number.isInteger(index) || index < 0 || index >= questions.length || index === current) return;
+   if (!SchoolExam.remaining(session.deadline)) return finish(true);
+   const previous = current;
+   current = index;
+   persist();
+   updateNumber(previous);
+   updateNumber(current);
+   render();
+   root.scrollIntoView({ block:'start' });
+   question.querySelector('h2').focus({ preventScroll:true });
+ }
+ indexList.onclick = event => {
+   const button = event.target.closest('button[data-question-index]');
+   if (button) goTo(Number(button.dataset.questionIndex));
+ };
+ prev.onclick = () => goTo(current - 1);
+ next.onclick = () => goTo(forwardIndex());
+ question.onchange = event => {
+   if (finished || !event.target.matches('input[name="answer"]')) return;
+   if (!SchoolExam.remaining(session.deadline)) return finish(true);
+   ans[current] = Number(event.target.value);
+   persist();
+   updateNumber(current);
+   updateProgress();
+   updateControls();
+ };
+ root.querySelector('#submit').onclick = () => {
+   if (answerCount() < questions.length && !confirm('尚有未答題目，確定交卷？')) return;
+   finish(!SchoolExam.remaining(session.deadline));
+ };
+ function tick() {
+   if (finished) return;
+   const left = SchoolExam.remaining(session.deadline);
+   clock.textContent = SchoolExam.fmt(left);
+   clock.classList.toggle('exam-clock-low', left <= 300);
+   if (!left) finish(true);
+ }
+ async function finish(expired) {
+   if (finished) return;
+   finished = true;
+   clearInterval(timer);
+   document.removeEventListener('visibilitychange', tick);
+   const paper = SchoolExam.snapshot(sub, result, ans, session.startedAt, session.deadline, Math.min(Date.now(), session.deadline), session.id);
+   const localOK = cachePaper(paper);
+   review(paper, expired ? '時間到，自動交卷。' : '已交卷。');
+   const status = document.getElementById('sync');
+   status.textContent = '儲存試卷與作答彙總中…';
+   try {
+     await syncPaper(paper);
+     if (status.isConnected) status.textContent = '試卷及作答紀錄已同步，可從歷次試卷複習。';
+   } catch (e) {
+     if (status.isConnected) status.textContent = localOK ? '已保存在這台裝置；雲端同步未完成，重新連線或開啟歷次試卷時會重試。' : '本機及雲端儲存均未確認，請先保留此頁。';
+   }
+ }
+ persist();
+ numbers.forEach((_, index) => updateNumber(index));
+ updateProgress();
+ render();
+ timer = setInterval(tick, 250);
+ document.addEventListener('visibilitychange', tick);
+ tick();
 }
-function review(p,note='歷次試卷'){
- root.innerHTML='<section class="card"><h2>'+E(modeLabels[p.mode]||'模擬考')+'｜'+p.score+' 分</h2><p>'+E(note)+' 答對 '+p.correct+' / '+p.total+' 題・用時 '+SchoolExam.fmt(p.elapsedSeconds)+'</p><p>'+E(new Date(p.finishedAt).toLocaleString('zh-TW'))+'</p><p id="sync" role="status"></p><div class="exam-row"><button class="btn" id="again">重新組卷</button><button class="btn ghost" id="history">歷次試卷</button></div></section>'+p.questions.map((q,j)=>'<article class="card"><strong>'+(j+1)+'. '+(q.selected===q.a?'✓ 答對':q.selected===null?'未作答':'需複習')+'</strong><p>'+E(q.q)+'</p><p>你的答案：'+E(q.opts[q.selected]??'未作答')+'</p><p>正確答案：'+E(q.opts[q.a])+'</p><p>'+E(q.ex)+'</p></article>').join('');
- document.getElementById('again').onclick=form;document.getElementById('history').onclick=history;
+function review(p, note = '歷次試卷') {
+ const wrong = [], unanswered = [], correct = [];
+ p.questions.forEach((q, index) => {
+   const question = `<article class="card zy exam-review">
+     <h4>第 ${index + 1} 題</h4>
+     <p>${questionText(q.q)}</p>
+     <p>你的答案：${questionText(q.opts[q.selected] ?? '未作答')}</p>
+     <p>正確答案：${questionText(q.opts[q.a])}</p>
+     ${q.ex ? `<p>解析：${questionText(q.ex)}</p>` : ''}
+   </article>`;
+   if (q.selected === null) unanswered.push(question);
+   else if (q.selected === q.a) correct.push(question);
+   else wrong.push(question);
+ });
+ root.innerHTML = `<section class="card">
+   <h2>${E(modeLabels[p.mode] || '模擬考')}｜${p.score} 分</h2>
+   <p>${E(note)} 答對 ${p.correct} / ${p.total} 題・答錯 ${wrong.length} 題・未作答 ${unanswered.length} 題・用時 ${SchoolExam.fmt(p.elapsedSeconds)}</p>
+   <p>${E(new Date(p.finishedAt).toLocaleString('zh-TW'))}</p>
+   <p id="sync" role="status"></p>
+   <div class="exam-row"><button class="btn" id="again">重新組卷</button><button class="btn ghost" id="history">歷次試卷</button></div>
+ </section>
+ ${wrong.length ? `<section id="exam-review-wrong"><h3>錯題解析</h3>${wrong.join('')}</section>` : ''}
+ ${unanswered.length ? `<section id="exam-review-unanswered"><h3>未作答題目</h3>${unanswered.join('')}</section>` : ''}
+ ${correct.length ? `<details id="exam-review-correct"><summary>查看答對題目（${correct.length} 題）</summary>${correct.join('')}</details>` : ''}`;
+ document.getElementById('again').onclick = form;
+ document.getElementById('history').onclick = history;
+ root.scrollIntoView({ block:'start' });
 }
 async function history(){
  root.innerHTML='<section class="card"><h2>歷次試卷・複習</h2><button class="btn ghost" id="back">返回組卷</button><p id="history-msg" role="status">讀取中…</p><div id="history-list"></div><button class="btn ghost" id="more" hidden>載入更多</button></section>';

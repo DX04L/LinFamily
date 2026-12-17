@@ -98,7 +98,7 @@
     const bulkIds = new Set(), oldListeners = new Map();
     const hidden = new Set(JSON.parse(localStorage.getItem('linfamily_chat_hidden') || '[]'));
     const isSuper = () => role === 'superuser';
-    const SUP_EMAILS = ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']; // 三個 Superuser 共用「我的帳號」（名稱、頭像）
+    const SUP_EMAILS = /*@identity emails:daddy*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/; // 同一個人的所有登入（Identity Engine 產生，不要手改）
     let ownerBindings = {}, ownerBindingsReady = false;
     const identity = () => window.CLCIdentity.create(ownerBindings, members, SUP_EMAILS);
     const supIds = () => me && isSuper() && identity().aliases.includes(me.uid) ? identity().aliases : [];

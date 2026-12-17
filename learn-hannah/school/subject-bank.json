@@ -104,6 +104,24 @@
       "term": "b",
       "kind": "publisher-curriculum-reference",
       "url": "https://digitalmaster.knsh.com.tw/all/ezpie/list.html?f=e1122-society"
+    },
+    "socYap113mid": {
+      "school": "高雄永安國小",
+      "year": 113,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "text-evidence-only",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/113%E4%B8%8A%E4%B8%89%E5%B9%B4%E7%B4%9A%E7%A4%BE%E6%9C%83%E6%9C%9F%E4%B8%AD%E8%80%83%E9%A1%8C%E7%9B%AE%E5%8D%B7.pdf#page=1"
+    },
+    "socYap114": {
+      "school": "高雄永安國小",
+      "year": 114,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "text-evidence-only",
+      "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/114%E4%B8%89%E4%B8%8A%E7%A4%BE%E6%9C%83%E6%9C%9F%E6%9C%AB%E8%A9%95%E9%87%8F.pdf"
     }
   },
   "units": {
@@ -732,6 +750,81 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-a-u3-g1218-01",
+        "parentPatternId": "sci-a-u3-wind-origin",
+        "skill": "兩次觀測的風向",
+        "level": 3,
+        "q": "上午觀測時旗子飄向西方，下午旗子飄向北方。上午和下午各吹什麼風？",
+        "opts": [
+          "上午東風，下午南風",
+          "上午西風，下午北風",
+          "上午東風，下午北風",
+          "上午西風，下午南風"
+        ],
+        "a": 0,
+        "ex": "風向用風吹來的方向命名：旗子飄向西，風從東來，是東風；飄向北，風從南來，是南風。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "風與空氣"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u3-g1218-02",
+        "parentPatternId": "sci-a-u3-air-compression",
+        "skill": "比較空氣和水受壓",
+        "level": 3,
+        "q": "甲筒裝滿水、乙筒裝滿空氣，出口都封住。用同樣的力量推活塞，再放手。哪個結果最合理？",
+        "opts": [
+          "乙的活塞推進較多，放手後會往回彈",
+          "甲的活塞推進較多，放手後會往回彈",
+          "兩支筒的活塞都推進一樣多",
+          "乙筒裡的空氣被推到不見了"
+        ],
+        "a": 0,
+        "ex": "空氣可以被壓縮，水幾乎不能；被壓縮的空氣會把活塞往回推，空氣並沒有消失。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "風與空氣"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u3-g1218-03",
+        "parentPatternId": "sci-a-u3-air-flow",
+        "skill": "認識風",
+        "level": 1,
+        "q": "在生活中，流動的空氣叫做什麼？",
+        "opts": [
+          "風",
+          "雲",
+          "雨",
+          "霧"
+        ],
+        "a": 0,
+        "ex": "空氣流動就形成風，例如電風扇吹出的風。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "風與空氣"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
       }
     ],
     "sci-a-u4": [
@@ -1359,6 +1452,81 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-a-u4-g1218-01",
+        "parentPatternId": "sci-a-u4-dissolve-amount-temp",
+        "skill": "設計公平的溶解量實驗",
+        "level": 3,
+        "q": "小華想知道水溫會不會影響糖最多能溶解多少。哪一組設計最合適？",
+        "opts": [
+          "兩杯水量相同、一冷一熱，都一匙一匙加同種糖並攪拌，記錄各能完全溶解幾匙",
+          "只用一杯熱水加糖，看能溶解幾匙",
+          "冷水用100毫升、熱水用200毫升，各加糖比較",
+          "兩杯都放一匙糖，比較哪杯先溶完"
+        ],
+        "a": 0,
+        "ex": "要比較水溫，只改變水溫，水量和糖的種類要相同，並且記錄「最多」能完全溶解的量；比較先溶完是溶解速度，不是溶解量。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "奇妙的溶解"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u4-g1218-02",
+        "parentPatternId": "sci-a-u4-dissolve-amount-water",
+        "skill": "水量與溶解量",
+        "level": 3,
+        "q": "同樣的水溫下，100毫升的水最多能完全溶解6匙鹽。改用同溫度的200毫升水，最多能完全溶解的鹽最可能怎樣？",
+        "opts": [
+          "比6匙多",
+          "一樣是6匙",
+          "比6匙少",
+          "可以無限溶解"
+        ],
+        "a": 0,
+        "ex": "水溫相同時，水量變多，能完全溶解的鹽也會變多；但仍然有上限，不會無限溶解。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "奇妙的溶解"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u4-g1218-03",
+        "parentPatternId": "sci-a-u4-soluble-classify",
+        "skill": "辨認可溶物",
+        "level": 1,
+        "q": "下列哪一種放進水裡攪拌後會溶解？",
+        "opts": [
+          "食鹽",
+          "沙子",
+          "小石頭",
+          "塑膠珠"
+        ],
+        "a": 0,
+        "ex": "食鹽會溶解在水中；沙子、小石頭、塑膠珠不會溶解。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "奇妙的溶解"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
       }
     ],
     "soc-a-u3": [
@@ -1901,6 +2069,81 @@
         ],
         "a": 0,
         "ex": "找出不易遵守的原因，再提供看得見的提示，能使共同規則真正可行。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 3 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u3-g1218-01",
+        "parentPatternId": "soc-a-u3-class-privacy",
+        "skill": "尊重分享意願",
+        "level": 3,
+        "q": "小組要把每個人的「家庭小故事」貼在教室公布欄。小婷不想公開她的故事。哪個做法最合適？",
+        "opts": [
+          "尊重小婷的意願，讓她選擇不公開或改分享其他內容",
+          "一定要她貼出來，才算公平",
+          "偷偷幫她寫一個故事貼上去",
+          "告訴大家小婷不合作"
+        ],
+        "a": 0,
+        "ex": "個人和家庭的事是否公開，應尊重本人意願，可以提供其他分享方式。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 3 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u3-g1218-02",
+        "parentPatternId": "soc-a-u3-class-emotions",
+        "skill": "處理生氣的步驟",
+        "level": 3,
+        "q": "小真的作品被同學不小心弄壞了，她很生氣。哪個處理方式最適合？",
+        "opts": [
+          "先深呼吸讓自己冷靜，再說出感受和希望對方怎麼做",
+          "立刻弄壞對方的作品",
+          "什麼都不說，一直生悶氣",
+          "叫全班同學都不要理他"
+        ],
+        "a": 0,
+        "ex": "先冷靜下來，再清楚說出感受和需要，能表達情緒又不傷害別人，也比較能解決問題。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 3 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u3-g1218-03",
+        "parentPatternId": "soc-a-u3-class-rules",
+        "skill": "公約適用對象",
+        "level": 1,
+        "q": "班級公約要由誰遵守？",
+        "opts": [
+          "班上每一位成員",
+          "只有班長",
+          "只有新來的同學",
+          "只有老師不在的時候才要遵守"
+        ],
+        "a": 0,
+        "ex": "班級公約是全班一起訂的，班上每一位成員都要遵守。",
         "sourceEvidence": [
           {
             "source": "societyPlan115",
@@ -2463,6 +2706,106 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u4-yap114-01",
+        "parentPatternId": "soc-a-u4-school-public-property",
+        "skill": "依公告處理共用器材缺件",
+        "level": 3,
+        "q": "班級向器材室借了兩盒量尺。公告寫著：「還之前一起清點；少件先告訴值班老師，下一組可先借備用。」下課時，小安發現甲盒少了一把，下一組已在等。哪一個做法最符合公告，也讓下一組能開始活動？",
+        "opts": [
+          "先把甲盒還回去，不提少了一把。",
+          "從下一組的盒子拿一把補上，再把甲盒還回去。",
+          "先跟值班老師說明，請老師協助下一組借備用，大家再一起找少的量尺。",
+          "等下一組也開始找量尺，自己先離開，不告訴值班老師。"
+        ],
+        "a": 2,
+        "ex": "公告要求少件先告訴值班老師，並讓下一組先借備用；這樣同時遵守兩項規則。其他組的器材不能私自調動，隱瞞或離開也不負責。",
+        "sourceEvidence": [
+          {
+            "source": "socYap114",
+            "locator": "p1 I.10、p2 II.11（共用物品與共同維護）"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-source-text-checked"
+      },
+      {
+        "id": "soc-a-u4-g1218-01",
+        "parentPatternId": "soc-a-u4-school-competition",
+        "skill": "公平競爭的判斷",
+        "level": 3,
+        "q": "兩班拔河比賽，甲班偷偷在繩子上抹油，讓對手抓不穩，結果甲班贏了。哪個評論最合適？",
+        "opts": [
+          "雖然贏了，但違反公平比賽的規則，不值得學習",
+          "只要能贏，用什麼方法都可以",
+          "乙班輸了，是因為乙班不夠努力",
+          "甲班很聰明，下次大家都可以這樣做"
+        ],
+        "a": 0,
+        "ex": "良性競爭要遵守規則、公平比賽；用不正當方法贏得比賽並不值得肯定。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 4 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u4-g1218-02",
+        "parentPatternId": "soc-a-u4-school-cooperation",
+        "skill": "兼顧專長與全員參與",
+        "level": 3,
+        "q": "小組要做海報上台報告。阿明畫圖很好但不愛說話，小芳很會上台說明，老師希望每個人都參與報告。哪個安排最好？",
+        "opts": [
+          "阿明畫圖並簡短介紹圖，小芳負責主要說明，其他人分工找資料",
+          "全部工作交給小芳",
+          "阿明一定要負責全部說明，才能練習",
+          "只讓會畫圖的人參加"
+        ],
+        "a": 0,
+        "ex": "依專長分工，同時讓每個人都有參與報告的部分，最符合合作和老師的要求。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 4 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u4-g1218-03",
+        "parentPatternId": "soc-a-u4-school-service",
+        "skill": "認識校園場所",
+        "level": 1,
+        "q": "在學校想借書，可以到哪裡？",
+        "opts": [
+          "圖書館",
+          "健康中心",
+          "合作社",
+          "操場"
+        ],
+        "a": 0,
+        "ex": "圖書館提供借書和閱讀服務。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 4 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
       }
     ],
     "sci-a-u1": [
@@ -2940,6 +3283,81 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-a-u1-g1218-01",
+        "parentPatternId": "sci-a-u1-leaf-classify",
+        "skill": "依葉脈分類",
+        "level": 3,
+        "q": "小安把四片葉子分兩組：甲組是楓葉、榕樹葉，乙組是竹葉、稻葉。他最可能依照哪個特徵分組？",
+        "opts": [
+          "葉脈是網狀還是平行",
+          "葉子的大小",
+          "葉子的顏色深淺",
+          "葉面有沒有細毛"
+        ],
+        "a": 0,
+        "ex": "楓葉、榕樹葉的葉脈交織成網狀，竹葉、稻葉的葉脈大致平行；大小、顏色不能把這四片分成這兩組。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "植物大發現"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u1-g1218-02",
+        "parentPatternId": "sci-a-u1-root-function",
+        "skill": "由現象推論根的作用",
+        "level": 3,
+        "q": "颱風後，路旁一棵樹被吹倒，旁邊同樣高的樹沒倒。工人發現倒下那棵的根被水泥地擋住，只長在很淺的土裡。這個例子最能說明根的哪個作用？",
+        "opts": [
+          "抓住土壤，固定植物",
+          "吸收陽光",
+          "製造花朵",
+          "讓果實變甜"
+        ],
+        "a": 0,
+        "ex": "根深入土中能抓住土壤、固定植物；根長得太淺，遇到強風就容易倒。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "植物大發現"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u1-g1218-03",
+        "parentPatternId": "sci-a-u1-plant-structure",
+        "skill": "認識植物的部位",
+        "level": 1,
+        "q": "植物長在土裡、平常不容易看到的部位是什麼？",
+        "opts": [
+          "根",
+          "花",
+          "葉",
+          "果實"
+        ],
+        "a": 0,
+        "ex": "根通常長在土裡，用來吸收水分並固定植物。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "植物大發現"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
       }
     ],
     "sci-a-u2": [
@@ -3417,6 +3835,81 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-a-u2-g1218-01",
+        "parentPatternId": "sci-a-u2-mag-attract",
+        "skill": "用排斥判斷磁鐵",
+        "level": 3,
+        "q": "甲、乙兩根外觀相同、沒有標示的金屬棒。甲的一端靠近乙的一端會吸住；同一端靠近乙的另一端卻互相推開。由此可判斷什麼？",
+        "opts": [
+          "甲和乙都是磁鐵",
+          "甲是磁鐵，乙只是鐵棒",
+          "乙是磁鐵，甲只是鐵棒",
+          "甲和乙都不是磁鐵"
+        ],
+        "a": 0,
+        "ex": "磁鐵和鐵棒只會互相吸引；會互相推開，表示兩根都有磁極，所以都是磁鐵。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "磁鐵好好玩"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u2-g1218-02",
+        "parentPatternId": "sci-a-u2-mag-material",
+        "skill": "由實驗結果合理推論",
+        "level": 3,
+        "q": "一枚硬幣能被磁鐵吸起。只根據這個結果，哪個推論最合理？",
+        "opts": [
+          "這枚硬幣含有能被磁鐵吸引的材料",
+          "所有硬幣都能被磁鐵吸起",
+          "所有金屬都能被磁鐵吸起",
+          "這枚硬幣本身一定是磁鐵"
+        ],
+        "a": 0,
+        "ex": "只測了一枚硬幣，只能說它含有會被磁鐵吸引的材料；不能推到所有硬幣或所有金屬，被吸起也不代表它本身是磁鐵。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "磁鐵好好玩"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u2-g1218-03",
+        "parentPatternId": "sci-a-u2-mag-material",
+        "skill": "辨認磁鐵能吸的物品",
+        "level": 1,
+        "q": "磁鐵可以吸住下列哪一個物品？",
+        "opts": [
+          "鐵釘",
+          "木筷",
+          "橡皮筋",
+          "玻璃彈珠"
+        ],
+        "a": 0,
+        "ex": "鐵製品會被磁鐵吸引；木頭、橡膠和玻璃不會。",
+        "sourceEvidence": [
+          {
+            "source": "sciencePlan115",
+            "locator": "磁鐵好好玩"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
       }
     ],
     "soc-a-u1": [
@@ -3859,6 +4352,106 @@
         ],
         "a": 0,
         "ex": "分工可以隨時間與能力調整；新安排還要確認每件工作都有人負責。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 1 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u1-yap113mid-01",
+        "parentPatternId": "soc-a-u1-family-change",
+        "skill": "分辨同住與照顧安排的變動",
+        "level": 3,
+        "q": "小瑜原本和外婆一起住，平日放學由外婆接送。外婆最近搬到另一個社區住，和小瑜仍約好週末見面；家裡的新安排是週一到週五由舅舅接送。只依這些資料，哪個結論有證據？",
+        "opts": [
+          "目前同住與接送的安排都改了。",
+          "小瑜和外婆不再是家人。",
+          "外婆週末也不會見小瑜。",
+          "舅舅也搬進來同住。"
+        ],
+        "a": 0,
+        "ex": "題目寫明外婆搬出、平日改由舅舅接送，所以同住與接送都改了；不住在一起仍是家人，週末約定和舅舅住哪裡都不能從接送推定。",
+        "sourceEvidence": [
+          {
+            "source": "socYap113mid",
+            "locator": "p1 二.1（重寫比較基準）"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-source-text-checked"
+      },
+      {
+        "id": "soc-a-u1-g1218-01",
+        "parentPatternId": "soc-a-u1-family-function",
+        "skill": "家人分工提供照顧",
+        "level": 3,
+        "q": "小欣的爸媽都在外地工作，平日由阿公照顧她吃飯、看功課；週末爸媽回家陪她出遊。只依這些資料，哪個說法最合理？",
+        "opts": [
+          "家人可以分工，由不同的人提供照顧和陪伴",
+          "只有住在一起的人才是家人",
+          "爸媽不在家，就沒有人照顧小欣",
+          "阿公一定要代替爸媽做所有的事"
+        ],
+        "a": 0,
+        "ex": "資料寫到阿公負責平日照顧、爸媽週末陪伴，表示家人分工合作；不住在一起仍然是家人。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 1 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u1-g1218-02",
+        "parentPatternId": "soc-a-u1-family-duty",
+        "skill": "兼顧家事約定與自身需要",
+        "level": 3,
+        "q": "小哲家約好晚餐後輪流洗碗。今天輪到小哲，但他要準備明天的考試。哪個做法最能兼顧約定和需要？",
+        "opts": [
+          "先和家人說明，請人換班，下次再補上",
+          "什麼都不說，直接不洗",
+          "要求妹妹一定要替他洗",
+          "熬夜洗完碗再讀書到很晚"
+        ],
+        "a": 0,
+        "ex": "有困難時先溝通、互相換班並記得補上，既遵守家庭約定也照顧到自己的需要。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 1 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u1-g1218-03",
+        "parentPatternId": "soc-a-u1-family-relatives",
+        "skill": "親屬稱謂",
+        "level": 1,
+        "q": "爸爸的媽媽，我們通常稱為什麼？",
+        "opts": [
+          "奶奶",
+          "外婆",
+          "阿姨",
+          "姑姑"
+        ],
+        "a": 0,
+        "ex": "爸爸的媽媽是奶奶（祖母）；外婆是媽媽的媽媽。",
         "sourceEvidence": [
           {
             "source": "societyPlan115",
@@ -4321,6 +4914,81 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u2-g1218-01",
+        "parentPatternId": "soc-a-u2-learn-habits",
+        "skill": "訂出具體的學習計畫",
+        "level": 3,
+        "q": "小安每次考試前一晚才開始讀書，常覺得來不及。哪個改善計畫最具體、可行？",
+        "opts": [
+          "每天放學後花15分鐘複習當天的課，週末再整理錯題",
+          "考前一晚讀得更久一點",
+          "只要心裡想著要努力就好",
+          "請同學幫忙寫作業"
+        ],
+        "a": 0,
+        "ex": "把複習分散到每天，並寫清楚時間和要做的事，比考前臨時讀書更容易做到也更有效。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 2 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u2-g1218-02",
+        "parentPatternId": "soc-a-u2-learn-tools",
+        "skill": "比對資料來源",
+        "level": 3,
+        "q": "做「校園植物」報告時，小明發現兩個網站的說法不一樣。哪個做法最適當？",
+        "opts": [
+          "再查課本或圖鑑等可靠資料比對，並寫下資料來源",
+          "選字數比較多的網站",
+          "兩個說法都照抄",
+          "隨便選一個寫"
+        ],
+        "a": 0,
+        "ex": "資料說法不同時，要找可靠來源比對查證，並註明資料出處。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 2 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u2-g1218-03",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "校園安全",
+        "level": 1,
+        "q": "上下樓梯時，哪個做法最安全？",
+        "opts": [
+          "靠右慢慢走",
+          "推擠前面的同學",
+          "從扶手上滑下來",
+          "邊跑邊玩"
+        ],
+        "a": 0,
+        "ex": "上下樓梯靠右慢行，可以避免碰撞和跌倒。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "教材第 2 單元"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
       }
     ],
     "soc-a-project": [
@@ -4563,6 +5231,31 @@
         ],
         "a": 0,
         "ex": "出席人數也會影響未還件數，應在條件相近時重複比較。",
+        "sourceEvidence": [
+          {
+            "source": "societyPlan115",
+            "locator": "主題探究與實作"
+          }
+        ],
+        "kind": "curriculum-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-project-g1218-01",
+        "parentPatternId": "soc-a-project-project-analyze",
+        "skill": "從紀錄找出問題重點",
+        "level": 3,
+        "q": "一週紀錄顯示：星期一有8件借用品沒還，其他天每天只有1到2件。小組下一步最適合做什麼？",
+        "opts": [
+          "找出星期一沒還的原因，例如當天有什麼特別的安排",
+          "直接取消全班的借用",
+          "認定都是同一個人忘記還",
+          "以後只記錄星期二"
+        ],
+        "a": 0,
+        "ex": "紀錄顯示星期一特別多，先找出那天的原因，再想改善方法；不能沒有證據就怪罪某個人。",
         "sourceEvidence": [
           {
             "source": "societyPlan115",

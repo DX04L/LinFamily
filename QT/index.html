@@ -897,7 +897,7 @@ async function watchLinFamilyAuth() {
       const signedIn = user && !user.isAnonymous;
       welcome.hidden = !signedIn;
       const nextSuperuser = signedIn && user.emailVerified &&
-        ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'].includes(user.email?.toLowerCase()) ? user : null;
+        /*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/.includes(user.email?.toLowerCase()) ? user : null;
       if (superuser !== nextSuperuser) $('retry-status').textContent = '';
       superuser = nextSuperuser;
       updateRetry();

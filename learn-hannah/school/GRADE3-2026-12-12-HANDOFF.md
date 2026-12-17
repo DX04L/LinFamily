@@ -6,6 +6,32 @@
 
 本次沒有遷移或寫入真實學習資料。隔離瀏覽器用測試資料確認四科可交卷，也確認新增試卷後舊試卷保持不變。下方的分支試做、合併待辦和當時未開放的說明都是**發布前的歷史紀錄**，不是現在正式站的操作指示。
 
+## 12/18 批次：兩道社會三上候選入庫（[#255](https://github.com/DX04L/LinFamily/pull/255) 已合併，正式站 JSON 已含新題）
+
+基準 main `59abf77`，`subject-bank.json` 原 blob `2d5e8c3`。依 [12/16 研究快照](https://github.com/DX04L/LinFamily/blob/47d0389d125670791009101f0f1b0645fd40ddbe/learn-hannah/school/GRADE3-2026-12-12-SOURCE-FOLLOWUP.md) 的題文與正答，各在單元末端追加一題，沿用既有家族，不改舊題、舊 ID、統計 key 或頻率：
+
+| 新 ID | 家族 | 難度 | 來源定位 |
+|---|---|---|---|
+| `soc-a-u1-yap113mid-01` | `soc-a-u1-family-change` | 3 | 高雄永安 113 三上社會期中（康軒）p1 二.1，重寫比較基準 |
+| `soc-a-u4-yap114-01` | `soc-a-u4-school-public-property` | 3 | 高雄永安 114 三上社會期末（康軒）p1 I.10、p2 II.11 |
+
+兩卷都沒有校方答本，來源標 `text-evidence-only`；正答屬原創題本身，`freq` 維持 0。社會三上 90→92、自然社會總量 336→338；三上期末社會池（U3＋U4）44→45，難度 2 易／40 中／3 難。合併並部署前，正式站仍是 336 題。
+
+## 12/18 批次二：數學三上第 7–9 單元模擬考接上單元題庫（[#257](https://github.com/DX04L/LinFamily/pull/257) 已合併）
+
+模擬考原本對除法、容量、分數只用 2–3 個快速模板，最高考頻的 `7-remainder` 等家族抽不到。現在 `exam-app.js` 保留原模板，另外接入單元 App（`unit-banks-789.js`）與 `MATH_PATTERN_BUILDERS` 的文字選擇題和數字題；需要看圖的題目仍只在單元 App。家族數：除法 3→8、容量 2→4、分數 2→5。`8-measure`（讀量杯刻度）都靠圖，仍沒有進模擬考。
+
+新增 `tests/math-3a-789-exam-20261218.test.cjs`：從實際頁面取出 732 題，用另寫的規則逐題驗算，並在 390／1280 寬度組一份涵蓋卷。逐課題池盤點見 [GRADE3-2026-12-18-POOL-MATRIX.md](./GRADE3-2026-12-18-POOL-MATRIX.md)。
+
+## 12/18 批次三：補齊三上難度與數學角、面積題型
+
+- 自然、社會三上：新增 25 道課綱衍生題，每單元補 2 難 1 易、探究補 1 難，沿用既有家族。新 ID 是 `<單元>-g1218-NN`，來源標 `sciencePlan115`／`societyPlan115`，`freq` 為 0。自然三上 88→100、社會三上 92→105，三上期末池自然 50→56、社會 45→51。
+- 數學角、面積：`exam-app.js` 新增純文字模板，補上 `5-class`（鐘面、三角板、數直角）、`5-compare`（延長邊）、`6-order`（含半格排序）、`6-perim-confuse`（周長相同面積不同、面積單位）。
+- 國語第 8、9、11、12 課：`exam-app.js` 把題庫原有的 `level` 帶入模擬考題池，題庫資料沒有改。
+- 測試：新增 `tests/school-grade3-gaps-20261218.test.cjs`，在實際頁面抽 5 輪、逐題驗算 2,100 道角和面積題，並檢查國語難度與自然、社會三上每單元的易、難題下限。
+
+逐課現況與仍存在的缺口見 [GRADE3-2026-12-18-POOL-MATRIX.md](./GRADE3-2026-12-18-POOL-MATRIX.md)。
+
 ## 歷屆研究續作（與正式題庫分開）
 
 [來源續作與紙筆練習](https://github.com/DX04L/LinFamily/blob/40c74fa790b2f2a907ffb3e3929fcf63b318952a/learn-hannah/school/GRADE3-2026-12-12-SOURCE-FOLLOWUP.md)已補彰化成功國小 112 三下翰林自然第三次評量。下表只將來源對照既有命題家族，不修改正式題目或新增考頻：

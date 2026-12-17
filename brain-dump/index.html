@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin"><title>Brain Dump · LinFamily</title>
+  <link rel="stylesheet" href="/brain-dump/pinky-text.css?v=2">
+  <script src="/js/firebase-config.js?v=1" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
+  <script src="/brain-dump/pinky-auth.js?v=1" defer></script>
+  <script src="/brain-dump/pinky-text.js?v=2" defer></script>
+ </head>
+ <body>
+  <main class="bd-workspace">
+   <nav><a href="/">返回 LinFamily</a></nav>
+   <header class="bd-heading">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8v1a7 7 0 1 0 14 0v-1m-7 8v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <div><span>Pinky-L</span><h1>Brain Dump</h1></div>
+   </header>
+   <p role="status" aria-live="polite" data-status>正在等候 LinFamily 登入狀態…</p>
+   <button type="button" data-open disabled>開啟 Brain Dump 文字卡片</button>
+   <section class="bd-card" role="dialog" aria-labelledby="bd-card-title" data-panel hidden>
+    <div class="bd-row"><h2 id="bd-card-title">文字收件</h2><button type="button" data-size aria-expanded="false">展開／收合</button><button type="button" data-close>關閉</button></div>
+    <label for="bd-text">原文</label><textarea id="bd-text" maxlength="20000" rows="7" data-draft placeholder="想到什麼就打下來…"></textarea>
+    <label for="bd-tag">分類（選填）</label><select id="bd-tag" data-tag><option value="">先不分類</option><option value="devotion">靈修</option><option value="idea">想法／待辦</option></select>
+    <button type="button" data-save disabled>存進收件匣</button>
+   </section>
+  </main>
+ </body>
+</html>
