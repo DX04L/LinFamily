@@ -147,11 +147,15 @@ test('notes visibility, sorting, search and legacy storage stay separate',()=>{
   const mk=(id,scope,owner,title,pinned,t)=>({id,scope,owner,title,body:'text',pinned,updatedAt:{toMillis:()=>t}});
   const notes=[mk('a','private','a','alpha',false,2),mk('b','private','b','beta',true,3),mk('c','family','b','family',true,1),mk('d','family','a','delta',false,5)];
   assert.deepEqual(Array.from(c.visibleNotes(notes,'private','a')).map(x=>x.id),['a']);
+  // Identity phase 2: a verified alias predicate shows the same person's private notes from every login.
+  assert.deepEqual(Array.from(c.visibleNotes(notes,'private','a','',id=>id==='a'||id==='b')).map(x=>x.id),['b','a']);
   assert.deepEqual(Array.from(c.visibleNotes(notes,'family','a')).map(x=>x.id),['c','d']);
   assert.deepEqual(Array.from(c.visibleNotes(notes,'family','a','DELTA')).map(x=>x.id),['d']);
   assert.match(js,/desktopDoc\(\)\.set\(\{ familyNote: area.value \}/);
   assert.match(js,/col\.add\(\{\.\.\.patch,owner:uid,scope:targetScope,createdAt:FV.serverTimestamp\(\)\}\)/);
-  assert.match(js,/n\.owner === uid/);
+  // Ownership is the signed-in person: this login or one of its verified aliases (Identity phase 2).
+  assert.match(js,/const editable = !n \|\| isMine\(n\.owner\)/);
+  assert.match(js,/myOwnerKeys\(\)\.map\(k => col\.where\('owner','==',k\)\)/);
   assert.match(js,/openFeature\('legacy-note'\)/);
 });
 

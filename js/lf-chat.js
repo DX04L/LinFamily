@@ -104,6 +104,8 @@
     const supIds = () => me && isSuper() && identity().aliases.includes(me.uid) ? identity().aliases : [];
     const isMine = uid => !!me && (uid === me.uid || (isSuper() && me.emailVerified && SUP_EMAILS.includes(String(me.email || '').toLowerCase()) && identity().same(uid, me.uid)));
     const memberIds = () => identity().members();
+    // Every UID of the signed-in person (verified aliases), or just this login.
+    const myOwnerKeys = () => { const ids = supIds(); return ids.length ? ids.slice() : (me ? [me.uid] : []); };
     const myReadAt = () => me ? identity().readAt(me.uid, reads) : 0;
     const phoneFor = uid => identity().phone(uid, phones);
     const PINKY = { name: 'PINKY-L', av: 'pinky' }; // AI 小幫手 PINKY-L（訊息存成發問者的 uid + bot:'pinky'）
@@ -400,9 +402,9 @@
     let note = '';
     const feature = h('<dialog class="lf-dialog lf-family-feature" aria-labelledby="lfFamilyFeatureTitle"></dialog>');
     root.after(feature);
-    const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,getSession:()=>chatSession,getVisible:()=>visible,reminderToast:opt.toast,profile:prof,send,toast});
+    const familyCollab = window.LFFamilyCollab?.create({db,feature,h,now:()=>FV.serverTimestamp(),ts:ms=>firebase.firestore.Timestamp.fromMillis(ms),getUser:()=>me,isMine,ownerKeys:myOwnerKeys,getSession:()=>chatSession,getVisible:()=>visible,reminderToast:opt.toast,profile:prof,send,toast});
     const messengerPreview = window.LFMessengerPreview?.create({getUser:()=>me,getSession:()=>chatSession,feature});
-    const familyAlbum = window.LFFamilyAlbum?.create({db,feature,h,getUser:()=>me,getSession:()=>chatSession,getPhotos:()=>chatPhotos(),isHidden:id=>hidden.has(id),loadOlder,historyEnd:()=>noMore,viewer,now:()=>FV.serverTimestamp()});
+    const familyAlbum = window.LFFamilyAlbum?.create({db,feature,h,getUser:()=>me,isMine,ownerKeys:myOwnerKeys,getSession:()=>chatSession,getPhotos:()=>chatPhotos(),isHidden:id=>hidden.has(id),loadOlder,historyEnd:()=>noMore,viewer,now:()=>FV.serverTimestamp()});
     let startedOutsideAlbum = false;
     function outsideAlbum(e) {
       if (!feature.hasAttribute('data-photo') || e.target !== feature) return false;
@@ -467,9 +469,9 @@
     // Notes v2: the original private desktop note is kept intact. New notes have
     // an explicit visibility and immutable owner/scope enforced by Firestore Rules.
     function noteMillis(n) { return n?.updatedAt?.toMillis?.() || 0; }
-    function visibleNotes(items, scope, uid, q = '') {
+    function visibleNotes(items, scope, uid, q = '', mine = id => id === uid) {
       const needle = q.trim().toLocaleLowerCase();
-      return items.filter(n => n.scope === scope && (scope === 'family' || n.owner === uid)
+      return items.filter(n => n.scope === scope && (scope === 'family' || mine(n.owner))
         && (!needle || (n.title + '\n' + n.body).toLocaleLowerCase().includes(needle)))
         .sort((a,b) => Number(b.pinned) - Number(a.pinned) || noteMillis(b) - noteMillis(a) || a.id.localeCompare(b.id));
     }
@@ -488,10 +490,12 @@
         content.replaceChildren(); status.textContent = '載入記事…';
         shell.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.scope === selected)));
         try {
-          const ref = selected === 'family' ? col.where('scope','==','family') : col.where('owner','==',uid);
-          const result = await ref.get();
+          // Private notes: one equality query per verified alias so each stays provable by Rules.
+          const refs = selected === 'family' ? [col.where('scope','==','family')] : myOwnerKeys().map(k => col.where('owner','==',k));
+          const results = await Promise.all(refs.map(r => r.get()));
           if (!current() || token !== fetchToken) return;
-          items = result.docs.map(d => ({...d.data(),id:d.id}));
+          const seen = new Map(); results.forEach(r => r.docs.forEach(d => seen.set(d.id, {...d.data(),id:d.id})));
+          items = [...seen.values()];
           status.textContent = ''; showList();
         } catch (e) {
           if (!current() || token !== fetchToken) return;
@@ -504,11 +508,11 @@
         content.replaceChildren(wrap); const searchBox = wrap.querySelector('input'), rows = wrap.querySelector('.lf-note-list');
         const paint = () => {
           rows.replaceChildren();
-          for (const n of visibleNotes(items,scope,uid,searchBox.value)) {
+          for (const n of visibleNotes(items,scope,uid,searchBox.value,isMine)) {
             const b = h('<button type="button" class="lf-note-row"><strong></strong><span></span><small></small></button>');
             b.querySelector('strong').textContent = (n.pinned ? '📌 ' : '') + n.title;
             b.querySelector('span').textContent = n.body;
-            b.querySelector('small').textContent = n.owner === uid ? '我' : prof(n.owner).name;
+            b.querySelector('small').textContent = isMine(n.owner) ? '我' : prof(n.owner).name;
             b.onclick = () => showEditor(n); rows.append(b);
           }
           if (!rows.childElementCount) rows.textContent = '沒有記事。';
@@ -517,7 +521,7 @@
       }
       function showEditor(n, seed = '') {
         ++fetchToken; status.textContent = '';
-        const editable = !n || n.owner === uid;
+        const editable = !n || isMine(n.owner);
         const form = h('<form class="lf-note-editor"><label>標題<input required maxlength="120" name="title"></label><label>內容<textarea rows="7" maxlength="10000" name="body"></textarea></label><label class="lf-note-pin"><input type="checkbox" name="pinned">置頂</label><p class="lf-note-status" role="status"></p><div class="lf-family-actions"><button type="button" class="lfc-gbtn" data-back>返回</button><button type="submit" class="lfc-pbtn">儲存</button></div></form>');
         content.replaceChildren(form);
         const title = form.elements.title, body = form.elements.body, pinned = form.elements.pinned, save = form.querySelector('[type=submit]'), msg = form.querySelector('[role=status]');

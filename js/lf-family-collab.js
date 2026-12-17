@@ -147,7 +147,7 @@
         function paint() {
           if(!active(g)||!item)return;
           heading.textContent=item.title;kind=item.kind;
-          const open=isOpen(item),mine=item.owner===uid,opts=item.kind==='poll'?item.options:['yes','maybe','no'];
+          const open=isOpen(item),mine=opt.isMine?opt.isMine(item.owner):item.owner===uid,opts=item.kind==='poll'?item.options:['yes','maybe','no'];
           top.querySelector('.lf-collab-meta').textContent=(item.pinned?'📌 ':'')+profile(item.owner).name+'｜'+(item.kind==='poll'?'截止 ':'活動 ')+date(item.kind==='poll'?item.endsAt:item.eventAt)+(open?'':'｜已結束');
           top.querySelector('.lf-collab-desc').textContent=[item.location,item.description].filter(Boolean).join('\n');
           if(!dirty){selected=new Set(responses.find(x=>x.id===uid)?.choices||[])}

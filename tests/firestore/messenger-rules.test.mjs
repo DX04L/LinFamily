@@ -7,6 +7,7 @@ const projectId='demo-lf-messenger';
 const user=(id,email,verified=true)=>env.authenticatedContext(id,{email,email_verified:verified}).firestore();
 const note=(owner,scope='private')=>({owner,scope,title:'Synthetic note',body:'Test data only',pinned:false,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
 const ref=(db,id)=>doc(db,'lf_family_notes',id);
+const supersFromRules=()=>readFileSync('firestore.rules','utf8').match(/function supers\(\) \{ return (?:\/\*@identity [^*]+\*\/)?(\[[^\]]+\])/)[1];
 before(async()=>{
   if(!process.env.FIRESTORE_EMULATOR_HOST)throw Error('Emulator only');
   env=await initializeTestEnvironment({projectId,firestore:{rules:readFileSync('firestore.rules','utf8')}});
@@ -121,7 +122,7 @@ test('named albums share references with family but only owner can edit',async()
 });
 
 test('verified owner aliases bind only their own real UID and recall only verified aliases',async()=>{
-  const [primaryEmail,workEmail,thirdEmail]=JSON.parse(readFileSync('firestore.rules','utf8').match(/function supers\(\) \{ return (\[[^\]]+\])/)[1].replaceAll("'",'"'));
+  const [primaryEmail,workEmail,thirdEmail]=JSON.parse(supersFromRules().replaceAll("'",'"'));
   const primary=user('owner-primary',primaryEmail);
   const workspace=user('owner-work',workEmail);
   const henry=user('owner-henry',thirdEmail);
@@ -162,4 +163,42 @@ test('verified owner aliases bind only their own real UID and recall only verifi
   await assertSucceeds(updateDoc(msg(henry,'alias-own'),recall));
   const retained=(await getDoc(msg(primary,'alias-own'))).data();
   if(retained.uid!=='owner-primary'||retained.unsent!==true||'text' in retained)throw Error('original author must survive recall');
+});
+
+test('Identity phase 2: one person owns notes, albums and polls across verified aliases only',async()=>{
+  const [e1,e2,e3]=JSON.parse(supersFromRules().replaceAll("'",'"'));
+  const p1=user('p2-one',e1),p2=user('p2-two',e2),p3unbound=user('p2-three',e3);
+  await env.withSecurityRulesDisabled(async ctx=>{
+    const db=ctx.firestore();
+    await setDoc(doc(db,'lf_chat_owner_aliases','p2-one'),{email:e1});
+    await setDoc(doc(db,'lf_chat_owner_aliases','p2-two'),{email:e2});
+    await setDoc(doc(db,'lf_chat_owner_aliases','a'),{email:'a@example.test'}); // forged binding for an ordinary member
+  });
+  // Private note written by one login is readable, editable and deletable by the other bound login.
+  await assertSucceeds(setDoc(ref(p1,'p2-private'),note('p2-one')));
+  await assertSucceeds(getDoc(ref(p2,'p2-private')));
+  await assertSucceeds(getDocs(query(collection(p2,'lf_family_notes'),where('owner','==','p2-one'))));
+  await assertSucceeds(updateDoc(ref(p2,'p2-private'),{title:'edited by alias',updatedAt:serverTimestamp()}));
+  await assertFails(updateDoc(ref(p2,'p2-private'),{owner:'p2-two',updatedAt:serverTimestamp()}));
+  // A login without its own binding, ordinary members (even with a forged binding) and outsiders get nothing new.
+  for(const db of [p3unbound,a,b,outsider,anon])await assertFails(getDoc(ref(db,'p2-private')));
+  await assertFails(getDocs(query(collection(a,'lf_family_notes'),where('owner','==','p2-one'))));
+  await assertFails(setDoc(ref(p2,'p2-forged'),note('p2-one')));
+  await assertSucceeds(setDoc(ref(a,'p2-a-note'),note('a')));
+  await assertFails(getDoc(ref(p1,'p2-a-note')));
+  await assertFails(deleteDoc(ref(p1,'p2-a-note')));
+  await assertSucceeds(deleteDoc(ref(p2,'p2-private')));
+  // Albums.
+  const album=db=>doc(db,'lf_family_albums','p2-album');
+  await assertSucceeds(setDoc(album(p1),{owner:'p2-one',title:'Synthetic',photoIds:['m1'],createdAt:serverTimestamp(),updatedAt:serverTimestamp()}));
+  await assertSucceeds(updateDoc(album(p2),{title:'Renamed by alias',updatedAt:serverTimestamp()}));
+  for(const db of [p3unbound,a,b])await assertFails(updateDoc(album(db),{title:'forged',updatedAt:serverTimestamp()}));
+  await assertFails(deleteDoc(album(a)));
+  await assertSucceeds(deleteDoc(album(p2)));
+  // Polls/events: owner controls move with the person; votes stay one per login UID.
+  const id='IDENTITYPHASE2000001';
+  await assertSucceeds(setDoc(itemRef(p1,id),poll('p2-one')));
+  await assertSucceeds(updateDoc(itemRef(p2,id),{pinned:true,updatedAt:serverTimestamp()}));
+  for(const db of [p3unbound,a,b])await assertFails(updateDoc(itemRef(db,id),{pinned:false,updatedAt:serverTimestamp()}));
+  await assertFails(setDoc(response(p2,id,'p2-one'),vote(['A'])));
 });

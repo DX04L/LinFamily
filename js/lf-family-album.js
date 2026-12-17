@@ -25,6 +25,9 @@
   function create(opt){
     const {db,feature,h,getUser,getSession,getPhotos,isHidden,loadOlder,historyEnd,viewer,now}=opt;
     const albums=()=>db.collection('lf_family_albums'),messages=()=>db.collection('lf_chat_messages');
+    // Same person across verified aliases (Identity Engine); falls back to this login only.
+    const mine=(owner,uid)=>opt.isMine?opt.isMine(owner):owner===uid;
+    const keys=uid=>{const k=opt.ownerKeys?.();return Array.isArray(k)&&k.length?k:[uid]};
     function open(){
       const user=getUser();if(!user||feature.open)return;
       const uid=user.uid,session=getSession();
@@ -114,14 +117,14 @@
         const addToAlbum=button('加到相簿',async()=>{
           if(busy||!selected.size)return;busy=true;refresh();
           try{
-            const docs=await albums().where('owner','==',uid).get();if(!active(g))return;
+            const snaps=await Promise.all(keys(uid).map(k=>albums().where('owner','==',k).get()));if(!active(g))return;const docs={docs:snaps.flatMap(x=>x.docs)};
             const form=h('<form class="lf-note-editor"><label>選擇自己建立的相簿<select required></select></label><div class="lf-family-actions"><button type="button" class="lfc-gbtn" data-cancel>取消</button><button type="submit" class="lfc-pbtn">加入</button></div></form>');
             const sel=form.querySelector('select');for(const d of docs.docs){const o=document.createElement('option');o.value=d.id;o.textContent=d.data().title;sel.append(o)}
             if(!sel.options.length){status.textContent='先建立一個自己的相簿。';return;}
             tools.after(form);form.querySelector('[data-cancel]').onclick=()=>form.remove();
             form.onsubmit=async e=>{
               e.preventDefault();if(busy||!active(g))return;busy=true;refresh();
-              try{await db.runTransaction(async tx=>{const ref=albums().doc(sel.value),d=await tx.get(ref);if(!d.exists||d.data().owner!==uid)throw Error('owner changed');const ids=combineIds(d.data().photoIds,[...selected]);if(ids.length>100)throw Error('album limit');tx.update(ref,{photoIds:ids,updatedAt:now()})});if(active(g)){form.remove();status.textContent='已加入相簿。';}}
+              try{await db.runTransaction(async tx=>{const ref=albums().doc(sel.value),d=await tx.get(ref);if(!d.exists||!mine(d.data().owner,uid))throw Error('owner changed');const ids=combineIds(d.data().photoIds,[...selected]);if(ids.length>100)throw Error('album limit');tx.update(ref,{photoIds:ids,updatedAt:now()})});if(active(g)){form.remove();status.textContent='已加入相簿。';}}
               catch(e){if(active(g))status.textContent=e?.message==='album limit'?'每個相簿最多 100 張。':fail(e);}
               finally{busy=false;if(active(g))refresh();}
             };
@@ -129,10 +132,10 @@
           finally{busy=false;if(active(g))refresh();}
         });
         const remove=button('移出相簿',async()=>{
-          if(busy||!selected.size||album?.owner!==uid)return;busy=true;refresh();
+          if(busy||!selected.size||!album||!mine(album.owner,uid))return;busy=true;refresh();
           try{
             const a=album,ids=new Set(selected);let next;
-            await db.runTransaction(async tx=>{const ref=albums().doc(a.id),d=await tx.get(ref);if(!d.exists||d.data().owner!==uid)throw Error('owner changed');next=d.data().photoIds.filter(id=>!ids.has(id));tx.update(ref,{photoIds:next,updatedAt:now()})});
+            await db.runTransaction(async tx=>{const ref=albums().doc(a.id),d=await tx.get(ref);if(!d.exists||!mine(d.data().owner,uid))throw Error('owner changed');next=d.data().photoIds.filter(id=>!ids.has(id));tx.update(ref,{photoIds:next,updatedAt:now()})});
             if(active(g)){busy=false;await showAlbum({...a,photoIds:next});}
           }catch(e){if(active(g))status.textContent=fail(e);}
           finally{busy=false;if(active(g))refresh();}
@@ -152,7 +155,7 @@
         };
         tools.append(download);if(!album){tools.append(createAlbum,addToAlbum,older)}else{
           tools.append(button('返回相簿',()=>{if(!busy)showAlbums()}));
-          if(album.owner===uid){
+          if(mine(album.owner,uid)){
             tools.append(remove);
             let armed=false;const del=button('刪除相簿',async()=>{if(busy)return;if(!armed){armed=true;del.textContent='再次確認刪除相簿';return;}busy=true;refresh();try{await albums().doc(album.id).delete();if(active(g)){busy=false;await showAlbums()}}catch(e){if(active(g))status.textContent=fail(e)}finally{busy=false;if(active(g))refresh()}});
             tools.append(del);
