@@ -8,7 +8,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app');
-  const APP_VER = '20261205f';
+  const APP_VER = '20261209-paired6';
   const SUPERUSERS = ['darren710404@gmail.com', 'darren.lin@twclc.org'];
   const MAX = 3;
   const KEY = id => 'linfamily_learn_3gd_' + id;
@@ -112,7 +112,7 @@
   const SHAPE_MIN = [0, 0, 42, 58];
   const zyLevel = () => { try { return +(localStorage.getItem('linfamily_learn_zylv') || 2); } catch (e) { return 2; } };
   // 只收課本上的繁體字：辨識給出簡體時，比字形看比較像繁體還是簡體
-  const SIMP = { 髮: '发', 圍: '围', 視: '视', 籃: '篮', 誤: '误', 數: '数', 經: '经', 機: '机', 會: '会', 鏡: '镜', 齊: '齐', 響: '响', 開: '开', 說: '说', 頭: '头', 還: '还', 長: '长', 難: '难', 過: '过', 麼: '么', 們: '们', 來: '来', 這: '这', 讓: '让', 魔: '魔', 師: '师', 聲: '声', 帶: '带', 輸: '输', 顆: '颗', 準: '准', 誰: '谁', 剛: '刚', 層: '层', 幾: '几', 燃: '燃' };
+  const SIMP = { 醫: '医', 髮: '发', 圍: '围', 視: '视', 籃: '篮', 誤: '误', 數: '数', 經: '经', 機: '机', 會: '会', 鏡: '镜', 齊: '齐', 響: '响', 開: '开', 說: '说', 頭: '头', 還: '还', 長: '长', 難: '难', 過: '过', 麼: '么', 們: '们', 來: '来', 這: '这', 讓: '让', 魔: '魔', 師: '师', 聲: '声', 帶: '带', 輸: '输', 顆: '颗', 準: '准', 誰: '谁', 剛: '刚', 層: '层', 幾: '几', 燃: '燃' };
   const TRAD_OF = Object.fromEntries(Object.entries(SIMP).filter(([t, s]) => t !== s).map(([t, s]) => [s, t]));
   const realStrokes = ink => ink.filter(st => { const xs = st[0], ys = st[1]; return st[0].length > 2 || Math.max(...xs) - Math.min(...xs) + Math.max(...ys) - Math.min(...ys) > 4; }).length;
   function judgeChar(cands, ans, ink) {
@@ -246,6 +246,7 @@
       const get=async path=>{const r=await fetch(path+'?v='+APP_VER);if(!r.ok)throw Error('Load failed: '+path);return r.json();};
       const L=await get('lessons/'+id+'.json');
       if(['l08','l09','l11','l12'].includes(id))L.examBank=await get('question-bank/'+id+'.json');
+      if(L.term==='b'||L.researchPilot){const b=await get('question-bank/'+id+'.json');if(b.schema!=='edu-practice-bank-v1'||b.lesson!==id)throw Error('Invalid practice bank');L.practiceBank=b;}
       return L;
     })().catch(e=>{delete cache[id];throw e;});
     return cache[id];
@@ -334,7 +335,7 @@
     const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (window.SchoolHelp) { SchoolHelp.fab(); SchoolHelp.show(!p.length); }   // 使用說明按鈕只在課程清單頁顯示，做題畫面不放
     try {
-      if (!p.length) { curL = null; return listView(); }
+      if (!p.length) { const previous=curL; curL = null; return listView(previous ? (previous.id.startsWith('b-')?'b':'a') : null); }
       const L = curL = await loadLesson(p[0]);
       if (p[1] === 'read') return readView(L);
       if ((L.id === 'l08' || L.adaptive) && window.LearnChineseAdaptive) {
@@ -351,13 +352,20 @@
     } catch (e) { console.error(e); app.innerHTML = '<p class="muted">找不到這一課。</p>'; }
   }
 
-  async function listView() {   // 版型與數學共用：school/course-list.js（新增課程只要改 lessons/index.json）
+  function lessonCardName(l) {
+    const no = Number(l.no);
+    const nums = ['','一','二','三','四','五','六','七','八','九','十','十一','十二'];
+    return (Number.isInteger(no) && no > 0 ? `第${nums[no] || no}課｜` : '') + zy(l.title);
+  }
+
+  async function listView(returnTerm) {   // 版型與數學共用：school/course-list.js（新增課程只要改 lessons/index.json）
     head('三年級國語', false);
-    const list = await fetch('lessons/index.json?v=20261207j').then(r => r.json());
+    const all = await fetch('lessons/index.json?v='+APP_VER).then(r => r.json());
+    const list=all.filter(l=>l.term!=='b');
     SchoolCourseList.render(app, {
       icon: 'apple-touch-icon.png', title: '三年級國語', subtitle: '南一版・選一課開始', note: '題目依南一版課本，並參考各校期末卷與課綱歸納。', term: '三年級上學期', meta: `南一版・${list.length} 課`,
       courses: list.map(l => ({
-        href: `#/${l.id}`, name: zy(l.title), desc: l.desc || `第${l.no}課`, art: l.art || String(l.no),
+        href: `#/${l.id}`, name: lessonCardName(l), desc: l.desc || `第${l.no}課`, art: l.art || String(l.no),
         progress: () => {
           const p = store.get(KEY(l.id), null), ad = store.get('linfamily_learn_3gd_adaptive_v1_' + l.id, null);
           if (ad) { const n = [1, 2, 3].filter(k => ad.stages?.[k]?.earned).length; return { stars: n, text: `通過 ${n} / 3 關`, pct: n / 3 * 100 }; }
@@ -365,6 +373,10 @@
         }
       }))
     });
+    const lower=document.createElement('div');app.appendChild(lower);const listB=all.filter(l=>l.term==='b');
+    SchoolCourseList.render(lower,{title:'三年級國語',subtitle:'南一版・全學期研究試行',term:'三年級下學期',meta:'南一版・'+listB.length+' 課',note:'導讀、生字、詞語與原創練習已建；正式近年考卷與最新習寫圈詞待核。',courses:listB.map(l=>({href:'#/'+l.id,name: lessonCardName(l),desc:l.desc,art:l.art,progress:()=>{const ad=store.get('linfamily_learn_3gd_adaptive_v1_'+l.id,null);const n=[1,2,3].filter(k=>ad?.stages?.[k]?.earned).length;return{stars:n,text:'通過 '+n+' / 3 關',pct:n/3*100};}}))});
+    // Back navigation restores the semester containing the lesson just visited.
+    if(returnTerm==='a'||returnTerm==='b'){const terms=app.querySelectorAll('.course-term');if(terms[returnTerm==='b'?1:0])terms[returnTerm==='b'?1:0].open=true;}
   }
 
   function lessonView(L) {
@@ -687,8 +699,10 @@
   // ---------- 題型 ----------
   // 每個題型呼叫 ctl.submit(ok, { hint, reveal })：答錯時回傳 true＝可以再試（題型自己恢復可作答）
   function renderQ(L, q, box, done) {
-    const _done = done; done = r => { try { window.SchoolStats && SchoolStats.log({ k: q.t || q.id, ok: !!(r && r.ok) }); } catch (_) {} _done(r); };
+    const _done = done; done = r => { try { window.SchoolStats && SchoolStats.log({ k: q.familyId || q.parentId || q.id || q.t, ok: !!(r && r.ok) }); } catch (_) {} _done(r); };
     const cls = q.plain ? 'plain' : 'zy';
+    const charTask=q.skill==='chars'||q.t==='fix'||q.t==='write'||q.big;
+    box.classList.toggle('edu-char-task',!!charTask);
     box.innerHTML = `<p class="q ${cls}">${zy(q.q)}</p><div id="qa"></div><div id="hint"></div>`;
     const qa = box.querySelector('#qa'), hint = box.querySelector('#hint');
     let tries = 0, over = false;
@@ -697,14 +711,14 @@
       submit(ok, extra) {
         if (over) return false;
         tries++;
-        if (ok) { over = true; hint.innerHTML = ''; done({ ok: true, first: tries === 1 && !ctl.hinted, show: extra && extra.good }); return false; }
+        if (ok) { over = true; hint.innerHTML = ''; done({ ok: true, first: tries === 1 && !ctl.hinted, show: extra && extra.good, selected:extra?.selected }); return false; }
         if (!q._singleAttempt && tries < MAXTRY) {
           hint.innerHTML = `<div class="fb hint"><b>💡 再想想</b>${hintFor(L, q, tries, extra)}<div class="row end"><button class="btn ghost" type="button">知道了</button></div></div>`;
           hint.querySelector('.fb.hint .btn').onclick = () => { hint.innerHTML = ''; };
           return true;
         }
         over = true; hint.innerHTML = '';
-        done({ ok: false, first: false, show: extra && extra.reveal });
+        done({ ok: false, first: false, show: extra && extra.reveal, selected:extra?.selected });
         return false;
       }
     };
@@ -836,15 +850,15 @@
   const PUNCT = /^[，。、！？：；「」]$/;
   const TYPES = {
     choice(q, qa, ctl, cls) {
-      const order = q._presentation || shuffle(q.opts.map((t, i) => i));
+      const order = Array.isArray(q._presentation)&&q._presentation.length===q.opts.length&&new Set(q._presentation).size===q.opts.length&&q._presentation.every(i=>Number.isInteger(i)&&i>=0&&i<q.opts.length)?q._presentation:shuffle(q.opts.map((t, i) => i));
       const oc = q.optsPlain || q.plain ? 'plain' : cls;
       qa.innerHTML = `<div class="opts ${q.big ? 'big' : ''}">${order.map(i => `<button class="opt ${oc}" data-i="${i}">${zy(q.opts[i])}</button>`).join('')}</div>`;
       const reveal = `答案是：${zy(q.opts[q.a])}`;
       qa.querySelectorAll('.opt').forEach(b => b.onclick = () => {
         const ok = +b.dataset.i === q.a;
-        if (ok) { b.classList.add('ok'); qa.querySelectorAll('.opt').forEach(x => x.disabled = true); return ctl.submit(true); }
+        if (ok) { b.classList.add('ok'); qa.querySelectorAll('.opt').forEach(x => x.disabled = true); return ctl.submit(true,{selected:q.opts[+b.dataset.i]}); }
         b.classList.add('bad'); b.disabled = true;
-        if (!ctl.submit(false, { reveal })) qa.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.i === q.a) x.classList.add('ok'); });
+        if (!ctl.submit(false, { reveal,selected:q.opts[+b.dataset.i] })) qa.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.i === q.a) x.classList.add('ok'); });
       });
     },
 
@@ -936,7 +950,7 @@
       chk.onclick = () => {
         const t = clean(toks[sel]);
         if (!q.a.includes(t)) {
-          const again = ctl.submit(false, { hint: `「${esc(t)}」沒有生病喔。`, reveal });
+          const again = ctl.submit(false, { hint: `「${esc(t)}」沒有生病喔。`, reveal,selected:t });
           btns[sel].classList.remove('sel'); btns[sel].classList.add('bad'); chk.disabled = true;
           if (!again) btns.forEach(b => b.disabled = true);
           return;
@@ -945,11 +959,10 @@
         btns[sel].classList.remove('sel'); btns[sel].classList.add('ok');
         const s2 = qa.querySelector('#step2');
         if (q.opts) {
-          s2.innerHTML = `<p class="q" style="font-size:20px;margin-top:16px">找到了！要改成哪一個？</p><div></div>`;
-          TYPES.choice({ opts: q.opts, a: q.fa, _presentation:q._presentation }, s2.lastChild, ctl, cls);
+          LearnChineseInput.paperChoice(s2,{opts:q.opts,a:q.fa,order:q._presentation,prompt:'找到了！先在紙上寫出正確的字，再點下一步。',onAnswer:(ok,selected)=>ctl.submit(ok,{reveal,selected})});
         } else if (q.write) {
-          s2.innerHTML = `<p class="q" style="font-size:20px;margin-top:16px">找到了！寫出正確的字：</p><div></div>`;
-          TYPES.write({ a: q.write }, s2.lastChild, ctl, cls);
+          const opts=LearnChineseAdaptive.paperOptions(ctl.L,{a:q.write});
+          LearnChineseInput.paperChoice(s2,{opts,a:0,prompt:'找到了！先在紙上寫出正確的字。',onAnswer:(ok,selected)=>ctl.submit(ok,{reveal,selected})});
         } else ctl.submit(true);
       };
     },

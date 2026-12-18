@@ -1,0 +1,199 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "l05",
+  "curriculum": "南一三上",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
+  "sources": [
+    {
+      "name": "教育百科112生字詞彙表（版本需複核）",
+      "url": "https://pedia.cloud.edu.tw/Bookmark/Textword?category=%E5%9C%8B%E8%AA%9E&degree=3&year=112_1"
+    },
+    {
+      "name": "114安和國小三上期中，私人原卷庫",
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "type": "school-exam",
+      "read": "text"
+    },
+    {
+      "sourceId": "inc-112-c-a-mid-shengli",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "五1、2"
+    },
+    {
+      "sourceId": "visual-114-c-a-mid-heshun",
+      "name": "臺南和順國小114學年度評量（私人原卷）",
+      "type": "school-exam",
+      "read": "paired-page-image",
+      "locator": "p1 三13"
+    },
+    {
+      "sourceId": "paired-88939f5cb0973039",
+      "name": "私人原卷台帳影像配對來源",
+      "type": "school-exam",
+      "read": "paired-visual",
+      "year": 112,
+      "locator": "p1 題15"
+    }
+  ],
+  "items": [
+    {
+      "id": "idea-1-0",
+      "skill": "idea",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "這個主題最重要的學習是？",
+        "opts": [
+          "辨識怒氣並冷靜處理",
+          "生氣就大聲責罵",
+          "只要不說話就不必處理",
+          "遇到問題就逃避"
+        ],
+        "a": 0,
+        "ex": "辨識怒氣並冷靜處理"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-2-0",
+      "skill": "poly",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「吐氣」與「嘔吐」的「吐」依序讀作？",
+        "opts": [
+          "ㄊㄨˇ、ㄊㄨˋ",
+          "ㄊㄨˋ、ㄊㄨˇ",
+          "ㄊㄨˊ、ㄊㄨˊ",
+          "ㄊㄨ、ㄊㄨ"
+        ],
+        "a": 0,
+        "ex": "ㄊㄨˇ、ㄊㄨˋ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個做法有助於控制怒氣？",
+        "opts": [
+          "先深呼吸再說出原因",
+          "把東西摔在地上",
+          "故意推同學",
+          "立刻大聲吼叫"
+        ],
+        "a": 0,
+        "ex": "先深呼吸再說出原因"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-1-0",
+      "skill": "split",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪個詞描述的心情與另外三個不同？",
+        "opts": [
+          "怒氣沖天",
+          "眉開眼笑",
+          "心花怒放",
+          "歡天喜地"
+        ],
+        "a": 0,
+        "ex": "怒氣沖天"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哥哥弄丟妹妹的拼圖，妹妹生氣地說「你可真是做了件好事！」她真正想表達什麼？",
+        "opts": [
+          "對哥哥的行為感到不滿。",
+          "稱讚哥哥樂於助人。",
+          "想邀哥哥去遊玩。",
+          "希望哥哥再弄丟一件物品。"
+        ],
+        "a": 0,
+        "ex": "依語境理解反語，不只看字面。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-112-c-a-mid-shengli",
+          "locator": "五1、2"
+        }
+      ],
+      "verification": "text-derived; official answers and full paper review pending"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "小安找不到心愛的模型，正準備指責哥哥。哪個做法最能避免誤會？",
+        "opts": [
+          "先和哥哥一起找，必要時再請家人幫忙。",
+          "直接要求哥哥賠新的。",
+          "先把哥哥的玩具藏起來。",
+          "認定一定是哥哥拿走。"
+        ],
+        "a": 0,
+        "ex": "在沒有證據時先查明原因並求助，可以避免情緒造成的誤會。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "visual-114-c-a-mid-heshun",
+          "locator": "p1 三13"
+        }
+      ],
+      "verification": "matched paper and answer page-image, newly authored equivalent practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "故事中的噴火龍因為無法控制怒火，最後反而傷害了自己。這個情節想提醒我們什麼？",
+        "opts": [
+          "生氣時應想辦法冷靜，不讓情緒傷害自己或別人",
+          "愈生氣就愈容易解決問題",
+          "所有事情都要用發脾氣處理",
+          "只要自己開心就不必顧慮他人"
+        ],
+        "a": 0,
+        "ex": "這個故事用誇張的後果，提醒讀者學習調節情緒。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l05-anger-consequence",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "year": 112,
+          "locator": "p1 題15",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "locator": "p1 題15"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not an exact original or a full frequency."
+    }
+  ]
+}

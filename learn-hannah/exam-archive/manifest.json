@@ -1,0 +1,542 @@
+{
+  "schema": "education-exam-archive-v1",
+  "scope": {
+    "grade": 3,
+    "subjects": [
+      "chinese",
+      "math"
+    ],
+    "terms": [
+      1,
+      2
+    ]
+  },
+  "updated": "2026-12-09",
+  "storage": "private Google Drive archive verified 270 files; site repository metadata only",
+  "sources": [
+    {
+      "id": "math-111-2-final-tianzhong",
+      "year": 111,
+      "term": 2,
+      "subject": "math",
+      "publisher": "康軒",
+      "school": "田中國小",
+      "type": "school-exam",
+      "stage": "final",
+      "url": "https://www.maiyajiaoan.com/wiki/73533.html",
+      "access": "partial-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "chi-112-2-final-sheliao",
+      "year": 112,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "school": "社寮國小",
+      "type": "school-exam",
+      "stage": "final",
+      "url": "https://www.maiyajiaoan.com/wiki/29811.html",
+      "access": "partial-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": []
+    },
+    {
+      "id": "math-111-2-midterm-jilin",
+      "year": 111,
+      "term": 2,
+      "subject": "math",
+      "publisher": "康軒",
+      "school": "吉林國小",
+      "type": "school-exam",
+      "stage": "midterm",
+      "url": "https://www.maiyajiaoan.com/wiki/24466.html",
+      "access": "partial-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "math-112-2-midterm-tianzhong-nani",
+      "year": 112,
+      "term": 2,
+      "subject": "math",
+      "publisher": "南一",
+      "school": "田中國小",
+      "type": "school-exam",
+      "stage": "midterm",
+      "url": "https://www.maiyajiaoan.com/wiki/29578.html",
+      "access": "partial-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        2
+      ],
+      "mapping": "ability-only"
+    },
+    {
+      "id": "math-111-2-midterm-neian",
+      "year": 111,
+      "term": 2,
+      "subject": "math",
+      "publisher": "南一",
+      "school": "內安國小",
+      "type": "school-exam",
+      "stage": "midterm",
+      "url": "https://www.maiyajiaoan.com/wiki/27099.html",
+      "access": "partial-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        2
+      ],
+      "mapping": "ability-only"
+    },
+    {
+      "id": "melances-g3",
+      "year": null,
+      "term": 2,
+      "subject": "multiple",
+      "type": "index",
+      "url": "https://melances.com/grade3/",
+      "access": "index-only",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded"
+    },
+    {
+      "id": "testking-112-math",
+      "year": 112,
+      "term": 2,
+      "subject": "math",
+      "publisher": "康軒",
+      "type": "practice-index",
+      "url": "https://www.testking.tw/unit/3m-2-kan",
+      "access": "index-only",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded"
+    },
+    {
+      "id": "testking-chinese",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice-index",
+      "url": "https://www.testking.tw/unit/3c-2-nan",
+      "access": "index-only",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded"
+    },
+    {
+      "id": "wordwall-32489881",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32489881",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        7
+      ]
+    },
+    {
+      "id": "wordwall-32490959",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32490959",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        7
+      ]
+    },
+    {
+      "id": "wordwall-32491134",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32491134",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        7
+      ]
+    },
+    {
+      "id": "wordwall-32502704",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32502704",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        8
+      ]
+    },
+    {
+      "id": "wordwall-32503315",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32503315",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        8
+      ]
+    },
+    {
+      "id": "wordwall-32529746",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32529746",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        8
+      ]
+    },
+    {
+      "id": "wordwall-32533039",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32533039",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        9
+      ]
+    },
+    {
+      "id": "wordwall-32531279",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32531279",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        9
+      ]
+    },
+    {
+      "id": "wordwall-32531465",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32531465",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        9
+      ]
+    },
+    {
+      "id": "wordwall-32532205",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32532205",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        9
+      ]
+    },
+    {
+      "id": "wordwall-33063433",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/33063433",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        10
+      ]
+    },
+    {
+      "id": "wordwall-33521390",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/33521390",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        10
+      ]
+    },
+    {
+      "id": "wordwall-32753700",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/32753700",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        11
+      ]
+    },
+    {
+      "id": "wordwall-56092415",
+      "year": null,
+      "term": 2,
+      "subject": "chinese",
+      "publisher": "南一",
+      "type": "practice",
+      "url": "https://wordwall.net/resource/56092415",
+      "access": "question-text-read",
+      "rights": "unknown",
+      "fileStatus": "not-downloaded",
+      "units": [
+        12
+      ]
+    },
+    {
+      "id": "archive-114-c-a-mid-anhe",
+      "year": 114,
+      "subject": "chinese",
+      "term": 1,
+      "stage": "mid",
+      "units": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "school": "新北市安和國小",
+      "publisher": "南一（課名比對）",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-c-a-final-anhe",
+      "year": 114,
+      "subject": "chinese",
+      "term": 1,
+      "stage": "final",
+      "units": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "school": "新北市安和國小",
+      "publisher": "南一（課名比對）",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-c-b-mid-anhe",
+      "year": 114,
+      "subject": "chinese",
+      "term": 2,
+      "stage": "mid",
+      "units": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "school": "新北市安和國小",
+      "publisher": "南一（課名比對）",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-c-b-final-anhe",
+      "year": 114,
+      "subject": "chinese",
+      "term": 2,
+      "stage": "final",
+      "units": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "school": "新北市安和國小",
+      "publisher": "南一（課名比對）",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-m-a-mid-anhe",
+      "year": 114,
+      "subject": "math",
+      "term": 1,
+      "stage": "mid",
+      "units": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "school": "新北市安和國小",
+      "publisher": "康軒課程知識點比對",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-m-a-final-anhe",
+      "year": 114,
+      "subject": "math",
+      "term": 1,
+      "stage": "final",
+      "units": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "school": "新北市安和國小",
+      "publisher": "康軒課程知識點比對",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-m-b-mid-anhe",
+      "year": 114,
+      "subject": "math",
+      "term": 2,
+      "stage": "mid",
+      "units": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "school": "新北市安和國小",
+      "publisher": "康軒課程知識點比對",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    },
+    {
+      "id": "archive-114-m-b-final-anhe",
+      "year": 114,
+      "subject": "math",
+      "term": 2,
+      "stage": "final",
+      "units": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "school": "新北市安和國小",
+      "publisher": "康軒課程知識點比對",
+      "type": "school-exam",
+      "access": "text-read; figure/answer review pending",
+      "fileStatus": "private-copy-verified",
+      "rights": "private research archive; redistribution not assumed"
+    }
+  ],
+  "archiveAudit": {
+    "checked": "2026-12-09",
+    "fileCount": 270,
+    "originalPreviousArchiveCopies": 52,
+    "newSourceCopies": 218,
+    "counts": {
+      "chinese-3a-mid": 42,
+      "chinese-3a-final": 52,
+      "chinese-3b-mid": 28,
+      "chinese-3b-final": 28,
+      "math-3a-mid": 40,
+      "math-3a-final": 30,
+      "math-3b-mid": 30,
+      "math-3b-final": 20
+    },
+    "notes": "檔案含解答、不同學校、年度、重複副本；不是270份獨立已分析試卷。私人Drive不公開。原檔下載允許性已檢查，版權及版本需逐卷核對。"
+  },
+  "incrementalAudit": {
+    "date": "2026-12-09",
+    "publicStatus": "research-status.json",
+    "fileLedger": "private core-AI education/archive/grade3-file-ledger.json",
+    "newTextAnalyses": 6,
+    "observations": 30,
+    "duplicateCandidates": 10,
+    "confirmedDuplicates": 0
+  }
+}

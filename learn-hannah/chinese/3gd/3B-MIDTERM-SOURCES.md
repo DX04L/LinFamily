@@ -1,0 +1,9 @@
+# 南一三下國語期中研究試行
+115下實際教材與校方範圍尚待最終確認。114下課程名、2025教師焦點表與2022課程生字目錄已核對；2022生字目錄頁2–3及2022/02頁3–4經頁面影像核對；同課第三、第五課評量重點PDF頁面已核對。所有導讀與題幹為原創教學練習，不重製課文、原卷，不冒充高頻真題。教材焦點與實際命題頻率分開。
+- L1 最美的模樣：課程焦點及字表核對；同版正式卷尚未讀到。2026導讀 https://likethinking.com/blog/educating-beyond-textbooks-the-most-beautiful-form；2025語文焦點 https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html；2022生字目錄 https://file.go100.com.tw/20220126/20220126-table-class.pdf。
+- L2 玩玩具：可讀同課線上選擇題；非正式學校段考卷。公開同課選擇測驗 https://wordwall.net/tc/resource/69679700；2025語文焦點 https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html；2022生字目錄 https://file.go100.com.tw/20220126/20220126-table-class.pdf。
+- L3 愛玉的變身術：已讀同課評量重點三頁及114下詞義練習；正式段考卷仍缺。114下語詞練習 https://wordwall.net/resource/108398526；2022同課評量重點 https://www.top940.com/top940_images/fileN/CHNE0603NQ.pdf；2025語文焦點 https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html。
+- L4 楊修猜字：同課語詞題可讀；未取得完整學校考卷。同課語詞配對 https://wordwall.net/resource/70356345；2025語文焦點 https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html；2022生字目錄 https://file.go100.com.tw/20220126/20220126-table-class.pdf；111教學成果 https://sites.google.com/korrnell.hcc.edu.tw/111th-learning-outcomes/g3。
+- L5 唱反調：已讀同課評量重點；正式學校段考卷未取得。同課評量重點 https://www.top940.com/top940_images/fileN/CHNE0605NQ.pdf；2025語文焦點 https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html；2022生字目錄 https://file.go100.com.tw/20220224/20220224-table-class.pdf。
+- L6 一飛沖天：課程焦點與字表已核；同版正式考卷及逐課測驗仍不足。2025語文焦點 https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html；2022生字目錄 https://file.go100.com.tw/20220224/20220224-table-class.pdf；111課程計畫 https://www.cp.ptc.edu.tw/storage/134761/134761_111_C-3_3A.pdf。
+較新來源114下期中卷索引未取得原卷，正式同版學校考題、完整最新版生字圈詞、閱讀文本、語文天地／讀寫練功房及多校頻率矩陣仍待驗證。L1、L6缺直接可讀正式試卷；L2公開選擇題、L3/5評量重點、L4配對並非正式段考，不以此取代完整考古題研究。所有六課為明示研究試行，不能稱合格正式課程。字表來自舊版對照，部分字形筆畫和注音仍需以115下正式教材核對。

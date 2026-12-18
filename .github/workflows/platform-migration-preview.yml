@@ -1,0 +1,28 @@
+name: Platform migration preview smoke
+on:
+  push:
+    branches: ['integration/offline-release-20261210']
+    paths: ['tests/migration/preview-smoke.cjs', '.github/workflows/platform-migration-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read-only HTTP smoke of four preview deployments
+        run: node tests/migration/preview-smoke.cjs
+      - name: Install isolated Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/migration-browser" --no-save --ignore-scripts playwright@1.58.2
+          ln -s "$RUNNER_TEMP/migration-browser/node_modules" node_modules
+          node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Read-only browser entry and navigation smoke (no Firebase sign-in)
+        run: node tests/migration/preview-smoke.cjs --browser

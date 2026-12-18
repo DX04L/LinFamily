@@ -1614,3 +1614,310 @@ window.MATH_PATTERN_BANK={
     }
   ]
 };
+
+// Exact paired-paper observations; no inferred full-paper denominator or frequency.
+window.MATH_PAIRED_EVIDENCE=[
+  {
+    "unit": 7,
+    "pattern": "inverse-divide",
+    "sources": {
+      "paired-da753c17d282e47e": {
+        "year": 112,
+        "locators": [
+          "p1@901"
+        ]
+      }
+    },
+    "id": "paired-7-inverse-divide",
+    "keys": [
+      "paired-7-inverse-divide"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 112
+  },
+  {
+    "unit": 8,
+    "pattern": "compound-公升-毫升",
+    "sources": {
+      "paired-fc7ddfda6accf76f": {
+        "year": 114,
+        "locators": [
+          "p1@1023",
+          "p1@1049"
+        ]
+      },
+      "paired-0a8b7c0ba112df4c": {
+        "year": 111,
+        "locators": [
+          "p1@1000"
+        ]
+      }
+    },
+    "id": "paired-8-compound-公升-毫升",
+    "keys": [
+      "curr-combine"
+    ],
+    "observedBinarySources": 2,
+    "latestYear": 114
+  },
+  {
+    "unit": 2,
+    "pattern": "arith-add",
+    "sources": {
+      "paired-0a8b7c0ba112df4c": {
+        "year": 111,
+        "locators": [
+          "p1@941",
+          "p2@454",
+          "p2@504"
+        ]
+      }
+    },
+    "id": "paired-2-arith-add",
+    "keys": [
+      "3a-2-plus-"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 111
+  },
+  {
+    "unit": 2,
+    "pattern": "arith-subtract",
+    "sources": {
+      "paired-0a8b7c0ba112df4c": {
+        "year": 111,
+        "locators": [
+          "p1@920",
+          "p2@475",
+          "p2@525"
+        ]
+      }
+    },
+    "id": "paired-2-arith-subtract",
+    "keys": [
+      "3a-2-minus-"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 111
+  },
+  {
+    "unit": 4,
+    "pattern": "arith-multiply",
+    "sources": {
+      "paired-0a8b7c0ba112df4c": {
+        "year": 111,
+        "locators": [
+          "p1@1066",
+          "p1@1084",
+          "p1@1104",
+          "p1@1122",
+          "p2@554",
+          "p2@575"
+        ]
+      }
+    },
+    "id": "paired-4-arith-multiply",
+    "keys": [
+      "3a-4-product-",
+      "3a-4-zero-"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 111
+  },
+  {
+    "unit": 3,
+    "pattern": "compound-公分-毫米",
+    "sources": {
+      "paired-520672d9f26b71d4": {
+        "year": 113,
+        "locators": [
+          "p1@152"
+        ]
+      }
+    },
+    "id": "paired-3-compound-公分-毫米",
+    "keys": [
+      "3a-3-convert-"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 113
+  },
+  {
+    "unit": 8,
+    "pattern": "convert-公升-毫升",
+    "sources": {
+      "paired-244b6dfcc1172794": {
+        "year": 111,
+        "locators": [
+          "p1@534"
+        ]
+      }
+    },
+    "id": "paired-8-convert-公升-毫升",
+    "keys": [
+      "curr-one"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 111
+  },
+  {
+    "unit": 37,
+    "pattern": "arith-multiply",
+    "sources": {
+      "paired-a07515d288ef1887": {
+        "year": 111,
+        "locators": [
+          "p2@34",
+          "p2@47"
+        ]
+      }
+    },
+    "id": "paired-37-arith-multiply",
+    "keys": [
+      "paired-37-fact-multiply"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 111
+  },
+  {
+    "unit": 37,
+    "pattern": "arith-divide",
+    "sources": {
+      "paired-a07515d288ef1887": {
+        "year": 111,
+        "locators": [
+          "p2@21"
+        ]
+      }
+    },
+    "id": "paired-37-arith-divide",
+    "keys": [
+      "paired-37-fact-divide"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 111
+  },
+  {
+    "unit": 32,
+    "pattern": "arith-divide",
+    "sources": {
+      "paired-a07515d288ef1887": {
+        "year": 111,
+        "locators": [
+          "p2@776"
+        ]
+      }
+    },
+    "id": "paired-32-arith-divide",
+    "keys": [
+      "3b-2-zero-"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 111
+  },
+  {
+    "unit": 35,
+    "pattern": "convert-公分-毫米",
+    "sources": {
+      "paired-a07515d288ef1887": {
+        "year": 111,
+        "locators": [
+          "p1@1330"
+        ]
+      }
+    },
+    "id": "paired-35-convert-公分-毫米",
+    "keys": [
+      "paired-35-decimal-to-mm"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 111
+  },
+  {
+    "unit": 35,
+    "pattern": "convert-毫米-公分",
+    "sources": {
+      "paired-a07515d288ef1887": {
+        "year": 111,
+        "locators": [
+          "p1@1349"
+        ]
+      }
+    },
+    "id": "paired-35-convert-毫米-公分",
+    "keys": [
+      "paired-35-mm-to-decimal"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 111
+  },
+  {
+    "unit": 37,
+    "pattern": "inverse-multiply",
+    "sources": {
+      "paired-7a9a45b2349d1df1": {
+        "year": 111,
+        "locators": [
+          "p1@628"
+        ]
+      }
+    },
+    "id": "paired-37-inverse-multiply",
+    "keys": [
+      "3b-7-factor-"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 111
+  },
+  {
+    "unit": 38,
+    "pattern": "compound-小時-分鐘",
+    "sources": {
+      "paired-399989954cb683a5": {
+        "year": 109,
+        "locators": [
+          "p2@793"
+        ]
+      },
+      "paired-3c3cb7dc05f07cb7": {
+        "year": 111,
+        "locators": [
+          "p1@650"
+        ]
+      }
+    },
+    "id": "paired-38-compound-小時-分鐘",
+    "keys": [
+      "3b-8-convert-"
+    ],
+    "observedBinarySources": 2,
+    "latestYear": 111
+  },
+  {
+    "unit": 34,
+    "pattern": "compound-公斤-公克",
+    "sources": {
+      "paired-6fba463caec6246a": {
+        "year": 112,
+        "locators": [
+          "p1@1305"
+        ]
+      }
+    },
+    "id": "paired-34-compound-公斤-公克",
+    "keys": [
+      "3b-4-convert-"
+    ],
+    "observedBinarySources": 1,
+    "latestYear": 112
+  }
+];
+(function(w){const rows=w.MATH_PAIRED_EVIDENCE;
+w.MATH_PAIRED_MATCH=(u,k)=>rows.filter(x=>x.unit===u&&x.keys.some(p=>p.endsWith('-')?String(k).startsWith(p):String(k)===p));
+w.MATH_PAIRED_PRIORITY=(u,k)=>{const seen=new Map();for(const g of w.MATH_PAIRED_MATCH(u,k))for(const [id,s] of Object.entries(g.sources))seen.set(id,Math.max(seen.get(id)||0,s.year||0));return Math.min(2,[...seen.values()].reduce((n,y)=>n+Math.pow(.5,Math.max(0,114-y)/4),0)*.5);};
+w.MATH_PAIRED_BUILDERS=(u,l)=>{const out=[],R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const add=(key,lv,skill,fn)=>{if(l!==lv)return;const id='paired-'+u+'-'+key,evidence=w.MATH_PAIRED_MATCH(u,id);if(!evidence.length)return;out.push({key:id,skill,topic:skill,level:l,build:()=>{const [q,ans,ex]=fn();return {type:'number',q,ans,fieldLabels:['答案'],ex,hint1:ex,hint2:ex,diagnose:()=>ex,parentPatternId:evidence[0].id,pairedEvidence:true};}});};
+if(u===7)add('inverse-divide',3,'verify',()=>{const a=R(2,9),b=R(2,9);return [a*b+' ÷ □ ＝ '+a,b,'被除數除以商，求出除數。'];});
+if(u===35){add('decimal-to-mm',2,'convert',()=>{const n=R(11,99);return [(n/10)+' 公分等於幾毫米？',n,'1公分＝10毫米，公分數乘10。'];});add('mm-to-decimal',3,'convert',()=>{const n=R(11,99);return [n+' 毫米等於幾公分？（用小數表示）',n/10,'1毫米＝0.1公分，毫米數除以10。'];});}
+if(u===37){add('fact-multiply',2,'inverse',()=>{const a=R(2,9),b=R(11,30);return ['已知 '+a*b+' ÷ '+a+' ＝ '+b+'，'+b+' × '+a+' ＝？',a*b,'乘法和除法互逆。'];});add('fact-divide',3,'inverse',()=>{const a=R(2,9),b=R(11,30);return ['已知 '+a*b+' ÷ '+a+' ＝ '+b+'，'+a*b+' ÷ '+b+' ＝？',a,'用同一組乘除關係推算。'];});}
+return out;};
+})(window);

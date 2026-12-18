@@ -12,7 +12,7 @@
         '<div class="course-status"><span class="course-stars">☆☆☆</span><span class="course-count"></span></div><div class="course-progress"><i></i></div></div><span class="course-chevron" aria-hidden="true">›</span></a>';
     }).join('');
     root.innerHTML = '<div class="sc-hero">' + (cfg.icon ? '<img src="' + esc(cfg.icon) + '" alt="">' : '') + '<div><h2>' + esc(cfg.title) + '</h2><p>' + esc(cfg.subtitle || '') + '</p></div></div>' + (cfg.note ? '<p class="sc-note">' + esc(cfg.note) + '</p>' : '') +
-      '<section><div class="course-heading"><h2>' + esc(cfg.term || '') + '</h2><small>' + esc(cfg.meta || '') + '</small></div><div class="course-list">' + cards + '</div></section>';
+      '<details class="course-term"><summary class="course-heading"><h2>' + esc(cfg.term || '') + '</h2><small>' + esc(cfg.meta || '') + '</small><span class="course-term-chevron" aria-hidden="true"></span></summary><div class="course-list">' + cards + '</div></details>';
     function paint() {
       [].forEach.call(root.querySelectorAll('.course-card'), function (el) {
         var c = cfg.courses[+el.dataset.i], p = { stars: 0, text: '', pct: 0 };

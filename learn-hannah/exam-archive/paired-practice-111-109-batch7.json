@@ -1,0 +1,40 @@
+{
+  "schema": "education-derived-evidence-v1",
+  "status": "partial selected source review",
+  "math": [
+    {
+      "sourceId": "paired-142fa16d87804a31",
+      "unit": 35,
+      "locator": "二15",
+      "template": "discrete-tenths-difference"
+    },
+    {
+      "sourceId": "paired-142fa16d87804a31",
+      "unit": 39,
+      "locator": "五7",
+      "template": "price-list-change"
+    },
+    {
+      "sourceId": "paired-142fa16d87804a31",
+      "unit": 36,
+      "locator": "一4",
+      "template": "compare",
+      "status": "repair existing comparison family; randomized relation"
+    }
+  ],
+  "oldCurriculumChinese": [
+    {
+      "sourceId": "paired-9cb208ecd0990f01",
+      "year": 109
+    },
+    {
+      "sourceId": "paired-8b461af87ee686e4",
+      "year": 109
+    },
+    {
+      "sourceId": "paired-a0644b42a1d42fe4",
+      "year": 109
+    }
+  ],
+  "note": "舊國語課名不符現行版本，不計現行課別頻率；原始資料保留私人台帳。"
+}

@@ -1,9 +1,10 @@
 (() => {
   const desktop = document.getElementById('offline-desktop');
   const list = document.getElementById('offline-apps');
-  if (!desktop || !window.firebase) return;
+  if (!desktop || !window.firebase || !window.CLCLFOfflineDesk) return;
   firebase.initializeApp(lfFirebaseConfig);
-  firebase.auth().onAuthStateChanged(user => {
+  let activeUser=null;
+  function render(user) {
     list.replaceChildren();
     desktop.hidden = true;
     if (!user?.emailVerified) return;
@@ -11,7 +12,9 @@
     // Firebase 的本機登入狀態決定可讀取哪個帳號的唯讀清單。
     let items, layout;
     try {
-      items = JSON.parse(localStorage.getItem('linfamily_offline_desktop_' + user.uid));
+      const snapshot = window.CLCLFOfflineDesk.read(localStorage,user.uid);
+      if (!snapshot) return;
+      items = snapshot.items;
       const mode = matchMedia('(max-width:699px)').matches ? 'phone' : 'desktop';
       layout = JSON.parse(localStorage.getItem('linfamily_layout_' + mode + '_' + user.uid));
     } catch (_) { return; }
@@ -34,5 +37,7 @@
       list.append(item);
     }
     desktop.hidden = !list.childElementCount;
-  });
+  }
+  firebase.auth().onAuthStateChanged(user => { activeUser=user; render(user); });
+  window.addEventListener('storage',event=>{ if(activeUser && (event.key===null || event.key===window.CLCLFOfflineDesk.key(activeUser.uid))) render(activeUser); });
 })();

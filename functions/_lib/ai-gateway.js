@@ -22,7 +22,7 @@ const PROVIDERS = {
   gemini: {
     keyOf: env => env.GEMINI_API_KEY,
     async call(env, model, o, signal) {
-      const parts = (o.parts || [{ text: o.user ?? '' }]).map(p => p.audio ? { inlineData: { mimeType: p.audio.mime, data: p.audio.data } } : { text: String(p.text ?? '') });
+      const parts = (o.parts || [{ text: o.user ?? '' }]).map(p => p.image ? { inlineData: { mimeType: p.image.mime, data: p.image.data } } : p.audio ? { inlineData: { mimeType: p.audio.mime, data: p.audio.data } } : { text: String(p.text ?? '') });
       const body = { contents: [{ role: 'user', parts }], generationConfig: { temperature: o.temperature ?? 0.5, maxOutputTokens: o.maxOutputTokens ?? 1024 } };
       if (o.system) body.systemInstruction = { parts: [{ text: o.system }] };
       if (o.json) body.generationConfig.responseMimeType = 'application/json';

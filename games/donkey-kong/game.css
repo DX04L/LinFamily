@@ -1,0 +1,7 @@
+body[data-game=donkey-kong] #controls{display:grid;grid-template-columns:repeat(5,minmax(44px,72px));gap:5px}
+body[data-game=donkey-kong] #controls button,body[data-game=donkey-kong] header button{min-height:44px;min-width:44px}
+body[data-game=donkey-kong] #score-dialog{max-height:calc(100dvh - 20px);overflow:auto}
+@media(orientation:landscape) and (max-width:1000px){body[data-game=donkey-kong] #controls{grid-template-columns:repeat(2,minmax(44px,1fr))}body[data-game=donkey-kong] [data-key=jump]{grid-column:1/-1}}
+@media(orientation:portrait) and (max-width:360px){body[data-game=donkey-kong] #controls{grid-template-columns:repeat(5,minmax(44px,1fr));width:100%}}
+
+@media(orientation:landscape) and (min-width:1001px){body[data-game=donkey-kong] #controls{grid-template-columns:repeat(3,minmax(44px,1fr));width:100%}body[data-game=donkey-kong] [data-key=jump]{grid-column:2/4}}

@@ -1,0 +1,323 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l03",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "已讀同課評量重點三頁及114下詞義練習；正式段考卷仍缺",
+  "sources": [
+    {
+      "name": "114下語詞練習",
+      "url": "https://wordwall.net/resource/108398526"
+    },
+    {
+      "name": "2022同課評量重點",
+      "url": "https://www.top940.com/top940_images/fileN/CHNE0603NQ.pdf"
+    },
+    {
+      "name": "2025語文焦點",
+      "url": "https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html"
+    },
+    {
+      "sourceId": "inc-113-c-b-mid-01",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "五7、七3"
+    },
+    {
+      "sourceId": "inc-112-c-b-mid-anhe",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "二3"
+    },
+    {
+      "sourceId": "visual-114-c-b-mid-heshun",
+      "name": "臺南和順國小114學年度評量（私人原卷）",
+      "type": "school-exam",
+      "read": "paired-page-image",
+      "locator": "p3 五2"
+    },
+    {
+      "sourceId": "paired-8d627709e57dd41b",
+      "name": "112學年私人原卷配對",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p2 三12"
+    }
+  ],
+  "items": [
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "洗愛玉籽主要是為了讓什麼進入水裡？",
+        "opts": [
+          "果膠",
+          "沙粒",
+          "食鹽",
+          "冰塊"
+        ],
+        "a": 0,
+        "ex": "果膠"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個步驟應在搓洗布袋之前？",
+        "opts": [
+          "把愛玉籽裝入袋中綁好",
+          "把成品吃完",
+          "加入冰塊端上桌",
+          "把已凝結的愛玉倒掉"
+        ],
+        "a": 0,
+        "ex": "把愛玉籽裝入袋中綁好"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "說明愛玉製作過程時，最重要的是？",
+        "opts": [
+          "材料與步驟的先後順序",
+          "只說自己喜不喜歡",
+          "只描寫碗的顏色",
+          "只寫日期"
+        ],
+        "a": 0,
+        "ex": "材料與步驟的先後順序"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-1-0",
+      "skill": "pun",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「摸起來滑滑的」主要使用哪種感官？",
+        "opts": [
+          "觸覺",
+          "嗅覺",
+          "視覺",
+          "聽覺"
+        ],
+        "a": 0,
+        "ex": "觸覺"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪一個字與手部動作有關？",
+        "opts": [
+          "搓",
+          "糖",
+          "暑",
+          "凍"
+        ],
+        "a": 0,
+        "ex": "搓"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-3-0",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個句子正確表達步驟？",
+        "opts": [
+          "首先洗手，再準備材料。",
+          "再吃成品，首先洗材料。",
+          "首先昨天，再昨天。",
+          "首先沒有順序。"
+        ],
+        "a": 0,
+        "ex": "首先洗手，再準備材料。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-1-0",
+      "skill": "doctor",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪個詞語寫法正確？",
+        "opts": [
+          "果凍",
+          "果棟",
+          "果陳",
+          "果東"
+        ],
+        "a": 0,
+        "ex": "果凍"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-2-0",
+      "skill": "poly",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「或許」的「或」讀作？",
+        "opts": [
+          "ㄏㄨㄛˋ",
+          "ㄏㄨㄛˊ",
+          "ㄏㄨㄛˇ",
+          "ㄏㄨㄛ"
+        ],
+        "a": 0,
+        "ex": "ㄏㄨㄛˋ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個是「只要……就……」的合理條件句？",
+        "opts": [
+          "只要好好澆水，植物就比較容易生長。",
+          "只要下雨，就昨天。",
+          "只要一本書，就一支筆。",
+          "只要就。"
+        ],
+        "a": 0,
+        "ex": "只要好好澆水，植物就比較容易生長。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "喝了一口熱茶，舌尖感到微苦，雙手握著杯子覺得暖暖的。主要使用哪兩種感官？",
+        "opts": [
+          "味覺、觸覺",
+          "視覺、聽覺",
+          "嗅覺、聽覺",
+          "視覺、嗅覺"
+        ],
+        "a": 0,
+        "ex": "微苦屬味覺，溫暖屬觸覺。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-113-c-b-mid-01",
+          "locator": "五7、七3"
+        }
+      ],
+      "verification": "text-derived; official answers and full paper review pending"
+    },
+    {
+      "id": "doctor-2-0",
+      "skill": "doctor",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "做愛玉要把乾燥的籽放進布袋，然後在水中做什麼？",
+        "opts": [
+          "輕輕搓洗",
+          "輕輕磋洗",
+          "輕輕蹉洗",
+          "輕輕嗟洗"
+        ],
+        "a": 0,
+        "ex": "用手反覆揉擦的動作是搓洗，搓是手部。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-112-c-b-mid-anhe",
+          "locator": "二3"
+        }
+      ],
+      "verification": "text-derived; original paper remains partially reviewed"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "下列哪個改變和冰塊融化一樣，主要只是物質狀態改變？",
+        "opts": [
+          "水結成冰",
+          "紙燃燒成灰",
+          "鐵生鏽",
+          "雞蛋煮熟"
+        ],
+        "a": 0,
+        "ex": "水結冰與冰融化都是水的狀態改變；其餘涉及物質的變化。這是說明文跨文本延伸。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "visual-114-c-b-mid-heshun",
+          "locator": "p3 五2"
+        }
+      ],
+      "verification": "matched paper and answer page-image, newly authored equivalent practice"
+    },
+    {
+      "id": "pun-2-0",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "把淡黃色、透亮的愛玉凍形容成寶石，主要是因為兩者的哪個共同特點？",
+        "opts": [
+          "色澤及透亮的外觀",
+          "都由岩石雕刻而成",
+          "都非常堅硬",
+          "都不能食用"
+        ],
+        "a": 0,
+        "ex": "比喻取兩者相似的外觀，不代表愛玉具有寶石的全部特性。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l03-transparent-metaphor",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-8d627709e57dd41b",
+          "year": 112,
+          "locator": "p2 三12",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-8d627709e57dd41b",
+          "locator": "p2 三12"
+        }
+      ],
+      "verification": "原卷與答卷文字比對後之原創等價練習；非原卷轉載及完整頻率"
+    }
+  ]
+}

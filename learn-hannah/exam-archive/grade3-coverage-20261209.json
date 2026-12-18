@@ -1,0 +1,427 @@
+{
+  "schema": "education-coverage-audit-v1",
+  "count": 42,
+  "method": "安和114上下各期中末四國語四數學原卷文字；圖表、正解逐題核對、跨校頻率未完成；原創轉寫，未複製整份考題。",
+  "lessons": [
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 1,
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "locator": "四1、七1",
+      "observation": "太陽熱情與擬人、字詞",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 2,
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "locator": "四2、三1",
+      "observation": "班級公約、人物心情、改錯",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 3,
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "locator": "四3、七",
+      "observation": "下課活動、圖文閱讀",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 4,
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "locator": "舊卷四4排除",
+      "observation": "115新課；線上主題補充，無同版正式卷",
+      "status": "version-mismatch-excluded",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 5,
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "locator": "四5、四11、二4",
+      "observation": "情緒管理、語境、多音字",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 6,
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "locator": "四6、四12",
+      "observation": "犯錯處理、動作推論",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 7,
+      "sourceId": "archive-114-c-a-final-anhe",
+      "locator": "五1、三",
+      "observation": "奶奶手部描寫、背字多音",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 8,
+      "sourceId": "archive-114-c-a-final-anhe",
+      "locator": "五2",
+      "observation": "理髮師性格、事件理解",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 9,
+      "sourceId": "archive-114-c-a-final-anhe",
+      "locator": "五3、四10",
+      "observation": "醫師行為、擬人",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 10,
+      "sourceId": "archive-114-c-a-final-anhe",
+      "locator": "五4",
+      "observation": "北極熊特徵及印象辨析",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 11,
+      "sourceId": "archive-114-c-a-final-anhe",
+      "locator": "四8、四9",
+      "observation": "詞義、譬喻；直接文意題尚待補",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 1,
+      "unit": 12,
+      "sourceId": "archive-114-c-a-final-anhe",
+      "locator": "五5、四8",
+      "observation": "昆蟲保護方法、詞義",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 1,
+      "sourceId": "archive-114-c-b-mid-anhe",
+      "locator": "四2、四12",
+      "observation": "雲的想像、短語結構",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 2,
+      "sourceId": "archive-114-c-b-mid-anhe",
+      "locator": "四14、二",
+      "observation": "玩具描寫、參字多音",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 3,
+      "sourceId": "archive-114-c-b-mid-anhe",
+      "locator": "四7、四10",
+      "observation": "製作順序、感官",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 4,
+      "sourceId": "archive-114-c-b-mid-anhe",
+      "locator": "四3、四15",
+      "observation": "人物關係、差字詞義",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 5,
+      "sourceId": "archive-114-c-b-mid-anhe",
+      "locator": "四9、四16",
+      "observation": "反義詞、相聲故事",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 6,
+      "sourceId": "archive-114-c-b-mid-anhe",
+      "locator": "四4、五1",
+      "observation": "成語、面對挑戰",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 7,
+      "sourceId": "archive-114-c-b-final-anhe",
+      "locator": "三1、三14",
+      "observation": "鹽田譬喻、擬人",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 8,
+      "sourceId": "archive-114-c-b-final-anhe",
+      "locator": "三2",
+      "observation": "客觀景物與感受",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 9,
+      "sourceId": "archive-114-c-b-final-anhe",
+      "locator": "三3、七",
+      "observation": "老街描寫、延伸閱讀",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 10,
+      "sourceId": "archive-114-c-b-final-anhe",
+      "locator": "三4、三9、三12",
+      "observation": "凝結、海水鹽分",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 11,
+      "sourceId": "archive-114-c-b-final-anhe",
+      "locator": "三5、三13",
+      "observation": "枯木樣態與生態",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "chinese",
+      "term": 2,
+      "unit": 12,
+      "sourceId": "archive-114-c-b-final-anhe",
+      "locator": "三6、三10",
+      "observation": "騎樓功能、詞義",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 1,
+      "unit": 1,
+      "sourceId": "archive-114-m-a-mid-anhe",
+      "locator": "一4、二1、二4、四1",
+      "observation": "四位數讀寫、數線、位值、數字排列",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 1,
+      "unit": 2,
+      "sourceId": "archive-114-m-a-mid-anhe",
+      "locator": "一1、三3–4、四3",
+      "observation": "估算、四位加減與逆推",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 1,
+      "unit": 3,
+      "sourceId": "archive-114-m-a-mid-anhe",
+      "locator": "一3、二2、三5–6、四4",
+      "observation": "單位量感、非零起點測量、換算",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 1,
+      "unit": 4,
+      "sourceId": "archive-114-m-a-mid-anhe",
+      "locator": "二3、三1–2、四2、五",
+      "observation": "乘法排列、進位、兩步問題",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 1,
+      "unit": 5,
+      "sourceId": "archive-114-m-a-final-anhe",
+      "locator": "二1、三1、三8",
+      "observation": "角的構造、分類、比較",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 1,
+      "unit": 6,
+      "sourceId": "archive-114-m-a-final-anhe",
+      "locator": "一3、二3、三3、四",
+      "observation": "面積保留、估測、方格與應用",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 1,
+      "unit": 7,
+      "sourceId": "archive-114-m-a-final-anhe",
+      "locator": "一4、二2、三5、三9",
+      "observation": "餘數、奇偶及除法關係",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 1,
+      "unit": 8,
+      "sourceId": "archive-114-m-a-final-anhe",
+      "locator": "二4、三2、三6、四",
+      "observation": "容量量感、換算及加減",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 1,
+      "unit": 9,
+      "sourceId": "archive-114-m-a-final-anhe",
+      "locator": "一2、二5、三4、三10",
+      "observation": "分數讀寫、大小與數列",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 2,
+      "unit": 1,
+      "sourceId": "archive-114-m-b-mid-anhe",
+      "locator": "一1–2、二1–2",
+      "observation": "全份與分數加減",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 2,
+      "unit": 2,
+      "sourceId": "archive-114-m-b-mid-anhe",
+      "locator": "一3–4、三1–2、四",
+      "observation": "餘數、直式與兩步應用",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 2,
+      "unit": 3,
+      "sourceId": "archive-114-m-b-mid-anhe",
+      "locator": "一5、二6–10",
+      "observation": "週期、數列、成長規律",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 2,
+      "unit": 4,
+      "sourceId": "archive-114-m-b-mid-anhe",
+      "locator": "一6、二3–5、三3–4",
+      "observation": "重量換算、秤面、加減",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 2,
+      "unit": 5,
+      "sourceId": "archive-114-m-b-final-anhe",
+      "locator": "一4、二2、三1、三3、四1–2、六1",
+      "observation": "小數位值、換算及加減",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 2,
+      "unit": 6,
+      "sourceId": "archive-114-m-b-final-anhe",
+      "locator": "一1、二3、三2、七",
+      "observation": "半徑直徑、圓規及作圖",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 2,
+      "unit": 7,
+      "sourceId": "archive-114-m-b-final-anhe",
+      "locator": "一3、二5、三4、四3–4、五",
+      "observation": "乘除互逆、未知數、驗算",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 2,
+      "unit": 8,
+      "sourceId": "archive-114-m-b-final-anhe",
+      "locator": "一2、二1、二4、三5–6、四5–6",
+      "observation": "24時制、時間表、換算及經過時間",
+      "status": "text-evidence-partial",
+      "frequency": null
+    },
+    {
+      "subject": "math",
+      "term": 2,
+      "unit": 9,
+      "sourceId": "archive-114-m-b-final-anhe",
+      "locator": "三7–8、六4",
+      "observation": "二維統計表、比較及合計",
+      "status": "text-evidence-partial",
+      "frequency": null
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l02",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "可讀同課線上選擇題；非正式學校段考卷",
+  "sources": [
+    {
+      "name": "公開同課選擇測驗",
+      "url": "https://wordwall.net/tc/resource/69679700"
+    },
+    {
+      "name": "2025語文焦點",
+      "url": "https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html"
+    },
+    {
+      "name": "2022生字目錄",
+      "url": "https://file.go100.com.tw/20220126/20220126-table-class.pdf"
+    },
+    {
+      "sourceId": "inc-112-c-b-mid-anhe",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "三3"
+    },
+    {
+      "sourceId": "paired-39d1a488b8e1b375",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p1 題6"
+    },
+    {
+      "sourceId": "paired-73213ce12780e89e",
+      "name": "111學年私人原卷配對",
+      "type": "school-exam",
+      "read": "paired-visual",
+      "year": 111,
+      "locator": "p3 七8"
+    }
+  ],
+  "items": [
+    {
+      "id": "pun-1-0",
+      "skill": "pun",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「鈴鐺叮叮噹噹地響」主要描寫哪種感官？",
+        "opts": [
+          "聽覺",
+          "味覺",
+          "嗅覺",
+          "觸覺"
+        ],
+        "a": 0,
+        "ex": "聽覺"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-2-0",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「皮球像一顆紅蘋果」使用哪種修辭？",
+        "opts": [
+          "譬喻",
+          "設問",
+          "感嘆",
+          "排比"
+        ],
+        "a": 0,
+        "ex": "譬喻"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "兩個並列且各自完整的分句，可用哪個標點分隔？",
+        "opts": [
+          "；",
+          "、",
+          "？",
+          "！"
+        ],
+        "a": 0,
+        "ex": "；"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "chars-1-0",
+      "skill": "chars",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪個字與「鐵」同部首？",
+        "opts": [
+          "鉤",
+          "碗",
+          "裙",
+          "躺"
+        ],
+        "a": 0,
+        "ex": "鉤"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-2-0",
+      "skill": "poly",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「參加比賽」的「參」讀作？",
+        "opts": [
+          "ㄘㄢ",
+          "ㄕㄣ",
+          "ㄘㄣ",
+          "ㄔㄢ"
+        ],
+        "a": 0,
+        "ex": "ㄘㄢ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-3-0",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「另外」用得正確的是？",
+        "opts": [
+          "我帶了水壺，另外也帶了毛巾。",
+          "另外的太陽是圓的。",
+          "他把另外吃掉了。",
+          "我們另外得很大。"
+        ],
+        "a": 0,
+        "ex": "我帶了水壺，另外也帶了毛巾。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "比較古今玩具時，什麼最適合當比較項目？",
+        "opts": [
+          "玩法與製作材料",
+          "教室門牌",
+          "星期幾",
+          "作者的筆畫數"
+        ],
+        "a": 0,
+        "ex": "玩法與製作材料"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-2-0",
+      "skill": "idea",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "簡單的自製玩具也能帶來什麼？",
+        "opts": [
+          "遊戲的歡樂",
+          "一定很昂貴",
+          "一定需要電池",
+          "不能與人同玩"
+        ],
+        "a": 0,
+        "ex": "遊戲的歡樂"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個詞是「動作＋得＋描述結果」？",
+        "opts": [
+          "跑得飛快",
+          "紅色的球",
+          "美麗花邊",
+          "木頭玩具"
+        ],
+        "a": 0,
+        "ex": "跑得飛快"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-2-0",
+      "skill": "doctor",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪一個詞使用了正確的「慕」字？",
+        "opts": [
+          "仰慕",
+          "布慕",
+          "螢慕",
+          "開慕"
+        ],
+        "a": 0,
+        "ex": "仰慕是敬仰；布幕、螢幕、開幕使用幕。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-112-c-b-mid-anhe",
+          "locator": "三3"
+        }
+      ],
+      "verification": "text-derived; original paper remains partially reviewed"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "小文剛開始不會滾鐵環，練習幾次後越來越熟練。哪句最能說明這段過程？",
+        "opts": [
+          "玩具技巧可以經由反覆練習而進步。",
+          "剛開始不會就永遠學不會。",
+          "滾鐵環一定需要昂貴的設備。",
+          "每個人第一次玩就會成功。"
+        ],
+        "a": 0,
+        "ex": "從開始不熟悉到熟練，表現練習與成長的關係。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l02-practice-to-mastery",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-39d1a488b8e1b375",
+          "year": 112,
+          "locator": "p1 題6",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-39d1a488b8e1b375",
+          "locator": "p1 題6"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "小朋友用鐵鉤推動鐵環時，聽到清脆的聲音。最可能是什麼造成的？",
+        "opts": [
+          "鐵環和鐵鉤互相碰觸",
+          "鐵環的顏色改變",
+          "鐵環變得比較重",
+          "鐵環靜止不動"
+        ],
+        "a": 0,
+        "ex": "金屬物件碰觸時可能發出聲音，這是從操作過程推論原因。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l02-sound-cause",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-73213ce12780e89e",
+          "year": 111,
+          "locator": "p3 七8",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-73213ce12780e89e",
+          "locator": "p3 七8"
+        }
+      ],
+      "verification": "依111原卷及解答段落或答案影像的考法製作原創變體，不計完整頻率"
+    }
+  ]
+}

@@ -68,9 +68,9 @@ export function forwardHeaders(input, ownOrigin, upstream = DX_PROD) {
 
 // LF 網域自己的 HTML 頁（不在 /dx/ 底下）插入的入口程式：與 DX Worker 給 /lf/ 頁面插的同一組
 export const LF_HEAD_PREPEND = '<script data-clc-lf-mount src="/dx/shared/auth/vault.v1.js?v=20261209-entryfix1"></script>';
-export const LF_HEAD_APPEND = '<script data-clc-lf-mount src="/dx/verse-wait.js?v=9"></script><script data-clc-lf-mount src="/dx/clc-site-enter.js?v=20261206-mount1"></script>' +
+export const LF_HEAD_APPEND = '<script data-clc-lf-mount src="/dx/verse-wait.js?v=20261209-entry2"></script><script data-clc-lf-mount src="/dx/clc-site-enter.js?v=20261209-entry2"></script>' +
   '<script data-clc-lf-mount src="/dx/clc-sso.js?v=20261209-entryfix1" data-clc-site="lf" defer></script>' +
-  '<script data-clc-lf-mount src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script><script data-clc-lf-mount src="/dx/lf-back.js?v=20261209-entryfix1" defer></script>';
+  '<script data-clc-lf-mount src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script><script data-clc-lf-mount src="/dx/lf-back.js?v=20261211-pinkyhover" defer></script>';
 
 export function shouldInjectLF(pathname, method, status, contentType) {
   if (method !== 'GET' || status !== 200 || !/text\/html/i.test(contentType || '')) return false;

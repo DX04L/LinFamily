@@ -1,0 +1,28 @@
+{
+  "repository": "DX04L/shared-engines",
+  "revision": "59b59a98dfad3a0d994ccd5a4c347b336201f57f",
+  "source": "games-engine",
+  "files": {
+    "catalog.v1.js": "ddd6cc429045f88b495b0c559be0804020489b63",
+    "core.v1.js": "32e64e9b1eb373e8e850baa1f38ad1a42c090a0c",
+    "viewport.v1.js": "022c43d003f5554a4e42163e463c8b5cf5665163",
+    "input.v1.js": "aaa07261831cc11aa6fb0d776bdc59e85b6a855a",
+    "runtime.v1.js": "0354f4d4003a407eb3ddf4025c59bd4d0bfc0818",
+    "shooter.v1.js": "c128b75a168ef75b3c08bbad99e6f0071ad58878",
+    "blocks.v1.js": "b6fe4bec02201721cfa76f59d9c8cac74055ae87",
+    "physics.v1.js": "8432330ba218eac0a2c24849933bb38727d2cbff",
+    "grid.v1.js": "3a737768ea6b24de130148a74bdc962ebe7bcf2a",
+    "platform.v1.js": "67f779b9da8775e5d7ff6109f102049ac8e52ba2",
+    "kong.v1.js": "40c53848f7cd1ecfc93a4893d557c15c59e82293",
+    "scoreboard.v1.js": "cee20853ddacf0bf53abe324525f1f398d852c30",
+    "firebase-adapter.v1.js": "d93c66354e2d44169ad4235fb9c26d5a9b6755a5",
+    "supergame.v1.js": "3ba6feb14d41c59944678467669195af61af8a03",
+    "arcade-ui.v1.css": "1b4c9fab99cb637e347a1fb7b32fdc23c5768fb0",
+    "engine.test.cjs": "affedcc247c96402e4761b71e8f662ace5258362",
+    "pacman.v1.js": "d0da7d4c8e37f5544b6ab06a167806ed71bae2ce",
+    "mario.v1.js": "6dd10707fd622d7878d64c34ffcbce604e5bad5b",
+    "adaptive-maze.v1.js": "daf3d617f93083a6b95ab71892b8dd11c0b6e0d2",
+    "adaptive.test.cjs": "64c0f583b868086ed4b983df2bc33e4c9312a8aa",
+    "qbert-adaptive.v1.js": "8b0fe34f823d60e10b6d84705473e4a1434f9591"
+  }
+}

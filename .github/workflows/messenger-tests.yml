@@ -1,9 +1,9 @@
 name: Messenger regression
 on:
   push:
-    paths: ['js/lf-chat.js', 'css/lf-chat.css', 'tests/ui/messenger-bulk.test.cjs', '.github/workflows/messenger-tests.yml']
+    paths: ['js/lf-chat.js', 'js/lf-family-collab.js', 'js/lf-family-album.js', 'js/lf-messenger-preview.js', 'functions/api/messenger-preview.js', 'functions/_lib/messenger-preview.mjs', 'tests/messenger-preview.test.mjs', 'vendor/jszip/**', 'css/lf-chat.css', 'tests/ui/messenger-bulk.test.cjs', '.github/workflows/messenger-tests.yml']
   pull_request:
-    paths: ['js/lf-chat.js', 'css/lf-chat.css', 'tests/ui/messenger-bulk.test.cjs', '.github/workflows/messenger-tests.yml']
+    paths: ['js/lf-chat.js', 'js/lf-family-collab.js', 'js/lf-family-album.js', 'js/lf-messenger-preview.js', 'functions/api/messenger-preview.js', 'functions/_lib/messenger-preview.mjs', 'tests/messenger-preview.test.mjs', 'vendor/jszip/**', 'css/lf-chat.css', 'tests/ui/messenger-bulk.test.cjs', '.github/workflows/messenger-tests.yml']
 permissions:
   contents: read
 jobs:
@@ -14,5 +14,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check js/lf-chat.js
-      - run: node --test tests/ui/messenger-bulk.test.cjs
+      - run: node --check js/lf-chat.js && node --check js/lf-family-collab.js && node --check js/lf-family-album.js && node --check js/lf-messenger-preview.js
+      - run: node --test tests/ui/messenger-bulk.test.cjs tests/messenger-preview.test.mjs

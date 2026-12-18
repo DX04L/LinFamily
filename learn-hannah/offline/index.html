@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>快樂小學堂｜離線複習</title><style>body{font:18px/1.7 system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.5rem}details{border-bottom:1px solid #8886;padding:.8rem 0}summary{cursor:pointer;font-weight:600}p.read{white-space:pre-wrap;overflow-wrap:anywhere}a{color:inherit}</style></head><body><main><h1>快樂小學堂 · 離線複習</h1><p>原有國語生字、詞語與數學單元重點。須先在各科線上確認權限後儲存，24 小時有效；不包含學習成績、私人題目、作答、管理或 AI。</p><p><a href="../">回線上小學堂</a></p><p id="status" role="status">檢查離線頁面…</p><button id="prepare" type="button">儲存／更新此頁</button><p id="reviewStatus" role="status">檢查裝置登入…</p><div id="reviewList"></div><button id="reviewClear" type="button">清除離線教材</button></main>
+<script data-clc-shared="authorized-reading.v1.js">
+/* Low-risk gated static study material only. NOT a vault for private records.
+ * Online callers must freshly verify server access before save. Cached Firebase
+ * identity + short lease restricts normal UI access, not a hostile browser profile. */
+(function(root){
+ 'use strict';
+ const TTL=24*60*60*1000,MAX_DOCS=64,MAX_TEXT=20000,MAX_TOTAL=800000;
+ const validIdentity=u=>u?.emailVerified===true&&typeof u.uid==='string'&&u.uid.length>0&&u.uid.length<=128&&!/[\x00-\x1f]/.test(u.uid);
+ const fresh=(stamp,now)=>Number.isFinite(stamp)&&stamp>0&&stamp<=now&&now-stamp<TTL;
+ const validGroup=g=>typeof g==='string'&&/^[a-z0-9-]{1,40}$/.test(g);
+ function project(doc){
+  if(!doc||typeof doc.id!=='string'||!/^[a-zA-Z0-9_-]{1,128}$/.test(doc.id)||typeof doc.title!=='string'||!doc.title.trim()||doc.title.length>200||typeof doc.text!=='string'||!doc.text.trim()||doc.text.length>MAX_TEXT)throw Error('Invalid study text');
+  return {id:doc.id,title:doc.title,text:doc.text};
+ }
+ function createAuthorizedReadingStore(storage,scope,collection){
+  const u=new URL(scope);if(!/^https?:$/.test(u.protocol)||u.username||u.password||u.search||u.hash||!u.pathname.endsWith('/')||!validGroup(collection))throw Error('Invalid scope');
+  const key='clc-offline-authorized-v1:'+u.origin+u.pathname+':'+collection;
+  function clear(){try{storage.removeItem(key)}catch(_){}}
+  function raw(){try{return JSON.parse(storage.getItem(key))}catch(_){return null}}
+  function read(identity,now=Date.now()){
+   if(!validIdentity(identity)){clear();return []}
+   const r=raw();if(!r||r.v!==1||r.uid!==identity.uid||!Array.isArray(r.groups)){clear();return []}
+   try{
+    const out=[],groups=new Set();let n=0,bytes=0;
+    for(const g of r.groups){if(!validGroup(g.name)||groups.has(g.name)||!fresh(g.verifiedAt,now)||!Array.isArray(g.docs))continue;
+      const ids=new Set(),docs=g.docs.map(project);for(const d of docs){if(ids.has(d.id))throw Error('Duplicate doc');ids.add(d.id);n++;bytes+=d.title.length+d.text.length}
+      if(n>MAX_DOCS||bytes>MAX_TOTAL)throw Error('Capacity');groups.add(g.name);out.push({name:g.name,verifiedAt:g.verifiedAt,docs});
+    }
+    if(!out.length){clear();return []}
+    return out;
+   }catch(_){clear();return []}
+  }
+  function save(identity,verifiedAt,group,docs,now=Date.now()){
+   if(!validIdentity(identity)||!fresh(verifiedAt,now)||!validGroup(group)||!Array.isArray(docs)||!docs.length||docs.length>MAX_DOCS)throw Error('Fresh server authorization required');
+   const projected=docs.map(project),ids=new Set(projected.map(d=>d.id));if(ids.size!==projected.length)throw Error('Duplicate doc');
+   const groups=[{name:group,verifiedAt,docs:projected},...read(identity,now).filter(g=>g.name!==group)];
+   let count=0,bytes=0;for(const g of groups)for(const d of g.docs){count++;bytes+=d.title.length+d.text.length}
+   if(count>MAX_DOCS||bytes>MAX_TOTAL)throw Error('Study pack exceeds capacity');
+   storage.setItem(key,JSON.stringify({v:1,uid:identity.uid,groups}));return groups[0];
+  }
+  return {key,read,save,clear};
+ }
+ const api={createAuthorizedReadingStore,TTL};if(typeof module!=='undefined')module.exports=api;else root.CLCOfflineAuthorized=api;
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+<script src="../../js/vendor/firebase-app-compat.10.8.0.js"></script><script src="../../js/vendor/firebase-auth-compat.10.8.0.js"></script><script src="../../js/firebase-config.js?v=1"></script>
+<script>(function(){
+ const scope=new URL('../../',location.href),key='clc-offline-'+scope.pathname+'-5-integration',status=document.getElementById('status'),prepare=document.getElementById('prepare');
+ async function cacheState(){prepare.disabled=!navigator.onLine||!('serviceWorker' in navigator);try{const r=await caches.has(key)&&await(await caches.open(key)).match(location.href);const t=Number(r?.headers.get('x-clc-cached-at'));status.textContent=t>0&&t<=Date.now()&&Date.now()-t<=7*86400000?'已儲存副本：'+new Date(t).toLocaleString('zh-TW'):'請先在線上準備離線頁。';}catch(_){status.textContent='無法確認離線頁。'}}
+ prepare.onclick=async()=>{prepare.disabled=true;try{await navigator.serviceWorker.register(new URL('sw.js',scope),{scope:scope.href});const r=await navigator.serviceWorker.ready;if(r.scope!==scope.href)throw Error('scope');location.reload()}catch(_){status.textContent='無法準備離線頁。';prepare.disabled=false}};
+ const list=document.getElementById('reviewList'),hint=document.getElementById('reviewStatus'),store=CLCOfflineAuthorized.createAuthorizedReadingStore(localStorage,scope.href,'school-review');let user,run=0,timer;
+ function lock(msg){list.replaceChildren();hint.textContent=msg}
+ async function render(){const mine=++run;clearTimeout(timer);lock('確認離線狀態…');
+  if(user===undefined){lock('等待裝置登入狀態…');return;}
+  const groups=store.read(user);if(!groups.length){lock('尚無有效離線教材；請用同一帳號在線上重新儲存。');return;}
+  // No online fallback after revocation: online use always returns to the original authorized app.
+  let online=navigator.onLine;
+  if(online)try{await fetch(new URL('../',location.href),{method:'HEAD',credentials:'omit',cache:'no-store',redirect:'manual'});}catch(_){online=false}
+  if(mine!==run)return;
+  if(online){lock('已準備 '+groups.reduce((n,g)=>n+g.docs.length,0)+' 組教材。現在在線上，請使用原小學堂。');return}
+  const fresh=store.read(user);if(!fresh.length){lock('離線授權已到期，請重新連線。');return;}
+  for(const g of fresh){const h=document.createElement('h2');h.textContent=g.name==='math'?'數學':'國語';list.append(h);
+   for(const d of g.docs){const section=document.createElement('details'),title=document.createElement('summary'),p=document.createElement('p');title.textContent=d.title;p.className='read';p.textContent=d.text;section.append(title,p);list.append(section)}
+  }
+  hint.textContent='離線複習・僅限已授權的這個帳號';
+  timer=setTimeout(render,Math.max(1,Math.min(...fresh.map(g=>g.verifiedAt+CLCOfflineAuthorized.TTL-Date.now()))));
+ }
+ document.getElementById('reviewClear').onclick=()=>{if(confirm('清除本機的離線複習教材？')){store.clear();render()}};
+ if(window.firebase){try{if(!firebase.apps.length)firebase.initializeApp(lfFirebaseConfig);firebase.auth().onAuthStateChanged(u=>{user=u;render()})}catch(_){lock('無法確認裝置登入。')}}else lock('登入元件未準備，請先連線。');
+ for(const event of ['online','offline','pageshow','focus'])addEventListener(event,()=>{cacheState();render()});addEventListener('storage',e=>{if(e.key===store.key||e.key===null)render()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});cacheState();
+})();</script></body></html>

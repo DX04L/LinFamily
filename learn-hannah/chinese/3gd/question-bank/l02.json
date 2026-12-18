@@ -1,0 +1,283 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "l02",
+  "curriculum": "南一三上",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
+  "sources": [
+    {
+      "name": "教育百科112生字詞彙表（版本需複核）",
+      "url": "https://pedia.cloud.edu.tw/Bookmark/Textword?category=%E5%9C%8B%E8%AA%9E&degree=3&year=112_1"
+    },
+    {
+      "name": "114安和國小三上期中，私人原卷庫",
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "type": "school-exam",
+      "read": "text"
+    },
+    {
+      "sourceId": "inc-112-c-a-mid-shengli",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "五5"
+    },
+    {
+      "sourceId": "inc-113-c-a-mid-taozijiao",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "三11"
+    },
+    {
+      "sourceId": "paired-b2980ce02a41c6ad",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p2 題4"
+    },
+    {
+      "sourceId": "visual-112-c-a-mid-guangxing",
+      "name": "廣興國小112學年度評量（私人原卷台帳）",
+      "year": 112,
+      "type": "school-exam",
+      "read": "paired-visual",
+      "locator": "三2"
+    },
+    {
+      "sourceId": "paired-7d103f04070d3fd44",
+      "name": "112學年私人原卷配對",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p2 七1、3"
+    }
+  ],
+  "items": [
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "有些同學對新公約開心，有些同學擔心，最合理的原因？",
+        "opts": [
+          "每個人對能否做到的信心不同",
+          "大家都不認識老師",
+          "教室沒有窗戶",
+          "公約不能討論"
+        ],
+        "a": 0,
+        "ex": "每個人對能否做到的信心不同"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-2-0",
+      "skill": "idea",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "班級公約最重要的作用？",
+        "opts": [
+          "讓全班有共同的生活規則",
+          "只讓一個人方便",
+          "取消所有活動",
+          "讓同學互相比輸贏"
+        ],
+        "a": 0,
+        "ex": "讓全班有共同的生活規則"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「開斑會」的錯字應改成？",
+        "opts": [
+          "班",
+          "般",
+          "搬",
+          "斑"
+        ],
+        "a": 0,
+        "ex": "班"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-1-0",
+      "skill": "poly",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「提出問題」的「提」讀作？",
+        "opts": [
+          "ㄊㄧˊ",
+          "ㄉㄧ",
+          "ㄊㄧˋ",
+          "ㄊㄧˇ"
+        ],
+        "a": 0,
+        "ex": "ㄊㄧˊ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "班上約定放學前收好桌面，有人高興也有人擔心。哪個解釋最合理？",
+        "opts": [
+          "規則能改善環境，但有些人擔心自己做不到。",
+          "所有人都覺得規則沒用。",
+          "全班都不需要遵守。",
+          "老師已取消約定。"
+        ],
+        "a": 0,
+        "ex": "從規則的好處及限制推想不同心情。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-112-c-a-mid-shengli",
+          "locator": "五5"
+        }
+      ],
+      "verification": "text-derived; official answers and full paper review pending"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪種行為最能表現自我管理？",
+        "opts": [
+          "上課前自己收好用品，準時坐好。",
+          "等老師催促才回教室。",
+          "請同學代替自己整理用品。",
+          "忘了約定也不想改進。"
+        ],
+        "a": 0,
+        "ex": "自我管理是不用別人提醒也能履行自己的責任。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-113-c-a-mid-taozijiao",
+          "locator": "三11"
+        }
+      ],
+      "verification": "text-derived; original paper remains partially reviewed"
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "班上有人把同學違反約定的事情寫成紙條交給老師。這種紙條在課文中被形容成什麼？",
+        "opts": [
+          "狀紙",
+          "獎狀",
+          "邀請函",
+          "賀卡"
+        ],
+        "a": 0,
+        "ex": "狀紙在這個課文情境中是告狀的紙條，不是獎狀。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l02-report-note",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-b2980ce02a41c6ad",
+          "year": 112,
+          "locator": "p2 題4",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-b2980ce02a41c6ad",
+          "locator": "p2 題4"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "玩語詞接龍時，從「規定」開始，下一個詞的第一個字要是「定」。哪個詞接得正確？",
+        "opts": [
+          "定期",
+          "規則",
+          "約定",
+          "固定"
+        ],
+        "a": 0,
+        "ex": "前一個詞最後一字是「定」，下一個詞從「定」開始。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l02-word-chain",
+      "pairedEvidence": [
+        {
+          "sourceId": "visual-112-c-a-mid-guangxing",
+          "year": 112,
+          "locator": "三2",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "visual-112-c-a-mid-guangxing",
+          "locator": "三2"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not a full frequency."
+    },
+    {
+      "id": "split-2-1",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "同學一起商量好週六去圖書館，這種共同答應的事情，最適合用哪個詞？",
+        "opts": [
+          "約定",
+          "規定",
+          "訂做",
+          "提問"
+        ],
+        "a": 0,
+        "ex": "約定是彼此商量並答應的事情；規定則著重應遵守的規則。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l02-precise-word",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-7d103f04070d3fd44",
+          "year": 112,
+          "locator": "p2 七1、3",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-7d103f04070d3fd44",
+          "locator": "p2 七1、3"
+        }
+      ],
+      "verification": "原卷與答卷文字比對後之原創等價練習；非原卷轉載及完整頻率"
+    }
+  ]
+}

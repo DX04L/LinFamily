@@ -1,0 +1,269 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l05",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "已讀同課評量重點；正式學校段考卷未取得",
+  "sources": [
+    {
+      "name": "同課評量重點",
+      "url": "https://www.top940.com/top940_images/fileN/CHNE0605NQ.pdf"
+    },
+    {
+      "name": "2025語文焦點",
+      "url": "https://sunnyteaching680228.blogspot.com/2025/07/blog-post_27.html"
+    },
+    {
+      "name": "2022生字目錄",
+      "url": "https://file.go100.com.tw/20220224/20220224-table-class.pdf"
+    },
+    {
+      "sourceId": "paired-22b15df29d6c3e5a",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 114,
+      "locator": "p3 題16"
+    },
+    {
+      "sourceId": "paired-8d627709e57dd41b",
+      "name": "112學年私人原卷配對",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p3 三24"
+    }
+  ],
+  "items": [
+    {
+      "id": "split-1-0",
+      "skill": "split",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「睜開」的相反動作是？",
+        "opts": [
+          "閉上",
+          "張開",
+          "打開",
+          "拉開"
+        ],
+        "a": 0,
+        "ex": "閉上"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「一本正經」的相反態度較接近？",
+        "opts": [
+          "嘻皮笑臉",
+          "專心聆聽",
+          "態度認真",
+          "有禮貌"
+        ],
+        "a": 0,
+        "ex": "嘻皮笑臉"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "chars-3-0",
+      "skill": "chars",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個詞語寫法正確？",
+        "opts": [
+          "偷偷笑",
+          "愉愉笑",
+          "偷愉笑",
+          "愉偷笑"
+        ],
+        "a": 0,
+        "ex": "偷偷笑"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "poly-1-0",
+      "skill": "poly",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "「巷弄」的「弄」讀作？",
+        "opts": [
+          "ㄌㄨㄥˋ",
+          "ㄋㄨㄥˋ",
+          "ㄌㄨㄥˊ",
+          "ㄋㄨㄥˊ"
+        ],
+        "a": 0,
+        "ex": "ㄌㄨㄥˋ"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "哪個句子正確使用「無論……都……」？",
+        "opts": [
+          "無論晴天或雨天，我都會練習。",
+          "無論昨天都昨天。",
+          "無論我都。",
+          "都無論晴天。"
+        ],
+        "a": 0,
+        "ex": "無論晴天或雨天，我都會練習。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「嘴巴要閉起來」的「閉」是哪個部首？",
+        "opts": [
+          "門",
+          "鬥",
+          "目",
+          "心"
+        ],
+        "a": 0,
+        "ex": "門"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "劇本中通常靠什麼讓讀者了解人物？",
+        "opts": [
+          "人物對話和動作",
+          "只有課名",
+          "只看標點總數",
+          "只看頁碼"
+        ],
+        "a": 0,
+        "ex": "人物對話和動作"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-2-0",
+      "skill": "idea",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "相聲式的反差對話常帶來什麼效果？",
+        "opts": [
+          "幽默與趣味",
+          "單位換算",
+          "計算面積",
+          "測量角度"
+        ],
+        "a": 0,
+        "ex": "幽默與趣味"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個詞語表示說話沒有根據？",
+        "opts": [
+          "胡說八道",
+          "對答如流",
+          "頭頭是道",
+          "一本正經"
+        ],
+        "a": 0,
+        "ex": "胡說八道"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "兩人輪流用相反詞表演相聲，觀眾笑聲不斷。哪一種結局最符合這種表演的目的？",
+        "opts": [
+          "兩人共同展現語言趣味，不必分出輸贏",
+          "一定要由觀眾選出勝負",
+          "答得最快的人才算成功",
+          "只有說出相同意思才有趣"
+        ],
+        "a": 0,
+        "ex": "相聲重視語言的趣味和表演效果，不必像競賽一樣分出勝負。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l05-comedy-goal",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-22b15df29d6c3e5a",
+          "year": 114,
+          "locator": "p3 題16",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-22b15df29d6c3e5a",
+          "locator": "p3 題16"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "甲認真地說明規則，乙故意用相反的話開玩笑。這兩人的語氣有何不同？",
+        "opts": [
+          "甲較正經，乙較逗趣。",
+          "兩人都在生氣。",
+          "甲較逗趣，乙較正經。",
+          "兩人都十分害怕。"
+        ],
+        "a": 0,
+        "ex": "從角色說話的方式判斷語氣，反差也可以創造幽默效果。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l05-dialogue-tone",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-8d627709e57dd41b",
+          "year": 112,
+          "locator": "p3 三24",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-8d627709e57dd41b",
+          "locator": "p3 三24"
+        }
+      ],
+      "verification": "原卷與答卷文字比對後之原創等價練習；非原卷轉載及完整頻率"
+    }
+  ]
+}

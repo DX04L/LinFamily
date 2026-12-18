@@ -1,0 +1,253 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "b-l08",
+  "curriculum": "南一三下",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "已讀同課文意／字音練習；115下完整生字及正式段考卷待核",
+  "sources": [
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32502704",
+      "examYear": null,
+      "sourceType": "practice"
+    },
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32503315",
+      "examYear": null,
+      "sourceType": "practice"
+    },
+    {
+      "name": "公開同課練習",
+      "url": "https://wordwall.net/resource/32529746",
+      "examYear": null,
+      "sourceType": "practice"
+    },
+    {
+      "sourceId": "inc-113-c-b-final-01",
+      "name": "增量研究學校試卷（私人原卷台帳）",
+      "type": "school-exam",
+      "read": "text",
+      "locator": "四2"
+    },
+    {
+      "sourceId": "paired-21f93a0792105686",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 114,
+      "locator": "p2 題2"
+    },
+    {
+      "sourceId": "paired-533cd48d7a286d4c",
+      "name": "111學年私人原卷配對",
+      "type": "school-exam",
+      "read": "same-binary-answer-section",
+      "year": 111,
+      "locator": "三12"
+    }
+  ],
+  "items": [
+    {
+      "id": "sec-1-0",
+      "skill": "sec",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "作者這趟旅行的主要活動與哪個地點有關？",
+        "opts": [
+          "綠島海域的浮潛",
+          "山頂賞雪",
+          "沙漠露營",
+          "城市搭車"
+        ],
+        "a": 0,
+        "ex": "綠島海域的浮潛"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "idea-2-0",
+      "skill": "idea",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "遊記不只記錄地點，還應包含什麼？",
+        "opts": [
+          "親身經歷與感受",
+          "只有日期",
+          "只有人名",
+          "只有字數"
+        ],
+        "a": 0,
+        "ex": "親身經歷與感受"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "穿戴浮潛裝備應在什麼時間？",
+        "opts": [
+          "下水以前",
+          "回家以後",
+          "睡覺時",
+          "寫完心得後"
+        ],
+        "a": 0,
+        "ex": "下水以前"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-1-0",
+      "skill": "make",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪句寫出了海洋生物的動作？",
+        "opts": [
+          "小魚在珊瑚旁來回穿梭。",
+          "今天星期六。",
+          "我有一本書。",
+          "請關燈。"
+        ],
+        "a": 0,
+        "ex": "小魚在珊瑚旁來回穿梭。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "split-2-0",
+      "skill": "split",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "浮潛與深潛最主要的差別之一？",
+        "opts": [
+          "活動的深度",
+          "魚的顏色",
+          "地球的形狀",
+          "天數"
+        ],
+        "a": 0,
+        "ex": "活動的深度"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪個做法尊重海洋生物？",
+        "opts": [
+          "保持距離觀察珊瑚",
+          "踩在珊瑚上",
+          "抓魚當紀念品",
+          "隨手丟垃圾"
+        ],
+        "a": 0,
+        "ex": "保持距離觀察珊瑚"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "下列哪個情境表現玩得很開心、捨不得離開？",
+        "opts": [
+          "我一直和朋友玩到公園要關門，才收拾回家。",
+          "我一到公園就想回家。",
+          "我因為很累而立刻離開。",
+          "我不喜歡那個地方。"
+        ],
+        "a": 0,
+        "ex": "從一直……才……及停留時間推想流連忘返的感受。"
+      },
+      "origin": "source-informed-practice",
+      "evidence": [
+        {
+          "sourceId": "inc-113-c-b-final-01",
+          "locator": "四2"
+        }
+      ],
+      "verification": "text-derived; official answers and full paper review pending"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "下列哪一句不只描寫景物，也表達了說話者的感受？",
+        "opts": [
+          "望著彩色魚群，我驚喜不已。",
+          "魚群游過岩石旁。",
+          "海水清澈，可以看見沙地。",
+          "兩隻小魚躲在珊瑚後面。"
+        ],
+        "a": 0,
+        "ex": "「驚喜不已」是說話者的心情，其餘主要是客觀景物。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l08-feeling-description",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-21f93a0792105686",
+          "year": 114,
+          "locator": "p2 題2",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-21f93a0792105686",
+          "locator": "p2 題2"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "下列哪個是潛水時使用的裝備，而不是海洋生物？",
+        "opts": [
+          "蛙鞋",
+          "海馬",
+          "小丑魚",
+          "海龜"
+        ],
+        "a": 0,
+        "ex": "蛙鞋是幫助游泳的裝備，其他三種都是生物。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-b-l08-classify-equipment",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-533cd48d7a286d4c",
+          "year": 111,
+          "locator": "三12",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-533cd48d7a286d4c",
+          "locator": "三12"
+        }
+      ],
+      "verification": "同檔題面與解答段落核對後之原創等價題，不計獨立完整卷頻率"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "repository": "DX04L/shared-engines",
+  "revision": "e64c1758e020ce8e10bd1a17551019c66f86d9f6",
+  "status": "integration",
+  "files": [
+    {
+      "name": "public-reading.v1.js",
+      "sha": "d2206a00cd186f662d732cbf0e5b77e8585f2198"
+    },
+    {
+      "name": "offline-navigation.v2.js",
+      "sha": "12edae007cd14da591a097dee46acbcd7ecf5999",
+      "source_revision": "a97b23108e54aa7fc82ad066ad05bf033c04ae48"
+    },
+    {
+      "name": "public-reading.test.cjs",
+      "sha": "b768062142b1f8a40bd916689659dc9563e3491d"
+    },
+    {
+      "name": "offline-home.test.cjs",
+      "sha": "10616b90ad484ab54fe533055b67626f89bca5ef"
+    },
+    {
+      "name": "offline-desktop-policy.v1.js",
+      "localPath": "js/offline-desktop-policy.js",
+      "sha": "07424de10f2d5f2424d73c84f0e2a3d8b5e3ceaf"
+    },
+    {
+      "name": "text-snapshots.v1.js",
+      "sha": "b5d8e7884830905421ef0d9faed9f20a1829b17c"
+    },
+    {
+      "name": "release-lifecycle.test.cjs",
+      "sha": "3051bc1667e944e861e41ca477052dd82d452bc8"
+    },
+    {
+      "name": "authorized-reading.v1.js",
+      "sha": "87ca9127cdeeb18819844d1b702f2219738f7095"
+    },
+    {
+      "name": "authorized-reading.test.cjs",
+      "sha": "911854ba08c6bd153ac1f95412112c5248cddbac"
+    },
+    {
+      "name": "mounted-guides.test.cjs",
+      "sha": "dca92b61cf98c363046c69e3ae4453a40213e9d5",
+      "source_revision": "a97b23108e54aa7fc82ad066ad05bf033c04ae48"
+    }
+  ],
+  "note": "Mounted guide navigation revision pinned per file; other source revisions retained."
+}

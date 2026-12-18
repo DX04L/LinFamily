@@ -1,0 +1,219 @@
+{
+  "schema": "edu-practice-bank-v1",
+  "lesson": "l06",
+  "curriculum": "南一三上",
+  "status": "research-pilot-not-past-paper-frequency",
+  "sourceStatus": "114安和國小相應課文理解／字音字形考點已讀；完整115字表、習作及跨校頻率待驗證",
+  "sources": [
+    {
+      "name": "教育百科112生字詞彙表（版本需複核）",
+      "url": "https://pedia.cloud.edu.tw/Bookmark/Textword?category=%E5%9C%8B%E8%AA%9E&degree=3&year=112_1"
+    },
+    {
+      "name": "114安和國小三上期中，私人原卷庫",
+      "sourceId": "archive-114-c-a-mid-anhe",
+      "type": "school-exam",
+      "read": "text"
+    },
+    {
+      "sourceId": "paired-b2980ce02a41c6ad",
+      "name": "私人原卷台帳配對來源",
+      "type": "school-exam",
+      "read": "paired-text",
+      "year": 112,
+      "locator": "p2 題5"
+    },
+    {
+      "sourceId": "paired-88939f5cb0973039",
+      "name": "私人原卷台帳影像配對來源",
+      "type": "school-exam",
+      "read": "paired-visual",
+      "year": 112,
+      "locator": "p1 題14"
+    },
+    {
+      "sourceId": "paired-5ed602ac8716ee42",
+      "name": "111學年私人原卷配對",
+      "type": "school-exam",
+      "read": "same-binary-answer-section",
+      "year": 111,
+      "locator": "五4（同檔解答）"
+    }
+  ],
+  "items": [
+    {
+      "id": "idea-1-0",
+      "skill": "idea",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "不小心弄壞朋友做的作品時，最負責任的做法？",
+        "opts": [
+          "承認錯誤、道歉並想辦法修好",
+          "偷偷把作品藏起來",
+          "責怪旁邊的人",
+          "假裝沒有看見"
+        ],
+        "a": 0,
+        "ex": "承認錯誤、道歉並想辦法修好"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-0",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "人物雙手抱胸、皺眉，最可能表達什麼？",
+        "opts": [
+          "不高興",
+          "非常想睡",
+          "正在吃飯",
+          "很想唱歌"
+        ],
+        "a": 0,
+        "ex": "不高興"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪組字的用法正確？",
+        "opts": [
+          "布幕、羨慕",
+          "布慕、羨幕",
+          "布墓、羨幕",
+          "布幕、羨墓"
+        ],
+        "a": 0,
+        "ex": "布幕、羨慕"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "make-1-0",
+      "skill": "make",
+      "level": 1,
+      "question": {
+        "t": "choice",
+        "q": "哪句是合理的道歉？",
+        "opts": [
+          "對不起，我不小心打翻了水，我會擦乾。",
+          "反正不是我的事。",
+          "你不准生氣。",
+          "我故意不告訴你。"
+        ],
+        "a": 0,
+        "ex": "對不起，我不小心打翻了水，我會擦乾。"
+      },
+      "origin": "source-informed-practice"
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "要整理一個發生在房間裡、由彩色筆與卡片展開的故事，哪些資料屬於故事的「背景」？",
+        "opts": [
+          "事情發生的時間和地點",
+          "角色後來學到的道理",
+          "所有角色的結局",
+          "作者想用的修辭"
+        ],
+        "a": 0,
+        "ex": "故事背景是時間與地點；角色、事件經過及主旨另作整理。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l06-story-setting",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-b2980ce02a41c6ad",
+          "year": 112,
+          "locator": "p2 題5",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-b2980ce02a41c6ad",
+          "locator": "p2 題5"
+        }
+      ],
+      "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-2-2",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "小美不小心弄壞了同學的文具，哪一種做法最不適合？",
+        "opts": [
+          "假裝沒看見，讓別人承擔責任",
+          "主動向同學道歉",
+          "坦白說明事情的經過",
+          "想辦法補救自己的錯誤"
+        ],
+        "a": 0,
+        "ex": "犯錯後應勇於承認並負責補救，而不是逃避責任。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l06-accept-responsibility",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "year": 112,
+          "locator": "p1 題14",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-88939f5cb0973039",
+          "locator": "p1 題14"
+        }
+      ],
+      "verification": "Original variant based on visually inspected paired exam and marked answer; not an exact original or a full frequency."
+    },
+    {
+      "id": "pun-2-0",
+      "skill": "pun",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「小鳥在枝頭唱歌，松鼠在樹上跳躍，蝴蝶在花間飛舞。」這句話主要使用哪種句式？",
+        "opts": [
+          "排比",
+          "設問",
+          "感嘆",
+          "反問"
+        ],
+        "a": 0,
+        "ex": "三個結構相近的分句並列，形成排比。"
+      },
+      "origin": "source-informed-practice",
+      "parentPatternId": "paired-l06-parallel-clause",
+      "pairedEvidence": [
+        {
+          "sourceId": "paired-5ed602ac8716ee42",
+          "year": 111,
+          "locator": "五4（同檔解答）",
+          "check": "paired-marked-key; original variant semantically reviewed"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "paired-5ed602ac8716ee42",
+          "locator": "五4（同檔解答）"
+        }
+      ],
+      "verification": "依111原卷及解答段落或答案影像的考法製作原創變體，不計完整頻率"
+    }
+  ]
+}

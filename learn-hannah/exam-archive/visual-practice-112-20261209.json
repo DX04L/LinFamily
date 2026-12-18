@@ -1,0 +1,43 @@
+{
+  "schema": "education-visual-practice-v1",
+  "date": "2026-12-09",
+  "math": [
+    {
+      "unit": 1,
+      "key": "mixed-regroup",
+      "skill": "place",
+      "sourceId": "visual-112-m-a-mid-shijian",
+      "locator": "四1",
+      "year": 112,
+      "verification": "paired original and marked answer plus independent computation; original variant"
+    },
+    {
+      "unit": 2,
+      "key": "enough-money",
+      "skill": "apply",
+      "sourceId": "visual-112-m-a-mid-shijian",
+      "locator": "四5",
+      "year": 112,
+      "verification": "paired original and marked answer plus independent computation; original variant"
+    },
+    {
+      "unit": 4,
+      "key": "max-product-digits",
+      "skill": "calc",
+      "sourceId": "visual-112-m-a-mid-shijian",
+      "locator": "一3",
+      "year": 112,
+      "verification": "paired original and marked answer plus independent computation; original variant"
+    },
+    {
+      "unit": 4,
+      "key": "buy-get-free",
+      "skill": "apply",
+      "sourceId": "visual-112-m-a-mid-shijian",
+      "locator": "七5",
+      "year": 112,
+      "verification": "paired original and marked answer plus independent computation; original variant"
+    }
+  ],
+  "note": "The paired observations do not establish full cross-school frequency."
+}

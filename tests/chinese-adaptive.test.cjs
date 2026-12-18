@@ -24,7 +24,7 @@ assert.equal(E.normalize('　籃 框 '),'籃框');console.log('PASS: question va
 
 const L9=require('../learn-hannah/chinese/3gd/lessons/l09.json');
 const p9=E.pool(L9), lessonIndex=require('../learn-hannah/chinese/3gd/lessons/index.json');
-assert.deepEqual(lessonIndex.map(l=>l.id),['l08','l09','l11','l12']);
+assert.deepEqual(lessonIndex.map(l=>l.id),['l','b-l'].flatMap(prefix=>Array.from({length:12},(_,i)=>prefix+String(i+1).padStart(2,'0'))));
 assert.equal(p9.length,295);assert.equal(new Set(p9.map(q=>q.id)).size,p9.length);
 assert.equal(L9.chars.filter(c=>!c.supplement).length,15);assert.equal(E.expressions(L9).length,17);
 for(const q of p9){assert(!q.write&&!['write','open'].includes(q.t));if(q.t==='choice'){assert.equal(q.opts.length,new Set(q.opts).size,q.id);assert(q.a>=0&&q.a<q.opts.length,q.id);}if(q.t==='fix'&&q.opts)assert(q.fa>=0&&q.fa<q.opts.length,q.id);if(q.t==='match')assert.equal(q.left.length,q.right.length);}

@@ -8,8 +8,25 @@ const r0=html.indexOf('    function isRetiredHannah'),r1=html.indexOf('\n    fun
 const w0=html.indexOf('    function withHannahBank'),w1=html.indexOf('\n    function ',w0+10);
 const retired=html.slice(r0,r1)+'\n'+html.slice(w0,w1);
 assert.ok(match&&christmas&&fn.includes('SECOND_BRAIN')&&g3&&retired.includes('swapRetired'));
-const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n;const CHRISTMAS_READING="+christmas[1]+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud');
-const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading']};
+const hymn=html.match(/const HYMN_SYSTEM = (\{[^\n]+\});/)[1];
+const arcade=html.split("\n").filter(l=>/function is(?:RetroArcade|ArcadeLegacy)\(/.test(l)).join("\n");
+const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud');
+const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2']};
 const plain=x=>JSON.parse(JSON.stringify(x));
-test('private cabinet seed preserves existing positions and opens outside frame',()=>{const r=plain(seed(base));assert.deepEqual(r.items[0],base.items[0]);const a=r.items[1];assert.equal(a.id,'second-brain');assert.equal(a.open,false);assert.equal(a.openMode,'external');assert.equal(a.embeddable,false);assert.ok(r.seeded.includes(a.id));assert.equal(r.items.length,2);assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,2);assert.equal(plain(seed({items:base.items,seeded:r.seeded})).items.length,1)});
+test('private cabinet seed preserves existing positions and opens inside LF',()=>{const r=plain(seed(base));assert.deepEqual(r.items[0],base.items[0]);const a=r.items[1];assert.equal(a.id,'second-brain');assert.equal(a.open,false);assert.equal(a.openMode,'inside');assert.equal(a.embeddable,true);assert.ok(r.seeded.includes(a.id));assert.equal(r.items.length,2);assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,2);assert.equal(plain(seed({items:base.items,seeded:r.seeded})).items.length,1)});
 test('existing entry by URL is preserved',()=>{const entry={id:'custom',name:'Custom',url:'https://second-brain-portal.darren710404.workers.dev',pos:8};const r=plain(seed({...base,items:[...base.items,entry]}));assert.deepEqual(r.items,[...base.items,entry]);});
+
+test('fixed relay denies unauthenticated and arbitrary requests; forwards only signed-session credential',async()=>{
+ const {relay}=await import('../../functions/_lib/second-brain-relay.mjs');
+ const host='https://linfamily.pages.dev',base=host+'/api/second-brain',token='header.payload.signature';
+ let hits=0;
+ const mock=async(url,opt)=>{hits++;assert.ok(url.startsWith('https://second-brain-portal.darren710404.workers.dev/'));assert.equal(opt.headers.authorization,'Bearer '+token);if(url.endsWith('/api/session'))return Response.json({ok:true});if(url.endsWith('/'))return new Response('<a href="/management">管理</a><script nonce="n">fetch("/api/catalog")</script>',{headers:{'content-type':'text/html','content-security-policy':"default-src 'none'; script-src 'nonce-n'; frame-ancestors 'none'"}});return Response.json({ok:true})};
+ assert.equal((await relay(new Request(base+'/api/catalog'),mock)).status,403);
+ assert.equal((await relay(new Request(base+'/evil'),mock)).status,404);
+ assert.equal(hits,0);
+ const post=(origin,body)=>new Request(base+'/session',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)});
+ assert.equal((await relay(post('https://evil.example',{token}),mock)).status,403);
+ const session=await relay(post(host,{token}),mock);assert.equal(session.status,200);assert.match(session.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Strict/);
+ const r=await relay(new Request(base+'/',{headers:{cookie:'__Secure-sb-lf='+token}}),mock);assert.equal(r.status,200);assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'self'/);assert.match(await r.text(),/\/api\/second-brain\/management/);
+ const logout=await relay(post(host,{logout:true}),mock);assert.match(logout.headers.get('set-cookie'),/Max-Age=0/);
+});

@@ -1,0 +1,20 @@
+name: Platform Firebase public domain audit
+on:
+  push:
+    branches: ['integration/offline-release-20261210']
+    paths: ['tests/migration/firebase-public-config.cjs', '.github/workflows/platform-firebase-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/migration/firebase-public-config.cjs
