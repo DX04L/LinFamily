@@ -27,15 +27,17 @@
      // Read back the HttpOnly cookie through the same origin and verify it upstream.
      await request('GET');if(g!==epoch){await clear();return}
      if(getAuth()?.currentUser?.uid!==u.uid||getRole()!=='superuser')throw Error('LF_SESSION_REPLACED');
-     if(first){active.opened=true;ready(base+active.path,active.replace)}
+     if(first){active.opened=true;ready(base+active.path+active.place,active.replace)}
     }catch(e){fail(g,e.message)}
    });
   }
-  function begin(path,replace){
+  // place: the page's own query and hash (tab, folder, open file), so a reload reopens the same place.
+  function begin(path,replace,place=''){
    if(!paths.includes(path))return false;
+   if(typeof place!=='string'||place.length>2048||!/^(?:\?[^#\s]*)?(?:#\S*)?$/.test(place))place='';
    end();const a=getAuth(),u=a?.currentUser;
    if(getRole()!=='superuser'||!u||!u.uid){error('LF_AUTH_STATE');return false}
-   const g=epoch;active={uid:u.uid,path,replace,opened:false};
+   const g=epoch;active={uid:u.uid,path,place,replace,opened:false};
    authorize(g,true);
    // Ignore the SDK's immediate initial callback. Refresh on subsequent token changes.
    let initial=true;

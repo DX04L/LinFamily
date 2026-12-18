@@ -539,7 +539,7 @@
         if(!window.LFSecondBrainSession){brainNotice('RELAY_UNAVAILABLE');return}
         sbSession=window.LFSecondBrainSession.create({getAuth:()=>window.lfSecondBrainAuth(),getRole:()=>window.lfRoleState,fetcher:(u,o)=>fetch(u,o),ready:(url,rep)=>openAppShell(url,rep),error:code=>{closeApp();brainNotice(code)},lost:code=>{closeApp();brainNotice(code)}});
       }
-      sbSession.begin(path,replace);
+      sbSession.begin(path,replace,brainPlace(href));
       return;
     }
     sbSession?.end();
@@ -568,6 +568,15 @@
       // 直接關框，不用「返回」：框裡換過頁的話，返回只會在框裡退一頁（2026-11-30 Henry 回報 🏠 沒反應）
       assist().add({ id: 'home', order: 0, label: '回 LinFamily 主畫面', icon: HOME, onSelect: closeApp });
     });
+  }
+  // Second Brain keeps its tab, folder and open file in its own query and hash; reopen the same place after a reload.
+  function brainPlace(href){
+    try{
+      var u=new URL(href,location.href);
+      if(isSecondBrainLauncher(u))u=new URL(u.searchParams.get('u'));
+      var place=u.search+u.hash;
+      return place.length<=2048?place:'';
+    }catch(_){return ''}
   }
   function closeApp(force) {
     sbSession?.end();
