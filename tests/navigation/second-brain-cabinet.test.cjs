@@ -137,3 +137,26 @@ test('Second Brain native LF entry uses a same-origin relay when shell is ready,
   for(const r of [resolver(false,origin),resolver(true,'https://clc-dx04.pages.dev')]){const b=r(app);assert.equal(b.newTab,false);assert.equal(new URL(b.href).pathname,'/open.html');assert.equal(new URL(b.href).searchParams.get('u'),remote+path)}
  }
 });
+
+test('reload reopens Second Brain at the same tab, folder and file (Henry 2026-12-18)',async()=>{
+ const music=fs.readFileSync(new URL('file://'+__dirname+'/../../js/lf-music.js'),'utf8');
+ const pick=name=>{const i=music.indexOf('function '+name+'(');return music.slice(i,music.indexOf('\n  }\n',i)+4)};
+ const host='https://linfamily.pages.dev',remote='https://second-brain-portal.darren710404.workers.dev';
+ const place=vm.runInNewContext(pick('isSecondBrainLauncher')+pick('brainPlace')+';brainPlace',{URL,location:{origin:host,href:host+'/'}});
+ assert.equal(place(host+'/api/second-brain/?view=knowledge&d=creative&f=science-fiction'),'?view=knowledge&d=creative&f=science-fiction');
+ assert.equal(place(host+'/api/second-brain/architecture#node=core&view=journeys'),'#node=core&view=journeys');
+ assert.equal(place(host+'/open.html?'+new URLSearchParams({u:remote+'/management?view=registry'})),'?view=registry');
+ assert.equal(place(host+'/api/second-brain/?q='+'x'.repeat(3000)),'');
+ assert.ok(music.includes('sbSession.begin(path,replace,brainPlace(href));'));
+ // The session module adds the place only after sign-in is confirmed, and refuses anything that is not a query or hash.
+ const ctx={URL,setInterval:()=>0,clearInterval:()=>{}};ctx.window=ctx;
+ vm.runInNewContext(fs.readFileSync(new URL('file://'+__dirname+'/../../js/second-brain-home.js'),'utf8'),ctx);
+ const open=async place=>{let opened=null;const user={uid:'u1',getIdToken:async()=>'h.p.s'};
+  const s=ctx.LFSecondBrainSession.create({getAuth:()=>({currentUser:user,onIdTokenChanged:()=>()=>{}}),getRole:()=>'superuser',fetcher:async()=>new Response(JSON.stringify({ok:true})),ready:url=>{opened=url},error:()=>{},lost:()=>{}});
+  assert.equal(s.begin('/',false,place),true);for(let i=0;i<20&&opened===null;i++)await new Promise(r=>setTimeout(r,5));s.end();return opened};
+ assert.equal(await open('?view=knowledge&d=core&p=README.md'),'/api/second-brain/?view=knowledge&d=core&p=README.md');
+ assert.equal(await open('#node=core'),'/api/second-brain/#node=core');
+ assert.equal(await open('/evil'),'/api/second-brain/');
+ assert.equal(await open('?a b'),'/api/second-brain/');
+ assert.equal(await open(undefined),'/api/second-brain/');
+});
