@@ -151,6 +151,9 @@
     const Sync = (typeof window !== 'undefined' && window.CiquanSync) || null, sync = Sync ? Sync.create({ lessonId: L.id }) : null, at0 = st.at || 0;
     const save = () => { st.at = Date.now(); if (sync) sync.push(st); try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { toast('本機儲存失敗，請先不要關閉頁面。'); } };
     const back = () => { location.hash = '#/' + L.id; };
+    // 圈詞複習：獨立的純複習單元，只在有啟用的課（目前僅 l11）顯示入口；不寫入作答紀錄
+    const LR = (typeof window !== 'undefined' && window.LearnCiquanReview) || null;
+    const reviewOn = !!(LR && LR.enabledFor(L.id));
     const setHead = t => { head(t, true); const b = document.querySelector('#setBtn'); if (b) b.hidden = true; };
     const item = w => st.items.find(i => i.w === w);
     const blank = it => zy(it.sent).replace('[]', '<span class="ci-blank cq-blank">' + '＿'.repeat(Math.max(2, it.w.length)) + '</span>');
@@ -191,7 +194,7 @@
     function setup() {
       setHead('圈詞練習');
       const lessonWords = (L.ci || []).map(c => plain(c.w)), s = st.session, going = !!(s && st.items.length && st.items.every(i => s.words[i.w]));
-      app.innerHTML = `<div class="hero"><p>第${L.no}課・bonus</p><h2>⭕ 圈詞練習</h2><p>不計星星、不扣愛心，只是練習</p><a class="btn ghost" href="#/${L.id}/sentence">📝 去練習造句</a></div>
+      app.innerHTML = `<div class="hero"><p>第${L.no}課・bonus</p><h2>⭕ 圈詞練習</h2><p>不計星星、不扣愛心，只是練習</p><a class="btn ghost" href="#/${L.id}/sentence">📝 去練習造句</a>${reviewOn ? '<button class="btn ghost" id="cqReview">🔁 圈詞複習（純複習，不計分）</button>' : ''}</div>
       <div class="card"><b>1. 輸入要練習的圈詞</b><p class="muted" style="margin:6px 0">${st.items.length ? '輸入的詞會<b>加進</b>下面的清單，原本的詞和作答紀錄都保留。' : ''}用頓號、逗號、空白或換行分開；可以打字，也可以用鍵盤的語音輸入。最多 ${MAX} 個。</p>
       <textarea id="cqText" class="cq-ta" placeholder="例如：理髮店、圍巾、近視眼"></textarea>
       <div class="cq-row"><button class="btn ghost" id="cqLesson">📚 帶入本課圈詞（${lessonWords.length} 個）</button><button class="btn" id="cqGo">出題</button></div><p id="cqMsg" class="muted" role="status"></p></div>
@@ -206,6 +209,7 @@
       ${st.bestEver ? `<p class="muted">歷史最高連勝：${st.bestEver}</p>` : ''}`;
       const ta = app.querySelector('#cqText'), msg = app.querySelector('#cqMsg');
       app.querySelector('#cqLesson').onclick = () => { ta.value = lessonWords.filter(w => !item(w)).join('、'); };
+      const rv = app.querySelector('#cqReview'); if (rv && reviewOn) rv.onclick = () => LR.open({ ...ctx, onBack: setup });
       app.querySelectorAll('[data-rm]').forEach(b => { b.onclick = () => { removeItem(st, b.dataset.rm); save(); setup(); }; });
       const lg = app.querySelector('.cq-log'); if (lg) lg.addEventListener('toggle', () => { s.logOpen = lg.open; });
       if (going) { app.querySelector('#cqResume').onclick = practice; const rb = app.querySelector('#cqReset'); rb.onclick = () => { if (!rb.dataset.sure) { rb.dataset.sure = '1'; rb.textContent = '真的要清掉全部紀錄？再按一次'; return; } st.session = newSession(st.items); st.hist = {}; save(); practice(); }; }
