@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="reading-build" content="1207.2">
+<meta name="reading-build" content="1218.1">
 <title>路加福音 2:8–16｜聖誕朗讀</title>
 <script>
 try { const p=JSON.parse(localStorage.getItem('lf-temp-luke-reading-v1')||'{}'); if(['light','dark','auto'].includes(p.theme)) document.documentElement.dataset.theme=p.theme; const desktop=matchMedia('(min-width: 768px) and (any-pointer: fine), (min-width: 1024px) and (any-hover: hover)').matches; const scale=desktop?p.desktopScaleV2:p.scale; if(Number.isFinite(scale)) document.documentElement.style.setProperty('--scale',Math.min(2,Math.max(.7,scale))); } catch(e){}
@@ -101,6 +101,14 @@ html[data-theme=dark] #readingShow2{--stage-pause:#f3bd81}
 #readingShow2 .stage-block.praise[lang="zh-Hant-TW"]{font-size:calc(clamp(34px,5.2vw,48px) * var(--scale) * var(--stage-fit-praise))}
 #readingShow2 .stage-block.praise .stage-line{margin:0;white-space:nowrap}
 @media(max-width:600px){#readingShow2{padding-inline:clamp(8px,2.3vw,14px)}}
+/* Touch tablets keep the desktop bilingual proportions; the existing line fitter
+   still prevents clipping without changing director-authored breaks. */
+@media screen and (min-width:600px) and (min-height:600px) and (any-pointer:coarse){
+  #readingShow2 .stage-block[lang="en"]{font-size:calc(clamp(31px,4.8vw,44px) * var(--scale) * var(--stage-fit-en))}
+  #readingShow2 .stage-block.english-message{font-size:calc(clamp(36px,5.6vw,51px) * var(--scale) * var(--stage-fit-message))}
+}
+#printA3{display:none}
+html[data-reading-lang=show2] #printA3{display:inline-block}
 /* Desktop reading defaults: slightly larger than QT, without changing touch layouts. */
 @media screen and (min-width:768px) and (any-pointer:fine), screen and (min-width:1024px) and (any-hover:hover){
   #readingZh{font-size:calc(26px * var(--scale));line-height:1.85}
@@ -120,7 +128,7 @@ html[data-theme=dark] #readingShow2{--stage-pause:#f3bd81}
 <div class="tools">
 <div class="group" role="group" aria-label="文字大小">
 <button id="smaller" type="button" aria-label="縮小文字">A−</button>
-<output id="size" aria-live="polite" title="朗讀版次 1207.2">100%</output>
+<output id="size" aria-live="polite" title="朗讀版次 1218.1">100%</output>
 <button id="larger" type="button" aria-label="放大文字">A＋</button>
 <button id="reset" type="button" aria-label="恢復自動適應字級">自動字級</button>
 </div>
@@ -137,6 +145,7 @@ html[data-theme=dark] #readingShow2{--stage-pause:#f3bd81}
 <label for="readRate" style="font-size:13px">語速</label>
 <select id="readRate"><option value=".75">慢速 0.75×</option><option value=".9" selected>練習 0.9×</option><option value="1">正常 1×</option><option value="1.15">稍快 1.15×</option></select>
 <button type="button" data-lf-menu-button aria-label="連結選單" aria-haspopup="menu">連結</button>
+<button id="printA3" type="button">A3 列印</button>
 <span id="readStatus" class="audio-status" role="status">Google 中文語音</span>
 </div>
 </header>
@@ -251,7 +260,7 @@ Peace to all men and women on earth who please him.</p>
 <p lang="en" class="stage-block english-message"><span class="stage-line"><span class="read-cluster">Find Jesus</span>,</span>
 <span class="stage-line">and <span class="read-cluster">you will find the way</span>.</span></p></div>
 </article>
-<p class="reading-build" aria-label="朗讀頁版本">1207.2</p>
+<p class="reading-build" aria-label="朗讀頁版本">1218.1</p>
 </main>
 <script>
 (()=>{const root=document.documentElement,key='lf-temp-luke-reading-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
@@ -389,6 +398,13 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
    for(const line of p.querySelectorAll('.stage-line')){const width=line.getBoundingClientRect().width;if(width>available)factors[k]=Math.min(factors[k],(available-1)/width)}
   }
   for(const k of ['zh','en','message','praise'])stage.style.setProperty('--stage-fit-'+k,String(Math.max(.05,Math.min(1,factors[k]))));
+  // Font rounding and em-based pause marks can slightly exceed the first estimate.
+  for(let pass=0;pass<3;pass++)for(const p of stage.querySelectorAll('.stage-block')){
+   const c=getComputedStyle(p),available=p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+   const k=p.classList.contains('english-message')?'message':p.classList.contains('praise')?'praise':p.lang==='en'?'en':'zh';
+   const width=Math.max(...[...p.querySelectorAll('.stage-line')].map(line=>line.getBoundingClientRect().width));
+   if(width>available&&available>1){const prop='--stage-fit-'+k, factor=parseFloat(stage.style.getPropertyValue(prop));stage.style.setProperty(prop,String(Math.max(.05,factor*(available-4)/width)))}
+  }
  }
  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(fit)}}
  window.addEventListener('resize',schedule);document.addEventListener('scripture-language-change',schedule);
@@ -396,6 +412,81 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['style']});
  document.fonts?.ready.then(schedule);document.fonts?.addEventListener?.('loadingdone',schedule);
  schedule();
+})();
+</script>
+<script>
+(()=>{
+ const button=document.getElementById('printA3'), source=document.getElementById('readingShow2');
+ let frame;
+ button.addEventListener('click',async()=>{
+  if(source.hidden||button.disabled)return;
+  button.disabled=true;
+  try{
+   frame?.remove();
+   frame=document.createElement('iframe');
+   frame.title='A3 表演版列印';
+   frame.setAttribute('aria-hidden','true');
+   frame.tabIndex=-1;
+   Object.assign(frame.style,{position:'fixed',left:'-200vw',top:'0',width:'277mm',height:'400mm',border:'0',pointerEvents:'none'});
+   document.body.append(frame);
+   const doc=frame.contentDocument, win=frame.contentWindow;
+   doc.open();doc.write('<!doctype html><html lang="zh-Hant-TW" data-theme="light"><head><meta charset="utf-8"><title>A3 表演版</title></head><body></body></html>');doc.close();
+   const base=doc.createElement('base');base.href=document.baseURI;doc.head.append(base);
+   const css=doc.createElement('style');
+   css.textContent=document.querySelector('head > style').textContent+String.raw`
+    @page{size:A3 portrait;margin:10mm}
+    html,body{margin:0;padding:0;width:277mm;background:#fff;color:#222;color-scheme:light}
+    #readingShow2{display:grid;grid-template-columns:repeat(var(--columns,1),minmax(0,1fr));gap:7mm;width:277mm;height:395mm;padding:0;align-items:start;break-inside:avoid;--cluster-line:#397d9c;--stage-pause:#a66b32}
+    #readingShow2 .print-column{min-width:0;padding:0;overflow:visible}
+    #readingShow2 .stage-block[lang="zh-Hant-TW"]{font-size:var(--print-size,24px);line-height:1.72}
+    #readingShow2 .stage-block[lang="en"]{font-family:system-ui,Arial,sans-serif;font-size:calc(var(--print-size,24px)*.923);line-height:1.55}
+    #readingShow2 .stage-block.english-message{font-size:calc(var(--print-size,24px)*1.077)}
+    #readingShow2 .stage-block{margin:0;break-inside:avoid}
+    #readingShow2 .stage-gap{margin-top:.65em}
+    #readingShow2 .stage-block.praise{margin-top:.65em;padding:.35em .3em;background:#fff}
+    #readingShow2 .stage-block.praise[lang="zh-Hant-TW"]{font-size:var(--print-size,24px)}
+    #readingShow2 .stage-block.english-verse{padding-top:.5em}
+    #readingShow2 .print-column>.stage-block:first-child{margin-top:0}
+    #readingShow2 .is-reading{outline:none;background:transparent}
+    #readingShow2 .read-cluster{ text-decoration-thickness:.055em }
+    #readingShow2{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+   `;
+   doc.head.append(css);
+   const stage=source.cloneNode(true);stage.hidden=false;stage.removeAttribute('style');doc.body.append(stage);
+   const blocks=[...stage.querySelectorAll('.stage-block')];blocks.forEach(p=>p.classList.remove('is-reading'));
+   await doc.fonts.load('24px Bpmf','馬利亞伯利恆');await doc.fonts.ready;
+   // Preserve every director-authored line and paragraph. Try all paragraph-boundary
+   // splits and select the largest uniform font that fits one printable A3 sheet.
+   function layout(split){
+    stage.replaceChildren();stage.style.setProperty('--columns',split===blocks.length?'1':'2');
+    for(const part of [blocks.slice(0,split),blocks.slice(split)]){
+     if(!part.length)continue;
+     const column=doc.createElement('div');column.className='print-column';column.append(...part);stage.append(column);
+    }
+   }
+   function fits(size){
+    stage.style.setProperty('--print-size',size+'px');
+    return [...stage.children].every(col=>col.getBoundingClientRect().height<=stage.clientHeight-2)
+     && blocks.every(p=>{const c=win.getComputedStyle(p),available=p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+      return [...p.querySelectorAll('.stage-line')].every(line=>line.getBoundingClientRect().width<=available-1);
+     });
+   }
+   let best={size:0,split:blocks.length,imbalance:Infinity};
+   for(let split=blocks.length;split>=1;split--){
+    layout(split);let low=1,high=120;
+    for(let i=0;i<12;i++){const mid=(low+high)/2;if(fits(mid))low=mid;else high=mid}
+    fits(low);
+    const heights=[...stage.children].map(col=>col.getBoundingClientRect().height);
+    const imbalance=Math.abs(heights[0]-(heights[1]||0));
+    if(low>best.size+.05||(Math.abs(low-best.size)<=.05&&imbalance<best.imbalance))best={size:low,split,imbalance};
+   }
+   layout(best.split);stage.style.setProperty('--print-size',Math.floor(best.size*10)/10+'px');
+   const current=frame;
+   win.addEventListener('afterprint',()=>{current.remove();if(frame===current)frame=null},{once:true});
+   win.focus();win.print();
+  }catch(error){frame?.remove();frame=null;alert('無法準備 A3 列印，請再試一次。');console.error(error)}
+  finally{button.disabled=false}
+ });
 })();
 </script>
 </body>
