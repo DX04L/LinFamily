@@ -6,7 +6,7 @@ for(const mode of ['multiply','divide'])test(mode+' facts, deadline and 50 strea
  let t=0,s=E.fresh(),g=E.create(mode,bank,s,()=>t,()=>.45),p=g.start();
  for(let i=0;i<50;i++){t+=500;let prev=p.q.id;p=g.answer(p.q.answer);if(!p.done)assert.notEqual(p.q.id,prev);}
  assert.equal(p.reason,'goal');assert.equal(s.best.count,50);assert.equal(s.bestTargetMs,25000);
- p=g.start();t+=p.q.limit*1000;p=g.tick();assert.equal(p.reason,'timeout');assert.equal(s.best.count,50);assert.equal(s.stats[p.q.id].timeouts,1);
+ p=g.start();t+=p.q.limit*1000;p=g.tick();assert.equal(p.done,false);assert.equal(p.lastResult.expired,true);assert.equal(p.count,0);assert.equal(s.best.count,50);assert.ok(Object.values(s.stats).some(x=>x.timeouts===1));
 });
 test('punctuation 20 milestone, continue, count first minute, wrong ends',()=>{
  const bank=[{id:'a',answer:'。',limit:0},{id:'b',answer:'？',limit:0}];let t=0,s=E.fresh(),g=E.create('punctuation',bank,s,()=>t,()=>.2),p=g.start();
@@ -23,6 +23,14 @@ test('mixed 100 streak, balanced operators and deadlines',()=>{
  let t=0,s=E.fresh(),g=E.create('mixed',bank,s,()=>t,()=>.45),p=g.start(),counts={multiply:0,divide:0};
  for(let i=0;i<100;i++){assert.equal(p.done,false);counts[p.q.id.split('-')[0]]++;const prev=p.q.id;t+=500;p=g.answer(p.q.answer);if(!p.done)assert.notEqual(p.q.id,prev);}
  assert.deepEqual(counts,{multiply:50,divide:50});assert.equal(p.reason,'goal');assert.equal(p.count,100);assert.equal(s.best.count,100);assert.equal(s.bestTargetMs,50000);
- p=g.start();t+=p.q.limit*1000;p=g.answer(p.q.answer);assert.equal(p.reason,'timeout');assert.equal(s.best.count,100);assert.ok(s.stats[p.q.id].timeouts>=1);
- p=g.start();p=g.answer('wrong');assert.equal(p.reason,'wrong');assert.equal(p.count,0);assert.equal(s.best.count,100);
+ p=g.start();t+=p.q.limit*1000;p=g.answer(p.q.answer);assert.equal(p.done,false);assert.equal(p.lastResult.expired,true);assert.equal(s.best.count,100);assert.ok(Object.values(s.stats).some(x=>x.timeouts>=1));
+ p=g.start();p=g.answer('wrong');assert.equal(p.done,false);assert.equal(p.lastResult.ok,false);assert.equal(p.count,0);assert.equal(s.best.count,100);
+});
+
+test('math misses return after three answered questions; streak resets, cumulative keeps counting',()=>{
+ const bank=E.facts('multiply');let t=0,s=E.fresh(),g=E.create('multiply',bank,s,()=>t,()=>.45),p=g.start();
+ const missed=p.q;p=g.answer('x');assert.equal(p.done,false);assert.equal(p.count,0);assert.equal(p.cum,0);
+ for(let i=0;i<3;i++){assert.notEqual(p.q.id,missed.id);t+=500;p=g.answer(p.q.answer);}
+ assert.equal(p.q.id,missed.id);assert.equal(p.count,3);assert.equal(p.cum,3);
+ t+=500;p=g.answer(p.q.answer);assert.equal(p.count,4);assert.equal(p.cum,4);
 });
