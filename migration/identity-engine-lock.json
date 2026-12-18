@@ -1,0 +1,11 @@
+{
+  "source": "DX04L/shared-engines",
+  "revision": "47dc80750bfc630bb903e8f176282e378df31480",
+  "stage": "candidate",
+  "files": [{
+    "path": "shared/auth/identity.v1.js",
+    "sourcePath": "auth/identity/identity.v1.js",
+    "sha": "3c2e63d4ae3c57c02bc9ffaf9d1796f17f8a2dfc",
+    "version": "1.0.0-candidate"
+  }]
+}

@@ -256,6 +256,29 @@ service cloud.firestore {
 
     // 家庭留言板（Family 分頁）：名單內的人都能看、能發言
     function chatMember() { return isSuper() || isMember(); }
+    // Verified owner bindings: only the authenticated Superuser can bind their own real UID.
+    // Do not trust a mutable chat profile's email as an authorization source.
+    match /lf_chat_owner_aliases/{uid} {
+      allow read: if chatMember();
+      allow create: if isSuper() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email'])
+        && request.resource.data.keys().hasAll(['email'])
+        && request.resource.data.email == myEmail();
+      allow update: if isSuper() && request.auth.uid == uid
+        && request.resource.data == resource.data
+        && resource.data.email == myEmail();
+      allow delete: if false;
+    }
+    function verifiedChatOwner(uid) {
+      return exists(/databases/$(database)/documents/lf_chat_owner_aliases/$(uid))
+        && get(/databases/$(database)/documents/lf_chat_owner_aliases/$(uid)).data.email in supers();
+    }
+    // Same person: the signed-in login, or another login of the same Superuser person when both
+    // UIDs carry a verified binding above (Identity Engine phase 2). Ordinary members: own UID only.
+    function chatSelf(owner) {
+      return owner == request.auth.uid
+        || (isSuper() && verifiedChatOwner(request.auth.uid) && verifiedChatOwner(owner));
+    }
     match /lf_chat_messages/{id} {
       allow read: if chatMember();
       allow create: if chatMember() && request.resource.data.uid == request.auth.uid
@@ -266,14 +289,20 @@ service cloud.firestore {
       // 本人可收回；其他人只能改自己的表情回應
       allow update: if chatMember() && (
         (resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.ts == resource.data.ts)
+        || (isSuper() && verifiedChatOwner(request.auth.uid) && verifiedChatOwner(resource.data.uid)
+          && resource.data.get('bot', '') != 'pinky'
+          && request.resource.data.unsent == true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unsent','text','img','stk','replyTo','mentions','reacts'])
+          && !request.resource.data.keys().hasAny(['text','img','stk','replyTo','mentions','reacts']))
         || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reacts']));
       allow delete: if isSuper();
     }
     match /lf_chat_profiles/{uid} {
       allow read: if chatMember();
       allow write: if chatMember() && request.auth.uid == uid;
-      // 兩個 Superuser 共用「我的帳號」：Superuser 可改另一個 Superuser 帳號的名稱、頭像（email 不能改）
-      allow update: if isSuper() && resource.data.email in supers() && request.resource.data.email == resource.data.email;
+      // Cross-alias edits require two verified bindings. Editable profiles are never identity evidence.
+      allow update: if isSuper() && verifiedChatOwner(request.auth.uid) && verifiedChatOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','av','at']);
     }
     match /lf_chat_reads/{uid} {
       allow read: if chatMember();
@@ -297,13 +326,13 @@ service cloud.firestore {
           && d.body is string && d.body.size() <= 10000
           && d.pinned is bool && d.createdAt is timestamp && d.updatedAt == request.time;
       }
-      allow read: if chatMember() && (resource.data.owner == request.auth.uid || resource.data.scope == 'family');
+      allow read: if chatMember() && (resource.data.scope == 'family' || chatSelf(resource.data.owner));
       allow create: if chatMember() && validNote(request.resource.data)
         && request.resource.data.owner == request.auth.uid && request.resource.data.createdAt == request.time;
-      allow update: if chatMember() && resource.data.owner == request.auth.uid
+      allow update: if chatMember() && chatSelf(resource.data.owner)
         && validNote(request.resource.data) && request.resource.data.owner == resource.data.owner
         && request.resource.data.scope == resource.data.scope && request.resource.data.createdAt == resource.data.createdAt;
-      allow delete: if chatMember() && resource.data.owner == request.auth.uid;
+      allow delete: if chatMember() && chatSelf(resource.data.owner);
     }
 
     // Polls/events are family-visible. Immutable question/options/time; one response per member.
@@ -330,7 +359,7 @@ service cloud.firestore {
       allow read: if chatMember();
       allow create: if chatMember() && validItem(request.resource.data) && request.resource.data.owner == request.auth.uid
         && request.resource.data.closed == false && request.resource.data.archived == false;
-      allow update: if chatMember() && resource.data.owner == request.auth.uid
+      allow update: if chatMember() && chatSelf(resource.data.owner)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pinned','closed','archived','updatedAt'])
         && request.resource.data.pinned is bool && request.resource.data.closed is bool && request.resource.data.archived is bool
         && (!resource.data.closed || request.resource.data.closed)
@@ -366,9 +395,9 @@ service cloud.firestore {
       }
       allow read: if chatMember();
       allow create: if chatMember() && validAlbum(request.resource.data) && request.resource.data.owner == request.auth.uid && request.resource.data.createdAt == request.time;
-      allow update: if chatMember() && resource.data.owner == request.auth.uid && validAlbum(request.resource.data)
+      allow update: if chatMember() && chatSelf(resource.data.owner) && validAlbum(request.resource.data)
         && request.resource.data.owner == resource.data.owner && request.resource.data.createdAt == resource.data.createdAt;
-      allow delete: if chatMember() && resource.data.owner == request.auth.uid;
+      allow delete: if chatMember() && chatSelf(resource.data.owner);
     }
 
     // 推播通知（shared/push/，各站共用）：金鑰公鑰、事件登錄表＝名單內的人可讀、Superuser 可改

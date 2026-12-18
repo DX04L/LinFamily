@@ -22,6 +22,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="shared/admin/admin.v1.js?v=6"></script>
+  <script src="shared/auth/identity.v1.js?v=1"></script>
   <script src="shared/push/push-admin.v1.js?v=3"></script>
   <script defer src="js/lf-menu.js?v=7"></script>
 </head>
@@ -104,9 +105,11 @@
           id: 'family-contacts', icon: '📞', title: '家庭通訊錄', type: 'custom',
           desc: '管理 Messenger 現有成員的電話；不改動登入、角色或成員資格。電話只由 Superuser 編輯。',
           async load() {
-            const [profiles, phones] = await Promise.all([db.collection('lf_chat_profiles').get(),db.collection('lf_chat_phones').get()]);
-            const values = new Map(phones.docs.map(d=>[d.id,d.data().phone || '']));
-            return profiles.docs.map(d=>({id:d.id,name:d.data().name || '家人',email:d.data().email || '',phone:values.get(d.id)||''}))
+            const [profiles, phones, aliases] = await Promise.all([db.collection('lf_chat_profiles').get(),db.collection('lf_chat_phones').get(),db.collection('lf_chat_owner_aliases').get({source:'server'}).catch(()=>({docs:[]}))]);
+            const people = Object.fromEntries(profiles.docs.map(d=>[d.id,d.data()]));
+            const values = Object.fromEntries(phones.docs.map(d=>[d.id,d.data().phone || '']));
+            const identity = window.CLCIdentity.create(Object.fromEntries(aliases.docs.map(d=>[d.id,d.data()])),people,SUPERUSERS);
+            return identity.members().map(id=>({id,ids:identity.keysFor(id),name:people[id].name || '家人',email:people[id].email || '',phone:identity.phone(id,values)}))
               .sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
           },
           render(el, ui, contacts) {
@@ -125,7 +128,7 @@
                   if(!u?.emailVerified || !SUPERUSERS.includes((u.email||'').toLowerCase()))return ui.toast('沒有修改權限',true);
                   if(phone && !/^[+0-9 ()-]{1,40}$/.test(phone))return ui.toast('請輸入有效的電話格式',true);
                   save.disabled=tel.disabled=true;
-                  try { await db.collection('lf_chat_phones').doc(c.id).set({phone});c.phone=phone;ui.toast('已儲存'); }
+                  try { if(c.ids.length>1){const batch=db.batch();c.ids.forEach(id=>batch.set(db.collection('lf_chat_phones').doc(id),{phone}));await batch.commit();}else await db.collection('lf_chat_phones').doc(c.id).set({phone});c.phone=phone;ui.toast('已儲存'); }
                   catch(e){ui.toast(e?.code==='permission-denied'?'沒有寫入權限，請確認 Firebase 規則已發布。':'儲存失敗',true);}
                   finally{save.disabled=tel.disabled=false;}
                 };
