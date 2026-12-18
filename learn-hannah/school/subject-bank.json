@@ -122,6 +122,54 @@
       "exam": "final",
       "status": "text-evidence-only",
       "url": "https://www.yap.kh.edu.tw/upload/33/104_44061/114%E4%B8%89%E4%B8%8A%E7%A4%BE%E6%9C%83%E6%9C%9F%E6%9C%AB%E8%A9%95%E9%87%8F.pdf"
+    },
+    "socZhutang111mid": {
+      "school": "彰化竹塘國小",
+      "year": 111,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "selected-answer-checked"
+    },
+    "socAnhe112mid": {
+      "school": "新北安和國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "selected-answer-checked"
+    },
+    "socShengli112mid": {
+      "school": "勝利國小",
+      "year": 112,
+      "edition": "未確認",
+      "term": "a",
+      "exam": "mid",
+      "status": "selected-answer-checked"
+    },
+    "socWende112mid": {
+      "school": "彰化文德國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "selected-answer-checked"
+    },
+    "socWende113mid": {
+      "school": "彰化文德國小",
+      "year": 113,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "selected-answer-checked"
+    },
+    "socChengde110mid": {
+      "school": "臺北成德國小",
+      "year": 110,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "selected-answer-checked"
     }
   },
   "units": {
@@ -2154,6 +2202,299 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u3-mid1217-01",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "班會流程順序",
+        "level": 2,
+        "q": "三年二班第一次自己開班會。下列哪一個進行順序最合理？",
+        "opts": [
+          "選出主席等會議人員→宣布開會→報告事項→討論事項→臨時動議→散會",
+          "宣布開會→散會→討論事項→報告事項→臨時動議→選出主席等會議人員",
+          "討論事項→選出主席等會議人員→臨時動議→宣布開會→散會→報告事項",
+          "臨時動議→報告事項→宣布開會→散會→選出主席等會議人員→討論事項"
+        ],
+        "a": 0,
+        "ex": "班會要先選出主持和紀錄的人，宣布開會後依序報告、討論，最後處理臨時動議再散會。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "三(一)"
+          },
+          {
+            "source": "socShengli112mid",
+            "locator": "三4"
+          },
+          {
+            "source": "socChengde110mid",
+            "locator": "三2"
+          },
+          {
+            "source": "socWende113mid",
+            "locator": "三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-mid1217-02",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "選幹部程序",
+        "level": 2,
+        "q": "班上要選出新的衛生股長。下列哪一個步驟順序正確？",
+        "opts": [
+          "提名候選人→有人附議→全班表決→宣布當選",
+          "全班表決→提名候選人→宣布當選→有人附議",
+          "宣布當選→有人附議→提名候選人→全班表決",
+          "有人附議→宣布當選→全班表決→提名候選人"
+        ],
+        "a": 0,
+        "ex": "選舉先提名，再由其他人附議成為候選人，經過表決後才宣布結果。",
+        "sourceEvidence": [
+          {
+            "source": "socZhutang111mid",
+            "locator": "三1"
+          },
+          {
+            "source": "socShengli112mid",
+            "locator": "二14"
+          },
+          {
+            "source": "socChengde110mid",
+            "locator": "二10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-mid1217-03",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "主席的工作",
+        "level": 1,
+        "q": "班會討論時，好幾位同學同時想發言。應該由哪一位安排大家發言的先後？",
+        "opts": [
+          "主席",
+          "記錄",
+          "司儀",
+          "坐在最前面的同學"
+        ],
+        "a": 0,
+        "ex": "主席負責主持會議，安排發言順序並維持討論秩序。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "一3"
+          },
+          {
+            "source": "socWende112mid",
+            "locator": "二18"
+          },
+          {
+            "source": "socWende113mid",
+            "locator": "二17"
+          },
+          {
+            "source": "socShengli112mid",
+            "locator": "一13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-mid1217-04",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "司儀的工作",
+        "level": 1,
+        "q": "班會上負責宣布「現在進行報告事項」等會議程序的人是誰？",
+        "opts": [
+          "司儀",
+          "記錄",
+          "主席",
+          "老師"
+        ],
+        "a": 0,
+        "ex": "司儀依照議程宣布每一個程序，讓會議照順序進行。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "一2"
+          },
+          {
+            "source": "socZhutang111mid",
+            "locator": "一7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-mid1217-05",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "附議的意思",
+        "level": 2,
+        "q": "小芸提議班級園遊會賣檸檬愛玉，阿哲舉手說：「我贊成這個提議，可以拿出來討論。」阿哲的做法稱為什麼？",
+        "opts": [
+          "附議",
+          "表決",
+          "散會",
+          "臨時動議"
+        ],
+        "a": 0,
+        "ex": "附議是表示支持別人的提議或提名，讓它可以成為正式討論或候選的項目。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "一4"
+          },
+          {
+            "source": "socZhutang111mid",
+            "locator": "三1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-mid1217-06",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "臨時動議",
+        "level": 2,
+        "q": "班會快結束時，小楷想到下週戶外教學分組的事，但今天的議程沒有列這一項。他可以怎麼做？",
+        "opts": [
+          "在臨時動議時間提出來",
+          "直接等下學期再說",
+          "在報告事項時打斷別人發言",
+          "會後自己決定分組名單"
+        ],
+        "a": 0,
+        "ex": "議程以外臨時想到的事項，可以在臨時動議的程序提出，讓大家討論。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112mid",
+            "locator": "一11"
+          },
+          {
+            "source": "socAnhe112mid",
+            "locator": "二14"
+          },
+          {
+            "source": "socChengde110mid",
+            "locator": "三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-mid1217-07",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "多數決與尊重少數",
+        "level": 3,
+        "q": "班會表決校外教學地點，多數人選動物園，少數人想去科學館。下列哪一種想法最符合民主態度？",
+        "opts": [
+          "照多數決定去動物園，也聽聽少數人的理由，看能否加入相關活動",
+          "因為少數人反對，所以這次不出門",
+          "多數人贏了，少數人以後不能再提意見",
+          "讓投票輸的同學自己去科學館"
+        ],
+        "a": 0,
+        "ex": "民主討論要少數服從多數，同時多數也要尊重少數，聽取不同意見。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "一1"
+          },
+          {
+            "source": "socWende112mid",
+            "locator": "一16"
+          },
+          {
+            "source": "socWende113mid",
+            "locator": "二19"
+          },
+          {
+            "source": "socChengde110mid",
+            "locator": "二14"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-mid1217-08",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "幹部條件",
+        "level": 2,
+        "q": "班上推選服務股長時，下列哪一項最值得大家優先考慮？",
+        "opts": [
+          "願意熱心服務、做事負責",
+          "考試成績是不是全班前三名",
+          "家裡住得離學校最近",
+          "是不是跟自己最要好"
+        ],
+        "a": 0,
+        "ex": "班級幹部是為大家服務，熱心和負責比成績或交情更重要。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112mid",
+            "locator": "二11"
+          },
+          {
+            "source": "socWende112mid",
+            "locator": "二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-mid1217-09",
+        "parentPatternId": "soc-a-u3-class-autonomy",
+        "skill": "討論後如何決定",
+        "level": 1,
+        "q": "班會討論「教室布置主題」，大家各自說完意見後，最後通常怎麼決定？",
+        "opts": [
+          "由全班表決",
+          "由記錄一個人決定",
+          "由主席自己決定",
+          "由最先發言的人決定"
+        ],
+        "a": 0,
+        "ex": "班會的討論事項經過大家發言後，以全班表決的方式做出決定。",
+        "sourceEvidence": [
+          {
+            "source": "socZhutang111mid",
+            "locator": "二5"
+          },
+          {
+            "source": "socChengde110mid",
+            "locator": "二18"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-a-u4": [

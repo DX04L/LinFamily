@@ -44,11 +44,12 @@ const originalUpper={
     "7d590f2b517f55d82547ef54ba82108fadace8b7c67582fac51b2391cac3a079"
   ]
 };
-const totals={science:{a:100,b:60},society:{a:105,b:98}};
-const added={science:{a:24,b:12},society:{a:25,b:14}};
+const totals={science:{a:100,b:60},society:{a:114,b:98}};
+const added={science:{a:24,b:12},society:{a:34,b:14}};
 // 2026-12-18: one verified Kaohsiung Yong'an-derived item each in soc-a-u1/u4 (#255),
 // then curriculum-derived easy/hard items appended to every upper-semester unit.
-const laterAdded={'sci-a-u1':3,'sci-a-u2':3,'sci-a-u3':3,'sci-a-u4':3,'soc-a-u1':4,'soc-a-u2':3,'soc-a-u3':3,'soc-a-u4':4,'soc-a-project':1};
+// 2026-12-17: nine soc-a-u3 class-autonomy items from the U3 mid-term paper review (班會流程、選舉程序、會議角色、附議、臨時動議).
+const laterAdded={'sci-a-u1':3,'sci-a-u2':3,'sci-a-u3':3,'sci-a-u4':3,'soc-a-u1':4,'soc-a-u2':3,'soc-a-u3':12,'soc-a-u4':4,'soc-a-project':1};
 const groupCounts={science:{a:41,b:16},society:{a:34,b:29}};
 test('all four grade-three groups have exact totals, preserved originals, and valid candidate items',()=>{
   const seenId=new Set(),seenStem=new Set();

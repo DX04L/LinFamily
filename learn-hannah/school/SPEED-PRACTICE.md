@@ -8,3 +8,11 @@ Account scoped local storage and merged speedPractice field in existing school_s
 
 ## v1.1.0｜終極乘除大挑戰（2026-12-13）
 Shared source: https://github.com/DX04L/shared-engines/blob/8ea05c91d276c4bf78a6a30579356b1ac4609326/engines/education/speed-practice.v1.js (blob 0f1239e020372aba63d634e03ed54b68ce2c7406). New mixed mode: 200 candidate facts, each pair contains one multiplication and one exact division in adaptive/random order, 100 consecutive correct = 50 of each. Existing 4–8/5–9 second deadlines, wrong/timeout ends, count then speed, independent mixed state and best. No changes to existing single-mode targets or stored scores. Registered speed-practice unit suite in Testing Engine. 2,432 tool-side assertions passed across 10 seeded mixed runs, facts, timing, scores and deadlines; real browser, authenticated Firebase, and deployment acceptance remain separate.
+
+## v1.2.0｜數學三關：不結束制、累計答對（2026-12-18）
+Vendored from v1.1.0 locally; this change is NOT yet in the upstream shared-engines repo and must be ported there before the copies diverge further. Scope: multiply, divide and mixed only. Punctuation keeps v1.1.0 behaviour (wrong/timeout ends, 20 streak, 60-second record).
+- Wrong or timed-out questions no longer end the round. The missed question is queued and returns after three more answered questions; queued questions are excluded from random draws until due.
+- `count` is the consecutive streak (reset by a miss); `cum` is cumulative correct answers in the round. Streak goal (50 / 50 / 100) still completes the challenge; cumulative is shown with its own bar against the same number and does not end the round.
+- Keypad is digits only (1–9, 0). No 清除, ⌫ or 送出 buttons. Keyboard digits only; Enter/Backspace/Delete are ignored. A digit submits automatically once the entered length equals the correct answer's digit count (one or two digits for these facts).
+- Personal best still ranks by streak count, then duration; target time records unchanged.
+- Tests: `node --test tests/education-speed-practice.test.cjs` (6 tests passed locally). Browser / landscape layout / device check still pending.

@@ -2008,22 +2008,6 @@
     if (dumpEntry.getAttribute('src')) document.body.appendChild(dumpEntry);
   }
   </script>
-  <script>
-  if (location.origin === 'https://linfamily.pages.dev' && location.pathname === '/' && location.search === '?dump=probe') {
-    var lfBrainDumpProbe = document.createElement('script');
-    lfBrainDumpProbe.src = '/js/lf-brain-dump-probe.js?v=1';
-    document.head.appendChild(lfBrainDumpProbe);
-  }
-  </script>
-  <!-- Temporary LF-owned authorization diagnostic. Normal LF and DX use their existing routes. -->
-  <script>
-  if (location.origin === 'https://linfamily.pages.dev' && location.pathname === '/' &&
-      new URL(location.href).searchParams.get('dump-auth') === '1') {
-    var lfBrainDumpAuthCheck = document.createElement('script');
-    lfBrainDumpAuthCheck.src = '/js/lf-brain-dump-auth.js?v=1';
-    document.body.appendChild(lfBrainDumpAuthCheck);
-  }
-  </script>
 
 <link rel="stylesheet" href="shared/engines/pinky-l/assistant.v1.css">
 <script src="/dx/shared/widgets/assist/pinky-l-cat.v1.js?v=1" defer></script>

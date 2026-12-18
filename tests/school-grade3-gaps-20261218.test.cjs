@@ -22,20 +22,24 @@ function expected(q,opts){let m;
  const errs=[];const page=async sub=>{const p=await c.newPage();p.on('pageerror',e=>errs.push(sub+': '+e.message));p.on('dialog',d=>d.accept());await p.goto('http://127.0.0.1:8765/learn-hannah/school/exam.html?subject='+sub);await p.waitForFunction(()=>window.__inv);return p;};
  // Math angle/area: new text families present, every new item independently verified.
  const pm=await page('math');let checked=0;
- for(let round=0;round<5;round++){const pools=await pm.evaluate(()=>window.__inv.officialLessons.filter(l=>['angle','area'].includes(l[0])).map(l=>({id:l[0],items:window.__inv.math(l).map(q=>({f:q.family,q:q.q,ans:q.opts[q.a],opts:q.opts}))})));
+ for(let round=0;round<5;round++){const pools=await pm.evaluate(()=>window.__inv.officialLessons.filter(l=>['angle','area'].includes(l[0])).map(l=>({id:l[0],items:window.__inv.math(l).map(q=>({f:q.family,q:q.q,ans:q.opts[q.a],opts:q.opts,fig:q.fig}))})));
   const fam=Object.fromEntries(pools.map(l=>[l.id,new Set(l.items.map(x=>x.f))]));
   for(const f of ['5-compare','5-quad','5-class'])assert(fam.angle.has(f),f);for(const f of ['6-count','6-shape','6-order','6-perim-confuse'])assert(fam.area.has(f),f);
-  for(const l of pools)for(const x of l.items){assert.equal(new Set(x.opts).size,x.opts.length,x.q);const e=expected(x.q,x.opts);if(['5-class','6-order','6-perim-confuse'].includes(x.f)||e!==null){assert.notEqual(e,null,'unverified template: '+x.q);assert.equal(x.ans,e,x.q);checked++;}}}
+  for(const l of pools)for(const x of l.items){assert.equal(new Set(x.opts).size,x.opts.length,x.q);if(x.fig)continue;// picture items: school-exam-figures-20261218.test.cjs
+const e=expected(x.q,x.opts);if(['5-class','6-order','6-perim-confuse'].includes(x.f)||e!==null){assert.notEqual(e,null,'unverified template: '+x.q);assert.equal(x.ans,e,x.q);checked++;}}}
  assert(checked>=1500,'checked '+checked);
+ // Every math exam item carries a 1–3 level (Lv1–2/3/4–5); coverage keys are unaffected by levels.
+ const mlv=await pm.evaluate(()=>window.__inv.officialLessons.map(l=>({id:l[0],levels:window.__inv.math(l).map(q=>q.level)})));
+ for(const l of mlv){assert(l.levels.every(x=>[1,2,3].includes(x)),l.id+' missing math level');assert(new Set(l.levels).size>=2,l.id+' single level');}
  await pm.locator('#lessons').waitFor();for(const id of ['angle','area'])await pm.locator(`#lessons input[value="${id}"]`).check();
  await pm.locator('[name=mode][value=coverage]').check();await pm.locator('#start').click();await pm.locator('#exam-clock').waitFor();
  const paper=await pm.evaluate(()=>{const k=Object.keys(localStorage).find(k=>k.startsWith('school_exam_v1_')&&k.endsWith('_math'));return JSON.parse(localStorage.getItem(k)).active.result;});
- assert.equal(paper.covered,paper.totalTypes);for(const q of paper.questions){const e=expected(q.q,q.opts);if(e!==null)assert.equal(q.opts[q.a],e,q.q);}
+ assert.equal(paper.covered,paper.totalTypes);for(const q of paper.questions){if(q.fig)continue;const e=expected(q.q,q.opts);if(e!==null)assert.equal(q.opts[q.a],e,q.q);}
  // Chinese: lessons 8, 9, 11 and 12 now carry their bank's difficulty into the exam pool.
  const pc=await page('chinese');const lv=await pc.evaluate(async()=>{const out={};for(const id of ['l08','l09','l11','l12']){const pool=await window.__inv.chinese(id);out[id]=pool.filter(q=>!/^\w+-ci-/.test(q.id)).map(q=>q.level);}return out;});
  for(const [id,levels] of Object.entries(lv)){assert(levels.length>=50,id);assert(levels.every(x=>[1,2,3].includes(x)),id+' missing level');assert.deepEqual([...new Set(levels)].sort(),[1,2,3],id);}
  // Science/society upper term: each unit now has at least two easy and two hard items, final pools included.
  for(const sub of ['science','society']){const p=await page(sub);const r=await p.evaluate(async sub=>{const out={};for(const l of window.__inv.officialLessons.filter(l=>l[2]==='a')){const pool=await window.__inv.contentBank(l[0]);out[l[0]]=pool.map(q=>q.level);}return out;},sub);
   for(const [id,levels] of Object.entries(r)){const n=k=>levels.filter(x=>x===k).length;assert(n(3)>=2,id+' hard');if(!/project/.test(id))assert(n(1)>=2,id+' easy');}}
- assert.deepEqual(errs,[]);console.log('PASS grade-3 gaps: '+checked+' angle/area items verified; Chinese levels; science/society easy-hard floors');
+ assert.deepEqual(errs,[]);console.log('PASS grade-3 gaps: '+checked+' angle/area items verified; math levels on all '+mlv.length+' units; Chinese levels; science/society easy-hard floors');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});
