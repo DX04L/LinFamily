@@ -1,0 +1,7 @@
+*
+!requirements-runner.txt
+!scripts/
+!scripts/daily_qt.py
+!scripts/run_automation.py
+!scripts/automation_runner.py
+!Dockerfile

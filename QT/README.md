@@ -30,3 +30,6 @@
 
 - 重新發布根目錄的 `firestore.rules` 後，已驗證電子郵件的 LF 登入帳號會把英文經文偏好同步到自己的 `qt_preferences/{uid}` 文件。訪客的偏好儲存在瀏覽器。
 - 在 LF 的 Cloudflare Pages 正式環境加入機密 `QT_WORKFLOW_TOKEN`。使用只授權 `DX04L/LinFamily` 且具有 Actions 讀寫權限的 fine-grained GitHub token。重新部署後，Super User 才能從缺少今日內容的頁面啟動 Daily QT 補抓工作。
+
+### Automation Engine v0.1 候選（2026-12-14）
+[獨立 Runner 部署與切換驗收](AUTOMATION-RUNNER.md)。尚未部署；既有 GitHub 排程保留，直到實際驗收。
