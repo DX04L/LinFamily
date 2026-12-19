@@ -122,6 +122,6 @@
       "level": "L3",
       "timeoutSeconds": 120
     },
-    {"id": "christmas-reading-a3", "path": "temp/reading.browser.cjs", "kind": "script", "profile": "browser", "level": "L3", "timeoutSeconds": 120}
+    {"id": "christmas-reading-a3", "path": "temp/2026christmas-hannah/reading.browser.cjs", "kind": "script", "profile": "browser", "level": "L3", "timeoutSeconds": 120}
   ]
 }

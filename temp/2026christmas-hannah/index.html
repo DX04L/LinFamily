@@ -10,7 +10,7 @@
 try { const p=JSON.parse(localStorage.getItem('lf-temp-luke-reading-v1')||'{}'); if(['light','dark','auto'].includes(p.theme)) document.documentElement.dataset.theme=p.theme; const desktop=matchMedia('(min-width: 768px) and (any-pointer: fine), (min-width: 1024px) and (any-hover: hover)').matches; const scale=desktop?p.desktopScaleV2:p.scale; if(Number.isFinite(scale)) document.documentElement.style.setProperty('--scale',Math.min(2,Math.max(.7,scale))); } catch(e){}
 </script>
 <style>
-@font-face{font-family:Bpmf;src:url('../fonts/BpmfGenSenRounded-R.ttf') format('truetype');font-display:swap;font-weight:400}
+@font-face{font-family:Bpmf;src:url('../../fonts/BpmfGenSenRounded-R.ttf') format('truetype');font-display:swap;font-weight:400}
 :root{color-scheme:light;--scale:1;--bg:#f8f3e9;--paper:#fffdf7;--ink:#37463f;--muted:#627267;--line:#e1dbca;--accent:#966321;--gold:#c79948;--sky:#dceae6;--hill:#a6bca7;--hill2:#c9d8bd;--bar:#fffdf7;--focus:#8f6326}
 :root[data-theme=dark]{color-scheme:dark;--bg:#151e27;--paper:#202c36;--ink:#f2ead8;--muted:#bcc9c4;--line:#3a4c55;--accent:#f6d28d;--gold:#f0cd83;--sky:#263b50;--hill:#415b60;--hill2:#344b57;--bar:#202c36;--focus:#f6d28d}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#151e27;--paper:#202c36;--ink:#f2ead8;--muted:#bcc9c4;--line:#3a4c55;--accent:#f6d28d;--gold:#f0cd83;--sky:#263b50;--hill:#415b60;--hill2:#344b57;--bar:#202c36;--focus:#f6d28d}}
@@ -121,7 +121,7 @@ html[data-reading-lang=show2] #printA3{display:inline-block}
 .reading-build{font:11px/1.4 system-ui,sans-serif;color:var(--muted);text-align:right;margin:6px 4px 0}
 @media print{.language-tabs,.reading-build{display:none}}
 </style>
-<link rel="stylesheet" href="../shared/engines/pinky-l/assistant.v1.css">
+<link rel="stylesheet" href="../../shared/engines/pinky-l/assistant.v1.css">
 </head>
 <body>
 <header class="toolbar" aria-label="朗讀設定">
@@ -378,10 +378,10 @@ smaller.addEventListener('click',()=>change(-.1));larger.addEventListener('click
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
-<script src="../js/lf-menu.js?v=11" defer></script>
+<script src="../../js/lf-menu.js?v=11" defer></script>
 <script src="https://clc-dx04.pages.dev/shared/widgets/assist/assist-bubble.v1.js?v=31" defer></script>
-<script src="../shared/engines/pinky-l/assistant.v1.js" defer></script>
-<script src="../shared/engines/pinky-l/onboarding.v1.js" defer></script>
+<script src="../../shared/engines/pinky-l/assistant.v1.js" defer></script>
+<script src="../../shared/engines/pinky-l/onboarding.v1.js" defer></script>
 <script src="pinky-adapter.js?v=20261206-stage3" defer></script>
 <script>
 (()=>{
