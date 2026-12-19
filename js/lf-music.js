@@ -294,7 +294,7 @@
         u = new URL(u.searchParams.get('u') || '');
         if (u.origin !== location.origin) return false;
       }
-      return /^\/(?:lf\/)?font-studio(?:\/(?:index(?:\.html)?)?)?$/.test(u.pathname);
+      return /^\/(?:lf\/)?(?:tools\/)?font-studio(?:\/(?:index(?:\.html)?)?)?$/.test(u.pathname);
     } catch (_) { return false; }
   }
   function frameHref(f) {

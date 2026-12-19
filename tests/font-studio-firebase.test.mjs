@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createLibrary} from '../font-studio/firebase-library.mjs';
+import {createLibrary} from '../tools/font-studio/firebase-library.mjs';
 import fs from 'node:fs';
 const rules=fs.readFileSync(new URL('../firestore.rules',import.meta.url),'utf8');
 const superEmail=rules.match(/function supers\(\) \{ return (?:\/\*@identity [^*]+\*\/)?\['([^']+)'/)[1];

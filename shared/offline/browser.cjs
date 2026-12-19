@@ -9,13 +9,13 @@ let denied=false,cut=false;
 const server=http.createServer(async(req,res)=>{
  try{
  const u=new URL(req.url,'http://localhost'),rel=u.pathname.replace(/^\/dx\/sr\//,'/').slice(1);
- if(['offline/','family/temp/'].includes(rel)&&cut){req.socket.destroy();return}
+ if(['offline/','temp/'].includes(rel)&&cut){req.socket.destroy();return}
  if(rel==='offline/'&&denied){res.writeHead(403,{'cache-control':'no-store'});res.end('Forbidden');return}
  const file=path.resolve(root,rel.endsWith('/')?rel+'index.html':rel);
  if(!file.startsWith(root+path.sep)){res.writeHead(404);res.end();return}
  const body=await fs.readFile(file);
  const headers={'content-type':mime[path.extname(file)]||'application/octet-stream','cache-control':'no-cache'};
- if(['offline/','family/temp/'].includes(rel)){headers['x-clc-offline-public']='1';headers['cache-control']='public, max-age=0'}
+ if(['offline/','temp/'].includes(rel)){headers['x-clc-offline-public']='1';headers['cache-control']='public, max-age=0'}
  res.writeHead(200,headers);res.end(body);
  }catch(e){res.writeHead(404);res.end()}
 });
@@ -36,7 +36,7 @@ const server=http.createServer(async(req,res)=>{
   await page.getByRole('button',{name:'儲存／更新此頁'}).click();
   await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/sw.js')&&document.getElementById('status')?.textContent.includes('已儲存副本'));
   assert.equal(page.url(),url);console.log('PASS previously active worker, uncontrolled document recovery '+base);
-  const reader=origin+base+'family/temp/';
+  const reader=origin+base+'temp/';
   await page.goto(reader,{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
   cut=true;await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
   await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();

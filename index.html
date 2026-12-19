@@ -797,7 +797,7 @@
     const HANNAH = { id: 'hannah', name: "Hannah's Studio", url: 'HannahProjects/', icon: 'HannahProjects/apple-touch-icon.png', pos: 0 };
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/kids-bank-icon.svg?v=2' };
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
-    const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'family/temp/', icon: 'family/temp/icon.svg', open: true };
+    const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'temp/', icon: 'temp/icon.svg', open: true };
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'app-icons/second-brain.v1.svg', open: false, openMode: 'inside', embeddable: true };
@@ -1075,7 +1075,7 @@
       try {
         let url = new URL(a.url, location.href);
         if (url.pathname.endsWith('/open.html')) url = new URL(url.searchParams.get('u') || '', url);
-        return [location.origin, 'https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'].includes(url.origin) && /^\/(?:lf\/)?font-studio(?:\/(?:index\.html)?)?$/.test(url.pathname);
+        return [location.origin, 'https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'].includes(url.origin) && /^\/(?:lf\/)?(?:tools\/)?font-studio(?:\/(?:index\.html)?)?$/.test(url.pathname);
       } catch (_) { return false; }
     }
     function hiddenFor(a) {
@@ -1338,7 +1338,7 @@
       // Christmas reading: one-time cabinet seed; preserve existing entries and positions.
       if (!seeded.has(CHRISTMAS_READING.id)) {
         seeded.add(CHRISTMAS_READING.id);
-        if (!items.some(a => a.id === CHRISTMAS_READING.id || /(?:^|\/)family\/temp\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
+        if (!items.some(a => a.id === CHRISTMAS_READING.id || /(?:^|\/)(?:family\/)?temp\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
           const occupied = new Set(items.map(a => a.pos));
           let pos = 0; while (occupied.has(pos)) pos++;
           items = items.concat({ ...CHRISTMAS_READING, pos });

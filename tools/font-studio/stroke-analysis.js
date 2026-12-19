@@ -36,7 +36,7 @@
   }
 
   async function send(payload, token, signal) {
-    const response = await fetch(new URL('../api/font-studio-strokes', location.href), {
+    const response = await fetch(new URL('../../api/font-studio-strokes', location.href), {
       method: 'POST', signal, body: JSON.stringify(payload),
       headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'X-Font-Studio-Consent': 'google-crop-v1' }
     });

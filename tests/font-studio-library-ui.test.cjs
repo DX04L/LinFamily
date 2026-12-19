@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const source=fs.readFileSync(path.join(__dirname,'../font-studio/font-library.js'),'utf8');
+const source=fs.readFileSync(path.join(__dirname,'../tools/font-studio/font-library.js'),'utf8');
 test('selected TTF bytes, live size, member controls and logout',async()=>{
  const id='00000000-0000-4000-8000-000000000001',els=new Map(),loaded=[],fonts=new Set();
  function node(){return{style:{},children:[],value:'',hidden:false,textContent:'',append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x;this.value=''},add(x){this.children.push(x)}}}

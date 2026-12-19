@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const source=fs.readFileSync(path.join(__dirname,'../font-studio/v05/page-review.js'),'utf8');
+const source=fs.readFileSync(path.join(__dirname,'../tools/font-studio/v05/page-review.js'),'utf8');
 for(const scenario of ['teardown-throws','teardown-non-promise','bad-blocks','cleanup-throws','decode-one','layout-throws','mode-throws']){
   test('page pipeline recovers: '+scenario,async()=>{
     const w=240,h=220,rgba=new Uint8ClampedArray(w*h*4).fill(255);let decodes=0,modes=0;

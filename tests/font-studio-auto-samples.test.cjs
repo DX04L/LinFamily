@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {autoSelectSamples,safeReviewedRecords,usableSampleCrop}=require('../font-studio/v05/page-review.js');
+const {autoSelectSamples,safeReviewedRecords,usableSampleCrop}=require('../tools/font-studio/v05/page-review.js');
 const row=(char,box,confidence=99,page=0)=>({char,box,confidence,page});
 const basic=[row('天',[0,0,20,20]),row('地',[20,0,40,20]),row('玄',[40,0,60,20]),row('黃',[60,0,80,20])];
 const yes=()=>true;
@@ -37,7 +37,7 @@ test('crop quality rejects blank and border; accepts simple ink',()=>{
   assert.ok(!usableSampleCrop(basic[0],[canvas('blank')]));
   assert.ok(!usableSampleCrop(basic[0],[canvas('border')]));
 });
-const studio=fs.readFileSync(path.join(__dirname,'../font-studio/studio.js'),'utf8');
+const studio=fs.readFileSync(path.join(__dirname,'../tools/font-studio/studio.js'),'utf8');
 for(const [id,distinct,click,expected] of [['one-click',4,'go',1],['insufficient',3,'go',0],['analysis-only',4,'scan-pages',0],['manual',4,'go',1],['reviewed-duplicates',4,'go',1]]){
   test('mock route: '+id,async()=>{
     const els={},items=[{file:{}}],labels=id==='manual'?'天地玄黃':'';
