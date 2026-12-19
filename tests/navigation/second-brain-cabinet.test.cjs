@@ -10,9 +10,10 @@ const w0=html.indexOf('    function withHannahBank'),w1=html.indexOf('\n    func
 const retired=html.slice(r0,r1)+'\n'+html.slice(w0,w1);
 assert.ok(match&&christmas&&fn.includes('SECOND_BRAIN')&&g3&&retired.includes('swapRetired'));
 const hymn=html.match(/const HYMN_SYSTEM = (\{[^\n]+\});/)[1];
+const aiEbook=html.match(/const AI_EBOOK = (\{[^\n]+\});/)[1];
 const arcade=html.split("\n").filter(l=>/function is(?:RetroArcade|ArcadeLegacy)\(/.test(l)).join("\n");
-const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const HEALTH="+health+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
-const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder']};
+const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const HEALTH="+health+";const AI_EBOOK="+aiEbook+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
+const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder','ai-ebook-reader']};
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('private cabinet seed preserves existing positions and opens inside LF',()=>{const r=plain(seed(base));assert.deepEqual(r.items[0],base.items[0]);const a=r.items[1];assert.equal(a.id,'second-brain');assert.equal(a.open,false);assert.equal(a.openMode,'inside');assert.equal(a.embeddable,true);assert.ok(r.seeded.includes(a.id));assert.equal(r.items.length,2);assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,2);assert.equal(plain(seed({items:base.items,seeded:r.seeded})).items.length,1)});
 test('existing entry by URL is preserved',()=>{const entry={id:'custom',name:'Custom',url:'https://second-brain-portal.darren710404.workers.dev',pos:8};const r=plain(seed({...base,items:[...base.items,entry]}));assert.deepEqual(r.items,[...base.items,entry]);});
@@ -159,4 +160,12 @@ test('reload reopens Second Brain at the same tab, folder and file (Henry 2026-1
  assert.equal(await open('/evil'),'/api/second-brain/');
  assert.equal(await open('?a b'),'/api/second-brain/');
  assert.equal(await open(undefined),'/api/second-brain/');
+});
+
+test('AI eBook Reader is seeded once, owner-only, without moving existing apps',()=>{
+ const d={...base,seeded:base.seeded.filter(id=>id!=='ai-ebook-reader').concat('second-brain')};
+ const r=plain(seed(d));const a=r.items.find(x=>x.id==='ai-ebook-reader');
+ assert.ok(a);assert.equal(a.open,false);assert.equal(a.icon,'app-icons/ai-ebook-reader.v1.svg');
+ assert.deepEqual(r.items.find(x=>x.id==='old'),base.items[0]);assert.ok(r.seeded.includes('ai-ebook-reader'));
+ assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.filter(x=>x.id==='ai-ebook-reader').length,1);
 });

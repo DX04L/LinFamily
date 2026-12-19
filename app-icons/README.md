@@ -11,3 +11,9 @@
 - LF 使用站內本地路徑；其他站如需引用，使用 LF 正本的公開資產網址 `https://linfamily.pages.dev/app-icons/second-brain.v1.svg`，不再依賴 DX 舊路徑。若需本地鏡像，必須核對 blob SHA 並保留來源。
 - 守門測試：[second-brain-icon.test.cjs](../tests/navigation/second-brain-icon.test.cjs)，檢查正本雜湊和舊路徑相容性。
 - 事故與長期決定：[LF-000004](../core-ai/records/LF-000004-second-brain-final-icon.md)。
+
+## AI eBook Reader — DRAFT
+
+- 檔案：[ai-ebook-reader.v1.svg](ai-ebook-reader.v1.svg)，六角形簡潔 logo 初稿（2026-12-19）。使用者說「要改以後再改」，尚非最終核准版。
+- 正本：DX04L/AI-eBook-Reader `apps/readest-app/scripts/brand/logo.svg`；改圖時兩邊一起更新。
+- LF App 櫃：`index.html` 的 `AI_EBOOK`，僅 Owner 可見（`open: false`），連到隔離的 pilot Worker。
