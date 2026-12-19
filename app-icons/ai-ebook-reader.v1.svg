@@ -1,14 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- AI eBook Reader mark v2 (2026-12-19, draft): a solid hexagon "book"
-       with a bookmark ribbon dropping from its top edge, and one small linked
-       hexagon for the AI. One silhouette, two colours, legible at 16px. -->
-  <g transform="translate(-23 0)">
-  <g fill="none" stroke="#1d3f9e" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M356 148 L404 110"/>
-  </g>
-  <path fill="#1d3f9e" d="M220 112c13-7.5 29-7.5 42 0l118 68c13 7.5 21 21.4 21 36.4v136c0 15-8 28.9-21 36.4l-118 68c-13 7.5-29 7.5-42 0l-118-68c-13-7.5-21-21.4-21-36.4v-136c0-15 8-28.9 21-36.4z"/>
-  <path fill="#ffb627" d="M206 128h70v150l-35-26-35 26z"/>
-  <path fill="#1d3f9e" d="M413 52c6.2-3.6 13.8-3.6 20 0l34 19.6c6.2 3.6 10 10.2 10 17.4v39.2c0 7.2-3.8 13.8-10 17.4l-34 19.6c-6.2 3.6-13.8 3.6-20 0l-34-19.6c-6.2-3.6-10-10.2-10-17.4V89c0-7.2 3.8-13.8 10-17.4z"/>
-  <circle cx="423" cy="108.6" r="17" fill="#ffb627"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>AI eBook Reader</title>
+  <!-- Apple touch / maskable variant: full-bleed yellow tile, mark at 78%. -->
+  <rect width="512" height="512" fill="#FFC20E"/>
+  <g transform="translate(256 256) scale(0.78) translate(-256 -256)">
+  <defs><clipPath id="hx"><path d="M256.0 59.0 L426.6 157.5 L426.6 354.5 L256.0 453.0 L85.4 354.5 L85.4 157.5Z"/></clipPath></defs>
+  <path d="M256.0 80.0 L408.4 168.0 L408.4 344.0 L256.0 432.0 L103.6 344.0 L103.6 168.0Z" fill="#141414" stroke="#141414" stroke-width="44" stroke-linejoin="round"/>
+  <!-- bookmark ribbon on the right side, hanging from the upper-right edge -->
+  <path clip-path="url(#hx)" fill="#FFC20E" d="M318 40 H382 V322 L350 296 L318 322 Z"/>
   </g>
 </svg>
