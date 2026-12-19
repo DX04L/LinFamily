@@ -1204,7 +1204,7 @@
       const ARROW_TABS = ['apps', 'family'];
       const welcomeEl = document.getElementById('lfWelcome');
       const canArrow = () => ARROW_TABS.includes(curTab) && !!welcomeEl && welcomeEl.hidden &&
-        !document.querySelector('dialog[open], .is-dragging, #lfMenu:not([hidden])');
+        !document.querySelector('dialog[open], .is-dragging, #lfMenu:not([hidden]), #lfShell:not([hidden])'); // 開了其他 App（#lfShell）時，Home／Family 切換鍵不顯示
       const other = () => (curTab === 'apps' ? 'family' : 'apps');
       const mk = side => {
         const b = document.createElement('button');
@@ -1238,6 +1238,8 @@
         showArrow(arrowR, e.clientX >= innerWidth - EDGE);
       }, { passive: true });
       document.documentElement.addEventListener('mouseleave', hideArrows);
+      // App 外殼一打開就立刻收掉箭頭（滑鼠不動時 mousemove 不會觸發）
+      new MutationObserver(() => { if (!canArrow()) hideArrows(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
     }
     // 家庭留言板（Family 分頁）：有新訊息時 Family 分頁標籤亮紅點
     window.lfChatApi = db && window.lfChatInit ? window.lfChatInit($('lfChat'), { db, desktop: $('lfFamilyDesk'), toast, badgeExtra: () => { try { return newApps().length; } catch (_) { return 0; } }, tabDot: on => {
