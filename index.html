@@ -977,6 +977,9 @@
     function safeUrl(value) {
       const v = normalizeHannahUrl(String(value || '').trim());
       if (/clc-temp/i.test(v)) return 'sg-discussion/'; // 舊版小組教材（clc-temp，已停用）→ LF 內的新版，所有帳號桌面上的舊格子都會自動改連
+      // 聖誕朗讀 2026-12-19 搬到 temp/2026christmas-hannah/：已存的舊網址與舊圖示自動改連（舊路徑已無轉址）
+      const oldXmas = v.match(/^(?:https:\/\/(?:linfamily\.pages\.dev|clc-dx04\.pages\.dev\/lf)\/|\.?\/?)(?:family\/temp|temp)\/?(index\.html|icon\.svg)?(?:[?#].*)?$/i);
+      if (oldXmas) return 'temp/2026christmas-hannah/' + (oldXmas[1] === 'icon.svg' ? 'icon.svg' : '');
       if (!v || v.startsWith('//')) return '';
       if (/^[a-z][a-z0-9+.-]*:/i.test(v)) { try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch (_) { return ''; } }
       // 看起來像網域（example.com、www.xxx）就補 https://；其他當作站內路徑（例如 HannahProjects/）
