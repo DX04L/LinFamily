@@ -7,9 +7,6 @@ import { LF_HEAD_PREPEND, LF_HEAD_APPEND, shouldInjectLF } from './_lib/dx-mount
 
 export async function onRequest({ request, next }) {
   const url = new URL(request.url);
-  // 2026-12-19 family/temp moved to temp/: relative Location keeps the /lf/ mount prefix.
-  const oldTemp = url.pathname.match(/^\/(?:lf\/)?(family\/temp(?:\/.*)?)$/);
-  if (oldTemp) return new Response(null, {status:301,headers:{Location:'../'.repeat(oldTemp[1].split('/').length-1)+oldTemp[1].slice(7)+url.search}});
   // Font Studio parked 2026-12-15: preserve source, stop live entry and dedicated AI calls.
   if (/^\/(?:lf\/)?(?:tools\/)?font-studio(?:\/|$)/.test(url.pathname)) {
     return new Response('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Font Studio — 暫停</title><main style="font:1rem system-ui;padding:2rem"><h1>Font Studio 暫停開發</h1><p>研究成果已保留，待重新開案。</p></main></html>', {status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});

@@ -1338,7 +1338,7 @@
       // Christmas reading: one-time cabinet seed; preserve existing entries and positions.
       if (!seeded.has(CHRISTMAS_READING.id)) {
         seeded.add(CHRISTMAS_READING.id);
-        if (!items.some(a => a.id === CHRISTMAS_READING.id || /(?:^|\/)(?:family\/temp|temp(?:\/2026christmas-hannah)?)\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
+        if (!items.some(a => a.id === CHRISTMAS_READING.id || /(?:^|\/)temp\/2026christmas-hannah\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
           const occupied = new Set(items.map(a => a.pos));
           let pos = 0; while (occupied.has(pos)) pos++;
           items = items.concat({ ...CHRISTMAS_READING, pos });
