@@ -14,6 +14,6 @@
 
 ## Cozy Reader (AI eBook Reader) — DRAFT
 
-- 檔案：[ai-ebook-reader.v1.svg](ai-ebook-reader.v1.svg)，六角形加書籤 logo 初稿 v2（2026-12-19，同路徑覆蓋，讓已存在的 App 櫃項目直接換新）。使用者說「要改以後再改」，尚非最終核准版。
+- 檔案：[ai-ebook-reader.v1.svg](ai-ebook-reader.v1.svg)，黑黃六角形加側邊書籤與右上小六角形 logo v4（2026-12-19，同路徑覆蓋；用黃底 touch 版，App 櫃圖示才有底色，讓已存在的 App 櫃項目直接換新）。使用者說「要改以後再改」，尚非最終核准版。
 - 正本：DX04L/AI-eBook-Reader `apps/readest-app/scripts/brand/logo.svg`；改圖時兩邊一起更新。
 - LF App 櫃：`index.html` 的 `AI_EBOOK`，僅 Owner 可見（`open: false`），連到隔離的 pilot Worker。

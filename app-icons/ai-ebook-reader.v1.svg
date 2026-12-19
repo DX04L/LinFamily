@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Cozy Reader</title>
-  <!-- Apple touch / maskable variant: full-bleed yellow tile, mark at 78%. -->
+  <!-- Apple touch / maskable variant: full-bleed yellow tile, mark at ~78%.
+       The small hexagon and the bookmark are yellow-on-black, so on the yellow
+       tile the black shapes carry the contrast. -->
   <rect width="512" height="512" fill="#FFC20E"/>
-  <g transform="translate(256 256) scale(0.78) translate(-256 -256)">
-  <defs><clipPath id="hx"><path d="M256.0 59.0 L426.6 157.5 L426.6 354.5 L256.0 453.0 L85.4 354.5 L85.4 157.5Z"/></clipPath></defs>
-  <path d="M256.0 80.0 L408.4 168.0 L408.4 344.0 L256.0 432.0 L103.6 344.0 L103.6 168.0Z" fill="#141414" stroke="#141414" stroke-width="44" stroke-linejoin="round"/>
-  <!-- bookmark ribbon on the right side, hanging from the upper-right edge -->
-  <path clip-path="url(#hx)" fill="#FFC20E" d="M318 40 H382 V322 L350 296 L318 322 Z"/>
+  <g transform="translate(256 256) scale(0.8) translate(-247 -272)">
+  <defs><clipPath id="hx"><path d="M226.0 100.0 L390.5 195.0 L390.5 385.0 L226.0 480.0 L61.5 385.0 L61.5 195.0Z"/></clipPath></defs>
+  <path d="M226.0 122.0 L371.5 206.0 L371.5 374.0 L226.0 458.0 L80.5 374.0 L80.5 206.0Z" fill="#141414" stroke="#141414" stroke-width="44" stroke-linejoin="round"/>
+  <!-- bookmark ribbon on the right side of the big hexagon -->
+  <path clip-path="url(#hx)" fill="#FFC20E" d="M288 40 H352 V322 L320 296 L288 322 Z"/>
+  <!-- small linked hexagon (the AI) at the top right -->
+  <path d="M404.0 78.0 L438.6 98.0 L438.6 138.0 L404.0 158.0 L369.4 138.0 L369.4 98.0Z" fill="#141414" stroke="#141414" stroke-width="16" stroke-linejoin="round"/>
+  <circle cx="404" cy="118" r="15" fill="#FFC20E"/>
   </g>
 </svg>
