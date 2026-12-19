@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const {ruledColumnBoxes,supplementRuledRows}=require('../font-studio/v05/ruled-layout.js');
+const {ruledColumnBoxes,supplementRuledRows}=require('../tools/font-studio/v05/ruled-layout.js');
 function fixture(){const w=240,h=220,g=new Uint8Array(w*h).fill(250);for(const x of [20,70,120,170,220])for(let y=0;y<h;y++)g[y*w+x]=40;for(const x of [35,85,135,185])for(const y of [25,85,145])for(let j=y;j<y+22;j++)for(let i=x;i<x+20;i++)g[j*w+i]=20;return {w,h,g};}
 test('finds four ruled columns and twelve isolated boxes without changing ink',()=>{const {w,h,g}=fixture(),before=g.slice(),r=ruledColumnBoxes(g,w,h);assert.equal(r.rules.length,5);assert.equal(r.boxes.length,12);assert.deepEqual(g,before);assert.ok(r.boxes.every(b=>![20,70,120,170,220].some(x=>b[0]<=x&&x<b[2])));});
 test('ordinary page does not activate ruled fallback',()=>{const {w,h,g}=fixture();for(const x of [20,70,120,170,220])for(let y=0;y<h;y++)g[y*w+x]=250;assert.deepEqual(ruledColumnBoxes(g,w,h),{rules:[],boxes:[]});});

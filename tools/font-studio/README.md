@@ -92,7 +92,7 @@ The canonical Python implementation is DX04L/shared-engines utilities/font-studi
 - Tesseract.js 6.0.1 with tesseract.js-core 6.0.0 and tessdata_fast 4.1.0 chi_tra (Apache 2.0, TESSERACT-LICENSE.txt).
 - Pyodide 0.29.3 from jsDelivr. This requires network access for runtime assets. The photo and TTF stay in the browser. Prefer desktop for large sets. The worker is stopped after use or cancellation.
 
-Run node --test tests/font-studio.test.cjs from the LF root. For a manual check open font-studio/ over HTTP, select a clean sample, verify text, download and inspect the font. Check the same path via open.html with and without layout=app.
+Run node --test tests/font-studio.test.cjs from the LF root. For a manual check open tools/font-studio/ over HTTP, select a clean sample, verify text, download and inspect the font. Check the same path via open.html with and without layout=app.
 
 ## Photo Input v1 candidate
 Multiple photos can be added by file chooser, drop or paste; camera opens crop editor. Pick the active thumbnail for OCR and generation; each image keeps its own text while unchanged. The existing engine still generates from a single sample, not from a combined batch. Photos stay local. Crop and photo picker remain browser/device acceptance pending. Run `node --test tests/font-studio-photo-input.test.cjs tests/font-studio.test.cjs`.

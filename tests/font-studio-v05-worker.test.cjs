@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const root=path.join(__dirname,'../font-studio');
+const root=path.join(__dirname,'../tools/font-studio');
 const source=fs.readFileSync(path.join(root,'engine.js'),'utf8');
 async function simulate(fail){
   const requests=[],written=[],messages=[];
