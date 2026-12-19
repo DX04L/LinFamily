@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  // 不在頁面上放按鈕：只用選取文字／右鍵啟用，桌面的小秘書由 PINKY-L 頭像選單進入
  if(script.dataset.desktop==='1'&&window.CLCAssist){const ab=CLCAssist.get({key:'clc_assist'});ab.add({id:'pinky-ai',order:3,label:'Pinky-L '+role,icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',onSelect:welcome})}
  if(script.dataset.bridge==='1'){
-  const allowed=new Set(['https://ai-ebook-reader-pilot.darren710404.workers.dev']);
+  const allowed=new Set(['https://aiebook.darren710404.workers.dev','https://ai-ebook-reader-pilot.darren710404.workers.dev']);
   if(parent!==self){window.addEventListener('message',e=>{if(e.source!==parent||!allowed.has(e.origin)||e.data?.type!=='pinky-l-selection'||typeof e.data.text!=='string')return;const text=e.data.text.trim().slice(0,320);if(text)helper.open(text);else welcome()});const ref=(()=>{try{return new URL(document.referrer).origin}catch{return ''}})();if(allowed.has(ref))parent.postMessage({type:'pinky-l-ready'},ref)}
   else welcome();
  }else PinkyLIntro.show({app:page,version:'20261206-1',role,avatarUrl:avatar,description:script.dataset.description||undefined});

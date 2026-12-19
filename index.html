@@ -801,7 +801,7 @@
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'app-icons/second-brain.v1.svg', open: false, openMode: 'inside', embeddable: true };
-    const AI_EBOOK = { id: 'ai-ebook-reader', name: 'AI eBook Reader', url: 'https://ai-ebook-reader-pilot.darren710404.workers.dev/library', icon: 'app-icons/ai-ebook-reader.v1.svg', open: false };
+    const AI_EBOOK = { id: 'ai-ebook-reader', name: 'AI eBook Reader', url: 'https://aiebook.darren710404.workers.dev/library', icon: 'app-icons/ai-ebook-reader.v1.svg', open: false };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
     let apps = [HANNAH, Object.assign({}, DX04, { pos: 1 }), { ...HANNAH_BANK, pos: 2 }], needsSeed = false, seeding = false, seededList = ['hannah', 'dx04', 'hannah-bank'];
@@ -1370,11 +1370,17 @@
       // AI eBook Reader pilot: owner-only cabinet seed (2026-12-19); never overwrite existing entries.
       if (!seeded.has(AI_EBOOK.id)) {
         seeded.add(AI_EBOOK.id);
-        if (!items.some(a => a.id === AI_EBOOK.id || /ai-ebook-reader-pilot\./i.test(String(a.url || '')))) {
+        if (!items.some(a => a.id === AI_EBOOK.id || /(ai-ebook-reader-pilot|aiebook)\.darren710404\./i.test(String(a.url || '')))) {
           const occupied = new Set(items.map(a => a.pos));
           let pos = 0; while (occupied.has(pos)) pos++;
           items = items.concat({ ...AI_EBOOK, pos });
         }
+        changed = true;
+      }
+      // AI eBook Reader moved to the shorter Worker URL (2026-12-19): repoint the old pilot link once.
+      if (!seeded.has('ai-ebook-reader-url-v2')) {
+        seeded.add('ai-ebook-reader-url-v2');
+        items = items.map(a => /^https:\/\/ai-ebook-reader-pilot\.darren710404\.workers\.dev/i.test(String(a.url || '')) ? { ...a, url: AI_EBOOK.url } : a);
         changed = true;
       }
       // Retro arcade: retire old cabinet records using the existing deleted flag (scores/files untouched).
