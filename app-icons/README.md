@@ -12,7 +12,7 @@
 - 守門測試：[second-brain-icon.test.cjs](../tests/navigation/second-brain-icon.test.cjs)，檢查正本雜湊和舊路徑相容性。
 - 事故與長期決定：[LF-000004](../core-ai/records/LF-000004-second-brain-final-icon.md)。
 
-## AI eBook Reader — DRAFT
+## Cozy Reader (AI eBook Reader) — DRAFT
 
 - 檔案：[ai-ebook-reader.v1.svg](ai-ebook-reader.v1.svg)，六角形加書籤 logo 初稿 v2（2026-12-19，同路徑覆蓋，讓已存在的 App 櫃項目直接換新）。使用者說「要改以後再改」，尚非最終核准版。
 - 正本：DX04L/AI-eBook-Reader `apps/readest-app/scripts/brand/logo.svg`；改圖時兩邊一起更新。
