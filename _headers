@@ -3,8 +3,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # Christmas reading HTML: always revalidate so rehearsals receive the latest version.
+# Public page served without Functions (_routes.json), so offline-save headers live here.
 /temp/2026christmas-hannah/
-  Cache-Control: no-cache, max-age=0, must-revalidate
+  X-CLC-Offline-Public: 1
+  Cache-Control: public, max-age=0, must-revalidate
 /temp/2026christmas-hannah/index.html
   Cache-Control: no-cache, max-age=0, must-revalidate
 
