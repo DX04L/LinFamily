@@ -801,7 +801,7 @@
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'app-icons/second-brain.v1.svg', open: false, openMode: 'inside', embeddable: true };
-    const AI_EBOOK = { id: 'ai-ebook-reader', name: 'Cozy Reader', url: 'https://cozy-reader.darren710404.workers.dev/library', icon: 'app-icons/ai-ebook-reader.v1.svg', open: false };
+    const AI_EBOOK = { id: 'ai-ebook-reader', name: 'Cozy Reader', url: 'https://cozy-reader.darren710404.workers.dev/library', icon: 'app-icons/ai-ebook-reader.v1.svg', open: false, openMode: 'external' };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
     let apps = [HANNAH, Object.assign({}, DX04, { pos: 1 }), { ...HANNAH_BANK, pos: 2 }], needsSeed = false, seeding = false, seededList = ['hannah', 'dx04', 'hannah-bank'];
@@ -1392,6 +1392,13 @@
       if (!seeded.has('ai-ebook-reader-rename-v3')) {
         seeded.add('ai-ebook-reader-rename-v3');
         items = items.map(a => /^https:\/\/(ai-ebook-reader-pilot|aiebook)\.darren710404\.workers\.dev/i.test(String(a.url || '')) ? { ...a, url: AI_EBOOK.url, name: a.id === AI_EBOOK.id ? AI_EBOOK.name : a.name } : a);
+        changed = true;
+      }
+      // Cozy Reader keeps its library in the browser. Inside LF's iframe that storage and service worker are
+      // partitioned away from the direct site, so the embedded copy showed an older library: open it in its own tab.
+      if (!seeded.has('ai-ebook-reader-external-v4')) {
+        seeded.add('ai-ebook-reader-external-v4');
+        items = items.map(a => a.id === AI_EBOOK.id && !a.openMode ? { ...a, openMode: 'external' } : a);
         changed = true;
       }
       // Retro arcade: retire old cabinet records using the existing deleted flag (scores/files untouched).
