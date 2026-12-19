@@ -3,9 +3,9 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # Christmas reading HTML: always revalidate so rehearsals receive the latest version.
-/temp/2026chritmas-hannah/
+/temp/2026christmas-hannah/
   Cache-Control: no-cache, max-age=0, must-revalidate
-/temp/2026chritmas-hannah/index.html
+/temp/2026christmas-hannah/index.html
   Cache-Control: no-cache, max-age=0, must-revalidate
 
 # Exact static offline guide; all other routes retain existing cache policy.

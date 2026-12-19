@@ -152,7 +152,7 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
   await page.waitForFunction(()=>document.getElementById('loader')?.classList.contains('hidden'));
   await page.locator('#book-canvas').waitFor();assert.equal(await page.locator('#page-label').textContent(),'封面');
   console.log('PASS actual public Proverbs ebook original reader online');
-  await page.goto(origin+'/temp/2026chritmas-hannah/',{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
+  await page.goto(origin+'/temp/2026christmas-hannah/',{waitUntil:'domcontentloaded'});await page.locator('#readingTitle').waitFor();
   console.log('PASS actual reader online');
   cut(true);await context.setOffline(true);
   if(alias==='integration-offline-release'){
@@ -222,7 +222,7 @@ const paths=['/','/dx/','/dx/sr/','/dx/ya/','/dx/hymn/'];
   await page.waitForFunction(old=>document.getElementById('page-label')?.textContent!==old,oldLabel);
   assert(await page.locator('#book-canvas').isVisible());
   console.log('PASS actual public Proverbs ebook original canvas and page turning while physically disconnected');
-  await page.goto(origin+'/temp/2026chritmas-hannah/',{waitUntil:'domcontentloaded'});assert.match(await page.locator('#readingTitle').innerText(),/路加福音|Luke/);
+  await page.goto(origin+'/temp/2026christmas-hannah/',{waitUntil:'domcontentloaded'});assert.match(await page.locator('#readingTitle').innerText(),/路加福音|Luke/);
   await page.getByRole('status').filter({hasText:'離線閱讀・上次更新'}).waitFor();
   await page.goto(origin+'/dx/ya/offline/?not-approved=1',{waitUntil:'domcontentloaded'}).then(r=>assert.equal(r.status(),503));
   cut(false);await context.setOffline(false);

@@ -7,13 +7,9 @@ import { LF_HEAD_PREPEND, LF_HEAD_APPEND, shouldInjectLF } from './_lib/dx-mount
 
 export async function onRequest({ request, next }) {
   const url = new URL(request.url);
-  // 2026-12-19 family/temp -> temp/, reader -> temp/2026chritmas-hannah/: relative Location keeps the /lf/ mount prefix.
-  const oldTemp = url.pathname.match(/^\/(?:lf\/)?((?:family\/)?temp(?:\/(index\.html|icon\.svg|pinky-adapter\.js)?)?|2026chritmas-hannah\.html|family\/temp\/.+)$/);
-  if (oldTemp) {
-    const reader = oldTemp[1] === '2026chritmas-hannah.html' || /^(?:family\/)?temp\/?$/.test(oldTemp[1]) || oldTemp[2];
-    const to = reader ? 'temp/2026chritmas-hannah/' + (oldTemp[2] === 'index.html' ? '' : oldTemp[2] || '') : oldTemp[1].slice(7);
-    return new Response(null, {status:301,headers:{Location:'../'.repeat(oldTemp[1].split('/').length-1)+to+url.search}});
-  }
+  // 2026-12-19 family/temp moved to temp/: relative Location keeps the /lf/ mount prefix.
+  const oldTemp = url.pathname.match(/^\/(?:lf\/)?(family\/temp(?:\/.*)?)$/);
+  if (oldTemp) return new Response(null, {status:301,headers:{Location:'../'.repeat(oldTemp[1].split('/').length-1)+oldTemp[1].slice(7)+url.search}});
   // Font Studio parked 2026-12-15: preserve source, stop live entry and dedicated AI calls.
   if (/^\/(?:lf\/)?(?:tools\/)?font-studio(?:\/|$)/.test(url.pathname)) {
     return new Response('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Font Studio — 暫停</title><main style="font:1rem system-ui;padding:2rem"><h1>Font Studio 暫停開發</h1><p>研究成果已保留，待重新開案。</p></main></html>', {status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
@@ -23,7 +19,7 @@ export async function onRequest({ request, next }) {
   }
   const res = await next();
   // Exact public read-only routes: no personal data or API responses.
-  if (request.method === 'GET' && !url.search && ['/offline/','/temp/2026chritmas-hannah/','/QT/offline/','/ebooks/kids-proverbs/','/learn-hannah/offline/'].includes(url.pathname) && res.status === 200 && /^text\/html\b/i.test(res.headers.get('content-type') || '') && !res.headers.has('set-cookie') && !/\b(?:private|no-store)\b/i.test(res.headers.get('cache-control') || '')) {
+  if (request.method === 'GET' && !url.search && ['/offline/','/temp/2026christmas-hannah/','/QT/offline/','/ebooks/kids-proverbs/','/learn-hannah/offline/'].includes(url.pathname) && res.status === 200 && /^text\/html\b/i.test(res.headers.get('content-type') || '') && !res.headers.has('set-cookie') && !/\b(?:private|no-store)\b/i.test(res.headers.get('cache-control') || '')) {
     const out = new Response(res.body, res); out.headers.set('X-CLC-Offline-Public','1'); out.headers.set('Cache-Control','public, max-age=0, must-revalidate');
     // Guide has no auth, no need to inject entrance scripts. Existing reader is unchanged online.
     if (url.pathname === '/offline/' || url.pathname === '/QT/offline/' || url.pathname === '/learn-hannah/offline/') return out;

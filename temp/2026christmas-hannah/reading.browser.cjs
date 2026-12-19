@@ -1,4 +1,4 @@
-// Run with Playwright/Chromium installed: node temp/2026chritmas-hannah/reading.browser.cjs
+// Run with Playwright/Chromium installed: node temp/2026christmas-hannah/reading.browser.cjs
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -13,11 +13,11 @@ const origin='http://reading.test';
    await page.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!==origin)return route.abort();
-    if(u.pathname==='/temp/2026chritmas-hannah/index.html')return route.fulfill({path:path.join(__dirname,'index.html'),contentType:'text/html'});
+    if(u.pathname==='/temp/2026christmas-hannah/index.html')return route.fulfill({path:path.join(__dirname,'index.html'),contentType:'text/html'});
     if(u.pathname==='/fonts/BpmfGenSenRounded-R.ttf')return route.fulfill({path:path.join(root,'fonts/BpmfGenSenRounded-R.ttf'),contentType:'font/ttf'});
     return route.abort();
    });
-   await page.goto(origin+'/temp/2026chritmas-hannah/index.html');
+   await page.goto(origin+'/temp/2026christmas-hannah/index.html');
    await page.locator('[data-reading-lang=show2]').click();
    await page.evaluate(()=>document.fonts.ready);
    async function metrics(){
