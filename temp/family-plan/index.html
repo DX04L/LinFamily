@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>家庭行程 · LinFamily</title>
+<style>
+:root{color-scheme:light;--ink:#37463e;--muted:#6a746b;--paper:#fffdf8;--bg:#f4f0e7;--line:#e1dbce;--green:#3b6151}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+main{max-width:1000px;margin:auto;padding:clamp(19px,4vw,40px) clamp(15px,4vw,32px) 50px}
+header{padding:6px 2px 22px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand{font:600 13px Georgia,serif;color:var(--green);letter-spacing:.12em}
+h1{font-family:Georgia,"Noto Serif TC","Songti TC",serif;font-weight:600;font-size:clamp(30px,6vw,46px);line-height:1.2;margin:12px 0 8px;letter-spacing:.06em} .period{margin:0;color:var(--muted);font-size:16px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:var(--green);background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:8px 17px;min-height:44px;cursor:pointer;font-weight:600}
+button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+button:focus-visible{outline:3px solid #b3834c;outline-offset:2px}
+.print{font-size:14px;background:transparent}
+.summary{font-size:14px;color:var(--muted);margin:0 0 12px}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:19px 21px 9px;min-width:0;box-shadow:0 4px 12px #55402308}
+.dayhead{display:flex;align-items:baseline;gap:12px;margin-bottom:9px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.date{font-family:Georgia,serif;font-size:32px;font-weight:400;line-height:1.1;color:var(--green)}.weekday{font-weight:600;font-size:16px}
+.event{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:13px 0;align-items:start;border-bottom:1px solid #ebe6dc}.event:last-child{border:0}
+.time{font-size:13px;font-weight:600;color:var(--muted);padding-top:3px}
+.event-body{min-width:0}.who{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px;line-height:1.3;margin-bottom:5px}
+.grandpa{background:#dfebe1;color:#34573f}.grandma{background:#f1dfd6;color:#8a4d3c}.renee{background:#e3e6f1;color:#4b527c}.shared{background:#f4e6cc;color:#775420}
+.task{font-size:17px;font-weight:600;margin:0;overflow-wrap:anywhere}.kind{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}.pending .task{color:#8b5928}
+.empty{color:var(--muted);font-size:14px;margin:16px 0}
+.notes{margin-top:20px;background:#ede5d5;border-radius:18px;padding:18px 22px}.notes h2{font-size:18px;margin:0 0 6px;color:#574e3b}.notes ul{padding-left:20px;margin:0}.notes li{padding:5px 0;color:#574e3b;font-size:15px}.notes strong{font-weight:700}
+.notice{padding:20px;background:var(--paper);border-radius:16px;border:1px solid var(--line);font-size:16px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:680px){.days{grid-template-columns:1fr}.day{padding:16px 17px 8px}.event{grid-template-columns:92px 1fr}.controls{gap:7px}.filters button{padding:8px 14px}.print{padding:8px 12px}.task{font-size:17px}}
+@media print{body{background:#fff}main{padding:0}.controls,footer{display:none}.days{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.day,.notes{break-inside:avoid;box-shadow:none}.day{padding:10px}.event{padding:7px 0}.task{font-size:13px}.time{font-size:11px}.notes{margin-top:12px;padding:12px}.notes li{font-size:12px}h1{font-size:27px}.date{font-size:25px}header{padding:0 0 10px;margin-bottom:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">LinFamily</div><h1>家庭照顧行程</h1><p class="period" id="period" hidden>2026 年 12 月 22 日（週二）— 25 日（週五）</p></header>
+<p id="notice" class="notice" role="status">正在開啟行程…</p>
+<div id="app" hidden>
+<div class="controls"><nav class="filters" aria-label="依家人篩選" id="filters"></nav><button class="print" id="print" type="button">列印</button></div>
+<p class="summary" id="summary" aria-live="polite"></p>
+<section class="days" id="days" aria-label="每日行程"></section>
+<aside class="notes"><h2>需要再確認</h2><ul id="checks"></ul></aside>
+<footer>請將完整連結僅分享給家人。</footer>
+</div>
+</main>
+<script>
+'use strict';
+const encrypted='ydBavwhBjI7GOHZdMTdq5YigDkIn8Bgxcpfd99yPQUokpg8j/Cu3/HBiNDgwPdLyCjhGSZpMuQN9PoMBair7NituSlH5YyAlxCfWSEIEWgWgfs6Y7APbJM39L6C4tdQB/W0hEimOEPN8RhTpGAM8pDiBMFrvePW9fahOpBwS9GLNUGwgWh8pJqPNQXeD/K/dGgVZhSL+KakYIFfTHcMdzAMXVdWBGCvK3cSdfi+zHONoa/oymldruxMZs1vRq4FpVUoiTi8HKWinCDh73rBXPN+33sUnf09EdPRb1YdwEgnVrX/HFAuYGu+SThGF0/53g7trGT0baWkJ3m2hZD+HJC+Dbd2letwodb+Dh9qry8EANc2LbGCI3Li6MiEjlZWdciimkUcs3EVyhS9DoJcmEh/S/hVURvcNaVL1qtBm0Bv2RoeIRNPuelgFZhfw4bWMU/BlpljhQr7ky2Ln/UzyBcnWzMCdqKxcLzNzXMMgaRBkzsCyL4P641RyYIhw5jzx5X11/JHZcOrNvvr3jhgyCGi/LEpAy3wm9ljMe62Y22Z1SXzzbXbQ3Mnm/L8SXOsBwe/V21E/NQQfF4lIILcGz4gwKJZOwvxIBYTWWT7VxeKQ0NvuVh7x2rF+6Wusvbm2wwNojPuk/71/S45LnTyCipOhnfn8XeDRUMKGTTdQ+C7lyl5hQG9Y7rG1eTMueXD+Mnl/UXq0Li5Ps/8SA/AZ5K8oNPm3ujB6RglQ3fwTJHlR+T8UGo+9I/Hq+kf4S6RenzZ3MiQUI0JAxxWHE68a/fBDFM2xeYTPdMHGDfKc9E/5NxCgxRZzHTtcAQuvxFpJ+/LuaDB8z86HUsEoXv7d9BXXd2ynhwwkxW3pa7CYz0zUe07HEppwYWv0Z0wuTolyD1z5t//u9jj6bsHzRhZayzX72zgNQZ2o8wELZ8jDP/9lH0YF/gTGTWXYomsDrxcm/XxDAezN13DQmaMAUFvaKFFEVCjbFDFdusgoohukgEw5yZsdD76eGPNaEHFfu1Leaojx8Ve5jqwmQRtylm7Gqy1k3hRRCuGeK29kzLqKKrLNt/dNP2KKkshLNONHjsMoSWeKfKAVOWwoIPbM73TBYJAT2kmlW59kiHsHO1agNSTHF8/FPvfv2JOijzukBsP9tISd6wGIcxTMkwZGApLBlBoiozQa2Zntd4Y9yHFiSU/U26Ubn9BRjEc8lp8hinxXS3gqWpgZ/reQhm3z9+bHemLeddsRiP0GDGaBmp2QtDbJ+i6iWt/R1qpEmNPzS4FTlsEcGPuBr93nNGriRxGV+eLRuhB8oFRxOlJqHo9XU3ML0yPokIi5qSWf/tp08dAynEcco6+jvBvLlFm0K72zhwELBYz3rYio1yBazRqwhqxC8nMnvMlvKt8beKfX1B+7hV8sVwHe3qTIMo4mBtzF9j9Z8TMezCxi5tUAe5s34rACyBGOoxo2Mc6sJn5yHUuZIhn7Pw9CnEH2corMmexde2koBEJ1KzP4n909pdyC/zdhAe5/AlW5STvmF4SiZQ4=', iv64='DACn3zNUDT4IFWvY';
+const $=id=>document.getElementById(id);
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+const colors={'爺爺':'grandpa','奶奶':'grandma','Renee':'renee','共同':'shared'};
+async function start(){
+try{
+ const fragment=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{43}$/.test(fragment))throw Error('missing key');
+ const key=await crypto.subtle.importKey('raw',decode(fragment.replace(/-/g,'+').replace(/_/g,'/')+'='),'AES-GCM',false,['decrypt']);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(iv64)},key,decode(encrypted));
+ const data=JSON.parse(new TextDecoder().decode(plain));
+ const people=['全部',...data.people];
+ let selected='全部';
+ function render(){
+  $('days').replaceChildren();
+  let count=0;
+  for(const day of data.days){
+   const card=el('article','day');
+   const heading=el('h2','dayhead');
+   heading.append(el('span','date',day.date),el('span','weekday',day.weekday));card.append(heading);
+   const events=day.events.filter(e=>selected==='全部'||e[1]===selected);
+   count+=events.length;
+   if(!events.length)card.append(el('p','empty','這天尚無指定行程'));
+   for(const [time,person,task,type] of events){
+    const row=el('div','event'+(type==='待確認'?' pending':''));
+    const body=el('div','event-body');
+    body.append(el('span','who '+colors[person],person),el('p','task',task),el('span','kind',type));
+    row.append(el('span','time',time),body);card.append(row);
+   }
+   $('days').append(card);
+  }
+  $('summary').textContent=selected+' · '+count+' 項安排'+(selected!=='全部'?'（共同待確認事項見下方）':'');
+  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.textContent===selected));
+ }
+ for(const name of people){const b=el('button','',name);b.type='button';b.addEventListener('click',()=>{selected=name;render()});$('filters').append(b);}
+ for(const [when,task] of data.checks){const li=el('li');li.append(el('strong','',when+'｜'),document.createTextNode(task));$('checks').append(li);}
+ $('print').addEventListener('click',()=>window.print());
+ render();$('notice').hidden=true;$('period').hidden=false;$('app').hidden=false;
+}catch(e){$('notice').textContent='無法開啟行程。請使用家人傳來的完整分享連結（包含 # 後面的內容）。';}
+}
+start();
+</script>
+</body>
+</html>
