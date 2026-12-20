@@ -35,96 +35,68 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-
 .task{font-size:16px;font-weight:700;margin:0;overflow-wrap:anywhere}.kind{display:none}.pending .task{color:var(--pending)}
 .empty{color:var(--muted);font-size:14px;margin:16px 0}
 .notes{margin-top:18px;background:var(--note);border-radius:14px;padding:16px}.notes h2{font-size:16px;margin:0 0 8px;color:var(--note-ink)}.notes ul{padding-left:20px;margin:0}.notes li{padding:5px 0;color:var(--note-ink);font-size:14px}.notes strong{font-weight:700}
-.notice{padding:16px;background:var(--paper);border-radius:12px;border:1px solid var(--line);font-size:14px}
+
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
 [hidden]{display:none!important}
-.unlock{max-width:640px;margin:12px 0;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}.unlock label{display:block;font-weight:700;margin-bottom:8px}.unlock input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}.unlock button{margin-top:12px}.unlock small{display:block;color:var(--muted);margin-top:10px}.remember{margin-top:10px;font-size:13px}
+
 @media(min-width:680px){main{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}.days{grid-template-columns:repeat(2,minmax(0,1fr))}.day{padding:18px 18px 6px}}
 @media(min-width:1180px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media print{:root{color-scheme:light;--ink:#1c1c1c;--muted:#333;--paper:#fff;--bg:#fff;--line:#ccc;--green:#222;--note:#fff;--note-ink:#222;--pending:#222}main{padding:0}.controls,footer,.unlock{display:none!important}.days{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.day,.notes{break-inside:avoid;box-shadow:none}.day{padding:10px}.event{padding:7px 0}.task{font-size:13px}.time{font-size:12px}.notes{margin-top:12px;padding:12px}.notes li{font-size:12px}.date{font-size:20px}header{padding:0 0 10px;margin-bottom:10px}}
+@media print{:root{color-scheme:light;--ink:#1c1c1c;--muted:#333;--paper:#fff;--bg:#fff;--line:#ccc;--green:#222;--note:#fff;--note-ink:#222;--pending:#222}main{padding:0}.controls,footer{display:none!important}.days{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.day,.notes{break-inside:avoid;box-shadow:none}.day{padding:10px}.event{padding:7px 0}.task{font-size:13px}.time{font-size:12px}.notes{margin-top:12px;padding:12px}.notes li{font-size:12px}.date{font-size:20px}header{padding:0 0 10px;margin-bottom:10px}}
 </style>
 </head>
 <body>
 <main>
-<header><img class="header-icon" src="icon.svg" alt=""><div><p class="brand">LinFamily</p><h1>家庭照顧行程</h1><p class="period" id="period">2026/12/22（週二）— 12/25（週五）</p></div></header>
-<p id="notice" class="notice" role="status">正在開啟行程…</p>
-<form id="unlock" class="unlock" hidden>
-<label for="share">首次開啟請貼上家人分享的完整行程網址</label>
-<input id="share" type="url" inputmode="url" placeholder="https://linfamily.pages.dev/…" autocomplete="off" required>
-<button type="submit">開啟行程</button>
-<small>行程已加密。解鎖後可選擇記住自己的裝置，之後從 LF App 櫃直接開啟。</small>
-</form>
-<div id="app" hidden>
-<div class="controls"><nav class="filters" aria-label="依家人篩選" id="filters"></nav><button class="print" id="print" type="button">列印</button></div>
-<p class="summary" id="summary" aria-live="polite"></p>
-<section class="days" id="days" aria-label="每日行程"></section>
-<aside class="notes"><h2>需要再確認</h2><ul id="checks"></ul></aside>
-<footer>請將完整連結僅分享給家人。<div><button type="button" class="remember" id="remember">記住本裝置</button> <button type="button" class="remember" id="forget" hidden>清除本裝置記錄</button></div><div id="remember-status" role="status">僅限個人裝置使用記住功能。</div></footer>
-</div>
+<header><img class="header-icon" src="icon.svg" alt=""><div><p class="brand">LinFamily</p><h1>家庭照顧行程</h1><p class="period">2026/12/22（週二）— 12/25（週五）</p></div></header>
+<div class="controls"><nav class="filters" aria-label="依家人篩選" id="filters"><button type="button" aria-pressed="true">全部</button><button type="button" aria-pressed="false">爺爺</button><button type="button" aria-pressed="false">奶奶</button><button type="button" aria-pressed="false">Renee</button></nav><button class="print" id="print" type="button">列印</button></div>
+<p class="summary" id="summary" aria-live="polite">全部 · 14 項安排</p>
+<section class="days" id="days" aria-label="每日行程">
+<article class="day"><h2 class="dayhead"><span class="date">12/22</span><span class="weekday">星期二</span></h2>
+<div class="event" data-person="奶奶"><span class="time">晚上</span><div class="event-body"><span class="who grandma">奶奶</span><p class="task">接小孩</p><span class="kind">接送</span></div></div>
+<div class="event" data-person="Renee"><span class="time">下班後</span><div class="event-body"><span class="who renee">Renee</span><p class="task">前往醫院</p><span class="kind">醫院</span></div></div>
+<div class="event" data-person="爺爺"><span class="time">晚上</span><div class="event-body"><span class="who grandpa">爺爺</span><p class="task">住板橋</p><span class="kind">住宿</span></div></div>
+<p class="empty" hidden>這天尚無指定行程</p></article>
+<article class="day"><h2 class="dayhead"><span class="date">12/23</span><span class="weekday">星期三</span></h2>
+<div class="event" data-person="爺爺"><span class="time">早上 6 點多</span><div class="event-body"><span class="who grandpa">爺爺</span><p class="task">前往醫院</p><span class="kind">醫院</span></div></div>
+<div class="event" data-person="Renee"><span class="time">早上</span><div class="event-body"><span class="who renee">Renee</span><p class="task">送小孩</p><span class="kind">接送</span></div></div>
+<div class="event" data-person="奶奶"><span class="time">晚上</span><div class="event-body"><span class="who grandma">奶奶</span><p class="task">接小孩</p><span class="kind">接送</span></div></div>
+<div class="event" data-person="爺爺"><span class="time">晚上</span><div class="event-body"><span class="who grandpa">爺爺</span><p class="task">住醫院</p><span class="kind">住宿</span></div></div>
+<p class="empty" hidden>這天尚無指定行程</p></article>
+<article class="day"><h2 class="dayhead"><span class="date">12/24</span><span class="weekday">星期四</span></h2>
+<div class="event" data-person="Renee"><span class="time">早上</span><div class="event-body"><span class="who renee">Renee</span><p class="task">送小孩</p><span class="kind">接送</span></div></div>
+<div class="event" data-person="爺爺"><span class="time">白天</span><div class="event-body"><span class="who grandpa">爺爺</span><p class="task">在醫院</p><span class="kind">醫院</span></div></div>
+<div class="event" data-person="奶奶"><span class="time">晚上</span><div class="event-body"><span class="who grandma">奶奶</span><p class="task">接小孩</p><span class="kind">接送</span></div></div>
+<div class="event" data-person="奶奶"><span class="time">晚上</span><div class="event-body"><span class="who grandma">奶奶</span><p class="task">住板橋</p><span class="kind">住宿</span></div></div>
+<p class="empty" hidden>這天尚無指定行程</p></article>
+<article class="day"><h2 class="dayhead"><span class="date">12/25</span><span class="weekday">星期五</span></h2>
+<div class="event" data-person="爺爺"><span class="time">白天</span><div class="event-body"><span class="who grandpa">爺爺</span><p class="task">在醫院</p><span class="kind">醫院</span></div></div>
+<div class="event" data-person="奶奶"><span class="time">時間未定</span><div class="event-body"><span class="who grandma">奶奶</span><p class="task">留在板橋陪孩子</p><span class="kind">照顧</span></div></div>
+<div class="event pending" data-person="共同"><span class="time">時間未定</span><div class="event-body"><span class="who shared">共同</span><p class="task">確認是否可以出院（依醫院通知）</p><span class="kind">待確認</span></div></div>
+<p class="empty" hidden>這天尚無指定行程</p></article>
+</section>
+<aside class="notes"><h2>需要再確認</h2><ul><li><strong>12/22 週二早上｜</strong>孩子由誰送？原行程未指定。</li><li><strong>12/25 週五｜</strong>孩子接送是否需要另外安排？</li><li><strong>12/25 週五｜</strong>若未能出院，確認週五晚上及週末醫院陪伴與孩子照顧安排。</li></ul></aside>
 </main>
 <script>
 'use strict';
-const encrypted='ydBavwhBjI7GOHZdMTdq5YigDkIn8Bgxcpfd99yPQUokpg8j/Cu3/HBiNDgwPdLyCjhGSZpMuQN9PoMBair7NituSlH5YyAlxCfWSEIEWgWgfs6Y7APbJM39L6C4tdQB/W0hEimOEPN8RhTpGAM8pDiBMFrvePW9fahOpBwS9GLNUGwgWh8pJqPNQXeD/K/dGgVZhSL+KakYIFfTHcMdzAMXVdWBGCvK3cSdfi+zHONoa/oymldruxMZs1vRq4FpVUoiTi8HKWinCDh73rBXPN+33sUnf09EdPRb1YdwEgnVrX/HFAuYGu+SThGF0/53g7trGT0baWkJ3m2hZD+HJC+Dbd2letwodb+Dh9qry8EANc2LbGCI3Li6MiEjlZWdciimkUcs3EVyhS9DoJcmEh/S/hVURvcNaVL1qtBm0Bv2RoeIRNPuelgFZhfw4bWMU/BlpljhQr7ky2Ln/UzyBcnWzMCdqKxcLzNzXMMgaRBkzsCyL4P641RyYIhw5jzx5X11/JHZcOrNvvr3jhgyCGi/LEpAy3wm9ljMe62Y22Z1SXzzbXbQ3Mnm/L8SXOsBwe/V21E/NQQfF4lIILcGz4gwKJZOwvxIBYTWWT7VxeKQ0NvuVh7x2rF+6Wusvbm2wwNojPuk/71/S45LnTyCipOhnfn8XeDRUMKGTTdQ+C7lyl5hQG9Y7rG1eTMueXD+Mnl/UXq0Li5Ps/8SA/AZ5K8oNPm3ujB6RglQ3fwTJHlR+T8UGo+9I/Hq+kf4S6RenzZ3MiQUI0JAxxWHE68a/fBDFM2xeYTPdMHGDfKc9E/5NxCgxRZzHTtcAQuvxFpJ+/LuaDB8z86HUsEoXv7d9BXXd2ynhwwkxW3pa7CYz0zUe07HEppwYWv0Z0wuTolyD1z5t//u9jj6bsHzRhZayzX72zgNQZ2o8wELZ8jDP/9lH0YF/gTGTWXYomsDrxcm/XxDAezN13DQmaMAUFvaKFFEVCjbFDFdusgoohukgEw5yZsdD76eGPNaEHFfu1Leaojx8Ve5jqwmQRtylm7Gqy1k3hRRCuGeK29kzLqKKrLNt/dNP2KKkshLNONHjsMoSWeKfKAVOWwoIPbM73TBYJAT2kmlW59kiHsHO1agNSTHF8/FPvfv2JOijzukBsP9tISd6wGIcxTMkwZGApLBlBoiozQa2Zntd4Y9yHFiSU/U26Ubn9BRjEc8lp8hinxXS3gqWpgZ/reQhm3z9+bHemLeddsRiP0GDGaBmp2QtDbJ+i6iWt/R1qpEmNPzS4FTlsEcGPuBr93nNGriRxGV+eLRuhB8oFRxOlJqHo9XU3ML0yPokIi5qSWf/tp08dAynEcco6+jvBvLlFm0K72zhwELBYz3rYio1yBazRqwhqxC8nMnvMlvKt8beKfX1B+7hV8sVwHe3qTIMo4mBtzF9j9Z8TMezCxi5tUAe5s34rACyBGOoxo2Mc6sJn5yHUuZIhn7Pw9CnEH2corMmexde2koBEJ1KzP4n909pdyC/zdhAe5/AlW5STvmF4SiZQ4=', iv64='DACn3zNUDT4IFWvY';
-const $=id=>document.getElementById(id);
-const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
-const colors={'爺爺':'grandpa','奶奶':'grandma','Renee':'renee','共同':'shared'};
-const cacheId='linfamily_family_plan_20261222_key';
-const readSaved=()=>{try{return localStorage.getItem(cacheId)||''}catch(_){return ''}};
-let currentKey='';
-$('unlock').addEventListener('submit',e=>{
- e.preventDefault();
- try{
-  const link=new URL($('share').value.trim());
-  if(link.origin!=='https://linfamily.pages.dev'||!/^\/temp\/family-plan\/?(?:index\.html)?$/.test(link.pathname))throw Error('wrong link');
-  start(link.hash.slice(1));
- }catch(_){$('notice').textContent='請貼上正確的 LinFamily 完整行程網址。';}
-});
-$('remember').addEventListener('click',()=>{
- if(!currentKey)return;
- try{localStorage.setItem(cacheId,currentKey);$('remember').hidden=true;$('forget').hidden=false;$('remember-status').textContent='已記住本裝置，下次可從 App 櫃直接開啟。';}catch(_){$('remember-status').textContent='本裝置無法儲存，請下次再次貼上完整連結。';}
-});
-$('forget').addEventListener('click',()=>{
- try{localStorage.removeItem(cacheId);location.hash='';location.reload();}catch(_){$('remember-status').textContent='無法清除本裝置記錄，請清除瀏覽器網站資料。';}
-});
-async function start(fragment){
-try{
- $('notice').textContent='正在開啟行程…';
- if(!/^[A-Za-z0-9_-]{43}$/.test(fragment))throw Error('missing key');
- const key=await crypto.subtle.importKey('raw',decode(fragment.replace(/-/g,'+').replace(/_/g,'/')+'='),'AES-GCM',false,['decrypt']);
- const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(iv64)},key,decode(encrypted));
- const data=JSON.parse(new TextDecoder().decode(plain));
- const people=['全部',...data.people];
- let selected='全部';
- function render(){
-  $('days').replaceChildren();
-  let count=0;
-  for(const day of data.days){
-   const card=el('article','day');
-   const heading=el('h2','dayhead');
-   heading.append(el('span','date',day.date),el('span','weekday',day.weekday));card.append(heading);
-   const events=day.events.filter(e=>selected==='全部'||e[1]===selected||e[1]==='共同');
-   count+=events.filter(e=>selected==='全部'||e[1]===selected).length;
-   if(!events.some(e=>selected==='全部'||e[1]===selected))card.append(el('p','empty','這天尚無指定行程'));
-   for(const [time,person,task,type] of events){
-    const row=el('div','event'+(type==='待確認'?' pending':''));
-    const body=el('div','event-body');
-    body.append(el('span','who '+colors[person],person),el('p','task',task),el('span','kind',type));
-    row.append(el('span','time',time),body);card.append(row);
-   }
-   $('days').append(card);
+const filters = [...document.querySelectorAll('#filters button')];
+const days = [...document.querySelectorAll('.day')];
+const summary = document.getElementById('summary');
+function select(person) {
+ let count = 0;
+ for (const day of days) {
+  let assigned = 0;
+  for (const row of day.querySelectorAll('.event')) {
+   const match = person === '全部' || row.dataset.person === person;
+   row.hidden = !match && row.dataset.person !== '共同';
+   if (match) assigned++;
   }
-  $('summary').textContent=selected+' · '+count+' 項安排'+(selected!=='全部'?'（另列共同待確認事項）':'');
-  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.textContent===selected));
+  count += assigned;
+  day.querySelector('.empty').hidden = assigned > 0;
  }
- for(const name of people){const b=el('button','',name);b.type='button';b.addEventListener('click',()=>{selected=name;render()});$('filters').append(b);}
- for(const [when,task] of data.checks){const li=el('li');li.append(el('strong','',when+'｜'),document.createTextNode(task));$('checks').append(li);}
- $('print').addEventListener('click',()=>window.print());
- render();currentKey=fragment;$('notice').hidden=true;$('unlock').hidden=true;$('share').value='';$('period').hidden=false;$('app').hidden=false;
- $('remember').hidden=readSaved()===currentKey;$('forget').hidden=readSaved()!==currentKey;
-}catch(e){$('notice').textContent='請使用家人傳來的完整分享連結（包含 # 後面的內容）。';$('unlock').hidden=false;}
+ for (const button of filters) button.setAttribute('aria-pressed', String(button.textContent === person));
+ summary.textContent = person + ' · ' + count + ' 項安排' + (person !== '全部' ? '（另列共同待確認事項）' : '');
 }
-start(location.hash.slice(1)||readSaved());
+for (const button of filters) button.addEventListener('click', () => select(button.textContent));
+document.getElementById('print').addEventListener('click', () => window.print());
 </script>
 </body>
 </html>
