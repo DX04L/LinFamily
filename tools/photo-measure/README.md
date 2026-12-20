@@ -5,6 +5,10 @@
 - 狀態：第一階段原型（照片量測）。已有單元測試與桌機瀏覽器模擬手機測試；**尚未在真手機上驗證，尚未做準確度測試**。
 - 規格與交接：Photo Measure 專案的 `AR-Measure-WebApp-Handoff.md`（交接文件中的 M2 參考物模式）。
 
+## LF App 櫃
+
+首頁 `index.html` 以 `PHOTO_MEASURE` 一次性 seed 加入「照片量尺」格子，`open:false`（先只有 Superuser 看得到，試用後再在 App 櫃改開放）。圖示欄空白時自動用 `icon.svg`。
+
 ## 用法
 
 1. 選照片或拍照。照片裡要有已知尺寸的參考物，而且和要量的東西在同一平面。
@@ -18,6 +22,7 @@
 | 檔案 | 內容 |
 |---|---|
 | `index.html` | 頁面 |
+| `icon.svg` | App 圖示：PM 字樣，P 的直筆畫成尺 |
 | `css/photo-measure.css` | 樣式（手機直式優先，橫式改為左右排） |
 | `js/geometry.js` | 純幾何：比例尺、四點 homography、量測、格式化。Node 也能載入 |
 | `js/viewer.js` | 畫布：顯示照片、點選、拖曳、放大鏡、縮放平移 |

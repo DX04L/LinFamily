@@ -3,6 +3,7 @@ const html=fs.readFileSync(new URL('file://'+__dirname+'/../../index.html'),'utf
 const match=html.match(/const SECOND_BRAIN = (\{[^\n]+\});/);
 const health=html.match(/const HEALTH = (\{[^\n]+\});/)[1];
 const christmas=html.match(/const CHRISTMAS_READING = (\{[^\n]+\});/);
+const photoMeasure=html.match(/const PHOTO_MEASURE = (\{[^\n]+\});/)[1];
 const fn=html.slice(html.indexOf('    function fromCloud(d)'),html.indexOf('    function seedIfNeeded()'));
 const g3=html.match(/    const HANNAH_G3 = \{[^\n]+\};/)[0];
 const r0=html.indexOf('    function isRetiredHannah'),r1=html.indexOf('\n    function ',html.indexOf('    function swapRetired')+10);
@@ -12,8 +13,8 @@ assert.ok(match&&christmas&&fn.includes('SECOND_BRAIN')&&g3&&retired.includes('s
 const hymn=html.match(/const HYMN_SYSTEM = (\{[^\n]+\});/)[1];
 const aiEbook=html.match(/const AI_EBOOK = (\{[^\n]+\});/)[1];
 const arcade=html.split("\n").filter(l=>/function is(?:RetroArcade|ArcadeLegacy)\(/.test(l)).join("\n");
-const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const HEALTH="+health+";const AI_EBOOK="+aiEbook+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
-const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder','ai-ebook-reader']};
+const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const PHOTO_MEASURE="+photoMeasure+";const HEALTH="+health+";const AI_EBOOK="+aiEbook+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
+const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder','ai-ebook-reader','photo-measure']};
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('private cabinet seed preserves existing positions and opens inside LF',()=>{const r=plain(seed(base));assert.deepEqual(r.items[0],base.items[0]);const a=r.items[1];assert.equal(a.id,'second-brain');assert.equal(a.open,false);assert.equal(a.openMode,'inside');assert.equal(a.embeddable,true);assert.ok(r.seeded.includes(a.id));assert.equal(r.items.length,2);assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,2);assert.equal(plain(seed({items:base.items,seeded:r.seeded})).items.length,1)});
 test('existing entry by URL is preserved',()=>{const entry={id:'custom',name:'Custom',url:'https://second-brain-portal.darren710404.workers.dev',pos:8};const r=plain(seed({...base,items:[...base.items,entry]}));assert.deepEqual(r.items,[...base.items,entry]);});
@@ -168,4 +169,16 @@ test('AI eBook Reader is seeded once, owner-only, without moving existing apps',
  assert.ok(a);assert.equal(a.open,false);assert.equal(a.icon,'app-icons/ai-ebook-reader.v1.svg');
  assert.deepEqual(r.items.find(x=>x.id==='old'),base.items[0]);assert.ok(r.seeded.includes('ai-ebook-reader'));
  assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.filter(x=>x.id==='ai-ebook-reader').length,1);
+});
+
+test('Photo Measure has a one-time private seed with its own icon and keeps existing tiles',()=>{
+ const without={...base,seeded:base.seeded.filter(id=>id!=='photo-measure').concat('second-brain')};
+ const r=plain(seed(without));
+ const pm=r.items.find(a=>a.id==='photo-measure');
+ assert.deepEqual(r.items[0],base.items[0]);
+ assert.equal(pm.url,'tools/photo-measure/');assert.equal(pm.icon,'tools/photo-measure/icon.svg');assert.equal(pm.open,false);
+ assert.ok(r.seeded.includes('photo-measure'));
+ assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,r.items.length);
+ const saved={id:'mine',name:'Mine',url:'tools/photo-measure/',pos:9};
+ assert.deepEqual(plain(seed({...without,items:[...base.items,saved]})).items,[...base.items,saved]);
 });
