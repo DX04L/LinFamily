@@ -374,9 +374,6 @@
     #lfApps.is-editing .slot-empty { visibility:visible; }
     @media (max-width:639px) { footer { display:none; } }
     footer { text-align:center; font-size:11px; color:var(--muted); padding:14px 0 calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--border); }
-    /* 與 DX 分頁列同高（從瀏覽器視窗頂端算）：DX 頂部有 47px 的 Header（46px＋1px 底線），再加 #dx-main 上邊距（手機 16px、桌機 30px）。LF 沒有這個 Header，所以在這裡補上同樣的距離。 */
-    @media (min-width:640px) { main { padding-top:47px; } }
-    @media (max-width:639px) { main { padding-top:63px; } }
   </style>
   <script src="https://clc-dx04.pages.dev/open-external.js?v=1"></script><!-- LINE／FB／IG 內建瀏覽器改用預設瀏覽器開啟 -->
 </head>
