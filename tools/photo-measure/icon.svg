@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Photo Measure">
   <rect width="100" height="100" rx="20" fill="#00262b"/>
-  <rect x="5" y="5" width="90" height="90" rx="16" fill="none" stroke="#3fe0d0" stroke-width="2.5"/>
   <!-- P: the stem is a ruler with tick marks -->
-  <rect x="18" y="30" width="12" height="44" fill="#3fe0d0"/>
+  <rect x="18" y="30" width="12" height="44" fill="#F7C66A"/>
   <g stroke="#00262b" stroke-width="1.6"><line x1="24" y1="33" x2="30" y2="33"/><line x1="26.5" y1="38" x2="30" y2="38"/><line x1="24" y1="43" x2="30" y2="43"/><line x1="26.5" y1="48" x2="30" y2="48"/><line x1="24" y1="53" x2="30" y2="53"/><line x1="26.5" y1="58" x2="30" y2="58"/><line x1="24" y1="63" x2="30" y2="63"/><line x1="26.5" y1="68" x2="30" y2="68"/></g>
   <path d="M30 34H37.5A10 10 0 0 1 37.5 54H30" fill="none" stroke="#3fe0d0" stroke-width="8"/>
   <!-- M -->
