@@ -795,6 +795,7 @@
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/kids-bank-icon.svg?v=2' };
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'temp/2026christmas-hannah/', icon: 'temp/2026christmas-hannah/icon.svg', open: true };
+    const FAMILY_PLAN = { id: 'family-plan-20261222', name: '家庭照顧行程', url: 'https://linfamily.pages.dev/temp/family-plan/', icon: 'temp/family-plan/icon.svg', open: false, minRole: 'superuser', openMode: 'external' };
     const PHOTO_MEASURE = { id: 'photo-measure', name: '照片量尺', url: 'tools/photo-measure/', icon: 'tools/photo-measure/icon.svg', open: false };
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
@@ -1469,6 +1470,16 @@
           const occupied = new Set(items.map(a => a.pos));
           let pos = 0; while (occupied.has(pos)) pos++;
           items = items.concat({ ...PHOTO_MEASURE, pos });
+        }
+        changed = true;
+      }
+      // Temporary family plan: seed only the public entry metadata, never the private unlock link.
+      if (!seeded.has(FAMILY_PLAN.id)) {
+        seeded.add(FAMILY_PLAN.id);
+        if (!items.some(a => a.id === FAMILY_PLAN.id || /(?:^|\/)temp\/family-plan\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
+          const occupied = new Set(items.map(a => a.pos));
+          let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ ...FAMILY_PLAN, pos });
         }
         changed = true;
       }

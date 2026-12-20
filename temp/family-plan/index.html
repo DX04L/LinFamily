@@ -38,18 +38,25 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
 [hidden]{display:none!important}
 @media(max-width:680px){.days{grid-template-columns:1fr}.day{padding:16px 17px 8px}.event{grid-template-columns:92px 1fr}.controls{gap:7px}.filters button{padding:8px 14px}.print{padding:8px 12px}.task{font-size:17px}}
 @media print{body{background:#fff}main{padding:0}.controls,footer{display:none}.days{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.day,.notes{break-inside:avoid;box-shadow:none}.day{padding:10px}.event{padding:7px 0}.task{font-size:13px}.time{font-size:11px}.notes{margin-top:12px;padding:12px}.notes li{font-size:12px}h1{font-size:27px}.date{font-size:25px}header{padding:0 0 10px;margin-bottom:10px}}
+.unlock{margin:12px 0;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:18px}.unlock label{display:block;font-weight:600;margin-bottom:8px}.unlock input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fff}.unlock button{margin-top:12px}.unlock small{display:block;color:var(--muted);margin-top:10px}.remember{margin-top:10px;font-size:13px}.remember[hidden]{display:none!important}@media print{.remember,.unlock{display:none!important}}
 </style>
 </head>
 <body>
 <main>
 <header><div class="brand">LinFamily</div><h1>家庭照顧行程</h1><p class="period" id="period" hidden>2026 年 12 月 22 日（週二）— 25 日（週五）</p></header>
 <p id="notice" class="notice" role="status">正在開啟行程…</p>
+<form id="unlock" class="unlock" hidden>
+<label for="share">首次開啟請貼上家人分享的完整行程網址</label>
+<input id="share" type="url" inputmode="url" placeholder="https://linfamily.pages.dev/…" autocomplete="off" required>
+<button type="submit">開啟行程</button>
+<small>行程已加密。解鎖後可選擇記住自己的裝置，之後從 LF App 櫃直接開啟。</small>
+</form>
 <div id="app" hidden>
 <div class="controls"><nav class="filters" aria-label="依家人篩選" id="filters"></nav><button class="print" id="print" type="button">列印</button></div>
 <p class="summary" id="summary" aria-live="polite"></p>
 <section class="days" id="days" aria-label="每日行程"></section>
 <aside class="notes"><h2>需要再確認</h2><ul id="checks"></ul></aside>
-<footer>請將完整連結僅分享給家人。</footer>
+<footer>請將完整連結僅分享給家人。<div><button type="button" class="remember" id="remember">記住本裝置</button> <button type="button" class="remember" id="forget" hidden>清除本裝置記錄</button></div><div id="remember-status" role="status">僅限個人裝置使用記住功能。</div></footer>
 </div>
 </main>
 <script>
@@ -59,9 +66,27 @@ const $=id=>document.getElementById(id);
 const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const colors={'爺爺':'grandpa','奶奶':'grandma','Renee':'renee','共同':'shared'};
-async function start(){
+const cacheId='linfamily_family_plan_20261222_key';
+const readSaved=()=>{try{return localStorage.getItem(cacheId)||''}catch(_){return ''}};
+let currentKey='';
+$('unlock').addEventListener('submit',e=>{
+ e.preventDefault();
+ try{
+  const link=new URL($('share').value.trim());
+  if(link.origin!=='https://linfamily.pages.dev'||!/^\/temp\/family-plan\/?(?:index\.html)?$/.test(link.pathname))throw Error('wrong link');
+  start(link.hash.slice(1));
+ }catch(_){$('notice').textContent='請貼上正確的 LinFamily 完整行程網址。';}
+});
+$('remember').addEventListener('click',()=>{
+ if(!currentKey)return;
+ try{localStorage.setItem(cacheId,currentKey);$('remember').hidden=true;$('forget').hidden=false;$('remember-status').textContent='已記住本裝置，下次可從 App 櫃直接開啟。';}catch(_){$('remember-status').textContent='本裝置無法儲存，請下次再次貼上完整連結。';}
+});
+$('forget').addEventListener('click',()=>{
+ try{localStorage.removeItem(cacheId);location.hash='';location.reload();}catch(_){$('remember-status').textContent='無法清除本裝置記錄，請清除瀏覽器網站資料。';}
+});
+async function start(fragment){
 try{
- const fragment=location.hash.slice(1);
+ $('notice').textContent='正在開啟行程…';
  if(!/^[A-Za-z0-9_-]{43}$/.test(fragment))throw Error('missing key');
  const key=await crypto.subtle.importKey('raw',decode(fragment.replace(/-/g,'+').replace(/_/g,'/')+'='),'AES-GCM',false,['decrypt']);
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(iv64)},key,decode(encrypted));
@@ -92,10 +117,11 @@ try{
  for(const name of people){const b=el('button','',name);b.type='button';b.addEventListener('click',()=>{selected=name;render()});$('filters').append(b);}
  for(const [when,task] of data.checks){const li=el('li');li.append(el('strong','',when+'｜'),document.createTextNode(task));$('checks').append(li);}
  $('print').addEventListener('click',()=>window.print());
- render();$('notice').hidden=true;$('period').hidden=false;$('app').hidden=false;
-}catch(e){$('notice').textContent='無法開啟行程。請使用家人傳來的完整分享連結（包含 # 後面的內容）。';}
+ render();currentKey=fragment;$('notice').hidden=true;$('unlock').hidden=true;$('share').value='';$('period').hidden=false;$('app').hidden=false;
+ $('remember').hidden=readSaved()===currentKey;$('forget').hidden=readSaved()!==currentKey;
+}catch(e){$('notice').textContent='請使用家人傳來的完整分享連結（包含 # 後面的內容）。';$('unlock').hidden=false;}
 }
-start();
+start(location.hash.slice(1)||readSaved());
 </script>
 </body>
 </html>
