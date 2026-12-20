@@ -20,7 +20,10 @@ test('editor and desktop use the same effective icon, including old managed reco
  const def=home.match(/const HANNAH_BANK = [^\n]+/)[0];
  const context={bookwormDesktopIcon:u=>u==='bookworm'?'bookworm.png':'',isGoogleIcon:u=>String(u).includes('google.com/s2/favicons'),window:{clcAppEntries:{libraryIcon:u=>u==='library'?'library.svg':''}},SECOND_BRAIN:{icon:'app-icons/second-brain.v1.svg'}};
  const xmas=home.match(/const CHRISTMAS_READING = [^\n]+/)[0];
- const resolve=vm.runInNewContext(def+';'+xmas+';'+code+';effectiveAppIcon',context);
+ const pm=home.match(/const PHOTO_MEASURE = [^\n]+/)[0];
+ const resolve=vm.runInNewContext(def+';'+xmas+';'+pm+';'+code+';effectiveAppIcon',context);
+ for(const app of [{id:'photo-measure',url:'tools/photo-measure/',icon:''},{id:'x',url:'tools/photo-measure',icon:'https://google.com/s2/favicons'}])assert.equal(resolve(app),'tools/photo-measure/icon.svg');
+ assert.equal(resolve({id:'photo-measure',url:'tools/photo-measure/',icon:'mine.png'}),'mine.png');
  for(const icon of ['', 'old.png', 'https://google.com/s2/favicons'])assert.equal(resolve({id:'hannah-bank',url:'Hannah/bank/',icon}),'Hannah/bank/kids-bank-icon.svg?v=2');
  assert.equal(resolve({id:'custom',url:'elsewhere',icon:'custom.png'}),'custom.png');
  assert.equal(resolve({url:'bookworm',icon:'old.png'}),'bookworm.png');

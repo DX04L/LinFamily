@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>照片量尺 · Photo Measure</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="css/photo-measure.css?v=1">
+</head>
+<body>
+<header class="bar">
+  <a class="icon-btn" href="../../" aria-label="回 LF 首頁">‹</a>
+  <h1>照片量尺 <small>第一階段</small></h1>
+  <label class="btn primary" for="pick">選照片</label>
+  <label class="btn" for="shoot">拍照</label>
+  <input id="pick" type="file" accept="image/*" hidden>
+  <input id="shoot" type="file" accept="image/*" capture="environment" hidden>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="照片">
+    <canvas id="canvas" aria-label="點照片放置量測點，拖曳點可微調，兩指縮放"></canvas>
+    <canvas id="loupe" class="loupe" hidden aria-hidden="true"></canvas>
+    <div id="empty" class="empty">
+      <p><strong>先選一張照片</strong></p>
+      <p>照片裡要有一個已知尺寸的東西（例如信用卡、A4 紙、窗框），並且和要量的東西在同一個平面上。</p>
+    </div>
+    <div class="zoom" role="group" aria-label="縮放">
+      <button type="button" class="icon-btn" data-zoom="in" aria-label="放大">＋</button>
+      <button type="button" class="icon-btn" data-zoom="out" aria-label="縮小">－</button>
+      <button type="button" class="icon-btn" data-zoom="fit" aria-label="整張顯示">⤢</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="量測設定">
+    <div class="seg" role="radiogroup" aria-label="參考方式">
+      <button type="button" role="radio" data-mode="line">參考線段</button>
+      <button type="button" role="radio" data-mode="rect">參考矩形（透視校正）</button>
+    </div>
+
+    <p id="hint" class="hint" role="status" aria-live="polite"></p>
+
+    <fieldset class="ref">
+      <legend>參考物尺寸</legend>
+      <label>常用參考物
+        <select id="preset"></select>
+      </label>
+      <div class="row" data-for="line">
+        <label>長度（cm）<input id="len" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例如 8.56"></label>
+      </div>
+      <div class="row" data-for="rect">
+        <label>寬（cm）<input id="w" type="number" inputmode="decimal" min="0" step="0.1" placeholder="水平那邊"></label>
+        <label>高（cm）<input id="h" type="number" inputmode="decimal" min="0" step="0.1" placeholder="垂直那邊"></label>
+      </div>
+    </fieldset>
+
+    <div class="row tools">
+      <label class="unit">單位
+        <select id="unit"><option value="cm">cm</option><option value="mm">mm</option><option value="m">m</option></select>
+      </label>
+      <button type="button" class="btn" id="undo">復原</button>
+      <button type="button" class="btn" id="clear">清除量測</button>
+      <button type="button" class="btn" id="reset">重設參考</button>
+    </div>
+
+    <ol id="results" class="results" aria-label="量測結果"></ol>
+
+    <details class="tips">
+      <summary>怎樣量比較準</summary>
+      <ul>
+        <li>參考物越大越好，最好和要量的東西差不多長。</li>
+        <li>參考物和要量的東西要在同一個平面（例如都貼在同一面牆）。不在同一平面會有誤差。</li>
+        <li>斜著拍時用「參考矩形」，點參考物的四個角，程式會做透視校正。</li>
+        <li>點完後拖曳點可以微調，左上或右上會出現放大鏡。兩指可縮放照片。</li>
+        <li>照片只在你的手機裡處理，不會上傳。</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/geometry.js?v=1"></script>
+<script src="js/viewer.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>

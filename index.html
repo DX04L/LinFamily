@@ -798,6 +798,7 @@
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/kids-bank-icon.svg?v=2' };
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'temp/2026christmas-hannah/', icon: 'temp/2026christmas-hannah/icon.svg', open: true };
+    const PHOTO_MEASURE = { id: 'photo-measure', name: '照片量尺', url: 'tools/photo-measure/', icon: 'tools/photo-measure/icon.svg', open: false };
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'app-icons/second-brain.v1.svg', open: false, openMode: 'inside', embeddable: true };
@@ -1017,6 +1018,8 @@
       if (app.id === HANNAH_BANK.id) icon = HANNAH_BANK.icon;
       // 聖誕朗讀：雲端存的圖示欄是空白（2026-12-20 Henry 編輯畫面），自動抓取找不到 → 用本頁圖示；自訂圖示不受影響
       if ((!icon || isGoogleIcon(icon) || /(?:^|\/)temp\/icon\.svg(?:[?#]|$)/.test(icon)) && (app.id === CHRISTMAS_READING.id || /^(?:\.?\/)?temp\/2026christmas-hannah\/?(?:index\.html)?(?:[?#].*)?$/.test(String(app.url || '').trim()))) icon = CHRISTMAS_READING.icon;
+      // 照片量尺：圖示欄空白或抓不到時用本頁圖示（避免聖誕朗讀那種空白格子）；自訂圖示不受影響
+      if ((!icon || isGoogleIcon(icon)) && (app.id === PHOTO_MEASURE.id || /^(?:\.?\/)?tools\/photo-measure\/?(?:index\.html)?(?:[?#].*)?$/.test(String(app.url || '').trim()))) icon = PHOTO_MEASURE.icon;
       // Repair the historical Second Brain icon URL, including already-saved cabinet records.
       if (icon === 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg' || (app.id === 'second-brain' && (!icon || icon === 'app-icons/second-brain.png' || isGoogleIcon(icon)))) icon = SECOND_BRAIN.icon;
       return isGoogleIcon(icon) ? '' : icon;
@@ -1463,6 +1466,16 @@
           const occupied = new Set(items.map(a => a.pos));
           let pos = 0; while (occupied.has(pos)) pos++;
           items = items.concat({ ...REMINDER, pos });
+        }
+        changed = true;
+      }
+      // 照片量尺 2026-12-20：Henry 先試用（open:false＝只有 Superuser 看得到），之後在 App 櫃改開放；一次性 seed，保留既有格子與刪除標記。
+      if (!seeded.has(PHOTO_MEASURE.id)) {
+        seeded.add(PHOTO_MEASURE.id);
+        if (!items.some(a => a.id === PHOTO_MEASURE.id || /(?:^|\/)tools\/photo-measure\/?(?:index\.html)?(?:[?#].*)?$/.test(String(a.url || '')))) {
+          const occupied = new Set(items.map(a => a.pos));
+          let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ ...PHOTO_MEASURE, pos });
         }
         changed = true;
       }
