@@ -9,41 +9,44 @@
 <title>家庭行程 · LinFamily</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
-:root{color-scheme:light;--ink:#37463e;--muted:#6a746b;--paper:#fffdf8;--bg:#f4f0e7;--line:#e1dbce;--green:#3b6151}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
-main{max-width:1000px;margin:auto;padding:clamp(19px,4vw,40px) clamp(15px,4vw,32px) 50px}
-header{padding:6px 2px 22px;border-bottom:1px solid var(--line);margin-bottom:20px}
-.brand{font:600 13px Georgia,serif;color:var(--green);letter-spacing:.12em}
-h1{font-family:Georgia,"Noto Serif TC","Songti TC",serif;font-weight:600;font-size:clamp(30px,6vw,46px);line-height:1.2;margin:12px 0 8px;letter-spacing:.06em} .period{margin:0;color:var(--muted);font-size:16px}
-.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+@font-face{font-family:"CLC Arial";src:local("Arial");font-weight:100 549}
+@font-face{font-family:"CLC Arial";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:550 1000}
+:root{color-scheme:light;--ink:#243b33;--muted:#5e6b64;--paper:#fffdf9;--bg:#f5f1e9;--line:#e3ddd2;--green:#3d6957;--selected:#3d6957;--selected-text:#fff;--note:#eee7d9;--note-ink:#5b4b34;--grandpa-bg:#e0eee5;--grandpa-text:#345b44;--grandma-bg:#f4e4da;--grandma-text:#86533f;--renee-bg:#e4e7f1;--renee-text:#4b5378;--shared-bg:#f2e6ce;--shared-text:#765221;--pending:#895522}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e9f0eb;--muted:#b5c5bb;--paper:#242e29;--bg:#18211d;--line:#435147;--green:#a6cfb8;--selected:#a6cfb8;--selected-text:#17251e;--note:#35352a;--note-ink:#eee1c5;--grandpa-bg:#364f40;--grandpa-text:#cce5d2;--grandma-bg:#513f35;--grandma-text:#f2cab7;--renee-bg:#3d425d;--renee-text:#d8dcf4;--shared-bg:#554834;--shared-text:#f5d8a1;--pending:#f0c78b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"CLC Arial",Arial,"Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+main{width:100%;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:14px;padding:0 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.header-icon{width:52px;height:52px;border-radius:13px;flex-shrink:0}.brand{font-size:12px;color:var(--muted);font-weight:400;margin:0 0 3px}
+h1{font:700 24px/1.25 "CLC Arial",Arial,"Microsoft JhengHei","PingFang TC",sans-serif;margin:0 0 6px;letter-spacing:0}.period{margin:0;color:var(--muted);font-size:14px;font-weight:400}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
-button{font:inherit;color:var(--green);background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:8px 17px;min-height:44px;cursor:pointer;font-weight:600}
-button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
-button:focus-visible{outline:3px solid #b3834c;outline-offset:2px}
-.print{font-size:14px;background:transparent}
-.summary{font-size:14px;color:var(--muted);margin:0 0 12px}
-.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.day{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:19px 21px 9px;min-width:0;box-shadow:0 4px 12px #55402308}
-.dayhead{display:flex;align-items:baseline;gap:12px;margin-bottom:9px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.date{font-family:Georgia,serif;font-size:32px;font-weight:400;line-height:1.1;color:var(--green)}.weekday{font-weight:600;font-size:16px}
-.event{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:13px 0;align-items:start;border-bottom:1px solid #ebe6dc}.event:last-child{border:0}
-.time{font-size:13px;font-weight:600;color:var(--muted);padding-top:3px}
-.event-body{min-width:0}.who{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px;line-height:1.3;margin-bottom:5px}
-.grandpa{background:#dfebe1;color:#34573f}.grandma{background:#f1dfd6;color:#8a4d3c}.renee{background:#e3e6f1;color:#4b527c}.shared{background:#f4e6cc;color:#775420}
-.task{font-size:17px;font-weight:600;margin:0;overflow-wrap:anywhere}.kind{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}.pending .task{color:#8b5928}
+button{font:700 14px/1.4 "CLC Arial",Arial,"Microsoft JhengHei","PingFang TC",sans-serif;color:var(--green);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--selected);color:var(--selected-text);border-color:var(--selected)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.print{font-weight:400;background:transparent}.summary{font-size:13px;color:var(--muted);margin:0 0 12px}
+.days{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 16px 6px;min-width:0}
+.dayhead{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.date{font-size:26px;font-weight:700;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}.weekday{font-weight:700;font-size:16px}
+.event{display:grid;grid-template-columns:minmax(72px,31%) minmax(0,1fr);gap:12px;padding:12px 0;align-items:start;border-bottom:1px solid var(--line)}.event:last-child{border:0}
+.time{font-size:13px;font-weight:400;color:var(--muted);padding-top:3px}
+.event-body{min-width:0}.who{display:inline-flex;align-items:center;font-size:13px;font-weight:700;border-radius:6px;padding:4px 8px;line-height:1.3;margin-bottom:5px}
+.grandpa{background:var(--grandpa-bg);color:var(--grandpa-text)}.grandma{background:var(--grandma-bg);color:var(--grandma-text)}.renee{background:var(--renee-bg);color:var(--renee-text)}.shared{background:var(--shared-bg);color:var(--shared-text)}
+.task{font-size:16px;font-weight:700;margin:0;overflow-wrap:anywhere}.kind{display:none}.pending .task{color:var(--pending)}
 .empty{color:var(--muted);font-size:14px;margin:16px 0}
-.notes{margin-top:20px;background:#ede5d5;border-radius:18px;padding:18px 22px}.notes h2{font-size:18px;margin:0 0 6px;color:#574e3b}.notes ul{padding-left:20px;margin:0}.notes li{padding:5px 0;color:#574e3b;font-size:15px}.notes strong{font-weight:700}
-.notice{padding:20px;background:var(--paper);border-radius:16px;border:1px solid var(--line);font-size:16px}
-footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+.notes{margin-top:18px;background:var(--note);border-radius:14px;padding:16px}.notes h2{font-size:16px;margin:0 0 8px;color:var(--note-ink)}.notes ul{padding-left:20px;margin:0}.notes li{padding:5px 0;color:var(--note-ink);font-size:14px}.notes strong{font-weight:700}
+.notice{padding:16px;background:var(--paper);border-radius:12px;border:1px solid var(--line);font-size:14px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
 [hidden]{display:none!important}
-@media(max-width:680px){.days{grid-template-columns:1fr}.day{padding:16px 17px 8px}.event{grid-template-columns:92px 1fr}.controls{gap:7px}.filters button{padding:8px 14px}.print{padding:8px 12px}.task{font-size:17px}}
-@media print{body{background:#fff}main{padding:0}.controls,footer{display:none}.days{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.day,.notes{break-inside:avoid;box-shadow:none}.day{padding:10px}.event{padding:7px 0}.task{font-size:13px}.time{font-size:11px}.notes{margin-top:12px;padding:12px}.notes li{font-size:12px}h1{font-size:27px}.date{font-size:25px}header{padding:0 0 10px;margin-bottom:10px}}
-.unlock{margin:12px 0;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:18px}.unlock label{display:block;font-weight:600;margin-bottom:8px}.unlock input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fff}.unlock button{margin-top:12px}.unlock small{display:block;color:var(--muted);margin-top:10px}.remember{margin-top:10px;font-size:13px}.remember[hidden]{display:none!important}@media print{.remember,.unlock{display:none!important}}
+.unlock{max-width:640px;margin:12px 0;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}.unlock label{display:block;font-weight:700;margin-bottom:8px}.unlock input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}.unlock button{margin-top:12px}.unlock small{display:block;color:var(--muted);margin-top:10px}.remember{margin-top:10px;font-size:13px}
+@media(min-width:680px){main{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}.days{grid-template-columns:repeat(2,minmax(0,1fr))}.day{padding:18px 18px 6px}}
+@media(min-width:1180px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{:root{color-scheme:light;--ink:#1c1c1c;--muted:#333;--paper:#fff;--bg:#fff;--line:#ccc;--green:#222;--note:#fff;--note-ink:#222;--pending:#222}main{padding:0}.controls,footer,.unlock{display:none!important}.days{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.day,.notes{break-inside:avoid;box-shadow:none}.day{padding:10px}.event{padding:7px 0}.task{font-size:13px}.time{font-size:12px}.notes{margin-top:12px;padding:12px}.notes li{font-size:12px}.date{font-size:20px}header{padding:0 0 10px;margin-bottom:10px}}
 </style>
 </head>
 <body>
 <main>
-<header><div class="brand">LinFamily</div><h1>家庭照顧行程</h1><p class="period" id="period" hidden>2026 年 12 月 22 日（週二）— 25 日（週五）</p></header>
+<header><img class="header-icon" src="icon.svg" alt=""><div><p class="brand">LinFamily</p><h1>家庭照顧行程</h1><p class="period" id="period">2026/12/22（週二）— 12/25（週五）</p></div></header>
 <p id="notice" class="notice" role="status">正在開啟行程…</p>
 <form id="unlock" class="unlock" hidden>
 <label for="share">首次開啟請貼上家人分享的完整行程網址</label>
@@ -100,9 +103,9 @@ try{
    const card=el('article','day');
    const heading=el('h2','dayhead');
    heading.append(el('span','date',day.date),el('span','weekday',day.weekday));card.append(heading);
-   const events=day.events.filter(e=>selected==='全部'||e[1]===selected);
-   count+=events.length;
-   if(!events.length)card.append(el('p','empty','這天尚無指定行程'));
+   const events=day.events.filter(e=>selected==='全部'||e[1]===selected||e[1]==='共同');
+   count+=events.filter(e=>selected==='全部'||e[1]===selected).length;
+   if(!events.some(e=>selected==='全部'||e[1]===selected))card.append(el('p','empty','這天尚無指定行程'));
    for(const [time,person,task,type] of events){
     const row=el('div','event'+(type==='待確認'?' pending':''));
     const body=el('div','event-body');
@@ -111,7 +114,7 @@ try{
    }
    $('days').append(card);
   }
-  $('summary').textContent=selected+' · '+count+' 項安排'+(selected!=='全部'?'（共同待確認事項見下方）':'');
+  $('summary').textContent=selected+' · '+count+' 項安排'+(selected!=='全部'?'（另列共同待確認事項）':'');
   for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.textContent===selected));
  }
  for(const name of people){const b=el('button','',name);b.type='button';b.addEventListener('click',()=>{selected=name;render()});$('filters').append(b);}
