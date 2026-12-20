@@ -1015,8 +1015,8 @@
       let icon = bookwormDesktopIcon(app.url) || String(app.icon || app.iconUrl || '').trim() || window.clcAppEntries?.libraryIcon?.(app.url, app.name) || '';
       // Managed family-bank tile: old saved cabinet/desktop icons cannot mask the shared identity.
       if (app.id === HANNAH_BANK.id) icon = HANNAH_BANK.icon;
-      // 聖誕朗讀：舊存的空白、Google favicon 或舊路徑圖示一律改用本頁圖示（2026-12-20 Henry 回報仍顯示「聖」字）
-      if (app.id === CHRISTMAS_READING.id) icon = CHRISTMAS_READING.icon;
+      // 聖誕朗讀：雲端存的圖示欄是空白（2026-12-20 Henry 編輯畫面），自動抓取找不到 → 用本頁圖示；自訂圖示不受影響
+      if ((!icon || isGoogleIcon(icon) || /(?:^|\/)temp\/icon\.svg(?:[?#]|$)/.test(icon)) && (app.id === CHRISTMAS_READING.id || /^(?:\.?\/)?temp\/2026christmas-hannah\/?(?:index\.html)?(?:[?#].*)?$/.test(String(app.url || '').trim()))) icon = CHRISTMAS_READING.icon;
       // Repair the historical Second Brain icon URL, including already-saved cabinet records.
       if (icon === 'https://clc-dx04.pages.dev/shared/icons/second-brain.v1.svg' || (app.id === 'second-brain' && (!icon || icon === 'app-icons/second-brain.png' || isGoogleIcon(icon)))) icon = SECOND_BRAIN.icon;
       return isGoogleIcon(icon) ? '' : icon;
