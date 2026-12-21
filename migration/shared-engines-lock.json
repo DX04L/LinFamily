@@ -18,7 +18,9 @@
     },
     {
       "path": "shared/toolbar/toolbar.v1.css",
-      "sha": "9eea8dd419b77fb28301e12752d9e347f5861392"
+      "version": "2",
+      "sha": "e1c85ffbd82bfabcd7c23fe37aaa3449113095bb",
+      "source_revision": "44ad08401aac90c4bc8b5cd6f7da7ca2a021dfaa"
     },
     {
       "path": "shared/toolbar/toolbar.v1.js",
