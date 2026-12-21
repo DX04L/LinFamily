@@ -528,7 +528,6 @@
     try{
       var u=new URL(href,location.href);
       if(location.origin!=='https://linfamily.pages.dev'||u.origin!==location.origin)return null;
-      if(isSecondBrainLauncher(u))return new URL(u.searchParams.get('u')).pathname;
       if(/^\/api\/second-brain\/(?:management|architecture)?$/.test(u.pathname))return u.pathname.slice('/api/second-brain'.length);
     }catch(_){}return null;
   }
