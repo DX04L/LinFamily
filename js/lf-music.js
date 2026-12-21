@@ -462,6 +462,10 @@
     return true;
   }
   var pendingOpen = null;
+  // Only the authenticated LF homepage shell mounts this public document with Pinky.
+  function familyPlanHref(href) {
+    try { var u=new URL(href,location.href); return location.origin==='https://linfamily.pages.dev' && u.origin===location.origin && /^\/temp\/family-plan(?:\/index\.html|\/)?$/.test(u.pathname); } catch (_) { return false; }
+  }
   function mainStation(href) { return !!(homeKey(href) || trackKey(href)); }
   function resumeTrack() {
     if (window.lfRoleState === 'pending') return;
@@ -476,7 +480,7 @@
     }
     if (window.lfRoleState === 'denied' && sbSession?.isActive()) { closeApp(); return; }
     if (window.lfRoleState === 'denied' && shell && !shell.hidden) {
-      try { if (mainStation(frame.contentWindow.location.href)) closeApp(); } catch (_) {}
+      try { if (mainStation(frame.contentWindow.location.href) || familyPlanHref(frameHref(frame))) closeApp(); } catch (_) {}
       return;
     }
     ensureTrack();
@@ -530,6 +534,11 @@
   }
   function brainNotice(code){if(window.lfSecondBrainNotice)window.lfSecondBrainNotice(code);else console.warn('[Second Brain]',code)}
   function openApp(href, replace) {
+    if (familyPlanHref(href)) {
+      if (!window.lfRoleState || window.lfRoleState==='pending') { pendingOpen={href:href,replace:replace}; return; }
+      if (window.lfRoleState!=='superuser') { if(replace)closeApp(); return; }
+      href=location.origin+'/temp/family-plan/';
+    }
     var path=brainPath(href);
     if(path!==null){
       if(!window.lfSecondBrainAuth||!window.lfRoleState||window.lfRoleState==='pending'){pendingOpen={href:href,replace:replace};return}
@@ -547,7 +556,7 @@
   }
   // Legacy same-origin child launchers can ask the native shell to open the fixed portal route.
   window.lfOpenSecondBrain=function(path){if(!['/','/management','/architecture'].includes(path))return false;openApp('/api/second-brain'+path,false);return true};
-  window.addEventListener('clc-entry-logout',function(){discardParkedFont();if(fontStudioHref(frameHref(frame))||sbSession?.isActive())closeApp(true)});
+  window.addEventListener('clc-entry-logout',function(){discardParkedFont();if(fontStudioHref(frameHref(frame))||familyPlanHref(frameHref(frame))||sbSession?.isActive())closeApp(true)});
   function openAppShell(href, replace) {
     if (mobileTrack() && mainStation(href)) {
       if (window.lfRoleState === 'pending') { pendingOpen = { href: href, replace: replace }; return; }
@@ -607,7 +616,7 @@
     try { return new URL(url.searchParams.get('u')||'').origin==='https://hymn-system.pages.dev'; } catch (_) { return false; }
   }
   function allowed(url) {
-    return fontStudioHref(url.href) || (parkedFontFrame&&url.origin===location.origin&&/\/open(?:\.html)?$/.test(url.pathname)&&!!url.searchParams.get('u')) || isSecondBrainLauncher(url) || (location.origin==='https://linfamily.pages.dev'&&url.origin===location.origin&&/^\/api\/second-brain\/(?:management|architecture)?$/.test(url.pathname)) || isHymnLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
+    return familyPlanHref(url.href) || fontStudioHref(url.href) || (parkedFontFrame&&url.origin===location.origin&&/\/open(?:\.html)?$/.test(url.pathname)&&!!url.searchParams.get('u')) || isSecondBrainLauncher(url) || (location.origin==='https://linfamily.pages.dev'&&url.origin===location.origin&&/^\/api\/second-brain\/(?:management|architecture)?$/.test(url.pathname)) || isHymnLauncher(url) || (SHELL_OK && url.origin === location.origin && !/^\/lf\/?(index\.html)?$/.test(CP.v(url.pathname)));
   }
 
   document.addEventListener('click', function (e) {
@@ -634,7 +643,7 @@
     if (e.state && e.state.lfShell) {
       var app = new URLSearchParams(location.search).get('app');
       if (!app) return;
-      if(brainPath(app)!==null)return openApp(app,true);
+      if(brainPath(app)!==null||familyPlanHref(app))return openApp(app,true);
       if (!shell || shell.hidden || (mobileTrack() && mainStation(app) && window.lfRoleState === 'pending')) return openApp(app, true);
       if (mobileTrack() && mainStation(app) && window.lfRoleState === 'denied') return closeApp();
       app = trackHref(app);
@@ -657,7 +666,7 @@
     var lastAuthUid, mounting = false;
     firebase.auth().onAuthStateChanged(function (user) {
       var next = user && user.uid;
-      if (!user || (lastAuthUid && next !== lastAuthUid)) { discardParkedFont(); if (fontStudioHref(frameHref(frame))) closeApp(true); }
+      if (!user || (lastAuthUid && next !== lastAuthUid)) { discardParkedFont(); if (fontStudioHref(frameHref(frame)) || familyPlanHref(frameHref(frame))) closeApp(true); }
       if (next !== lastAuthUid) {
         mountGeneration++; mounting = false;
         if (mp) { if (!mp.destroy) { location.reload(); return; } mp.destroy(); mp = null; }
