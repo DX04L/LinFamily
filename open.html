@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<script>
+  // Old copied LF shell links are public only on a fresh top-level navigation.
+  // Internal LF launches use pushState; reload/back retain the authenticated shell.
+  (function publicFamilyPlanLink() {
+    if (window.top !== window || location.origin !== 'https://linfamily.pages.dev') return;
+    try {
+      const raw = new URLSearchParams(location.search).get('app') || new URLSearchParams(location.search).get('u');
+      if (!raw) return;
+      const target = new URL(raw, location.origin);
+      if (target.origin !== location.origin || target.username || target.password || !/^\/temp\/family-plan(?:\/index\.html|\/)?$/.test(target.pathname)) return;
+      const type = performance.getEntriesByType('navigation')[0]?.type;
+      if (type === 'reload' || type === 'back_forward') return;
+      location.replace(location.origin + '/temp/family-plan/');
+    } catch (_) {}
+  })();
+</script>
   <script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
