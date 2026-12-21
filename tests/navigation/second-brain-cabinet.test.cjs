@@ -11,10 +11,11 @@ const w0=html.indexOf('    function withHannahBank'),w1=html.indexOf('\n    func
 const retired=html.slice(r0,r1)+'\n'+html.slice(w0,w1);
 assert.ok(match&&christmas&&fn.includes('SECOND_BRAIN')&&g3&&retired.includes('swapRetired'));
 const hymn=html.match(/const HYMN_SYSTEM = (\{[^\n]+\});/)[1];
+const familyPlan=html.match(/const FAMILY_PLAN = (\{[^\n]+\});/)[1];
 const aiEbook=html.match(/const AI_EBOOK = (\{[^\n]+\});/)[1];
 const arcade=html.split("\n").filter(l=>/function is(?:RetroArcade|ArcadeLegacy)\(/.test(l)).join("\n");
-const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const PHOTO_MEASURE="+photoMeasure+";const HEALTH="+health+";const AI_EBOOK="+aiEbook+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
-const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder','ai-ebook-reader','photo-measure']};
+const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const PHOTO_MEASURE="+photoMeasure+";const HEALTH="+health+";const FAMILY_PLAN="+familyPlan+";const AI_EBOOK="+aiEbook+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
+const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder','ai-ebook-reader','photo-measure','family-plan-20261222']};
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('private cabinet seed preserves existing positions and opens Nexus directly (own sign-in)',()=>{const r=plain(seed(base));assert.deepEqual(r.items[0],base.items[0]);const a=r.items[1];assert.equal(a.id,'second-brain');assert.equal(a.open,false);assert.equal(a.openMode,'external');assert.equal(a.embeddable,false);assert.ok(r.seeded.includes(a.id));assert.equal(r.items.length,2);assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,2);assert.equal(plain(seed({items:base.items,seeded:r.seeded})).items.length,1)});
 test('existing entry by URL is preserved',()=>{const entry={id:'custom',name:'Custom',url:'https://second-brain-portal.darren710404.workers.dev',pos:8};const r=plain(seed({...base,items:[...base.items,entry]}));assert.deepEqual(r.items,[...base.items,entry]);});
@@ -61,7 +62,8 @@ test('LF private launcher stays in the existing shell even without DX mount boot
  const host='https://linfamily.pages.dev',remote='https://second-brain-portal.darren710404.workers.dev';
  const fontHelper=music.slice(music.indexOf('function fontStudioHref('),music.indexOf('function frameHref('));
  assert.ok(fontHelper.includes('new URL'));
- const allow=vm.runInNewContext(fontHelper+'\n'+fn+';allowed',{URL,location:{origin:host,href:host+'/'},parkedFontFrame:null,SHELL_OK:false,CP:{v:x=>x}});
+ const familyHelper=music.slice(music.indexOf('function familyPlanHref('),music.indexOf('function mainStation('));
+ const allow=vm.runInNewContext(fontHelper+'\n'+familyHelper+'\n'+fn+';allowed',{URL,location:{origin:host,href:host+'/'},parkedFontFrame:null,SHELL_OK:false,CP:{v:x=>x}});
  const url=(p,u)=>new URL(host+p+'?'+new URLSearchParams({u}));
  assert.ok(allow(url('/open.html',remote+'/')));assert.ok(allow(url('/open',remote+'/management')));
  assert.equal(allow(url('/open',remote+'/api/catalog')),false);assert.equal(allow(url('/open','https://evil.example/')),false);
@@ -69,7 +71,7 @@ test('LF private launcher stays in the existing shell even without DX mount boot
  assert.equal(allow(new URL(host+'/font-studio/')),true,'existing same-origin shell routing remains intact; separate parking gate controls access');
  assert.equal(allow(url('/open','https://evil.example/font-studio/')),false);
  const open=fs.readFileSync(new URL('file://'+__dirname+'/../../open.html'),'utf8');
- assert.match(open,/window\.top\.location\.replace\(target\.href\)/);assert.ok(!/lfOpenSecondBrain/.test(open),'open.html no longer routes Second Brain through the LF relay');
+ assert.ok(!/lfOpenSecondBrain|window\.top\.location\.replace\(target\.href\)/.test(open),'open.html no longer routes Second Brain through the LF relay or forces it out of the frame');
  const index=fs.readFileSync(new URL('file://'+__dirname+'/../../index.html'),'utf8');
  assert.match(index,/lfSecondBrainAuth.*value:\(\)=>auth/);
 });
@@ -129,13 +131,10 @@ test('LF explicit verified login refreshes entry activity; failed, denied or res
  }
 });
 
-test('Second Brain (Nexus) opens directly in a new tab; LF no longer carries the sign-in',()=>{
+test('Second Brain (Nexus): no forced special case - the app openMode (external or inside) decides; never the LF relay',()=>{
  const src=html.slice(html.indexOf('    function lfLink(app)'),html.indexOf('    function bindLfLink('));
- const origin='https://linfamily.pages.dev', remote='https://second-brain-portal.darren710404.workers.dev';
- const resolver=(shell,host)=>vm.runInNewContext(src+';lfLink',{URL,URLSearchParams,location:{origin:host,href:host+'/'},safeUrl:x=>x,window:shell?{lfOpenSecondBrain(){}}:{}});
- for(const path of ['/','/management','/architecture'])for(const r of [resolver(true,origin),resolver(false,origin),resolver(true,'https://clc-dx04.pages.dev')]){
-  for(const mode of ['external','inside']){const a=r({name:'Second Brain',url:remote+path,openMode:mode});assert.equal(a.href,remote+path);assert.equal(a.newTab,true);assert.ok(!a.href.includes('/api/second-brain'))}
- }
+ assert.ok(!src.includes('second-brain-portal.darren710404.workers.dev'),'lfLink has no Nexus-specific branch');
+ assert.ok(!src.includes('/api/second-brain')&&!src.includes('lfOpenSecondBrain'),'no LF relay in lfLink');
 });
 
 test('reload reopens Second Brain at the same tab, folder and file (Henry 2026-12-18)',async()=>{

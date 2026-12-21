@@ -1159,8 +1159,7 @@
       // Family Plan: keep even previously saved external entries in the native LF shell.
       // The standalone public URL stays unchanged and has no LF scripts.
       try { const fp=new URL(url,location.href); if(location.origin==='https://linfamily.pages.dev'&&fp.origin===location.origin&&/^\/temp\/family-plan(?:\/index\.html|\/)?$/.test(fp.pathname)) return {href:location.origin+'/temp/family-plan/',newTab:false}; } catch (_) {}
-      // Second Brain (Nexus) signs in on its own since 2026-12-22: open it directly, never through the LF relay or an iframe.
-      try { const sb=new URL(url,location.href); if(sb.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(sb.pathname)) return {href:sb.href,newTab:true}; } catch (_) {}
+      // Second Brain (Nexus) signs in on its own (no LF relay). openMode decides: 'external' = new tab, 'inside' = LF iframe (Nexus allows framing by linfamily.pages.dev only).
       const fallback = { href:tileHref(app), newTab:false };
       const shared = window.clcAppEntries;
       let destinationUrl = url;
