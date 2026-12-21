@@ -69,7 +69,7 @@ test('LF private launcher stays in the existing shell even without DX mount boot
  assert.equal(allow(new URL(host+'/font-studio/')),true,'existing same-origin shell routing remains intact; separate parking gate controls access');
  assert.equal(allow(url('/open','https://evil.example/font-studio/')),false);
  const open=fs.readFileSync(new URL('file://'+__dirname+'/../../open.html'),'utf8');
- assert.match(open,/window\.top\.location\.replace\(target\.href\)/);assert.ok(!/lfOpenSecondBrain/.test(open),'open.html no longer routes Second Brain through the LF relay');
+ assert.ok(!/lfOpenSecondBrain|window\.top\.location\.replace\(target\.href\)/.test(open),'open.html no longer routes Second Brain through the LF relay or forces it out of the frame');
  const index=fs.readFileSync(new URL('file://'+__dirname+'/../../index.html'),'utf8');
  assert.match(index,/lfSecondBrainAuth.*value:\(\)=>auth/);
 });
@@ -129,13 +129,10 @@ test('LF explicit verified login refreshes entry activity; failed, denied or res
  }
 });
 
-test('Second Brain (Nexus) opens directly in a new tab; LF no longer carries the sign-in',()=>{
+test('Second Brain (Nexus): no forced special case - the app openMode (external or inside) decides; never the LF relay',()=>{
  const src=html.slice(html.indexOf('    function lfLink(app)'),html.indexOf('    function bindLfLink('));
- const origin='https://linfamily.pages.dev', remote='https://second-brain-portal.darren710404.workers.dev';
- const resolver=(shell,host)=>vm.runInNewContext(src+';lfLink',{URL,URLSearchParams,location:{origin:host,href:host+'/'},safeUrl:x=>x,window:shell?{lfOpenSecondBrain(){}}:{}});
- for(const path of ['/','/management','/architecture'])for(const r of [resolver(true,origin),resolver(false,origin),resolver(true,'https://clc-dx04.pages.dev')]){
-  for(const mode of ['external','inside']){const a=r({name:'Second Brain',url:remote+path,openMode:mode});assert.equal(a.href,remote+path);assert.equal(a.newTab,true);assert.ok(!a.href.includes('/api/second-brain'))}
- }
+ assert.ok(!src.includes('second-brain-portal.darren710404.workers.dev'),'lfLink has no Nexus-specific branch');
+ assert.ok(!src.includes('/api/second-brain')&&!src.includes('lfOpenSecondBrain'),'no LF relay in lfLink');
 });
 
 test('reload reopens Second Brain at the same tab, folder and file (Henry 2026-12-18)',async()=>{

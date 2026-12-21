@@ -73,11 +73,7 @@
     }
     document.getElementById('t').textContent = document.title = (p.get('n') || new URL(u).hostname).slice(0, 30);
     document.body.dataset.lfShareUrl = u;
-    if (target.origin === 'https://second-brain-portal.darren710404.workers.dev' && ['/', '/management', '/architecture'].includes(target.pathname)) {
-      // Nexus has its own Google sign-in and refuses framing: leave LF and open it directly.
-      document.querySelector('header').hidden = true;
-      try { window.top.location.replace(target.href); } catch (_) { location.replace(target.href); }
-    } else document.getElementById('f').src = load;
+    document.getElementById('f').src = load;
     document.getElementById('ext').href = load; // 框內打不開時，按 ↗ 直接開啟
   }
 </script>
