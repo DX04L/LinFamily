@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="./shared/desktop/desktop.v1.css?v=20">
   <link rel="stylesheet" href="./shared/desktop/desktop-tokens.v1.css?v=1">
   <link rel="stylesheet" href="./shared/desktop/desk-cards.v1.css?v=2">
-  <link rel="stylesheet" href="./shared/toolbar/toolbar.v1.css?v=1">
+  <link rel="stylesheet" href="./shared/toolbar/toolbar.v1.css?v=2">
   <script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script>
   <script>
     (function lfAppHeight() { // iPhone 主畫面 App 才用：高度＝整個螢幕（直式取長邊、橫式取短邊）
@@ -1233,7 +1233,7 @@
       const mk = side => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'clc-edge-arrow'; b.textContent = side === 'left' ? '‹' : '›';
-        b.style.cssText = `position:fixed;top:calc(50% - 36px);${side}:0;transform:translate(${side === 'left' ? '-100%' : '100%'},0);z-index:2147482000;width:40px;height:72px;border:0;` +
+        b.style.cssText = `position:fixed;top:60px;${side}:0;transform:translate(${side === 'left' ? '-100%' : '100%'},0);z-index:2147482000;width:40px;height:72px;border:0;` +
           `border-radius:${side === 'left' ? '0 14px 14px 0' : '14px 0 0 14px'};padding:0;` +
           'background:rgba(15,23,42,.35);color:#fff;font:400 34px/1 Arial,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s ease-out,background .15s;';
         b.dataset.side = side;
@@ -1247,6 +1247,10 @@
       const showArrow = (b, on) => {
         b.style.opacity = on ? '.75' : '0'; b.style.pointerEvents = on ? 'auto' : 'none';
         b.style.transform = `translate(${on ? '0' : (b.dataset.side === 'left' ? '-100%' : '100%')},0)`;
+        if (on) { // 箭頭垂直置中在分頁色塊（Home／Family）的中間
+          const pill = document.querySelector('#lfToolbar .clc-tb-tabs')?.getBoundingClientRect();
+          b.style.top = (pill ? pill.top + pill.height / 2 - 36 : 60) + 'px'; // 36 = 箭頭高度 72 的一半
+        }
       };
       function hideArrows() { showArrow(arrowL, false); showArrow(arrowR, false); }
       const EDGE = 72; // 離邊緣多少 px 內才出現
