@@ -11,10 +11,11 @@ const w0=html.indexOf('    function withHannahBank'),w1=html.indexOf('\n    func
 const retired=html.slice(r0,r1)+'\n'+html.slice(w0,w1);
 assert.ok(match&&christmas&&fn.includes('SECOND_BRAIN')&&g3&&retired.includes('swapRetired'));
 const hymn=html.match(/const HYMN_SYSTEM = (\{[^\n]+\});/)[1];
+const familyPlan=html.match(/const FAMILY_PLAN = (\{[^\n]+\});/)[1];
 const aiEbook=html.match(/const AI_EBOOK = (\{[^\n]+\});/)[1];
 const arcade=html.split("\n").filter(l=>/function is(?:RetroArcade|ArcadeLegacy)\(/.test(l)).join("\n");
-const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const PHOTO_MEASURE="+photoMeasure+";const HEALTH="+health+";const AI_EBOOK="+aiEbook+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
-const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder','ai-ebook-reader','photo-measure']};
+const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const PHOTO_MEASURE="+photoMeasure+";const HEALTH="+health+";const FAMILY_PLAN="+familyPlan+";const AI_EBOOK="+aiEbook+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
+const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder','ai-ebook-reader','photo-measure','family-plan-20261222']};
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('private cabinet seed preserves existing positions and opens Nexus directly (own sign-in)',()=>{const r=plain(seed(base));assert.deepEqual(r.items[0],base.items[0]);const a=r.items[1];assert.equal(a.id,'second-brain');assert.equal(a.open,false);assert.equal(a.openMode,'external');assert.equal(a.embeddable,false);assert.ok(r.seeded.includes(a.id));assert.equal(r.items.length,2);assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,2);assert.equal(plain(seed({items:base.items,seeded:r.seeded})).items.length,1)});
 test('existing entry by URL is preserved',()=>{const entry={id:'custom',name:'Custom',url:'https://second-brain-portal.darren710404.workers.dev',pos:8};const r=plain(seed({...base,items:[...base.items,entry]}));assert.deepEqual(r.items,[...base.items,entry]);});
@@ -61,7 +62,8 @@ test('LF private launcher stays in the existing shell even without DX mount boot
  const host='https://linfamily.pages.dev',remote='https://second-brain-portal.darren710404.workers.dev';
  const fontHelper=music.slice(music.indexOf('function fontStudioHref('),music.indexOf('function frameHref('));
  assert.ok(fontHelper.includes('new URL'));
- const allow=vm.runInNewContext(fontHelper+'\n'+fn+';allowed',{URL,location:{origin:host,href:host+'/'},parkedFontFrame:null,SHELL_OK:false,CP:{v:x=>x}});
+ const familyHelper=music.slice(music.indexOf('function familyPlanHref('),music.indexOf('function mainStation('));
+ const allow=vm.runInNewContext(fontHelper+'\n'+familyHelper+'\n'+fn+';allowed',{URL,location:{origin:host,href:host+'/'},parkedFontFrame:null,SHELL_OK:false,CP:{v:x=>x}});
  const url=(p,u)=>new URL(host+p+'?'+new URLSearchParams({u}));
  assert.ok(allow(url('/open.html',remote+'/')));assert.ok(allow(url('/open',remote+'/management')));
  assert.equal(allow(url('/open',remote+'/api/catalog')),false);assert.equal(allow(url('/open','https://evil.example/')),false);
