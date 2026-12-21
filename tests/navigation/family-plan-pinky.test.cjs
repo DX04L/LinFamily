@@ -32,3 +32,26 @@ test('public document remains excluded and isolated; no Pinky scripts or login a
  assert.match(publicPage,/default-src 'none'/);assert.doesNotMatch(publicPage,/<script[^>]+src=|pinky-l-adapter|assist-bubble/i);
  assert.match(html,/pinky-l-adapter\.v2\.js[^>]+data-desktop="1"/);assert.match(music,/assist\(\)\.add\(\{ id: 'home'/);
 });
+
+test('compact layout preserves one-column filter row, three-column event and bottom count',()=>{
+ assert.match(publicPage,/2026\/12\/22（二）— 12\/25（五）/);
+ assert.match(publicPage,/\.filters\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+ assert.match(publicPage,/\.event\{display:grid;grid-template-columns:[^}]+/);
+ assert.match(publicPage,/\.event-body\{display:contents\}/);
+ assert.match(publicPage,/<header>[\s\S]*id="print"[^>]*aria-label="列印"[\s\S]*<\/header>/);
+ assert.ok(publicPage.indexOf('id="summary"')>publicPage.indexOf('</section>'));
+ assert.equal((publicPage.match(/class="event(?: pending)?"/g)||[]).length,16);
+});
+test('fresh copied family plan wrappers go straight to public page; reload, iframe and other apps preserve LF',()=>{
+ for(const source of [html,read('open.html')]){
+  const script=source.match(/<script>\s*(?:\/\/[^\n]*\n\s*)*\(function publicFamilyPlanLink\(\)[\s\S]*?<\/script>/)[0].replace(/^<script>|<\/script>$/g,'');
+  for(const [param,value,type,top,expected] of [
+   ['app',url,'navigate',true,url],['u',url,'navigate',true,url],
+   ['app',url,'reload',true,null],['app',url,'back_forward',true,null],['app',url,'navigate',false,null],
+   ['app',origin+'/health/','navigate',true,null],['u','https://example.test/temp/family-plan/','navigate',true,null]]){
+   const window={};window.top=top?window:{};let redirected=null;
+   vm.runInNewContext(script,{URL,URLSearchParams,window,location:{origin,search:'?'+new URLSearchParams({[param]:value}),replace:x=>{redirected=x}},performance:{getEntriesByType:()=>[{type}]}});
+   assert.equal(redirected,expected);
+  }
+ }
+});
