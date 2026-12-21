@@ -815,7 +815,7 @@
     const PHOTO_MEASURE = { id: 'photo-measure', name: '照片量尺', url: 'tools/photo-measure/', icon: 'tools/photo-measure/icon.svg', open: false };
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
-    const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'app-icons/second-brain.v1.svg', open: false, openMode: 'inside', embeddable: true };
+    const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'app-icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
     const AI_EBOOK = { id: 'ai-ebook-reader', name: 'Cozy Reader', url: 'https://cozy-reader.darren710404.workers.dev/library', icon: 'app-icons/ai-ebook-reader.v1.svg', open: false, openMode: 'external' };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
@@ -1159,8 +1159,8 @@
       // Family Plan: keep even previously saved external entries in the native LF shell.
       // The standalone public URL stays unchanged and has no LF scripts.
       try { const fp=new URL(url,location.href); if(location.origin==='https://linfamily.pages.dev'&&fp.origin===location.origin&&/^\/temp\/family-plan(?:\/index\.html|\/)?$/.test(fp.pathname)) return {href:location.origin+'/temp/family-plan/',newTab:false}; } catch (_) {}
-      // Second Brain uses LF Google sign-in via the fixed LF relay, including already-seeded records.
-      try { const sb=new URL(url,location.href); if(sb.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(sb.pathname)) { if(location.origin==='https://linfamily.pages.dev'&&typeof window.lfOpenSecondBrain==='function') return {href:'/api/second-brain'+sb.pathname,newTab:false}; return {href:'https://linfamily.pages.dev/open.html?'+new URLSearchParams({u:sb.href,n:app.name||'Second Brain',layout:'app'}),newTab:false}; } } catch (_) {}
+      // Second Brain (Nexus) signs in on its own since 2026-12-22: open it directly, never through the LF relay or an iframe.
+      try { const sb=new URL(url,location.href); if(sb.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(sb.pathname)) return {href:sb.href,newTab:true}; } catch (_) {}
       const fallback = { href:tileHref(app), newTab:false };
       const shared = window.clcAppEntries;
       let destinationUrl = url;
