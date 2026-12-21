@@ -795,7 +795,7 @@
     const HANNAH_BANK = { id: 'hannah-bank', name: 'Hannah Bank', url: 'Hannah/bank/', icon: 'Hannah/bank/kids-bank-icon.svg?v=2' };
     const HANNAH_G3 = { id: 'hannah-school', name: '快樂小學堂', url: 'learn-hannah/', icon: 'learn-hannah/school/icon.svg', open: true };
     const CHRISTMAS_READING = { id: 'christmas-reading', name: '聖誕朗讀', url: 'temp/2026christmas-hannah/', icon: 'temp/2026christmas-hannah/icon.svg', open: true };
-    const FAMILY_PLAN = { id: 'family-plan-20261222', name: '家庭照顧行程', url: 'https://linfamily.pages.dev/temp/family-plan/', icon: 'temp/family-plan/icon.svg', open: false, minRole: 'superuser', openMode: 'external' };
+    const FAMILY_PLAN = { id: 'family-plan-20261222', name: '家庭照顧行程', url: 'https://linfamily.pages.dev/temp/family-plan/', icon: 'temp/family-plan/icon.svg', open: false, minRole: 'superuser', openMode: 'inside', embeddable: true };
     const PHOTO_MEASURE = { id: 'photo-measure', name: '照片量尺', url: 'tools/photo-measure/', icon: 'tools/photo-measure/icon.svg', open: false };
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
@@ -1140,6 +1140,9 @@
           return {href:'open.html?' + new URLSearchParams({u:direct,n:app.name || 'Hymn System',layout:'app'}),newTab:false};
         }
       } catch (_) {}
+      // Family Plan: keep even previously saved external entries in the native LF shell.
+      // The standalone public URL stays unchanged and has no LF scripts.
+      try { const fp=new URL(url,location.href); if(location.origin==='https://linfamily.pages.dev'&&fp.origin===location.origin&&/^\/temp\/family-plan(?:\/index\.html|\/)?$/.test(fp.pathname)) return {href:location.origin+'/temp/family-plan/',newTab:false}; } catch (_) {}
       // Second Brain uses LF Google sign-in via the fixed LF relay, including already-seeded records.
       try { const sb=new URL(url,location.href); if(sb.origin==='https://second-brain-portal.darren710404.workers.dev'&&['/','/management','/architecture'].includes(sb.pathname)) { if(location.origin==='https://linfamily.pages.dev'&&typeof window.lfOpenSecondBrain==='function') return {href:'/api/second-brain'+sb.pathname,newTab:false}; return {href:'https://linfamily.pages.dev/open.html?'+new URLSearchParams({u:sb.href,n:app.name||'Second Brain',layout:'app'}),newTab:false}; } } catch (_) {}
       const fallback = { href:tileHref(app), newTab:false };
@@ -2054,7 +2057,7 @@
   </script>
   <script src="js/lf-pull-refresh.js?v=20261206-2" defer></script>
   <script src="js/second-brain-home.js?v=20261218-place1" defer></script>
-  <script src="js/lf-music.js?v=20261218-sb-place1" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
+  <script src="js/lf-music.js?v=20261221-family-plan" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
   <script>
   {
     const dumpEntry = document.createElement('script');
