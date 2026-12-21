@@ -2,6 +2,22 @@
 <html lang="zh-TW" class="dark lf-pending">
 <head>
   <meta charset="UTF-8">
+  <script>
+  // Old copied LF shell links are public only on a fresh top-level navigation.
+  // Internal LF launches use pushState; reload/back retain the authenticated shell.
+  (function publicFamilyPlanLink() {
+    if (window.top !== window || location.origin !== 'https://linfamily.pages.dev') return;
+    try {
+      const raw = new URLSearchParams(location.search).get('app') || new URLSearchParams(location.search).get('u');
+      if (!raw) return;
+      const target = new URL(raw, location.origin);
+      if (target.origin !== location.origin || target.username || target.password || !/^\/temp\/family-plan(?:\/index\.html|\/)?$/.test(target.pathname)) return;
+      const type = performance.getEntriesByType('navigation')[0]?.type;
+      if (type === 'reload' || type === 'back_forward') return;
+      location.replace(location.origin + '/temp/family-plan/');
+    } catch (_) {}
+  })();
+</script>
   <link rel="stylesheet" href="./shared/desktop/dashboard-widgets.v1.css?v=1">
   <link rel="stylesheet" href="css/lf-todos.css?v=14">
   <link rel="stylesheet" href="./shared/desktop/dashboard-todos.v1.css?v=1">
