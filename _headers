@@ -30,3 +30,9 @@
 # Native PWA launch metadata: revalidate without touching login or entry animations.
 /manifest.json
   Cache-Control: no-cache, max-age=0, must-revalidate
+
+# Family plan is intentionally standalone and always revalidates (no LF entry injection).
+/temp/family-plan/
+  Cache-Control: no-cache, max-age=0, must-revalidate
+/temp/family-plan/index.html
+  Cache-Control: no-cache, max-age=0, must-revalidate
