@@ -555,6 +555,11 @@
   }
   // Legacy same-origin child launchers can ask the native shell to open the fixed portal route.
   window.lfOpenSecondBrain=function(path){if(!['/','/management','/architecture'].includes(path))return false;openApp('/api/second-brain'+path,false);return true};
+  // Nexus (framed in "站內開啟") reports clicks inside itself; clicks in a cross-origin frame never reach this page, so tell the Pinky menu as if the page was clicked.
+  window.addEventListener('message',function(e){
+    if(e.origin!=='https://second-brain-portal.darren710404.workers.dev'||!e.data||e.data.type!=='nexus-pointerdown')return;
+    document.body.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));
+  });
   window.addEventListener('clc-entry-logout',function(){discardParkedFont();if(fontStudioHref(frameHref(frame))||familyPlanHref(frameHref(frame))||sbSession?.isActive())closeApp(true)});
   function openAppShell(href, replace) {
     if (mobileTrack() && mainStation(href)) {

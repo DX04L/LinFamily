@@ -78,6 +78,13 @@
   }
 </script>
 <script>
+// Nexus (framed in "站內開啟") reports clicks inside itself; clicks in a cross-origin frame never reach this page, so tell the Pinky menu as if the page was clicked.
+window.addEventListener('message',function(e){
+  if(e.origin!=='https://second-brain-portal.darren710404.workers.dev'||!e.data||e.data.type!=='nexus-pointerdown')return;
+  document.body.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));
+});
+</script>
+<script>
   {
     const home = new URL('./', location.href);
     const launchedFromHome = [home.href, new URL('index.html', home).href, new URL('index', home).href]
