@@ -660,6 +660,7 @@
     }
     if (!auth) document.documentElement.classList.remove('lf-pending');
     if (auth) auth.onAuthStateChanged(u => {
+      roleSettled = false;
       window.lfRoleState = 'pending';
       window.isSuperuser = false;
       authReady = true;
@@ -758,7 +759,8 @@
       if (window.lfEntranceGuard && window.lfEntranceGuard()) return; // 內建瀏覽器先處理（js/entrance.js）
       entered = true;
       if (role) return applyRole(role);        // 已登入：點一下直接進主畫面
-      if (auth && auth.currentUser) return toast('正在確認帳號權限，請稍候。');
+      // 只有驗權確實尚未完成時才等待；已拒絕、驗權失敗或殘留登入時，仍可重新選帳號。
+      if (auth && auth.currentUser && !roleSettled) return toast('正在確認帳號權限，請稍候。');
       // 直接在使用者點擊時開啟登入；不可因為狀態回呼延遲而吞掉點擊。
       login();                                 // 確定沒登入：跳 Google 登入，成功後直接進主畫面
     };
