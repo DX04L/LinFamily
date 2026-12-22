@@ -368,9 +368,35 @@
     const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     return Array.from(bytes,b=>alphabet[b%alphabet.length]).join('');
   }
+  let hostFullscreenBusy=false, hostFullscreenTimer;
+  // Fullscreen needs activation on the game device, not on its remote controller.
+  function hideHostFullscreenPrompt() {
+    clearTimeout(hostFullscreenTimer);
+    $('pinky-host-fullscreen-confirm').hidden=true;
+    $('pinky-host-fullscreen-unavailable').hidden=true;
+  }
+  async function toggleHostFullscreen() {
+    if (hostFullscreenBusy) return;
+    const wasFullscreen=!!(document.fullscreenElement||document.webkitFullscreenElement);
+    hideHostFullscreenPrompt();
+    if (!wasFullscreen && $('fullscreen-btn').hidden) {
+      $('pinky-host-fullscreen-unavailable').hidden=false;
+      hostFullscreenTimer=setTimeout(hideHostFullscreenPrompt,8000);
+      return;
+    }
+    hostFullscreenBusy=true;
+    try {
+      await enterLandscapeFullscreen();
+      if (!wasFullscreen && !document.fullscreenElement && !document.webkitFullscreenElement) {
+        $('pinky-host-fullscreen-confirm').hidden=false;
+        hostFullscreenTimer=setTimeout(hideHostFullscreenPrompt,20000);
+      }
+    } finally { hostFullscreenBusy=false; }
+  }
   function receiveCommand(payload) {
     if (!payload || !['jump','start','ready','submit','skip','leave'].includes(payload.action))return;
     if (payload.action === 'leave') {
+      hideHostFullscreenPrompt();
       PinkyRTC.hostPeer(false);
       renderRoomStatus('手機已離開，可用其他裝置輸入同一組配對碼。');
       return;
@@ -379,6 +405,11 @@
     if (payload.action === 'ready' && /^ch:[a-z]{1,9}$/.test(payload.playerName || '')) {
       const pc=window.pinkyCharacter;
       if (pc?.canChange()) pc.set(payload.playerName.slice(3));
+      return;
+    }
+    // Fullscreen also rides on 'ready', for both RTC and the existing Firebase room rules.
+    if (payload.action === 'ready' && payload.playerName==='fullscreen') {
+      void toggleHostFullscreen();
       return;
     }
     // Sound toggle from the phone rides on 'ready' (no Firestore rules change needed).
@@ -658,13 +689,14 @@
   async function sendPhoneCommand(action, power=0, playerName='') {
     const ref=pairedRoom;
     const jumpEdge=action==='jump' && playerName!=='';
+    const bypassBusy=jumpEdge || (action==='ready' && playerName==='fullscreen');
     // A Firestore write that never settles (flaky network) must not block motion jumps forever:
     // the busy flag only holds for 1 s. Button jumps (edges) never wait.
-    if (!ref || (phoneCommandBusy && !jumpEdge && performance.now()-phoneBusySince<1000)) return;
+    if (!ref || (phoneCommandBusy && !bypassBusy && performance.now()-phoneBusySince<1000)) return;
     // Direct WebRTC link first; Firebase only when it isn't open.
     if (action==='jump' && pairedPhase!=='playing') return;
     if (PinkyRTC.send({action,power,playerName})) return;
-    if (!jumpEdge) { phoneCommandBusy=true; phoneBusySince=performance.now(); }
+    if (!bypassBusy) { phoneCommandBusy=true; phoneBusySince=performance.now(); }
     try {
       const {fs,auth}=await cloud();
       if (pairedRoom!==ref) return;
@@ -676,7 +708,7 @@
     } catch(err) {
       if(pairedRoom===ref) setText('controller-status',errorText(err));
     } finally {
-      if (!jumpEdge) phoneCommandBusy=false;
+      if (!bypassBusy) phoneCommandBusy=false;
     }
   }
   function sendPairedJump(power) {
@@ -1113,18 +1145,17 @@
       requestAnimationFrame(animate);
     }
     window.addEventListener('deviceorientation',orientationFrame);
-    // Phone fullscreen (the phone's own screen; browsers can't fullscreen the computer remotely).
-    {
-      const fsBtn=$('controller-fullscreen'),el=document.documentElement;
-      fsBtn.hidden=!((el.requestFullscreen||el.webkitRequestFullscreen)&&(document.fullscreenEnabled??document.webkitFullscreenEnabled??true));
-      fsBtn.addEventListener('click',async()=>{
-        try{
-          if(!document.fullscreenElement&&!document.webkitFullscreenElement){
-            if(el.requestFullscreen)await el.requestFullscreen();else await el.webkitRequestFullscreen();
-          }else if(document.exitFullscreen)await document.exitFullscreen();else await document.webkitExitFullscreen?.();
-        }catch(err){console.info('Fullscreen is unavailable:',err);}
-      });
-    }
+    // The controller toggles the game display, never its own fullscreen.
+    $('controller-fullscreen').addEventListener('click',()=>sendPhoneCommand('ready',0,'fullscreen'));
+    $('pinky-host-fullscreen-confirm').addEventListener('click',toggleHostFullscreen);
+    window.addEventListener('keydown',event=>{
+      if (event.target===$('pinky-host-fullscreen-confirm') && event.code==='Space') {
+        event.stopPropagation(); event.preventDefault();
+        if (!event.repeat) void toggleHostFullscreen();
+      }
+    },true);
+    document.addEventListener('fullscreenchange',hideHostFullscreenPrompt);
+    document.addEventListener('webkitfullscreenchange',hideHostFullscreenPrompt);
     // Game sound on/off from the phone; sends the wanted state so repeats are harmless.
     {
       const soundBtn=$('controller-sound');

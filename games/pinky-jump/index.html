@@ -58,6 +58,7 @@
   #pinky-refresh-indicator { position:fixed; top:calc(8px + env(safe-area-inset-top)); left:50%; z-index:90; width:36px; height:36px; display:grid; place-items:center; border:1px solid #efb2d0; border-radius:50%; background:#fff8fc; color:#a02a67; font:700 22px/1 system-ui,sans-serif; pointer-events:none; opacity:0; transform:translate(-50%,-50px); }
   body.pinky-record-compact #record-panel { padding-top:40px; }
   #pinky-share-feedback { position:fixed; z-index:1000; top:65px; left:50%; transform:translateX(-50%); padding:5px 12px; border:1px solid #f19bc5; border-radius:999px; background:#fff8fc; color:#a02f6a; font:600 12px system-ui,sans-serif; pointer-events:none; }
+  #pinky-host-fullscreen-confirm, #pinky-host-fullscreen-unavailable { position:fixed; z-index:1000; top:65px; left:50%; transform:translateX(-50%); max-width:calc(100vw - 24px); padding:8px 14px; border:1px solid #f19bc5; border-radius:16px; background:#fff8fc; color:#a02f6a; font:600 13px system-ui,sans-serif; }
   </style>
 </head>
 <body>
@@ -337,7 +338,7 @@
       <ul class="pinky-guide-controls">
         <li data-zh="🏆 TOP 或 HI 可開啟排行榜，SCORE 顯示本局分數。">🏆 TOP and HI open the leaderboard. SCORE tracks your current run.</li>
         <li data-zh="♥ 顯示剩餘愛心（最多 5 顆）。貓掌齒輪可開啟設定與遊戲說明。">♥ Shows your remaining hearts (up to 5). Tap the paw gear for Settings and the Game Guide.</li>
-        <li data-zh="右上角 ⛶ 切換全螢幕（iPhone 不支援，不會顯示）；設定裡 🔊 開關聲音；📲 安裝可將遊戲加到裝置。用手機控制時，手機上方也有 ⛶（手機全螢幕）和 🔊（開關遊戲聲音）。">⛶ at the top right toggles fullscreen (not shown on iPhone, which doesn't support it). 🔊 in Settings toggles sound, and 📲 installs the game on your device. When pairing a phone, the controller also has ⛶ (phone fullscreen) and 🔊 (game sound on/off).</li>
+        <li data-zh="右上角 ⛶ 切換全螢幕（iPhone 不支援，不會顯示）；設定裡 🔊 開關聲音；📲 安裝可將遊戲加到裝置。用手機控制時，手機上方的 ⛶ 切換遊戲主機的全螢幕（瀏覽器要求時請在遊戲畫面確認），🔊 開關遊戲聲音。">⛶ at the top right toggles fullscreen (not shown on iPhone, which doesn't support it). 🔊 in Settings toggles sound, and 📲 installs the game on your device. When pairing a phone, ⛶ toggles fullscreen on the game display (confirm there if required by the browser), and 🔊 toggles game sound.</li>
       </ul>
     </section>
   </dialog>
@@ -346,7 +347,7 @@
     <div class="pinky-controller-heading">
       <img src="pinky-icon.png?v=3" alt="" width="44" height="44">
       <h1>Pinky Jump</h1>
-      <button id="controller-fullscreen" type="button" class="pinky-light pinky-ctl-icon" aria-label="Fullscreen" title="Fullscreen" data-zh-aria-label="手機全螢幕" data-zh-title="手機全螢幕">⛶</button>
+      <button id="controller-fullscreen" type="button" class="pinky-light pinky-ctl-icon" aria-label="Toggle game fullscreen" title="Toggle game fullscreen (confirm on game display if prompted)" data-zh-aria-label="切換遊戲畫面全螢幕" data-zh-title="切換遊戲畫面全螢幕（如有提示，請在遊戲畫面確認）">⛶</button>
       <button id="controller-sound" type="button" class="pinky-light pinky-ctl-icon" aria-pressed="true" aria-label="Game sound" title="Game sound" data-zh-aria-label="遊戲聲音" data-zh-title="遊戲聲音">🔊</button>
       <button id="controller-disconnect" type="button" class="pinky-light" data-zh="離開">Disconnect</button>
     </div>
@@ -391,6 +392,9 @@
     <p id="controller-status" role="status"></p>
   </main>
 
+  <button type="button" id="pinky-host-fullscreen-confirm" hidden data-zh="⛶ 點此確認遊戲全螢幕">⛶ Confirm game fullscreen</button>
+  <p id="pinky-host-fullscreen-unavailable" role="status" hidden data-zh="此瀏覽器未開放網頁全螢幕，請使用主機的瀏覽器全螢幕功能。">Page fullscreen is unavailable. Use fullscreen in the game device's browser.</p>
+
   <script src="pinky-ui.js?v=2"></script>
   <script src="qrcode.js?v=1"></script>
   <script src="pinky-rtc.js?v=1"></script>
@@ -399,7 +403,7 @@
   <script src="bluezi.js?v=1"></script>
   <script src="game.js?v=20261205-mode"></script>
   <script src="name-filter.js?v=1"></script>
-  <script src="pinky-online.js?v=41"></script>
+  <script src="pinky-online.js?v=42"></script>
   <script src="pull-refresh.js?v=1"></script>
   <script src="../../js/lf-menu.js?v=7"></script>
 <div id="pinky-share-feedback" role="status" hidden></div>
