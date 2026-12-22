@@ -53,7 +53,8 @@
           width = Math.max(320, Math.round(W * z));
           height = Math.max(180, Math.round(H * z));
           Object.assign(canvas.style, { width: width + 'px', height: height + 'px', left: (W - width) / 2 + 'px', top: (H - height) / 2 + 'px', transform: 'rotate(' + TILT + 'deg)' });
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          // Bound the rotated backing store on high-density tablets.
+          dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4000000 / (width * height)));
 
           canvas.width = Math.round(width * dpr);
           canvas.height = Math.round(height * dpr);
@@ -611,6 +612,7 @@
   if (reduced) { for (let i = 0; i < 90; i++) { globalTime += 0.05; waveFronts.forEach(w => w.update(0.05)); } running = false; drawLineAndParticleBackdrop(); waveFronts.forEach(w => w.draw(ctx)); updateAndDrawAllParticles(0); }
   addEventListener('resize', () => { resizeCanvas(); if (reduced) { drawLineAndParticleBackdrop(); waveFronts.forEach(w => w.draw(ctx)); } });
   document.addEventListener('visibilitychange', () => { stop(); sync(); });
+  canvas.addEventListener('contextrestored', () => { stop(); sync(); });
   addEventListener('pagehide', stop);
   addEventListener('pageshow', () => { stop(); sync(); });
   new MutationObserver(sync).observe(wrap, { attributes: true, attributeFilter: ['hidden'] });

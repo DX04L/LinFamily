@@ -412,12 +412,21 @@
         return;
       }
       var script = document.createElement('script');
-      script.src = 'js/entrance-waves.js?v=20261118-ios-resume';
+      script.src = 'js/entrance-waves.js?v=20261222-tablet';
       script.async = true;
       document.head.appendChild(script);
     })();
   </script>
   <style>
+    html:not(.lf-home-active) :is(.cab-main,.cab-item,.cab-ctx,.cab-ghost) {
+      visibility:hidden !important; pointer-events:none !important;
+    }
+    @media (orientation:landscape) and (any-pointer:coarse) {
+      .lf-welcome .lf-ent-logo {
+        --m:16vmin; left:calc(var(--m) + var(--lw) / 2); top:auto;
+        bottom:calc(var(--m) + env(safe-area-inset-bottom) - var(--lw) * 594 / 644 / 2);
+      }
+    }
     html.lf-iphone-static .lf-ent-canvas { display:none; }
     html.lf-iphone-static .lf-ent-logo { animation:none !important; opacity:1; }
   </style>
@@ -628,11 +637,12 @@
     window.lfSleep = function () { // 全站設定的「休眠」時間到（clc-sso.js 呼叫）：回到 Welcome，點一下再進
       entered = false; try { sessionStorage.removeItem('linfamily_entered'); sessionStorage.removeItem('lf_cabinet_unlock'); } catch (_) {}
       document.querySelectorAll('dialog[open]').forEach(d => d.close());
+      document.documentElement.classList.remove('lf-home-active');
       $('lfWelcome').hidden = false;
     };
     function appsReady() { clearTimeout(waitT); document.documentElement.classList.remove('lf-apps-wait'); }
     // 從 DX、Hannah's Studio 等子 App 按 🏠 回來（同一個視窗）：已經進來過，就直接回主畫面，不再停在 Welcome
-    let authReady = false;
+    let authReady = false, checkingSince = Date.now();
     try { if (sessionStorage.getItem('linfamily_entered') === '1') { entered = true; } } catch (_) {}
     function applyRole(r) {
       finishAuthWait?.();
@@ -646,6 +656,7 @@
       $('lfMenuHead').textContent = role ? `${user.email} · ${role === 'superuser' ? 'Superuser' : role === 'admin' ? 'Admin' : role === 'user' ? 'User（不含 DX、YA、SR）' : 'Viewer（唯讀）'}` : '管理員已登入';
       $('lfUsersItem').hidden = !isSuper();
       // 啟動時已登入且有權限就進首頁；未登入或休眠時顯示 Welcome。
+      document.documentElement.classList.toggle('lf-home-active', !!(role && entered));
       $('lfWelcome').hidden = !!(role && entered); document.documentElement.classList.remove('lf-pending');
       if (window.lfGreetingRender) window.lfGreetingRender(false);
       if (!role) { appsReady(); applyLook({}); } // 登入失敗或沒權限：回到 Welcome、主題回預設
@@ -661,6 +672,7 @@
     if (!auth) document.documentElement.classList.remove('lf-pending');
     if (auth) auth.onAuthStateChanged(u => {
       roleSettled = false;
+      checkingSince = Date.now();
       window.lfRoleState = 'pending';
       window.isSuperuser = false;
       authReady = true;
@@ -712,7 +724,7 @@
         }
         if (nextRole && !nameChecked && !snap.metadata.fromCache) { nameChecked = true; void fillGoogleName(); }
         applyRole(nextRole);
-      }, () => { applyRole(''); toast('無法確認帳號權限，請檢查網路後再試。'); });
+      }, () => { if (user !== signedInUser) return; applyRole(''); toast('無法確認帳號權限，請檢查網路後再試。'); });
     }, err => {
       authReady = true;
       applyRole('');
@@ -721,15 +733,23 @@
     });
     // 掛在 DX04 底下（/lf/）時，LinFamily 是主站：登入後保存 Google 憑證，DX04、YA、SR 打開時自動登入（clc-sso.js）。
     // 需要：DX04、YA、SR 各自的 Firebase「外部專案用戶端 ID 白名單」加上 LinFamily 的 Web client ID。
-    let loginBusy = false;
+    let loginBusy = false, attempt = 0, retryAt = 0;
+    function waitForPopup() {
+      if (!loginBusy || Date.now() >= retryAt) return false;
+      toast('請在 Google 視窗完成登入。');
+      return true;
+    }
     async function login() {
       if (!auth) return toast('登入服務尚未載入，請重新整理。');
-      if (loginBusy) return;
+      if (waitForPopup()) return;
+      const current = ++attempt;
       loginBusy = true;
-      const loginTimer = setTimeout(() => toast('登入回應較慢，請檢查網路；若未出現登入視窗，請重新整理。'), 12000);
+      retryAt = Date.now() + 12000;
+      const loginTimer = setTimeout(() => current === attempt && toast('若 Google 視窗空白或已關閉，請再點一下歡迎畫面重試。'), 12000);
       try {
         const res = await auth.signInWithPopup((()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p})());
         clearTimeout(loginTimer);
+        if (current !== attempt || !res.user?.emailVerified || auth.currentUser?.uid !== res.user.uid) return;
         try { localStorage.setItem('linfamily_login_at', String(Date.now() + 1000)); } catch (_) {} // 登入時間（強制登出用；+1 秒避免和伺服器時間誤差）
         const tok = res.credential && res.credential.idToken;
         const share = () => { if (!window.CLCSSO || !tok) return; if (window.CLCSSO.shareLogin) window.CLCSSO.shareLogin(tok); else window.CLCSSO.saveGoogleIdToken(tok); }; // 同時把 DX、YA、SR 登入成同一個帳號
@@ -738,16 +758,18 @@
         const notifyEntryLogin = () => { if (res.user.emailVerified && auth.currentUser?.uid === res.user.uid) window.dispatchEvent(new CustomEvent('clc-entry-login')); };
         if (SUPERUSERS.includes(email)) { notifyEntryLogin(); share(); return toast('歡迎回來，' + (res.user.displayName || email)); }
         const snap = await db.collection('admin_users').doc(email).get();
+        if (current !== attempt || auth.currentUser?.uid !== res.user.uid) return;
         const d = snap.exists ? snap.data() : null;
         if (window.CLCSSO && window.CLCSSO.blockShare) window.CLCSSO.blockShare(); // 跨站登入只給 Superuser：Admin、Viewer、User 都不帶到 DX、YA、SR
         if (!(d && d.active !== false && ['admin', 'viewer', 'user'].includes(d.role))) {
           await auth.signOut(); toast('帳號【' + email + '】沒有權限。');
         } else { notifyEntryLogin(); toast('歡迎，' + (res.user.displayName || email)); }
       } catch (err) {
+        if (current !== attempt) return;
         if (!['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(err && err.code)) toast('登入未完成，請確認瀏覽器允許彈出視窗。');
       } finally {
         clearTimeout(loginTimer);
-        loginBusy = false;
+        if (current === attempt) loginBusy = false;
       }
     }
 
@@ -755,12 +777,12 @@
     const menu = $('lfMenu'), authBtn = $('lfAuthBtn');
     function setMenu(open) { menu.hidden = !open; authBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
     const enter = () => {
-      if (loginBusy) return;
+      if (waitForPopup()) return;
       if (window.lfEntranceGuard && window.lfEntranceGuard()) return; // 內建瀏覽器先處理（js/entrance.js）
       entered = true;
-      if (role) return applyRole(role);        // 已登入：點一下直接進主畫面
+      if (role && roleSettled && user && auth?.currentUser?.uid === user.uid) return applyRole(role);        // 已登入：點一下直接進主畫面
       // 只有驗權確實尚未完成時才等待；已拒絕、驗權失敗或殘留登入時，仍可重新選帳號。
-      if (auth && auth.currentUser && !roleSettled) return toast('正在確認帳號權限，請稍候。');
+      if (auth && auth.currentUser && !roleSettled && Date.now() - checkingSince < 12000) return toast('正在確認帳號權限，請稍候。');
       // 直接在使用者點擊時開啟登入；不可因為狀態回呼延遲而吞掉點擊。
       login();                                 // 確定沒登入：跳 Google 登入，成功後直接進主畫面
     };
@@ -774,7 +796,7 @@
       const b = e.target.closest('button[data-act]'); if (!b) return;
       const act = b.dataset.act;
       setMenu(false);
-      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); if (window.CLCVault) window.CLCVault.logoutEntry(); /* LF 入口全部登出（DX、YA、SR 的保管箱一起清，2026-12-02） */ } }
+      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { ++attempt; loginBusy = false; if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); if (window.CLCVault) window.CLCVault.logoutEntry(); /* LF 入口全部登出（DX、YA、SR 的保管箱一起清，2026-12-02） */ } }
       else if (act === 'theme') {
         renderLook();
         renderColorMode();
@@ -2078,7 +2100,6 @@
   </script>
   <script src="js/lf-pull-refresh.js?v=20261206-2" defer></script>
   <script src="js/second-brain-home.js?v=20261218-place1" defer></script>
-  <script src="js/lf-music.js?v=20261222-nexus-pinky" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
   <script>
   {
     const dumpEntry = document.createElement('script');
@@ -2091,6 +2112,7 @@
 <script src="/dx/shared/widgets/assist/pinky-l-cat.v1.js?v=1" defer></script>
 <script src="js/pinky-appearance.v36.js?v=97-4-parts5-dock2" defer></script>
 <script src="/dx/shared/widgets/assist/assist-bubble.v1.js?v=33" defer></script>
+  <script src="js/lf-music.js?v=20261222-nexus-pinky" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
 <script src="shared/engines/pinky-l/assistant.v1.js" defer></script>
 <script src="shared/engines/pinky-l/onboarding.v1.js" defer></script>
 
