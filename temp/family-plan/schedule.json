@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "pageTitle": "家庭行程 · LinFamily",
+  "title": "家庭照顧行程",
+  "brand": "LinFamily",
+  "period": "2026/12/22（二）— 12/25（五）",
+  "filterLabel": "依家人篩選",
+  "people": [
+    {
+      "id": "grandpa",
+      "label": "爺爺",
+      "tone": "green"
+    },
+    {
+      "id": "grandma",
+      "label": "奶奶",
+      "tone": "coral"
+    },
+    {
+      "id": "renee",
+      "label": "Renee",
+      "tone": "purple"
+    },
+    {
+      "id": "hanwei",
+      "label": "漢威",
+      "tone": "gold"
+    },
+    {
+      "id": "common",
+      "label": "共同",
+      "tone": "gold",
+      "common": true
+    }
+  ],
+  "days": [
+    {
+      "date": "12/22",
+      "weekday": "星期二",
+      "events": [
+        {
+          "person": "hanwei",
+          "time": "早上",
+          "task": "送小孩",
+          "kind": "接送"
+        },
+        {
+          "person": "grandma",
+          "time": "晚上",
+          "task": "接小孩",
+          "kind": "接送"
+        },
+        {
+          "person": "renee",
+          "time": "下班後",
+          "task": "前往醫院",
+          "kind": "醫院"
+        },
+        {
+          "person": "grandpa",
+          "time": "晚上",
+          "task": "住板橋",
+          "kind": "住宿"
+        }
+      ]
+    },
+    {
+      "date": "12/23",
+      "weekday": "星期三",
+      "events": [
+        {
+          "person": "grandpa",
+          "time": "早上 6 點多",
+          "task": "前往醫院",
+          "kind": "醫院"
+        },
+        {
+          "person": "renee",
+          "time": "早上",
+          "task": "送小孩",
+          "kind": "接送"
+        },
+        {
+          "person": "renee",
+          "time": "白天",
+          "task": "前往醫院",
+          "kind": "醫院"
+        },
+        {
+          "person": "grandma",
+          "time": "晚上",
+          "task": "接小孩",
+          "kind": "接送"
+        },
+        {
+          "person": "grandpa",
+          "time": "晚上",
+          "task": "住醫院",
+          "kind": "住宿"
+        }
+      ]
+    },
+    {
+      "date": "12/24",
+      "weekday": "星期四",
+      "events": [
+        {
+          "person": "renee",
+          "time": "早上",
+          "task": "送小孩",
+          "kind": "接送"
+        },
+        {
+          "person": "grandpa",
+          "time": "白天",
+          "task": "在醫院",
+          "kind": "醫院"
+        },
+        {
+          "person": "grandma",
+          "time": "晚上",
+          "task": "接小孩",
+          "kind": "接送"
+        },
+        {
+          "person": "grandma",
+          "time": "晚上",
+          "task": "住板橋",
+          "kind": "住宿"
+        }
+      ]
+    },
+    {
+      "date": "12/25",
+      "weekday": "星期五",
+      "events": [
+        {
+          "person": "grandpa",
+          "time": "白天",
+          "task": "在醫院",
+          "kind": "醫院"
+        },
+        {
+          "person": "grandma",
+          "time": "時間未定",
+          "task": "留在板橋陪孩子",
+          "kind": "照顧"
+        },
+        {
+          "person": "common",
+          "time": "時間未定",
+          "task": "確認是否可以出院（依醫院通知）",
+          "kind": "待確認",
+          "pending": true
+        }
+      ]
+    }
+  ]
+}

@@ -79,6 +79,34 @@
       "path": "shared/desktop/app-entries.v1.js",
       "version": "13-folder-launch",
       "sha": "5733f9b818c6a4ddead2423f591d335a2663113b"
+    },
+    {
+      "path": "shared/schedule/render.cjs",
+      "sha": "c3045e650daab40afbc41811682291c7232794c1",
+      "version": "1.0.0-candidate",
+      "source_revision": "b40298181c32492e720ec5aef812e4804d3b3cfe",
+      "source_path": "engines/schedule/render.cjs"
+    },
+    {
+      "path": "shared/schedule/schedule.css",
+      "sha": "b194f5cc3fbd87dd462b2e61b99328846a02313c",
+      "version": "1.0.0-candidate",
+      "source_revision": "b40298181c32492e720ec5aef812e4804d3b3cfe",
+      "source_path": "engines/schedule/schedule.css"
+    },
+    {
+      "path": "shared/schedule/interaction.js",
+      "sha": "a315266090a452d053da66d74f8d6cd647c762b8",
+      "version": "1.0.0-candidate",
+      "source_revision": "b40298181c32492e720ec5aef812e4804d3b3cfe",
+      "source_path": "engines/schedule/interaction.js"
+    },
+    {
+      "path": "temp/family-plan/icon.svg",
+      "sha": "571768ee19d8412f797207b6f25b102b4214d2df",
+      "version": "1.0.0-candidate",
+      "source_revision": "b40298181c32492e720ec5aef812e4804d3b3cfe",
+      "source_path": "engines/schedule/icon.svg"
     }
   ],
   "remaining": "Site-specific URL, auth, routing, APIs, app-entries, platform-ui, upload, quick-drop, assist and missing icon unchanged.",
