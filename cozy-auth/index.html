@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Cozy Reader 登入</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#202020;color:#eee;display:grid;place-content:center;min-height:92vh;margin:0;padding:20px;box-sizing:border-box}main{max-width:320px;text-align:center}button{width:100%;padding:12px;border:1px solid #777;border-radius:8px;background:#272727;color:#fff;font:inherit}button:disabled{opacity:.5}a{color:#bbb}
+</style>
+<script defer src="/js/firebase-config.js?v=1"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script defer src="/js/cozy-auth-broker.js?v=1"></script>
+</head>
+<body><main>
+<h1>Cozy Reader</h1>
+<p id="status" role="status">確認登入狀態…</p>
+<button id="google" type="button" disabled>使用 Google 登入</button>
+<p><a href="https://cozy-reader.darren710404.workers.dev/library">返回閱讀器</a></p>
+</main></body></html>
