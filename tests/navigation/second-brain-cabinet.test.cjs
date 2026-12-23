@@ -118,7 +118,7 @@ test('LF session cookie probe rejects missing cookies and verifies the remote se
 });
 
 test('LF explicit verified login refreshes entry activity; failed, denied or restored login does not', async()=>{
- const start=html.indexOf('    let loginBusy = false;'),end=html.indexOf('    // ---------- 皇冠選單 ----------',start);
+ const start=html.indexOf('    let loginBusy = false'),end=html.indexOf('    // ---------- 皇冠選單 ----------',start);
  const source=html.slice(start,end);
  for(const [kind,wanted] of [['owner',1],['member',1],['denied',0],['unverified',0],['switched',0],['cancel',0]]){
   const events=[],log=[],u={uid:'test',email:kind==='owner'?'owner@example.test':'member@example.test',emailVerified:kind!=='unverified'};
@@ -129,6 +129,25 @@ test('LF explicit verified login refreshes entry activity; failed, denied or res
   if(kind==='owner')assert.deepEqual(log,['share']);
   if(kind==='denied')assert.deepEqual(log,['signOut']);
  }
+});
+
+test('LF welcome tap can always restart sign-in after a stalled popup or an unverified leftover account',()=>{
+ const start=html.indexOf('    let loginBusy = false'),end=html.indexOf('    window.lfEnter = enter;',start);
+ assert.ok(start>0&&end>start);
+ const setup=(settled)=>{
+  let now=1e6,popups=0;
+  const u={uid:'left',email:'member@example.test',emailVerified:true};
+  const auth={currentUser:settled===null?null:u,signInWithPopup:()=>{popups++;return new Promise(()=>{})}};
+  const ctx={auth,user:auth.currentUser,role:'',roleSettled:settled!==false,checkingSince:now,entered:false,applyRole(){},$:()=>({}),window:{},Date:{now:()=>now},firebase:{auth:{GoogleAuthProvider:class{setCustomParameters(){}}}},setTimeout:()=>0,clearTimeout(){},toast(){}};
+  return {enter:vm.runInNewContext(html.slice(start,end)+';enter',ctx),wait:ms=>{now+=ms},popups:()=>popups};
+ };
+ const stalled=setup(null);
+ stalled.enter();stalled.enter();assert.equal(stalled.popups(),1,'no duplicate popup while Google is open');
+ stalled.wait(12000);stalled.enter();assert.equal(stalled.popups(),2,'stalled popup can be retried');
+ const failed=setup(true);failed.enter();assert.equal(failed.popups(),1,'leftover account without a role can sign in again');
+ const checking=setup(false);
+ checking.enter();assert.equal(checking.popups(),0,'waits while the role is being checked');
+ checking.wait(12000);checking.enter();assert.equal(checking.popups(),1,'stalled role check does not block sign-in');
 });
 
 test('Second Brain (Nexus): no forced special case - the app openMode (external or inside) decides; never the LF relay',()=>{
