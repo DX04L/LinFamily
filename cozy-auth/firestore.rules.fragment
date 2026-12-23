@@ -1,0 +1,41 @@
+// Insert INSIDE LF /databases/{database}/documents, after auditing overlapping
+// rules. Uses existing isSuper() (verified LF allowlist). No client can edit
+// the registry. Set via Firebase Console, not via an app client.
+function cozyIdentity() {
+  let config = get(/databases/$(database)/documents/cozy_reader_config/access);
+  return isSuper() && request.auth.token.firebase.sign_in_provider == 'google.com'
+    && config.data.enabled == true
+    && config.data.bindings.get(request.auth.uid, '') == myEmail();
+}
+match /cozy_reader_config/access {
+  allow get: if isSuper() && request.auth.token.firebase.sign_in_provider == 'google.com';
+  allow list, write: if false;
+}
+match /cozy_reader_sessions/{id} {
+  allow get: if cozyIdentity() && resource.data.uid == request.auth.uid;
+  allow list, delete: if false;
+  allow create: if cozyIdentity() && id.matches('^[A-Za-z0-9_-]{43}$')
+    && request.resource.data.keys().hasOnly(['uid','expiresAt','revoked'])
+    && request.resource.data.keys().hasAll(['uid','expiresAt','revoked'])
+    && request.resource.data.uid == request.auth.uid
+    && request.resource.data.expiresAt is timestamp
+    && request.resource.data.expiresAt > request.time
+    && request.resource.data.expiresAt <= request.time + duration.value(30, 'm')
+    && request.resource.data.revoked == false;
+  allow update: if cozyIdentity() && resource.data.uid == request.auth.uid
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revoked'])
+    && request.resource.data.revoked == true;
+}
+match /cozy_reader_revocations/{uid}/entries/{entry} {
+  allow get: if cozyIdentity() && request.auth.uid == uid;
+  allow list, delete: if false;
+  allow create, update: if cozyIdentity() && request.auth.uid == uid
+    && entry.matches('^[A-Za-z0-9_-]{43}$')
+    && request.resource.data.keys().hasOnly(['revokedAt'])
+    && request.resource.data.keys().hasAll(['revokedAt'])
+    && request.resource.data.revokedAt is timestamp
+    && request.resource.data.revokedAt <= request.time + duration.value(5, 's')
+    && request.resource.data.revokedAt >= request.time - duration.value(1, 'm')
+    && (!exists(/databases/$(database)/documents/cozy_reader_revocations/$(uid)/entries/$(entry))
+      || request.resource.data.revokedAt >= resource.data.revokedAt);
+}
