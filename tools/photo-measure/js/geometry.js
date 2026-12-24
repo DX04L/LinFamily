@@ -117,6 +117,12 @@
     return H ? { H, corners: q } : null;
   }
 
+  /* Line reference: ~95 % error in mm from tap error alone (it cannot see camera tilt). */
+  function lineError(ref, a, b, mm) {
+    const rel = (p, q) => Math.hypot(p.s || 3, q.s || 3) / dist(p, q);
+    return 2 * mm * Math.hypot(rel(ref[0], ref[1]), rel(a, b));
+  }
+
   /* Real distance in millimetres between two image points under a calibration. */
   function measure(cal, a, b) {
     if (!cal) return null;
@@ -127,10 +133,11 @@
 
   function formatLength(mm, unit) {
     if (!Number.isFinite(mm)) return '—';
+    if (unit === 'in') return (mm / 25.4).toFixed(2) + ' in';
     if (unit === 'mm') return Math.round(mm) + ' mm';
     if (unit === 'm') return (Math.round(mm) / 1000).toFixed(3) + ' m';
     return (Math.round(mm) / 10).toFixed(1) + ' cm';
   }
 
-  return { dist, scaleFromLine, homography, applyH, orderCorners, isConvexQuad, planeFromRect, measure, formatLength };
+  return { dist, scaleFromLine, homography, applyH, orderCorners, isConvexQuad, planeFromRect, measure, lineError, formatLength };
 });

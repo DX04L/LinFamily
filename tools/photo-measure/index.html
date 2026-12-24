@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>照片量尺 · Photo Measure</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="css/photo-measure.css?v=1">
+<link rel="stylesheet" href="css/photo-measure.css?v=2">
 </head>
 <body>
 <header class="bar">
@@ -35,11 +35,13 @@
 
   <section class="panel" aria-label="量測設定">
     <div class="seg" role="radiogroup" aria-label="參考方式">
-      <button type="button" role="radio" data-mode="line">參考線段</button>
-      <button type="button" role="radio" data-mode="rect">參考矩形（透視校正）</button>
+      <button type="button" role="radio" data-mode="rect">參考矩形（建議）</button>
+      <button type="button" role="radio" data-mode="line">參考線段（正面拍）</button>
     </div>
 
     <p id="hint" class="hint" role="status" aria-live="polite"></p>
+
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
 
     <fieldset class="ref">
       <legend>參考物尺寸</legend>
@@ -50,15 +52,16 @@
         <label>長度（cm）<input id="len" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例如 8.56"></label>
       </div>
       <div class="row" data-for="rect">
-        <label>寬（cm）<input id="w" type="number" inputmode="decimal" min="0" step="0.1" placeholder="水平那邊"></label>
-        <label>高（cm）<input id="h" type="number" inputmode="decimal" min="0" step="0.1" placeholder="垂直那邊"></label>
+        <label>寬（cm）<input id="w" type="number" inputmode="decimal" min="0" step="0.1" placeholder="照片裡的橫邊"></label>
+        <label>高（cm）<input id="h" type="number" inputmode="decimal" min="0" step="0.1" placeholder="照片裡的直邊"></label>
       </div>
     </fieldset>
 
     <div class="row tools">
       <label class="unit">單位
-        <select id="unit"><option value="cm">cm</option><option value="mm">mm</option><option value="m">m</option></select>
+        <select id="unit"><option value="cm">cm</option><option value="mm">mm</option><option value="in">inch</option><option value="m">m</option></select>
       </label>
+      <button type="button" class="btn" id="snap" hidden>貼齊邊緣</button>
       <button type="button" class="btn" id="undo">復原</button>
       <button type="button" class="btn" id="clear">清除量測</button>
       <button type="button" class="btn" id="reset">重設參考</button>
@@ -69,10 +72,12 @@
     <details class="tips">
       <summary>怎樣量比較準</summary>
       <ul>
-        <li>參考物越大越好，最好和要量的東西差不多長。</li>
+        <li><strong>按住照片不放</strong>會出現放大鏡，慢慢移動對準後放開，比直接點準很多。</li>
+        <li>參考物越大越好。量 30 cm 以上的東西請用 A4，信用卡只適合小東西。</li>
         <li>參考物和要量的東西要在同一個平面（例如都貼在同一面牆）。不在同一平面會有誤差。</li>
-        <li>斜著拍時用「參考矩形」，點參考物的四個角，程式會做透視校正。</li>
-        <li>點完後拖曳點可以微調，左上或右上會出現放大鏡。兩指可縮放照片。</li>
+        <li>用「參考矩形」點四個角，斜拍也能校正。四角點完會自動貼齊參考物的邊緣；沒貼準可以按「取消貼齊」或拖曳角點。</li>
+        <li>請用相機原圖。裁切過或通訊軟體傳過的照片少了焦距資料，誤差會變大。</li>
+        <li>± 是點選和焦距造成的誤差範圍，不包含「不在同一平面」的誤差。拖曳點可微調，兩指可縮放照片。</li>
         <li>照片只在你的手機裡處理，不會上傳。</li>
       </ul>
     </details>
@@ -81,8 +86,11 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="js/geometry.js?v=1"></script>
-<script src="js/viewer.js?v=1"></script>
-<script src="js/app.js?v=1"></script>
+<script src="js/geometry.js?v=2"></script>
+<script src="js/exif.js?v=2"></script>
+<script src="js/pose.js?v=2"></script>
+<script src="js/refine.js?v=2"></script>
+<script src="js/viewer.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

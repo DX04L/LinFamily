@@ -66,10 +66,11 @@ t('1 px tap noise on a large reference stays under 1 %', () => {
   assert.ok(Math.abs(got - 1200) / 1200 < 0.01, 'got ' + got);
 });
 
-t('format length in cm, mm and m', () => {
+t('format length in cm, mm, inch and m', () => {
   assert.strictEqual(G.formatLength(1234.5, 'cm'), '123.5 cm');
   assert.strictEqual(G.formatLength(1234.5, 'mm'), '1235 mm');
   assert.strictEqual(G.formatLength(1234.5, 'm'), '1.235 m');
+  assert.strictEqual(G.formatLength(254, 'in'), '10.00 in');
   assert.strictEqual(G.formatLength(NaN, 'cm'), '—');
 });
 
