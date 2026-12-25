@@ -7,8 +7,9 @@ This is the auth stage only. It neither moves books nor enables cloud sync.
 The independent Cozy account is not an upstream Readest account.
 
 ## Activation gate
-1. Audit the current live Firestore rules and merge the accompanying fragment
-   into the LF document rules. Test allowed three owner UIDs, denied other
+1. The accompanying fragment is merged into the repository's firestore.rules
+   and covered by tests/firestore/cozy-rules.test.mjs (emulator). The live rules
+   are published by hand: audit them, then insert the same fragment. Test allowed three owner UIDs, denied other
    LF/Google users, grant replay concurrency, and revocation in the emulator.
    Do not replace unrelated LF rules. Set TTL on session expiresAt if desired.
 2. In Firebase Console create cozy_reader_config/access with enabled=true
