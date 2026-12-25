@@ -16,6 +16,8 @@
 
 **資料**　Google 登入（Firebase popup，LF-000001），`users/darren` 由三個 Owner 帳號共用：`health/main`、`health/m-YYYY-MM`、`health/c-報告`、`health_photos`、`health_files`（原始檔切成 850 KB 分段）。每份文件有 `rev`，在 transaction 內比對，舊畫面不能覆蓋新資料，衝突時重新讀取再套用一次。寫入成功才更新畫面。刻意不開 Firestore 本機快取：健康資料不留在共用裝置，每次開啟約讀取「月份數＋報告數＋1」份文件。示範、暫存與本機加密模式保留，可把本機紀錄補進資料庫。
 
+**狀況更新**　健檢後的手術、就診、檢查結果與用藥記在 `health/main` 的 `events`，可連到某項健檢發現並調整追蹤進度。報告原文不改。日期可只填年或年月。AI 收到日期、類型、標題和關聯項目，不收備註。資料檔（.json）可附 `events`，報告已存在時只補上新的更新。
+
 **血壓計**　採藍牙標準 Blood Pressure Service（0x1810／0x2A35），已知 Medisana BU 570／575／584 使用此格式。iPhone／iPad 瀏覽器沒有網頁藍牙，需改用 Android 或電腦的 Chrome，或手動輸入。
 
 **個資**　本 repo 公開。真實健檢資料、報告與截圖不得放進 repo、PR 或測試。

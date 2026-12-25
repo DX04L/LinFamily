@@ -113,3 +113,7 @@ button.wide{width:100%}
   #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   .chart text{font-size:17px}.chart text.end{font-size:18px}
 }
+.updform{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.updform>label{display:block;margin-top:10px}.updform select,.updform input,.updform textarea{width:100%;margin-bottom:0}
+.follow .after{color:var(--ink);margin:6px 0 0}.follow .link{padding:0;min-height:44px}
+.updform select{min-height:50px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+#clUpdates>.link,#clUpdates>[data-act=cl-upd-new]{margin-top:12px}

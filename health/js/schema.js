@@ -1,6 +1,6 @@
 // Validate everything read back from Firestore or the local vault. Unknown or damaged parts are dropped.
 import {GOALS, cleanBoard, cleanGoals, ident, text} from './board.js?v=1';
-import {cleanReport} from './reports.js?v=1';
+import {cleanEvents, cleanReport} from './reports.js?v=1';
 import {plausible} from './bp.js?v=1';
 import {fields} from './model.js?v=3';
 const record = o => o && typeof o === 'object' && !Array.isArray(o);
@@ -33,6 +33,7 @@ export function complete(data) {
     const report = ident(id) && cleanReport(raw, id);
     if (report) out.checkups[id] = report;
   }
+  out.events = cleanEvents(data.events);
   out.consent = short(data.consent) ? data.consent : '';
   out.days = Object.fromEntries(Object.entries(data.days).map(([date, day]) => {
     const d = {...day};
