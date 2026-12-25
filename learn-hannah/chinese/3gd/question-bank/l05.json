@@ -334,6 +334,66 @@
       "origin": "curriculum-derived",
       "evidence": [],
       "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：消消氣小卡片。生氣的時候，可以照著做：第一步，離開讓你生氣的地方。第二步，慢慢吸氣、吐氣五次。第三步，用「我覺得……，因為……」說出感受。第四步，一起想辦法。小提醒：如果做完第二步還是很生氣，請再做一次，不要急著說話。\n卡片上的第三步要做什麼？",
+        "opts": [
+          "說出自己的感受",
+          "離開生氣的地方",
+          "慢慢吸氣和吐氣",
+          "大家一起想辦法"
+        ],
+        "a": 0,
+        "ex": "第三步是用「我覺得……，因為……」說出感受。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-4",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：消消氣小卡片。生氣的時候，可以照著做：第一步，離開讓你生氣的地方。第二步，慢慢吸氣、吐氣五次。第三步，用「我覺得……，因為……」說出感受。第四步，一起想辦法。小提醒：如果做完第二步還是很生氣，請再做一次，不要急著說話。\n哪一句話用了卡片第三步教的說法？",
+        "opts": [
+          "我覺得難過，因為積木倒了",
+          "都是你，把積木弄倒了",
+          "你再碰我的積木就試試看",
+          "積木倒了，你快點撿起來"
+        ],
+        "a": 0,
+        "ex": "第三步要用「我覺得……，因為……」說自己的感受，而不是責怪或命令別人。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-5",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：消消氣小卡片。生氣的時候，可以照著做：第一步，離開讓你生氣的地方。第二步，慢慢吸氣、吐氣五次。第三步，用「我覺得……，因為……」說出感受。第四步，一起想辦法。小提醒：如果做完第二步還是很生氣，請再做一次，不要急著說話。\n為什麼卡片要把「說出感受」排在「吸氣、吐氣」的後面？",
+        "opts": [
+          "先冷靜下來，才能好好說話",
+          "說話以前要先喝水",
+          "吸氣以後聲音會變大",
+          "生氣的人不可以說話"
+        ],
+        "a": 0,
+        "ex": "小提醒說還很生氣時不要急著說話，可見要先冷靜，再說出感受。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

@@ -31,6 +31,7 @@ jobs:
           node --test tests/chinese-3a-final-hard-20261225.test.cjs
           node --test tests/chinese-3b-hard-20261225.test.cjs
           node --test tests/chinese-3a-midterm-hard-20261225.test.cjs
+          node --test tests/chinese-3a-practical-20261225.test.cjs
           node tests/math-3a-missing.test.cjs
           node tests/math-3a-visual-practice.test.cjs
           node tests/math-112-paired-batch4.test.cjs

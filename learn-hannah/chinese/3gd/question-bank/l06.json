@@ -354,6 +354,66 @@
       "origin": "curriculum-derived",
       "evidence": [],
       "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-2-3",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：失物招領。昨天中午在操場的單槓旁邊，撿到一個藍色水壺，壺身貼著恐龍貼紙。請失主在星期五放學前，到學務處說出水壺裡裝的是什麼，就可以領回。過了星期五還沒有人領，水壺會送到學校的二手物品區。\n水壺是在哪裡撿到的？",
+        "opts": [
+          "操場的單槓旁邊",
+          "學務處門口",
+          "二手物品區",
+          "教室的桌子上"
+        ],
+        "a": 0,
+        "ex": "公告第一句就說：在操場的單槓旁邊撿到。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-2",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：失物招領。昨天中午在操場的單槓旁邊，撿到一個藍色水壺，壺身貼著恐龍貼紙。請失主在星期五放學前，到學務處說出水壺裡裝的是什麼，就可以領回。過了星期五還沒有人領，水壺會送到學校的二手物品區。\n為什麼要請失主說出水壺裡裝了什麼？",
+        "opts": [
+          "確認他真的是水壺的主人",
+          "想知道水壺裡的東西好不好喝",
+          "要在水壺上寫下主人的名字",
+          "想幫失主把水壺重新裝滿"
+        ],
+        "a": 0,
+        "ex": "水壺的顏色和貼紙公告上都寫了，只有主人才知道裡面裝什麼，這樣可以避免領錯。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-3",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：失物招領。昨天中午在操場的單槓旁邊，撿到一個藍色水壺，壺身貼著恐龍貼紙。請失主在星期五放學前，到學務處說出水壺裡裝的是什麼，就可以領回。過了星期五還沒有人領，水壺會送到學校的二手物品區。\n水壺的主人下個星期一才看到這張公告，他應該去哪裡找？",
+        "opts": [
+          "二手物品區",
+          "操場的單槓旁邊",
+          "學務處",
+          "老師的辦公桌"
+        ],
+        "a": 0,
+        "ex": "過了星期五還沒有人領，水壺會送到二手物品區，所以下星期一要去那裡找。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }
