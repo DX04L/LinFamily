@@ -258,6 +258,126 @@
         }
       ],
       "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：老師在黑板上畫了一扇門，門裡寫著一個「口」字，要大家猜她想做什麼。有人說她想開門，有人說她肚子餓了。小文看了一會兒，舉手說：「老師有問題要『問』我們！」老師笑著點點頭。\n小文是怎麼猜出答案的？",
+        "opts": [
+          "把門和口合成一個字",
+          "聽到老師說肚子餓了",
+          "偷看同學寫下的答案",
+          "問老師門裡面有什麼"
+        ],
+        "a": 0,
+        "ex": "「門」裡面有一個「口」，合起來就是「問」字，所以小文猜老師有問題要問。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-2",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：老師在黑板上畫了一扇門，門裡寫著一個「口」字，要大家猜她想做什麼。有人說她想開門，有人說她肚子餓了。小文看了一會兒，舉手說：「老師有問題要『問』我們！」老師笑著點點頭。\n其他人為什麼沒有猜對？",
+        "opts": [
+          "只看圖，沒想到組字",
+          "他們不認識「口」這個字",
+          "老師沒有給他們時間想",
+          "他們故意說錯逗老師笑"
+        ],
+        "a": 0,
+        "ex": "有人看到門就說開門，看到口就說肚子餓，都只想到其中一部分，沒有把兩個部分合成一個字。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：老師在黑板上畫了一扇門，門裡寫著一個「口」字，要大家猜她想做什麼。有人說她想開門，有人說她肚子餓了。小文看了一會兒，舉手說：「老師有問題要『問』我們！」老師笑著點點頭。\n這段短文最能說明哪一個道理？",
+        "opts": [
+          "仔細觀察再動腦，才能找到答案",
+          "先舉手的人，答案一定正確",
+          "會畫圖的人，才能當上老師",
+          "猜謎的時候，人越多就越容易猜中"
+        ],
+        "a": 0,
+        "ex": "小文「看了一會兒」才舉手，表示他先觀察、思考，再說出答案。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-1",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "謎語：「上面一座小山，下面又是一座小山。」猜一個字，答案是什麼？",
+        "opts": [
+          "出",
+          "岩",
+          "島",
+          "品"
+        ],
+        "a": 0,
+        "ex": "一個「山」疊在另一個「山」上面，看起來就是「出」字。「岩」是山和石，「島」裡有山，但都不是兩個山。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-2",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "謎語：「太陽和月亮站在一起。」猜一個字，答案是什麼？",
+        "opts": [
+          "明",
+          "時",
+          "朋",
+          "星"
+        ],
+        "a": 0,
+        "ex": "太陽是「日」，月亮是「月」，日和月站在一起就是「明」。「朋」是兩個月。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「他一聽完題目，＿＿說出答案，大家都很佩服他的反應。」空格填哪一個詞最合適？",
+        "opts": [
+          "立刻",
+          "曾經",
+          "漸漸",
+          "偶爾"
+        ],
+        "a": 0,
+        "ex": "大家佩服他反應快，所以要填表示很快的「立刻」。「漸漸」是慢慢的，意思不合。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

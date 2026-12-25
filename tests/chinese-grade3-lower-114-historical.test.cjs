@@ -10,7 +10,9 @@ test('114 bank is explicit historical supplement and keeps every earlier practic
  for(const [id,[totalBefore,totalAfter,easyBefore,easyAfter]] of Object.entries(counts)){
   const current=read('lessons',id), B=read('question-bank',id), A=current.curriculumAudit114;
   // Isolate the word-table delta from separately tested contextual supplements.
-  const L={...current,bank:Object.fromEntries(Object.entries(current.bank).map(([skill,levels])=>[skill,Object.fromEntries(Object.entries(levels).map(([lv,items])=>[lv,items.filter(q=>q.curriculumEvidence?.kind!=='historical-curriculum-skill-extension')]))]))};
+  const later=new Set(B.items.filter(x=>x.verification?.startsWith('2026-12-25')).map(x=>x.question.q));
+  assert.equal(later.size,6);
+  const L={...current,bank:Object.fromEntries(Object.entries(current.bank).map(([skill,levels])=>[skill,Object.fromEntries(Object.entries(levels).map(([lv,items])=>[lv,items.filter(q=>q.curriculumEvidence?.kind!=='historical-curriculum-skill-extension'&&!later.has(q.q))]))]))};
   assert.equal(A.year,114);
   assert.equal(A.term,'b');
   assert.equal(A.kind,'historical-curriculum-supplement');

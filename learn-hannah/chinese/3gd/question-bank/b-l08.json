@@ -248,6 +248,126 @@
         }
       ],
       "verification": "同檔題面與解答段落核對後之原創等價題，不計獨立完整卷頻率"
+    },
+    {
+      "id": "sec-3-2",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：第一次划獨木舟，我緊緊抓著船槳，手心都是汗。教練說：「眼睛看遠一點，不要只盯著水。」我抬起頭，看見遠方的小島和飛過的白鷺鷥，手不知不覺放鬆了，船也跟著平穩的前進。\n作者的手為什麼會慢慢放鬆？",
+        "opts": [
+          "注意力轉到遠方的風景",
+          "教練幫他拿走了船槳",
+          "獨木舟已經回到岸上了",
+          "手心的汗被太陽晒乾了"
+        ],
+        "a": 0,
+        "ex": "作者照教練的話抬起頭，看見小島和白鷺鷥，不再只擔心腳下的水，手就放鬆了。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-3",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：第一次划獨木舟，我緊緊抓著船槳，手心都是汗。教練說：「眼睛看遠一點，不要只盯著水。」我抬起頭，看見遠方的小島和飛過的白鷺鷥，手不知不覺放鬆了，船也跟著平穩的前進。\n哪一個細節最能看出作者一開始很緊張？",
+        "opts": [
+          "手心都是汗",
+          "看見遠方的小島",
+          "白鷺鷥從天上飛過",
+          "船平穩的前進"
+        ],
+        "a": 0,
+        "ex": "「緊緊抓著船槳，手心都是汗」用動作和身體的反應表現緊張，不必直接說「我很緊張」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：第一次划獨木舟，我緊緊抓著船槳，手心都是汗。教練說：「眼睛看遠一點，不要只盯著水。」我抬起頭，看見遠方的小島和飛過的白鷺鷥，手不知不覺放鬆了，船也跟著平穩的前進。\n按照順序，作者的心情有什麼變化？",
+        "opts": [
+          "從緊張變成放鬆",
+          "從開心變成難過",
+          "從生氣變成害怕",
+          "從無聊變成緊張"
+        ],
+        "a": 0,
+        "ex": "一開始手心都是汗，後來手不知不覺放鬆了，所以是從緊張變成放鬆。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "doctor-3-1",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的標點符號用得完全正確？",
+        "opts": [
+          "教練問：「準備好了嗎？」",
+          "教練問，「準備好了嗎。」",
+          "教練問：「準備好了嗎」？",
+          "教練問「準備好了嗎：」"
+        ],
+        "a": 0,
+        "ex": "說話的內容前面用冒號，放在上下引號裡；這是問句，問號要放在下引號的裡面。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「我一直想看小丑魚，今天＿＿實現了這個願望。」空格填哪一個詞最合適？",
+        "opts": [
+          "終於",
+          "仍然",
+          "居然沒",
+          "常常"
+        ],
+        "a": 0,
+        "ex": "一直想看小丑魚，等了很久才看到，要用表示等待後實現的「終於」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「寬闊」不能換成「寬大」？",
+        "opts": [
+          "寬闊的海面上，有幾艘小船",
+          "爸爸穿著寬大的外套",
+          "她戴著一頂寬大的帽子",
+          "爺爺坐在寬大的椅子上"
+        ],
+        "a": 0,
+        "ex": "「寬闊」形容海面、道路、草原等很廣的地方；「寬大」多用在衣服、帽子、椅子等物品。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

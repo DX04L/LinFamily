@@ -296,6 +296,126 @@
         }
       ],
       "verification": "依111原卷及解答段落或答案影像的考法製作原創變體，不計完整頻率"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：表哥有一個木陀螺，漆都掉了，看起來舊舊的。我問他為什麼不換新的，他說：「這是爺爺親手削的，每一道刀痕我都認得。」說完，他把線一拉，陀螺穩穩的轉了起來。\n表哥不想換新陀螺，最主要的原因是什麼？",
+        "opts": [
+          "陀螺裡有爺爺的心意",
+          "新的陀螺價錢太貴了",
+          "舊的陀螺沒有掉過漆",
+          "他不知道哪裡可以買到"
+        ],
+        "a": 0,
+        "ex": "表哥說「這是爺爺親手削的，每一道刀痕我都認得」，表示他珍惜的是爺爺的心意。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：表哥有一個木陀螺，漆都掉了，看起來舊舊的。我問他為什麼不換新的，他說：「這是爺爺親手削的，每一道刀痕我都認得。」說完，他把線一拉，陀螺穩穩的轉了起來。\n「每一道刀痕我都認得」表示什麼？",
+        "opts": [
+          "表哥常常拿著它，很熟悉它",
+          "表哥自己削了這個陀螺",
+          "陀螺被別人用刀子弄壞了",
+          "表哥想把刀痕全部磨平"
+        ],
+        "a": 0,
+        "ex": "連小小的刀痕都認得，表示他常常看、常常玩，對陀螺又熟悉又珍惜。削陀螺的人是爺爺。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：表哥有一個木陀螺，漆都掉了，看起來舊舊的。我問他為什麼不換新的，他說：「這是爺爺親手削的，每一道刀痕我都認得。」說完，他把線一拉，陀螺穩穩的轉了起來。\n這段短文想說的道理，和哪一句最接近？",
+        "opts": [
+          "東西的價值不只看新舊",
+          "舊東西一定比新東西好",
+          "玩具越多，就會越快樂",
+          "玩陀螺需要很大的力氣"
+        ],
+        "a": 0,
+        "ex": "陀螺雖然舊，對表哥卻很珍貴，可見價值不只看新舊。但短文沒有說舊的「一定」比較好。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "doctor-3-1",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的分號「；」用得最恰當？",
+        "opts": [
+          "哥哥喜歡踢足球；弟弟喜歡下象棋。",
+          "我喜歡；踢足球和下象棋。",
+          "你喜歡踢足球；嗎？",
+          "因為下雨；所以。我們不踢球。"
+        ],
+        "a": 0,
+        "ex": "分號用在兩個意思並列、各自完整的分句中間。其他句子把一句話切斷了，不通順。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-2",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「我很想參加比賽，＿＿我的腳受傷了，＿＿只好在場邊幫大家加油。」哪一組詞最通順？",
+        "opts": [
+          "可是……所以……",
+          "因為……但是……",
+          "如果……就……",
+          "不但……還……"
+        ],
+        "a": 0,
+        "ex": "想參加和腳受傷是轉折，用「可是」；受傷的結果是只好在場邊加油，用「所以」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-1",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「神氣」和「他穿上新制服，看起來好神氣」意思相同？",
+        "opts": [
+          "小狗戴上獎牌，神氣的走過來",
+          "生病以後，他一點神氣也沒有",
+          "這幅畫把老虎的神氣畫出來了",
+          "他說話的神氣和爸爸很像"
+        ],
+        "a": 0,
+        "ex": "原句的「神氣」是得意、有精神的樣子，和戴獎牌的小狗相同。其他三句指精神、神情或樣子。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }
