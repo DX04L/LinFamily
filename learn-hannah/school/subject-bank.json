@@ -250,6 +250,110 @@
       "term": "a",
       "exam": "final",
       "status": "selected-answer-checked"
+    },
+    "socHaidian110bf": {
+      "school": "臺南海佃國小",
+      "year": 110,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socZhutang110bf": {
+      "school": "彰化竹塘國小",
+      "year": 110,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socAnhe111bf": {
+      "school": "新北安和國小",
+      "year": 111,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socAnhe112bf": {
+      "school": "新北安和國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socSiwei112bf": {
+      "school": "臺中四維國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socShengli112bf": {
+      "school": "臺南勝利國小",
+      "year": 112,
+      "edition": "未確認",
+      "term": "b",
+      "exam": "final",
+      "status": "selected-question-checked"
+    },
+    "socTaozijiao112bf": {
+      "school": "新北桃子腳國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socHeshun113bf": {
+      "school": "臺南和順國小",
+      "year": 113,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "final",
+      "status": "selected-handwritten-answer-checked"
+    },
+    "socHaidian110bm": {
+      "school": "臺南海佃國小",
+      "year": 110,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "midterm",
+      "status": "selected-answer-checked"
+    },
+    "socZhutang110bm": {
+      "school": "彰化竹塘國小",
+      "year": 110,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "midterm",
+      "status": "selected-answer-checked"
+    },
+    "socXinsheng110bm": {
+      "school": "臺東新生國小",
+      "year": 110,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "midterm",
+      "status": "selected-handwritten-answer-checked"
+    },
+    "socAnhe112bm": {
+      "school": "新北安和國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "b",
+      "exam": "midterm",
+      "status": "selected-answer-checked"
+    },
+    "socShengli112bm": {
+      "school": "臺南勝利國小",
+      "year": 112,
+      "edition": "未確認",
+      "term": "b",
+      "exam": "midterm",
+      "status": "selected-answer-checked"
     }
   },
   "units": {
@@ -8219,6 +8323,295 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u1-low1225-01",
+        "parentPatternId": "soc-b-u1-address-levels",
+        "skill": "地址的排列順序",
+        "level": 1,
+        "q": "寫地址時，縣市、鄉鎮市區、村里這些單位要怎麼排列？",
+        "opts": [
+          "從範圍小的寫到範圍大的",
+          "從範圍大的寫到範圍小的",
+          "從筆畫少的寫到筆畫多的",
+          "從人口少的寫到人口多的"
+        ],
+        "a": 1,
+        "ex": "地址先寫縣市，再寫鄉鎮市區、村里和路名，範圍從大到小，方便別人一步一步找到位置。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "一4"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "三1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u1-low1225-02",
+        "parentPatternId": "soc-b-u1-address-levels",
+        "skill": "從物品找地址線索",
+        "level": 1,
+        "q": "想知道一間房子在哪條路、是幾號，看哪一樣東西最快？",
+        "opts": [
+          "屋主的健保卡",
+          "附近的公車站牌",
+          "房子門口的門牌",
+          "屋主的悠遊卡"
+        ],
+        "a": 2,
+        "ex": "門牌上寫著路名和號碼。健保卡和悠遊卡上沒有住址，公車站牌只寫站名和路線。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bm",
+            "locator": "一1"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "二3"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "一9"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "二1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u1-low1225-03",
+        "parentPatternId": "soc-b-u1-address-levels",
+        "skill": "清楚介紹住家位置",
+        "level": 2,
+        "q": "住在別的縣市的筆友要寄信給小安。小安怎麼說，信才寄得到？",
+        "opts": [
+          "說出縣市、鄉鎮市區、路名和門牌號碼",
+          "說自己住在便利商店正對面那棟大樓的三樓",
+          "說自己住在公園旁邊的三樓",
+          "說自己住在全班最靠近學校的地方"
+        ],
+        "a": 0,
+        "ex": "便利商店、公園到處都有，別的縣市的人看不出是哪一個。寫出完整地址，郵差才能送到正確的地方。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bm",
+            "locator": "二3"
+          },
+          {
+            "source": "socShengli112bm",
+            "locator": "一26"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u1-low1225-04",
+        "parentPatternId": "soc-b-u1-public-office",
+        "skill": "認識戶政事務所",
+        "level": 1,
+        "q": "弟弟剛出生，爸爸要幫他辦出生登記，應該去哪裡？",
+        "opts": [
+          "衛生所",
+          "清潔隊",
+          "縣市立圖書館",
+          "戶政事務所"
+        ],
+        "a": 3,
+        "ex": "出生、結婚和搬家的登記，都由戶政事務所辦理。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bm",
+            "locator": "四1"
+          },
+          {
+            "source": "socShengli112bm",
+            "locator": "三1"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "三1(5)"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "二9"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u1-low1225-05",
+        "parentPatternId": "soc-b-u1-public-office",
+        "skill": "認識衛生所",
+        "level": 1,
+        "q": "媽媽想帶妹妹去接種疫苗，可以找鄉鎮市區裡的哪個單位？",
+        "opts": [
+          "衛生所",
+          "戶政事務所",
+          "消防隊",
+          "電信公司"
+        ],
+        "a": 0,
+        "ex": "衛生所照顧居民的健康，提供接種疫苗等服務。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "三2"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "三1(2)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u1-low1225-06",
+        "parentPatternId": "soc-b-u1-public-office",
+        "skill": "依需要找清潔隊",
+        "level": 2,
+        "q": "小美家有一張壞掉的舊沙發要丟，垃圾車載不走。家人應該怎麼做？",
+        "opts": [
+          "半夜把沙發放到公園裡",
+          "晚上把沙發放在人行道的消防栓旁邊",
+          "和清潔隊約好時間，請他們來載",
+          "請戶政事務所派人來搬"
+        ],
+        "a": 2,
+        "ex": "大型家具要先和清潔隊約時間，再放到指定的地點。隨便丟棄會影響環境和大家的安全。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "一3"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u1-low1225-07",
+        "parentPatternId": "soc-b-u1-public-office",
+        "skill": "向合適的人反映問題",
+        "level": 2,
+        "q": "巷口的路燈壞了三天，晚上很暗。小安想幫忙，哪個做法最合適？",
+        "opts": [
+          "自己爬上去把燈泡換掉",
+          "告訴里長路燈的位置和損壞情形",
+          "先不用說，等到有人跌倒受傷了再處理",
+          "晚上都不要讓大家出門"
+        ],
+        "a": 1,
+        "ex": "里長可以幫忙把問題轉給負責的單位。說清楚位置和情形，處理起來更快；自己爬上去修很危險。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112bm",
+            "locator": "二10"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "二1"
+          },
+          {
+            "source": "socShengli112bm",
+            "locator": "三3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u1-low1225-08",
+        "parentPatternId": "soc-b-u1-civic-participation",
+        "skill": "參加里民大會",
+        "level": 2,
+        "q": "里民大會要討論公園的開放時間。哪一種參加方式最好？",
+        "opts": [
+          "說出自己的想法和理由，也聽別人的意見",
+          "簽完名就馬上離開會場",
+          "別人的意見和自己不同時，就大聲罵人不讓他說",
+          "請聲音最大的人直接決定"
+        ],
+        "a": 0,
+        "ex": "公共的事情要大家一起討論。說明理由、聽聽不同的意見，才能找到適合大家的辦法。",
+        "sourceEvidence": [
+          {
+            "source": "socXinsheng110bm",
+            "locator": "二2"
+          },
+          {
+            "source": "socHaidian110bm",
+            "locator": "二7"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "一15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u1-low1225-09",
+        "parentPatternId": "soc-b-u1-civic-participation",
+        "skill": "要求行政機關改善",
+        "level": 3,
+        "q": "人行道上有一個大洞，居民上個月已經告訴公所，到現在還沒有修，也沒有回覆。接下來怎麼做最合適？",
+        "opts": [
+          "既然說過了，就不可以再提出來",
+          "不要再麻煩公所，由附近居民自己買水泥把洞填平",
+          "在洞的旁邊貼紙條罵公所的人",
+          "再向公所反映，附上照片，並問清楚什麼時候處理"
+        ],
+        "a": 3,
+        "ex": "居民有權利請行政機關改善公共環境。附上照片、問清楚進度，是合適又有效的方法。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "四1"
+          },
+          {
+            "source": "socHaidian110bm",
+            "locator": "一5"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "二12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-b-u2": [
@@ -8571,6 +8964,237 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u2-low1225-01",
+        "parentPatternId": "soc-b-u2-facility-purpose",
+        "skill": "依問題找服務單位",
+        "level": 1,
+        "q": "家裡不能上網，也不能打市內電話，但是電燈和水龍頭都正常。應該找誰處理？",
+        "opts": [
+          "電力公司",
+          "電信公司",
+          "自來水公司",
+          "郵局"
+        ],
+        "a": 1,
+        "ex": "電話和網路由電信公司提供。電燈還亮著，表示供電沒有問題。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bm",
+            "locator": "二8"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "三2(7)"
+          },
+          {
+            "source": "socShengli112bm",
+            "locator": "一5"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u2-low1225-02",
+        "parentPatternId": "soc-b-u2-shared-responsibility",
+        "skill": "愛惜公共場所",
+        "level": 1,
+        "q": "到文物館參觀時，哪一種行為最合適？",
+        "opts": [
+          "一邊吃點心，一邊看展覽",
+          "跟同學比賽，看誰先從入口跑到出口",
+          "安靜聽導覽員解說，不隨便摸展品",
+          "用手摸摸看展品是什麼做的"
+        ],
+        "a": 2,
+        "ex": "文物很容易損壞。安靜參觀、不觸摸展品，才能保護文物，也不會打擾別人。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "一8"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "三1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u2-low1225-03",
+        "parentPatternId": "soc-b-u2-facility-access",
+        "skill": "設施改變帶來的好處",
+        "level": 2,
+        "q": "一座人行天橋要爬很多階梯，推嬰兒車的人都過不去。後來拆掉天橋，改成有紅綠燈的行人穿越道。這樣改最大的好處是什麼？",
+        "opts": [
+          "推車和行動不方便的人也能安全過馬路",
+          "汽車經過這裡可以開得更快，不必停下來",
+          "走路的人不用再看紅綠燈",
+          "以後馬路都不需要再整修"
+        ],
+        "a": 0,
+        "ex": "階梯會擋住推車和行動不方便的人。改成平的行人穿越道並裝上紅綠燈，更多人都能使用。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112bm",
+            "locator": "二9"
+          },
+          {
+            "source": "socShengli112bm",
+            "locator": "四2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u2-low1225-04",
+        "parentPatternId": "soc-b-u2-cultural-diversity",
+        "skill": "用尊重的態度認識不同文化",
+        "level": 1,
+        "q": "小樂的媽媽從越南來，帶了家鄉的點心請大家吃。哪一種回應最合適？",
+        "opts": [
+          "說沒看過的東西一定不好吃",
+          "笑她的點心長得很奇怪",
+          "請她以後只能帶臺灣的點心來學校",
+          "謝謝她，並請她介紹這種點心"
+        ],
+        "a": 3,
+        "ex": "不同地方有不同的飲食文化。先道謝，再問問點心的故事，是尊重也是學習。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112bm",
+            "locator": "二14"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "二6"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "二2"
+          },
+          {
+            "source": "socShengli112bm",
+            "locator": "一14"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u2-low1225-05",
+        "parentPatternId": "soc-b-u2-cultural-diversity",
+        "skill": "分辨偏見的說法",
+        "level": 2,
+        "q": "下面哪一句話帶有偏見？",
+        "opts": [
+          "我第一次吃泡菜，覺得有點辣",
+          "我想知道他們怎麼過新年",
+          "那個國家的人都很懶惰",
+          "那個節日和我們的不一樣"
+        ],
+        "a": 2,
+        "ex": "只因為來自同一個國家，就說每個人都一樣，是偏見。說出自己的感覺，或想多了解，都不是偏見。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "一11"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u2-low1225-06",
+        "parentPatternId": "soc-b-u2-cultural-diversity",
+        "skill": "分辨旅遊和移居",
+        "level": 2,
+        "q": "下面哪一個人是搬到這裡居住，不是來旅遊？",
+        "opts": [
+          "從日本來的叔叔，來這裡玩五天",
+          "從印尼來的阿姨，在這裡工作了三年",
+          "從美國來的球迷，看完兩場比賽就回國",
+          "從泰國來的一家人，轉機時住一晚"
+        ],
+        "a": 1,
+        "ex": "因為工作、讀書或結婚，長時間住下來是移居。停留幾天就離開是旅遊或路過。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bm",
+            "locator": "二11、四2"
+          },
+          {
+            "source": "socShengli112bm",
+            "locator": "一9"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "四3"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "二14"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u2-low1225-07",
+        "parentPatternId": "soc-b-u2-cultural-diversity",
+        "skill": "設計文化交流活動",
+        "level": 3,
+        "q": "社區要辦市集，希望新住民和老居民能互相認識。哪一種安排最能做到？",
+        "opts": [
+          "請新住民和老居民一起擺攤，介紹自己的料理和故事",
+          "把新住民的攤位都排在一起，放在最少人經過的角落",
+          "只請新住民幫忙搬桌椅，不請他們擺攤",
+          "規定每一攤都要賣一模一樣的小吃"
+        ],
+        "a": 0,
+        "ex": "一起擺攤、互相介紹，大家才有機會聊天和了解彼此的文化。把人分開或只要求一方幫忙，都做不到交流。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "四3、四4"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "二10"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "二6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-b-u3": [
@@ -8923,6 +9547,295 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u3-low1225-01",
+        "parentPatternId": "soc-b-u3-payment-tools",
+        "skill": "認識儲值卡",
+        "level": 1,
+        "q": "哪一種交易工具，要先把錢存進去，之後才能拿來付錢？",
+        "opts": [
+          "信用卡",
+          "紙鈔",
+          "儲值卡",
+          "統一發票"
+        ],
+        "a": 2,
+        "ex": "儲值卡裡面要先有足夠的錢才能付款。信用卡是先消費，收到帳單再付錢；統一發票是購買的證明。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bm",
+            "locator": "三2"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "六1"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "二3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u3-low1225-02",
+        "parentPatternId": "soc-b-u3-payment-tools",
+        "skill": "理解信用卡付款",
+        "level": 2,
+        "q": "爸爸用信用卡買了一雙 800 元的鞋子，當時沒有拿出現金。哪個說法正確？",
+        "opts": [
+          "鞋子由銀行送給爸爸，不用付錢",
+          "爸爸在買鞋以前，已經付過 800 元",
+          "用信用卡買東西，價格會變成 0 元",
+          "爸爸收到帳單後，還是要付 800 元"
+        ],
+        "a": 3,
+        "ex": "信用卡是先消費、後付款。買的時候沒有拿出現金，收到帳單後還是要付錢。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "一12"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "六1"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "一13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u3-low1225-03",
+        "parentPatternId": "soc-b-u3-payment-tools",
+        "skill": "安全使用行動支付",
+        "level": 2,
+        "q": "媽媽用手機付款很方便。哪個做法可以減少被盜用的危險？",
+        "opts": [
+          "手機設定密碼，付款前看清楚金額",
+          "把密碼寫在手機背面，才不會忘記",
+          "把手機借給不認識的人付錢",
+          "不管收到什麼連結，都先點開來看"
+        ],
+        "a": 0,
+        "ex": "手機付款方便，但也有被盜用的危險。設定密碼、不把密碼給別人看、付款前確認金額，會比較安全。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112bm",
+            "locator": "一5"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "一12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u3-low1225-04",
+        "parentPatternId": "soc-b-u3-purchase-channel",
+        "skill": "選擇能馬上買到的地方",
+        "level": 1,
+        "q": "晚上十點，小玲洗澡前發現肥皂用完了，現在就要用。去哪裡買最合適？",
+        "opts": [
+          "價錢便宜、三天後才會送到的網路商店",
+          "走路三分鐘就到、還在營業的便利商店",
+          "晚上九點就關門的大賣場",
+          "要等一個星期的電視購物"
+        ],
+        "a": 1,
+        "ex": "現在就要用，所以要選還在營業、離家近、可以馬上拿到商品的地方。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bm",
+            "locator": "二15"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "二15"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "二1"
+          },
+          {
+            "source": "socShengli112bm",
+            "locator": "三6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u3-low1225-05",
+        "parentPatternId": "soc-b-u3-purchase-channel",
+        "skill": "依購買需要選地點",
+        "level": 1,
+        "q": "星期天下午，爸爸想一次買齊衛生紙、洗髮精、米和拖把。去哪裡最合適？",
+        "opts": [
+          "書店",
+          "早餐店",
+          "郵局",
+          "大賣場"
+        ],
+        "a": 3,
+        "ex": "大賣場的日常用品種類多，可以一次買齊。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112bm",
+            "locator": "二2"
+          },
+          {
+            "source": "socShengli112bm",
+            "locator": "一19"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u3-low1225-06",
+        "parentPatternId": "soc-b-u3-purchase-channel",
+        "skill": "比較價格和送達時間",
+        "level": 3,
+        "q": "今天是星期四，小宇星期六比賽要用一顆球。網路商店賣 300 元，下星期一送到；附近的店賣 350 元，今天就能拿。小宇有 400 元。哪個選擇最合理？",
+        "opts": [
+          "在網路商店買，因為便宜就是最好的",
+          "在網路商店買，星期六就能收到",
+          "在附近的店買，趕得上比賽，錢也夠",
+          "兩個地方都不能買，因為錢不夠"
+        ],
+        "a": 2,
+        "ex": "網路商店便宜 50 元，但下星期一才送到，趕不上星期六的比賽。附近的店 350 元，400 元夠付，今天就能拿到。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "一20"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "一4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u3-low1225-07",
+        "parentPatternId": "soc-b-u3-advertising",
+        "skill": "找出誇大的廣告",
+        "level": 1,
+        "q": "下面哪一句廣告最可能是誇大功能？",
+        "opts": [
+          "喝一瓶，明天就長高十公分",
+          "每瓶有 500 毫升",
+          "今天買兩瓶打九折",
+          "裡面有水、糖、蜂蜜和檸檬汁"
+        ],
+        "a": 0,
+        "ex": "沒有飲料能讓人一天長高十公分，這是誇大功能。其他三句說的是容量、價格和成分，可以查證。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bm",
+            "locator": "二17"
+          },
+          {
+            "source": "socShengli112bm",
+            "locator": "一22"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "四(三)"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "五2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u3-low1225-08",
+        "parentPatternId": "soc-b-u3-advertising",
+        "skill": "辨認名人代言",
+        "level": 2,
+        "q": "水壺廣告請一位有名的歌手拿著水壺說：「我也愛用！」這個廣告主要用什麼方法吸引人購買？",
+        "opts": [
+          "降低商品價格",
+          "請名人推薦",
+          "說明水壺的材質",
+          "讓大家免費試用"
+        ],
+        "a": 1,
+        "ex": "請歌手、演員推薦商品，是名人代言。名人推薦不代表商品一定適合自己，還是要看功能和需要。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "一23"
+          },
+          {
+            "source": "socXinsheng110bm",
+            "locator": "二13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u3-low1225-09",
+        "parentPatternId": "soc-b-u3-advertising",
+        "skill": "不受廣告影響做決定",
+        "level": 3,
+        "q": "弟弟的水壺破了。歌手代言的水壺賣 500 元，普通水壺賣 200 元，兩個一樣大，也都不會漏水。弟弟有 250 元。哪個決定最合理？",
+        "opts": [
+          "借 250 元買代言的水壺，因為歌手也在用",
+          "不買水壺，每天改買瓶裝水來喝",
+          "買代言的水壺，因為比較貴就不會壞",
+          "買普通水壺，因為夠用，也沒有超過預算"
+        ],
+        "a": 3,
+        "ex": "兩個水壺的功能一樣，普通水壺合乎需要，250 元也夠付。有沒有歌手代言，不會讓水壺更好用。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "四5"
+          },
+          {
+            "source": "socZhutang110bm",
+            "locator": "二14"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "四2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-b-u4": [
@@ -9275,6 +10188,344 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u4-low1225-01",
+        "parentPatternId": "soc-b-u4-eco-labels",
+        "skill": "認識節能標章",
+        "level": 1,
+        "q": "媽媽要買電風扇，想選比較省電的。可以找有哪一種標章的商品？",
+        "opts": [
+          "節能標章",
+          "省水標章",
+          "鮮乳標章",
+          "優良農產品標章"
+        ],
+        "a": 0,
+        "ex": "節能標章表示商品比較省電。省水標章用在水龍頭、馬桶這類用水的商品。",
+        "sourceEvidence": [
+          {
+            "source": "socSiwei112bf",
+            "locator": "七"
+          },
+          {
+            "source": "socShengli112bf",
+            "locator": "三2"
+          },
+          {
+            "source": "socAnhe111bf",
+            "locator": "三3"
+          },
+          {
+            "source": "socHeshun113bf",
+            "locator": "四(1)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u4-low1225-02",
+        "parentPatternId": "soc-b-u4-eco-labels",
+        "skill": "判斷標章適合的商品",
+        "level": 2,
+        "q": "下面哪一種商品，最不可能貼有省水標章？",
+        "opts": [
+          "洗衣機",
+          "水龍頭",
+          "檯燈",
+          "馬桶"
+        ],
+        "a": 2,
+        "ex": "省水標章用在會用到水的商品。檯燈不用水，如果想省電，可以找節能標章。",
+        "sourceEvidence": [
+          {
+            "source": "socHeshun113bf",
+            "locator": "二12"
+          },
+          {
+            "source": "socHaidian110bf",
+            "locator": "二15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u4-low1225-03",
+        "parentPatternId": "soc-b-u4-reduce-waste",
+        "skill": "理解綠色消費的意思",
+        "level": 2,
+        "q": "小華說：「我買了綠色的杯子，這就是綠色消費。」哪個回答正確？",
+        "opts": [
+          "對，只要商品是綠色的就算",
+          "不對，要看能不能減少浪費和汙染，不是看顏色",
+          "不對，要買最貴的商品才算",
+          "對，綠色商品對環境都很好，買得越多就越環保"
+        ],
+        "a": 1,
+        "ex": "綠色消費是選擇對環境比較好的商品和做法，例如自備杯子、選可以重複使用的東西，和商品的顏色沒有關係。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe111bf",
+            "locator": "一10"
+          },
+          {
+            "source": "socHaidian110bf",
+            "locator": "二11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u4-low1225-04",
+        "parentPatternId": "soc-b-u4-reduce-waste",
+        "skill": "珍惜外表不完美的食物",
+        "level": 2,
+        "q": "超市的惜福區有幾顆蘋果，外皮有一點碰傷，但是沒有腐壞，價錢比較便宜。哪個想法最合適？",
+        "opts": [
+          "外皮有碰傷，就完全沒有營養了",
+          "價錢便宜就全部買回家，放很久也沒關係",
+          "應該叫店員把蘋果全部丟掉",
+          "還可以吃，買要吃的量，回家早點吃完"
+        ],
+        "a": 3,
+        "ex": "外皮有點碰傷、沒有腐壞的水果還是可以吃。只買吃得完的量並早點吃完，可以減少食物浪費。",
+        "sourceEvidence": [
+          {
+            "source": "socSiwei112bf",
+            "locator": "一15"
+          },
+          {
+            "source": "socHaidian110bf",
+            "locator": "二2"
+          },
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "一6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u4-low1225-05",
+        "parentPatternId": "soc-b-u4-purchase-safety",
+        "skill": "選購安全的自行車安全帽",
+        "level": 1,
+        "q": "要買騎腳踏車戴的安全帽，最先應該看什麼？",
+        "opts": [
+          "上面有沒有自己最喜歡的卡通人物圖案",
+          "是不是店裡最貴的一頂",
+          "有沒有檢驗合格的標識，大小合不合適",
+          "有沒有歌手幫忙代言"
+        ],
+        "a": 2,
+        "ex": "安全帽是用來保護頭部的，要選檢驗合格、大小合適的才安全。",
+        "sourceEvidence": [
+          {
+            "source": "socSiwei112bf",
+            "locator": "二13"
+          },
+          {
+            "source": "socShengli112bf",
+            "locator": "二2"
+          },
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "一2"
+          },
+          {
+            "source": "socHeshun113bf",
+            "locator": "二19"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u4-low1225-06",
+        "parentPatternId": "soc-b-u4-purchase-safety",
+        "skill": "用製造日期判斷是否過期",
+        "level": 2,
+        "q": "餅乾的包裝寫著：製造日期 3 月 1 日，保存期限一個月。今天是 4 月 20 日，店裡還在賣這包餅乾。應該怎麼做？",
+        "opts": [
+          "不要買，並告訴店員餅乾過期了",
+          "趕快買，過期一點點沒關係",
+          "先買回家，冰到冰箱就不算過期",
+          "打開來吃一片，確定有沒有壞掉"
+        ],
+        "a": 0,
+        "ex": "3 月 1 日加上一個月，大約到 4 月 1 日。4 月 20 日已經超過保存期限，不應該買來吃，也可以提醒店員。",
+        "sourceEvidence": [
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "五(一)"
+          },
+          {
+            "source": "socAnhe112bf",
+            "locator": "四1"
+          },
+          {
+            "source": "socHaidian110bf",
+            "locator": "五1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u4-low1225-07",
+        "parentPatternId": "soc-b-u4-purchase-safety",
+        "skill": "比較特價和有效日期",
+        "level": 3,
+        "q": "今天是 5 月 8 日。鮮奶買一瓶送一瓶，兩瓶的有效日期都是 5 月 10 日。小美家只有她喝鮮奶，一瓶要喝三天。哪個想法最合理？",
+        "opts": [
+          "兩瓶都喝得完，因為有送就是賺到",
+          "期限內只喝得完一瓶，另一瓶會浪費",
+          "有效日期過了三天，鮮奶還是可以喝",
+          "應該再多買兩瓶，這樣更便宜"
+        ],
+        "a": 1,
+        "ex": "5 月 8 日到 5 月 10 日剛好三天，只夠喝完一瓶。特價時也要想想在期限內用不用得完。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bm",
+            "locator": "一25"
+          },
+          {
+            "source": "socAnhe112bf",
+            "locator": "二3"
+          },
+          {
+            "source": "socAnhe112bm",
+            "locator": "二5"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u4-low1225-08",
+        "parentPatternId": "soc-b-u4-transaction-check",
+        "skill": "處理消費爭議",
+        "level": 2,
+        "q": "小傑家新買的檯燈不會亮。家人帶著檯燈和發票回到店裡，店員卻說不關他的事。接下來怎麼做最合適？",
+        "opts": [
+          "從店裡直接拿走一個新的檯燈",
+          "撥打 119，請消防隊來修檯燈",
+          "站在店門口大聲罵人，不讓其他客人進去",
+          "撥打 1950 消費者服務專線，詢問怎麼處理"
+        ],
+        "a": 3,
+        "ex": "1950 是全國性的消費者服務專線，可以幫忙處理買賣的爭議。119 是火災和緊急救護用的，不能拿來處理消費問題。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bf",
+            "locator": "二3"
+          },
+          {
+            "source": "socSiwei112bf",
+            "locator": "二1"
+          },
+          {
+            "source": "socAnhe111bf",
+            "locator": "二11"
+          },
+          {
+            "source": "socHeshun113bf",
+            "locator": "一5"
+          },
+          {
+            "source": "socZhutang110bf",
+            "locator": "四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u4-low1225-09",
+        "parentPatternId": "soc-b-u4-caring-purchase",
+        "skill": "用消費幫助別人",
+        "level": 1,
+        "q": "爸爸向庇護工場買餅乾當下午茶，那裡的餅乾是身心障礙朋友做的。這樣買有什麼意義？",
+        "opts": [
+          "一次買越多，餅乾就越不容易過期",
+          "可以不用付錢就拿到餅乾",
+          "買到需要的點心，也支持他們工作",
+          "可以讓別的商店全部關門"
+        ],
+        "a": 2,
+        "ex": "買公益團體製作的商品，可以滿足自己的需要，也讓製作的人有工作和收入。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe111bf",
+            "locator": "一13、二16"
+          },
+          {
+            "source": "socZhutang110bf",
+            "locator": "二4"
+          },
+          {
+            "source": "socSiwei112bf",
+            "locator": "二11"
+          },
+          {
+            "source": "socHeshun113bf",
+            "locator": "二11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u4-low1225-10",
+        "parentPatternId": "soc-b-u4-caring-purchase",
+        "skill": "兼顧需要和助人",
+        "level": 3,
+        "q": "公益團體在賣筆記本。小安很想幫忙，可是家裡還有十本沒有用過的筆記本。哪個做法最合適？",
+        "opts": [
+          "先不買筆記本，改用捐發票的方式幫忙",
+          "一次買二十本筆記本，放在家裡慢慢存起來",
+          "跟同學借錢，買最貴的那一本",
+          "因為不需要，就勸大家都不要買"
+        ],
+        "a": 0,
+        "ex": "幫助別人的方法不只有買東西。用不到的筆記本買了會浪費，改成捐發票一樣可以幫忙。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bf",
+            "locator": "一6"
+          },
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "五(二)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-b-u5": [
@@ -9627,6 +10878,286 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u5-low1225-01",
+        "parentPatternId": "soc-b-u5-naming-types",
+        "skill": "依植物命名",
+        "level": 1,
+        "q": "有個村子以前到處都是竹子，所以叫做「竹林村」。這個地名是根據什麼來的？",
+        "opts": [
+          "氣候",
+          "建築物",
+          "生產活動",
+          "植物"
+        ],
+        "a": 3,
+        "ex": "竹子是植物。用當地常見的植物取名，是根據自然環境來命名。",
+        "sourceEvidence": [
+          {
+            "source": "socZhutang110bf",
+            "locator": "一5"
+          },
+          {
+            "source": "socAnhe111bf",
+            "locator": "二4"
+          },
+          {
+            "source": "socHaidian110bf",
+            "locator": "二16"
+          },
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "四(二)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u5-low1225-02",
+        "parentPatternId": "soc-b-u5-naming-types",
+        "skill": "分辨生產活動的地名",
+        "level": 2,
+        "q": "下面哪一個地名，是根據居民的生產活動來的？",
+        "opts": [
+          "山峰像五根手指，取名「五峰」",
+          "居民以前在這裡晒鹽，取名「鹽埕」",
+          "天氣溫暖，一年四季像春天，取名「恆春」",
+          "附近長滿刺桐樹，取名「莿桐」"
+        ],
+        "a": 1,
+        "ex": "晒鹽是居民的生產活動。五峰根據地形，恆春根據氣候，莿桐根據植物，都是自然環境。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bf",
+            "locator": "一12、四1"
+          },
+          {
+            "source": "socHeshun113bf",
+            "locator": "二8"
+          },
+          {
+            "source": "socAnhe112bf",
+            "locator": "三2"
+          },
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "四(三)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u5-low1225-03",
+        "parentPatternId": "soc-b-u5-naming-types",
+        "skill": "依開墾先後推論地名",
+        "level": 2,
+        "q": "先民把最早開墾的平地叫做「舊埔」。後來人變多了，他們又到附近開墾另一塊平地。照這個想法，新的地方最可能叫什麼？",
+        "opts": [
+          "新埔",
+          "石門",
+          "溫泉",
+          "竹山"
+        ],
+        "a": 0,
+        "ex": "「埔」指平坦的土地。後來才開墾的平地叫「新埔」，正好和「舊埔」分開，這是用開墾活動來命名。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bf",
+            "locator": "一9"
+          },
+          {
+            "source": "socHeshun113bf",
+            "locator": "二4"
+          },
+          {
+            "source": "socAnhe112bf",
+            "locator": "二12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u5-low1225-04",
+        "parentPatternId": "soc-b-u5-naming-types",
+        "skill": "從舊地名推論過去的樣子",
+        "level": 2,
+        "q": "有個地方的舊名叫「五塊厝」。「厝」是房子的意思。從這個舊名，可以推測什麼？",
+        "opts": [
+          "以前這裡可能有五條河",
+          "現在這裡一定只有五間房子",
+          "以前這裡可能有五間房子",
+          "以前這裡住著五個原住民族"
+        ],
+        "a": 2,
+        "ex": "「五塊厝」說的是房子的數目，可以推測早期大約有五間房子。現在的樣子可能已經改變了。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112bf",
+            "locator": "二15"
+          },
+          {
+            "source": "socShengli112bf",
+            "locator": "二10"
+          },
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "一14"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u5-low1225-05",
+        "parentPatternId": "soc-b-u5-naming-types",
+        "skill": "理解地名改變的原因",
+        "level": 2,
+        "q": "高雄以前叫「打狗」，這個音來自原住民族的語言，漢人用相近的字寫下來。後來日本人又改成日語發音相近的「高雄」。這件事說明什麼？",
+        "opts": [
+          "地名取好以後，就不會再改變",
+          "所有的地名都是根據動物的名字來取的",
+          "只有住在海邊的地方才會改名",
+          "不同時期居住的人，會影響地名"
+        ],
+        "a": 3,
+        "ex": "原住民族、漢人和日本人在不同時期住在這裡，地名也跟著改變。「打狗」是照聲音寫的字，和狗沒有關係。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bf",
+            "locator": "二5"
+          },
+          {
+            "source": "socSiwei112bf",
+            "locator": "二14"
+          },
+          {
+            "source": "socZhutang110bf",
+            "locator": "二1、二2"
+          },
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "一13"
+          },
+          {
+            "source": "socAnhe111bf",
+            "locator": "二15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u5-low1225-06",
+        "parentPatternId": "soc-b-u5-naming-types",
+        "skill": "讀短文比較新舊地名",
+        "level": 3,
+        "q": "三條溪圍出一塊三角形的平地，居民叫它「三角埔」。溪水常常淹進村子，後來大家把地名改成「永安」，希望永遠平安。新、舊地名各是根據什麼？",
+        "opts": [
+          "舊地名根據居民的願望，新地名根據地形",
+          "舊地名根據地形，新地名根據居民的願望",
+          "舊地名根據氣候，新地名根據植物",
+          "新、舊地名都是根據建築物"
+        ],
+        "a": 1,
+        "ex": "「三角埔」說的是三角形的平地，是地形；「永安」是希望永遠平安，是居民的願望。",
+        "sourceEvidence": [
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "二(一)、六"
+          },
+          {
+            "source": "socAnhe111bf",
+            "locator": "三2"
+          },
+          {
+            "source": "socHaidian110bf",
+            "locator": "六"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u5-low1225-07",
+        "parentPatternId": "soc-b-u5-explore-steps",
+        "skill": "探索地名的第一步",
+        "level": 1,
+        "q": "小組要探索家鄉的地名，下面哪一件事應該最先做？",
+        "opts": [
+          "選好要探索哪一個地名",
+          "上臺報告心得",
+          "整理找到的資料",
+          "比對兩份資料有沒有不同"
+        ],
+        "a": 0,
+        "ex": "先決定要探索哪一個地名，才知道要找什麼資料，接著才整理、比對和報告。",
+        "sourceEvidence": [
+          {
+            "source": "socZhutang110bf",
+            "locator": "三1"
+          },
+          {
+            "source": "socShengli112bf",
+            "locator": "三4"
+          },
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "四(一)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u5-low1225-08",
+        "parentPatternId": "soc-b-u5-explore-steps",
+        "skill": "訪問長輩前的準備",
+        "level": 2,
+        "q": "小組想訪問一位長輩，了解家鄉地名的由來。訪問前應該先做什麼？",
+        "opts": [
+          "不必先說，直接到長輩家按門鈴",
+          "自己先把答案寫好，再請長輩照著唸一次就好",
+          "先問長輩願不願意，約好時間，想好問題",
+          "請長輩自己寫好整份報告"
+        ],
+        "a": 2,
+        "ex": "訪問前先得到同意、約好時間、準備問題，是尊重對方，也能問到需要的資料。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bf",
+            "locator": "一13"
+          },
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "一9"
+          },
+          {
+            "source": "socAnhe111bf",
+            "locator": "三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-b-u6": [
@@ -9979,6 +11510,302 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-b-u6-low1225-01",
+        "parentPatternId": "soc-b-u6-legend",
+        "skill": "認識傳說故事的特性",
+        "level": 1,
+        "q": "關於家鄉的傳說故事，哪個說法正確？",
+        "opts": [
+          "每一句話都是真實發生的事，可以完全相信",
+          "不一定真的發生過，但能幫我們認識當地文化",
+          "只要不是真的，就完全沒有用",
+          "只能寫在課本裡，不能用說的"
+        ],
+        "a": 1,
+        "ex": "傳說故事常用說的、唱的或寫的方式流傳下來，內容不一定是真的，但常常和當地的環境、祭典或做人的道理有關。",
+        "sourceEvidence": [
+          {
+            "source": "socSiwei112bf",
+            "locator": "一10"
+          },
+          {
+            "source": "socShengli112bf",
+            "locator": "三5"
+          },
+          {
+            "source": "socAnhe111bf",
+            "locator": "一18"
+          },
+          {
+            "source": "socHaidian110bf",
+            "locator": "一10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u6-low1225-02",
+        "parentPatternId": "soc-b-u6-legend",
+        "skill": "說出傳說想提醒的道理",
+        "level": 1,
+        "q": "傳說山神送給村民一口不會乾的井，請大家用多少，取多少。有人半夜偷裝了十大桶水去賣，第二天井就乾了。這個故事想提醒大家什麼？",
+        "opts": [
+          "要早睡早起",
+          "不可以喝井水",
+          "要學會游泳",
+          "不要貪心"
+        ],
+        "a": 3,
+        "ex": "那個人為了賺錢，拿走太多的水，結果大家都沒水用。故事提醒人們不要貪心。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe111bf",
+            "locator": "二17"
+          },
+          {
+            "source": "socSiwei112bf",
+            "locator": "二7"
+          },
+          {
+            "source": "socHaidian110bf",
+            "locator": "一4"
+          },
+          {
+            "source": "socShengli112bf",
+            "locator": "一17"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u6-low1225-03",
+        "parentPatternId": "soc-b-u6-pioneer-effort",
+        "skill": "水圳對農村的影響",
+        "level": 1,
+        "q": "從前有個村子常常缺水，稻子長不好。居民合力挖水圳，把河水引到田裡。水圳完成後，最可能有什麼改變？",
+        "opts": [
+          "田裡有穩定的水，稻米收成變多",
+          "田裡更缺水，大家都不能種稻",
+          "村子裡的雨下得比以前多",
+          "稻子不用人照顧，時間到了自己就會收割"
+        ],
+        "a": 0,
+        "ex": "水圳把河水引到田裡，解決缺水的問題，稻米的收成就會增加。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bf",
+            "locator": "二6"
+          },
+          {
+            "source": "socSiwei112bf",
+            "locator": "二2"
+          },
+          {
+            "source": "socHeshun113bf",
+            "locator": "四(3)"
+          },
+          {
+            "source": "socShengli112bf",
+            "locator": "二15"
+          },
+          {
+            "source": "socZhutang110bf",
+            "locator": "一12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u6-low1225-04",
+        "parentPatternId": "soc-b-u6-pioneer-effort",
+        "skill": "分享技術對家鄉的影響",
+        "level": 2,
+        "q": "阿蘭奶奶學會編草帽以後，把方法教給村裡的婦女。大家做的草帽賣到很多地方，村子也出名了。阿蘭奶奶對村子最大的幫助是什麼？",
+        "opts": [
+          "讓大家不用工作也有錢",
+          "規定別的村子以後都不能再編草帽",
+          "讓更多人學會技術，增加收入",
+          "讓村子的地名改成草帽村"
+        ],
+        "a": 2,
+        "ex": "她沒有把技術留給自己，而是教給別人，所以許多婦女有了收入，村子的草帽也出名了。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bf",
+            "locator": "二9"
+          },
+          {
+            "source": "socAnhe111bf",
+            "locator": "二10"
+          },
+          {
+            "source": "socZhutang110bf",
+            "locator": "二10"
+          },
+          {
+            "source": "socShengli112bf",
+            "locator": "二16"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u6-low1225-05",
+        "parentPatternId": "soc-b-u6-reuse-space",
+        "skill": "活化閒置空間的意思",
+        "level": 1,
+        "q": "火車不再行駛的舊鐵道，整修以後變成自行車道，讓大家運動和看風景。這種做法叫做什麼？",
+        "opts": [
+          "減少過度包裝",
+          "活化閒置空間",
+          "用物品交換物品",
+          "處理消費爭議"
+        ],
+        "a": 1,
+        "ex": "把沒有在使用的地方整修，改成新的用途，讓大家再次使用，就是活化閒置空間。",
+        "sourceEvidence": [
+          {
+            "source": "socZhutang110bf",
+            "locator": "二12"
+          },
+          {
+            "source": "socSiwei112bf",
+            "locator": "二10、四1"
+          },
+          {
+            "source": "socAnhe111bf",
+            "locator": "二1"
+          },
+          {
+            "source": "socAnhe112bf",
+            "locator": "二11"
+          },
+          {
+            "source": "socHeshun113bf",
+            "locator": "四(2)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u6-low1225-06",
+        "parentPatternId": "soc-b-u6-reuse-space",
+        "skill": "找出活化閒置空間的例子",
+        "level": 2,
+        "q": "下面哪一個是活化閒置空間的例子？",
+        "opts": [
+          "把剛蓋好的圖書館鎖起來",
+          "在公園旁邊蓋一棟新的百貨公司",
+          "把有人住的老房子拆掉變成空地",
+          "把不用的舊穀倉整修成藝術館"
+        ],
+        "a": 3,
+        "ex": "舊穀倉已經沒有在使用，整修後可以看展覽，有了新的用途，所以是活化閒置空間。",
+        "sourceEvidence": [
+          {
+            "source": "socTaozijiao112bf",
+            "locator": "一17"
+          },
+          {
+            "source": "socHeshun113bf",
+            "locator": "二5"
+          },
+          {
+            "source": "socShengli112bf",
+            "locator": "一20"
+          },
+          {
+            "source": "socHaidian110bf",
+            "locator": "二10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u6-low1225-07",
+        "parentPatternId": "soc-b-u6-reuse-space",
+        "skill": "兼顧保存和居民需要",
+        "level": 3,
+        "q": "一座舊車站空了很多年。孩子想要看書的地方，長輩想要聊天的地方，也有人希望留下老售票口。哪個計畫最能照顧到大家？",
+        "opts": [
+          "留下售票口，把候車室改成可以看書和聊天的地方",
+          "把整座車站拆掉，改成大家都能停車的大型停車場",
+          "只留下售票口，其他地方鎖起來",
+          "全部改成書店，把售票口拆掉"
+        ],
+        "a": 0,
+        "ex": "留下售票口可以保存家鄉的記憶，把候車室改成看書、聊天的地方，也照顧到孩子和長輩的需要。",
+        "sourceEvidence": [
+          {
+            "source": "socShengli112bf",
+            "locator": "一19、二20"
+          },
+          {
+            "source": "socAnhe112bf",
+            "locator": "二13"
+          },
+          {
+            "source": "socHaidian110bf",
+            "locator": "三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-b-u6-low1225-08",
+        "parentPatternId": "soc-b-u6-reuse-space",
+        "skill": "傳統技藝的新發展",
+        "level": 3,
+        "q": "以前村子靠編草蓆出名，塑膠蓆子變多以後，買草蓆的人變少了。近年來，年輕人回到村裡，辦編草蓆體驗和導覽。從這些資料可以知道什麼？",
+        "opts": [
+          "買草蓆的人現在比以前更多",
+          "村子裡從以前到現在都沒有人會編草蓆",
+          "編草蓆的技藝用新的方式讓人認識",
+          "塑膠蓆子已經沒有人要用了"
+        ],
+        "a": 2,
+        "ex": "資料說買草蓆的人變少，但年輕人用體驗和導覽讓更多人認識這項技藝。資料沒有說現在買的人變多，也沒有說沒人用塑膠蓆子。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110bf",
+            "locator": "二17"
+          },
+          {
+            "source": "socAnhe111bf",
+            "locator": "一19、二13"
+          },
+          {
+            "source": "socZhutang110bf",
+            "locator": "二8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-b-project": [

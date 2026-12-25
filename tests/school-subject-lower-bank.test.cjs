@@ -44,16 +44,21 @@ const originalUpper={
     "7d590f2b517f55d82547ef54ba82108fadace8b7c67582fac51b2391cac3a079"
   ]
 };
-const totals={science:{a:113,b:60},society:{a:125,b:98}};
-const added={science:{a:37,b:12},society:{a:45,b:14}};
+const totals={science:{a:113,b:60},society:{a:125,b:149}};
+const added={science:{a:37,b:12},society:{a:45,b:65}};
 // 2026-12-18: one verified Kaohsiung Yong'an-derived item each in soc-a-u1/u4 (#255),
 // then curriculum-derived easy/hard items appended to every upper-semester unit.
 // 2026-12-17: nine soc-a-u3 class-autonomy items from the U3 mid-term paper review (班會流程、選舉程序、會議角色、附議、臨時動議).
 // 2026-12-25: 24 final-exam items (IDs containing -fin1225-) for U3/U4 from the final-paper review.
-const laterAdded={'sci-a-u1':3,'sci-a-u2':3,'sci-a-u3':9,'sci-a-u4':10,'soc-a-u1':4,'soc-a-u2':3,'soc-a-u3':15,'soc-a-u4':12,'soc-a-project':1};
-const groupCounts={science:{a:41,b:16},society:{a:35,b:29}};
+// 2026-12-25: 51 lower-semester society items (IDs containing -low1225-) from the mid-term and final paper review.
+const laterAdded={'sci-a-u1':3,'sci-a-u2':3,'sci-a-u3':9,'sci-a-u4':10,'soc-a-u1':4,'soc-a-u2':3,'soc-a-u3':15,'soc-a-u4':12,'soc-a-project':1,'soc-b-u1':9,'soc-b-u2':7,'soc-b-u3':9,'soc-b-u4':10,'soc-b-u5':8,'soc-b-u6':8};
+const groupCounts={science:{a:41,b:16},society:{a:35,b:43}};
 // 「遵守規範、善盡責任」 is in all 12 reviewed finals and in the unit plan, but had no family.
-const laterFamilies=new Set(['soc-a-u4-school-responsibility']);
+const laterFamilies=new Set(['soc-a-u4-school-responsibility',
+  // Tested in the lower-semester papers but missing from the original 98 items.
+  'soc-b-u1-address-levels','soc-b-u1-public-office','soc-b-u1-civic-participation','soc-b-u2-cultural-diversity',
+  'soc-b-u3-payment-tools','soc-b-u3-purchase-channel','soc-b-u3-advertising','soc-b-u4-eco-labels','soc-b-u4-caring-purchase',
+  'soc-b-u5-naming-types','soc-b-u5-explore-steps','soc-b-u6-legend','soc-b-u6-pioneer-effort','soc-b-u6-reuse-space']);
 const beforeFinalBatch='798e67f1f48c9330ea201bd90c066a49b99e8fd783d9ca04cbf7596b2e2deeb7';
 test('all four grade-three groups have exact totals, preserved originals, and valid candidate items',()=>{
   const seenId=new Set(),seenStem=new Set();
@@ -102,8 +107,8 @@ test('each group generates every practice mode and retains original availability
   }
 });
 test('2026-12-25 final batch leaves every earlier row unchanged and fills easy and hard gaps',()=>{
-  const isNew=q=>q.id.includes('-fin1225-');
-  const earlier=Object.fromEntries(Object.entries(B.units).map(([id,items])=>[id,items.filter(q=>!isNew(q))]));
+  const isNew=q=>q.id.includes('-fin1225-'),isLower=q=>q.id.includes('-low1225-');
+  const earlier=Object.fromEntries(Object.entries(B.units).map(([id,items])=>[id,items.filter(q=>!isNew(q)&&!isLower(q))]));
   assert.equal(crypto.createHash('sha256').update(JSON.stringify(earlier)).digest('hex'),beforeFinalBatch);
   const batch=Object.values(B.units).flat().filter(isNew);
   assert.equal(batch.length,24);
@@ -112,5 +117,24 @@ test('2026-12-25 final batch leaves every earlier row unchanged and fills easy a
   for(const subject of subjects){
     const pool=[`${subject.slice(0,3)}-a-u3`,`${subject.slice(0,3)}-a-u4`].flatMap(id=>B.units[id]);
     for(const level of [1,3])assert(pool.filter(q=>q.level===level).length>=10,subject+' level '+level);
+  }
+});
+test('2026-12-25 lower-semester society batch covers each unit without answer-length or position clues',()=>{
+  const batch=Object.values(B.units).flat().filter(q=>q.id.includes('-low1225-'));
+  assert.equal(batch.length,51);
+  const position=[0,0,0,0];let longest=0,shortest=0;
+  for(const q of batch){
+    position[q.a]++;
+    assert.equal(new Set(q.opts.map(stem)).size,4,q.id+' duplicate option');
+    assert(q.sourceEvidence.every(x=>B.sources[x.source].term==='b'),q.id+' upper-semester source');
+    const rest=q.opts.filter((_,i)=>i!==q.a).map(x=>x.length),n=q.opts[q.a].length;
+    if(rest.every(x=>x<n))longest++;if(rest.every(x=>x>n))shortest++;
+  }
+  assert(position.every(n=>n>=10),'answer positions '+position);
+  assert(longest<=17&&shortest<=17,`correct option longest ${longest}, shortest ${shortest}`);
+  for(const [unit] of S.all('society').filter(v=>v[2]==='b'&&v[0]!=='soc-b-project')){
+    const items=B.units[unit];
+    assert(items.length>=20,unit);
+    for(const level of [1,2,3])assert(items.filter(q=>q.level===level).length>=5,unit+' level '+level);
   }
 });
