@@ -354,6 +354,22 @@
       "term": "b",
       "exam": "midterm",
       "status": "selected-answer-checked"
+    },
+    "sciTaozijiao113bm": {
+      "school": "新北桃子腳國小",
+      "year": 113,
+      "edition": "翰林",
+      "term": "b",
+      "exam": "midterm",
+      "status": "selected-answer-checked"
+    },
+    "sciCaogang111bf": {
+      "school": "彰化草港國小",
+      "year": 111,
+      "edition": "翰林",
+      "term": "b",
+      "exam": "final",
+      "status": "selected-handwritten-answer-checked"
     }
   },
   "units": {
@@ -6840,6 +6856,206 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u1-lowsci1225-01",
+        "parentPatternId": "sci-b-u1-edible-part",
+        "skill": "分辨食用部位",
+        "level": 1,
+        "q": "我們吃的番茄，是植物的哪個部位？",
+        "opts": [
+          "根",
+          "莖",
+          "果實",
+          "葉"
+        ],
+        "a": 2,
+        "ex": "番茄裡面有種子，是植物的果實。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "二1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u1-lowsci1225-02",
+        "parentPatternId": "sci-b-u1-edible-part",
+        "skill": "比較食用部位",
+        "level": 2,
+        "q": "下面哪一種蔬菜，我們主要吃的部位和小黃瓜一樣？",
+        "opts": [
+          "苦瓜",
+          "胡蘿蔔",
+          "空心菜",
+          "竹筍"
+        ],
+        "a": 0,
+        "ex": "小黃瓜和苦瓜吃的都是果實。胡蘿蔔吃的是根，空心菜吃的是莖和葉，竹筍吃的是嫩莖。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "二1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u1-lowsci1225-03",
+        "parentPatternId": "sci-b-u1-sowing-care",
+        "skill": "澆水的方法",
+        "level": 1,
+        "q": "剛播種的菜盆要澆水，哪一種方法最合適？",
+        "opts": [
+          "把水桶舉高，一次全部倒下去",
+          "用強力水柱對準種子沖",
+          "等土壤完全乾裂了再澆水",
+          "用灑水壺輕輕、慢慢的澆水"
+        ],
+        "a": 3,
+        "ex": "水流太強會沖走種子和土壤，太久不澆水種子不容易發芽。輕輕的澆，讓土壤保持濕潤就好。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "一20、一21"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u1-lowsci1225-04",
+        "parentPatternId": "sci-b-u1-sowing-care",
+        "skill": "選擇播種方法",
+        "level": 2,
+        "q": "小安有兩包種子：玉米種子大顆，小白菜種子很細小。哪一種播種方法比較合適？",
+        "opts": [
+          "兩種都挖二十公分深的洞再放種子",
+          "玉米挖洞後點播，小白菜均勻撒播",
+          "玉米隨意撒在土上，小白菜一顆一顆挖洞",
+          "兩種都集中倒在花盆的正中間"
+        ],
+        "a": 1,
+        "ex": "大顆的種子容易拿取，可以挖小洞點播；細小的種子不好一顆一顆拿，適合均勻撒播。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "一18、一19"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u1-lowsci1225-05",
+        "parentPatternId": "sci-b-u1-sowing-care",
+        "skill": "移植的順序",
+        "level": 2,
+        "q": "要把菜苗移到新的花盆，下面三件事的順序應該是什麼？甲：把菜苗連土放進洞裡。乙：在新盆的土裡挖洞。丙：蓋好土，再把土壤澆濕。",
+        "opts": [
+          "乙、甲、丙",
+          "甲、乙、丙",
+          "丙、甲、乙",
+          "甲、丙、乙"
+        ],
+        "a": 0,
+        "ex": "先在新盆挖好洞，再放進菜苗，最後蓋土、澆水，菜苗的根才能好好長在新的土裡。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "二2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u1-lowsci1225-06",
+        "parentPatternId": "sci-b-u1-sowing-care",
+        "skill": "紗網的用途",
+        "level": 2,
+        "q": "小華種菜以前，先在花盆底部的排水孔上放一小片紗網。這樣做最主要的用途是什麼？",
+        "opts": [
+          "讓花盆裡的水完全流不出去",
+          "讓菜苗曬到更多太陽",
+          "讓種子不用澆水也會發芽",
+          "澆水時讓水流走，土壤不容易流失"
+        ],
+        "a": 3,
+        "ex": "紗網有小洞，水可以流走，但是能擋住大部分的土壤。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "一16、一17"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u1-lowsci1225-07",
+        "parentPatternId": "sci-b-u1-sowing-care",
+        "skill": "從種植情形找出問題",
+        "level": 3,
+        "q": "小玲的菜盆放在陽光充足的地方，每天澆很多水，盆底沒有排水孔。後來菜葉變黃，根也爛了。最應該先改善什麼？",
+        "opts": [
+          "把花盆搬到照不到陽光的地方",
+          "每天再多澆兩次水",
+          "換成有排水孔的花盆，土壤濕了就不再澆水",
+          "加入比說明多三倍的肥料"
+        ],
+        "a": 2,
+        "ex": "盆底沒有排水孔又澆太多水，水積在盆裡，根泡在水中就容易爛掉。所以要先解決積水的問題。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "一16"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u1-lowsci1225-08",
+        "parentPatternId": "sci-b-u1-seed-plan",
+        "skill": "閱讀種子包裝",
+        "level": 3,
+        "q": "種子包裝上寫著：「喜歡全日照。播種後約 6 天發芽，約 28 天採收。只剪主莖，留下側莖，可以再採收一次。」哪個做法符合說明？",
+        "opts": [
+          "種在樹蔭下，第 6 天就採收",
+          "種在陽光充足的地方，採收時留下側莖",
+          "種在陽光充足的地方，採收時整株拔起，再等它長出來",
+          "種在室內暗處，第 28 天才會發芽"
+        ],
+        "a": 1,
+        "ex": "「全日照」表示要種在陽光充足的地方；想再採收一次，就要留下側莖，不能整株拔起。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "sci-b-u2": [
@@ -7217,6 +7433,181 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u2-lowsci1225-01",
+        "parentPatternId": "sci-b-u2-vapor-visible",
+        "skill": "認識水蒸氣",
+        "level": 1,
+        "q": "關於水蒸氣，哪個說法正確？",
+        "opts": [
+          "水蒸氣是氣體，眼睛看不見",
+          "水蒸氣是白色的煙",
+          "水蒸氣是很小的冰塊",
+          "水蒸氣只有煮開水時才有"
+        ],
+        "a": 0,
+        "ex": "水蒸氣是氣體，看不見。我們看到的白霧是水蒸氣遇冷變成的小水滴。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "二6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u2-lowsci1225-02",
+        "parentPatternId": "sci-b-u2-vapor-visible",
+        "skill": "白霧是怎麼來的",
+        "level": 2,
+        "q": "天氣很冷時，從嘴巴呼出的氣會變成白霧。白霧是什麼？",
+        "opts": [
+          "從嘴巴跑出來的白色水蒸氣",
+          "空氣中的灰塵融化後的樣子",
+          "水蒸氣遇冷凝結成的小水滴",
+          "嘴巴裡的水結成的冰塊"
+        ],
+        "a": 2,
+        "ex": "呼出的氣裡有水蒸氣，遇到冷空氣就凝結成很多小水滴，看起來像白霧。水蒸氣本身是看不見的。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "一8、二6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u2-lowsci1225-03",
+        "parentPatternId": "sci-b-u2-vapor-visible",
+        "skill": "找出原理相同的現象",
+        "level": 2,
+        "q": "喝熱湯時，眼鏡的鏡片變得霧霧的。下面哪一個現象的原理和它相同？",
+        "opts": [
+          "曬在外面的衣服變乾了",
+          "冰淇淋放在桌上變軟了",
+          "衛生紙把桌上的水吸乾了",
+          "洗熱水澡後，鏡子上有小水珠"
+        ],
+        "a": 3,
+        "ex": "兩個都是水蒸氣遇到比較冷的東西，凝結成小水滴。衣服變乾是蒸發，冰淇淋變軟是融化，衛生紙吸水是毛細現象。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "一9、二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u2-lowsci1225-04",
+        "parentPatternId": "sci-b-u2-evaporation-condensation",
+        "skill": "判斷連續的變化",
+        "level": 3,
+        "q": "煮湯時，鍋裡的水慢慢變少，鍋蓋裡面卻出現許多水滴。鍋裡的水依序發生了哪兩種變化？",
+        "opts": [
+          "先凝結，再蒸發",
+          "先蒸發，再凝結",
+          "先融化，再凝固",
+          "先蒸發，再融化"
+        ],
+        "a": 1,
+        "ex": "水受熱變成水蒸氣是蒸發；水蒸氣碰到溫度比較低的鍋蓋，又變成水滴，是凝結。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "一10、三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u2-lowsci1225-05",
+        "parentPatternId": "sci-b-u2-solid-liquid",
+        "skill": "溫度和融化的快慢",
+        "level": 1,
+        "q": "三杯水一樣多，溫度分別是 5℃、30℃、70℃。同時放入一樣大的冰塊，哪一杯的冰塊最快融化完？",
+        "opts": [
+          "70℃ 的那一杯",
+          "30℃ 的那一杯",
+          "5℃ 的那一杯",
+          "三杯同時融化完"
+        ],
+        "a": 0,
+        "ex": "水的溫度越高，冰塊融化得越快，所以 70℃ 那一杯最快。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "一4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u2-lowsci1225-06",
+        "parentPatternId": "sci-b-u2-solid-liquid",
+        "skill": "加鹽製作冰塊",
+        "level": 2,
+        "q": "做冰塊的實驗中，要把裝水的夾鏈袋放進「冰塊加食鹽」的杯子裡。加食鹽的目的是什麼？",
+        "opts": [
+          "讓夾鏈袋裡的水變鹹",
+          "讓冰塊永遠不會融化",
+          "讓杯子裡的溫度變得更低",
+          "讓杯子裡的溫度變高"
+        ],
+        "a": 2,
+        "ex": "冰塊加入食鹽以後，溫度會降到 0℃ 以下，夾鏈袋裡的水才能凝固成冰。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "二8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u2-lowsci1225-07",
+        "parentPatternId": "sci-b-u2-capillary",
+        "skill": "細縫大小和水位高低",
+        "level": 3,
+        "q": "把兩片玻璃的左邊緊緊靠在一起，右邊夾一根迴紋針，再直直放入有顏色的水中。水面會怎麼樣？",
+        "opts": [
+          "右邊的細縫大，水上升得比較高",
+          "兩邊的水一定上升得一樣高",
+          "水只會往下流，兩邊都不會上升",
+          "左邊的細縫小，水上升得比較高"
+        ],
+        "a": 3,
+        "ex": "水會沿著細縫移動，這是毛細現象。細縫越小，水上升得越高。迴紋針讓右邊的縫變大，所以左邊的水比較高。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113bm",
+            "locator": "二9"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "sci-b-u3": [
@@ -7594,6 +7985,206 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u3-lowsci1225-01",
+        "parentPatternId": "sci-b-u3-cloud-rain",
+        "skill": "從雲判斷天氣",
+        "level": 1,
+        "q": "天空布滿又厚又灰黑的雲。接下來最可能是哪一種天氣？",
+        "opts": [
+          "大晴天",
+          "下雨",
+          "出現彩虹",
+          "天空馬上變藍"
+        ],
+        "a": 1,
+        "ex": "灰黑、很厚的雲布滿天空時，下雨的機會比較大。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "一1、一4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u3-lowsci1225-02",
+        "parentPatternId": "sci-b-u3-cloud-rain",
+        "skill": "依雲量推測天氣",
+        "level": 2,
+        "q": "小安記錄天空：早上只有幾朵白雲，中午白雲變多，下午整片天空都是灰黑色的雲。放學時他最應該準備什麼？",
+        "opts": [
+          "太陽眼鏡",
+          "游泳圈",
+          "雨傘或雨衣",
+          "厚棉被"
+        ],
+        "a": 2,
+        "ex": "雲越來越多，顏色也變成灰黑色，表示下雨的機會變大，所以要準備雨具。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "一4、三1B"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u3-lowsci1225-03",
+        "parentPatternId": "sci-b-u3-observations",
+        "skill": "氣溫的單位和讀法",
+        "level": 1,
+        "q": "在臺灣，天氣預報說「明天氣溫 25 度」，用的單位是什麼？",
+        "opts": [
+          "℃（攝氏）",
+          "℉（華氏）",
+          "毫米",
+          "百分比（%）"
+        ],
+        "a": 0,
+        "ex": "臺灣常用的氣溫單位是攝氏（℃）。毫米用來表示雨量，百分比用來表示降雨機率。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "一6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u3-lowsci1225-04",
+        "parentPatternId": "sci-b-u3-observations",
+        "skill": "一天中的氣溫變化",
+        "level": 2,
+        "q": "晴天時，在同一個通風遮陰的地方量氣溫。下面哪個時間的氣溫通常最高？",
+        "opts": [
+          "早上六點",
+          "早上八點",
+          "晚上九點",
+          "下午一點"
+        ],
+        "a": 3,
+        "ex": "太陽照射一段時間後，地面和空氣慢慢變熱，所以晴天的最高溫通常在中午過後，不是清晨。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "一2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u3-lowsci1225-05",
+        "parentPatternId": "sci-b-u3-forecast",
+        "skill": "讀懂氣溫和降雨機率",
+        "level": 2,
+        "q": "天氣預報：「明天本市氣溫 24～29℃，降雨機率 80%。」哪個說法正確？",
+        "opts": [
+          "本市明天會下 80 毫米的雨",
+          "本市明天下雨的可能性很大",
+          "全臺灣明天都一定會下雨",
+          "本市明天最高溫是 24℃"
+        ],
+        "a": 1,
+        "ex": "降雨機率 80% 表示下雨的可能性很大，但不是雨量，也不能代表全臺灣。最高溫是 29℃。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "二3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u3-lowsci1225-06",
+        "parentPatternId": "sci-b-u3-forecast",
+        "skill": "依旅遊地點找預報",
+        "level": 1,
+        "q": "小美下星期要和家人去日本玩，想知道那裡的天氣。應該查哪一種預報？",
+        "opts": [
+          "臺灣各縣市的明日預報",
+          "臺灣附近海面的漁業預報",
+          "國際都市天氣預報",
+          "自己學校的氣溫紀錄"
+        ],
+        "a": 2,
+        "ex": "日本不在臺灣，要查有日本城市的國際都市天氣預報。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "二8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u3-lowsci1225-07",
+        "parentPatternId": "sci-b-u3-seasons",
+        "skill": "季節和常見景象",
+        "level": 1,
+        "q": "在臺灣，荷花盛開、芒果大量採收，通常是哪一個季節？",
+        "opts": [
+          "夏季",
+          "冬季",
+          "早春",
+          "深秋"
+        ],
+        "a": 0,
+        "ex": "荷花和芒果都是臺灣夏季常見的景象。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "三3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u3-lowsci1225-08",
+        "parentPatternId": "sci-b-u3-rainfall",
+        "skill": "比較每天的天氣紀錄",
+        "level": 3,
+        "q": "三天的紀錄如下。第 1 天：27～30℃，雨量 0 毫米。第 2 天：25～28℃，雨量 80 毫米。第 3 天：27～33℃，雨量 0 毫米。哪個說法和紀錄相符？",
+        "opts": [
+          "第 1 天最熱，而且沒有下雨",
+          "第 3 天下的雨最多",
+          "三天的最高溫都一樣",
+          "第 2 天有下雨，三天中最高溫也最低"
+        ],
+        "a": 3,
+        "ex": "第 2 天的雨量是 80 毫米，最高溫 28℃，比其他兩天都低。最熱的是第 3 天，最高溫 33℃。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "三1B"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "sci-b-u4": [
@@ -7971,6 +8562,281 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "official-curriculum-aligned"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-01",
+        "parentPatternId": "sci-b-u4-reproduction",
+        "skill": "分辨動物的繁殖方式",
+        "level": 1,
+        "q": "下面哪一種動物是媽媽直接生下小寶寶，不是生蛋？",
+        "opts": [
+          "雞",
+          "海龜",
+          "貓",
+          "瓢蟲"
+        ],
+        "a": 2,
+        "ex": "貓是胎生，小貓在媽媽肚子裡長大後才出生。雞、海龜和瓢蟲都會產卵。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "二14"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-02",
+        "parentPatternId": "sci-b-u4-reproduction",
+        "skill": "瓢蟲的成長順序",
+        "level": 2,
+        "q": "瓢蟲從小到大的成長順序是什麼？",
+        "opts": [
+          "卵、蛹、幼蟲、成蟲",
+          "卵、幼蟲、蛹、成蟲",
+          "幼蟲、卵、成蟲、蛹",
+          "蛹、卵、幼蟲、成蟲"
+        ],
+        "a": 1,
+        "ex": "瓢蟲先從卵孵化成幼蟲，幼蟲長大後變成蛹，最後才變成有翅膀的成蟲。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "三7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-03",
+        "parentPatternId": "sci-b-u4-adaptation",
+        "skill": "動物的保護色",
+        "level": 1,
+        "q": "有一種蛾，翅膀的顏色和花紋很像樹皮。牠停在樹幹上時，這有什麼好處？",
+        "opts": [
+          "不容易被敵人發現",
+          "可以飛得比較快",
+          "可以找到更多朋友",
+          "可以讓樹木長高"
+        ],
+        "a": 0,
+        "ex": "翅膀和樹皮很像，停在樹幹上不容易被看見，可以保護自己。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "三4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-04",
+        "parentPatternId": "sci-b-u4-adaptation",
+        "skill": "動物過冬的方法",
+        "level": 2,
+        "q": "黑面琵鷺每年秋天從北方飛到臺灣，春天再飛回去。牠用什麼方法度過寒冷的冬天？",
+        "opts": [
+          "躲在山洞裡冬眠",
+          "把羽毛變成樹皮的顏色",
+          "整個冬天都不吃東西",
+          "遷徙到比較溫暖的地方"
+        ],
+        "a": 3,
+        "ex": "北方冬天很冷，食物也少，黑面琵鷺會飛到比較溫暖的地方過冬，這叫做遷徙。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "三4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-05",
+        "parentPatternId": "sci-b-u4-adaptation",
+        "skill": "由環境推論身體變化的好處",
+        "level": 3,
+        "q": "北極狐冬天的毛又厚又白，夏天的毛變薄，顏色也變成灰褐色。哪個解釋最合理？",
+        "opts": [
+          "冬天和夏天都要讓敵人更容易看見",
+          "冬天的毛變厚，是為了游得比較快",
+          "冬天保暖又像雪地，夏天涼爽又像地面",
+          "夏天的毛變薄，是因為牠生病了"
+        ],
+        "a": 2,
+        "ex": "冬天的厚毛可以保暖，白色和雪地很像；夏天雪融化了，薄毛比較涼爽，灰褐色和地面很像，都能幫助牠生存。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "三4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-06",
+        "parentPatternId": "sci-b-u4-form-function",
+        "skill": "比較翅膀的構造",
+        "level": 2,
+        "q": "下面哪一種動物的翅膀，沒有骨頭也沒有羽毛？",
+        "opts": [
+          "麻雀",
+          "蜻蜓",
+          "鴿子",
+          "老鷹"
+        ],
+        "a": 1,
+        "ex": "蜻蜓是昆蟲，翅膀是薄薄的膜。麻雀、鴿子和老鷹是鳥類，翅膀裡有骨頭，外面有羽毛。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "一11、二12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-07",
+        "parentPatternId": "sci-b-u4-form-function",
+        "skill": "瞳孔和環境明暗",
+        "level": 2,
+        "q": "小安觀察貓的眼睛：在大太陽下，貓的瞳孔變成一條細線；到了很暗的房間，瞳孔又大又圓。瞳孔變大有什麼幫助？",
+        "opts": [
+          "讓更多光進入眼睛",
+          "讓耳朵聽得更遠",
+          "讓眼睛不會進灰塵",
+          "讓貓的身體變暖"
+        ],
+        "a": 0,
+        "ex": "光線暗的時候，瞳孔變大可以讓更多光進入眼睛，幫助貓看清楚四周。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "三6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-08",
+        "parentPatternId": "sci-b-u4-animal-inventions",
+        "skill": "向動物學習的發明",
+        "level": 1,
+        "q": "浴室的吸盤掛鉤可以緊緊吸在牆壁上。這個發明最像哪一種動物的構造？",
+        "opts": [
+          "鳥的翅膀",
+          "兔子的長耳朵",
+          "烏龜的硬殼",
+          "章魚腳上的吸盤"
+        ],
+        "a": 3,
+        "ex": "章魚的腳上有許多吸盤，可以吸住東西。吸盤掛鉤用的方法和它很像。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "二15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-09",
+        "parentPatternId": "sci-b-u4-animal-inventions",
+        "skill": "從功能找對應的動物",
+        "level": 2,
+        "q": "潛水時穿的蛙鞋又寬又平，可以推動更多的水。這個設計最像哪一種動物的構造？",
+        "opts": [
+          "貓腳底的肉墊",
+          "青蛙腳趾間的蹼",
+          "老鷹尖尖的爪子",
+          "螞蟻細細的腳"
+        ],
+        "a": 1,
+        "ex": "青蛙的腳趾間有蹼，張開時面積變大，可以推動更多的水。蛙鞋也是用同樣的方法。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "二11、二15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-10",
+        "parentPatternId": "sci-b-u4-care-for-animals",
+        "skill": "愛護動物的做法",
+        "level": 2,
+        "q": "馬路穿過山林，常有小動物過馬路時被車撞。哪個做法最能幫助牠們？",
+        "opts": [
+          "蓋動物專用的通道，並提醒駕駛減速",
+          "把山裡的動物全部抓回家養",
+          "在馬路中間放食物給牠們吃",
+          "把山林砍掉，讓動物搬走"
+        ],
+        "a": 0,
+        "ex": "動物專用的通道讓動物不必走上馬路，提醒駕駛減速也能減少撞到牠們的機會。在馬路上放食物反而更危險。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "三5、四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-b-u4-lowsci1225-11",
+        "parentPatternId": "sci-b-u4-habitat-needs",
+        "skill": "閱讀資料找原因",
+        "level": 3,
+        "q": "資料寫著：「石虎需要很大的活動範圍。山坡地開發後，牠們的家變小了，為了找食物，常常要穿越馬路。」依這段資料，要減少石虎被車撞，最根本的做法是什麼？",
+        "opts": [
+          "教石虎看紅綠燈",
+          "在馬路旁擺更多垃圾桶",
+          "保護石虎生活的山坡地",
+          "讓石虎整天待在樹上"
+        ],
+        "a": 2,
+        "ex": "石虎要過馬路，是因為生活的地方變小了。保護牠們生活的環境，才是從原因解決問題。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111bf",
+            "locator": "四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-b-u1": [
