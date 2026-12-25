@@ -1,7 +1,9 @@
 # Opening Cozy Reader with the LF login
 
-LF opens `/cozy-auth/`, which posts a fresh LF Firebase ID token to
-`https://cozy-reader.darren710404.workers.dev/api/cozy/entry` and leaves. LF decides nothing and
+The LF tile opens `https://cozy-reader.darren710404.workers.dev/auth?from=lf` in its own tab. That
+page goes to LF's `/cozy-auth/`, which posts a fresh LF Firebase ID token to Cozy Reader's
+`/api/cozy/entry` and leaves. The tile must not open `/cozy-auth/` itself: it is inside the scope of
+the installed LF app, so Cozy Reader would load in LF's window under an address bar. LF decides nothing and
 keeps nothing here: LF needs no secret, no Function and no Firestore rule for it.
 
 Cozy Reader's server verifies the token (signature, issuer, audience, expiry, single use) against

@@ -1167,8 +1167,9 @@
     function lfLink(app) {
       const url = safeUrl(app.url);
       if (!url) return { href:'#', newTab:false };
-      // Opens through /cozy-auth/, which carries the LF login over (cozy-auth/README.md).
-      try { const cozy = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && cozy.origin === 'https://cozy-reader.darren710404.workers.dev') return {href:'/cozy-auth/',newTab:true}; } catch (_) {}
+      // Cozy Reader opens first and then fetches the LF login from /cozy-auth/ (cozy-auth/README.md).
+      // Opening an LF page first would keep it in the installed LF's window, under an address bar.
+      try { const cozy = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && cozy.origin === 'https://cozy-reader.darren710404.workers.dev') return {href:cozy.origin+'/auth?from=lf',newTab:true}; } catch (_) {}
       // LF owns its app shell. Do not let the DX Header iframe resolver handle Hymn here.
       try {
         const h = new URL(url, location.href);
