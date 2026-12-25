@@ -46,7 +46,9 @@ t('camera distance and tilt are reported, and a false reference gives a false di
   const at = shot(1500), c = rect(at, -148.5, -105, 297, 210);
   const v = Pose.viewpoint(Pose.calibrate(c, 297, 210, CAM, true));
   near(v.distance, 1500, 15); near(v.tilt, 20.8, 1.5);
-  near(Pose.viewpoint(Pose.calibrate(c, 85.6, 53.98, CAM, true)).distance / 1500, 0.27, 0.04);
+  // A wall panel of A4 shape but five times the size, taken for A4: the camera seems five times too close.
+  const panel = rect(shot(2500), -742.5, -525, 1485, 1050);
+  near(Pose.viewpoint(Pose.calibrate(panel, 297, 210, CAM, true)).distance, 500, 10);
 });
 
 t('wrong reference object is flagged', () => {
