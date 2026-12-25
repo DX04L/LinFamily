@@ -194,6 +194,146 @@
         }
       ],
       "verification": "Original variant based on visually inspected paired exam and marked answer; not an exact original or a full frequency."
+    },
+    {
+      "id": "sec-3-2",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：阿凱的積木被妹妹撞倒了，他的臉一下子漲得通紅，拳頭也握得緊緊的。他走到窗邊，數了十下，才開口說：「那是我花了一整天蓋的，我很難過。」妹妹小聲說對不起，兩個人蹲下來，一塊一塊的重新蓋。\n哪一個細節最能看出阿凱很生氣？",
+        "opts": [
+          "臉漲得通紅，拳頭握得緊緊的",
+          "走到窗邊看風景，數了十下",
+          "蹲下來，一塊一塊的重新蓋",
+          "花了一整天才把積木蓋好"
+        ],
+        "a": 0,
+        "ex": "「臉漲得通紅」和「拳頭握得緊緊的」是用外表和動作寫出生氣的樣子。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-3",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：阿凱的積木被妹妹撞倒了，他的臉一下子漲得通紅，拳頭也握得緊緊的。他走到窗邊，數了十下，才開口說：「那是我花了一整天蓋的，我很難過。」妹妹小聲說對不起，兩個人蹲下來，一塊一塊的重新蓋。\n阿凱為什麼要走到窗邊數十下？",
+        "opts": [
+          "讓自己先冷靜下來",
+          "想看看窗外有誰經過",
+          "在算積木一共有幾塊",
+          "等妹妹把積木收起來"
+        ],
+        "a": 0,
+        "ex": "他數完十下「才開口說」話，可以推論他是先讓自己冷靜，再好好說出感受。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：阿凱的積木被妹妹撞倒了，他的臉一下子漲得通紅，拳頭也握得緊緊的。他走到窗邊，數了十下，才開口說：「那是我花了一整天蓋的，我很難過。」妹妹小聲說對不起，兩個人蹲下來，一塊一塊的重新蓋。\n阿凱對妹妹說的話好在哪裡？",
+        "opts": [
+          "說出自己的感受，沒有罵人",
+          "說得很大聲，讓妹妹害怕",
+          "要妹妹賠一盒新的積木",
+          "假裝沒事，什麼都沒有說"
+        ],
+        "a": 0,
+        "ex": "他說「我很難過」，把原因和感受說清楚，沒有責罵妹妹，所以妹妹願意道歉。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「東倒西歪」用得最恰當？",
+        "opts": [
+          "強風把腳踏車吹得東倒西歪",
+          "士兵站得東倒西歪，非常整齊",
+          "他東倒西歪的坐正，專心聽課",
+          "書架上的書東倒西歪的排成一直線"
+        ],
+        "a": 0,
+        "ex": "「東倒西歪」形容歪歪倒倒、不整齊的樣子，和「整齊」「坐正」「一直線」互相矛盾。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-1",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「他氣得頭頂都快冒煙了」這句話是什麼意思？",
+        "opts": [
+          "他非常生氣",
+          "他的頭髮著火了",
+          "他剛洗完熱水澡",
+          "他站在煙囪旁邊"
+        ],
+        "a": 0,
+        "ex": "這是誇張的說法。生氣時身體會發熱，用「快冒煙了」來表示非常生氣。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "把這四句排成通順的一段話，順序應該是什麼？甲：他深深吸了一口氣。乙：哥哥發現蛋糕被吃掉了。丙：然後好好的問是誰吃的。丁：他氣得想大叫。",
+        "opts": [
+          "乙、丁、甲、丙",
+          "丁、甲、乙、丙",
+          "乙、丙、丁、甲",
+          "甲、乙、丙、丁"
+        ],
+        "a": 0,
+        "ex": "先發現蛋糕不見，接著生氣，再吸一口氣冷靜下來，最後才好好問。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句話最適合在生氣時用來表達感受？",
+        "opts": [
+          "你沒問就拿走，我覺得不受尊重",
+          "你每次都這樣，最討厭了",
+          "我再也不要跟你說話了",
+          "都是你，你什麼都做不好"
+        ],
+        "a": 0,
+        "ex": "說出「發生什麼事」和「我的感受」，對方才容易明白。其他三句都在責怪或拒絕對方。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

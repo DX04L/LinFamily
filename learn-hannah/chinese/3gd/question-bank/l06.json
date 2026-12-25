@@ -214,6 +214,146 @@
         }
       ],
       "verification": "依111原卷及解答段落或答案影像的考法製作原創變體，不計完整頻率"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：小宇在走廊上奔跑，撞掉了低年級學生的便當。他的第一個念頭是趕快跑走，可是看到地上的飯菜，他停下了腳步。他先說對不起，再請老師幫忙，又把自己的便當分給對方一半。那天中午，他只吃了半飽，心裡卻很踏實。\n小宇為什麼沒有跑走？",
+        "opts": [
+          "看到地上的飯菜，覺得自己該負責",
+          "老師已經站在走廊上看著他",
+          "他跑得太累，再也跑不動了",
+          "低年級學生緊緊拉住他的衣服"
+        ],
+        "a": 0,
+        "ex": "短文說他本來想跑走，「可是看到地上的飯菜，他停下了腳步」，接著道歉並補救。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：小宇在走廊上奔跑，撞掉了低年級學生的便當。他的第一個念頭是趕快跑走，可是看到地上的飯菜，他停下了腳步。他先說對不起，再請老師幫忙，又把自己的便當分給對方一半。那天中午，他只吃了半飽，心裡卻很踏實。\n「只吃了半飽，心裡卻很踏實」表示什麼？",
+        "opts": [
+          "雖然有點餓，但不覺得愧疚",
+          "他覺得便當不好吃，不想再吃",
+          "他很後悔把便當分給別人",
+          "他打算下午再去買東西吃"
+        ],
+        "a": 0,
+        "ex": "他把便當分給對方，自己少吃了一些，但因為負起責任，所以心裡安穩。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：小宇在走廊上奔跑，撞掉了低年級學生的便當。他的第一個念頭是趕快跑走，可是看到地上的飯菜，他停下了腳步。他先說對不起，再請老師幫忙，又把自己的便當分給對方一半。那天中午，他只吃了半飽，心裡卻很踏實。\n小宇做了哪三件事來補救？",
+        "opts": [
+          "道歉、請老師幫忙、分享便當",
+          "逃走、找同學、買新的便當",
+          "掃地、寫信、請家長來學校",
+          "道歉、賠錢、送對方回家"
+        ],
+        "a": 0,
+        "ex": "文中依序寫了「先說對不起，再請老師幫忙，又把自己的便當分給對方一半」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「補救」用得最恰當？",
+        "opts": [
+          "顏料灑了，他趕快擦乾來補救",
+          "他把衣服的破洞補救得很漂亮",
+          "媽媽補救我每天要早點睡覺",
+          "天氣很好，我們去公園補救"
+        ],
+        "a": 0,
+        "ex": "「補救」是出了差錯以後，想辦法減少損失。衣服的破洞要用「縫補」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「他＿＿很慌張，＿＿沒有忘記向對方道歉。」哪一組詞最通順？",
+        "opts": [
+          "雖然……但是……",
+          "因為……所以……",
+          "只要……就……",
+          "不是……就是……"
+        ],
+        "a": 0,
+        "ex": "慌張和沒有忘記道歉，前後意思有轉折，用「雖然……但是……」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「我該怎麼辦呢□」小宇在心裡問自己。空格填哪一個標點符號最合適？",
+        "opts": [
+          "？",
+          "。",
+          "！",
+          "；"
+        ],
+        "a": 0,
+        "ex": "「怎麼辦呢」是在問問題，所以句子最後要用問號，不用句號或驚嘆號。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "doctor-3-1",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "做錯事時，哪一句道歉的話最有誠意？",
+        "opts": [
+          "對不起，我弄溼了你的書，我會幫你擦乾",
+          "好啦好啦，對不起，這樣可以了吧",
+          "對不起，可是都是因為你把書放在這裡，我才會弄溼",
+          "對不起，下次你自己要小心一點"
+        ],
+        "a": 0,
+        "ex": "有誠意的道歉會說出自己做錯了什麼，還有打算怎麼補救，不會怪別人。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }
