@@ -6,6 +6,7 @@ export const COZY = 'https://cozy-reader.darren710404.workers.dev';
 const PROJECT = 'linfamily-31cb6';
 const DB = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents/';
 const KEYS = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+const SUPER = /*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
 const text = new TextEncoder();
 const decoder = new TextDecoder();
 const b64 = a => btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -65,7 +66,7 @@ export function createFirebaseVerifier(fetcher=fetch) {
     if(!jwk) fail(401,'invalid_token');
     const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
     if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,unb64(parts[2]),text.encode(parts[0]+'.'+parts[1]))) fail(401,'invalid_token');
-    return {uid:c.sub,email:c.email.toLowerCase(),exp:c.exp};
+    return {uid:c.sub,email:c.email.toLowerCase(),name:typeof c.name==='string'?[...c.name].slice(0,50).join(''):'',exp:c.exp};
   };
 }
 
@@ -75,13 +76,12 @@ export function createFirestore(fetcher=fetch) {
     return res;
   }
   return {
-    async bindings(token){
-      const r=await request(token,'cozy_reader_config/access');
-      if(!r.ok) fail(r.status===403?403:503,'access_unavailable');
-      const v=(await r.json()).fields;
-      if(v?.enabled?.booleanValue!==true) fail(403,'access_disabled');
-      const entries=v.bindings?.mapValue?.fields||{};
-      return Object.fromEntries(Object.entries(entries).map(([uid,email])=>[uid,{email:email.stringValue}]));
+    // Firestore rules decide who may sign in (open switch, blocked accounts).
+    async recordLogin(token,u){
+      const r=await request(token,'cozy_reader_users/'+encodeURIComponent(u.uid),'PATCH',{fields:{
+        email:{stringValue:u.email},name:{stringValue:u.name},lastLoginAt:{timestampValue:new Date().toISOString()}
+      }},'?updateMask.fieldPaths=email&updateMask.fieldPaths=name&updateMask.fieldPaths=lastLoginAt');
+      if(!r.ok) fail(r.status===403?403:503,r.status===403?'not_authorized':'access_unavailable');
     },
     async entryCurrent(token, uid, entry, issuedAt){
       if(!entry) return;
@@ -119,13 +119,8 @@ export function createFirestore(fetcher=fetch) {
 export function createCozyAuth({verify=createFirebaseVerifier(),store=createFirestore()}={}){
   async function authorize(token){
     const user=await verify(token);
-    const bindings=await store.bindings(token);
-    // The LF Identity Engine is a projection only. Authorize using the server
-    // registry's exact UID + verified Google email BEFORE mapping.
-    if(!Object.hasOwn(bindings,user.uid)||bindings[user.uid]?.email!==user.email) fail(403,'not_authorized');
-    const projection=identityModule.create(bindings,{},Object.values(bindings).map(b=>b.email));
-    const person=projection.key(user.uid);
-    if(person!=='person:owner') fail(403,'not_authorized');
+    // Owner logins share one canonical person; everyone else is their own.
+    const person=identityModule.create({[user.uid]:{email:user.email}},{},SUPER).key(user.uid);
     return {...user,person};
   }
   const response = (data,status,origin) => Response.json(data,{status,headers:{...JSON_HEADERS,...(origin===COZY?{'Access-Control-Allow-Origin':COZY,'Vary':'Origin'}:{})}});
@@ -148,6 +143,7 @@ export function createCozyAuth({verify=createFirebaseVerifier(),store=createFire
         if(!keyPattern.test(body.challenge||'')) fail(400,'invalid_challenge');
         const u=await authorize(body.token);
         if(body.entry!==null && !keyPattern.test(body.entry||'')) fail(400,'invalid_entry');
+        await store.recordLogin(body.token,u);
         const id=nonce(), issuedAt=Date.now();
         const code=await seal(key,'grant',{id,challenge:body.challenge,token:body.token,entry:body.entry,issuedAt,aud:COZY,exp:Math.min(now()+90,u.exp)});
         return response({code},200,origin);

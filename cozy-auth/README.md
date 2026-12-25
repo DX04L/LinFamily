@@ -6,19 +6,22 @@ never substitutes the UID used for Firebase authentication.
 This is the auth stage only. It neither moves books nor enables cloud sync.
 The independent Cozy account is not an upstream Readest account.
 
+## Who can sign in (owner decision, 2026-12-25)
+Any verified Google account. The three Owner logins share `person:owner`;
+everyone else is `uid:<Firebase UID>`. Each sign-in records email, name and
+last sign-in time in cozy_reader_users/{uid}. Superusers manage this in
+admin-users.html (全站設定 > Cozy Reader): block or restore an account, or close
+sign-in for everyone else via cozy_reader_config/access.enabled. A missing
+config document means open. Firestore rules enforce all of this.
+
 ## Activation gate
-1. The accompanying fragment is merged into the repository's firestore.rules
-   and covered by tests/firestore/cozy-rules.test.mjs (emulator). The live rules
-   are published by hand: audit them, then insert the same fragment. Test allowed three owner UIDs, denied other
-   LF/Google users, grant replay concurrency, and revocation in the emulator.
-   Do not replace unrelated LF rules. Set TTL on session expiresAt if desired.
-2. In Firebase Console create cozy_reader_config/access with enabled=true
-   and bindings (map UID -> verified lowercase Google email) for exactly the
-   three Owner accounts using the verified existing Firebase Authentication
-   records. Do not put addresses or UIDs in public code.
+1. Publish the Cozy block in firestore.rules (same as the fragment) in Firebase
+   Console. Rules are published by hand; compare with the live rules first and
+   do not replace unrelated LF rules. Tests: tests/firestore/cozy-rules.test.mjs.
+2. No registry document is needed.
 3. Set LF Pages encrypted secret COZY_AUTH_KEY to a randomly generated
-   32-byte base64url value (43 chars, no padding). Set COZY_AUTH_ENABLED=true
-   only after the rules and registry are verified. No key is committed.
+   32-byte base64url value (43 chars, no padding), and COZY_AUTH_ENABLED=true
+   after the rules are published. No key is committed.
 4. Set NEXT_PUBLIC_COZY_LF_AUTH_ENABLED=true in the Cozy build alongside
    private mode only after LF broker is deployed and validated. The current
    default has no enabled sign-in. No new external Firebase authorized

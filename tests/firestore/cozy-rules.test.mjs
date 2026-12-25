@@ -1,7 +1,7 @@
 import {test, before, after, beforeEach} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {initializeTestEnvironment, assertSucceeds, assertFails} from '@firebase/rules-unit-testing';
-import {doc, getDoc, setDoc, updateDoc, deleteDoc, Timestamp} from 'firebase/firestore';
+import {doc, getDoc, setDoc, updateDoc, deleteDoc, getDocs, collection, serverTimestamp, Timestamp} from 'firebase/firestore';
 
 // Owner addresses are read from the rules under test so they are not repeated here.
 const rules = readFileSync('firestore.rules', 'utf8');
@@ -13,17 +13,17 @@ const db = (uid, email, provider = 'google.com') =>
 const owner = (i = 0) => db('uid' + i, owners[i]);
 const session = (uid = 'uid0', minutes = 29) =>
   ({uid, expiresAt: Timestamp.fromMillis(Date.now() + minutes * 60000), revoked: false});
-const configure = (enabled = true) => env.withSecurityRulesDisabled(ctx =>
-  setDoc(doc(ctx.firestore(), 'cozy_reader_config/access'),
-    {enabled, bindings: Object.fromEntries(owners.map((e, i) => ['uid' + i, e]))}));
+const seed = (path, data) => env.withSecurityRulesDisabled(ctx => setDoc(doc(ctx.firestore(), path), data));
+const visitor = () => db('v', 'v@example.test');
+const profile = (email = 'v@example.test') => ({email, name: 'Visitor', lastLoginAt: Timestamp.now()});
 
 before(async () => {
   env = await initializeTestEnvironment({projectId: 'demo-lf-messenger', firestore: {rules}});
 });
 after(() => env.cleanup());
-beforeEach(async () => { await env.clearFirestore(); await configure(); });
+beforeEach(() => env.clearFirestore());
 
-test('each configured owner can create, read and revoke its own session', async () => {
+test('each owner account can create, read and revoke its own session', async () => {
   for (let i = 0; i < owners.length; i++) {
     const ref = doc(owner(i), 'cozy_reader_sessions/' + String(i).repeat(43));
     await assertSucceeds(setDoc(ref, session('uid' + i)));
@@ -39,20 +39,42 @@ test('a grant cannot be replayed and sessions cannot outlive 30 minutes', async 
   await assertSucceeds(setDoc(ref, session()));
   await assertFails(setDoc(ref, session()));
 });
-test('outsiders, wrong UID, wrong provider and other owners are denied', async () => {
+test('any verified Google account can sign in; other providers and other people are denied', async () => {
   const path = 'cozy_reader_sessions/' + ID;
-  await assertFails(setDoc(doc(db('x', 'x@example.test'), path), session('x')));
-  await assertFails(setDoc(doc(db('unbound', owners[0]), path), session('unbound')));
-  await assertFails(setDoc(doc(db('uid0', owners[0], 'password'), path), session()));
-  await assertSucceeds(setDoc(doc(owner(0), path), session()));
-  await assertFails(getDoc(doc(owner(1), path)));
+  await assertFails(setDoc(doc(db('v', 'v@example.test', 'password'), path), session('v')));
+  await assertFails(setDoc(doc(visitor(), path), session('uid0')));
+  await assertSucceeds(setDoc(doc(visitor(), path), session('v')));
+  await assertSucceeds(getDoc(doc(visitor(), path)));
+  await assertFails(getDoc(doc(db('w', 'w@example.test'), path)));
 });
-test('registry is owner-readable, never client-writable, and disabling it blocks sessions', async () => {
-  await assertSucceeds(getDoc(doc(owner(), 'cozy_reader_config/access')));
-  await assertFails(getDoc(doc(db('x', 'x@example.test'), 'cozy_reader_config/access')));
-  await assertFails(setDoc(doc(owner(), 'cozy_reader_config/access'), {enabled: true}));
-  await configure(false);
-  await assertFails(setDoc(doc(owner(), 'cozy_reader_sessions/' + ID), session()));
+test('accounts write only their own profile and cannot unblock themselves', async () => {
+  const ref = doc(visitor(), 'cozy_reader_users/v');
+  await assertFails(setDoc(ref, profile('someone@example.test')));
+  await assertFails(setDoc(ref, {...profile(), blocked: false}));
+  await assertFails(setDoc(doc(visitor(), 'cozy_reader_users/w'), profile()));
+  await assertSucceeds(setDoc(ref, profile()));
+  await assertSucceeds(setDoc(ref, profile(), {merge: true}));
+  await assertFails(getDocs(collection(visitor(), 'cozy_reader_users')));
+  await assertFails(updateDoc(ref, {blocked: false, blockedAt: serverTimestamp()}));
+});
+test('a Superuser lists and blocks accounts, which ends access; Superusers cannot be blocked', async () => {
+  await seed('cozy_reader_users/v', profile());
+  await seed('cozy_reader_users/uid1', profile(owners[1]));
+  await seed('cozy_reader_sessions/' + ID, session('v'));
+  await assertSucceeds(getDocs(collection(owner(), 'cozy_reader_users')));
+  await assertFails(updateDoc(doc(owner(), 'cozy_reader_users/uid1'), {blocked: true, blockedAt: serverTimestamp()}));
+  await assertSucceeds(updateDoc(doc(owner(), 'cozy_reader_users/v'), {blocked: true, blockedAt: serverTimestamp()}));
+  await assertFails(getDoc(doc(visitor(), 'cozy_reader_sessions/' + ID)));
+  await assertFails(setDoc(doc(visitor(), 'cozy_reader_users/v'), profile(), {merge: true}));
+  await assertSucceeds(updateDoc(doc(owner(), 'cozy_reader_users/v'), {blocked: false, blockedAt: serverTimestamp()}));
+  await assertSucceeds(getDoc(doc(visitor(), 'cozy_reader_sessions/' + ID)));
+});
+test('only a Superuser can close sign-in; closing it stops everyone else', async () => {
+  const access = 'cozy_reader_config/access', path = 'cozy_reader_sessions/' + ID;
+  await assertFails(setDoc(doc(visitor(), access), {enabled: false, updatedAt: serverTimestamp()}));
+  await assertSucceeds(setDoc(doc(owner(), access), {enabled: false, updatedAt: serverTimestamp()}));
+  await assertFails(setDoc(doc(visitor(), path), session('v')));
+  await assertSucceeds(setDoc(doc(owner(), path), session()));
 });
 test('entry revocations can be created and moved forward only by their owner', async () => {
   const path = 'cozy_reader_revocations/uid0/entries/' + ID;

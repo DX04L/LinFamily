@@ -1,23 +1,26 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {createCozyAuth,createFirebaseVerifier,LF,COZY} from '../functions/_lib/cozy-auth.mjs';
 
 const env={COZY_AUTH_ENABLED:'true',COZY_AUTH_KEY:Buffer.alloc(32,3).toString('base64url')};
 const verifier=Buffer.alloc(32,5).toString('base64url');
 const challenge=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))).toString('base64url');
 const entry=Buffer.alloc(32,8).toString('base64url');
-const bindings={a:{email:'a@example.test'},b:{email:'b@example.test'},c:{email:'c@example.test'}};
+const source=readFileSync(new URL('../functions/_lib/cozy-auth.mjs',import.meta.url),'utf8');
+const owners=[...source.match(/superusers:lf\*\/\[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);
+const emails={a:owners[0],b:owners[1],c:owners[2]};
 function harness(){
-  const sessions=new Map(), entries=new Map();
+  const sessions=new Map(), entries=new Map(), logins=[];
   const unauthorized=()=>{throw Object.assign(new Error(),{status:401,code:'invalid'})};
-  const verify=async token=>({uid:token,email:token+'@example.test',exp:Math.floor(Date.now()/1000)+3600});
-  const store={bindings:async()=>bindings,consume:async(_t,id,uid)=>{if(sessions.has(id))unauthorized();sessions.set(id,uid)},current:async(_t,id,uid)=>{if(sessions.get(id)!==uid)unauthorized()},revoke:async(_t,id)=>sessions.delete(id),
+  const verify=async token=>({uid:token,email:emails[token]||token+'@example.test',name:'N '+token,exp:Math.floor(Date.now()/1000)+3600});
+  const store={recordLogin:async(_t,u)=>{if(u.uid==='blocked')throw Object.assign(new Error(),{status:403,code:'not_authorized'});logins.push(u)},consume:async(_t,id,uid)=>{if(sessions.has(id))unauthorized();sessions.set(id,uid)},current:async(_t,id,uid)=>{if(sessions.get(id)!==uid)unauthorized()},revoke:async(_t,id)=>sessions.delete(id),
     entryCurrent:async(_t,uid,e,issued)=>{if(e&&entries.get(uid+e)>=issued)unauthorized()},revokeEntry:async(_t,uid,e)=>entries.set(uid+e,Date.now())};
   const handle=createCozyAuth({verify,store});
   const call=async(origin,body,config=env)=>{const r=await handle(new Request(LF+'/api/cozy/auth',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)}),config);return {status:r.status,...await r.json()}};
   const issue=(token='a',e=entry)=>call(LF,{op:'issue',token,challenge,entry:e});
   const redeem=code=>call(COZY,{op:'redeem',code,verifier});
-  return {call,issue,redeem};
+  return {call,issue,redeem,logins};
 }
 
 test('all three verified identities share the canonical owner, without exposing Firebase tokens',async()=>{
@@ -31,9 +34,16 @@ test('all three verified identities share the canonical owner, without exposing 
     assert.equal((await h.call(COZY,{op:'session',session:s.session})).person,'person:owner');
   }
 });
-test('deny unknown accounts, wrong origin, disabled server and invalid verifier',async()=>{
+test('any other Google account signs in as its own person and is recorded',async()=>{
   const h=harness();
-  assert.equal((await h.issue('outsider')).status,403);
+  const s=await h.redeem((await h.issue('visitor')).code);
+  assert.equal(s.status,200);
+  assert.equal(s.person,'uid:visitor');
+  assert.deepEqual(h.logins.map(u=>[u.uid,u.email,u.name]),[['visitor','visitor@example.test','N visitor']]);
+});
+test('deny blocked accounts, wrong origin, disabled server and invalid verifier',async()=>{
+  const h=harness();
+  assert.equal((await h.issue('blocked')).status,403);
   assert.equal((await h.call('https://other.test',{op:'issue'})).status,403);
   assert.equal((await h.call(LF,{op:'issue'},{})).status,503);
   const {code}=await h.issue();

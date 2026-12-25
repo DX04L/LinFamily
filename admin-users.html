@@ -140,6 +140,53 @@
           }
         },
         {
+          id: 'cozy-reader', icon: '📖', title: 'Cozy Reader', type: 'custom',
+          desc: '任何人都可以用 Google 帳號登入 Cozy Reader。這裡可以查看登入過的人、停用帳號，或暫停所有人登入。Superuser 不受影響。',
+          async load() {
+            const [cfg, list] = await Promise.all([db.collection('cozy_reader_config').doc('access').get(), db.collection('cozy_reader_users').orderBy('lastLoginAt', 'desc').limit(500).get()]);
+            return { open: !cfg.exists || cfg.data().enabled !== false, people: list.docs.map(d => Object.assign({ id: d.id }, d.data())) };
+          },
+          render(el, ui, data) {
+            const failed = e => ui.toast(e?.code === 'permission-denied' ? '沒有寫入權限，請確認 Firebase 規則已發布。' : '儲存失敗', true);
+            const gate = document.createElement('label'); gate.style.cssText = 'display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)';
+            const open = document.createElement('input'); open.type = 'checkbox'; open.checked = data.open;
+            gate.append(open, '開放登入');
+            open.onchange = async () => {
+              open.disabled = true;
+              try { await db.collection('cozy_reader_config').doc('access').set({ enabled: open.checked, updatedAt: now() }); ui.toast(open.checked ? '已開放登入' : '已暫停登入'); }
+              catch (e) { open.checked = !open.checked; failed(e); }
+              finally { open.disabled = false; }
+            };
+            const search = document.createElement('input'); search.type = 'search'; search.className = 'lfa-input'; search.placeholder = '搜尋姓名或 Email'; search.setAttribute('aria-label', '搜尋 Cozy Reader 使用者'); search.style.marginTop = '12px';
+            const rows = document.createElement('div'); el.append(gate, search, rows);
+            function paint() {
+              rows.replaceChildren();
+              const needle = search.value.trim().toLocaleLowerCase();
+              for (const p of data.people.filter(x => !needle || ((x.name || '') + ' ' + x.email).toLocaleLowerCase().includes(needle))) {
+                const row = document.createElement('div'); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)';
+                const who = document.createElement('div'); who.style.cssText = 'flex:1 1 200px;min-width:0;overflow-wrap:anywhere';
+                const name = document.createElement('strong'); name.textContent = p.name || p.email;
+                const sub = document.createElement('div'); sub.style.cssText = 'font-size:13px;opacity:.7';
+                sub.textContent = p.email + '・上次登入 ' + (p.lastLoginAt?.toDate ? p.lastLoginAt.toDate().toLocaleString('zh-TW') : '—') + (p.blocked ? '・已停用' : '');
+                who.append(name, sub); row.append(who);
+                if (!SUPERUSERS.includes(p.email)) {
+                  const b = document.createElement('button'); b.type = 'button'; b.className = 'lfa-btn lfa-btn-secondary'; b.textContent = p.blocked ? '恢復' : '停用';
+                  b.setAttribute('aria-label', b.textContent + ' ' + p.email);
+                  b.onclick = async () => {
+                    b.disabled = true;
+                    try { await db.collection('cozy_reader_users').doc(p.id).update({ blocked: !p.blocked, blockedAt: now() }); p.blocked = !p.blocked; ui.toast(p.blocked ? '已停用' : '已恢復'); paint(); }
+                    catch (e) { b.disabled = false; failed(e); }
+                  };
+                  row.append(b);
+                }
+                rows.append(row);
+              }
+              if (!rows.childElementCount) rows.textContent = needle ? '沒有符合的使用者。' : '還沒有人登入過。';
+            }
+            search.oninput = paint; paint();
+          }
+        },
+        {
           id: 'sleep', icon: '🔒', title: '休眠與登出', type: 'form',
           desc: '套用所有使用者，以「最後一次操作」起算（App 關著的時間也算）。從 LinFamily 進來時套用，包含從 LF 點進去的 DX、YA、SR。休眠回 LF 的 Welcome，登出回 LF。改了約 1 分鐘內生效。',
           sections: [

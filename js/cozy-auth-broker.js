@@ -27,7 +27,7 @@
       // The code requires the original reader's secret PKCE verifier and
       // can only be redeemed once. No Firebase ID token or session in URL.
       location.replace(COZY+'/auth/cozy-return#'+new URLSearchParams({code:data.code,state}));
-    } catch(e) {status.textContent=e.message==='not_configured'?'私人登入服務尚未啟用。':'無法取得閱讀器授權，請確認帳號或稍後再試。';busy=false;button.disabled=false;}
+    } catch(e) {status.textContent=e.message==='not_configured'?'登入服務尚未啟用。':e.message==='not_authorized'?'這個帳號目前無法使用 Cozy Reader，請聯絡管理者。':'無法取得閱讀器授權，請確認帳號或稍後再試。';busy=false;button.disabled=false;}
   }
   (async()=>{
     try{
@@ -35,7 +35,7 @@
       const stop=auth.onAuthStateChanged(user=>{
         stop();
         if(fromLF&&user)void grant(user);
-        else{status.textContent=fromLF?'請先登入 LF。':'使用 Google 登入私人書庫。';button.disabled=false;}
+        else{status.textContent=fromLF?'請先登入 LF。':'使用 Google 帳號登入。';button.disabled=false;}
       });
       button.addEventListener('click',async()=>{
         button.disabled=true;

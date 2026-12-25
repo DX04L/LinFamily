@@ -1,15 +1,46 @@
-// Insert INSIDE LF /databases/{database}/documents, after auditing overlapping
-// rules. Uses existing isSuper() (verified LF allowlist). No client can edit
-// the registry. Set via Firebase Console, not via an app client.
+// Merged into firestore.rules after isAdmin(). Uses LF's existing signedIn(),
+// myEmail(), supers() and isSuper().
+function cozySignedIn() {
+  return signedIn() && request.auth.token.firebase.sign_in_provider == 'google.com';
+}
+// Open to every verified Google account unless a Superuser closes sign-in or blocks the account.
 function cozyIdentity() {
-  let config = get(/databases/$(database)/documents/cozy_reader_config/access);
-  return isSuper() && request.auth.token.firebase.sign_in_provider == 'google.com'
-    && config.data.enabled == true
-    && config.data.bindings.get(request.auth.uid, '') == myEmail();
+  return cozySignedIn() && (isSuper() || (cozyOpen() && !cozyBlocked()));
+}
+function cozyOpen() {
+  return !exists(/databases/$(database)/documents/cozy_reader_config/access)
+    || get(/databases/$(database)/documents/cozy_reader_config/access).data.get('enabled', true) == true;
+}
+function cozyBlocked() {
+  return exists(/databases/$(database)/documents/cozy_reader_users/$(request.auth.uid))
+    && get(/databases/$(database)/documents/cozy_reader_users/$(request.auth.uid)).data.get('blocked', false) == true;
 }
 match /cozy_reader_config/access {
-  allow get: if isSuper() && request.auth.token.firebase.sign_in_provider == 'google.com';
-  allow list, write: if false;
+  allow get: if isSuper();
+  allow create, update: if isSuper()
+    && request.resource.data.keys().hasOnly(['enabled','updatedAt'])
+    && request.resource.data.enabled is bool && request.resource.data.updatedAt == request.time;
+  allow list, delete: if false;
+}
+// One profile per account, written at sign-in. Only a Superuser can list or block accounts.
+match /cozy_reader_users/{uid} {
+  function cozyProfile() {
+    let d = request.resource.data;
+    return d.email == myEmail() && d.name is string && d.name.size() <= 100
+      && d.lastLoginAt is timestamp
+      && d.lastLoginAt <= request.time + duration.value(5, 's')
+      && d.lastLoginAt >= request.time - duration.value(1, 'm');
+  }
+  allow get: if cozySignedIn() && (request.auth.uid == uid || isSuper());
+  allow list: if isSuper();
+  allow delete: if false;
+  allow create: if cozyIdentity() && request.auth.uid == uid && cozyProfile()
+    && request.resource.data.keys().hasOnly(['email','name','lastLoginAt']);
+  allow update: if cozyIdentity() && request.auth.uid == uid && cozyProfile()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email','name','lastLoginAt']);
+  allow update: if isSuper() && !(resource.data.email in supers())
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['blocked','blockedAt'])
+    && request.resource.data.blocked is bool && request.resource.data.blockedAt == request.time;
 }
 match /cozy_reader_sessions/{id} {
   allow get: if cozyIdentity() && resource.data.uid == request.auth.uid;
