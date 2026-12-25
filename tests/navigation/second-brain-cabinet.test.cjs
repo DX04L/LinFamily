@@ -198,3 +198,12 @@ test('Photo Measure has a one-time private seed with its own icon and keeps exis
  const saved={id:'mine',name:'Mine',url:'tools/photo-measure/',pos:9};
  assert.deepEqual(plain(seed({...without,items:[...base.items,saved]})).items,[...base.items,saved]);
 });
+
+test('Nexus own domain: new entries use it, saved old entries open it, and both origins are recognised in the frame',()=>{
+ const NEW='https://nexus.brain2nd.dev',OLD='https://second-brain-portal.darren710404.workers.dev';
+ assert.equal(vm.runInNewContext('('+match[1]+').url'),NEW+'/');
+ const link=vm.runInNewContext(html.slice(html.indexOf('    function lfLink(app)'),html.indexOf('    function bindLfLink('))+';lfLink',{URL,URLSearchParams,OWN_HOSTS:[],location:new URL('https://linfamily.pages.dev/'),safeUrl:u=>u,tileHref:a=>a.url,window:{clcAppEntries:{resolveLink:(app,url)=>({href:url,newTab:true})}}});
+ for(const [from,to] of [[OLD+'/',NEW+'/'],[OLD+'/management?view=registry',NEW+'/management?view=registry'],[NEW+'/',NEW+'/'],[OLD+'.evil.example/',OLD+'.evil.example/']])assert.equal(link({id:'x',url:from,openMode:'external'}).href,to);
+ const saved={id:'custom',name:'Custom',url:NEW+'/',pos:8};assert.deepEqual(plain(seed({...base,items:[...base.items,saved]})).items,[...base.items,saved]);
+ for(const f of ['js/lf-music.js','open.html']){const src=fs.readFileSync(__dirname+'/../../'+f,'utf8');assert.ok(src.includes("['"+NEW+"','"+OLD+"'].includes(e.origin)"),f)}
+});

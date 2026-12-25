@@ -840,7 +840,7 @@
     const PHOTO_MEASURE = { id: 'photo-measure', name: '照片量尺', url: 'tools/photo-measure/', icon: 'tools/photo-measure/icon.svg', open: false };
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
-    const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://second-brain-portal.darren710404.workers.dev/', icon: 'app-icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
+    const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://nexus.brain2nd.dev/', icon: 'app-icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
     const AI_EBOOK = { id: 'ai-ebook-reader', name: 'Cozy Reader', url: 'https://cozy-reader.darren710404.workers.dev/library', icon: 'app-icons/ai-ebook-reader.v1.svg', open: false, openMode: 'external' };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
@@ -1166,7 +1166,9 @@
       return 'open.html?u=' + encodeURIComponent(url) + '&n=' + encodeURIComponent(app.name || '');
     }
     function lfLink(app) {
-      const url = safeUrl(app.url);
+      // Nexus moved to its own domain: saved entries keep the old address and are translated only when opened.
+      const url = safeUrl(app.url).replace(/^https:\/\/second-brain-portal\.darren710404\.workers\.dev(?=\/|$)/, 'https://nexus.brain2nd.dev');
+      if (url !== safeUrl(app.url)) app = { ...app, url };
       if (!url) return { href:'#', newTab:false };
       // Cozy uses a top-level trusted login broker; only mark the entry, never pass credentials.
       try { const cozy = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && cozy.origin === 'https://cozy-reader.darren710404.workers.dev') { cozy.searchParams.set('entry','lf'); return {href:cozy.href,newTab:true}; } } catch (_) {}
@@ -1413,7 +1415,7 @@
       // Second Brain: owner-only cabinet seed; never overwrite existing entries or positions.
       if (!seeded.has(SECOND_BRAIN.id)) {
         seeded.add(SECOND_BRAIN.id);
-        if (!items.some(a => a.id === SECOND_BRAIN.id || String(a.url || '').replace(/\/$/,'') === SECOND_BRAIN.url.replace(/\/$/,''))) {
+        if (!items.some(a => a.id === SECOND_BRAIN.id || /^https:\/\/(?:nexus\.brain2nd\.dev|second-brain-portal\.darren710404\.workers\.dev)\/?$/.test(String(a.url || '')))) {
           const occupied = new Set(items.map(a => a.pos));
           let pos = 0; while (occupied.has(pos)) pos++;
           items = items.concat({ ...SECOND_BRAIN, pos });
@@ -2115,7 +2117,7 @@
 <script src="/dx/shared/widgets/assist/pinky-l-cat.v1.js?v=1" defer></script>
 <script src="js/pinky-appearance.v36.js?v=97-4-parts5-dock2" defer></script>
 <script src="/dx/shared/widgets/assist/assist-bubble.v1.js?v=33" defer></script>
-  <script src="js/lf-music.js?v=20261222-nexus-pinky" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
+  <script src="js/lf-music.js?v=20261228-nexus-domain" defer></script><!-- 音樂播放器（共用 clc-dx04/shared/widgets/music）＋換頁不斷音樂的外殼模式 -->
 <script src="shared/engines/pinky-l/assistant.v1.js" defer></script>
 <script src="shared/engines/pinky-l/onboarding.v1.js" defer></script>
 
