@@ -1,0 +1,188 @@
+// Blood pressure and checkup tabs.
+import {icon} from './icons.js?v=3';
+import {$, esc, action} from './dashboard.js?v=3';
+import {mini, line, notice} from './details.js?v=3';
+import {today} from './model.js?v=3';
+import {connect, level, plausible, readings, same, severeText, support, week722} from './bp.js?v=1';
+import {CATALOG, MAIN, STATUS, cleanReport, compare, followUps, search, sorted} from './reports.js?v=1';
+import {lineChart} from './charts.js?v=1';
+import {coachAI, photo} from './input.js?v=3';
+
+const LEVEL = {ok: '在目標內', high: '偏高', severe: '非常高'}, FLAG = {H: '偏高', L: '偏低', A: '異常'};
+const DASH = ['weight', 'height', 'waist', 'ldl', 'hdl', 'tg', 'tc', 'fast', 'a1c'];
+const badge = (kind, label) => `<span class="badge ${kind}">${label}</span>`;
+const base64 = file => new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result.split(',')[1]); r.onerror = () => reject(Error('無法讀取檔案。')); r.readAsDataURL(file); });
+
+export function clinic(ctx) {
+  const {app, commit, toast} = ctx;
+  let shown = '', stop = null, status = '', inbox = [], form = {sys: '', dia: '', pulse: ''};
+  let draft = null, original = null, working = '', query = '', all = false;
+  const page = () => $('page');
+
+  function bpPage() {
+    const list = readings(app.data.days).filter(r => r.date <= app.date), w = week722(app.data.days, app.date), why = support();
+    const cell = (name, x) => `<div><span>${name}</span><b>${x.sys === null ? '—' : x.sys + '/' + x.dia}</b><small>${x.count} 次</small></div>`;
+    const recent = list.slice(-30), at = r => Date.parse(r.date + 'T' + r.time + 'Z');
+    const line2 = key => recent.map(r => ({x: at(r), label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r[key]}));
+    const users = [...new Set(inbox.map(r => r.user))].length > 1;
+    return `<h1 class="wstitle" tabindex="-1">血壓</h1><div class="two">
+      <section class="chunk"><h3>近 7 天平均</h3><p class="figure"><b>${w.all.sys === null ? '—' : w.all.sys + '/' + w.all.dia}</b> mmHg ${w.all.count ? badge(level(w.all), LEVEL[level(w.all)]) : ''}</p>
+        <div class="split">${cell('早上', w.morning)}${cell('晚上', w.evening)}<div><span>722 進度</span><b>${w.sessions} / 14</b><small>回合</small></div></div>
+        <p>722：連續 7 天，早晚各量一回，每回量 2 次。居家目標低於 130/80。</p></section>
+      <section class="chunk"><h3>Medisana 藍牙血壓計</h3>${why ? `<p>${why}</p>` : `<p>量完血壓後按下連接，再選你的血壓計。第一次可能需要在血壓計上按住藍牙或記憶鍵。</p>
+        ${stop ? action('cl-stop', '結束接收', 'secondary wide') : `<button class="primary wide" data-act="cl-connect">${icon('activity')}連接血壓計</button>`}`}
+        <p class="state" role="status">${esc(status)}</p>
+        ${inbox.length ? `<div class="inbox"><b>收到 ${inbox.length} 筆新讀數</b>${users ? '<p>血壓計上有不同使用者的紀錄，請只勾選自己的。</p>' : ''}${inbox.map((r, i) => `<label class="pickrow"><input type="checkbox" data-pick="${i}" ${r.pick ? 'checked' : ''}><span>${r.date.slice(5)} ${r.time}${users && r.user !== null ? ` · 使用者 ${r.user}` : ''}${r.dated ? '' : ' · 接收時間'}</span><b>${r.sys}/${r.dia}</b></label>`).join('')}${action('cl-keep', '存入勾選的讀數', 'primary wide')}</div>` : ''}</section></div>
+      <section class="chunk"><h3>手動輸入${app.date === today() ? '' : `（記在 ${app.date}）`}</h3><div class="bpform">${[['sys', '收縮壓', 120], ['dia', '舒張壓', 75], ['pulse', '脈搏（選填）', 72]].map(([k, l, p]) => `<label>${l}<input inputmode="numeric" maxlength="3" data-bp="${k}" value="${esc(form[k])}" placeholder="例 ${p}"></label>`).join('')}${action('cl-add', '記錄', 'primary')}</div></section>
+      ${recent.length > 1 ? `<section class="chunk"><h3>趨勢（最近 ${recent.length} 次）</h3>${lineChart([{name: '收縮壓', points: line2('sys')}, {name: '舒張壓', points: line2('dia')}], {unit: 'mmHg', title: '血壓趨勢', lines: [{v: 130, name: '目標上限 130/80'}, {v: 80, name: ''}]})}</section>` : ''}
+      <section class="chunk"><h3>紀錄</h3>${list.length ? list.slice(-60).reverse().map(r => `<div class="mealrow"><div><b>${r.sys}/${r.dia}</b><small>${r.date} ${r.time}${r.pulse ? ` · 脈搏 ${r.pulse}` : ''} · ${r.src === 'ble' ? '藍牙' : '手動'}</small></div>${badge(level(r), LEVEL[level(r)])}${mini('cl-drop', 'trash-2', '刪除這筆血壓', r.date + '_' + r.id)}</div>`).join('') : '<p>還沒有血壓紀錄。</p>'}</section>`;
+  }
+
+  function table() {
+    const {columns, lines, groups} = compare(app.data.checkups), rows = all ? lines : lines.filter(x => MAIN.includes(x.key) || x.cells.some(c => c?.flag));
+    const show = c => c ? `${c.value ?? esc(c.text)}${c.flag ? ' ' + badge('flag', FLAG[c.flag]) : ''}` : '—';
+    return `<div class="tablewrap"><table><thead><tr><th scope="col">項目</th>${columns.map(c => `<th scope="col">${c.date.slice(0, 4)}<small>${c.date.slice(5).replace('-', '/')}</small></th>`).join('')}${columns.length > 1 ? '<th scope="col">變化</th>' : ''}<th scope="col">參考值</th></tr></thead>
+      <tbody>${groups.map(g => { const some = rows.filter(x => x.group === g); return some.length ? `<tr class="group"><th colspan="${columns.length + 3}" scope="colgroup">${esc(g)}</th></tr>` + some.map(x => `<tr><th scope="row">${esc(x.name)}<small>${esc(x.unit)}</small></th>${x.cells.map(c => `<td>${show(c)}</td>`).join('')}${columns.length > 1 ? `<td>${x.delta === null ? '—' : x.delta === 0 ? '持平' : (x.delta > 0 ? '▲ ' : '▼ ') + Math.abs(x.delta)}</td>` : ''}<td class="refcell">${esc(x.ref)}</td></tr>`).join('') : ''; }).join('')}</tbody></table></div>
+      ${action('cl-all', all ? '只看重點項目' : `顯示全部 ${lines.length} 項`)}`;
+  }
+  function results() {
+    const found = search(app.data.checkups, query);
+    if (!found) return '';
+    return found.length ? found.map(r => `<h4>${r.date}</h4>` + r.items.map(x => line(x.name, `${x.value ?? x.text} ${x.unit}${x.flag ? '（' + FLAG[x.flag] + '）' : ''}`)).join('') +
+      r.findings.map(f => `<div class="found"><b>${esc(f.title)}</b><p>${esc(f.advice)}</p></div>`).join('')).join('') : '<p>沒有符合的項目，換個關鍵字試試。</p>';
+  }
+  function editor() {
+    return `<section class="chunk"><h3>確認後再存入</h3><p>請對照原始報告核對數字。留空的項目不會存。${original ? `原始檔「${esc(original.name)}」會一起保存。` : ''}</p>
+      <div class="bpform"><label>檢查日期<input type="date" data-rep="date" max="${today()}" value="${esc(draft.date)}"></label><label>院所（選填）<input data-rep="clinic" maxlength="40" value="${esc(draft.clinic || '')}"></label></div>
+      <div class="edititems">${draft.items.map((x, i) => `<label><span>${esc(x.name)}<small>${esc(x.unit)}</small></span><input data-item="${i}" maxlength="60" value="${esc(x.value ?? x.text ?? '')}"></label>`).join('')}</div>
+      ${draft.findings.length ? `<h4>異常與追蹤</h4>${draft.findings.map(f => `<p>${esc(f.title)}${f.due ? `（${f.due} 前）` : ''}</p>`).join('')}` : ''}
+      <div class="inline">${action('cl-save', '確認存入', 'primary')}${action('cl-cancel', '取消', 'secondary')}</div></section>`;
+  }
+  function checkupPage() {
+    const reports = sorted(app.data.checkups), todo = followUps(app.data.checkups), open = todo.filter(f => f.status !== 'done');
+    return `<h1 class="wstitle" tabindex="-1">健檢紀錄</h1>
+      ${working ? notice(working) : draft ? editor() : `<section class="chunk"><h3>新增健檢報告</h3><p>選 PDF 或照片，AI 會抄成數據讓你核對，原始檔一起保存。報告內容會傳給 Google Gemini 處理。若同時選「資料檔（.json）」就直接匯入，不經過 AI。</p>
+        <div class="inline"><button class="primary" data-act="cl-import">${icon('clipboard-list')}選擇報告檔案</button>${action('cl-manual', '手動輸入', 'secondary')}</div></section>`}
+      ${open.length || todo.length ? `<section class="chunk"><h3>待追蹤（${open.length}）</h3>${todo.map(f => `<div class="follow ${f.status}"><div><b>${esc(f.title)}</b><small>${[f.date.slice(0, 4) + ' 健檢', f.dept, f.due ? f.due + ' 前' : ''].filter(Boolean).map(esc).join(' · ')}</small>${f.advice ? `<details><summary>報告建議</summary><p>${esc(f.advice)}</p></details>` : ''}</div>
+        ${f.level === 1 && f.status !== 'done' ? badge('flag', '優先') : ''}<button class="secondary status" data-act="cl-status" data-id="${f.report}_${f.id}" title="切換狀態">${STATUS[f.status]}</button></div>`).join('')}</section>` : ''}
+      ${reports.length ? `<section class="chunk"><h3>查詢</h3><label>輸入項目或關鍵字<input id="clQuery" type="search" maxlength="60" placeholder="例如：膽固醇、超音波、2026 異常" value="${esc(query)}"></label><div id="clFound">${results()}</div></section>
+      <section class="chunk"><h3>逐年比較</h3>${table()}${reports.length === 1 ? '<p>再加入另一年的報告，就會顯示變化。</p>' : ''}</section>
+      <section class="chunk"><h3>報告清單</h3>${reports.slice().reverse().map(r => `<div class="mealrow"><div><b>${r.date}</b><small>${esc(r.clinic)} · ${r.items.length} 項</small></div>${r.file ? `<button class="link" data-act="cl-file" data-id="${r.id}">${icon('file-heart')}原始檔</button>` : app.mode === 'cloud' ? `<button class="link" data-act="cl-attach" data-id="${r.id}">補上原始檔</button>` : ''}${mini('cl-delete', 'trash-2', '刪除 ' + r.date + ' 報告', r.id)}</div>`).join('')}</section>` : ''}`;
+  }
+  function draw(key = shown) {
+    if (!['bp', 'checkup'].includes(key)) return;
+    shown = key;
+    const focus = document.activeElement?.dataset, mark = focus?.bp ? `[data-bp="${focus.bp}"]` : '';
+    page().innerHTML = `<div class="flow clinic">${key === 'bp' ? bpPage() : checkupPage()}</div>`;
+    document.title = (key === 'bp' ? '血壓' : '健檢紀錄') + ' · Vital-X';
+    if (mark) page().querySelector(mark)?.focus({preventScroll: true});
+  }
+  const redraw = () => { if (shown) draw(); };
+  document.addEventListener('input', e => {
+    const d = e.target.dataset || {};
+    if (d.bp) form[d.bp] = e.target.value;
+    if (d.pick) inbox[d.pick].pick = e.target.checked;
+    if (d.rep && draft) draft[d.rep] = e.target.value;
+    if (d.item && draft) { const x = draft.items[d.item], v = e.target.value.trim(), n = v === '' ? NaN : Number(v); x.value = Number.isFinite(n) ? n : null; x.text = Number.isFinite(n) ? '' : v; }
+    if (e.target.id === 'clQuery') { query = e.target.value; $('clFound').innerHTML = results(); }
+  });
+
+  function choose(accept, multiple, done) {
+    const input = document.createElement('input');
+    Object.assign(input, {type: 'file', accept, multiple});
+    input.hidden = true; document.body.append(input);
+    input.oncancel = () => input.remove();
+    input.onchange = () => { input.remove(); if (input.files.length) done([...input.files]).catch(e => { working = ''; toast(ctx.explain(e)); redraw(); }); };
+    input.click();
+  }
+  async function importFiles(files) {
+    const json = files.find(f => /\.json$/i.test(f.name)), docs = files.filter(f => f !== json), pdf = docs.find(f => f.type === 'application/pdf');
+    if (json) {
+      if (json.size > 500000) throw Error('資料檔太大。');
+      let raw; try { raw = JSON.parse(await json.text()); } catch { throw Error('資料檔格式不正確。'); }
+      draft = cleanReport({...raw, file: null});
+      if (!draft) throw Error('資料檔裡沒有可用的健檢資料。');
+    } else {
+      working = 'AI 正在讀取報告，頁數多時約需一分鐘，請不要關閉頁面。'; redraw();
+      const send = pdf ? [{mime: 'application/pdf', data: await base64(pdf)}] : [];
+      if (!pdf) for (const f of docs.slice(0, 6)) send.push({mime: 'image/jpeg', data: (await photo(f)).split(',')[1]});
+      if (!send.length) throw Error('請選擇 PDF、照片或資料檔。');
+      if (send[0].data.length > 11200000) throw Error('PDF 請控制在 8 MB 以內。');
+      draft = (await coachAI({kind: 'report', files: send})).report;
+    }
+    original = pdf || (docs.length === 1 ? docs[0] : null); working = '';
+    redraw();
+  }
+  async function save() {
+    const report = cleanReport(draft && {...draft, id: undefined, items: draft.items, file: null});
+    if (!report) return toast('請填檢查日期和至少一個項目。');
+    if (report.date > today()) return toast('檢查日期不能是未來。');
+    if (app.data.checkups?.[report.id]) return toast('這一天已有報告，請先刪除舊的再存。');
+    if (original && app.mode === 'cloud') { working = '正在保存原始檔…'; redraw(); report.file = await ctx.cloud.addFile(original); }
+    try {
+      await commit(data => {
+        data.checkups = {...data.checkups, [report.id]: report};
+        const day = data.days[report.date] ??= {};
+        const values = Object.fromEntries(report.items.filter(x => DASH.includes(x.key) && x.value !== null && x.unit.toLowerCase() === CATALOG[x.key][1].toLowerCase()).map(x => [x.key, x.value]));
+        if (Object.keys(values).length) day.values = {...values, ...day.values};
+      });
+    } catch (e) { if (report.file) await ctx.cloud.removeFile(report.file).catch(() => {}); throw e; }
+    draft = original = null; working = ''; redraw();
+    toast(app.mode === 'cloud' ? '已存入健檢紀錄。' : '已加入。目前不是資料庫模式，原始檔沒有保存。');
+  }
+  async function run(key, id, el) {
+    switch (key) {
+      case 'cl-connect': {
+        status = '請在清單中選擇血壓計。'; redraw();
+        const known = readings(app.data.days);
+        try {
+          stop = await connect({onState: s => { status = s; redraw(); }, onReading: r => {
+            if (known.some(k => same(k, r)) || inbox.some(k => same(k, r))) { status = '已連線，這筆先前已存過。'; return redraw(); }
+            inbox.push({...r, pick: true});
+            status = level(r) === 'severe' ? severeText : '已連線，持續接收中。'; redraw();
+          }});
+        } catch (e) { status = e.name === 'NotFoundError' ? '沒有選擇裝置。' : e.name === 'NetworkError' ? '連線中斷。請再量一次或讓血壓計進入傳輸狀態後重試。' : e.message; }
+        return redraw();
+      }
+      case 'cl-stop': stop?.(); stop = null; status = '已結束接收。'; return redraw();
+      case 'cl-keep': {
+        const mine = inbox.filter(r => r.pick);
+        if (!mine.length) return toast('請至少勾選一筆。');
+        await commit(data => { for (const {date, time, sys, dia, pulse} of mine) { const day = data.days[date] ??= {};
+          if (!(day.bp || []).some(x => x.time === time && x.sys === sys && x.dia === dia)) day.bp = [...(day.bp || []), {id: crypto.randomUUID(), time, sys, dia, pulse, src: 'ble'}]; } });
+        inbox = []; stop?.(); stop = null; status = `已存入 ${mine.length} 筆。`; return redraw();
+      }
+      case 'cl-add': {
+        const n = k => form[k].trim() === '' ? null : Number(form[k]), r = {sys: n('sys'), dia: n('dia'), pulse: n('pulse')};
+        if (!plausible(r)) return toast('請確認數字。收縮壓要高於舒張壓。');
+        const time = new Date(Date.now() + 8 * 3600000).toISOString().slice(11, 16);
+        await commit((data, day) => { day.bp = [...(day.bp || []), {id: crypto.randomUUID(), time, ...r, src: 'manual'}]; });
+        form = {sys: '', dia: '', pulse: ''}; status = ''; redraw();
+        return toast(level(r) === 'severe' ? severeText : '已記錄血壓。');
+      }
+      case 'cl-drop': case 'cl-delete':
+        if (!el.dataset.sure) { el.dataset.sure = '1'; el.classList.add('sure'); return toast('再按一次刪除，刪除後無法復原。'); }
+        if (key === 'cl-drop') { const [date, ...rest] = id.split('_'); return commit(data => { data.days[date].bp = data.days[date].bp.filter(r => r.id !== rest.join('_')); }); }
+        { const file = app.data.checkups[id]?.file; await commit(data => { data.checkups = {...data.checkups}; delete data.checkups[id]; });
+          if (file && app.mode === 'cloud') await ctx.cloud.removeFile(file); return toast('已刪除報告和原始檔。日期當天的數值仍保留在健康檔案。'); }
+      case 'cl-import': return choose('.json,application/pdf,image/*', true, importFiles);
+      case 'cl-manual': draft = {date: today(), clinic: '', findings: [], items: MAIN.map(k => ({key: k, name: CATALOG[k][0], unit: CATALOG[k][1], value: null, text: '', ref: '', flag: ''}))}; original = null; return redraw();
+      case 'cl-cancel': draft = original = null; return redraw();
+      case 'cl-save': try { return await save(); } finally { if (working) { working = ''; redraw(); } }
+      case 'cl-all': all = !all; return redraw();
+      case 'cl-status': { const [report, finding] = id.split('_'), order = Object.keys(STATUS);
+        return commit(data => { data.checkups = structuredClone(data.checkups); const f = data.checkups[report].findings.find(x => x.id === finding); f.status = order[(order.indexOf(f.status) + 1) % order.length]; }); }
+      case 'cl-file': {
+        const file = app.data.checkups[id].file, url = URL.createObjectURL(await ctx.cloud.getFile(file));
+        const a = Object.assign(document.createElement('a'), {href: url, download: file.name}); a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 60000); return toast('已下載原始檔。');
+      }
+      case 'cl-attach': return choose('application/pdf,image/jpeg,image/png', false, async ([f]) => {
+        const file = await ctx.cloud.addFile(f);
+        try { await commit(data => { data.checkups = {...data.checkups, [id]: {...data.checkups[id], file}}; }); } catch (e) { await ctx.cloud.removeFile(file).catch(() => {}); throw e; }
+        toast('已保存原始檔。');
+      });
+    }
+  }
+  return {draw, run, leave() { shown = ''; stop?.(); stop = null; inbox = []; status = ''; }, reset() { draft = original = null; inbox = []; query = ''; }};
+}

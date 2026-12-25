@@ -243,6 +243,43 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.items is list;
       allow delete: if signedIn() && (isSuper() || (isMember() && listId != 'family' && resource.data.get('createdBy', '') == request.auth.uid));
     }
+    // Vital-X 健康紀錄：三個 Owner 帳號共用 users/darren 一份，其他人（含會員、Admin）都不能讀寫。
+    // health/{main | m-YYYY-MM | c-報告}：rev 每次 +1，舊畫面不能覆蓋新資料。health_photos/{id}：壓縮後的舌照，只能新增與刪除。
+    match /users/{uid}/health/{docId} {
+      function healthShape() {
+        let d = request.resource.data;
+        return docId.matches('main|m-[0-9]{4}-[0-9]{2}|c-[a-z0-9][a-z0-9-]{0,39}')
+          && d.keys().hasOnly(['v', 'rev', 'body', 'updatedAt']) && d.keys().hasAll(['v', 'rev', 'body', 'updatedAt'])
+          && d.v == 1 && d.rev is int && d.body is map && d.updatedAt == request.time;
+      }
+      allow read: if isSuper() && uid == 'darren';
+      allow create: if isSuper() && uid == 'darren' && healthShape() && request.resource.data.rev == 1;
+      allow update: if isSuper() && uid == 'darren' && healthShape() && request.resource.data.rev == resource.data.rev + 1;
+      allow delete: if isSuper() && uid == 'darren' && docId.matches('c-.*');
+    }
+    match /users/{uid}/health_photos/{photoId} {
+      allow read, delete: if isSuper() && uid == 'darren';
+      allow create: if isSuper() && uid == 'darren'
+        && request.resource.data.keys().hasOnly(['kind', 'date', 'image', 'note', 'createdAt'])
+        && request.resource.data.keys().hasAll(['kind', 'date', 'image', 'note', 'createdAt'])
+        && request.resource.data.kind == 'tongue'
+        && request.resource.data.date is string && request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.image is string && request.resource.data.image.size() <= 700000
+        && request.resource.data.image.matches('data:image/jpeg;base64,.*')
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300
+        && request.resource.data.createdAt == request.time;
+    }
+    // 健檢原始檔：切成多段存放（Firestore 單一文件上限 1 MiB），{報告 id}_{序號}。
+    match /users/{uid}/health_files/{partId} {
+      allow read, delete: if isSuper() && uid == 'darren';
+      allow create: if isSuper() && uid == 'darren' && partId.matches('[a-z0-9][a-z0-9-]{0,60}_[0-9]{1,2}')
+        && request.resource.data.keys().hasOnly(['report', 'n', 'data', 'createdAt'])
+        && request.resource.data.keys().hasAll(['report', 'n', 'data', 'createdAt'])
+        && request.resource.data.report is string && request.resource.data.n is int
+        && partId == request.resource.data.report + '_' + string(request.resource.data.n)
+        && request.resource.data.data is bytes && request.resource.data.data.size() <= 900000
+        && request.resource.data.createdAt == request.time;
+    }
     // 桌面待辦（同 DX 格式，每筆一份文件；文件 id 前面 ~area-…~ ＝屬於哪個待辦區域），只有本人可讀寫
     match /users/{uid}/todos/{todoId} {
       allow read, delete: if signedIn() && ((request.auth.uid == uid && (isSuper() || isMember())) || (isSuper() && uid == 'darren'));

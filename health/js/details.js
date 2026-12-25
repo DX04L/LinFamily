@@ -1,6 +1,6 @@
-import {icon} from './icons.js?v=2';
-import {esc,action,task,shortDate,bars,tip} from './dashboard.js?v=2';
-import {activityPaused,pauseForReading,today,offset,fmt,fields,refs,labs,port,totals,history,caution,percent} from './model.js?v=2';
+import {icon} from './icons.js?v=3';
+import {esc,action,task,shortDate,bars,tip} from './dashboard.js?v=3';
+import {activityPaused,pauseForReading,today,offset,fmt,fields,refs,labs,port,totals,history,caution,percent} from './model.js?v=3';
 
 export function mini(key,glyph,title,id='') {
   return `<button class="icon" data-act="${key}" data-id="${id}" aria-label="${esc(title)}" title="${esc(title)}">${icon(glyph)}</button>`;
@@ -22,7 +22,7 @@ export function details(ctx,key,id) {
   const {date,data,mode}=app,day=data.days[date]||{}, meals=day.meals||[], plan=day.plan||[];
   const t=totals(day), {profile:p,when,start}=history(data,date),current=date===today();
   const selected=meals.find(m=>m.id===id);
-  const prefix=`<p class="meta">${date} · ${mode==='demo'?'示範資料，重新整理後重設':mode==='local'?'本機加密紀錄':'暫存紀錄，重新整理後清除'}</p>`;
+  const prefix=`<p class="meta">${date} · ${mode==='demo'?'示範資料，重新整理後重設':mode==='local'?'本機加密紀錄':mode==='cloud'?'已同步到資料庫':'暫存紀錄，重新整理後清除'}</p>`;
   const group=(keys)=>keys.map(k=>line(fields[k][0]+(when[k]?' · '+when[k].slice(5).replace('-','/'):''),
     p[k]==null?'尚未設定':p[k]+' '+fields[k][1])).join('');
   const pause=activityPaused(data,date);
@@ -90,13 +90,15 @@ export function details(ctx,key,id) {
       let stored=false;
       try{stored=vault.exists();}catch{}
       const nav=(k,g,l)=>action(k,icon(g)+l+icon('chevron-right'),'navrow');
-      return show('設定與紀錄模式',notice(mode==='demo'?'正在使用示範資料。可自由試記，重新整理即重設。請切換模式再輸入個人資料。':mode==='local'?'本機加密已解鎖。共用裝置離開前請鎖定。':'暫存只留在此頁，重新整理或關閉即清除。')+
-        (mode==='local'?nav('lock','lock-keyhole','鎖定並回到示範模式')+nav('erase','trash-2','刪除加密紀錄'):
+      return show('設定與紀錄模式',notice(mode==='demo'?'正在使用示範資料。可自由試記，重新整理即重設。請切換模式再輸入個人資料。':mode==='local'?'本機加密已解鎖。共用裝置離開前請鎖定。':mode==='cloud'?'紀錄存在 LinFamily 的 Firebase 資料庫，用 Google 登入的站主帳號都看得到同一份，可跨裝置。':'暫存只留在此頁，重新整理或關閉即清除。')+
+        (mode==='cloud'?nav('temp','user-round','改用空白暫存，不儲存')+(stored?nav('unlock','lock-keyhole-open','開啟這台裝置的舊加密紀錄'):''):nav('cloud','shield-check','使用資料庫紀錄（跨裝置）')+(mode==='local'||mode==='temp'?nav('copyCloud','circle-arrow-up','把這份紀錄存到資料庫'):''))+
+        (mode==='cloud'?'':mode==='local'?nav('lock','lock-keyhole','鎖定並回到示範模式')+nav('erase','trash-2','刪除加密紀錄'):
           (!stored?nav('create','shield-check',mode==='demo'?'建立個人加密紀錄':'加密保存這份暫存紀錄'):mode==='demo'?nav('unlock','lock-keyhole-open','解鎖個人紀錄'):'')+
           (mode==='demo'?nav('temp','user-round','從空白開始，僅暫存'):nav('clear','trash-2','清除暫存並回到示範模式')))+
         nav('profile','file-heart','健康檔案與參考量')+nav('theme','moon','切換深淺模式')+nav('info','info','分身說明與資料來源')+
         (mode==='demo'?nav('reset','rotate-ccw','重設示範資料'):'')+
-        '<p>本版供成人記錄生活習慣。每個瀏覽器的本站空間可存一份加密帳本，與 LinFamily 帳號分開，不會跨裝置同步。</p>');
+        nav('signout','log-out','登出 Google 帳號')+
+        '<p>本版供成人記錄生活習慣。登出會連同 LinFamily 一起登出。本機加密紀錄是另一份，只留在這個瀏覽器。</p>');
     }
     case 'create':
     case 'unlock':

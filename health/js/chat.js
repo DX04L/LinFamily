@@ -1,10 +1,10 @@
-import {coachTurn,safety} from './coach.js?v=2';
-import {examples,estimate} from './food.js?v=2';
-import {pauseForReading,totals,today,history,fmt,parseProfile,caution} from './model.js?v=2';
-import {icon} from './icons.js?v=2';
-import {$,esc,action,tip} from './dashboard.js?v=2';
-import {mini,notice,primary,mealDetails,fieldList} from './details.js?v=2';
-import {photo,crop,listen,consult} from './input.js?v=2';
+import {coachTurn,safety} from './coach.js?v=3';
+import {examples,estimate} from './food.js?v=3';
+import {pauseForReading,totals,today,history,fmt,parseProfile,caution} from './model.js?v=3';
+import {icon} from './icons.js?v=3';
+import {$,esc,action,tip} from './dashboard.js?v=3';
+import {mini,notice,primary,mealDetails,fieldList} from './details.js?v=3';
+import {photo,crop,listen,consult} from './input.js?v=3';
 
 const suggestions={
   meal:examples,ask:['超商晚餐怎麼選？','今天還剩多少？','雞排加披薩可以嗎？','幫我排運動課表'],
