@@ -312,6 +312,66 @@
       "origin": "curriculum-derived",
       "evidence": [],
       "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-2-2",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：跳繩比賽報名公告。對象：三年級全體同學。項目：個人賽、雙人賽，每人最多報兩項。報名：十月五日以前，向體育股長登記。比賽時間：十月十二日第二節下課。請自備跳繩，並穿運動鞋。沒有穿運動鞋的人不能上場。\n想參加比賽的人，要向誰報名？",
+        "opts": [
+          "體育股長",
+          "體育老師",
+          "導師",
+          "學務主任"
+        ],
+        "a": 0,
+        "ex": "公告上寫著：向體育股長登記。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-3",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：跳繩比賽報名公告。對象：三年級全體同學。項目：個人賽、雙人賽，每人最多報兩項。報名：十月五日以前，向體育股長登記。比賽時間：十月十二日第二節下課。請自備跳繩，並穿運動鞋。沒有穿運動鞋的人不能上場。\n哪一位同學當天不能上場比賽？",
+        "opts": [
+          "穿涼鞋來學校的阿明",
+          "只報名個人賽的小美",
+          "帶自己跳繩的小華",
+          "十月四日報名的小強"
+        ],
+        "a": 0,
+        "ex": "公告說沒有穿運動鞋的人不能上場。其他三人都符合規定。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-4",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：跳繩比賽報名公告。對象：三年級全體同學。項目：個人賽、雙人賽，每人最多報兩項。報名：十月五日以前，向體育股長登記。比賽時間：十月十二日第二節下課。請自備跳繩，並穿運動鞋。沒有穿運動鞋的人不能上場。\n小雯想報名，但是公告沒有告訴她哪一件事？",
+        "opts": [
+          "比賽在哪裡舉行",
+          "每人最多報幾項",
+          "報名到什麼時候",
+          "要準備什麼東西"
+        ],
+        "a": 0,
+        "ex": "公告寫了項目、報名期限和自備跳繩，卻沒有寫比賽地點，所以要再問清楚。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

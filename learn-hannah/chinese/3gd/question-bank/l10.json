@@ -332,6 +332,66 @@
       "origin": "curriculum-derived",
       "evidence": [],
       "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：小玲留給媽媽的紙條。媽媽：我和表姐去公園旁邊的圖書館還書，不是去公園玩。還完書就回家，大約五點到。桌上那盒蛋糕是鄰居王奶奶送的，請先不要吃，因為王奶奶說要等爸爸回來一起慶祝。小玲 下午四點\n小玲寫紙條的時候，正要去哪裡？",
+        "opts": [
+          "圖書館",
+          "公園",
+          "王奶奶家",
+          "蛋糕店"
+        ],
+        "a": 0,
+        "ex": "紙條上說要去公園旁邊的圖書館還書，不是去公園玩。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-4",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：小玲留給媽媽的紙條。媽媽：我和表姐去公園旁邊的圖書館還書，不是去公園玩。還完書就回家，大約五點到。桌上那盒蛋糕是鄰居王奶奶送的，請先不要吃，因為王奶奶說要等爸爸回來一起慶祝。小玲 下午四點\n小玲特別寫「不是去公園玩」，最可能是因為什麼？",
+        "opts": [
+          "怕媽媽誤會她跑去玩",
+          "怕媽媽不知道公園在哪裡",
+          "想請媽媽帶她去公園",
+          "公園今天沒有開放"
+        ],
+        "a": 0,
+        "ex": "圖書館就在公園旁邊，容易讓人誤會，所以小玲先說清楚。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-5",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：小玲留給媽媽的紙條。媽媽：我和表姐去公園旁邊的圖書館還書，不是去公園玩。還完書就回家，大約五點到。桌上那盒蛋糕是鄰居王奶奶送的，請先不要吃，因為王奶奶說要等爸爸回來一起慶祝。小玲 下午四點\n媽媽四點半回到家，看到紙條。她怎麼做最符合紙條的內容？",
+        "opts": [
+          "等爸爸回來再一起吃蛋糕",
+          "先切一塊蛋糕來吃",
+          "把蛋糕送還給王奶奶",
+          "馬上到公園找小玲"
+        ],
+        "a": 0,
+        "ex": "紙條請媽媽先不要吃，要等爸爸回來一起慶祝。小玲大約五點就會到家，不必去找。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

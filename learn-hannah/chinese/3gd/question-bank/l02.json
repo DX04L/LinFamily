@@ -418,6 +418,66 @@
       "origin": "curriculum-derived",
       "evidence": [],
       "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-2-1",
+      "skill": "sec",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：圖書角使用約定。一、每人一次最多借兩本，一星期內歸還。二、看書前先把手洗乾淨。三、書本破損請交給圖書小組長，不要自己用膠帶黏。四、想續借的人，要在到期前告訴小組長，每本只能續借一次。\n看到書本破了，應該怎麼做？",
+        "opts": [
+          "交給圖書小組長",
+          "自己用膠帶黏好",
+          "放回書架上",
+          "帶回家請爸媽修"
+        ],
+        "a": 0,
+        "ex": "第三條寫著：書本破損請交給圖書小組長，不要自己用膠帶黏。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-3",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：圖書角使用約定。一、每人一次最多借兩本，一星期內歸還。二、看書前先把手洗乾淨。三、書本破損請交給圖書小組長，不要自己用膠帶黏。四、想續借的人，要在到期前告訴小組長，每本只能續借一次。\n小杰星期一借了一本書，怕看不完。他最晚要在什麼時候說要續借？",
+        "opts": [
+          "書到期以前",
+          "書到期以後",
+          "再借第二本時",
+          "把書看完以後"
+        ],
+        "a": 0,
+        "ex": "第四條寫著：想續借的人，要在到期前告訴小組長。到期以後才說就來不及了。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-4",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：圖書角使用約定。一、每人一次最多借兩本，一星期內歸還。二、看書前先把手洗乾淨。三、書本破損請交給圖書小組長，不要自己用膠帶黏。四、想續借的人，要在到期前告訴小組長，每本只能續借一次。\n哪一個人遵守了圖書角的約定？",
+        "opts": [
+          "小雯洗完手，借了兩本書",
+          "小華一次借了三本書",
+          "小強把同一本書續借兩次",
+          "小美用膠帶黏好破掉的書"
+        ],
+        "a": 0,
+        "ex": "一次最多借兩本，看書前要洗手，小雯都做到了。另外三人分別違反第一、四、三條。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "practical text 2026-12-25: original everyday text and item; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }
