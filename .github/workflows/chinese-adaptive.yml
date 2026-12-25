@@ -42,6 +42,7 @@ jobs:
           node tests/chinese-paired-evidence.test.cjs
           node tests/math-3b-final.test.cjs
           node --test tests/math-3b-paper-20261225.test.cjs
+          node --test tests/math-3a-paper-20261225.test.cjs
           node tests/math-paired-evidence.test.cjs
           node tests/school-exam.test.cjs
           node tests/school-subject-bank.test.cjs
