@@ -40,6 +40,13 @@ for(const l of lessons)for(const x of l.sample){const q=x.q;let m,exp;
  else if(q==='同一個整體，哪個分數最大？'){const v=x.opts.map(o=>o.split('/')).map(([a,b])=>a/b);exp=x.opts[v.indexOf(Math.max(...v))];}
  else if(m=q.match(/^一個整體平分 (\d+) 份，取 (\d+) 份，表示多少？$/))exp=m[2]+'/'+m[1];
  else if(m=q.match(/^一盒 (\d+) 顆球平分 (\d+) 份，取 (\d+)\/(\d+) 盒，取幾顆？$/))exp=String(m[1]/m[2]*m[3]);
+ else if(m=q.match(/^下面哪一個數是(奇數|偶數)？$/)){const c=x.opts.filter(o=>(+o%2===1)===(m[1]==='奇數'));exp=c.length===1?c[0]:'AMBIG';}
+ else if(m=q.match(/^(\d+) 除以 2 的餘數是多少？\1 是奇數還是偶數？$/))exp=`餘數 ${m[1]%2}，是${m[1]%2?'奇數':'偶數'}`;
+ else if(m=q.match(/^(\d+) 是(奇數|偶數)。比 \1 大的下一個\2是多少？$/)){if((m[1]%2===1)!==(m[2]==='奇數'))bad.push(['parity',x]);exp=String(+m[1]+2);}
+ else if(m=q.match(/^「(\d)□」是一個兩位數，它是(奇數|偶數)，而且比 (\d+) (大|小)。□ 可以填哪些數字？$/))exp=[0,1,2,3,4,5,6,7,8,9].filter(d=>{const v=+m[1]*10+d;return (v%2===1)===(m[2]==='奇數')&&(m[4]==='大'?v>+m[3]:v<+m[3]);}).join('、');
+ else if(m=q.match(/^全班 (\d+) 人，座號從 1 號排到 \1 號，每個號碼都有人。座號是(單號（奇數）|雙號（偶數）)的有幾人？$/)){let k=0;for(let i=1;i<=+m[1];i++)if((i%2===1)===m[2].startsWith('單'))k++;exp=String(k);}
+ else if(m=q.match(/^比 (\d+) 大、比 (\d+) 小的(奇數|偶數)有幾個？$/)){let k=0;for(let i=+m[1]+1;i<+m[2];i++)if((i%2===1)===(m[3]==='奇數'))k++;exp=String(k);}
+ else if(m=q.match(/^一盒彈珠每 2 顆排一排，最後剩 1 顆。彈珠比 (\d+) 顆多、比 (\d+) 顆少，而且不是 (\d+) 顆。彈珠有幾顆？$/)){const c=[];for(let i=+m[1]+1;i<+m[2];i++)if(i%2===1&&i!==+m[3])c.push(i+' 顆');exp=c.length===1?c[0]:'AMBIG';}
  else {unk[q.replace(/\d+/g,'N')]=1;continue;}
  n++;if(exp!==x.ans)bad.push([exp,x]);}
 return {n,bad,unk:Object.keys(unk)};}
@@ -55,7 +62,7 @@ return {n,bad,unk:Object.keys(unk)};}
  await p.goto('http://127.0.0.1:8765/learn-hannah/school/exam.html?subject=math');await p.waitForFunction(()=>window.__inv);
  const lessons=await p.evaluate(()=>window.__inv.officialLessons.filter(l=>['division','capacity','fraction'].includes(l[0])).map(l=>({id:l[0],sample:window.__inv.math(l).map(q=>({f:q.family,q:q.q,ans:q.opts[q.a],opts:q.opts}))})));
  const fam=Object.fromEntries(lessons.map(l=>[l.id,new Set(l.sample.map(x=>x.f))]));
- for(const f of ['7-meaning','7-compute','7-remainder','7-application','7-special'])assert(fam.division.has(f),f);
+ for(const f of ['7-meaning','7-compute','7-remainder','7-application','7-special','7-parity'])assert(fam.division.has(f),f);
  for(const f of ['8-unit','8-convert','8-compare','8-calc'])assert(fam.capacity.has(f),f);
  for(const f of ['9-symbol','9-quantity','9-sequence','9-compare','9-fold'])assert(fam.fraction.has(f),f);
  const v=verify(lessons);assert.deepEqual(v.unk,[]);assert.deepEqual(v.bad,[]);assert(v.n>=600,'verified '+v.n);

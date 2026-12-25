@@ -13,7 +13,9 @@ function expected(q,opts){let m;
   assert.equal(new Set(parts.map(p=>p.a)).size,4,q);const up=m[2]==='由小排到大';return parts.sort((x,y)=>up?x.a-y.a:y.a-x.a).map(p=>p.n).join(up?'＜':'＞');}
  if(m=q.match(/^長方形甲長 (\d+) 公分、寬 (\d+) 公分；長方形乙長 (\d+) 公分、寬 (\d+) 公分。哪個說法正確？$/)){const [L1,W1,L2,W2]=m.slice(1).map(Number);assert(L2>W2&&L1>W1,q);const sp=L1+W1===L2+W2,sa=L1*W1===L2*W2;return sp&&!sa?'周長相同，但面積不同':sp&&sa?'周長相同，所以面積一定相同':!sp&&sa?'面積相同，但周長不同':'周長和面積都不同';}
  if(m=q.match(/^邊長 (\d+) 公分的正方形，面積是多少？$/))return (m[1]*m[1])+' 平方公分';
- return null;}
+ if(m=q.match(/^時鐘從 (\d+) 點整走到 (\d+) 點整。/)){const g=h=>Math.min(h,12-h);assert.equal(+m[2],+m[1]+1,q);const d=g(+m[2])-g(+m[1]);return d>0?'變大':d<0?'變小':'一樣大';}
+ if(m=q.match(/^一張(三角形|正方形|長方形)的紙，用剪刀直直剪一刀/))return String((m[1]==='三角形'?3:4)+1);
+ return {'角的兩條邊相交的那個點，叫做什麼？':'頂點','從角的頂點畫出去的兩條直線，叫做角的什麼？':'邊','一個角是由什麼組成的？':'1 個頂點和 2 條邊','哪一種畫法可以畫出一個角？':'從同一個點畫出兩條方向不同的直線'}[q]??null;}
 (async()=>{const b=await chromium.launch({headless:true});try{
  const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});await c.addInitScript(eval(init));
  await c.route('**/*',async r=>{const u=r.request().url();if(!u.startsWith('http://127.0.0.1:8765/'))return r.abort();
@@ -24,10 +26,11 @@ function expected(q,opts){let m;
  const pm=await page('math');let checked=0;
  for(let round=0;round<5;round++){const pools=await pm.evaluate(()=>window.__inv.officialLessons.filter(l=>['angle','area'].includes(l[0])).map(l=>({id:l[0],items:window.__inv.math(l).map(q=>({f:q.family,q:q.q,ans:q.opts[q.a],opts:q.opts,fig:q.fig}))})));
   const fam=Object.fromEntries(pools.map(l=>[l.id,new Set(l.items.map(x=>x.f))]));
-  for(const f of ['5-compare','5-quad','5-class'])assert(fam.angle.has(f),f);for(const f of ['6-count','6-shape','6-order','6-perim-confuse'])assert(fam.area.has(f),f);
+  for(const f of ['5-compare','5-quad','5-class','5-parts'])assert(fam.angle.has(f),f);for(const f of ['6-count','6-shape','6-order','6-perim-confuse'])assert(fam.area.has(f),f);
   for(const l of pools)for(const x of l.items){assert.equal(new Set(x.opts).size,x.opts.length,x.q);if(x.fig)continue;// picture items: school-exam-figures-20261218.test.cjs
-const e=expected(x.q,x.opts);if(['5-class','6-order','6-perim-confuse'].includes(x.f)||e!==null){assert.notEqual(e,null,'unverified template: '+x.q);assert.equal(x.ans,e,x.q);checked++;}}}
+const e=expected(x.q,x.opts);if(['5-class','5-parts','6-order','6-perim-confuse'].includes(x.f)||e!==null){assert.notEqual(e,null,'unverified template: '+x.q);assert.equal(x.ans,e,x.q);checked++;}}}
  assert(checked>=1500,'checked '+checked);
+ const ang=await pm.evaluate(()=>window.__inv.math(window.__inv.officialLessons.find(l=>l[0]==='angle')).map(q=>q.level));assert.deepEqual([...new Set(ang)].sort(),[1,2,3]);// 2026-12-25: angle has hard items
  // Every math exam item carries a 1–3 level (Lv1–2/3/4–5); coverage keys are unaffected by levels.
  const mlv=await pm.evaluate(()=>window.__inv.officialLessons.map(l=>({id:l[0],levels:window.__inv.math(l).map(q=>q.level)})));
  for(const l of mlv){assert(l.levels.every(x=>[1,2,3].includes(x)),l.id+' missing math level');assert(new Set(l.levels).size>=2,l.id+' single level');}
