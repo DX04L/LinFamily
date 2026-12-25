@@ -202,6 +202,186 @@
         }
       ],
       "verification": "Original equivalent practice from matched exam/answer; not exact original item or complete frequency."
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：爺爺七十歲了，還報名學游泳。第一天，他只敢坐在池邊踢水。他笑著說：「今天先跟水打招呼，明天再跟它握手。」從爺爺說的話，可以知道他是怎樣的人？",
+        "opts": [
+          "幽默樂觀，願意一步一步慢慢學",
+          "膽子很小，決定以後都不再下水",
+          "個性急躁，想要第一天就學會游泳",
+          "很有禮貌，看到每個人都要先握手"
+        ],
+        "a": 0,
+        "ex": "爺爺把下水說成「打招呼」和「握手」，語氣幽默；「今天先……明天再……」表示他打算慢慢學，沒有放棄。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-3",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「今天先跟水打招呼，明天再跟它握手」把水當成什麼來寫？",
+        "opts": [
+          "可以做朋友的人",
+          "一種好喝的飲料",
+          "很危險的動物",
+          "游泳池的救生員"
+        ],
+        "a": 0,
+        "ex": "打招呼、握手是人和人之間的動作，這裡把水當成人來寫，是擬人的寫法。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：外婆的抽屜裡有一本舊筆記。第一頁寫著「學會用手機傳照片」，旁邊打了勾。第二頁寫著「學會做蛋糕」，也打了勾。最後一頁只寫了「學會吹口琴」，旁邊還是空白的。最後一頁還是空白的，最可能表示什麼？",
+        "opts": [
+          "外婆還在學，或正準備要學吹口琴",
+          "外婆已經學會吹口琴，忘了打勾",
+          "外婆不喜歡傳照片和做蛋糕",
+          "外婆的筆記本已經沒有空白頁"
+        ],
+        "a": 0,
+        "ex": "前兩頁學會了就打勾，最後一頁沒有打勾，可以推論外婆還沒學會吹口琴。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：外婆的抽屜裡有一本舊筆記。第一頁寫著「學會用手機傳照片」，旁邊打了勾。第二頁寫著「學會做蛋糕」，也打了勾。最後一頁只寫了「學會吹口琴」，旁邊還是空白的。這段文字最想讓我們知道什麼？",
+        "opts": [
+          "外婆年紀大了，還是不斷學習新事物",
+          "外婆的抽屜需要好好整理一下",
+          "吹口琴比做蛋糕和傳照片困難",
+          "寫筆記時一定要記得把每一項打勾"
+        ],
+        "a": 0,
+        "ex": "三件事都是「學會……」，表示外婆一直在學新的東西。打勾和抽屜只是細節，不是重點。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-1",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "要讓讀者相信「外婆很有創意」，寫哪一件事最有力？",
+        "opts": [
+          "她把壞掉的雨傘布縫成防水的購物袋",
+          "她每天早上六點起床，到公園散步",
+          "她的頭髮又白又短，常常戴一頂帽子",
+          "她說自己小時候住在海邊的村子裡"
+        ],
+        "a": 0,
+        "ex": "創意是有巧思的新想法。把壞雨傘變成購物袋，是具體的事例；其他三項只說生活習慣、外表和經歷。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-4",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「奶奶手背上的皺紋，像一條條彎彎的小河。」下面哪一句的寫法和它不同？",
+        "opts": [
+          "奶奶每天傍晚都會到院子裡澆花",
+          "爺爺的笑聲像一陣輕輕的雷",
+          "妹妹的眼睛像兩顆黑色的葡萄",
+          "弟弟的臉蛋像一顆紅紅的蘋果"
+        ],
+        "a": 0,
+        "ex": "原句和另外三句都把一樣東西比作另一樣東西，是譬喻。澆花那一句只是直接說出做的事。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「不凡」用得不恰當？",
+        "opts": [
+          "今天的早餐很不凡，和平常吃的一模一樣",
+          "她的畫作很不凡，得到評審的稱讚",
+          "他的表現不凡，全場都站起來鼓掌",
+          "這座橋的設計不凡，吸引許多人參觀"
+        ],
+        "a": 0,
+        "ex": "「不凡」是不同尋常、很出色。和平常一模一樣的早餐，就不能說是不凡。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-2-0",
+      "skill": "make",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「＿＿奶奶的頭髮白了，＿＿她學習的心一點也沒有變老。」哪一組詞最通順？",
+        "opts": [
+          "雖然……但是……",
+          "因為……所以……",
+          "如果……就……",
+          "不但……而且……"
+        ],
+        "a": 0,
+        "ex": "頭髮白了和心沒有變老，前後意思相反，要用表示轉折的「雖然……但是……」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "doctor-2-0",
+      "skill": "doctor",
+      "level": 2,
+      "question": {
+        "t": "choice",
+        "q": "「外公愛說笑話，是我們家的『開心果』。」句子裡的引號有什麼作用？",
+        "opts": [
+          "表示這個詞有特別的意思",
+          "表示這是外公親口說的話",
+          "表示這是一本書的名字",
+          "表示這個詞寫錯了要改"
+        ],
+        "a": 0,
+        "ex": "這裡的「開心果」不是吃的堅果，而是指讓大家開心的人，所以用引號標出特別的意思。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }
