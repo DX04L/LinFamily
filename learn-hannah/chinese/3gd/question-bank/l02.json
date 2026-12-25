@@ -278,6 +278,146 @@
         }
       ],
       "verification": "原卷與答卷文字比對後之原創等價練習；非原卷轉載及完整頻率"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：班上討論圖書角的約定。小杰說：「弄丟書的人，一年都不能借。」小雯說：「也許可以請他整理圖書角，再一起想辦法找書。」大家投票，多數人選了小雯的辦法。一個月後，弄丟的書找回來了，圖書角也變整齊了。\n小杰和小雯的想法，最大的不同是什麼？",
+        "opts": [
+          "一個只想處罰，一個想辦法補救",
+          "一個喜歡看書，一個不喜歡看書",
+          "一個想投票，一個不想投票",
+          "一個想買新書，一個想賣舊書"
+        ],
+        "a": 0,
+        "ex": "小杰要弄丟書的人一年不能借書，是處罰；小雯請他整理圖書角並一起找書，是補救。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-2",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：班上討論圖書角的約定。小杰說：「弄丟書的人，一年都不能借。」小雯說：「也許可以請他整理圖書角，再一起想辦法找書。」大家投票，多數人選了小雯的辦法。一個月後，弄丟的書找回來了，圖書角也變整齊了。\n這個約定是怎麼決定的？",
+        "opts": [
+          "大家討論後投票決定",
+          "由老師一個人決定",
+          "聽說話最大聲的人的",
+          "照去年的約定做"
+        ],
+        "a": 0,
+        "ex": "短文說班上「討論」，後來「大家投票，多數人選了小雯的辦法」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：班上討論圖書角的約定。小杰說：「弄丟書的人，一年都不能借。」小雯說：「也許可以請他整理圖書角，再一起想辦法找書。」大家投票，多數人選了小雯的辦法。一個月後，弄丟的書找回來了，圖書角也變整齊了。\n最後一句話有什麼作用？",
+        "opts": [
+          "說明這個辦法真的有效",
+          "說明圖書角的書太多了",
+          "表示大家都後悔投票",
+          "介紹一種新的借書證"
+        ],
+        "a": 0,
+        "ex": "「書找回來了，圖書角也變整齊了」寫的是結果，讓讀者知道小雯的辦法有效。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "比賽結束，贏的隊伍開心大叫，輸的隊伍低頭不語。哪一句話最適合形容這個情形？",
+        "opts": [
+          "幾家歡樂幾家愁",
+          "一分耕耘，一分收穫",
+          "一傳十，十傳百",
+          "有志者，事竟成"
+        ],
+        "a": 0,
+        "ex": "同一件事有人高興、有人難過，就是「幾家歡樂幾家愁」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「大家＿＿班級公約以後，每個人都要＿＿。」依序填入哪一組詞最合適？",
+        "opts": [
+          "訂定、遵守",
+          "遵守、訂定",
+          "提醒、忘記",
+          "主持、發言"
+        ],
+        "a": 0,
+        "ex": "先把公約訂出來，再照著做，所以是先「訂定」，再「遵守」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「大家＿＿舉手，都想說出自己的想法。」空格填哪一個詞最合適？",
+        "opts": [
+          "紛紛",
+          "獨自",
+          "漸漸少",
+          "千萬別"
+        ],
+        "a": 0,
+        "ex": "「紛紛」表示許多人一個接一個的做，適合用在很多人舉手發言的情形。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "doctor-3-1",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一條公約寫得最清楚，讓大家知道該怎麼做？",
+        "opts": [
+          "發言前先舉手，等主席請你再說",
+          "大家都要表現得非常非常好才可以",
+          "每個人都要乖，不要讓老師生氣",
+          "上課的時候要做應該要做的事情"
+        ],
+        "a": 0,
+        "ex": "好的公約要寫出具體的做法。「先舉手，等主席請你再說」一看就知道怎麼做，其他都太籠統。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

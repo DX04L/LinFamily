@@ -82,6 +82,146 @@
         "ex": "他雖然偶爾忘帶作業，卻很願意幫忙。"
       },
       "origin": "curriculum-supplement"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：美術課上，小潔的圖畫紙滴到了一滴藍墨水。她差點哭出來。老師問：「你看它像什麼？」小潔轉了轉紙，看了又看，在墨水旁邊加上尾巴和水花，一隻小鯨魚就游了出來。\n老師為什麼要問「你看它像什麼」？",
+        "opts": [
+          "引導小潔換個角度看",
+          "老師認不出那是墨水",
+          "老師想知道誰弄髒了紙",
+          "老師要小潔重新拿一張紙"
+        ],
+        "a": 0,
+        "ex": "老師沒有責怪小潔，而是用問題讓她把墨水看成別的東西，換一個角度想。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：美術課上，小潔的圖畫紙滴到了一滴藍墨水。她差點哭出來。老師問：「你看它像什麼？」小潔轉了轉紙，看了又看，在墨水旁邊加上尾巴和水花，一隻小鯨魚就游了出來。\n「一隻小鯨魚就游了出來」是什麼意思？",
+        "opts": [
+          "小潔畫出了一隻鯨魚",
+          "教室裡有一個大魚缸",
+          "小潔打翻了一桶水",
+          "老師帶來一隻玩具鯨魚"
+        ],
+        "a": 0,
+        "ex": "小潔在墨水旁加上尾巴和水花，看起來就像鯨魚。「游了出來」是生動的說法，不是真的有鯨魚。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：美術課上，小潔的圖畫紙滴到了一滴藍墨水。她差點哭出來。老師問：「你看它像什麼？」小潔轉了轉紙，看了又看，在墨水旁邊加上尾巴和水花，一隻小鯨魚就游了出來。\n這段短文想告訴我們什麼？",
+        "opts": [
+          "失誤也可能變成新的創意",
+          "畫圖時一定要用藍墨水",
+          "只要哭，老師就會來幫忙",
+          "圖畫紙髒了就應該丟掉"
+        ],
+        "a": 0,
+        "ex": "墨水滴到紙上原本是失誤，換個角度想，就變成一隻小鯨魚。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-1",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「一頭霧水」用得最恰當？",
+        "opts": [
+          "他說得太快，我聽得一頭霧水",
+          "早上起大霧，我的頭髮溼溼的",
+          "我把題目弄懂了，真是一頭霧水",
+          "弟弟洗完頭，滿頭都是一頭霧水"
+        ],
+        "a": 0,
+        "ex": "「一頭霧水」形容弄不清楚、不明白，和真正的霧或水沒有關係。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「他說話的聲音很大，＿＿他常常用大嗓門替大家加油。」要把缺點看成優點，空格填哪一個詞最合適？",
+        "opts": [
+          "不過",
+          "因為",
+          "如果",
+          "或是"
+        ],
+        "a": 0,
+        "ex": "前面像是缺點，後面說出好的一面，意思有轉折，用「不過」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句是在說「優點」，而且舉出了具體的例子？",
+        "opts": [
+          "他很細心，每次都記得關好電燈",
+          "他很好，真的非常非常好",
+          "他常常忘記帶鉛筆和橡皮擦",
+          "他是男生，坐在我的左邊"
+        ],
+        "a": 0,
+        "ex": "「細心」是優點，「每次都記得關好電燈」是具體的例子。只說「很好」不夠清楚。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「半杯水」的故事裡，有人說「只剩半杯」，有人說「還有半杯」。這件事說明什麼？",
+        "opts": [
+          "同一件事可以有不同看法",
+          "兩個人看到的水不一樣多",
+          "杯子裡的水每天都會變少",
+          "說「只剩半杯」的人比較渴"
+        ],
+        "a": 0,
+        "ex": "水一樣多，說法卻不同，是因為看事情的角度不同。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

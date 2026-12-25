@@ -172,6 +172,146 @@
         }
       ],
       "verification": "Original variant based on visually inspected paired exam and marked answer; not a full frequency."
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：下課鐘一響，操場馬上變成一鍋煮開的水。有人追著球跑，有人排隊玩滑梯。阿明蹲在花圃邊，數著螞蟻搬走了幾粒餅乾屑。上課鐘響了，那鍋水慢慢安靜下來，只剩螞蟻還在忙。\n「操場馬上變成一鍋煮開的水」是在形容什麼？",
+        "opts": [
+          "操場上又熱鬧又吵",
+          "操場的地面很燙",
+          "操場上積了很多水",
+          "有人在操場上煮飯"
+        ],
+        "a": 0,
+        "ex": "水煮開時會不停翻滾、發出聲音，用來比喻許多人跑來跑去，又熱鬧又吵。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：下課鐘一響，操場馬上變成一鍋煮開的水。有人追著球跑，有人排隊玩滑梯。阿明蹲在花圃邊，數著螞蟻搬走了幾粒餅乾屑。上課鐘響了，那鍋水慢慢安靜下來，只剩螞蟻還在忙。\n阿明和其他同學有什麼不同？",
+        "opts": [
+          "他安靜的觀察小動物",
+          "他忘了下課的時間",
+          "他正在排隊玩滑梯",
+          "他找不到朋友，一直哭"
+        ],
+        "a": 0,
+        "ex": "別人追球、玩滑梯，阿明蹲在花圃邊數螞蟻，做的是安靜的觀察。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：下課鐘一響，操場馬上變成一鍋煮開的水。有人追著球跑，有人排隊玩滑梯。阿明蹲在花圃邊，數著螞蟻搬走了幾粒餅乾屑。上課鐘響了，那鍋水慢慢安靜下來，只剩螞蟻還在忙。\n「那鍋水慢慢安靜下來」表示什麼？",
+        "opts": [
+          "同學們陸續回教室了",
+          "有人把爐火關掉了",
+          "天空開始下起大雨",
+          "同學們都跑去看螞蟻"
+        ],
+        "a": 0,
+        "ex": "上課鐘響了，同學回教室上課，熱鬧的操場就安靜下來，「那鍋水」指的是熱鬧的人群。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-1",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「得意忘形」用得最恰當？",
+        "opts": [
+          "他贏了一局就得意忘形，忘了收球",
+          "他考試考差了，得意忘形的哭了",
+          "她得意忘形的坐著，認真寫作業",
+          "我得意忘形的忘了弟弟長什麼形狀"
+        ],
+        "a": 0,
+        "ex": "「得意忘形」形容太高興而失去平常應有的樣子。贏了球太高興，連球都忘了收，最恰當。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「下課時間＿＿只有十分鐘，大家＿＿玩得很開心。」哪一組詞最通順？",
+        "opts": [
+          "雖然……卻……",
+          "因為……所以……",
+          "不但……還……",
+          "如果……就……"
+        ],
+        "a": 0,
+        "ex": "時間很短和玩得很開心，前後意思有轉折，用「雖然……卻……」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句用「動作」寫出了高興的心情？",
+        "opts": [
+          "他跳起來，和每個人擊掌",
+          "他覺得今天非常高興",
+          "他是一個很高興的人",
+          "高興是一種很好的心情"
+        ],
+        "a": 0,
+        "ex": "「跳起來，和每個人擊掌」沒有寫出「高興」兩個字，卻能從動作看出來。其他三句是直接說出心情。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-2",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "小美寫道：「十分鐘好像只有十秒。」她想表達什麼？",
+        "opts": [
+          "下課玩得開心，時間過得快",
+          "學校把下課時間改成十秒",
+          "她的手錶壞了，走得太快",
+          "她不會分辨分鐘和秒"
+        ],
+        "a": 0,
+        "ex": "「好像只有十秒」是誇張的說法，表示玩得太開心，覺得時間一下子就過去了。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

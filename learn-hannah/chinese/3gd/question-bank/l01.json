@@ -130,6 +130,146 @@
         }
       ],
       "verification": "原卷與答卷文字比對後之原創等價練習；非原卷轉載及完整頻率"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：轉學第一天，小芸低著頭走進教室。坐在旁邊的阿哲沒有多問，只把自己的故事書推到兩張桌子中間，說：「這一頁很好笑，要不要一起看？」下課時，小芸第一次抬起頭，笑了。\n阿哲用什麼方法讓小芸覺得自在？",
+        "opts": [
+          "不多問，邀她一起看書",
+          "請老師介紹小芸給大家",
+          "一直問小芸從哪裡來",
+          "把故事書送給小芸帶回家"
+        ],
+        "a": 0,
+        "ex": "短文說阿哲「沒有多問」，只是把故事書推到中間，邀小芸一起看。書並沒有送給她。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：轉學第一天，小芸低著頭走進教室。坐在旁邊的阿哲沒有多問，只把自己的故事書推到兩張桌子中間，說：「這一頁很好笑，要不要一起看？」下課時，小芸第一次抬起頭，笑了。\n從「低著頭」到「抬起頭，笑了」，可以看出什麼？",
+        "opts": [
+          "小芸的心情變輕鬆了",
+          "小芸的脖子一直很痛",
+          "小芸在找掉在地上的東西",
+          "小芸覺得阿哲長得很好笑"
+        ],
+        "a": 0,
+        "ex": "低著頭表示緊張、害羞，抬起頭笑了表示心情放鬆。作者用動作來寫心情的變化。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：轉學第一天，小芸低著頭走進教室。坐在旁邊的阿哲沒有多問，只把自己的故事書推到兩張桌子中間，說：「這一頁很好笑，要不要一起看？」下課時，小芸第一次抬起頭，笑了。\n哪一個題目最適合這段短文？",
+        "opts": [
+          "一起看的故事書",
+          "全班最會讀書的人",
+          "怎麼寫一本故事書",
+          "下課後的操場"
+        ],
+        "a": 0,
+        "ex": "整件事是因為一本故事書，讓新同學放鬆下來，所以「一起看的故事書」最合適。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的寫法和「小雲雀在枝頭唱著歌」相同？",
+        "opts": [
+          "太陽公公對大地微笑",
+          "媽媽在廚房唱著歌",
+          "天空的雲又白又厚",
+          "小雲雀的羽毛是褐色的"
+        ],
+        "a": 0,
+        "ex": "原句把鳥叫寫成人在唱歌，「太陽公公微笑」也是把太陽當成人來寫，都是擬人。媽媽本來就是人，不算擬人。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「輕快」用得最恰當？",
+        "opts": [
+          "她踏著輕快的腳步去郊遊",
+          "這塊大石頭很輕快，搬不動",
+          "他難過得說不出輕快的話語",
+          "天色輕快的暗了，快要下雨"
+        ],
+        "a": 0,
+        "ex": "「輕快」形容動作或聲音輕鬆愉快。去郊遊心情好，腳步輕快最合適。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-2",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「新同學剛來，對學校還不熟悉，＿＿我帶他認識每一間教室。」空格填哪一個詞最合適？",
+        "opts": [
+          "於是",
+          "可是",
+          "如果",
+          "或者"
+        ],
+        "a": 0,
+        "ex": "因為新同學對學校不熟悉，所以接著帶他認識教室，用表示接續結果的「於是」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "doctor-3-0",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的意思表達得最清楚？",
+        "opts": [
+          "小明把足球借給新同學",
+          "小明足球新同學借給把",
+          "把足球小明借新同學給",
+          "借給把足球新同學小明"
+        ],
+        "a": 0,
+        "ex": "「誰＋把＋東西＋借給＋誰」才是通順的順序，讀者一看就知道是誰借給誰。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }
