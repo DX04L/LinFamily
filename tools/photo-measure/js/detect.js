@@ -130,8 +130,9 @@
     return { light: mid('hi'), sat: mid('sat') };
   }
 
-  /* rgba: pixels, cam: camera for this picture size. Returns up to 6 candidates, best first:
-     { type, corners (TL, TR, BR, BL), cost, score }. */
+  /* rgba: pixels, cam: camera for this picture size. Returns up to 12 candidates, best first:
+     { type, corners (TL, TR, BR, BL), cost, costs: { a4?, card? }, score }. These are only shapes that could
+     be the reference: walls and posters match too, so the user must say that one is there and confirm it. */
   function find(rgba, w, h, cam) {
     const { ch, W, H, k } = shrink(rgba, w, h), raw = [];
     for (const c of ch) for (const t of levels(c)) regions(c, W, H, t, raw);
@@ -166,15 +167,16 @@
       // Similar misfit for both: decide by looks (plain light = paper).
       const paper = look.sat < 0.15 && look.light > 150;
       const best = fits.length > 1 && fits[1].cost - fits[0].cost < 6 ? fits.find(f => f.type === (paper ? 'a4' : 'card')) : fits[0];
+      const costs = {}; for (const f of fits) costs[f.type] = f.cost;
       const score = 3 * Math.log(1 + g.votes) + Math.log(area(r) / (w * h) * 1000 + 1) - best.cost / 6 + (paper && best.type === 'a4' ? 2 : 0);
-      found.push({ type: best.type, corners: r, cost: best.cost, score });
+      found.push({ type: best.type, corners: r, cost: best.cost, costs, score });
     }
     // Printed frames inside a sheet, or its shadow outside: keep the better of two that share a centre.
     const mid = q => ({ x: q.reduce((s, p) => s + p.x, 0) / 4, y: q.reduce((s, p) => s + p.y, 0) / 4 });
     // When both fit well the outer one is the object and the inner one is only print on it.
     const twins = (a, b) => G.dist(mid(a.corners), mid(b.corners)) < Math.sqrt(Math.max(area(a.corners), area(b.corners))) * 0.15;
     const beats = (a, b) => (a.cost < 10 && b.cost < 10 ? area(a.corners) > area(b.corners) : a.score > b.score);
-    return found.filter(f => !found.some(o => o !== f && twins(o, f) && beats(o, f))).sort((a, b) => b.score - a.score).slice(0, 6);
+    return found.filter(f => !found.some(o => o !== f && twins(o, f) && beats(o, f))).sort((a, b) => b.score - a.score).slice(0, 12);
   }
 
   return { find, SIZES: { a4: [210, 297], card: [85.6, 53.98] }, NAMES: { a4: 'A4 紙', card: '信用卡' } };

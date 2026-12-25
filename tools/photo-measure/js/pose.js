@@ -141,5 +141,11 @@
     return { type: 'pose', solutions, swapped, unsure: anyWay && unsure, mismatch: main[0].cost > 30 };
   }
 
-  return { fitRect, calibrate, measure, planeToImage };
+  /* How the photo was taken: camera distance to the reference (mm) and tilt away from square-on (degrees). */
+  function viewpoint(cal) {
+    const p = cal.solutions[0].p, R = rotation(p[0], p[1], p[2]);
+    return { distance: Math.exp(p[5]), tilt: Math.acos(Math.min(1, Math.abs(R[8]))) * 180 / Math.PI };
+  }
+
+  return { viewpoint, fitRect, calibrate, measure, planeToImage };
 });

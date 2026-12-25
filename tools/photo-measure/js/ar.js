@@ -99,8 +99,10 @@
       for (const f of found) {
         const c = f.corners.map(p => ({ x: p.x / shot.width, y: p.y / shot.height }));
         const mid = c.reduce((s, p) => Math.max(s, Math.abs(p.x - 0.5)), 0);
-        const r = A.scaleEitherWayUp(c, opts.sizes[f.type].map(v => v / 1000), shot.P, shot.pose, shot.plane);
-        if (r && mid < 0.5 && r.misfit < 0.05 && r.scale > 0.8 && r.scale < 1.25 && (!best || r.misfit < best.misfit)) best = { ...r, type: f.type };
+        for (const type of Object.keys(f.costs)) { // the AR size tells a card from a sheet
+          const r = A.scaleEitherWayUp(c, opts.sizes[type].map(v => v / 1000), shot.P, shot.pose, shot.plane);
+          if (r && mid < 0.5 && r.misfit < 0.05 && r.scale > 0.8 && r.scale < 1.25 && (!best || r.misfit < best.misfit)) best = { ...r, type };
+        }
       }
       if (best) job.got.push(best);
       const same = job.got.filter(g => g.type === job.got[0].type);
@@ -175,7 +177,7 @@
       if (sampling) { ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 26, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * sampling.list.length / SAMPLES); ctx.stroke(); }
 
       const last = segments[segments.length - 1], r = last && measured(last.a, last.b);
-      ui.value.textContent = Number.isFinite(live) ? opts.format(live) : r ? `${opts.format(r.mm)} ±${opts.format(r.err)}` : '—';
+      ui.value.textContent = Number.isFinite(live) ? opts.format(live) : r ? `約 ${opts.format(r.mm)}` : '—';
       ui.mode.textContent = calType ? `AR＋${opts.names[calType]} 校正` : '純 AR（未校正）';
       ui.kind.textContent = kind === 'flat' ? '改量高度' : '改量長度';
       ui.cal.textContent = capture ? '取消校正' : calType ? '重新校正' : '用 A4／卡片校正';
