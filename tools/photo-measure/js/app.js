@@ -1,29 +1,30 @@
-/* Photo Measure app: UI state for reference + measurements. Geometry lives in geometry.js,
-   drawing and gestures in viewer.js. Photos stay in the browser; nothing is uploaded. */
+/* Photo Measure app: UI state for reference + measurements. Geometry lives in geometry.js and pose.js,
+   edge snapping in refine.js, focal length in exif.js, drawing and gestures in viewer.js. Photos stay in the browser; nothing is uploaded. */
 (function () {
   'use strict';
-  const G = window.PMGeometry;
-  const STORE = 'photoMeasure.v1.settings';
+  const G = window.PMGeometry, Pose = window.PMPose, Exif = window.PMExif, Refine = window.PMRefine;
+  const STORE = 'photoMeasure.v2.settings'; // v2: rectangle is the default, sizes are asked again per photo
+  const TARGET = 0.03, UNUSABLE = 0.25; // accuracy goal, and the ± beyond which no number is shown
   const REF_COLOR = '#ffb020', MEASURE_COLOR = '#22d3ee', PENDING_COLOR = '#f472b6';
   const PRESETS = {
     line: [
-      ['自訂', 0], ['信用卡長邊 8.56 cm', 85.6], ['信用卡短邊 5.398 cm', 53.98],
+      ['請選擇或自己填長度', 0], ['信用卡長邊 8.56 cm', 85.6], ['信用卡短邊 5.398 cm', 53.98],
       ['A4 長邊 29.7 cm', 297], ['A4 短邊 21 cm', 210],
       ['1 元硬幣直徑 2 cm', 20], ['10 元硬幣直徑 2.6 cm', 26], ['50 元硬幣直徑 2.8 cm', 28]
     ],
     rect: [
-      ['自訂', 0, 0], ['信用卡（橫放）8.56 × 5.398 cm', 85.6, 53.98], ['信用卡（直放）5.398 × 8.56 cm', 53.98, 85.6],
-      ['A4（直放）21 × 29.7 cm', 210, 297], ['A4（橫放）29.7 × 21 cm', 297, 210]
+      ['請選擇或自己填尺寸', 0, 0], ['A4 紙 21 × 29.7 cm', 210, 297], ['信用卡 8.56 × 5.398 cm', 85.6, 53.98]
     ]
   };
   const $ = id => document.getElementById(id);
-  const el = { canvas: $('canvas'), loupe: $('loupe'), empty: $('empty'), hint: $('hint'), preset: $('preset'), len: $('len'), w: $('w'), h: $('h'), unit: $('unit'), results: $('results'), undo: $('undo'), clear: $('clear'), reset: $('reset'), toast: $('toast') };
+  const el = { canvas: $('canvas'), loupe: $('loupe'), empty: $('empty'), hint: $('hint'), preset: $('preset'), len: $('len'), w: $('w'), h: $('h'), unit: $('unit'), results: $('results'), undo: $('undo'), clear: $('clear'), reset: $('reset'), snap: $('snap'), notice: $('notice'), toast: $('toast') };
 
-  const settings = Object.assign({ mode: 'line', unit: 'cm', len: '', w: '', h: '' }, load());
+  const settings = Object.assign({ mode: 'rect', unit: 'cm' }, load(), { len: '', w: '', h: '', preset: false });
   let ref = [], measures = [], pending = [], history = [], hasPhoto = false;
+  let photo = null, cam = null, unsnapped = null; // unsnapped: corners as tapped, to undo edge snapping
 
   function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } }
-  function save() { try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch { /* private mode */ } }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify({ mode: settings.mode, unit: settings.unit })); } catch { /* private mode */ } }
 
   let toastTimer = 0;
   function toast(msg) {
@@ -40,16 +41,29 @@
       const mmPerPx = G.scaleFromLine(ref[0], ref[1], cm(settings.len));
       return mmPerPx ? { type: 'line', mmPerPx } : null;
     }
-    const plane = G.planeFromRect(ref, cm(settings.w), cm(settings.h));
-    return plane ? { type: 'rect', H: plane.H } : null;
+    const w = cm(settings.w), h = cm(settings.h);
+    if (!(w > 0) || !(h > 0) || !G.isConvexQuad(ref)) return null;
+    return Pose.calibrate(ref, w, h, cam, settings.preset);
   }
+
+  function measure(cal, m) {
+    if (cal.type === 'pose') return Pose.measure(cal, m[0], m[1]);
+    const mm = G.measure(cal, m[0], m[1]);
+    return { mm, err: G.lineError(ref, m[0], m[1], mm) };
+  }
+  const usable = r => Number.isFinite(r.mm) && r.err / r.mm <= UNUSABLE;
 
   function shapes() {
     const cal = calibration();
     const out = [{ points: ref, color: REF_COLOR, closed: settings.mode === 'rect', dashed: true, label: refLabel() }];
-    measures.forEach((m, i) => out.push({ points: m, color: MEASURE_COLOR, label: `${i + 1}. ${cal ? G.formatLength(G.measure(cal, m[0], m[1]), settings.unit) : '?'}` }));
+    measures.forEach((m, i) => out.push({ points: m, color: MEASURE_COLOR, label: `${i + 1}. ${label(cal, m)}` }));
     if (pending.length) out.push({ points: pending, color: PENDING_COLOR });
     return out;
+  }
+
+  function label(cal, m) {
+    const r = cal && measure(cal, m);
+    return r && usable(r) ? `${G.formatLength(r.mm, settings.unit)} ±${parseFloat(G.formatLength(Math.max(r.err, 1), settings.unit))}` : '?';
   }
 
   function refLabel() {
@@ -60,19 +74,20 @@
 
   function hint() {
     if (!hasPhoto) return '按右上「選照片」或「拍照」開始。';
+    const aim = '<b>按住不放</b>可用放大鏡對準。';
     const n = need(), left = n - ref.length;
     if (left > 0) {
       return settings.mode === 'line'
-        ? `<b>步驟 1</b>：在參考物的兩端各點一下（還要 ${left} 點）。`
-        : `<b>步驟 1</b>：點參考矩形的四個角，順序不拘（還要 ${left} 點）。`;
+        ? `<b>步驟 1</b>：在參考物的兩端各點一下（還要 ${left} 點）。${aim}`
+        : `<b>步驟 1</b>：點參考矩形的四個角，順序不拘（還要 ${left} 點）。${aim}`;
     }
     if (!calibration()) {
       if (settings.mode === 'rect' && cm(settings.w) > 0 && cm(settings.h) > 0) return '四個點圍不成四邊形，請拖曳角點調整，或按「重設參考」。';
       return '<b>步驟 2</b>：在下方填入參考物的實際尺寸，或選常用參考物。';
     }
     return pending.length
-      ? '<b>步驟 3</b>：再點一下要量的終點。'
-      : '<b>步驟 3</b>：點要量的起點和終點。拖曳點可微調，可以量很多段。';
+      ? `<b>步驟 3</b>：點要量的終點。${aim}`
+      : `<b>步驟 3</b>：點要量的起點和終點，可以量很多段。${aim}`;
   }
 
   function render() {
@@ -80,6 +95,8 @@
     document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === settings.mode)));
     document.querySelectorAll('[data-for]').forEach(r => { r.hidden = r.dataset.for !== settings.mode; });
     renderResults();
+    el.snap.hidden = settings.mode !== 'rect' || ref.length < 4;
+    el.snap.textContent = unsnapped ? '取消貼齊' : '貼齊邊緣';
     el.undo.disabled = !history.length;
     el.clear.disabled = !measures.length && !pending.length;
     el.reset.disabled = !ref.length;
@@ -87,13 +104,20 @@
   }
 
   function renderResults() {
-    const cal = calibration();
+    const cal = calibration(), note = notice(cal);
+    el.notice.textContent = note; el.notice.hidden = !note;
     el.results.replaceChildren(...measures.map((m, i) => {
       const li = document.createElement('li');
       const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = `第 ${i + 1} 段`;
       const val = document.createElement('span'); val.className = 'val';
-      val.textContent = cal ? G.formatLength(G.measure(cal, m[0], m[1]), settings.unit) : '尚未校正';
-      const warn = shortRefWarning(m);
+      const r = cal && measure(cal, m);
+      val.textContent = !r ? '尚未校正' : usable(r) ? G.formatLength(r.mm, settings.unit) : '無法可靠量測';
+      if (r && usable(r)) {
+        const err = document.createElement('span'); err.className = 'err';
+        err.textContent = `± ${G.formatLength(Math.max(r.err, 1), settings.unit)}（${(100 * r.err / r.mm).toFixed(1)}%）`; val.append(err);
+      }
+      const warn = r ? precisionWarning(r) : '';
+      li.classList.toggle('bad', !!r && !usable(r));
       if (warn) { const w = document.createElement('span'); w.className = 'warn'; w.textContent = warn; val.append(w); }
       const del = document.createElement('button'); del.type = 'button'; del.className = 'icon-btn'; del.textContent = '×';
       del.setAttribute('aria-label', `刪除第 ${i + 1} 段`);
@@ -102,29 +126,67 @@
     }));
   }
 
-  /* Honest precision hint: a reference much shorter than the measured segment magnifies tap error. */
-  function shortRefWarning(m) {
-    if (ref.length < 2) return '';
-    const refPx = settings.mode === 'line' ? G.dist(ref[0], ref[1]) : Math.max(...ref.map((p, i) => G.dist(p, ref[(i + 1) % ref.length])));
-    return G.dist(m[0], m[1]) > refPx * 4 ? '參考物比量測長度短很多，誤差可能較大' : '';
+  function precisionWarning(r) {
+    if (!usable(r)) return '參考物在照片裡太小。請改用 A4、靠近一點拍，或按住對準後重新點。';
+    return r.err / r.mm > TARGET ? '誤差可能超過 3%。放大後拖曳各點微調，或改用較大的參考物。' : '';
+  }
+
+  /* One line about the calibration itself: the most serious problem first. */
+  function notice(cal) {
+    if (!cal) return '';
+    if (cal.type === 'line') return '參考線段不會校正斜拍，相機要正對著量的平面。斜拍請改用參考矩形。';
+    if (cal.mismatch) return '四個角和參考物的比例對不起來。請檢查角點位置，以及選的參考物對不對。';
+    if (cal.unsure) return '參考物在照片裡太小，看不出是橫放還是直放。請靠近拍或把角點對得更準。';
+    if (cal.swapped && !settings.preset) return '看起來寬和高填反了，已自動對調計算。';
+    return cam.known ? '' : '這張照片沒有可用的焦距資料，誤差會比較大。請盡量用相機原圖。';
   }
 
   function onTap(p) {
-    if (ref.length < need()) {
+    const n = need();
+    const rival = ref.length < n ? ref : pending; // a second tap on the same spot is a slip, not a new point
+    if (rival.some(q => G.dist(p, q) < 6 * viewer.pxPerScreen())) { toast('這裡已經有點了，拖曳它可以微調'); return; }
+    if (ref.length < n) {
       ref.push(p); history.push('ref');
-      if (ref.length === 4) { const o = G.orderCorners(ref); if (o) ref.splice(0, 4, ...o); } // draw the quad without crossing
+      if (ref.length === 4) {
+        const o = G.orderCorners(ref); if (o) ref.splice(0, 4, ...o); // draw the quad without crossing
+        snap(true);
+      }
       render(); return;
     }
-    if (!calibration()) { toast('請先填入參考物的實際尺寸'); el[settings.mode === 'line' ? 'len' : 'w'].focus({ preventScroll: true }); render(); return; }
+    if (!calibration()) { toast('請先填入參考物的實際尺寸'); el.preset.focus({ preventScroll: true }); render(); return; }
     pending.push(p);
     if (pending.length === 2) { measures.push(pending); pending = []; history.push('measure'); }
     else history.push('pending');
     render();
   }
 
+  /* Snap the four corners to the visible edges of the reference. */
+  function snap(auto) {
+    if (!G.isConvexQuad(ref)) return;
+    const xs = ref.map(p => p.x), ys = ref.map(p => p.y);
+    const side = Math.min(...ref.map((p, i) => G.dist(p, ref[(i + 1) % 4])));
+    const range = Math.min(Math.max(12, 4 * viewer.pxPerScreen()), side * 0.15), pad = range * 2 + 8;
+    const x0 = Math.max(0, Math.floor(Math.min(...xs) - pad)), y0 = Math.max(0, Math.floor(Math.min(...ys) - pad));
+    const x1 = Math.min(photo.naturalWidth, Math.ceil(Math.max(...xs) + pad)), y1 = Math.min(photo.naturalHeight, Math.ceil(Math.max(...ys) + pad));
+    const k = Math.min(1, 2400 / Math.max(x1 - x0, y1 - y0)), w = Math.round((x1 - x0) * k), h = Math.round((y1 - y0) * k);
+    let found = null;
+    if (w > 8 && h > 8) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(photo, x0, y0, x1 - x0, y1 - y0, 0, 0, w, h);
+      const d = g.getImageData(0, 0, w, h).data, gray = new Float32Array(w * h);
+      for (let i = 0; i < gray.length; i++) gray[i] = 0.3 * d[4 * i] + 0.59 * d[4 * i + 1] + 0.11 * d[4 * i + 2];
+      found = Refine.refineQuad(gray, w, h, ref.map(p => ({ x: (p.x - x0) * k, y: (p.y - y0) * k })), range * k);
+    }
+    if (!found) { toast(auto ? '找不到清楚的邊緣，請按住角點拖曳對準' : '找不到清楚的邊緣'); return; }
+    unsnapped = ref.map(p => ({ ...p }));
+    ref.forEach((p, i) => { p.x = found[i].x / k + x0; p.y = found[i].y / k + y0; p.s = 1.5 / k; });
+    toast('已貼齊參考物邊緣，請看四個角有沒有對準');
+  }
+
   function undo() {
     const last = history.pop();
-    if (last === 'ref') ref.pop();
+    if (last === 'ref') { ref.pop(); unsnapped = null; }
     else if (last === 'pending') pending.pop();
     else if (last === 'measure') { const m = measures.pop(); if (m) pending = [m[0]]; history.push('pending'); }
     render();
@@ -132,7 +194,7 @@
 
   function fillPresets() {
     el.preset.replaceChildren(...PRESETS[settings.mode].map((p, i) => new Option(p[0], String(i))));
-    const match = PRESETS[settings.mode].findIndex((p, i) => i && (settings.mode === 'line'
+    const match = settings.mode === 'rect' && !settings.preset ? 0 : PRESETS[settings.mode].findIndex((p, i) => i && (settings.mode === 'line'
       ? cm(settings.len) === p[1] : cm(settings.w) === p[1] && cm(settings.h) === p[2]));
     el.preset.value = String(Math.max(0, match));
     el.len.value = settings.len; el.w.value = settings.w; el.h.value = settings.h; el.unit.value = settings.unit;
@@ -141,8 +203,8 @@
   function setMode(mode) {
     if (mode === settings.mode) return;
     if (ref.length) toast('已切換參考方式，請重新點參考點');
-    settings.mode = mode; save();
-    ref = []; history = history.filter(h => h !== 'ref');
+    settings.mode = mode; settings.preset = false; save();
+    ref = []; unsnapped = null; history = history.filter(h => h !== 'ref');
     fillPresets(); render();
   }
 
@@ -155,13 +217,17 @@
       URL.revokeObjectURL(url);
       toast('這張照片打不開，請改用 JPG 或 PNG'); return;
     }
-    ref = []; measures = []; pending = []; history = []; hasPhoto = true;
+    let exif = null;
+    try { exif = Exif.parse(await file.slice(0, 262144).arrayBuffer()); } catch { /* unreadable header: use the default lens */ }
+    photo = img; cam = Exif.camera(exif, img.naturalWidth, img.naturalHeight);
+    ref = []; measures = []; pending = []; history = []; unsnapped = null; hasPhoto = true;
+    settings.len = settings.w = settings.h = ''; settings.preset = false; fillPresets(); // a new photo may use another reference
     el.empty.hidden = true;
     viewer.setImage(img); // browsers apply EXIF orientation to <img>, so taps match what the user sees
     render();
   }
 
-  const viewer = PMViewer.createViewer(el.canvas, el.loupe, { shapes, onTap, onChange: () => { renderResults(); } });
+  const viewer = PMViewer.createViewer(el.canvas, el.loupe, { shapes, onTap, canAdd: () => ref.length < need() || !!calibration(), onChange: () => { renderResults(); } });
 
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
@@ -171,15 +237,19 @@
   el.preset.addEventListener('change', () => {
     const p = PRESETS[settings.mode][+el.preset.value];
     if (!p || !p[1]) return;
-    if (settings.mode === 'line') settings.len = String(p[1] / 10); else { settings.w = String(p[1] / 10); settings.h = String(p[2] / 10); }
+    if (settings.mode === 'line') settings.len = String(p[1] / 10); else { settings.w = String(p[1] / 10); settings.h = String(p[2] / 10); settings.preset = true; }
     save(); fillPresets(); render();
   });
-  for (const key of ['len', 'w', 'h']) el[key].addEventListener('input', () => { settings[key] = el[key].value; el.preset.value = '0'; save(); render(); });
+  for (const key of ['len', 'w', 'h']) el[key].addEventListener('input', () => { settings[key] = el[key].value; settings.preset = false; el.preset.value = '0'; save(); render(); });
   el.unit.addEventListener('change', () => { settings.unit = el.unit.value; save(); render(); });
   el.undo.addEventListener('click', undo);
+  el.snap.addEventListener('click', () => {
+    if (unsnapped) { ref.forEach((p, i) => Object.assign(p, unsnapped[i])); unsnapped = null; } else snap(false);
+    render();
+  });
   el.clear.addEventListener('click', () => { measures = []; pending = []; history = history.filter(h => h === 'ref'); render(); });
-  el.reset.addEventListener('click', () => { ref = []; history = history.filter(h => h !== 'ref'); render(); });
+  el.reset.addEventListener('click', () => { ref = []; unsnapped = null; history = history.filter(h => h !== 'ref'); render(); });
 
   fillPresets(); render();
-  window.PhotoMeasure = { state: () => ({ settings, ref, measures, pending }), openPhoto }; // test hook
+  window.PhotoMeasure = { state: () => ({ settings, ref, measures, pending, cam, results: measures.map(m => { const c = calibration(); return c && measure(c, m); }) }), openPhoto }; // test hook
 })();
