@@ -17,10 +17,15 @@ TODAY_STR = date.fromisoformat(os.environ.get("QT_DATE") or LOCAL_DATE).isoforma
 YOUTUBE_ONLY = os.environ.get("QT_YOUTUBE_ONLY") == "true"
 
 # 2. 初始化 Firebase Admin
-cred_dict = json.loads(os.environ["FIREBASE_SERVICE_ACCOUNT"])
 if not firebase_admin._apps:
-    cred = credentials.Certificate(cred_dict)
-    firebase_admin.initialize_app(cred)
+    if os.environ.get("FIREBASE_SERVICE_ACCOUNT"):
+        cred = credentials.Certificate(json.loads(os.environ["FIREBASE_SERVICE_ACCOUNT"]))
+        firebase_admin.initialize_app(cred)
+    else:
+        project = os.environ.get("QT_FIREBASE_PROJECT")
+        if not project:
+            raise RuntimeError("Explicit QT_FIREBASE_PROJECT required for ADC")
+        firebase_admin.initialize_app(options={"projectId": project})
 db = firestore.client()
 
 def get_with_retry(url, attempts=3, **kwargs):
