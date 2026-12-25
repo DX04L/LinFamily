@@ -242,6 +242,126 @@
         }
       ],
       "verification": "依111原卷及解答段落或答案影像的考法製作原創變體，不計完整頻率"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：山上的大石頭白天被太陽晒得發燙，晚上又變得冰冷。一年又一年，石頭上出現了細細的裂縫。雨水流進裂縫，小草也在裡面長出根來，裂縫越來越寬。最後，大石頭裂成了許多小石塊。\n大石頭變成小石塊，主要是什麼造成的？",
+        "opts": [
+          "溫度變化、雨水和植物的根",
+          "一場大地震和許多大卡車",
+          "工人用機器把石頭打碎",
+          "小動物每天在上面跳來跳去"
+        ],
+        "a": 0,
+        "ex": "文中寫到白天熱、晚上冷，雨水流進裂縫，小草的根也在裡面生長，這些慢慢使石頭裂開。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：山上的大石頭白天被太陽晒得發燙，晚上又變得冰冷。一年又一年，石頭上出現了細細的裂縫。雨水流進裂縫，小草也在裡面長出根來，裂縫越來越寬。最後，大石頭裂成了許多小石塊。\n文中哪一個詞語最能表示這個過程需要很長的時間？",
+        "opts": [
+          "一年又一年",
+          "白天和晚上",
+          "細細的裂縫",
+          "許多小石塊"
+        ],
+        "a": 0,
+        "ex": "「一年又一年」直接寫出時間很久，表示石頭不是一下子就裂開的。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-1",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：山上的大石頭白天被太陽晒得發燙，晚上又變得冰冷。一年又一年，石頭上出現了細細的裂縫。雨水流進裂縫，小草也在裡面長出根來，裂縫越來越寬。最後，大石頭裂成了許多小石塊。\n這段短文主要說明什麼？",
+        "opts": [
+          "石頭慢慢裂開的過程",
+          "小草喜歡長在哪裡",
+          "山上白天的溫度有多高",
+          "怎麼把石頭搬下山"
+        ],
+        "a": 0,
+        "ex": "從石頭受熱、變冷，到出現裂縫、裂縫變寬、裂成小石塊，寫的都是石頭裂開的過程。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-1",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一件事最適合用「日積月累」來形容？",
+        "opts": [
+          "每天認識兩個新詞，一年後會用很多詞",
+          "颱風一來，路邊的大樹馬上倒了",
+          "他按下開關，電燈一下子亮了",
+          "氣球碰到針，砰的一聲破了"
+        ],
+        "a": 0,
+        "ex": "「日積月累」是一天一天、慢慢累積。其他三件事都是很快就發生的。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「雨水不斷沖刷，＿＿山坡上的泥土越來越少。」空格填哪一個詞最合適？",
+        "opts": [
+          "因此",
+          "雖然",
+          "如果",
+          "或者"
+        ],
+        "a": 0,
+        "ex": "雨水沖刷是原因，泥土變少是結果，要用表示結果的「因此」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-2",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "海水晒乾以後，盤子裡留下白白的鹽。這個現象可以說明什麼？",
+        "opts": [
+          "水會蒸發，鹽會留下來",
+          "鹽和水會一起飛到空中",
+          "太陽的光會變成鹽",
+          "盤子本來就是用鹽做的"
+        ],
+        "a": 0,
+        "ex": "海水裡溶有鹽。水晒乾時變成水蒸氣離開，鹽不會跟著蒸發，所以留在盤子裡。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

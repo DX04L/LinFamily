@@ -296,6 +296,126 @@
         }
       ],
       "verification": "依111原卷及解答段落或答案影像的考法製作原創變體，不計完整頻率"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：午後，天上飄來一朵胖胖的雲。小安說它像打瞌睡的小豬，姐姐卻說它像剛出爐的麵包。風一吹，雲慢慢拉長了，兩個人同時大叫：「變成鱷魚了！」\n小安和姐姐看同一朵雲，卻說出不同的東西，原因最可能是什麼？",
+        "opts": [
+          "每個人的想像不一樣",
+          "他們看的是兩朵不同的雲",
+          "姐姐沒有認真看天空",
+          "雲已經被風吹散不見了"
+        ],
+        "a": 0,
+        "ex": "同一朵胖胖的雲，一個人想到小豬，一個人想到麵包，是因為各人的想像不同。風是後來才吹的。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：午後，天上飄來一朵胖胖的雲。小安說它像打瞌睡的小豬，姐姐卻說它像剛出爐的麵包。風一吹，雲慢慢拉長了，兩個人同時大叫：「變成鱷魚了！」\n是什麼事讓兩個人說出一樣的答案？",
+        "opts": [
+          "風把雲的形狀拉長了",
+          "姐姐說服小安改變想法",
+          "小安肚子餓，想吃麵包",
+          "天空又飄來了另一朵雲"
+        ],
+        "a": 0,
+        "ex": "短文說「風一吹，雲慢慢拉長了」，接著兩個人才同時說像鱷魚。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：午後，天上飄來一朵胖胖的雲。小安說它像打瞌睡的小豬，姐姐卻說它像剛出爐的麵包。風一吹，雲慢慢拉長了，兩個人同時大叫：「變成鱷魚了！」\n哪一個題目最能表示這段短文的內容？",
+        "opts": [
+          "雲朵變變變",
+          "鱷魚住在哪裡",
+          "怎麼做好吃的麵包",
+          "午後的大雷雨"
+        ],
+        "a": 0,
+        "ex": "整段都在寫雲像什麼，又怎麼改變。鱷魚和麵包只是想像出來的東西，文中也沒有下雨。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句同時寫出了「看到的樣子」和「聽到的聲音」？",
+        "opts": [
+          "白白的浪花嘩啦嘩啦的打在岩石上",
+          "圓圓的月亮高高掛在樹梢上",
+          "媽媽煮的湯又香又燙",
+          "軟軟的棉被摸起來好舒服"
+        ],
+        "a": 0,
+        "ex": "「白白的浪花」是看到的，「嘩啦嘩啦」是聽到的。月亮只寫看到的，湯寫氣味和溫度，棉被寫觸覺。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-2",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "想把「大樹很高」寫得更具體，哪一句最好？",
+        "opts": [
+          "大樹比三層樓還高，抬頭也看不見樹頂",
+          "大樹真的非常非常高，高得不得了，真的很高",
+          "大樹很高，小草很矮，花朵很香",
+          "大樹很高，所以它是一棵很高的樹"
+        ],
+        "a": 0,
+        "ex": "用「三層樓」來比較，再寫出抬頭的情形，讀者就能想像有多高。其他句子只是重複「高」，或寫到別的東西。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "doctor-3-1",
+      "skill": "doctor",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句沒有多餘的詞語？",
+        "opts": [
+          "操場上傳來一陣歡呼聲",
+          "我親眼看見的看到一隻恐龍模型",
+          "天空中的雲變成了成為一條魚",
+          "弟弟大約五歲左右的年紀"
+        ],
+        "a": 0,
+        "ex": "「看見、看到」「變成、成為」「大約、左右」意思重複，留一個就夠了。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

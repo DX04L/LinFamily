@@ -278,6 +278,126 @@
         }
       ],
       "verification": "同檔題面與解答段落核對後之原創等價題，不計獨立完整卷頻率"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：公園角落有一堆落葉，小華本來想把它掃乾淨。奶奶請他先蹲下來看一看。他撥開葉子，發現裡面有蚯蚓、馬陸，還有一隻躲太陽的小青蛙。小華輕輕把葉子蓋回去，說：「原來這裡有人住。」\n奶奶為什麼請小華先蹲下來看一看？",
+        "opts": [
+          "想讓他發現葉子裡的生物",
+          "她覺得小華掃得不夠快",
+          "她的東西掉在落葉裡",
+          "她怕小華弄髒了衣服"
+        ],
+        "a": 0,
+        "ex": "小華蹲下來撥開葉子，就發現蚯蚓、馬陸和青蛙，可以推論奶奶想讓他自己發現。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：公園角落有一堆落葉，小華本來想把它掃乾淨。奶奶請他先蹲下來看一看。他撥開葉子，發現裡面有蚯蚓、馬陸，還有一隻躲太陽的小青蛙。小華輕輕把葉子蓋回去，說：「原來這裡有人住。」\n小華說「原來這裡有人住」，「人」指的是誰？",
+        "opts": [
+          "住在落葉裡的小動物",
+          "公園的管理員",
+          "常來散步的奶奶",
+          "和他一起掃地的同學"
+        ],
+        "a": 0,
+        "ex": "他剛發現落葉裡有蚯蚓、馬陸和青蛙，所以把牠們說成「人」，這是擬人的說法。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-1",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：公園角落有一堆落葉，小華本來想把它掃乾淨。奶奶請他先蹲下來看一看。他撥開葉子，發現裡面有蚯蚓、馬陸，還有一隻躲太陽的小青蛙。小華輕輕把葉子蓋回去，說：「原來這裡有人住。」\n小華的想法有什麼改變？",
+        "opts": [
+          "從想清掉落葉，變成想保留",
+          "從喜歡青蛙，變成害怕青蛙",
+          "從想幫忙奶奶，變成不想理她",
+          "從想種樹，變成想養蚯蚓"
+        ],
+        "a": 0,
+        "ex": "他本來想把落葉掃乾淨，看到裡面的動物後，輕輕把葉子蓋回去。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-2",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「枯木＿＿能讓昆蟲居住，＿＿能變成土裡的養分。」哪一組詞最通順？",
+        "opts": [
+          "不僅……還……",
+          "雖然……但是……",
+          "不是……就是……",
+          "因為……所以……"
+        ],
+        "a": 0,
+        "ex": "枯木有兩種用處，後面一種是再加上去的，用「不僅……還……」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-0",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "把枯木叫作「大飯店」，是因為它和飯店有什麼相同的地方？",
+        "opts": [
+          "都能讓許多「客人」住進去",
+          "都有電梯和許多服務人員",
+          "都蓋在熱鬧的大馬路旁",
+          "都要先付錢才可以進去"
+        ],
+        "a": 0,
+        "ex": "許多小動物住在枯木裡，就像客人住進飯店，所以用「大飯店」來比喻。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「孤零零」用得最恰當？",
+        "opts": [
+          "放學後，操場上只剩一顆孤零零的球",
+          "市場裡孤零零的擠滿了買菜的人",
+          "樹上孤零零的開了幾百朵花",
+          "全班孤零零的一起唱歌跳舞"
+        ],
+        "a": 0,
+        "ex": "「孤零零」形容單獨一個、沒有陪伴。擠滿人、幾百朵花、全班一起，都不是單獨一個。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

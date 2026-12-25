@@ -264,6 +264,126 @@
         }
       ],
       "verification": "原卷與答卷文字比對後之原創等價練習；非原卷轉載及完整頻率"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：弟弟最近迷上唱反調。媽媽說天氣冷，他就說好熱；爸爸說菜很香，他就說好臭。晚上，媽媽故意說：「今天千萬不要早點睡覺。」弟弟馬上跳上床，大聲說：「我偏偏要早睡！」\n媽媽說「千萬不要早點睡覺」，她真正的想法是什麼？",
+        "opts": [
+          "希望弟弟早一點睡覺",
+          "希望弟弟整個晚上不睡",
+          "覺得弟弟白天睡得太多",
+          "要弟弟陪她一起聊天"
+        ],
+        "a": 0,
+        "ex": "文中說媽媽是「故意」這樣說的。她知道弟弟會唱反調，所以說相反的話，讓他自己去睡覺。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：弟弟最近迷上唱反調。媽媽說天氣冷，他就說好熱；爸爸說菜很香，他就說好臭。晚上，媽媽故意說：「今天千萬不要早點睡覺。」弟弟馬上跳上床，大聲說：「我偏偏要早睡！」\n最後的結果為什麼讓人覺得好笑？",
+        "opts": [
+          "弟弟唱反調，卻正好照媽媽的意思做",
+          "弟弟跳上床的時候，不小心跌了一大跤",
+          "媽媽說錯了話，自己卻一點也不知道",
+          "爸爸煮的菜很臭，全家人都不敢吃"
+        ],
+        "a": 0,
+        "ex": "弟弟以為自己在和媽媽作對，其實正好做了媽媽希望他做的事，這就是有趣的地方。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：弟弟最近迷上唱反調。媽媽說天氣冷，他就說好熱；爸爸說菜很香，他就說好臭。晚上，媽媽故意說：「今天千萬不要早點睡覺。」弟弟馬上跳上床，大聲說：「我偏偏要早睡！」\n如果要用一個詞語形容媽媽，哪一個最合適？",
+        "opts": [
+          "機智",
+          "粗心",
+          "害羞",
+          "懶惰"
+        ],
+        "a": 0,
+        "ex": "媽媽利用弟弟愛唱反調的習慣，想出讓他早睡的辦法，表示她很機智。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「一本正經」用得最恰當？",
+        "opts": [
+          "他一本正經的說笑話，自己都沒笑",
+          "他一本正經的在地上打滾大笑",
+          "她把一本正經放進書包裡",
+          "這本書有一百頁，真是一本正經"
+        ],
+        "a": 0,
+        "ex": "「一本正經」形容態度很認真、嚴肅的樣子，不是指書本，也不能形容打滾大笑。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-1",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「大家都勸他多穿一件外套，他＿＿不聽，結果感冒了。」空格填哪一個詞最合適？",
+        "opts": [
+          "偏偏",
+          "果然",
+          "難怪",
+          "幸好"
+        ],
+        "a": 0,
+        "ex": "「偏偏」表示故意和別人的意思相反。大家勸他，他卻不聽，用「偏偏」最合適。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-1",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「你可真早啊，比賽都結束了才來！」說話的人真正的意思是什麼？",
+        "opts": [
+          "你來得太晚了",
+          "你今天起得很早",
+          "你是第一個到的人",
+          "比賽應該早點開始"
+        ],
+        "a": 0,
+        "ex": "比賽都結束了才到，明明是遲到，卻說「真早」，這是說反話，真正的意思是太晚了。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

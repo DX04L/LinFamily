@@ -194,6 +194,126 @@
         }
       ],
       "verification": "同檔題面與解答段落核對後之原創等價題，不計獨立完整卷頻率"
+    },
+    {
+      "id": "sec-3-0",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：外公家的屋簷很寬。下雨時，路過的人會站在底下躲雨；天熱時，鄰居會搬椅子來下棋。有人建議外公把屋簷改短，讓房子看起來新一點。外公搖搖頭說：「改短了，大家要到哪裡去呢？」\n外公不願意把屋簷改短，最主要的原因是什麼？",
+        "opts": [
+          "想留給大家躲雨和休息",
+          "改短屋簷要花很多錢",
+          "他不喜歡新的房子",
+          "他怕自己的棋子被淋溼"
+        ],
+        "a": 0,
+        "ex": "外公說「改短了，大家要到哪裡去呢」，表示他想到的是路人和鄰居。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：外公家的屋簷很寬。下雨時，路過的人會站在底下躲雨；天熱時，鄰居會搬椅子來下棋。有人建議外公把屋簷改短，讓房子看起來新一點。外公搖搖頭說：「改短了，大家要到哪裡去呢？」\n外公說「大家要到哪裡去呢？」這句話的意思最接近哪一個？",
+        "opts": [
+          "大家就沒有地方可以待了",
+          "請你告訴我大家去了哪裡",
+          "大家都應該回自己的家",
+          "我不知道要去哪裡下棋"
+        ],
+        "a": 0,
+        "ex": "外公不是真的在問問題，而是用問句表示：屋簷改短以後，大家就少了一個好地方。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-0",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：外公家的屋簷很寬。下雨時，路過的人會站在底下躲雨；天熱時，鄰居會搬椅子來下棋。有人建議外公把屋簷改短，讓房子看起來新一點。外公搖搖頭說：「改短了，大家要到哪裡去呢？」\n從這段短文，可以看出外公是怎樣的人？",
+        "opts": [
+          "會為別人著想的人",
+          "喜歡和別人比賽的人",
+          "做事匆匆忙忙的人",
+          "不愛和鄰居來往的人"
+        ],
+        "a": 0,
+        "ex": "外公寧可保留寬寬的屋簷，也要讓路人和鄰居方便，可見他會為別人著想。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句的「安身之地」用得最恰當？",
+        "opts": [
+          "老樹洞是松鼠的安身之地",
+          "他的成績已經安身之地了",
+          "我安身之地的走過馬路",
+          "這道菜的味道很安身之地"
+        ],
+        "a": 0,
+        "ex": "「安身之地」是可以居住、停留的地方。樹洞是松鼠住的地方，用得最恰當。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-1",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「騎樓張開手臂，替行人擋住了雨。」這句話用了什麼寫法？",
+        "opts": [
+          "把騎樓當成人來寫",
+          "把行人當成動物來寫",
+          "用數字說明騎樓的長度",
+          "重複同一個詞語來加強"
+        ],
+        "a": 0,
+        "ex": "騎樓沒有手臂，「張開手臂」是人的動作，所以是把騎樓當成人來寫，也就是擬人。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-2",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "要說明「騎樓很實用」，哪一個理由最有力？",
+        "opts": [
+          "下雨天，行人不撐傘也能走到車站",
+          "騎樓的柱子有圓的，也有方的",
+          "有些騎樓的地板是紅色的",
+          "我家附近有一條很長的馬路"
+        ],
+        "a": 0,
+        "ex": "要說明實用，就要寫出它對生活的幫助。柱子形狀、地板顏色只說外表，馬路和騎樓無關。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }

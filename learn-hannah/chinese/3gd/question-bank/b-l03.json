@@ -318,6 +318,126 @@
         }
       ],
       "verification": "原卷與答卷文字比對後之原創等價練習；非原卷轉載及完整頻率"
+    },
+    {
+      "id": "sec-3-1",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：做檸檬冰棒並不難。先把檸檬汁、糖和開水攪拌均勻，再倒進模型裡，插上小木棍，最後放進冷凍庫。第一次做的時候，我忘了等糖全部溶化就倒進去，結果冰棒上面淡淡的，底部卻甜得嚇人。\n冰棒的底部為什麼特別甜？",
+        "opts": [
+          "沒溶化的糖沉到下面",
+          "檸檬汁加得太多了",
+          "小木棍本身就有甜味",
+          "冷凍庫的溫度太低了"
+        ],
+        "a": 0,
+        "ex": "文中說「忘了等糖全部溶化就倒進去」，沒有溶化的糖沉在底部，所以底部特別甜。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "sec-3-2",
+      "skill": "sec",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：做檸檬冰棒並不難。先把檸檬汁、糖和開水攪拌均勻，再倒進模型裡，插上小木棍，最後放進冷凍庫。第一次做的時候，我忘了等糖全部溶化就倒進去，結果冰棒上面淡淡的，底部卻甜得嚇人。\n如果要再做一次，最應該改進哪一個步驟？",
+        "opts": [
+          "攪拌到看不見糖粒再倒",
+          "先插木棍，再榨檸檬汁",
+          "把模型換成更大的杯子",
+          "冰棒一放進去就拿出來"
+        ],
+        "a": 0,
+        "ex": "問題出在糖沒有完全溶化，所以要多攪拌，等糖都溶化了再倒進模型。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "idea-3-1",
+      "skill": "idea",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "讀一讀：做檸檬冰棒並不難。先把檸檬汁、糖和開水攪拌均勻，再倒進模型裡，插上小木棍，最後放進冷凍庫。第一次做的時候，我忘了等糖全部溶化就倒進去，結果冰棒上面淡淡的，底部卻甜得嚇人。\n這段短文除了介紹做法，還寫了什麼？",
+        "opts": [
+          "一次失敗的經驗和原因",
+          "檸檬是從哪一個國家來的",
+          "各種口味冰棒的價錢",
+          "吃太多冰對身體的影響"
+        ],
+        "a": 0,
+        "ex": "前半段寫做冰棒的步驟，後半段寫第一次做失敗的情形，以及忘了等糖溶化這個原因。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "make-3-3",
+      "skill": "make",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "下面四句要排成通順的步驟，順序應該是什麼？甲：接著把洗好的米放進鍋子，加水。乙：最後按下開關，等飯煮熟。丙：首先量好兩杯米。丁：然後把米洗乾淨。",
+        "opts": [
+          "丙、丁、甲、乙",
+          "丙、甲、丁、乙",
+          "丁、丙、甲、乙",
+          "甲、丙、丁、乙"
+        ],
+        "a": 0,
+        "ex": "「首先」量米，「然後」洗米。甲說的是「洗好的米」，所以要在丁的後面，「最後」才按開關。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "pun-3-1",
+      "skill": "pun",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "哪一句是用「舌頭嘗到的味道」來描寫？",
+        "opts": [
+          "梅子一入口，酸得我瞇起眼睛",
+          "冰塊在杯子裡叮叮噹噹的響",
+          "杯子外面摸起來溼溼冰冰的",
+          "綠色的薄荷葉浮在水面上"
+        ],
+        "a": 0,
+        "ex": "「酸」是舌頭嘗到的味道，屬於味覺。其他三句分別是聽覺、觸覺和視覺。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
+    },
+    {
+      "id": "split-3-0",
+      "skill": "split",
+      "level": 3,
+      "question": {
+        "t": "choice",
+        "q": "「只要……就……」用在哪一句最恰當？",
+        "opts": [
+          "＿＿按下開關，電燈＿＿會亮。",
+          "＿＿天氣很熱，他＿＿穿著大外套。",
+          "＿＿下大雨，＿＿比賽取消了。",
+          "＿＿他很會唱歌，＿＿很會跳舞。"
+        ],
+        "a": 0,
+        "ex": "按下開關是條件，電燈亮是結果，用「只要……就……」。其他三句適合「雖然……卻……」「因為……所以……」「不但……也……」。"
+      },
+      "origin": "curriculum-derived",
+      "evidence": [],
+      "verification": "2026-12-25 original passage and item for the lesson theme; answer checked once by meaning; not a past-exam item, no frequency claim"
     }
   ]
 }
