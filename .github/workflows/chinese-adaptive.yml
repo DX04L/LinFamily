@@ -46,6 +46,7 @@ jobs:
           node tests/school-exam.test.cjs
           node tests/school-subject-bank.test.cjs
           node --test tests/school-subject-lower-bank.test.cjs
+          node --test tests/school-picture-bank-20261225.test.cjs
           node tests/personal-bank.test.cjs
           node --check learn-hannah/school/question-import.js
           node tests/exam-source-registry.test.cjs
@@ -66,3 +67,4 @@ jobs:
           node tests/math-3a-789-exam-20261218.test.cjs
           node tests/school-grade3-gaps-20261218.test.cjs
           node tests/school-exam-figures-20261218.test.cjs
+          node tests/school-picture-exam-20261225.test.cjs
