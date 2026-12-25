@@ -4,6 +4,7 @@
   'use strict';
   const G = window.PMGeometry, Pose = window.PMPose, Exif = window.PMExif, Refine = window.PMRefine;
   const STORE = 'photoMeasure.v2.settings'; // v2: rectangle is the default, sizes are asked again per photo
+  const REF_NAMES = { a4: 'A4 紙', card: '信用卡' }, REF_SIZES = { a4: [210, 297], card: [85.6, 53.98] }; // mm, same as PRESETS
   const TARGET = 0.03, UNUSABLE = 0.25; // accuracy goal, and the ± beyond which no number is shown
   const REF_COLOR = '#ffb020', MEASURE_COLOR = '#22d3ee', PENDING_COLOR = '#f472b6';
   const PRESETS = {
@@ -17,10 +18,11 @@
     ]
   };
   const $ = id => document.getElementById(id);
-  const el = { canvas: $('canvas'), loupe: $('loupe'), empty: $('empty'), hint: $('hint'), preset: $('preset'), len: $('len'), w: $('w'), h: $('h'), unit: $('unit'), results: $('results'), undo: $('undo'), clear: $('clear'), reset: $('reset'), snap: $('snap'), notice: $('notice'), toast: $('toast') };
+  const el = { canvas: $('canvas'), loupe: $('loupe'), empty: $('empty'), hint: $('hint'), preset: $('preset'), len: $('len'), w: $('w'), h: $('h'), unit: $('unit'), results: $('results'), undo: $('undo'), clear: $('clear'), reset: $('reset'), snap: $('snap'), manual: $('manual'), notice: $('notice'), toast: $('toast') };
 
   const settings = Object.assign({ mode: 'rect', unit: 'cm' }, load(), { len: '', w: '', h: '', preset: false });
   let ref = [], measures = [], pending = [], history = [], hasPhoto = false;
+  let offers = [], searching = false; // references found automatically, waiting for the user to pick one
   let photo = null, cam = null, unsnapped = null; // unsnapped: corners as tapped, to undo edge snapping
 
   function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } }
@@ -55,6 +57,7 @@
 
   function shapes() {
     const cal = calibration();
+    if (offers.length) return offers.map(o => ({ points: o.corners, color: '#4ade80', closed: true, bare: true, locked: true, label: `${REF_NAMES[o.type]}？` }));
     const out = [{ points: ref, color: REF_COLOR, closed: settings.mode === 'rect', dashed: true, label: refLabel() }];
     measures.forEach((m, i) => out.push({ points: m, color: MEASURE_COLOR, label: `${i + 1}. ${label(cal, m)}` }));
     if (pending.length) out.push({ points: pending, color: PENDING_COLOR });
@@ -74,6 +77,8 @@
 
   function hint() {
     if (!hasPhoto) return '按右上「選照片」或「拍照」開始。';
+    if (searching) return '正在找照片裡的 A4 紙或信用卡…也可以直接點四個角。';
+    if (offers.length) return `找到 ${offers.length} 個可能的參考物，<b>點一下正確的那個</b>。`;
     const aim = '<b>按住不放</b>可用放大鏡對準。';
     const n = need(), left = n - ref.length;
     if (left > 0) {
@@ -95,6 +100,7 @@
     document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === settings.mode)));
     document.querySelectorAll('[data-for]').forEach(r => { r.hidden = r.dataset.for !== settings.mode; });
     renderResults();
+    el.manual.hidden = !offers.length;
     el.snap.hidden = settings.mode !== 'rect' || ref.length < 4;
     el.snap.textContent = unsnapped ? '取消貼齊' : '貼齊邊緣';
     el.undo.disabled = !history.length;
@@ -142,6 +148,15 @@
   }
 
   function onTap(p) {
+    if (offers.length) {
+      const pick = offers.filter(o => G.inQuad(o.corners, p)).sort((a, b) => G.dist(a.corners[0], a.corners[2]) - G.dist(b.corners[0], b.corners[2]))[0];
+      if (!pick) { toast('請點綠框裡面，或選「都不是」'); return; }
+      const preset = PRESETS.rect.findIndex(q => q[1] === REF_SIZES[pick.type][0]);
+      ref = pick.corners; history = ['ref', 'ref', 'ref', 'ref']; offers = [];
+      el.preset.value = String(preset); el.preset.dispatchEvent(new Event('change'));
+      toast(`已選${REF_NAMES[pick.type]}。如果其實是別的東西，請在下方改參考物`); return;
+    }
+    searching = false;
     const n = need();
     const rival = ref.length < n ? ref : pending; // a second tap on the same spot is a slip, not a new point
     if (rival.some(q => G.dist(p, q) < 6 * viewer.pxPerScreen())) { toast('這裡已經有點了，拖曳它可以微調'); return; }
@@ -203,6 +218,7 @@
   function setMode(mode) {
     if (mode === settings.mode) return;
     if (ref.length) toast('已切換參考方式，請重新點參考點');
+    offers = []; searching = false;
     settings.mode = mode; settings.preset = false; save();
     ref = []; unsnapped = null; history = history.filter(h => h !== 'ref');
     fillPresets(); render();
@@ -224,10 +240,21 @@
     settings.len = settings.w = settings.h = ''; settings.preset = false; fillPresets(); // a new photo may use another reference
     el.empty.hidden = true;
     viewer.setImage(img); // browsers apply EXIF orientation to <img>, so taps match what the user sees
+    findReference();
+  }
+
+  async function findReference() {
+    const mine = photo;
+    offers = []; searching = settings.mode === 'rect'; render();
+    if (!searching) return;
+    const found = await window.PMAuto.inPhoto(photo, cam);
+    if (photo !== mine || !searching || ref.length) return; // the user moved on
+    searching = false; offers = found;
+    if (!found.length) toast('沒有自動找到參考物，請點它的四個角');
     render();
   }
 
-  const viewer = PMViewer.createViewer(el.canvas, el.loupe, { shapes, onTap, canAdd: () => ref.length < need() || !!calibration(), onChange: () => { renderResults(); } });
+  const viewer = PMViewer.createViewer(el.canvas, el.loupe, { shapes, onTap, canAdd: () => !offers.length && (ref.length < need() || !!calibration()), onChange: () => { renderResults(); } });
 
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
@@ -237,11 +264,12 @@
   el.preset.addEventListener('change', () => {
     const p = PRESETS[settings.mode][+el.preset.value];
     if (!p || !p[1]) return;
-    if (settings.mode === 'line') settings.len = String(p[1] / 10); else { settings.w = String(p[1] / 10); settings.h = String(p[2] / 10); settings.preset = true; }
+    if (settings.mode === 'line') settings.len = String(+(p[1] / 10).toFixed(3)); else { settings.w = String(+(p[1] / 10).toFixed(3)); settings.h = String(+(p[2] / 10).toFixed(3)); settings.preset = true; }
     save(); fillPresets(); render();
   });
   for (const key of ['len', 'w', 'h']) el[key].addEventListener('input', () => { settings[key] = el[key].value; settings.preset = false; el.preset.value = '0'; save(); render(); });
   el.unit.addEventListener('change', () => { settings.unit = el.unit.value; save(); render(); });
+  el.manual.addEventListener('click', () => { offers = []; render(); });
   el.undo.addEventListener('click', undo);
   el.snap.addEventListener('click', () => {
     if (unsnapped) { ref.forEach((p, i) => Object.assign(p, unsnapped[i])); unsnapped = null; } else snap(false);
@@ -250,6 +278,30 @@
   el.clear.addEventListener('click', () => { measures = []; pending = []; history = history.filter(h => h === 'ref'); render(); });
   el.reset.addEventListener('click', () => { ref = []; unsnapped = null; history = history.filter(h => h !== 'ref'); render(); });
 
+  /* AR is offered only where the browser supports it; everywhere else the photo mode is the app. */
+  const arStart = $('arStart');
+  window.PMAr.supported().then(ok => { arStart.hidden = !ok; });
+  arStart.addEventListener('click', async () => {
+    arStart.disabled = true;
+    try {
+      await window.PMAr.start({
+        sizes: REF_SIZES, names: REF_NAMES, format: mm => G.formatLength(mm, settings.unit),
+        onResult: list => {
+          $('arPanel').hidden = !list.length;
+          $('arResults').replaceChildren(...list.map((r, i) => {
+            const li = document.createElement('li');
+            li.textContent = `${i + 1}. ${r.kind === 'height' ? '高度 ' : ''}${G.formatLength(r.mm, settings.unit)} ± ${G.formatLength(r.err, settings.unit)}（${r.calibrated ? '已校正' : '純 AR'}）`;
+            return li;
+          }));
+        },
+        onEnd: msg => { arStart.disabled = false; if (msg) toast(msg); }
+      });
+    } catch (err) {
+      arStart.disabled = false;
+      toast(err && err.name === 'NotAllowedError' ? '沒有相機權限，請在瀏覽器設定允許後再試' : 'AR 無法啟動，請改用照片量測');
+    }
+  });
+
   fillPresets(); render();
-  window.PhotoMeasure = { state: () => ({ settings, ref, measures, pending, cam, results: measures.map(m => { const c = calibration(); return c && measure(c, m); }) }), openPhoto }; // test hook
+  window.PhotoMeasure = { state: () => ({ settings, ref, measures, pending, cam, offers, searching, results: measures.map(m => { const c = calibration(); return c && measure(c, m); }) }), openPhoto }; // test hook
 })();
