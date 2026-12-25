@@ -44,13 +44,17 @@ const originalUpper={
     "7d590f2b517f55d82547ef54ba82108fadace8b7c67582fac51b2391cac3a079"
   ]
 };
-const totals={science:{a:100,b:60},society:{a:114,b:98}};
-const added={science:{a:24,b:12},society:{a:34,b:14}};
+const totals={science:{a:113,b:60},society:{a:125,b:98}};
+const added={science:{a:37,b:12},society:{a:45,b:14}};
 // 2026-12-18: one verified Kaohsiung Yong'an-derived item each in soc-a-u1/u4 (#255),
 // then curriculum-derived easy/hard items appended to every upper-semester unit.
 // 2026-12-17: nine soc-a-u3 class-autonomy items from the U3 mid-term paper review (班會流程、選舉程序、會議角色、附議、臨時動議).
-const laterAdded={'sci-a-u1':3,'sci-a-u2':3,'sci-a-u3':3,'sci-a-u4':3,'soc-a-u1':4,'soc-a-u2':3,'soc-a-u3':12,'soc-a-u4':4,'soc-a-project':1};
-const groupCounts={science:{a:41,b:16},society:{a:34,b:29}};
+// 2026-12-25: 24 final-exam items (IDs containing -fin1225-) for U3/U4 from the final-paper review.
+const laterAdded={'sci-a-u1':3,'sci-a-u2':3,'sci-a-u3':9,'sci-a-u4':10,'soc-a-u1':4,'soc-a-u2':3,'soc-a-u3':15,'soc-a-u4':12,'soc-a-project':1};
+const groupCounts={science:{a:41,b:16},society:{a:35,b:29}};
+// 「遵守規範、善盡責任」 is in all 12 reviewed finals and in the unit plan, but had no family.
+const laterFamilies=new Set(['soc-a-u4-school-responsibility']);
+const beforeFinalBatch='798e67f1f48c9330ea201bd90c066a49b99e8fd783d9ca04cbf7596b2e2deeb7';
 test('all four grade-three groups have exact totals, preserved originals, and valid candidate items',()=>{
   const seenId=new Set(),seenStem=new Set();
   const counts={science:{a:0,b:0},society:{a:0,b:0}},expanded={science:{a:0,b:0},society:{a:0,b:0}},familyCounts={science:{a:0,b:0},society:{a:0,b:0}};
@@ -74,7 +78,7 @@ test('all four grade-three groups have exact totals, preserved originals, and va
         assert.equal(q.freq,0,q.id+' unsupported frequency');
         assert(['original-derived','curriculum-derived'].includes(q.kind),q.id);
       }
-      if(index>=oldCount)assert(items.slice(0,oldCount).some(old=>old.parentPatternId===q.parentPatternId),q.id+' unexpected new family');
+      if(index>=oldCount&&!laterFamilies.has(q.parentPatternId))assert(items.slice(0,oldCount).some(old=>old.parentPatternId===q.parentPatternId),q.id+' unexpected new family');
       difficulties.add(q.level);families.add(q.parentPatternId);
     }
     assert.deepEqual([...difficulties].sort(),[1,2,3],unit);
@@ -97,4 +101,16 @@ test('each group generates every practice mode and retains original availability
     }
   }
 });
-
+test('2026-12-25 final batch leaves every earlier row unchanged and fills easy and hard gaps',()=>{
+  const isNew=q=>q.id.includes('-fin1225-');
+  const earlier=Object.fromEntries(Object.entries(B.units).map(([id,items])=>[id,items.filter(q=>!isNew(q))]));
+  assert.equal(crypto.createHash('sha256').update(JSON.stringify(earlier)).digest('hex'),beforeFinalBatch);
+  const batch=Object.values(B.units).flat().filter(isNew);
+  assert.equal(batch.length,24);
+  assert.deepEqual([...new Set(batch.map(q=>q.a))].sort(),[0,1,2,3]);
+  for(const q of batch)assert.equal(new Set(q.opts.map(stem)).size,4,q.id+' duplicate option');
+  for(const subject of subjects){
+    const pool=[`${subject.slice(0,3)}-a-u3`,`${subject.slice(0,3)}-a-u4`].flatMap(id=>B.units[id]);
+    for(const level of [1,3])assert(pool.filter(q=>q.level===level).length>=10,subject+' level '+level);
+  }
+});
