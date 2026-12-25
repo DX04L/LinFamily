@@ -65,7 +65,6 @@
   </script>
 
   <script src="https://clc-dx04.pages.dev/verse-wait.js?v=20261209-entry2" defer></script>
-  <script src="js/cozy-lf-entry.js?v=1" defer></script>
   <script src="js/firebase-config.js?v=1" defer></script>
   <script src="js/offline-desktop-policy.js?v=1" defer></script>
   <script src="shared/snapshot/snapshot.v1.js?v=1" defer></script>
@@ -716,7 +715,7 @@
         let loginAt = 0; try { loginAt = Number(localStorage.getItem('linfamily_login_at') || 0); if (!loginAt) { loginAt = Date.now(); localStorage.setItem('linfamily_login_at', String(loginAt)); } } catch (_) {}
         if (d && d.forceLogoutAt && d.forceLogoutAt.toMillis && d.forceLogoutAt.toMillis() > loginAt) {
           clearOfflineDesk(signedInUser.uid); offlineRoleVerifiedAt = 0;
-          toast('管理員已將這個帳號登出'); (window.CLCSSO && window.CLCSSO.logoutAll ? window.CLCSSO.logoutAll() : Promise.resolve()).finally(async () => { await window.revokeCozyLfEntry?.(auth.currentUser); await auth.signOut(); }); return;
+          toast('管理員已將這個帳號登出'); (window.CLCSSO && window.CLCSSO.logoutAll ? window.CLCSSO.logoutAll() : Promise.resolve()).finally(async () => { await auth.signOut(); }); return;
         }
         const nextRole = d && d.active !== false && ['admin', 'viewer', 'user'].includes(d.role) ? d.role : '';
         if (!snap.metadata.fromCache && !snap.metadata.hasPendingWrites) {
@@ -797,7 +796,7 @@
       const b = e.target.closest('button[data-act]'); if (!b) return;
       const act = b.dataset.act;
       setMenu(false);
-      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { ++attempt; loginBusy = false; if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; if (window.CLCPush) await window.CLCPush.forget(); await window.revokeCozyLfEntry?.(auth.currentUser); await auth.signOut(); toast('已登出'); if (window.CLCVault) window.CLCVault.logoutEntry(); /* LF 入口全部登出（DX、YA、SR 的保管箱一起清，2026-12-02） */ } }
+      if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { ++attempt; loginBusy = false; if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); if (window.CLCVault) window.CLCVault.logoutEntry(); /* LF 入口全部登出（DX、YA、SR 的保管箱一起清，2026-12-02） */ } }
       else if (act === 'theme') {
         renderLook();
         renderColorMode();
@@ -805,7 +804,7 @@
         $('lfThemeDialog').showModal();
       }
       else if (act === 'users') location.href = 'admin-users.html';
-      else if (act === 'switch') { if (window.CLCPush) window.CLCPush.forget(); await window.revokeCozyLfEntry?.(auth.currentUser); login(); } // 直接登入另一個帳號（一律跳出帳號選單），會取代目前的登入
+      else if (act === 'switch') { if (window.CLCPush) window.CLCPush.forget(); login(); } // 直接登入另一個帳號（一律跳出帳號選單），會取代目前的登入
       else if (act === 'account') { if (window.lfChatApi) window.lfChatApi.account(); }
     });
     // ---------- 安裝（PWA） ----------
@@ -1168,8 +1167,8 @@
     function lfLink(app) {
       const url = safeUrl(app.url);
       if (!url) return { href:'#', newTab:false };
-      // Cozy uses a top-level trusted login broker; only mark the entry, never pass credentials.
-      try { const cozy = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && cozy.origin === 'https://cozy-reader.darren710404.workers.dev') { cozy.searchParams.set('entry','lf'); return {href:cozy.href,newTab:true}; } } catch (_) {}
+      // Opens through /cozy-auth/, which carries the LF login over (cozy-auth/README.md).
+      try { const cozy = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && cozy.origin === 'https://cozy-reader.darren710404.workers.dev') return {href:'/cozy-auth/',newTab:true}; } catch (_) {}
       // LF owns its app shell. Do not let the DX Header iframe resolver handle Hymn here.
       try {
         const h = new URL(url, location.href);
