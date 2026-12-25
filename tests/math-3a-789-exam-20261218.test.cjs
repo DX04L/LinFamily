@@ -60,7 +60,8 @@ return {n,bad,unk:Object.keys(unk)};}
  for(const slug of ['division','capacity','fraction']){const p=await c.newPage();p.on('pageerror',e=>errs.push(slug+': '+e.message));await p.goto('http://127.0.0.1:8765/learn-hannah/math/'+slug+'/');await p.waitForFunction(()=>window.MATH_LESSON);assert.equal(await p.evaluate(()=>window.MATH_LESSON.slug),slug);await p.close();}
  const p=await c.newPage();p.on('pageerror',e=>errs.push('exam: '+e.message));p.on('dialog',d=>d.accept());
  await p.goto('http://127.0.0.1:8765/learn-hannah/school/exam.html?subject=math');await p.waitForFunction(()=>window.__inv);
- const lessons=await p.evaluate(()=>window.__inv.officialLessons.filter(l=>['division','capacity','fraction'].includes(l[0])).map(l=>({id:l[0],sample:window.__inv.math(l).map(q=>({f:q.family,q:q.q,ans:q.opts[q.a],opts:q.opts}))})));
+ // Picture questions are checked against their figure spec in school-picture-bank-20261225.test.cjs.
+ const lessons=await p.evaluate(()=>window.__inv.officialLessons.filter(l=>['division','capacity','fraction'].includes(l[0])).map(l=>({id:l[0],sample:window.__inv.math(l).filter(q=>!q.fig).map(q=>({f:q.family,q:q.q,ans:q.opts[q.a],opts:q.opts}))})));
  const fam=Object.fromEntries(lessons.map(l=>[l.id,new Set(l.sample.map(x=>x.f))]));
  for(const f of ['7-meaning','7-compute','7-remainder','7-application','7-special','7-parity'])assert(fam.division.has(f),f);
  for(const f of ['8-unit','8-convert','8-compare','8-calc'])assert(fam.capacity.has(f),f);

@@ -30,7 +30,7 @@ function generate(pool,count,rng=Math.random,mode='mixed'){
  return {questions:out.map(q=>{const o=q.opts.map((v,i)=>({v,i}));for(let i=o.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return {...q,opts:o.map(x=>x.v),a:o.findIndex(x=>x.i===q.a)};}),mode,weakCount,ratio:p,accuracy:mode==='mixed'&&r+w?r/(r+w):null,covered:new Set(out.map(family)).size,totalTypes:types.size,requested};
 }
 function snapshot(subject,result,answers,startedAt,deadline,finishedAt,id){
- const questions=result.questions.map((q,i)=>({id:String(q.id),lesson:String(q.lesson||''),family:String(q.family||q.id),statKey:statId(subject,q),q:String(q.q),opts:q.opts.map(String),a:q.a,ex:String(q.ex||''),...(typeof q.fig==='string'&&q.fig.length<=400&&/^(ang|poly|grid)\|/.test(q.fig)?{fig:q.fig}:{}),selected:Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<q.opts.length?answers[i]:null}));
+ const questions=result.questions.map((q,i)=>({id:String(q.id),lesson:String(q.lesson||''),family:String(q.family||q.id),statKey:statId(subject,q),q:String(q.q),opts:q.opts.map(String),a:q.a,ex:String(q.ex||''),...(typeof q.fig==='string'&&q.fig.length<=400&&/^(ang|poly|grid|flag|cyl|therm|bars|map|tag|line|circ|clock|scale|tri)\|/.test(q.fig)?{fig:q.fig}:{}),selected:Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<q.opts.length?answers[i]:null}));
  const correct=questions.filter(q=>q.selected===q.a).length;
  return {id,subject,mode:result.mode||'mixed',startedAt,finishedAt,deadline,elapsedSeconds:Math.max(0,Math.min(Math.ceil((deadline-startedAt)/1000),Math.floor((finishedAt-startedAt)/1000))),score:Math.round(correct/questions.length*100),correct,total:questions.length,questions};
 }
