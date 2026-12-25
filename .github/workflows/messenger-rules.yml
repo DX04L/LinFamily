@@ -29,4 +29,4 @@ jobs:
           ln -s "$RUNNER_TEMP/lf-rules-deps/node_modules" node_modules
       - name: Run isolated Firestore rules tests
         run: |
-          node_modules/.bin/firebase emulators:exec --project demo-lf-messenger --config firebase.messenger-emulator.json --only firestore "node --test tests/firestore/messenger-rules.test.mjs"
+          node_modules/.bin/firebase emulators:exec --project demo-lf-messenger --config firebase.messenger-emulator.json --only firestore "node --test tests/firestore/messenger-rules.test.mjs tests/firestore/health-rules.test.mjs"

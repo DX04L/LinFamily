@@ -56,6 +56,18 @@ export async function consult(kind,text,image,signal) {
   }
   return r;
 }
+// Coach and report import. Sends only what the caller built, never the account's name or email.
+export async function coachAI(payload,signal) {
+  const member=await userForAI(),token=await member.getIdToken();
+  const res=await fetch('../api/health-coach',{method:'POST',cache:'no-store',redirect:'error',signal,
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({...payload,consent:true})});
+  const r=await res.json().catch(()=>({}));
+  if(!res.ok||!r.ok) {
+    const errors={401:'登入已過期，請重新登入。',403:'此服務僅限站主帳號。',413:'內容或檔案太大。',429:'問得有點快，請等一分鐘再試。'};
+    throw new Error(errors[res.status]||(r.why==='not_configured'?'尚未設定 AI 金鑰。':r.why==='quota'?'AI 今日額度已用完，請稍後再試。':'AI 暫時無法回覆，請再試一次。'));
+  }
+  return r;
+}
 // Keep the whole plate visible. The standard icon cropper is offered separately.
 export async function photo(file) {
   if(!file?.type.startsWith('image/')||file.size>12582912)throw new Error('請選擇 12 MB 以內的餐點照片。');

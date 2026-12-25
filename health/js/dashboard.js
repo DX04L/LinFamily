@@ -1,6 +1,8 @@
-import {icon} from './icons.js?v=2';
-import {drawAvatar} from './avatar.js?v=2';
-import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=2';
+import {icon} from './icons.js?v=3';
+import {drawAvatar} from './avatar.js?v=3';
+import {level,week722} from './bp.js?v=1';
+import {followUps,sorted} from './reports.js?v=1';
+import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=3';
 
 export const $ = id=>document.getElementById(id);
 export const esc = value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -34,7 +36,7 @@ let colorMode;
 export function render({data,date,mode}) {
   const {profile:p,progress}=history(data,date), day=data.days[date]||{},t=totals(day);
   const isToday=date===today(),paused=activityPaused(data,date);
-  $('mode').innerHTML=(mode==='demo'?'示範模式':mode==='local'?'本機加密':'暫存模式')+icon('chevron-down');
+  $('mode').innerHTML=(mode==='demo'?'示範模式':mode==='local'?'本機加密':mode==='cloud'?'已同步':'暫存模式')+icon('chevron-down');
   const dark=document.documentElement.classList.contains('dark');
   $('theme').innerHTML=icon(dark?'sun':'moon');
   $('theme').title=dark?'切換為淺色':'切換為深色';
@@ -48,6 +50,7 @@ export function render({data,date,mode}) {
   $('weight').innerHTML=`<span class="wval"><span>目前體重</span><b>${fmt(p.weight)} <small>kg</small></b></span>
     <span class="wprogress"><span>${p.target&&p.weight?'目標進度 '+percent(progress,1):'設定體重目標'}</span>${track(progress,1)}</span>
     <span class="wval"><span>目標體重</span><b>${fmt(p.target)} <small>kg</small></b></span>${icon('chevron-right')}`;
+  vitals(data,date,p);
   const over=p.kcal&&p.kcal<t.kcal;
   $('budget').innerHTML=heading('utensils','飲食存摺','ledger',`<span class="note">${p.kcal?'參考量 '+fmt(p.kcal)+' kcal':'設定參考量'}</span>`)+
     `<div class="nutrition"><button class="ring ${over?'over':''}" data-act="energy">
@@ -62,6 +65,18 @@ export function render({data,date,mode}) {
   $('activity').innerHTML=heading('dumbbell',isToday?'今日運動':'當日運動','plan',`<span class="note">${paused?'已暫停':t.count?`已完成 <b>${t.done} / ${t.count}</b> 項`:''}</span>`)+
     (paused?action('plan','休息一下，確認安全再運動。','empty'):t.count?day.plan.slice(0,2).map((item,i)=>task(item,i)).join('')+
       (t.count>2?action('plan','另有 '+(t.count-2)+' 項 '+icon('chevron-right')):''):action(isToday?'coach':'plan',isToday?icon('plus')+' 和教練建立課表':'這天沒有安排運動','empty'));
+}
+// Fixed summary strip: the latest key numbers plus open follow-ups from checkups.
+function vitals(data,date,p) {
+  const bp=week722(data.days,date).all,last=sorted(data.checkups).at(-1),open=followUps(data.checkups).filter(f=>f.status!=='done');
+  const flagged=(key,value)=>{const x=last?.items.find(i=>i.key===key);return x?.flag&&x.value===value?['high',x.flag==='L'?'偏低':'偏高']:null;};
+  const bmi=p.weight&&p.height?number(p.weight/(p.height/100)**2):null;
+  const tile=(act,label,value,unit,state)=>`<button class="tile" data-act="${act}"><span>${label}</span><b>${value??'—'}<small>${value==null?'':unit}</small></b>${state?`<em class="badge ${state[0]}">${state[1]}</em>`:''}</button>`;
+  const l=level(bp);
+  $('vitals').innerHTML=tile('bp','血壓（7 日平均）',bp.sys===null?null:bp.sys+'/'+bp.dia,'mmHg',l?[l,{ok:'在目標內',high:'偏高',severe:'非常高'}[l]]:null)+
+    tile('checkup','LDL',p.ldl,'mg/dL',flagged('ldl',p.ldl))+tile('checkup','HbA1c',p.a1c,'%',flagged('a1c',p.a1c))+
+    tile('profile','BMI',bmi,'',bmi?(bmi>=24?['high',bmi>=27?'肥胖':'過重']:bmi<18.5?['high','過輕']:['ok','正常']):null)+
+    (open.length?`<button class="followbar" data-act="checkup">${icon('calendar-clock')}<span><b>${open.length} 項健檢追蹤未完成</b><small>${esc(open[0].title)}</small></span>${icon('chevron-right')}</button>`:'');
 }
 export function tip(day,p) {
   const t=totals(day);

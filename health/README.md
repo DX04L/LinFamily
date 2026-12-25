@@ -1,5 +1,29 @@
 # Vital-X｜第一版產品規格與可行性評估
 
+## 第二版（2026-12-25）：分頁、AI 核心、資料庫
+
+以下取代本文後段「獨立頁面」「本機加密為唯一保存方式」與「不做跨裝置同步」的描述，其餘第一版規則仍有效。
+
+|分頁|內容|AI 能改嗎|
+|---|---|---|
+|總覽 `#`|身體分身、飲食、運動、血壓／LDL／HbA1c／BMI、健檢追蹤|否，版面固定|
+|飲食 `#ledger`|中西目標、AI 計畫區、頁內飲食助理、舌照、餐點紀錄|計畫區塊與目標|
+|運動 `#plan`|中西目標、AI 計畫區、頁內運動教練、今日課表|計畫區塊、目標、今日課表|
+|血壓 `#bp`|Medisana 藍牙接收、手動輸入、722 平均、趨勢|否|
+|健檢 `#checkup`|原始檔、逐年比較、關鍵字查詢、待追蹤|只抄寫報告，存入前由本人核對|
+
+**AI 如何改介面**　模型只回傳固定種類的操作（put／remove／order／goals／plan）與區塊（checklist／week／meals／note／metric／tongue）。伺服器與瀏覽器用同一份 `js/board.js` 驗證，不接受 HTML。每次修改可復原，最多五步。餐點與體重只是草稿，按確認才記錄。涉及停藥、劑量、斷食或極低熱量的回覆整份捨棄。首次使用需同意，傳出內容見 `aiContext()`，不含姓名、帳號、院所。
+
+**資料**　Google 登入（Firebase popup，LF-000001），`users/darren` 由三個 Owner 帳號共用：`health/main`、`health/m-YYYY-MM`、`health/c-報告`、`health_photos`、`health_files`（原始檔切成 850 KB 分段）。每份文件有 `rev`，在 transaction 內比對，舊畫面不能覆蓋新資料，衝突時重新讀取再套用一次。寫入成功才更新畫面。刻意不開 Firestore 本機快取：健康資料不留在共用裝置，每次開啟約讀取「月份數＋報告數＋1」份文件。示範、暫存與本機加密模式保留，可把本機紀錄補進資料庫。
+
+**血壓計**　採藍牙標準 Blood Pressure Service（0x1810／0x2A35），已知 Medisana BU 570／575／584 使用此格式。iPhone／iPad 瀏覽器沒有網頁藍牙，需改用 Android 或電腦的 Chrome，或手動輸入。
+
+**個資**　本 repo 公開。真實健檢資料、報告與截圖不得放進 repo、PR 或測試。
+
+**發布**　先發布 `firestore.rules` 內 Vital-X 的三段規則，再合併。規則未發布時 App 會提示並停在示範資料。待實機驗收：正式 Google 登入、Firestore 讀寫、Gemini 回覆與 PDF 轉錄、實體血壓計。
+
+**下一步**　依一週實際使用決定：iPhone 接收血壓的方式、AI 主動每週回顧、Apple Health／Health Connect。
+
 **結論**　適合先在 LinFamily 站主帳號試用。第一版驗證「台灣外食是否能用一句話完成可修正紀錄」和「一週後是否仍願意打開」，不將體重或抽血改善當成軟體成效。產品名稱統一為 Vital-X。飲食存摺、運動課表和健康檔案分別使用 #ledger、#plan、#profile 獨立頁面。
 
 ## 產品與驗收

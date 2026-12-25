@@ -8,24 +8,23 @@
   <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css?v=1">
   <link rel="stylesheet" href="css/panels.css?v=1">
-  <link rel="stylesheet" href="css/vital.css?v=3">
+  <link rel="stylesheet" href="css/vital.css?v=4">
+  <link rel="stylesheet" href="css/workspace.css?v=1">
   <script src="../js/firebase-config.js?v=1" defer></script>
   <script src="../shared/navigation/share-url.v1.js?v=1" defer></script>
   <script src="../js/lf-menu.js?v=11" defer></script>
   <script defer src="js/menu.js?v=1"></script>
-  <script src="js/access.js?v=2" type="module"></script>
+  <script src="js/access.js?v=3" type="module"></script>
 </head>
 <body data-lf-share-url="https://linfamily.pages.dev/health/">
-  <section id="gate" style="text-align:center;padding:15vh 20px"><img src="icon.svg?v=2" width="54" alt=""><h2 style="justify-content:center;margin:16px">Vital-X</h2><p>正在確認 LinFamily 身分…</p><a href="../" target="_top" class="link">返回 LinFamily</a></section>
+  <section id="gate" style="text-align:center;padding:15vh 20px"><img src="icon.svg?v=2" width="54" alt=""><h2 style="justify-content:center;margin:16px">Vital-X</h2><p>正在確認 LinFamily 身分…</p><button id="login" class="primary" hidden>使用 Google 登入</button><br><a href="../" target="_top" class="link">返回 LinFamily</a></section>
   <div id="private" hidden>
   <header id="vx-menu" class="site" popover><div class="wrap">
     <div class="brand" data-lf-menu-trigger><img src="icon.svg?v=2" width="39" height="39" alt="">Vital-X</div>
-    <nav aria-label="功能">
-      <button class="selected" data-act="home" aria-current="page"><i data-icon="layout-grid"></i>今日總覽</button>
-      <button data-act="ledger"><i data-icon="utensils"></i>飲食存摺</button>
-      <button data-act="plan"><i data-icon="dumbbell"></i>運動課表</button>
-      <button data-act="profile"><i data-icon="file-heart"></i>健康檔案</button>
-    </nav>
+    <div class="vxlinks">
+      <button data-act="profile"><i data-icon="user-round"></i>健康檔案與參考量</button>
+      <button data-act="week"><i data-icon="chart-no-axes-column"></i>每週回顧</button>
+    </div>
     <div class="tools">
       <button data-act="settings">紀錄模式</button>
       <button id="theme" class="icon" data-act="theme"></button>
@@ -42,6 +41,13 @@
       </div>
       <button class="week" data-act="week" aria-label="每週回顧" title="每週回顧"><i data-icon="chart-no-axes-column"></i><span>每週回顧</span><i data-icon="chevron-right"></i></button>
     </section>
+    <nav class="tabs" aria-label="分頁">
+      <button class="selected" data-act="home" aria-current="page"><i data-icon="layout-grid"></i>總覽</button>
+      <button data-act="ledger"><i data-icon="utensils"></i>飲食</button>
+      <button data-act="plan"><i data-icon="dumbbell"></i>運動</button>
+      <button data-act="bp"><i data-icon="heart-pulse"></i>血壓</button>
+      <button data-act="checkup"><i data-icon="file-heart"></i>健檢</button>
+    </nav>
     <section id="page" hidden></section>
     <div class="dashboard">
       <section class="twin card">
@@ -59,6 +65,7 @@
       <section id="portfolio" class="card box"></section>
       <section id="activity" class="card box"></section>
     </div>
+    <section id="vitals" class="vitals" aria-label="重點數值"></section>
     <div class="actions">
       <button class="primary" data-act="meal"><i data-icon="camera"></i>記錄飲食</button>
       <button class="advisor" data-act="ask"><i data-icon="sparkles"></i>AI 健康顧問</button>
