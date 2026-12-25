@@ -22,3 +22,4 @@ jobs:
           for f in tools/photo-measure/js/*.js; do node --check "$f"; done
           node tools/photo-measure/tests/geometry.test.cjs
           node tools/photo-measure/tests/calibration.test.cjs
+          node tools/photo-measure/tests/detect-ar.test.cjs

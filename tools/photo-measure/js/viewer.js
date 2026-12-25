@@ -75,7 +75,7 @@
         c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 3; c.stroke(); c.shadowBlur = 0;
       }
       c.setLineDash([]);
-      for (const p of pts) {
+      for (const p of shape.bare ? [] : pts) {
         c.beginPath(); c.arc(p.x, p.y, 7, 0, Math.PI * 2);
         c.fillStyle = 'rgba(255,255,255,.85)'; c.fill(); c.lineWidth = 2.5; c.stroke();
         c.beginPath(); c.arc(p.x, p.y, 1.5, 0, Math.PI * 2); c.fillStyle = shape.color; c.fill();

@@ -108,6 +108,11 @@
     return true;
   }
 
+  function inQuad(q, p) {
+    const side = i => { const a = q[i], b = q[(i + 1) % 4]; return Math.sign((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)); };
+    return Math.abs(side(0) + side(1) + side(2) + side(3)) === 4;
+  }
+
   /* Rectangle reference: maps image pixels onto the reference plane in millimetres. */
   function planeFromRect(taps, widthMm, heightMm) {
     if (!(widthMm > 0) || !(heightMm > 0)) return null;
@@ -139,5 +144,5 @@
     return (Math.round(mm) / 10).toFixed(1) + ' cm';
   }
 
-  return { dist, scaleFromLine, homography, applyH, orderCorners, isConvexQuad, planeFromRect, measure, lineError, formatLength };
+  return { dist, scaleFromLine, homography, applyH, orderCorners, isConvexQuad, inQuad, planeFromRect, measure, lineError, formatLength };
 });

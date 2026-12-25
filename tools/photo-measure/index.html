@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>照片量尺 · Photo Measure</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="css/photo-measure.css?v=2">
+<link rel="stylesheet" href="css/photo-measure.css?v=3">
 </head>
 <body>
 <header class="bar">
@@ -14,6 +14,7 @@
   <h1>照片量尺 <small>第一階段</small></h1>
   <label class="btn primary" for="pick">選照片</label>
   <label class="btn" for="shoot">拍照</label>
+  <button type="button" class="btn" id="arStart" hidden>AR</button>
   <input id="pick" type="file" accept="image/*" hidden>
   <input id="shoot" type="file" accept="image/*" capture="environment" hidden>
 </header>
@@ -41,6 +42,7 @@
 
     <p id="hint" class="hint" role="status" aria-live="polite"></p>
 
+    <button type="button" class="btn wide" id="manual" hidden>都不是，我自己點四個角</button>
     <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
 
     <fieldset class="ref">
@@ -69,28 +71,56 @@
 
     <ol id="results" class="results" aria-label="量測結果"></ol>
 
+    <section id="arPanel" hidden>
+      <h2>AR 量測結果</h2>
+      <ol id="arResults" class="results"></ol>
+    </section>
+
     <details class="tips">
       <summary>怎樣量比較準</summary>
       <ul>
+        <li>照片裡有 A4 或信用卡時會自動找出來，點一下正確的那個就好。</li>
         <li><strong>按住照片不放</strong>會出現放大鏡，慢慢移動對準後放開，比直接點準很多。</li>
         <li>參考物越大越好。量 30 cm 以上的東西請用 A4，信用卡只適合小東西。</li>
         <li>參考物和要量的東西要在同一個平面（例如都貼在同一面牆）。不在同一平面會有誤差。</li>
         <li>用「參考矩形」點四個角，斜拍也能校正。四角點完會自動貼齊參考物的邊緣；沒貼準可以按「取消貼齊」或拖曳角點。</li>
         <li>請用相機原圖。裁切過或通訊軟體傳過的照片少了焦距資料，誤差會變大。</li>
         <li>± 是點選和焦距造成的誤差範圍，不包含「不在同一平面」的誤差。拖曳點可微調，兩指可縮放照片。</li>
-        <li>照片只在你的手機裡處理，不會上傳。</li>
+        <li>AR 只在支援的 Android Chrome 出現，適合約 1 公尺以上或不方便放參考物的地方。小東西用照片比較準。</li>
+        <li>照片和相機畫面只在你的手機裡處理，不會上傳。</li>
       </ul>
     </details>
   </section>
 </main>
 
+<div id="ar" class="ar" hidden>
+  <canvas id="arCanvas" aria-hidden="true"></canvas>
+  <div class="ar-top">
+    <button type="button" class="btn" id="arExit">結束</button>
+    <span id="arMode" class="ar-chip"></span>
+    <button type="button" class="btn" id="arCal"></button>
+  </div>
+  <div class="ar-bottom">
+    <p id="arHint" role="status"></p>
+    <output id="arValue">—</output>
+    <div class="ar-row">
+      <button type="button" class="btn" id="arUndo">復原</button>
+      <button type="button" class="ar-add" id="arAdd" aria-label="放置量測點">＋</button>
+      <button type="button" class="btn" id="arKind"></button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="js/geometry.js?v=2"></script>
-<script src="js/exif.js?v=2"></script>
-<script src="js/pose.js?v=2"></script>
-<script src="js/refine.js?v=2"></script>
-<script src="js/viewer.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/geometry.js?v=3"></script>
+<script src="js/exif.js?v=3"></script>
+<script src="js/pose.js?v=3"></script>
+<script src="js/refine.js?v=3"></script>
+<script src="js/viewer.js?v=3"></script>
+<script src="js/auto.js?v=3"></script>
+<script src="js/ar-math.js?v=3"></script>
+<script src="js/ar.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>
