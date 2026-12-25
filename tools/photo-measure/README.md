@@ -25,7 +25,9 @@
 | 瀏覽器支援 WebXR `immersive-ar` | 右上出現「AR」。先是純 AR（M3）；用 A4 或信用卡校正後變成融合模式（M1），校正失敗就維持 M3 並提示 |
 | 其他（含 iPhone） | 只有照片量測（M2） |
 
-照片量測會自動找 A4 和信用卡，由使用者點選確認；找不到就手動點四個角。
+照片量測的流程：先問照片裡有哪個參考物（A4、信用卡、其他、都沒有），再框出最像的 1 到 3 個讓使用者點選，最後量兩點。偵測只會找「形狀像」的東西，牆板和海報也會中，所以一定先問、再確認，並顯示推算的拍攝距離讓使用者判斷。
+
+A4 和信用卡同時入鏡時會自動做準度檢查。結果可填捲尺值，並匯出一張測試紀錄圖片。
 
 ## AR 誤差
 
@@ -48,6 +50,8 @@
 | `js/refine.js` | 角點貼齊參考物邊緣 |
 | `js/detect.js`、`js/detect-worker.js`、`js/auto.js` | 自動找 A4 與信用卡（在 Worker 執行） |
 | `js/ar.js`、`js/ar-math.js` | WebXR 量測介面與數學 |
+| `js/ar-panel.js` | AR 按鈕與結果清單 |
+| `js/report.js` | 捲尺比較與測試紀錄圖片 |
 | `js/viewer.js` | 畫布：顯示照片、點選、按住對準、拖曳、放大鏡、縮放平移 |
 | `js/app.js` | 介面狀態與設定（`localStorage` key：`photoMeasure.v2.settings`） |
 | `tests/*.test.cjs` | 單元測試：`node tools/photo-measure/tests/geometry.test.cjs`、`calibration.test.cjs`、`detect-ar.test.cjs` |
