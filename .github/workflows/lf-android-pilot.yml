@@ -1,0 +1,51 @@
+name: LF Android Pilot
+on:
+  push:
+    branches: ['feature/lf-android-shell']
+    paths: ['android/**', '.github/workflows/lf-android-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: android-actions/setup-android@v3
+      - name: SDK and deterministic checks
+        run: |
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+          python3 -m py_compile android/scripts/assetlinks.py
+          python3 - <<'PY'
+          import json, subprocess, tempfile
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          for p in Path('android/app/src/main').rglob('*.xml'):
+              ET.parse(p)
+          with tempfile.TemporaryDirectory() as d:
+              path = Path(d) / 'assetlinks.json'
+              subprocess.run(['python3','android/scripts/assetlinks.py','ab'*32,'--out',str(path)],check=True)
+              assert json.loads(path.read_text())[0]['target']['package_name'] == 'com.linfamily.app'
+              assert subprocess.run(['python3','android/scripts/assetlinks.py','invalid','--out',str(path)],capture_output=True).returncode != 0
+          PY
+      - name: Build debug pilot and lint
+        run: gradle -p android --no-daemon :app:assembleDebug :app:lintDebug
+      - name: Verify APK signature and application ID
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "package: name='com.linfamily.app.pilot'"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lf-android-pilot
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
