@@ -370,6 +370,54 @@
       "term": "b",
       "exam": "final",
       "status": "selected-handwritten-answer-checked"
+    },
+    "sciTaozijiao113mid": {
+      "school": "新北桃子腳國小",
+      "year": 113,
+      "edition": "翰林",
+      "term": "a",
+      "exam": "mid",
+      "status": "selected-handwritten-answer-checked"
+    },
+    "sciCaogang111mid": {
+      "school": "彰化草港國小",
+      "year": 111,
+      "edition": "翰林",
+      "term": "a",
+      "exam": "mid",
+      "status": "text-evidence-only"
+    },
+    "sciDahu109mid": {
+      "school": "臺中大湖國小",
+      "year": 109,
+      "edition": "翰林",
+      "term": "a",
+      "exam": "mid",
+      "status": "text-evidence-only"
+    },
+    "socTaozijiao112mid": {
+      "school": "新北桃子腳國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "text-evidence-only"
+    },
+    "socHeshun114mid": {
+      "school": "臺南和順國小",
+      "year": 114,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "text-evidence-only"
+    },
+    "socYuanlin111mid": {
+      "school": "彰化員林國小",
+      "year": 111,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "mid",
+      "status": "text-evidence-only"
     }
   },
   "units": {
@@ -4571,6 +4619,371 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-01",
+        "parentPatternId": "sci-a-u1-stem-types",
+        "skill": "依莖的特徵分類",
+        "level": 1,
+        "q": "路邊小草的莖又細又柔軟。它屬於哪一種莖？",
+        "opts": [
+          "木本莖",
+          "藤本莖",
+          "草本莖",
+          "地下根"
+        ],
+        "a": 2,
+        "ex": "莖又細又柔軟的是草本莖；粗大堅硬的是木本莖；會攀爬或纏繞的是藤本莖。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113mid",
+            "locator": "一21"
+          },
+          {
+            "source": "sci112mid",
+            "locator": "八"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-02",
+        "parentPatternId": "sci-a-u1-plant-use",
+        "skill": "分辨植物製品",
+        "level": 1,
+        "q": "下面哪一樣東西的材料不是植物？",
+        "opts": [
+          "羊毛圍巾",
+          "竹編籃子",
+          "木頭椅子",
+          "棉布上衣"
+        ],
+        "a": 0,
+        "ex": "羊毛來自動物。竹籃用竹子、椅子用木材、棉布用棉花做成，材料都是植物。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "六"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-03",
+        "parentPatternId": "sci-a-u1-flower",
+        "skill": "花各部位的作用",
+        "level": 1,
+        "q": "花的哪個部位常有鮮豔的顏色，能吸引昆蟲飛過來？",
+        "opts": [
+          "花萼",
+          "葉柄",
+          "鬚根",
+          "花瓣"
+        ],
+        "a": 3,
+        "ex": "花瓣通常最醒目，鮮豔的顏色可以吸引昆蟲來幫忙傳播花粉。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111mid",
+            "locator": "三6(4)"
+          },
+          {
+            "source": "sci112mid",
+            "locator": "二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-04",
+        "parentPatternId": "sci-a-u1-leaf-function",
+        "skill": "葉子厚的好處",
+        "level": 1,
+        "q": "有些植物的葉子又厚又多汁。這樣的葉子對植物有什麼幫助？",
+        "opts": [
+          "可以抓緊土壤",
+          "可以儲存水分",
+          "可以產生花粉",
+          "可以長出樹幹"
+        ],
+        "a": 1,
+        "ex": "厚厚的葉子裡存了許多水，比較久沒下雨時，植物也不容易缺水。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113mid",
+            "locator": "二1A"
+          },
+          {
+            "source": "sci112mid",
+            "locator": "二2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-05",
+        "parentPatternId": "sci-a-u1-observe",
+        "skill": "安全的觀察方法",
+        "level": 1,
+        "q": "觀察不認識的植物時，哪一個做法最危險？",
+        "opts": [
+          "用眼睛看葉子的顏色",
+          "用尺量葉子的長度",
+          "摘下葉子放進嘴裡嘗",
+          "用鉛筆畫下葉子的形狀"
+        ],
+        "a": 2,
+        "ex": "不認識的植物可能有毒，不可以用嘴巴嘗。看、量和畫下來，都是安全的觀察方法。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "三"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-06",
+        "parentPatternId": "sci-a-u1-leaf-function",
+        "skill": "葉子尾尖的好處",
+        "level": 2,
+        "q": "雨很多的地方，有一種樹的葉子末端又細又長，像一條小尾巴。它對植物最可能有什麼幫助？",
+        "opts": [
+          "讓雨水很快流走",
+          "讓雨水留在葉面上",
+          "讓葉子抓住樹枝",
+          "讓動物看不到樹"
+        ],
+        "a": 0,
+        "ex": "細長的尾尖可以幫助排水，雨水順著尾尖流下去，不會積在葉子上。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "二8"
+          },
+          {
+            "source": "sciTaozijiao113mid",
+            "locator": "二1C"
+          },
+          {
+            "source": "sciCaogang111mid",
+            "locator": "二1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-07",
+        "parentPatternId": "sci-a-u1-leaf-arrangement",
+        "skill": "判斷葉序",
+        "level": 2,
+        "q": "一根枝條上，每個節只長一片葉子，而且左邊一片、右邊一片輪流長。這是哪一種葉序？",
+        "opts": [
+          "對生",
+          "輪生",
+          "叢生",
+          "互生"
+        ],
+        "a": 3,
+        "ex": "每個節只有一片葉子，交錯生長，叫做互生。每節兩片相對是對生，三片以上是輪生。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113mid",
+            "locator": "二9"
+          },
+          {
+            "source": "sci112mid",
+            "locator": "十"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-08",
+        "parentPatternId": "sci-a-u1-flower",
+        "skill": "花和果實的關係",
+        "level": 2,
+        "q": "小華每天觀察番茄。花瓣掉落以後，花中心的一個部位慢慢長大，變成小番茄。那是哪一個部位？",
+        "opts": [
+          "雄蕊",
+          "雌蕊",
+          "花瓣",
+          "花萼"
+        ],
+        "a": 1,
+        "ex": "雌蕊在花的中心，授粉後，雌蕊的一部分會發育成果實。雄蕊會產生花粉，但不會變成果實。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111mid",
+            "locator": "三6(3)"
+          },
+          {
+            "source": "sci112mid",
+            "locator": "一6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-09",
+        "parentPatternId": "sci-a-u1-seed-dispersal",
+        "skill": "動物幫忙傳播的順序",
+        "level": 2,
+        "q": "排出鳥類幫植物傳播種子的順序。甲：種子和糞便一起掉到別的地方。乙：小鳥吃下紅色的果實。丙：小鳥飛到遠處。",
+        "opts": [
+          "甲、乙、丙",
+          "丙、甲、乙",
+          "乙、丙、甲",
+          "乙、甲、丙"
+        ],
+        "a": 2,
+        "ex": "小鳥先吃下果實，再帶著肚子裡的種子飛到遠處，最後種子隨糞便掉落，就有機會在新的地方發芽。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113mid",
+            "locator": "二4"
+          },
+          {
+            "source": "sci112mid",
+            "locator": "一13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-10",
+        "parentPatternId": "sci-a-u1-observe",
+        "skill": "公平的測量方法",
+        "level": 2,
+        "q": "小組想比較校園裡三棵大樹的樹幹有多粗。哪一種量法最公平？",
+        "opts": [
+          "三棵都量離地面一樣高的地方",
+          "每棵都找最粗的地方來量",
+          "一棵量樹根，兩棵量樹枝",
+          "只用眼睛看，不用量"
+        ],
+        "a": 0,
+        "ex": "同一棵樹上下的粗細不同，所以要量離地面一樣高的位置，結果才能互相比較。",
+        "sourceEvidence": [
+          {
+            "source": "sci112mid",
+            "locator": "二3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-11",
+        "parentPatternId": "sci-a-u1-flower",
+        "skill": "判斷完全花",
+        "level": 3,
+        "q": "花萼、花瓣、雄蕊、雌蕊都有的花，叫做完全花。小安觀察一朵瓜類的花，有花萼、花瓣和雄蕊，找不到雌蕊。哪個判斷正確？",
+        "opts": [
+          "它有鮮豔的花瓣，所以是完全花",
+          "它有三個部位，所以是完全花",
+          "它沒有雌蕊，所以不算是花",
+          "它少了一個部位，是不完全花"
+        ],
+        "a": 3,
+        "ex": "完全花要四個部位都有。這朵花缺少雌蕊，所以是不完全花，但它仍然是花。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113mid",
+            "locator": "一24"
+          },
+          {
+            "source": "sci112mid",
+            "locator": "一9"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-12",
+        "parentPatternId": "sci-a-u1-leaf-arrangement",
+        "skill": "由葉子的排列推論好處",
+        "level": 3,
+        "q": "從樹的正上方往下看，上層和下層的葉子互相錯開，很少完全重疊。這樣的排列最主要的好處是什麼？",
+        "opts": [
+          "葉子掉落時會比較整齊",
+          "下層的葉子也能照到陽光",
+          "下雨時根不會吸到水",
+          "小鳥比較容易在上面築巢"
+        ],
+        "a": 1,
+        "ex": "葉子需要陽光。互相錯開生長，上層的葉子就不會把下層的光全部擋住。",
+        "sourceEvidence": [
+          {
+            "source": "sciTaozijiao113mid",
+            "locator": "一22、一23"
+          },
+          {
+            "source": "sciCaogang111mid",
+            "locator": "一13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u1-mid1225-13",
+        "parentPatternId": "sci-a-u1-observe",
+        "skill": "由樹形推論環境",
+        "level": 3,
+        "q": "海邊有一排樹，樹枝幾乎都朝陸地那一邊生長，面向大海的一邊很少枝葉。哪個解釋最合理？",
+        "opts": [
+          "樹木想離人們近一點",
+          "陸地那邊的太陽比較熱",
+          "長期受到海上吹來的強風影響",
+          "樹根被海浪搬到陸地去"
+        ],
+        "a": 2,
+        "ex": "海邊的風常從大海吹來，迎風面的枝葉不容易生長，背風面長得比較好，樹形就偏向陸地。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111mid",
+            "locator": "三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "sci-a-u2": [
@@ -5123,6 +5536,156 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u2-mid1225-01",
+        "parentPatternId": "sci-a-u2-mag-poles",
+        "skill": "磁極的數量",
+        "level": 1,
+        "q": "一根完整的長條形磁鐵，有幾個磁極？",
+        "opts": [
+          "兩個",
+          "一個",
+          "三個",
+          "沒有"
+        ],
+        "a": 0,
+        "ex": "長條形磁鐵的兩端各有一個磁極，一個是 N 極，一個是 S 極。",
+        "sourceEvidence": [
+          {
+            "source": "sciDahu109mid",
+            "locator": "一9–15；二9–15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-mid1225-02",
+        "parentPatternId": "sci-a-u2-compass",
+        "skill": "指北針的用途",
+        "level": 1,
+        "q": "到山上健行時，帶指北針主要是為了做什麼？",
+        "opts": [
+          "測量氣溫",
+          "計算時間",
+          "量出高度",
+          "找出方向"
+        ],
+        "a": 3,
+        "ex": "指北針的指針靜止時會指向南北方向，可以幫助我們辨認方向。",
+        "sourceEvidence": [
+          {
+            "source": "sciDahu109mid",
+            "locator": "五1–4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-mid1225-03",
+        "parentPatternId": "sci-a-u2-mag-attract",
+        "skill": "認識相斥",
+        "level": 1,
+        "q": "把兩塊磁鐵慢慢靠近，覺得它們好像互相推開。這種現象叫做什麼？",
+        "opts": [
+          "相吸",
+          "相斥",
+          "溶解",
+          "融化"
+        ],
+        "a": 1,
+        "ex": "兩塊磁鐵相同的磁極互相靠近時，會互相推開，叫做相斥。",
+        "sourceEvidence": [
+          {
+            "source": "sciDahu109mid",
+            "locator": "四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-mid1225-04",
+        "parentPatternId": "sci-a-u2-mag-attract",
+        "skill": "環形磁鐵的變化",
+        "level": 3,
+        "q": "兩個環形磁鐵套在同一根木棒上，上面那個浮在空中。把上面那個翻過來再套回去，最可能看到什麼？",
+        "opts": [
+          "上面的浮得比原來更高",
+          "兩個都失去磁力，滾到桌上",
+          "上面的掉下來，兩個吸在一起",
+          "和原來一樣，仍然浮在空中"
+        ],
+        "a": 2,
+        "ex": "原來浮起來，是因為相同的磁極相對而相斥。翻面以後變成不同的磁極相對，就會相吸。",
+        "sourceEvidence": [
+          {
+            "source": "sciDahu109mid",
+            "locator": "四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-mid1225-05",
+        "parentPatternId": "sci-a-u2-compass",
+        "skill": "找出影響指北針的原因",
+        "level": 3,
+        "q": "同一個指北針，放在操場時指針指向學校大門。拿到小明的桌上，指針卻轉向他的鉛筆盒。哪個原因最合理？",
+        "opts": [
+          "鉛筆盒上有磁鐵",
+          "教室裡沒有太陽",
+          "桌子比操場還高",
+          "小明的鉛筆太長"
+        ],
+        "a": 0,
+        "ex": "指北針的指針是小磁鐵，靠近別的磁鐵就會受影響。使用時要離磁鐵遠一點。",
+        "sourceEvidence": [
+          {
+            "source": "sciDahu109mid",
+            "locator": "五1–4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u2-mid1225-06",
+        "parentPatternId": "sci-a-u2-mag-material",
+        "skill": "用磁鐵分類回收物",
+        "level": 3,
+        "q": "回收站有一堆混在一起的鐵罐和鋁罐。工作人員用大磁鐵靠近它們。哪個結果最合理？",
+        "opts": [
+          "鋁罐被吸起，鐵罐留在原地",
+          "只要是金屬罐，全部都被吸起",
+          "顏色亮的罐子才會被吸起",
+          "鐵罐被吸起，鋁罐留在原地"
+        ],
+        "a": 3,
+        "ex": "磁鐵能吸引鐵，不能吸引鋁。不是所有的金屬都能被磁鐵吸起，和顏色也沒有關係。",
+        "sourceEvidence": [
+          {
+            "source": "sciDahu109mid",
+            "locator": "一9–15；二9–15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-a-u1": [
@@ -5675,6 +6238,457 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-01",
+        "parentPatternId": "soc-a-u1-family-relatives",
+        "skill": "親屬稱謂",
+        "level": 1,
+        "q": "媽媽的妹妹，我們通常怎麼稱呼？",
+        "opts": [
+          "姑姑",
+          "阿姨",
+          "嬸嬸",
+          "伯母"
+        ],
+        "a": 1,
+        "ex": "媽媽的姐妹稱為阿姨。姑姑是爸爸的姐妹，嬸嬸是叔叔的太太，伯母是伯伯的太太。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "三(二)2"
+          },
+          {
+            "source": "socWende112mid",
+            "locator": "三2(7)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-02",
+        "parentPatternId": "soc-a-u1-family-protect",
+        "skill": "認識求助專線",
+        "level": 1,
+        "q": "在家裡受到暴力傷害時，可以撥打哪一支保護專線？",
+        "opts": [
+          "117",
+          "165",
+          "113",
+          "1950"
+        ],
+        "a": 2,
+        "ex": "113 是保護專線，受到家庭暴力時可以撥打求助，也可以告訴老師。117 是報時，165 是反詐騙，1950 是消費者服務。",
+        "sourceEvidence": [
+          {
+            "source": "socWende112mid",
+            "locator": "二16"
+          },
+          {
+            "source": "socWende113mid",
+            "locator": "二9"
+          },
+          {
+            "source": "socAnhe112mid",
+            "locator": "二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-03",
+        "parentPatternId": "soc-a-u1-family-money",
+        "skill": "分辨收入和支出",
+        "level": 1,
+        "q": "下面哪一項是家庭的收入？",
+        "opts": [
+          "媽媽每個月領的薪水",
+          "爸爸到市場買的青菜",
+          "奶奶看醫生付的費用",
+          "哥哥搭公車付的車錢"
+        ],
+        "a": 0,
+        "ex": "工作領到的薪水是收入。買菜、看醫生、搭車都要付錢，是支出。",
+        "sourceEvidence": [
+          {
+            "source": "socWende113mid",
+            "locator": "二12"
+          },
+          {
+            "source": "socHeshun114mid",
+            "locator": "三2"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-04",
+        "parentPatternId": "soc-a-u1-family-change",
+        "skill": "家庭人數增加",
+        "level": 1,
+        "q": "下面哪一件事會讓家裡的成員變多？",
+        "opts": [
+          "全家出國旅行",
+          "姐姐參加夏令營",
+          "爺爺因病過世",
+          "媽媽生下弟弟"
+        ],
+        "a": 3,
+        "ex": "有新生兒，家庭成員就增加了。旅行和夏令營只是暫時離家，家人過世則會讓成員減少。",
+        "sourceEvidence": [
+          {
+            "source": "socTaozijiao112mid",
+            "locator": "三2"
+          },
+          {
+            "source": "socWende112mid",
+            "locator": "三1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-05",
+        "parentPatternId": "soc-a-u1-family-change",
+        "skill": "分辨組成有沒有改變",
+        "level": 2,
+        "q": "下面哪一件事不會改變家庭的組成成員？",
+        "opts": [
+          "爸媽收養一個小妹妹",
+          "哥哥離家到外縣市讀大學",
+          "叔叔結婚，嬸嬸搬進來住",
+          "家裡的長輩過世了"
+        ],
+        "a": 1,
+        "ex": "到外地讀書只是住的地方不同，哥哥仍然是家裡的成員。收養、結婚、過世都會改變家庭的組成。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "三(六)"
+          },
+          {
+            "source": "socYuanlin111mid",
+            "locator": "二8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-06",
+        "parentPatternId": "soc-a-u1-family-relatives",
+        "skill": "分辨堂親和表親",
+        "level": 2,
+        "q": "小安十歲，姑姑的兒子十二歲。小安應該怎麼稱呼他？",
+        "opts": [
+          "堂哥",
+          "表弟",
+          "表哥",
+          "堂弟"
+        ],
+        "a": 2,
+        "ex": "姑姑的孩子是表親，年紀比小安大，所以稱為表哥。伯伯、叔叔的孩子才是堂親。",
+        "sourceEvidence": [
+          {
+            "source": "socYuanlin111mid",
+            "locator": "二10"
+          },
+          {
+            "source": "socAnhe112mid",
+            "locator": "二5、三(二)4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-07",
+        "parentPatternId": "soc-a-u1-family-names",
+        "skill": "名字裡的期望",
+        "level": 2,
+        "q": "爺爺把小孫女取名叫「康寧」。這個名字最可能表達什麼期望？",
+        "opts": [
+          "身體健康，生活平安",
+          "跑步飛快，得到冠軍",
+          "長得很高，力氣很大",
+          "賺很多錢，買大房子"
+        ],
+        "a": 0,
+        "ex": "「康」有健康的意思，「寧」有平安、安定的意思。名字裡常有家人的祝福。",
+        "sourceEvidence": [
+          {
+            "source": "socYuanlin111mid",
+            "locator": "二4"
+          },
+          {
+            "source": "socZhutang111mid",
+            "locator": "四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-08",
+        "parentPatternId": "soc-a-u1-family-names",
+        "skill": "尊重不同的命名方式",
+        "level": 2,
+        "q": "新同學說：「我是原住民族，我的名字後面接的是媽媽的名字。」哪一種回應最適當？",
+        "opts": [
+          "名字一定要有姓，你應該改掉",
+          "這樣太難記了，我幫你取個綽號",
+          "只有跟爸爸姓才是正確的",
+          "謝謝你告訴我，這種命名方式很特別"
+        ],
+        "a": 3,
+        "ex": "不同族群有不同的命名方式，有些原住民族會把父親或母親的名字接在自己的名字後面，我們要尊重。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "二4"
+          },
+          {
+            "source": "socTaozijiao112mid",
+            "locator": "一4"
+          },
+          {
+            "source": "socYuanlin111mid",
+            "locator": "一9"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-09",
+        "parentPatternId": "soc-a-u1-family-care",
+        "skill": "從古代故事學孝順",
+        "level": 2,
+        "q": "古代的黃香，夏天幫父親把床鋪搧涼，冬天先替父親把被子睡暖。現在的我們最應該學習他的什麼？",
+        "opts": [
+          "每天一定要搧扇子",
+          "體貼父母的心意",
+          "冬天都不可以開暖氣",
+          "早一點上床睡覺"
+        ],
+        "a": 1,
+        "ex": "時代不同，孝順的方法可以不一樣，但是體貼、關心父母的心意值得學習。",
+        "sourceEvidence": [
+          {
+            "source": "socYuanlin111mid",
+            "locator": "一15、二6"
+          },
+          {
+            "source": "socHeshun114mid",
+            "locator": "二10"
+          },
+          {
+            "source": "socZhutang111mid",
+            "locator": "一11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-10",
+        "parentPatternId": "soc-a-u1-family-care",
+        "skill": "把關愛推廣到社會",
+        "level": 2,
+        "q": "我們可以把對家人的關愛，也用來對待社會上的其他人。下面哪一個例子最符合？",
+        "opts": [
+          "在家裡幫妹妹綁頭髮",
+          "把自己的房間打掃乾淨",
+          "在公車上讓座給孕婦",
+          "請媽媽買喜歡的玩具"
+        ],
+        "a": 2,
+        "ex": "孕婦不是自己的家人，讓座給她，就是把關愛推廣到社會。幫妹妹綁頭髮是對家人的關心。",
+        "sourceEvidence": [
+          {
+            "source": "socZhutang111mid",
+            "locator": "二3、二10"
+          },
+          {
+            "source": "socHeshun114mid",
+            "locator": "一13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-11",
+        "parentPatternId": "soc-a-u1-family-money",
+        "skill": "訂定儲蓄計畫",
+        "level": 3,
+        "q": "小哲想買一雙 900 元的直排輪。他已經存了 300 元，以後每個月可以存 100 元。照這個計畫，還要存幾個月才夠？",
+        "opts": [
+          "6 個月",
+          "3 個月",
+          "9 個月",
+          "12 個月"
+        ],
+        "a": 0,
+        "ex": "還差 900－300＝600 元，每個月存 100 元，要存 6 個月。買比較貴的東西，可以先訂儲蓄計畫。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "一15"
+          },
+          {
+            "source": "socZhutang111mid",
+            "locator": "一9"
+          },
+          {
+            "source": "socHeshun114mid",
+            "locator": "二18"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-12",
+        "parentPatternId": "soc-a-u1-family-relatives",
+        "skill": "由婚禮推論稱謂",
+        "level": 3,
+        "q": "小安去參加爸爸的妹妹的婚禮。婚禮以後，小安要怎麼稱呼新郎？",
+        "opts": [
+          "姨丈",
+          "舅舅",
+          "伯伯",
+          "姑丈"
+        ],
+        "a": 3,
+        "ex": "爸爸的妹妹是姑姑，姑姑的先生稱為姑丈。姨丈是阿姨的先生。",
+        "sourceEvidence": [
+          {
+            "source": "socTaozijiao112mid",
+            "locator": "三1(1)"
+          },
+          {
+            "source": "socAnhe112mid",
+            "locator": "三(二)3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-13",
+        "parentPatternId": "soc-a-u1-family-relatives",
+        "skill": "由家族關係推論稱謂",
+        "level": 3,
+        "q": "外婆有兩個孩子：小安的媽媽和一個兒子。這個兒子有一個女兒，今年五歲；小安今年九歲。小安要怎麼稱呼這個女孩？",
+        "opts": [
+          "堂妹",
+          "表妹",
+          "表姐",
+          "堂姐"
+        ],
+        "a": 1,
+        "ex": "外婆的兒子是小安的舅舅，舅舅的孩子是表親。女孩的年紀比小安小，所以是表妹。",
+        "sourceEvidence": [
+          {
+            "source": "socYuanlin111mid",
+            "locator": "二5、二7"
+          },
+          {
+            "source": "socTaozijiao112mid",
+            "locator": "三1(3)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-14",
+        "parentPatternId": "soc-a-u1-family-function",
+        "skill": "分辨家庭和學校的功能",
+        "level": 3,
+        "q": "甲：媽媽幫發燒的弟弟量體溫。乙：老師帶全班到禮堂聽演講。丙：家人一起聽妹妹說難過的事。哪些是家庭的功能？",
+        "opts": [
+          "甲和乙",
+          "乙和丙",
+          "甲和丙",
+          "甲、乙、丙"
+        ],
+        "a": 2,
+        "ex": "照顧生病的家人、互相安慰，都是家庭的功能。老師帶全班聽演講，是學校的功能。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "三(三)"
+          },
+          {
+            "source": "socTaozijiao112mid",
+            "locator": "三3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u1-mid1225-15",
+        "parentPatternId": "soc-a-u1-family-protect",
+        "skill": "幫助受傷害的同學",
+        "level": 3,
+        "q": "同學偷偷告訴你，他常常在家裡被打傷，還請你不要說出去。你應該怎麼做最能幫助他？",
+        "opts": [
+          "告訴老師，請大人來幫忙",
+          "替他保密，誰都不要說",
+          "叫他忍耐，不要惹家人生氣",
+          "自己去他家和他的家人理論"
+        ],
+        "a": 0,
+        "ex": "有人受到傷害時，安全最重要。告訴可以信任的大人，或撥打 113，才能真正幫助他。",
+        "sourceEvidence": [
+          {
+            "source": "socWende112mid",
+            "locator": "一19"
+          },
+          {
+            "source": "socTaozijiao112mid",
+            "locator": "一12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-a-u2": [
@@ -6202,6 +7216,292 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u2-mid1225-01",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "電動門的安全",
+        "level": 1,
+        "q": "學校的電動門正在慢慢關上，你還在門外。怎麼做最安全？",
+        "opts": [
+          "用最快的速度衝過去",
+          "用手把電動門推開",
+          "蹲下來從門下面鑽過去",
+          "停下來，等門不動了再說"
+        ],
+        "a": 3,
+        "ex": "電動門移動時可能會夾傷人，要在旁邊等門停止，再請警衛或老師幫忙。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe112mid",
+            "locator": "三(五)5"
+          },
+          {
+            "source": "socTaozijiao112mid",
+            "locator": "一10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-mid1225-02",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "遊戲器材損壞",
+        "level": 1,
+        "q": "下課時，你發現溜滑梯裂了一個洞。怎麼做才對？",
+        "opts": [
+          "自己找膠帶把洞黏起來",
+          "不玩，並且趕快告訴老師",
+          "叫同學先溜溜看會不會痛",
+          "小心一點，照樣溜下來"
+        ],
+        "a": 1,
+        "ex": "壞掉的器材可能讓人受傷，要先停止使用，告訴老師，也提醒同學不要靠近。",
+        "sourceEvidence": [
+          {
+            "source": "socHeshun114mid",
+            "locator": "三4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-mid1225-03",
+        "parentPatternId": "soc-a-u2-learn-diversity",
+        "skill": "認識校園學習場所",
+        "level": 1,
+        "q": "下課時想借一本故事書回家看，應該去學校的哪裡？",
+        "opts": [
+          "健康中心",
+          "電腦教室",
+          "圖書館",
+          "體育館"
+        ],
+        "a": 2,
+        "ex": "圖書館可以借書和看書。健康中心照顧受傷或不舒服的人，電腦教室可以查資料。",
+        "sourceEvidence": [
+          {
+            "source": "socZhutang111mid",
+            "locator": "四2"
+          },
+          {
+            "source": "socWende113mid",
+            "locator": "二11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-mid1225-04",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "遇到校園裡的陌生人",
+        "level": 1,
+        "q": "你看到一個不認識的人在教室外面走來走去。最適當的做法是什麼？",
+        "opts": [
+          "告訴老師或警衛",
+          "帶他參觀整個校園",
+          "大聲罵他，叫他離開",
+          "把自己的名字告訴他"
+        ],
+        "a": 0,
+        "ex": "不知道對方是誰時，不要自己靠近，應該請老師或警衛來處理。",
+        "sourceEvidence": [
+          {
+            "source": "socWende112mid",
+            "locator": "二1"
+          },
+          {
+            "source": "socAnhe112mid",
+            "locator": "三(五)6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-mid1225-05",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "處理積水",
+        "level": 2,
+        "q": "小美發現廁所門口的地上有一大灘水。下面哪一個做法最能保護大家？",
+        "opts": [
+          "踩幾下，讓水濺到旁邊去",
+          "假裝沒看到，趕快回教室",
+          "在水上鋪一張紙再走過去",
+          "提醒同學繞開，並告訴老師"
+        ],
+        "a": 3,
+        "ex": "積水容易讓人滑倒。先提醒別人小心，再告訴老師請人處理，才能避免有人受傷。",
+        "sourceEvidence": [
+          {
+            "source": "socZhutang111mid",
+            "locator": "二12"
+          },
+          {
+            "source": "socWende113mid",
+            "locator": "一9"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-mid1225-06",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "放學後不逗留",
+        "level": 2,
+        "q": "學校提醒大家，放學後不要自己留在校園裡玩。最主要的原因是什麼？",
+        "opts": [
+          "學校晚上要重新油漆",
+          "人少，發生意外時不容易求救",
+          "操場只能給老師使用",
+          "太晚回家，作業會變多"
+        ],
+        "a": 1,
+        "ex": "放學後校園裡的人變少，如果受傷或遇到危險，很難馬上找到人幫忙，家人也會擔心。",
+        "sourceEvidence": [
+          {
+            "source": "socHeshun114mid",
+            "locator": "二7"
+          },
+          {
+            "source": "socAnhe112mid",
+            "locator": "二13"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-mid1225-07",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "隱藏的危險地方",
+        "level": 2,
+        "q": "學校停車場平常很少有車，為什麼還是不能在那裡玩躲貓貓？",
+        "opts": [
+          "停車場的地面顏色比較深",
+          "停車場沒有電風扇，會很熱",
+          "車子隨時可能進出，駕駛看不到你",
+          "在那裡玩會吵到圖書館的人"
+        ],
+        "a": 2,
+        "ex": "躲在車子旁邊時，駕駛很難發現，車子一動就很危險。玩遊戲要到安全的場地。",
+        "sourceEvidence": [
+          {
+            "source": "socHeshun114mid",
+            "locator": "一19"
+          },
+          {
+            "source": "socAnhe112mid",
+            "locator": "一11"
+          },
+          {
+            "source": "socWende113mid",
+            "locator": "二7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-mid1225-08",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "拒絕陌生人的要求",
+        "level": 3,
+        "q": "放學時，一個不認識的人在校門口說：「我的東西太重了，可以跟我到車上幫忙搬嗎？」哪個做法既有禮貌又安全？",
+        "opts": [
+          "說「我幫你請警衛來」，不跟他走",
+          "助人最重要，馬上跟他去車上",
+          "請他先說出名字，再跟他去",
+          "叫同學一個人先跟他去看看"
+        ],
+        "a": 0,
+        "ex": "助人之前要先注意自己的安全。大人需要幫忙時，可以請警衛或老師協助，不要跟陌生人離開。",
+        "sourceEvidence": [
+          {
+            "source": "socHeshun114mid",
+            "locator": "一20"
+          },
+          {
+            "source": "socTaozijiao112mid",
+            "locator": "二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-mid1225-09",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "從紀錄找出要改善的地方",
+        "level": 3,
+        "q": "健康中心上個月的受傷紀錄：在走廊奔跑跌倒 8 人，在操場跌倒 3 人，在教室碰傷 1 人。學校最應該先做哪一件事？",
+        "opts": [
+          "把操場關起來不讓人使用",
+          "把教室的桌椅全部搬走",
+          "規定大家下課都不能走動",
+          "加強提醒走廊上不要奔跑"
+        ],
+        "a": 3,
+        "ex": "紀錄裡受傷最多的原因是在走廊奔跑，先改善這一項最有幫助。禁止所有活動並不合理。",
+        "sourceEvidence": [
+          {
+            "source": "socHeshun114mid",
+            "locator": "二13"
+          },
+          {
+            "source": "socAnhe112mid",
+            "locator": "二11"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u2-mid1225-10",
+        "parentPatternId": "soc-a-u2-learn-safety",
+        "skill": "校外遇到危險",
+        "level": 3,
+        "q": "小芸放學走路回家，發現有陌生人一直跟在後面。前面有一家便利商店，回家還要走十分鐘的小巷子。她最好怎麼做？",
+        "opts": [
+          "快跑進小巷子裡躲起來",
+          "走進便利商店，請店員幫忙",
+          "停下來問那個人要做什麼",
+          "假裝不知道，照樣走回家"
+        ],
+        "a": 1,
+        "ex": "便利商店有燈光、有店員，可以請人聯絡家人或報警。小巷子裡人少，遇到危險不容易求救。",
+        "sourceEvidence": [
+          {
+            "source": "socTaozijiao112mid",
+            "locator": "二4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-a-project": [
