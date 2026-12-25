@@ -170,6 +170,86 @@
       "term": "a",
       "exam": "mid",
       "status": "selected-answer-checked"
+    },
+    "sciCaogang111": {
+      "school": "彰化草港國小",
+      "year": 111,
+      "edition": "翰林",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-handwritten-answer-checked"
+    },
+    "socAnhe111": {
+      "school": "新北安和國小",
+      "year": 111,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socAnhe112": {
+      "school": "新北安和國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socTaozijiao112": {
+      "school": "新北桃子腳國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socTaiping112": {
+      "school": "臺北太平國小",
+      "year": 112,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "text-evidence-only"
+    },
+    "socHeshun113": {
+      "school": "臺南和順國小",
+      "year": 113,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-handwritten-answer-checked"
+    },
+    "socHeshun114": {
+      "school": "臺南和順國小",
+      "year": 114,
+      "edition": "未確認",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-handwritten-answer-checked"
+    },
+    "socHaidian110": {
+      "school": "臺南海佃國小",
+      "year": 110,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socXinsheng110": {
+      "school": "臺東新生國小",
+      "year": 110,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-answer-checked"
+    },
+    "socWende111": {
+      "school": "彰化文德國小",
+      "year": 111,
+      "edition": "康軒",
+      "term": "a",
+      "exam": "final",
+      "status": "selected-answer-checked"
     }
   },
   "units": {
@@ -873,6 +953,156 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u3-fin1225-01",
+        "parentPatternId": "sci-a-u3-air-space",
+        "skill": "空氣占有空間的生活例子",
+        "level": 1,
+        "q": "把扁扁的游泳圈吹得鼓鼓的，游泳圈裡面裝的是什麼？",
+        "opts": [
+          "水",
+          "棉花",
+          "空氣",
+          "沙子"
+        ],
+        "a": 2,
+        "ex": "吹氣時把空氣送進游泳圈，空氣占有空間，所以游泳圈鼓起來。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "一9、一10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-fin1225-02",
+        "parentPatternId": "sci-a-u3-wind-strength",
+        "skill": "從現象比較風力",
+        "level": 1,
+        "q": "下面哪一種情形，表示當時的風力最強？",
+        "opts": [
+          "小草的葉子輕輕動",
+          "大樹的樹枝一直用力搖晃",
+          "煙幾乎直直往上升",
+          "旗子垂下來，沒有飄動"
+        ],
+        "a": 1,
+        "ex": "風力越強，越能推動較大、較重的東西。樹枝一直用力搖晃，表示風力最強。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "一3、二9(1)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-fin1225-03",
+        "parentPatternId": "sci-a-u3-air-pollution",
+        "skill": "辨認空氣汙染來源",
+        "level": 1,
+        "q": "下面哪一項會讓空氣變髒？",
+        "opts": [
+          "在公園裡種樹",
+          "走路去上學",
+          "打開窗戶通風",
+          "工廠直接排放黑煙"
+        ],
+        "a": 3,
+        "ex": "工廠直接排放的黑煙會汙染空氣；種樹、走路、開窗通風都不會排出黑煙。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "一7"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-fin1225-04",
+        "parentPatternId": "sci-a-u3-wind-origin",
+        "skill": "由身體方位推論風向",
+        "level": 3,
+        "q": "小安面向北方站著，風從他的背後吹來，把帽子往前吹走。這時吹的是什麼風？",
+        "opts": [
+          "北風",
+          "東風",
+          "南風",
+          "西風"
+        ],
+        "a": 2,
+        "ex": "小安面向北方，背後就是南方。風從南方吹來，用風的來向命名，所以是南風。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "二9(2)、二11(3)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-fin1225-05",
+        "parentPatternId": "sci-a-u3-air-space",
+        "skill": "改變裝置後預測結果",
+        "level": 3,
+        "q": "杯底黏著乾紙團，把杯口朝下直直壓進水裡，紙團沒有濕。如果先在杯底鑽一個小洞，再把整個杯子用同樣方法壓進水裡，最可能看到什麼？",
+        "opts": [
+          "空氣還是留在杯子裡，紙團保持乾燥",
+          "空氣從小洞跑出去，水進到杯子裡，紙團濕了",
+          "水從小洞流出去，杯子裡完全沒有水",
+          "小洞讓杯子裡的空氣變多，水更進不來"
+        ],
+        "a": 1,
+        "ex": "沒有洞時，杯裡的空氣占著空間，水進不來。有了小洞，空氣可以跑出去，水就會進到杯子裡，把紙團弄濕。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "一6、二12"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u3-fin1225-06",
+        "parentPatternId": "sci-a-u3-air-compression",
+        "skill": "用刻度解釋空氣可壓縮",
+        "level": 3,
+        "q": "封住出口的注射筒裡有空氣，活塞停在 40 毫升。用力推，活塞移到 25 毫升；放手後，活塞又回到接近 40 毫升。哪個說法最合理？",
+        "opts": [
+          "有 15 毫升的空氣消失不見了",
+          "筒裡的空氣變成了水",
+          "空氣不占空間，所以刻度才會變小",
+          "空氣被壓縮，占的空間變小，但空氣沒有跑掉"
+        ],
+        "a": 3,
+        "ex": "空氣可以被壓縮，所以用力推時占的空間變小；放手後活塞能退回去，表示空氣還在筒裡。",
+        "sourceEvidence": [
+          {
+            "source": "sci113",
+            "locator": "一9、一10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "sci-a-u4": [
@@ -1575,6 +1805,181 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "sci-a-u4-fin1225-01",
+        "parentPatternId": "sci-a-u4-dissolve-use",
+        "skill": "辨認生活中的溶解",
+        "level": 1,
+        "q": "下面哪一件事利用了「溶解」？",
+        "opts": [
+          "用水沖掉拖鞋上的沙子",
+          "把洗衣粉加進水裡攪拌，再用來洗衣服",
+          "用湯匙撈出湯裡的青菜",
+          "用夾子把冰塊夾到杯子裡"
+        ],
+        "a": 1,
+        "ex": "洗衣粉在水中溶解後才方便清洗衣服。沖走沙子只是把沙子帶走，沙子沒有溶解。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111",
+            "locator": "二4、三6"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-fin1225-02",
+        "parentPatternId": "sci-a-u4-material-safety",
+        "skill": "安全觀察未知物質",
+        "level": 1,
+        "q": "杯子裡有一些白色粉末，沒有標示。想知道它是什麼，哪個做法最不安全？",
+        "opts": [
+          "先問老師可不可以觀察",
+          "隔著杯子看它的顏色和顆粒",
+          "直接用嘴巴嘗一嘗",
+          "請老師幫忙查是從哪裡拿來的"
+        ],
+        "a": 2,
+        "ex": "不知道是什麼的東西可能有危險，不可以用嘴巴嘗。應該先請老師確認安全，再用適當的方法觀察。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111",
+            "locator": "一8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-fin1225-03",
+        "parentPatternId": "sci-a-u4-dissolve-amount",
+        "skill": "讀溶解量紀錄",
+        "level": 1,
+        "q": "水量和水溫都相同時，小組記錄：食鹽最多完全溶解 5 平匙，砂糖最多完全溶解 12 平匙。哪一種溶解得比較多？",
+        "opts": [
+          "食鹽",
+          "兩種一樣多",
+          "兩種都不能溶解",
+          "砂糖"
+        ],
+        "a": 3,
+        "ex": "水量和水溫相同，又都用平匙計算，12 平匙比 5 平匙多，所以砂糖溶解得比較多。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111",
+            "locator": "一2、三4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-fin1225-04",
+        "parentPatternId": "sci-a-u4-dissolve-amount",
+        "skill": "公平測量加入的量",
+        "level": 2,
+        "q": "比較食鹽和砂糖的溶解量時，為什麼每次都要用平匙，不能隨便舀尖尖的一匙？",
+        "opts": [
+          "讓每一匙的量差不多，比較才公平",
+          "讓食鹽和砂糖溶解得更快",
+          "讓杯子裡的水溫變高",
+          "讓砂糖和食鹽變成同一種東西"
+        ],
+        "a": 0,
+        "ex": "每一匙的量如果忽多忽少，就不能只用匙數來比較。用平匙可以讓每次加入的量差不多。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111",
+            "locator": "三3(1)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-fin1225-05",
+        "parentPatternId": "sci-a-u4-dissolve-amount-water",
+        "skill": "由溶解結果反推條件",
+        "level": 3,
+        "q": "甲、乙兩杯水的溫度相同。甲杯剛好能完全溶解 5 平匙食鹽；乙杯也加了 5 平匙同樣的食鹽，攪拌很久，杯底還是有鹽粒。哪個推論最合理？",
+        "opts": [
+          "乙杯的水一定比甲杯多",
+          "乙杯的食鹽完全沒有溶解",
+          "乙杯的水可能比甲杯少",
+          "乙杯只要繼續攪拌，一定能全部溶解"
+        ],
+        "a": 2,
+        "ex": "水溫相同時，水量越少，能溶解的食鹽越少。乙杯溶不完同樣多的食鹽，可能是水比較少；攪拌很久仍有鹽粒，表示不是攪拌不夠。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111",
+            "locator": "二3、三4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-fin1225-06",
+        "parentPatternId": "sci-a-u4-dissolve-definition",
+        "skill": "溶解後物質仍在水中",
+        "level": 3,
+        "q": "一杯糖水太甜了，小米不想把糖水倒掉，只想讓它嘗起來沒那麼甜。哪個方法和理由都正確？",
+        "opts": [
+          "多攪拌幾下，因為糖會被攪到消失",
+          "加一些水，因為同樣多的糖分散在更多水裡",
+          "加一點蜂蜜，因為蜂蜜會把糖帶走",
+          "倒進大一點的空杯子，因為糖會變少"
+        ],
+        "a": 1,
+        "ex": "糖溶解後還在水裡，攪拌或換杯子都不會讓糖變少。加水後，同樣多的糖分散在更多水裡，嘗起來就沒那麼甜。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111",
+            "locator": "三9(2)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "sci-a-u4-fin1225-07",
+        "parentPatternId": "sci-a-u4-dissolve-rate-temp",
+        "skill": "檢查實驗是否公平",
+        "level": 3,
+        "q": "兩杯水量相同，各放一匙一樣的糖。冷水有攪拌，2 分鐘溶完；溫水沒有攪拌，5 分鐘溶完。小組說：「糖在冷水裡溶得比較快。」這個結論有什麼問題？",
+        "opts": [
+          "沒有問題，冷水本來就能讓糖溶得比較快",
+          "兩杯應該放不一樣多的糖，比較才公平",
+          "溫水沒有攪拌，所以裡面的糖沒有溶解",
+          "水溫和攪拌都不一樣，不能說是冷水讓糖溶得快"
+        ],
+        "a": 3,
+        "ex": "公平的實驗一次只改變一個條件。這裡水溫和攪拌都不同，不能判斷是冷水造成的；應該兩杯都攪拌，或兩杯都不攪拌，再比一次。",
+        "sourceEvidence": [
+          {
+            "source": "sciCaogang111",
+            "locator": "三3、三10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-a-u3": [
@@ -2495,6 +2900,85 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-fin1225-01",
+        "parentPatternId": "soc-a-u3-class-privacy",
+        "skill": "進入私人空間前先詢問",
+        "level": 1,
+        "q": "想進哥哥的房間拿東西，房門關著，應該先怎麼做？",
+        "opts": [
+          "直接把門打開走進去",
+          "躲在門外偷聽哥哥說話",
+          "敲門，等哥哥同意再進去",
+          "趁哥哥不注意時偷偷進去"
+        ],
+        "a": 2,
+        "ex": "家人之間也要尊重彼此的隱私。進別人的房間前先敲門，得到同意再進去。",
+        "sourceEvidence": [
+          {
+            "source": "socHaidian110",
+            "locator": "一2"
+          },
+          {
+            "source": "socHeshun113",
+            "locator": "三1(2)"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-fin1225-02",
+        "parentPatternId": "soc-a-u3-class-respect",
+        "skill": "誤會後修補關係",
+        "level": 3,
+        "q": "小晴的跳繩不見了，看到阿哲拿著同款的跳繩，就在全班面前說是他拿的。後來才知道，小晴把跳繩忘在器材室。哪個做法既能修補關係，也能避免再發生同樣的誤會？",
+        "opts": [
+          "在大家面前向阿哲道歉，以後先問清楚再下判斷",
+          "把跳繩收好，不讓阿哲知道已經找到了",
+          "送阿哲一包糖果，請他不要再提這件事",
+          "請同學轉告阿哲，下次不要買一樣的跳繩"
+        ],
+        "a": 0,
+        "ex": "小晴在全班面前說錯了，也應該在大家面前說清楚並道歉。以後先問清楚、找證據，才不會再誤會別人。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe111",
+            "locator": "五1–3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u3-fin1225-03",
+        "parentPatternId": "soc-a-u3-class-safety",
+        "skill": "辨認排擠也是欺負",
+        "level": 3,
+        "q": "連續好幾天，有人叫大家都不要跟小薇說話，也不讓她一起玩，但是沒有人打她。關於這件事，哪個說法正確？",
+        "opts": [
+          "沒有動手打人，就不算欺負",
+          "故意一直排擠別人也是欺負，應該告訴老師",
+          "這是小薇自己的事，和別人沒有關係",
+          "大家都這樣做，所以沒有關係"
+        ],
+        "a": 1,
+        "ex": "欺負不只有打人，故意一直排擠、孤立別人也會造成傷害。看到這種情形，要告訴老師或信任的大人。",
+        "sourceEvidence": [
+          {
+            "source": "socHeshun113",
+            "locator": "一11、二10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "soc-a-u4": [
@@ -3147,6 +3631,274 @@
         "freq": 0,
         "researchPriority": 1,
         "review": "original-curriculum-checked"
+      },
+      {
+        "id": "soc-a-u4-fin1225-01",
+        "parentPatternId": "soc-a-u4-school-responsibility",
+        "skill": "校規的作用",
+        "level": 1,
+        "q": "學校訂校規，主要是為了什麼？",
+        "opts": [
+          "讓老師可以少做一些工作",
+          "只用來管高年級的學生",
+          "維護安全和秩序，讓大家好好學習",
+          "讓同學下課時不能一起玩"
+        ],
+        "a": 2,
+        "ex": "校規可以維護校園的安全和秩序，也保障每個人學習的權利，所以每個年級都要遵守。",
+        "sourceEvidence": [
+          {
+            "source": "socTaozijiao112",
+            "locator": "一4"
+          },
+          {
+            "source": "socHeshun113",
+            "locator": "一18"
+          },
+          {
+            "source": "socHeshun114",
+            "locator": "二16"
+          },
+          {
+            "source": "socXinsheng110",
+            "locator": "一15、二14"
+          },
+          {
+            "source": "socTaiping112",
+            "locator": "一1、二10"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-fin1225-02",
+        "parentPatternId": "soc-a-u4-school-responsibility",
+        "skill": "分辨學生的責任",
+        "level": 2,
+        "q": "下列哪一件事，不是學生在學校應該負責的？",
+        "opts": [
+          "認真完成分配到的打掃工作",
+          "遵守校規和班級公約",
+          "和同學合作完成小組作業",
+          "自己動手修理故障的電燈"
+        ],
+        "a": 3,
+        "ex": "修理電燈有危險，要由學校的專門人員處理。學生發現故障時，告訴老師就可以了。",
+        "sourceEvidence": [
+          {
+            "source": "soc112",
+            "locator": "二10"
+          },
+          {
+            "source": "socHaidian110",
+            "locator": "二13"
+          },
+          {
+            "source": "socWende111",
+            "locator": "二6"
+          },
+          {
+            "source": "socAnhe111",
+            "locator": "二12"
+          },
+          {
+            "source": "socTaozijiao112",
+            "locator": "一3"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-fin1225-03",
+        "parentPatternId": "soc-a-u4-school-responsibility",
+        "skill": "用校規的目的判斷行為",
+        "level": 3,
+        "q": "校規規定走廊上不可以奔跑。快上課了，小宇怕遲到，在走廊上跑，差點撞到一年級的同學。哪個想法最合適？",
+        "opts": [
+          "為了不遲到，在走廊上跑是可以的",
+          "下次早一點回教室，準時又不會撞傷別人",
+          "一年級的同學應該自己趕快閃開",
+          "沒有真的撞到人，就沒有違反校規"
+        ],
+        "a": 1,
+        "ex": "規定不奔跑是為了保護大家的安全，不能因為趕時間就不遵守。早一點回教室，可以同時做到準時和安全。",
+        "sourceEvidence": [
+          {
+            "source": "socHeshun113",
+            "locator": "一18"
+          },
+          {
+            "source": "socTaiping112",
+            "locator": "一1"
+          },
+          {
+            "source": "socHeshun114",
+            "locator": "一4"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-fin1225-04",
+        "parentPatternId": "soc-a-u4-school-cooperation",
+        "skill": "團體活動的合作方式",
+        "level": 1,
+        "q": "拔河比賽時，同一隊的同學怎麼做，才能發揮合作的力量？",
+        "opts": [
+          "聽口令，大家一起用力拉",
+          "每個人想拉的時候才拉",
+          "只讓一個人拉，其他人聊天",
+          "一直責怪力氣比較小的同學"
+        ],
+        "a": 0,
+        "ex": "拔河需要全隊同時出力。大家聽口令、一起用力，才能發揮合作的力量。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe111",
+            "locator": "一16"
+          },
+          {
+            "source": "socHaidian110",
+            "locator": "一15"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-fin1225-05",
+        "parentPatternId": "soc-a-u4-school-service",
+        "skill": "認識為我們服務的人",
+        "level": 1,
+        "q": "在學校裡，警衛主要負責什麼工作？",
+        "opts": [
+          "幫受傷的同學包紮傷口",
+          "整理圖書館裡的書",
+          "教大家上音樂課",
+          "管理校門，維護校園安全"
+        ],
+        "a": 3,
+        "ex": "警衛管理校門、注意進出的人，維護校園的安全。包紮傷口是護理師的工作。",
+        "sourceEvidence": [
+          {
+            "source": "socAnhe111",
+            "locator": "四2"
+          },
+          {
+            "source": "socHeshun113",
+            "locator": "四1"
+          },
+          {
+            "source": "socTaozijiao112",
+            "locator": "四(二)1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-fin1225-06",
+        "parentPatternId": "soc-a-u4-school-equality",
+        "skill": "不因性別限制興趣",
+        "level": 1,
+        "q": "小傑是男生，他想參加學校的舞蹈社。哪一句話最合適？",
+        "opts": [
+          "男生不可以跳舞。",
+          "舞蹈社應該只收女生。",
+          "有興趣就去試試看，我支持你！",
+          "男生只能參加球類社團。"
+        ],
+        "a": 2,
+        "ex": "每個人都可以依照自己的興趣選擇活動，不應該因為性別受到限制。",
+        "sourceEvidence": [
+          {
+            "source": "soc112sl",
+            "locator": "二16"
+          },
+          {
+            "source": "socTaozijiao112",
+            "locator": "一8"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-fin1225-07",
+        "parentPatternId": "soc-a-u4-school-competition",
+        "skill": "判斷公平競爭的做法",
+        "level": 3,
+        "q": "跳繩比賽前，三位同學說出想法。小恩：「上次只差兩下，我們多練習默契。」小凱：「去看別班怎麼練，學他們的優點。」小齊：「把別班的繩子藏起來，我們就會贏。」哪些人的做法符合公平競爭？",
+        "opts": [
+          "小恩和小凱",
+          "小凱和小齊",
+          "小恩和小齊",
+          "三個人都符合"
+        ],
+        "a": 0,
+        "ex": "多練習、學習別人的優點，都是靠努力進步。把別班的繩子藏起來會妨礙別人比賽，不公平。",
+        "sourceEvidence": [
+          {
+            "source": "socWende111",
+            "locator": "七1"
+          },
+          {
+            "source": "socAnhe112",
+            "locator": "二21、二22"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
+      },
+      {
+        "id": "soc-a-u4-fin1225-08",
+        "parentPatternId": "soc-a-u4-school-service",
+        "skill": "依需要找到合適的處室",
+        "level": 3,
+        "q": "小芸發現洗手台的水龍頭壞了，水一直流；她的好朋友最近心情很差，想找人談談。除了告訴老師，這兩件事最適合分別找哪個處室幫忙？",
+        "opts": [
+          "水龍頭找輔導室，心情找總務處",
+          "水龍頭找總務處，心情找輔導室",
+          "兩件事都找健康中心",
+          "兩件事都找圖書館"
+        ],
+        "a": 1,
+        "ex": "總務處負責學校設備的維修；輔導室可以陪同學談談心裡的困擾。先弄清楚需要什麼幫助，再找合適的處室。",
+        "sourceEvidence": [
+          {
+            "source": "socTaozijiao112",
+            "locator": "二1"
+          },
+          {
+            "source": "socTaiping112",
+            "locator": "一11"
+          },
+          {
+            "source": "socHeshun113",
+            "locator": "四1"
+          }
+        ],
+        "kind": "original-derived",
+        "freq": 0,
+        "researchPriority": 1,
+        "review": "selected-answer-checked"
       }
     ],
     "sci-a-u1": [
@@ -9582,5 +10334,5 @@
       }
     ]
   },
-  "updated": "2026-12-12"
+  "updated": "2026-12-25"
 }
