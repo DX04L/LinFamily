@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const COZY = 'https://cozy-reader.darren710404.workers.dev';
-  const openSignedOut = () => location.replace(COZY + '/library');
+  const openSignedOut = () => location.replace(COZY + '/auth?entry=absent');
   const enter = async (user) => {
     if (!user) return openSignedOut();
     // Cozy Reader accepts only a token issued a moment ago, and each one only once.

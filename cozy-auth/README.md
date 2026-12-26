@@ -1,6 +1,7 @@
 # Opening Cozy Reader with the LF login
 
-The LF tile opens `https://cozy-reader.darren710404.workers.dev/auth?from=lf` in its own tab. That
+The LF tile opens `https://cozy-reader.darren710404.workers.dev/auth?from=lf`: in LF's frame
+(`open.html`) when its 開啟方式 is 站內開啟, in its own tab when it is 在瀏覽器另開. That
 page goes to LF's `/cozy-auth/`, which posts a fresh LF Firebase ID token to Cozy Reader's
 `/api/cozy/entry` and leaves. The tile must not open `/cozy-auth/` itself: it is inside the scope of
 the installed LF app, so Cozy Reader would load in LF's window under an address bar. LF decides nothing and
