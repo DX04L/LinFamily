@@ -3,8 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyOps, cleanBoard, cleanOps, toggleGoal, GOALS } from '../health/js/board.js';
 import { connect, level, parseMeasurement, sfloat, support, week722 } from '../health/js/bp.js';
-import { cleanReport, compare, followUps, search } from '../health/js/reports.js';
+import { cleanEvents, cleanReport, compare, followUps, partDate, putEvent, search, timeline } from '../health/js/reports.js';
 import { changes, createCloud, join, split, Conflict } from '../health/js/cloud.js';
+import { complete } from '../health/js/schema.js';
+import { aiContext } from '../health/js/workspace.js';
 
 const note = (id, t = 'x') => ({ id, type: 'note', title: id, text: t });
 
@@ -124,4 +126,23 @@ test('cloud documents round-trip, write only what changed and reject stale devic
   assert.deepEqual(new Uint8Array(await (await one.getFile(meta)).arrayBuffer()), bytes);
   store.delete(`users/darren/health_files/${meta.key}_1`);
   await assert.rejects(one.getFile(meta), /不完整/);
+});
+test('status updates sit beside the report, link to a finding and never edit its text', () => {
+  const r = cleanReport(report('2026-01-02', 90, { findings: [{ id: 'aa', title: '項目甲', advice: '建議甲' }, { id: 'bb', title: '項目乙' }] }));
+  const data = { events: [], checkups: { [r.id]: r } }, base = { kind: 'surgery', title: '示範手術', added: '2026-12-01' };
+  Object.assign(data, putEvent(data, { ...base, id: 'e1', date: '2026-03', report: r.id, finding: 'aa' }, 'done'));
+  Object.assign(data, putEvent(data, { ...base, id: 'e2', date: '', title: '沒有連結的更新' }, 'done'));
+  assert.deepEqual(data.checkups[r.id].findings.map(f => [f.title, f.advice, f.status]), [['項目甲', '建議甲', 'done'], ['項目乙', '', 'open']]);
+  assert.deepEqual(r.findings.map(f => f.status), ['open', 'open']);
+  Object.assign(data, putEvent(data, { ...data.events[0], title: '改過' }, undefined));
+  assert.deepEqual(timeline(data.events).map(e => e.title), ['沒有連結的更新', '改過']);
+  assert.equal(data.checkups[r.id].findings[0].status, 'done');
+  assert.deepEqual(['2026', '2026-12', '2026-12-10', '2026-13', '12/2026', null].map(partDate), ['2026', '2026-12', '2026-12-10', '', '', '']);
+  assert.deepEqual(cleanEvents([{ id: 'x', title: '<b>', kind: '__proto__' }, { id: 'x', title: '重複' }, { title: '沒有 id' }]).map(e => [e.title, e.kind]), [['＜b＞', 'other']]);
+  const kept = complete({ coach: {}, days: {}, events: data.events, checkups: data.checkups });
+  assert.deepEqual(join(split(kept)).events, data.events);
+  assert.deepEqual(complete({ coach: {}, days: {} }).events, []);
+  const seen = aiContext({ ...kept, events: [{ ...data.events[0], note: '某醫院' }] }, '2026-12-25', 'move');
+  assert.deepEqual(seen.updatesAfterCheckup, [{ date: '2026-03', kind: '手術', title: '改過', about: '項目甲' }]);
+  assert.deepEqual(seen.checkup.openFollowUps, ['項目乙']);
 });

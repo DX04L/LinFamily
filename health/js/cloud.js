@@ -4,7 +4,7 @@ const CDN = 'https://www.gstatic.com/firebasejs/10.8.0/';
 const OWNER = 'darren', PART = 850000;
 export const MAX_FILE = 10e6;
 export class Conflict extends Error {}
-export const PARTS = ['coach', 'goals', 'boards', 'undo', 'chats', 'consent'];
+export const PARTS = ['coach', 'goals', 'boards', 'undo', 'chats', 'events', 'consent'];
 
 function script(src) {
   return new Promise((resolve, reject) => {

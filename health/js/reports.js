@@ -15,6 +15,8 @@ export const CATALOG = {
 };
 export const MAIN = ['weight', 'waist', 'sysl', 'dial', 'fast', 'a1c', 'tc', 'ldl', 'hdl', 'tg', 'alt', 'crea', 'ua', 'vitd'];
 export const STATUS = {open: '待安排', booked: '已預約', done: '已完成'};
+// Later changes reported by the owner. The report itself is never edited.
+export const KINDS = {surgery: '手術', visit: '就診', test: '檢查結果', med: '用藥', other: '其他'};
 // Pointer to the original file kept in health_files.
 function cleanFile(f) {
   return typeof f?.key === 'string' && /^f-[a-z0-9-]{36}$/.test(f.key) && Number.isInteger(f.parts) && f.parts > 0 && f.parts <= 12 && Number.isInteger(f.size) &&
@@ -43,6 +45,28 @@ export function cleanReport(raw, id) {
   if (!items.length && !findings.length) return null;
   const file = cleanFile(raw.file);
   return {id: ident(id ?? raw.id) || 'r-' + date, date, clinic: text(raw.clinic, 40), items, findings, ...(file ? {file} : {})};
+}
+// Dates may be a year, a month or a day, because people often do not remember the exact day.
+export const partDate = value => typeof value === 'string' && /^\d{4}(-\d\d(-\d\d)?)?$/.test(value) && day((value + '-01-01').slice(0, 10)) ? value : '';
+export function cleanEvents(raw) {
+  const seen = new Set();
+  return rows(raw).slice(0, 200).map(e => {
+    const id = ident(e?.id), title = text(e?.title, 60), report = ident(e?.report), finding = ident(e?.finding);
+    if (!id || !title || seen.has(id)) return null;
+    seen.add(id);
+    return {id, date: partDate(e.date), kind: Object.hasOwn(KINDS, e.kind) ? e.kind : 'other', title, note: text(e.note, 300), added: day(e.added), ...(report && finding ? {report, finding} : {})};
+  }).filter(Boolean);
+}
+// Newest first. Undated entries fall back to the day they were entered.
+export const timeline = events => [...(events || [])].sort((a, b) => (b.date || b.added).localeCompare(a.date || a.added));
+// Adds or replaces one entry and sets the linked finding's progress. Returns the changed parts only.
+export function putEvent(data, event, status) {
+  const [clean] = cleanEvents([event]);
+  if (!clean) return {};
+  const old = data.events || [], out = {events: old.some(e => e.id === clean.id) ? old.map(e => e.id === clean.id ? clean : e) : [...old, clean]};
+  const report = clean.report && data.checkups?.[clean.report];
+  if (report && Object.hasOwn(STATUS, status)) out.checkups = {...data.checkups, [report.id]: {...report, findings: report.findings.map(f => f.id === clean.finding ? {...f, status} : f)}};
+  return out;
 }
 export const sorted = reports => Object.values(reports || {}).sort((a, b) => a.date.localeCompare(b.date));
 

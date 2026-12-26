@@ -5,7 +5,7 @@ import {details, fieldList, mealDetails, mini} from './details.js?v=3';
 import {activityPaused, fields, history, today, totals} from './model.js?v=3';
 import {GOALS, METRICS, applyOps, toggleGoal} from './board.js?v=1';
 import {lineChart} from './charts.js?v=1';
-import {followUps, sorted} from './reports.js?v=1';
+import {KINDS, followUps, sorted, timeline} from './reports.js?v=1';
 import {level, readings, week722} from './bp.js?v=1';
 import {coachAI, listen, photo} from './input.js?v=3';
 
@@ -40,6 +40,9 @@ export function aiContext(data, date, tab) {
     bloodPressure7days: bp.all.count ? {average: `${bp.all.sys}/${bp.all.dia} mmHg`, readings: bp.all.count} : null,
     checkup: last ? {date: last.date, abnormal: last.items.filter(x => x.flag).map(x => `${x.name} ${x.value ?? x.text} ${x.unit}`).slice(0, 30),
       openFollowUps: followUps(data.checkups).filter(f => f.status !== 'done').map(f => f.title).slice(0, 12)} : null,
+    // Titles only. Notes stay in the app because they may name a doctor or hospital.
+    updatesAfterCheckup: timeline(data.events).slice(0, 15).map(e => ({date: e.date || '日期未填', kind: KINDS[e.kind], title: e.title,
+      about: data.checkups?.[e.report]?.findings.find(f => f.id === e.finding)?.title || ''})),
     today: {meals: (day.meals || []).map(m => m.name), totals: (({kcal, fat, sugar, carbs}) => ({kcal, fat, sugar, carbs}))(totals(day)), exercise: (day.plan || []).map(p => ({name: p.name, detail: p.detail, done: p.done}))},
     exercisePaused: activityPaused(data, date)
   };
@@ -97,7 +100,7 @@ export function workspace(ctx) {
   }
   function assistant(tab, s) {
     const u = ui[tab], c = COPY[tab];
-    if (!app.data.consent) return `<div class="aihead">${icon('sparkles')}<h2>${c.name}</h2></div><div class="consent"><p>啟用後，你的訊息、目標、這個分頁的計畫，以及體重、血壓、飲食和健檢異常項目，會經 LinFamily 傳給 Google Gemini 產生回覆。不會傳送姓名、帳號或院所。</p>${action('ws-consent', '同意並啟用', 'primary')}</div>`;
+    if (!app.data.consent) return `<div class="aihead">${icon('sparkles')}<h2>${c.name}</h2></div><div class="consent"><p>啟用後，你的訊息、目標、這個分頁的計畫，以及體重、血壓、飲食、健檢異常項目和狀況更新的標題，會經 LinFamily 傳給 Google Gemini 產生回覆。不會傳送姓名、帳號或院所。</p>${action('ws-consent', '同意並啟用', 'primary')}</div>`;
     const talk = s.chat.length ? s.chat : [{from: 'ai', text: c.hello}];
     return `<div class="aihead">${icon('sparkles')}<h2>${c.name}</h2>${s.chat.length ? action('ws-clear', '清除對話') : ''}</div>
       <div class="talk" id="talk" aria-live="polite">${talk.map(m => `<div class="${m.from === 'ai' ? 'answer' : 'mine'}"><p>${esc(m.text)}</p></div>`).join('')}${u.busy ? '<div class="answer wait"><p>正在思考並調整計畫…</p></div>' : pending(u.pending)}</div>
