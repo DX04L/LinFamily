@@ -63,7 +63,7 @@ export async function coachAI(payload,signal) {
     headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({...payload,consent:true})});
   const r=await res.json().catch(()=>({}));
   if(!res.ok||!r.ok) {
-    const errors={401:'登入已過期，請重新登入。',403:'此服務僅限站主帳號。',413:'內容或檔案太大。',429:'問得有點快，請等一分鐘再試。'};
+    const errors={401:'登入已過期，請重新登入。',403:'此服務僅限 LinFamily 會員。',413:'內容或檔案太大。',429:'問得有點快，請等一分鐘再試。'};
     throw new Error(errors[res.status]||(r.why==='not_configured'?'尚未設定 AI 金鑰。':r.why==='quota'?'AI 今日額度已用完，請稍後再試。':'AI 暫時無法回覆，請再試一次。'));
   }
   return r;

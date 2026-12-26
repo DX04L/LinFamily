@@ -1,4 +1,4 @@
-// Google sign-in, then the LF server verifies the owner before any app code loads.
+// Google sign-in, then the LF server verifies the member before any app code loads.
 import {userForAI} from './input.js?v=3';
 import {firebaseHere,signIn} from './cloud.js?v=1';
 const gate=document.getElementById('gate'),note=gate.querySelector('p'),button=document.getElementById('login');
@@ -13,14 +13,15 @@ async function enter() {
   }
   const res=await fetch('../api/health',{headers:{Authorization:'Bearer '+await member.getIdToken()},cache:'no-store',redirect:'error'});
   if(res.status===401||res.status===403) {
-    note.textContent='這個帳號沒有 Vital-X 的使用權限，目前只開放站主。';
+    note.textContent='這個帳號不在 LinFamily 會員名單，請站主先加入，或換一個帳號。';
     await firebaseHere().catch(()=>{});
     button.textContent='換一個 Google 帳號';button.hidden=false;return;
   }
-  if(!res.ok||(await res.json()).ok!==true)throw Error();
+  const seat=res.ok?await res.json():null;
+  if(seat?.ok!==true||typeof seat.owner!=='boolean')throw Error();
   const {startCloud}=await import('./app.js?v=3');
   note.textContent='正在載入紀錄…';
-  await startCloud();
+  await startCloud({uid:member.uid,owner:seat.owner,email:member.email});
   gate.remove();
   document.getElementById('private').hidden=false;
   window.dispatchEvent(new Event('resize'));

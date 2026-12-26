@@ -9,8 +9,8 @@ export async function onRequestGet({request}) {
   const token=request.headers.get('Authorization')?.match(/^Bearer (\S+)$/i)?.[1];
   if(!token||token.length>8192)return fail(401,'missing_token');
   try {
-    const uid=await member(token);
-    return uid instanceof Response ? uid : reply({});
+    const who=await member(token);
+    return who instanceof Response ? who : reply({owner:who.owner});
   } catch {return fail(503,'auth_unavailable');}
 }
 
@@ -87,9 +87,10 @@ export async function onRequestPost({ request, env }) {
   if (!text && !image) return fail(400, 'bad_request');
   if (image !== undefined && (kind !== 'meal' || !validImage(image))) return fail(400, 'invalid_image');
 
-  let uid;
-  try { uid = await member(token); } catch { return fail(503, 'auth_unavailable'); }
-  if (uid instanceof Response) return uid;
+  let who;
+  try { who = await member(token); } catch { return fail(503, 'auth_unavailable'); }
+  if (who instanceof Response) return who;
+  const { uid } = who;
   const safe = guard(text);
   if (safe) return reply({ message: safe });
   if (!isAIConfigured(env)) return fail(503, 'not_configured');

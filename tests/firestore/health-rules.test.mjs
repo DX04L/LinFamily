@@ -15,7 +15,7 @@ before(async()=>{
  if(!marker.test(source))throw Error('owner marker not found');
  env=await initializeTestEnvironment({projectId:'demo-vital-x',firestore:{rules}});
  await env.clearFirestore();
- await env.withSecurityRulesDisabled(async c=>{for(const [e,role] of [['a@example.test','user'],['admin@example.test','admin']])await setDoc(doc(c.firestore(),'admin_users',e),{role,active:true});});
+ await env.withSecurityRulesDisabled(async c=>{for(const [e,role] of [['a@example.test','user'],['admin@example.test','admin']])await setDoc(doc(c.firestore(),'admin_users',e),{role,active:true});await setDoc(doc(c.firestore(),'admin_users','off@example.test'),{role:'user',active:false});await setDoc(doc(c.firestore(),'school_users','stranger@example.test'),{role:'student',active:true});});
 });
 after(async()=>{await env?.cleanup()});
 test('three owner accounts share one record, with rev and shape enforced',async()=>{
@@ -43,7 +43,22 @@ test('photos and original files: owner only, bounded, append and delete only',as
  await assertFails(setDoc(at(db,'f-2_0','health_files'),{...part,report:'f-2',data:Bytes.fromUint8Array(new Uint8Array(900001))}));
  await assertSucceeds(deleteDoc(at(db,'f-1_0','health_files')));
 });
-test('members, site admins, unverified and signed-out visitors are refused everywhere',async()=>{
+test('each member has a private record that no other account can open',async()=>{
+ const a=user('a@example.test'),mine={...body(1)};
+ await assertSucceeds(setDoc(at(a,'main','health','a@example.test'),mine));
+ await assertSucceeds(getDocs(collection(a,'users','a@example.test','health')));
+ await assertSucceeds(setDoc(at(a,'f-9_0','health_files','a@example.test'),{report:'f-9',n:0,data:Bytes.fromUint8Array(new Uint8Array(9)),createdAt:serverTimestamp()}));
+ await assertSucceeds(setDoc(at(user('admin@example.test'),'main','health','admin@example.test'),body(1)));
+ for(const who of ['admin@example.test',owners[0],'off@example.test','stranger@example.test'])for(const name of ['health','health_photos','health_files']){
+  await assertFails(getDocs(collection(user(who),'users','a@example.test',name)));
+  await assertFails(deleteDoc(at(user(who),'f-9_0',name,'a@example.test')));
+ }
+ await assertFails(setDoc(at(user('admin@example.test'),'main','health','a@example.test'),body(2)));
+ // Inactive members, school-only accounts and strangers have no record of their own.
+ for(const who of ['off@example.test','stranger@example.test'])await assertFails(setDoc(at(user(who),'main','health',who),body(1)));
+ await assertFails(setDoc(at(user('a@example.test',false),'main','health','a@example.test'),body(2)));
+});
+test('members, site admins, unverified and signed-out visitors cannot open the owner record',async()=>{
  for(const db of [user('a@example.test'),user('admin@example.test'),user(owners[0],false),env.unauthenticatedContext().firestore()])
   for(const name of ['health','health_photos','health_files']){await assertFails(getDocs(collection(db,'users','darren',name)));await assertFails(setDoc(at(db,'main',name),body(1)));}
 });
