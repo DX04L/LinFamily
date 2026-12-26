@@ -1168,8 +1168,9 @@
       const url = safeUrl(app.url);
       if (!url) return { href:'#', newTab:false };
       // Cozy Reader opens first and then fetches the LF login from /cozy-auth/ (cozy-auth/README.md).
-      // Opening an LF page first would keep it in the installed LF's window, under an address bar.
-      try { const cozy = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && cozy.origin === 'https://cozy-reader.darren710404.workers.dev') return {href:cozy.origin+'/auth?from=lf',newTab:true}; } catch (_) {}
+      // 'external' opens a tab: opening an LF page first would keep it in the installed LF's window, under an
+      // address bar. Anything else (站內開啟) shows it in LF's own frame, without the 連結／↗ bar.
+      try { const cozy = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && cozy.origin === 'https://cozy-reader.darren710404.workers.dev') { const entry = cozy.origin + '/auth?from=lf'; return app.openMode === 'external' ? {href:entry,newTab:true} : {href:'open.html?' + new URLSearchParams({u:entry,n:app.name || 'Cozy Reader',layout:'app'}),newTab:false}; } } catch (_) {}
       // LF owns its app shell. Do not let the DX Header iframe resolver handle Hymn here.
       try {
         const h = new URL(url, location.href);
