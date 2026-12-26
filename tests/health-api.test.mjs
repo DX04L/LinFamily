@@ -32,9 +32,10 @@ const limited = success => ({ limit: async ({ key }) => {
 } });
 const env = { GEMINI_API_KEY: 'fake', HEALTH_LIMITER: limited(true), AI_MODELS: 'synthetic' };
 
-function fixture(t, { fields = member, memberStatus = 200, output = answer, aiStatus = 200 } = {}) {
+function fixture(t, options = {}) {
   const calls = [];
   t.mock.method(globalThis, 'fetch', async (url, init) => {
+    const { fields = member, memberStatus = 200, output = answer, aiStatus = 200 } = options;
     if (url.startsWith('https://www.googleapis.com/service_accounts/v1/jwk/')) return obj({ keys: [jwk] });
     if (url.startsWith('https://firestore.googleapis.com/')) {
       assert.match(url, /\/admin_users\/member%40example\.test$/);
@@ -86,14 +87,22 @@ test('Firebase signature, project, expiry, email and auth time enforced', async 
   await denied(ask, 403, 'forbidden', { auth: await makeToken({ email_verified: false }) });
   assert.equal(calls.length, 0);
 });
-test('owner only even if a valid LF member opens the direct link', async t=>{
-  fixture(t);
-  const auth=await makeToken({email:'member@example.test'});
-  await denied(meal,403,'forbidden',{auth});
-  for (const [s,status] of [[auth,403],[token,200],['',401]]) {
-    const request=new Request('https://example.test/api/health',{headers:{Authorization:'Bearer '+s}});
-    assert.equal((await onRequestGet({request})).status,status);
+test('LF members get their own seat, owners share one, everyone else is refused', async t => {
+  const seat = async s => { const r = await onRequestGet({ request: new Request('https://example.test/api/health', { headers: { Authorization: 'Bearer ' + s } }) }); return [r.status, (await r.json()).owner]; };
+  const auth = await makeToken({ email: 'member@example.test' });
+  let options = {};
+  const calls = fixture(t, new Proxy({}, { get: (_, k) => options[k] }));
+  assert.deepEqual(await seat(token), [200, true]);
+  assert.deepEqual(await seat(''), [401, undefined]);
+  const ts = seconds => ({ forceLogoutAt: { timestampValue: new Date(seconds * 1000).toISOString() } });
+  for (const [change, status] of [[{}, 200], [{ fields: { ...member, active: { booleanValue: false } } }, 403], [{ fields: { role: { stringValue: 'student' } } }, 403],
+    [{ fields: { ...member, ...ts(now + 60) } }, 403], [{ fields: { ...member, ...ts(now - 60) } }, 200], [{ memberStatus: 404 }, 403], [{ memberStatus: 403 }, 403], [{ memberStatus: 500 }, 503]]) {
+    options = change;
+    assert.deepEqual(await seat(auth), [status, status === 200 ? false : undefined], JSON.stringify(change));
   }
+  options = { memberStatus: 404 };
+  await denied(meal, 403, 'forbidden', { auth });
+  assert.equal(calls.length, 0);
 });
 test('prescription, emergency, abnormal lab, compensation and injection are handled before the gateway', async t => {
   const calls = fixture(t);

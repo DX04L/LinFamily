@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { applyOps, cleanBoard, cleanOps, toggleGoal, GOALS } from '../health/js/board.js';
 import { connect, level, parseMeasurement, sfloat, support, week722 } from '../health/js/bp.js';
 import { cleanEvents, cleanReport, compare, followUps, partDate, putEvent, search, timeline } from '../health/js/reports.js';
-import { changes, createCloud, join, split, Conflict } from '../health/js/cloud.js';
+import { changes, createCloud, join, recordOf, split, Conflict } from '../health/js/cloud.js';
 import { complete } from '../health/js/schema.js';
 import { aiContext } from '../health/js/workspace.js';
 
@@ -106,6 +106,8 @@ function fakeDb(store) {
 test('cloud documents round-trip, write only what changed and reject stale devices', async () => {
   globalThis.window = { firebase: { firestore: { FieldValue: { serverTimestamp: () => 'now' }, Blob: { fromUint8Array: b => ({ toUint8Array: () => b }) } } } };
   const store = new Map(), one = createCloud(async () => fakeDb(store)), two = createCloud(async () => fakeDb(store));
+  await assert.rejects(one.load(), /請先登入/);
+  for (const c of [one, two]) c.use(recordOf('any-uid', true));
   const empty = (await one.load()).data;
   const v1 = { ...empty, days: { '2026-11-30': { values: { weight: 80 } }, '2026-12-01': { values: { weight: 79 } } }, checkups: { 'r-1': cleanReport(report('2026-01-02', 90), 'r-1') } };
   assert.deepEqual(join(split(v1)), v1);
@@ -145,4 +147,14 @@ test('status updates sit beside the report, link to a finding and never edit its
   const seen = aiContext({ ...kept, events: [{ ...data.events[0], note: '某醫院' }] }, '2026-12-25', 'move');
   assert.deepEqual(seen.updatesAfterCheckup, [{ date: '2026-03', kind: '手術', title: '改過', about: '項目甲' }]);
   assert.deepEqual(seen.checkup.openFollowUps, ['項目乙']);
+});
+test('each account reads and writes only its own record', async () => {
+  globalThis.window = { firebase: { firestore: { FieldValue: { serverTimestamp: () => 'now' } } } };
+  assert.deepEqual([recordOf('a', false), recordOf('b', false), recordOf('a', true), recordOf('b', true)], ['a', 'b', 'darren', 'darren']);
+  const store = new Map(), open = async id => { const c = createCloud(async () => fakeDb(store)); c.use(id); return [c, (await c.load()).data]; };
+  const [a, blank] = await open('a');
+  await a.save(blank, { ...blank, days: { '2026-12-01': { values: { weight: 70 } } } });
+  assert.deepEqual([...store.keys()], ['users/a/health/m-2026-12']);
+  assert.deepEqual((await open('b'))[1].days, {}); assert.deepEqual((await open('darren'))[1].days, {});
+  assert.equal((await open('a'))[1].days['2026-12-01'].values.weight, 70);
 });

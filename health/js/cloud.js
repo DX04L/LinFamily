@@ -1,7 +1,9 @@
-// Google sign-in and Firestore storage. One shared owner record, as decided for the three owner accounts.
+// Google sign-in and Firestore storage. Each account has its own record.
+// The three owner accounts are one person, so they share users/darren (DEV-GUIDE, Owner aliases).
 // Documents: main, m-YYYY-MM (that month's days) and c-<report id>. Each carries a rev checked in a transaction.
 const CDN = 'https://www.gstatic.com/firebasejs/10.8.0/';
-const OWNER = 'darren', PART = 850000;
+const PART = 850000;
+export const recordOf = (uid, owner) => owner ? 'darren' : uid;
 export const MAX_FILE = 10e6;
 export class Conflict extends Error {}
 export const PARTS = ['coach', 'goals', 'boards', 'undo', 'chats', 'events', 'consent'];
@@ -59,12 +61,14 @@ export function explain(error) {
 }
 
 export function createCloud(getDb) {
-  let revs = {}, db;
-  const col = name => db.collection('users').doc(OWNER).collection(name);
+  let revs = {}, db, record = '';
+  const col = name => { if (!record) throw Error('請先登入。'); return db.collection('users').doc(record).collection(name); };
   const stamp = () => window.firebase.firestore.FieldValue.serverTimestamp();
   const photos = () => col('health_photos'), files = () => col('health_files');
   async function open() { db ??= await getDb(); }
   return {
+    // Set once after sign-in. Switching accounts reloads the page.
+    use(id) { record = id; revs = {}; },
     async load() {
       await open();
       const snap = await col('health').get({source: 'server'}), docs = {};

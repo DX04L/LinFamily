@@ -90,7 +90,7 @@ export function details(ctx,key,id) {
       let stored=false;
       try{stored=vault.exists();}catch{}
       const nav=(k,g,l)=>action(k,icon(g)+l+icon('chevron-right'),'navrow');
-      return show('設定與紀錄模式',notice(mode==='demo'?'正在使用示範資料。可自由試記，重新整理即重設。請切換模式再輸入個人資料。':mode==='local'?'本機加密已解鎖。共用裝置離開前請鎖定。':mode==='cloud'?'紀錄存在 LinFamily 的 Firebase 資料庫，用 Google 登入的站主帳號都看得到同一份，可跨裝置。':'暫存只留在此頁，重新整理或關閉即清除。')+
+      return show('設定與紀錄模式',notice(mode==='demo'?'正在使用示範資料。可自由試記，重新整理即重設。請切換模式再輸入個人資料。':mode==='local'?'本機加密已解鎖。共用裝置離開前請鎖定。':mode==='cloud'?`目前帳號：${app.account||'已登入'}。紀錄只跟著這個帳號，存在 LinFamily 的 Firebase 資料庫，可跨裝置，其他會員看不到。`:'暫存只留在此頁，重新整理或關閉即清除。')+
         (mode==='cloud'?nav('temp','user-round','改用空白暫存，不儲存')+(stored?nav('unlock','lock-keyhole-open','開啟這台裝置的舊加密紀錄'):''):nav('cloud','shield-check','使用資料庫紀錄（跨裝置）')+(mode==='local'||mode==='temp'?nav('copyCloud','circle-arrow-up','把這份紀錄存到資料庫'):''))+
         (mode==='cloud'?'':mode==='local'?nav('lock','lock-keyhole','鎖定並回到示範模式')+nav('erase','trash-2','刪除加密紀錄'):
           (!stored?nav('create','shield-check',mode==='demo'?'建立個人加密紀錄':'加密保存這份暫存紀錄'):mode==='demo'?nav('unlock','lock-keyhole-open','解鎖個人紀錄'):'')+

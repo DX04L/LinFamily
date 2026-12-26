@@ -70,4 +70,4 @@
 
 
 ## [Vital-X](health/README.md)
-固定入口 https://linfamily.pages.dev/health/ ，站主限定試用，沿用 LF Home 與原生分享選單。
+固定入口 https://linfamily.pages.dev/health/ ，LF 會員各自登入使用，沿用 LF Home 與原生分享選單。

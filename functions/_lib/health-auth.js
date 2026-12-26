@@ -1,4 +1,4 @@
-// Shared by api/health.js and api/health-coach.js: owner check, burst limit, bounded body.
+// Shared by api/health.js and api/health-coach.js: LF member check, burst limit, bounded body.
 const PROJECT = 'linfamily-31cb6';
 // Same LF permissions as pinky-assistant.js and firestore.rules, excluding school-only accounts.
 const SUPER = /*@identity superusers:lf*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/;
@@ -46,12 +46,25 @@ async function verify(token) {
   return await crypto.subtle.verify(alg, key, signature, source) ? claims : null;
 }
 
+// A current LF member, by the same admin_users record and roles as isMember() in firestore.rules.
+// The caller's own token reads the record, so the rules still apply. School-only accounts have none.
+async function listed(email, token, signedInAt) {
+  const res = await fetch('https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents/admin_users/' + encodeURIComponent(email),
+    { headers: { Authorization: 'Bearer ' + token } });
+  if (res.status === 403 || res.status === 404) return false;
+  if (!res.ok) throw Error('members_unavailable');
+  const { fields } = await res.json();
+  if (fields?.active?.booleanValue === false || !['admin', 'viewer', 'user'].includes(fields?.role?.stringValue)) return false;
+  return !fields.forceLogoutAt || signedInAt * 1000 >= Date.parse(fields.forceLogoutAt.timestampValue);
+}
+// Returns {uid, owner} or a refusal. The three owner accounts are one person and share one record.
 export async function member(token) {
   const claims = await verify(token);
   if (!claims) return fail(401, 'invalid_token');
   const email = typeof claims.email === 'string' && claims.email.toLowerCase();
   if (!email || claims.email_verified !== true) return fail(403, 'forbidden');
-  return SUPER.includes(email) ? claims.sub : fail(403,'forbidden');
+  if (SUPER.includes(email)) return { uid: claims.sub, owner: true };
+  return await listed(email, token, claims.auth_time) ? { uid: claims.sub, owner: false } : fail(403, 'forbidden');
 }
 
 // Rate Limiting bindings are preferred. The fallback limits one isolate, not global spend.

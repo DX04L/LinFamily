@@ -14,7 +14,7 @@
 
 **AI 如何改介面**　模型只回傳固定種類的操作（put／remove／order／goals／plan）與區塊（checklist／week／meals／note／metric／tongue）。伺服器與瀏覽器用同一份 `js/board.js` 驗證，不接受 HTML。每次修改可復原，最多五步。餐點與體重只是草稿，按確認才記錄。涉及停藥、劑量、斷食或極低熱量的回覆整份捨棄。首次使用需同意，傳出內容見 `aiContext()`，不含姓名、帳號、院所。
 
-**資料**　Google 登入（Firebase popup，LF-000001），`users/darren` 由三個 Owner 帳號共用：`health/main`、`health/m-YYYY-MM`、`health/c-報告`、`health_photos`、`health_files`（原始檔切成 850 KB 分段）。每份文件有 `rev`，在 transaction 內比對，舊畫面不能覆蓋新資料，衝突時重新讀取再套用一次。寫入成功才更新畫面。刻意不開 Firestore 本機快取：健康資料不留在共用裝置，每次開啟約讀取「月份數＋報告數＋1」份文件。示範、暫存與本機加密模式保留，可把本機紀錄補進資料庫。
+**資料**　Google 登入（Firebase popup，LF-000001）。每個 LF 會員（`admin_users` 內啟用的 admin／viewer／user）各有一份 `users/{uid}`，互相看不到，Admin 與站主在 App 內也看不到別人的。站主三個帳號是同一人，依 DEV-GUIDE「Owner aliases」共用 `users/darren`。只在小學堂名單的帳號不能使用。文件為`health/main`、`health/m-YYYY-MM`、`health/c-報告`、`health_photos`、`health_files`（原始檔切成 850 KB 分段）。每份文件有 `rev`，在 transaction 內比對，舊畫面不能覆蓋新資料，衝突時重新讀取再套用一次。寫入成功才更新畫面。刻意不開 Firestore 本機快取：健康資料不留在共用裝置，每次開啟約讀取「月份數＋報告數＋1」份文件。示範、暫存與本機加密模式保留，可把本機紀錄補進資料庫。
 
 **狀況更新**　健檢後的手術、就診、檢查結果與用藥記在 `health/main` 的 `events`，可連到某項健檢發現並調整追蹤進度。報告原文不改。日期可只填年或年月。AI 收到日期、類型、標題和關聯項目，不收備註。資料檔（.json）可附 `events`，報告已存在時只補上新的更新。
 
@@ -22,9 +22,17 @@
 
 **個資**　本 repo 公開。真實健檢資料、報告與截圖不得放進 repo、PR 或測試。
 
-**發布**　先發布 `firestore.rules` 內 Vital-X 的三段規則，再合併。規則未發布時 App 會提示並停在示範資料。待實機驗收：正式 Google 登入、Firestore 讀寫、Gemini 回覆與 PDF 轉錄、實體血壓計。
+**發布**　先發布 `firestore.rules` 內 Vital-X 的規則（`healthOwner` 與三段 match），再合併。規則未發布時 App 會提示並停在示範資料。待實機驗收：正式 Google 登入、Firestore 讀寫、Gemini 回覆與 PDF 轉錄、實體血壓計。
 
 **下一步**　依一週實際使用決定：iPhone 接收血壓的方式、AI 主動每週回顧、Apple Health／Health Connect。
+
+**待辦：家庭與兒童（Henry 2026-12-26，先記錄，尚未開發）**
+
+- 不同帳號可以互相連結成為家庭，連結後能彼此看健康資料。
+- 家庭可以附帶兒童，由家長的介面連過去查看與記錄。
+- 開發前要定：邀請須由雙方同意且能隨時解除、可看哪些分頁（健檢原始檔與舌照預設不分享）、只能看還是也能代填、兒童沒有自己帳號時資料歸誰與長大後如何移交。
+- 兒童不能沿用成人的減重、熱量與血壓標準，介面與 AI 規則要另做。
+- 技術方向：資料仍留在各人的 `users/{uid}`，另存家庭連結，由 Firestore 規則依連結開放讀取，不複製資料。
 
 **結論**　適合先在 LinFamily 站主帳號試用。第一版驗證「台灣外食是否能用一句話完成可修正紀錄」和「一週後是否仍願意打開」，不將體重或抽血改善當成軟體成效。產品名稱統一為 Vital-X。飲食存摺、運動課表和健康檔案分別使用 #ledger、#plan、#profile 獨立頁面。
 

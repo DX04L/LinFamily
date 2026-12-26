@@ -7,7 +7,7 @@ import {details,mini} from './details.js?v=3';
 import {conversation} from './chat.js?v=3';
 import {listenHost} from './input.js?v=3';
 import {valid,complete} from './schema.js?v=1';
-import {Conflict,createCloud,defaultDb,explain,firebaseHere} from './cloud.js?v=1';
+import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=1';
 import {workspace} from './workspace.js?v=1';
 import {clinic} from './clinic.js?v=1';
 import {chartHover} from './charts.js?v=1';
@@ -110,7 +110,8 @@ async function fetchCloud() {
   loadedAt=Date.now();
   return complete(data);
 }
-export async function startCloud() {
+export async function startCloud(who) {
+  if(who){cloud.use(recordOf(who.uid,who.owner));app.account=who.email||'';}
   const rev=revision;
   try {
     const data=await fetchCloud();
