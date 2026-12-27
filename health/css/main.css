@@ -14,7 +14,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 .icon{border-radius:50%;color:var(--sub)}
 h2{font-size:18px;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
 h2 .ico{width:22px;height:22px;color:var(--teal);stroke-width:2.1}
-.wrap{max-width:1180px;margin:auto;padding-inline:var(--lf-pad)}
+.wrap{margin:auto;padding-inline:var(--lf-pad)}
 .datebar,.datetitle,nav,.twinhead,.boxhead,.wval,.weight{display:flex;align-items:center}
 nav{gap:6px}
 nav button{font-size:15px;font-weight:600;gap:7px;padding:0 15px;color:var(--sub);border-radius:12px;white-space:nowrap}
@@ -110,7 +110,7 @@ nav .selected{background:var(--soft);color:var(--primary)}
 .task .check{margin-left:9px}
 .empty{font-weight:600;font-size:15px;color:var(--primary);background:var(--soft);min-height:92px;width:100%;border-radius:14px}
 .link{color:var(--primary);font-weight:600;font-size:14px}
-.actions{display:flex;gap:16px;justify-content:center;margin:24px auto 0;width:min(100%,610px)}
+.actions{display:flex;gap:16px;justify-content:center;margin:24px auto 0;width:min(100%,360px)}
 .actions button,.primary,.secondary,.danger{border-radius:16px;flex:1;min-height:56px;font-weight:600;font-size:17px;gap:10px}
 .actions button .ico{height:23px;width:23px}
 .primary{color:#fff;background:linear-gradient(110deg,#0eae96,#039783);box-shadow:0 5px 14px #17897626}
