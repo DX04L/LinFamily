@@ -11,6 +11,11 @@ Cozy Reader's server verifies the token (signature, issuer, audience, expiry, si
 the sites a Superuser allowed in its admin page, 「跨站登入授權」, and then creates a login in its own
 Firebase project. LF roles are not passed on.
 
+The tile that opens its own tab adds `#same=<SHA-256 of the person's address>` (`cozySame` in
+`js/app-warm.js`). When that person is still signed in to Cozy Reader in this browser, it goes
+straight to the books and skips the steps above. The digest signs nobody in, and a fragment is not
+sent to any server. In LF's frame it is left out, because that address can be copied and shared.
+
 Signing out of LF also signs out the Cozy Reader inside LF: LF's home page loads
 `/clc-logout` of Cozy Reader in a hidden frame (`js/cozy-logout.js`). A Cozy Reader opened in its
 own tab keeps its login, because browsers store the two apart.
