@@ -32,15 +32,16 @@ function signal(cls,action,glyph,label,caption) {
     <button data-act="${action}" class="callout"><span class="glyph">${icon(glyph)}</span>
     <span><b>${label}</b><small>${caption}</small></span>${icon('chevron-right')}</button></div>`;
 }
+export const pageTop=title=>`<div class="pageTop"><button data-act="overview">${icon('chevron-left')}總覽</button><h1 tabindex="-1">${title}</h1></div>`;
 let colorMode;
 export function render({data,date,mode}) {
   const {profile:p,progress}=history(data,date), day=data.days[date]||{},t=totals(day);
   const isToday=date===today(),paused=activityPaused(data,date);
-  $('mode').innerHTML=(mode==='demo'?'示範模式':mode==='local'?'本機加密':mode==='cloud'?'已同步':'暫存模式')+icon('chevron-down');
+  $('mode').textContent=mode==='demo'?'示範模式':mode==='local'?'本機加密':mode==='cloud'?'已同步':'暫存模式';
+  // Synced is the normal state. Anything else stays visible beside the name.
+  $('modeNote').textContent=$('mode').textContent;$('modeNote').hidden=mode==='cloud';
   const dark=document.documentElement.classList.contains('dark');
-  $('theme').innerHTML=icon(dark?'sun':'moon');
-  $('theme').title=dark?'切換為淺色':'切換為深色';
-  $('theme').setAttribute('aria-label',$('theme').title);
+  $('theme').innerHTML=icon(dark?'sun':'moon')+(dark?'淺色模式':'深色模式');
   $('date').innerHTML=`<strong>${isToday?'今天':date===offset(today(),-1)?'昨天':'回顧'}</strong><span>${shortDate(date)}</span>${icon('calendar-days')}`;
   $('next').disabled=isToday;
   if (colorMode!==dark){ drawAvatar($('avatar'),dark); colorMode=dark; }

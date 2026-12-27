@@ -6,10 +6,10 @@
   <meta name="referrer" content="no-referrer">
   <title>Vital-X · LinFamily</title>
   <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="css/main.css?v=1">
+  <link rel="stylesheet" href="css/main.css?v=2">
   <link rel="stylesheet" href="css/panels.css?v=1">
-  <link rel="stylesheet" href="css/vital.css?v=4">
-  <link rel="stylesheet" href="css/workspace.css?v=1">
+  <link rel="stylesheet" href="css/vital.css?v=5">
+  <link rel="stylesheet" href="css/workspace.css?v=2">
   <script src="../js/firebase-config.js?v=1" defer></script>
   <script src="../shared/navigation/share-url.v1.js?v=1" defer></script>
   <script src="../js/lf-menu.js?v=11" defer></script>
@@ -19,29 +19,25 @@
 <body data-lf-share-url="https://linfamily.pages.dev/health/">
   <section id="gate" style="text-align:center;padding:15vh 20px"><img src="icon.svg?v=2" width="54" alt=""><h2 style="justify-content:center;margin:16px">Vital-X</h2><p>正在確認 LinFamily 身分…</p><button id="login" class="primary" hidden>使用 Google 登入</button><br><a href="../" target="_top" class="link">返回 LinFamily</a></section>
   <div id="private" hidden>
-  <header id="vx-menu" class="site" popover><div class="wrap">
-    <div class="brand" data-lf-menu-trigger><img src="icon.svg?v=2" width="39" height="39" alt="">Vital-X</div>
-    <div class="vxlinks">
-      <button data-act="profile"><i data-icon="user-round"></i>健康檔案與參考量</button>
-      <button data-act="devices"><i data-icon="activity"></i>我的裝置</button>
-      <button data-act="week"><i data-icon="chart-no-axes-column"></i>每週回顧</button>
-    </div>
-    <div class="tools">
-      <button data-act="settings">紀錄模式</button>
-      <button id="theme" class="icon" data-act="theme"></button>
-      <button class="icon settings" data-act="options" title="設定" aria-label="設定"><i data-icon="settings"></i></button>
-    </div>
-  </div></header>
+  <div id="vx-menu" popover aria-label="Vital-X 選單">
+    <button data-act="profile"><i data-icon="user-round"></i>健康檔案與參考量</button>
+    <button data-act="devices"><i data-icon="activity"></i>我的裝置</button>
+    <button data-act="week"><i data-icon="chart-no-axes-column"></i>每週回顧</button>
+    <hr>
+    <button data-act="options"><i data-icon="settings"></i>紀錄模式與設定<small id="mode"></small></button>
+    <button id="theme" data-act="theme"></button>
+    <button data-act="signout"><i data-icon="log-out"></i>登出<small>連同 LinFamily</small></button>
+  </div>
   <main class="wrap">
-    <section class="datebar">
-      <button popovertarget="vx-menu" class="vx-trigger" title="Vital-X 選單"><img src="icon.svg?v=2" width="30" height="30" alt="Vital-X 選單"><span id="mode"></span></button>
+    <header class="datebar">
+      <div class="brand" data-lf-menu-trigger><img src="icon.svg?v=2" width="30" height="30" alt=""><span>Vital-X<small id="modeNote" hidden></small></span></div>
       <div class="datetitle">
         <button class="icon" data-act="prev" title="前一天" aria-label="前一天"><i data-icon="chevron-left"></i></button>
         <button id="date" data-act="calendar" title="選擇日期"></button>
         <button class="icon" id="next" data-act="next" title="後一天" aria-label="後一天"><i data-icon="chevron-right"></i></button>
       </div>
-      <button class="week" data-act="week" aria-label="每週回顧" title="每週回顧"><i data-icon="chart-no-axes-column"></i><span>每週回顧</span><i data-icon="chevron-right"></i></button>
-    </section>
+      <button popovertarget="vx-menu" class="icon vx-trigger" title="選單" aria-label="選單"><i data-icon="menu"></i></button>
+    </header>
     <nav class="tabs" aria-label="分頁">
       <button class="selected" data-act="home" aria-current="page"><i data-icon="layout-grid"></i>總覽</button>
       <button data-act="ledger"><i data-icon="utensils"></i>飲食</button>

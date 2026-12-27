@@ -1,6 +1,6 @@
 // Weight page: receive from a Xiaomi scale, trend and daily records.
 import {icon} from './icons.js?v=3';
-import {$, esc, action} from './dashboard.js?v=3';
+import {$, esc, action, pageTop} from './dashboard.js?v=3';
 import {fmt, history, today} from './model.js?v=3';
 import {support} from './bp.js?v=1';
 import {connect, receive, store} from './scale.js?v=1';
@@ -30,7 +30,7 @@ export function weight(ctx) {
       .replace('或在下方手動輸入', '或按「手動輸入」');
     const list = Object.keys(app.data.days).sort().filter(d => d <= app.date && app.data.days[d].values?.weight).map(d => ({d, v: app.data.days[d].values.weight}));
     const recent = list.slice(-60);
-    $('page').innerHTML = `<div class="flow clinic"><h1 class="wstitle" tabindex="-1">體重</h1><div class="two">
+    $('page').innerHTML = `${pageTop('體重')}<div class="flow clinic"><div class="two">
       <section class="chunk"><h3>目前體重</h3><p class="figure"><b>${fmt(p.weight)}</b> kg</p><p>${p.target ? `目標 ${fmt(p.target)} kg` : '還沒有設定目標體重。'}</p>
         <div class="inline">${action('values', '手動輸入', 'secondary')}${action('profile', '健康檔案')}</div></section>
       <section class="chunk"><h3>小米體重計</h3>${usedDevices(app.data, 'scale')}${why ? `<p>${why}</p>` : `<p>先踩一下體重計讓它亮起來，再按下連接，選擇 MI_SCALE。</p>

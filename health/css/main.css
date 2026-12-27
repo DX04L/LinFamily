@@ -15,27 +15,16 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 h2{font-size:18px;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
 h2 .ico{width:22px;height:22px;color:var(--teal);stroke-width:2.1}
 .wrap{max-width:1180px;margin:auto;padding-inline:var(--lf-pad)}
-.site{background:var(--white);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.site .wrap,.datebar,.tools,.brand,.datetitle,nav,.twinhead,.boxhead,.wval,.weight{display:flex;align-items:center}
-.site .wrap{height:76px;justify-content:space-between;gap:20px}
-.brand{font-weight:700;letter-spacing:.02em;font-size:21px;gap:10px;white-space:nowrap}
-.brand span{font-size:16px;letter-spacing:-.02em;color:var(--primary);margin-left:-4px}
+.datebar,.datetitle,nav,.twinhead,.boxhead,.wval,.weight{display:flex;align-items:center}
 nav{gap:6px}
 nav button{font-size:15px;font-weight:600;gap:7px;padding:0 15px;color:var(--sub);border-radius:12px;white-space:nowrap}
 nav button .ico{width:18px;height:18px}
-nav .selected,#mode{background:var(--soft);color:var(--primary)}
-.tools{gap:3px}
-#mode{border-radius:30px;font-weight:600;min-height:34px;margin-right:8px;padding:0 12px;font-size:13px;gap:5px;white-space:nowrap}
-#mode::before{content:'';width:7px;height:7px;border-radius:100%;background:var(--mint);margin-right:1px}
-#mode .ico,.week .ico:last-child{width:15px;height:15px}
+nav .selected{background:var(--soft);color:var(--primary)}
 .datebar{height:clamp(73px,9.4vh,98px);justify-content:space-between}
 .datetitle{margin-left:-12px;gap:2px}
 .datetitle strong{font-size:24px;margin-right:5px;letter-spacing:.02em}
 #date span{font-size:16px;font-weight:500;color:var(--sub)}
 #date .ico{color:var(--sub);width:17px}
-.week{font-weight:600;border:1px solid var(--line);border-radius:13px;padding:0 13px;box-shadow:var(--shade);background:var(--white);font-size:14px}
-.week .ico:first-child{color:var(--teal);stroke-width:2.5}
-.week .ico:last-child{color:var(--dim)}
 .dashboard{display:grid;grid-template-columns:1.12fr 1fr;gap:var(--gap);grid-template-rows:auto auto auto}
 .card{background:var(--white);border:1px solid var(--line);border-radius:var(--panel);box-shadow:var(--shade);min-width:0}
 .box{padding:13px 24px 15px}
@@ -128,24 +117,22 @@ nav .selected,#mode{background:var(--soft);color:var(--primary)}
 .advisor,.secondary{background:var(--white);color:var(--primary);border:1px solid color-mix(in srgb,var(--mint) 54%,var(--white));box-shadow:var(--shade)}
 .advisor .ico{fill:var(--soft)}
 footer{padding:18px 0 calc(20px + env(safe-area-inset-bottom));font-size:12px;text-align:center;color:var(--sub)}
-@media(hover:hover){.icon:not(:disabled):hover,nav button:hover,.week:hover,.ingredients button:hover,.secondary:hover{background:var(--hover);color:var(--primary)}.boxhead:hover h2,.task:hover .tasktext,.link:hover{color:var(--primary)}.primary:hover{filter:brightness(1.04)}.callout:hover,.weight:hover,.advisor:hover{background:var(--white);box-shadow:0 5px 16px #1b706c1f;transform:translateY(-2px)}}
-@media(max-width:1060px){.brand span{display:none}.callout{padding:9px;gap:7px}.callout>.ico{display:none}.signal{left:4%}.signal.orange{right:4%}.nutrition{gap:6%;padding-inline:0}.box{padding-inline:19px}.ring{width:37%}nav button{padding-inline:11px}.weight{gap:14px}}
-@media(max-width:920px){.site .wrap{gap:9px}nav{gap:0}nav button{padding-inline:8px;font-size:14px}nav .ico{display:none}.brand{font-size:19px}.weight{margin:5px 12px 13px;padding:13px;gap:10px}.wval b{font-size:21px}.box{padding-inline:16px}.macro,.macro div span+span{font-size:13px}.macro b{font-size:14px}.note{font-size:13px}.signal .glyph{height:28px;width:28px}.glyph .ico{height:18px}.signal.blue{width:41%}.callout{gap:4px}.nutrition{gap:5%}}
+@media(hover:hover){.icon:not(:disabled):hover,nav button:hover,.ingredients button:hover,.secondary:hover{background:var(--hover);color:var(--primary)}.boxhead:hover h2,.task:hover .tasktext,.link:hover{color:var(--primary)}.primary:hover{filter:brightness(1.04)}.callout:hover,.weight:hover,.advisor:hover{background:var(--white);box-shadow:0 5px 16px #1b706c1f;transform:translateY(-2px)}}
+@media(max-width:1060px){.callout{padding:9px;gap:7px}.callout>.ico{display:none}.signal{left:4%}.signal.orange{right:4%}.nutrition{gap:6%;padding-inline:0}.box{padding-inline:19px}.ring{width:37%}nav button{padding-inline:11px}.weight{gap:14px}}
+@media(max-width:920px){nav{gap:0}nav button{padding-inline:8px;font-size:14px}nav .ico{display:none}.weight{margin:5px 12px 13px;padding:13px;gap:10px}.wval b{font-size:21px}.box{padding-inline:16px}.macro,.macro div span+span{font-size:13px}.macro b{font-size:14px}.note{font-size:13px}.signal .glyph{height:28px;width:28px}.glyph .ico{height:18px}.signal.blue{width:41%}.callout{gap:4px}.nutrition{gap:5%}}
 @media(max-width:795px){
   :root{--lf-pad:16px;--gap:14px;--panel:19px}
-  .wrap{max-width:656px}nav{display:none}.brand span{display:block}.site .wrap{height:65px}
+  .wrap{max-width:656px}nav{display:none}
   .dashboard{grid-template-columns:1fr}.twin{grid-row:auto}.visual{height:min(81vw,440px);flex:auto;min-height:305px}
   .nutrition{padding:8px 3%}.ring{width:35%}.signal .glyph{width:35px;height:35px}.callout{padding:9px 10px;gap:8px}
   .weight{padding:13px 20px;gap:20px}.twinhead{padding:6px 10px 0 18px}.box{padding:10px 19px 14px}
-  .datebar{height:67px}.datetitle strong{font-size:20px;margin:0}.datetitle{gap:0}.week{border:0;background:transparent;padding:0 3px;color:var(--primary);box-shadow:none;gap:5px}.week .ico:last-child{display:none}
+  .datebar{height:67px}.datetitle strong{font-size:20px;margin:0}.datetitle{gap:0}
   .actions{padding:12px 16px calc(13px + env(safe-area-inset-bottom));max-width:655px;width:100%;margin:auto;position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:3;gap:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(18px)}
   .actions button{font-size:16px;min-height:52px;border-radius:15px;gap:8px}.actions button .ico{width:21px}
   footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}.boxhead{margin-bottom:3px}
 }
 @media(max-width:500px){
-  .brand span,.callout>.ico,.signal .glyph,#date .ico{display:none}
-  .brand{gap:8px}.brand img{width:34px;height:34px}
-  .tools{gap:0;margin-right:-9px}#mode{font-size:12px;min-height:34px;margin-right:1px;padding:0 9px}
+  .callout>.ico,.signal .glyph,#date .ico{display:none}
   .visual{margin-top:-11px;height:91vw;max-height:395px}
   .signal{left:3%;width:51%}.signal.blue{width:40%}.signal.orange{right:3%;width:47%}
   .callout{padding:8px 9px;min-height:56px;border-radius:12px;font-size:14px}
@@ -157,16 +144,16 @@ footer{padding:18px 0 calc(20px + env(safe-area-inset-bottom));font-size:12px;te
   h2{font-size:17px}.ingredients button{font-size:13px}.ingredients span{width:49px}.note{font-size:12px}
   .macros{gap:11px}.task{gap:10px;min-height:55px}footer{font-size:12px;text-wrap:balance}
 }
-@media(max-width:369px){:root{--lf-pad:11px}.brand{font-size:17px}.brand img{width:29px;height:29px}#theme{display:none}.datetitle strong{font-size:17px}.week .ico{display:none}.callout{padding:7px}.callout small{max-width:78px}.weight{gap:6px;padding-inline:9px}.weight .ico{display:none}.box{padding-inline:12px}.boxhead{gap:3px}h2{font-size:16px;gap:6px}.note{font-size:12px}.ring strong{font-size:19px}.ring .ico{height:15px}.nutrition{gap:4%}.macro div span+span{font-size:12px}.actions button{font-size:15px}}
+@media(max-width:369px){:root{--lf-pad:11px}.datetitle strong{font-size:17px}.callout{padding:7px}.callout small{max-width:78px}.weight{gap:6px;padding-inline:9px}.weight .ico{display:none}.box{padding-inline:12px}.boxhead{gap:3px}h2{font-size:16px;gap:6px}.note{font-size:12px}.ring strong{font-size:19px}.ring .ico{height:15px}.nutrition{gap:4%}.macro div span+span{font-size:12px}.actions button{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Keep both actions within reach on shorter laptop displays. */
 @media(min-width:796px) and (max-height:900px) {
-  .site .wrap{height:68px}.datebar{height:73px}.box{padding-block:10px 12px}
+  .datebar{height:73px}.box{padding-block:10px 12px}
   .actions{margin-top:18px}.twinhead{padding-top:10px}.visual{min-height:325px}
 }
 @media(min-width:796px) and (max-height:815px) {
-  .site .wrap{height:62px}.datebar{height:64px}:root{--gap:14px}
+  .datebar{height:64px}:root{--gap:14px}
   .twinhead{padding-top:7px}.box{padding-block:7px 8px}.boxhead{margin:0}
   .nutrition{padding-block:5px 8px}.macros{gap:10px}.task{min-height:47px}
   .ingredients button{padding-block:2px}.ingredients span{width:49px}.weight{padding-block:12px;margin-bottom:15px}

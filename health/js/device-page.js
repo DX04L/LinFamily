@@ -1,6 +1,6 @@
 // "My devices" page: list, add, edit and remove.
 import {icon} from './icons.js?v=3';
-import {$, esc, action} from './dashboard.js?v=3';
+import {$, esc, action, pageTop} from './dashboard.js?v=3';
 import {mini} from './details.js?v=3';
 import {KINDS, MAX, MODELS, cleanDevice, fromModel, known, label, ofKind} from './devices.js?v=1';
 
@@ -35,7 +35,7 @@ export function devicePage(ctx) {
   function draw() {
     open = true;
     const list = app.data.devices || [];
-    $('page').innerHTML = `<div class="flow clinic"><h1 class="wstitle" tabindex="-1">我的裝置</h1>
+    $('page').innerHTML = `${pageTop('我的裝置')}<div class="flow clinic">
       ${form ? editor() : `<div class="inline">${action('dv-new', icon('plus') + '新增裝置', 'primary')}</div>`}
       ${list.length ? `<div class="two">${list.map(card).join('')}</div>` : '<section class="chunk"><p>還沒有登記裝置。新增血壓計或體重計後，型號和規格會列在這裡。</p></section>'}
       <p>目前能用藍牙接收的是血壓計和小米體重計一代。其他裝置可以先登記型號和規格。</p></div>`;
