@@ -20,6 +20,10 @@ Signing out of LF also signs out the Cozy Reader inside LF: LF's home page loads
 `/clc-logout` of Cozy Reader in a hidden frame (`js/cozy-logout.js`). A Cozy Reader opened in its
 own tab keeps its login, because browsers store the two apart.
 
-The waiting screen is the shared `verse-wait.js`, which `functions/_lib/dx-mount.js` adds to the page. Code: `apps/readest-app/src/services/cozyEntry.ts` in the Cozy Reader repository.
+The waiting screen is the shared `verse-wait.js`, which `functions/_lib/dx-mount.js` adds to the page.
+Entering goes through several pages but shows one waiting screen: Cozy Reader sends the verse and the
+page colour along (`?verse=`, `?bg=`), and every page paints it with its first frame.
+
+Code: `apps/readest-app/src/services/cozyEntry.ts` in the Cozy Reader repository.
 
 Rule source: Core AI `dev-guidelines/06-auth.md`, 「獨立子站／跨網域 App 的登入信任」.
