@@ -49,7 +49,7 @@ export function details(ctx,key,id) {
         secondary('profile','健康檔案')+primary('ledger','飲食存摺'));
     case 'port':
       return show('組合飲食',prefix+notice('依餐點辨識食物種類。勾選代表有記錄，份量與營養目標仍需另行確認。')+
-        Object.entries(port).map(([k,[title,desc]])=>`<div class="portrow"><img src="art/${k}.svg?v=1" width="52" alt=""><div><b>${title}</b><p>${desc}</p></div><small>${t.tags.has(k)?'已記錄':'未記錄'}</small></div>`).join(''),primary('meal','新增飲食紀錄'));
+        Object.entries(port).map(([k,[title,desc]])=>`<div class="portrow"><img src="art/${k}.svg?v=2" width="52" alt=""><div><b>${title}</b><p>${desc}</p></div><small>${t.tags.has(k)?'已記錄':'未記錄'}</small></div>`).join(''),primary('meal','新增飲食紀錄'));
     case 'plan': {
       const walk=current&&!pause&&!plan.some(m=>m.id==='walk')&&meals.some(m=>m.carbs>=90)&&!data.coach.paused;
       return show('運動課表',prefix+(pause?notice(caution(day.values||{})||'活動已暫停。請先確認安全，並依醫療人員建議決定何時恢復。'):

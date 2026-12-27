@@ -39,7 +39,7 @@ nav .selected{background:var(--soft);color:var(--primary)}
 .twinhead .icon .ico{width:18px}
 .visual{position:relative;flex:1;min-height:365px;margin:-20px 0 0;pointer-events:none;isolation:isolate;z-index:1}
 .visual button{pointer-events:auto}
-#avatar{position:absolute;top:0;height:96%;left:50%;transform:translateX(-50%);filter:drop-shadow(0 8px 13px #12aeae26);opacity:.92}
+#avatar{position:absolute;top:0;height:96%;width:auto;left:50%;transform:translateX(-50%);filter:drop-shadow(0 8px 13px #12aeae26);opacity:.92}
 .radar,.base{position:absolute;left:50%;top:48%;aspect-ratio:1;width:65%;border:1px solid #fff9;transform:translate(-50%,-50%);border-radius:100%;box-shadow:0 0 36px #ffffff4a inset}
 .radar:before,.radar:after,.base:before,.base:after{content:'';position:absolute;border-radius:100%;inset:9%;border:1px dashed #fff}
 .radar:after{inset:21%;border-style:solid;border-color:#ffffffbd}

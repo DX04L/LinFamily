@@ -30,6 +30,8 @@
 
 **個資**　本 repo 公開。真實健檢資料、報告與截圖不得放進 repo、PR 或測試。
 
+**圖像**　人形是 `art/body.svg`，由 MakeHuman 的人體基礎網格擺好姿勢後轉成 SVG 線條與光影，內臟、肋骨與神經線沿用原本的線圖並轉成 2.5D 視角，僅為示意，不隨個人數據改變。組合飲食四個圖示為自行繪製的 SVG。
+
 **發布**　先發布 `firestore.rules` 內 Vital-X 的規則（`healthOwner` 與三段 match），再合併。規則未發布時 App 會提示並停在示範資料。待實機驗收：正式 Google 登入、Firestore 讀寫、Gemini 回覆與 PDF 轉錄、實體血壓計。
 
 **下一步**　依一週實際使用決定：iPhone 接收血壓的方式、AI 主動每週回顧、Apple Health／Health Connect。
