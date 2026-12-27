@@ -6,6 +6,7 @@ import {today} from './model.js?v=3';
 import {connect, level, plausible, readings, same, severeText, support, week722} from './bp.js?v=1';
 import {CATALOG, KINDS, MAIN, STATUS, cleanEvents, cleanReport, compare, followUps, partDate, putEvent, search, sorted, timeline} from './reports.js?v=1';
 import {usedDevices} from './device-page.js?v=1';
+import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=1';
 import {lineChart} from './charts.js?v=1';
 import {coachAI, photo} from './input.js?v=3';
 
@@ -16,7 +17,8 @@ const base64 = file => new Promise((resolve, reject) => { const r = new FileRead
 
 export function clinic(ctx) {
   const {app, commit, toast} = ctx;
-  let shown = '', stop = null, status = '', inbox = [], form = {sys: '', dia: '', pulse: ''};
+  const memory = remember('bp');
+  let shown = '', stop = null, trying = null, status = '', inbox = [], form = {sys: '', dia: '', pulse: ''};
   let draft = null, original = null, working = '', query = '', all = false;
   let update = null, extra = []; // the open update form, and updates that came with a data file
   const page = () => $('page');
@@ -31,8 +33,8 @@ export function clinic(ctx) {
       <section class="chunk"><h3>近 7 天平均</h3><p class="figure"><b>${w.all.sys === null ? '—' : w.all.sys + '/' + w.all.dia}</b> mmHg ${w.all.count ? badge(level(w.all), LEVEL[level(w.all)]) : ''}</p>
         <div class="split">${cell('早上', w.morning)}${cell('晚上', w.evening)}<div><span>722 進度</span><b>${w.sessions} / 14</b><small>回合</small></div></div>
         <p>722：連續 7 天，早晚各量一回，每回量 2 次。居家目標低於 130/80。</p></section>
-      <section class="chunk"><h3>藍牙血壓計</h3>${usedDevices(app.data, 'bp')}${why ? `<p>${why}</p>` : `<p>量完血壓後按下連接，再選你的血壓計。第一次可能需要在血壓計上按住藍牙或記憶鍵。</p>
-        ${stop ? action('cl-stop', '結束接收', 'secondary wide') : `<button class="primary wide" data-act="cl-connect">${icon('activity')}連接血壓計</button>`}`}
+      <section class="chunk"><h3>藍牙血壓計</h3>${usedDevices(app.data, 'bp')}${why ? `<p>${why}</p>` : `<p>${memory.known() ? '量完血壓後按下連接，會自動找到你的血壓計。' : '量完血壓後按下連接，再選你的血壓計。第一次可能需要在血壓計上按住藍牙或記憶鍵。'}</p>
+        ${stop || trying ? action('cl-stop', stop ? '結束接收' : '取消連接', 'secondary wide') : `<button class="primary wide" data-act="cl-connect">${icon('activity')}連接血壓計</button>${connectHelp(memory, 'cl')}`}`}
         <p class="state" role="status">${esc(status)}</p>
         ${inbox.length ? `<div class="inbox"><b>收到 ${inbox.length} 筆新讀數</b>${users ? '<p>血壓計上有不同使用者的紀錄，請只勾選自己的。</p>' : ''}${inbox.map((r, i) => `<label class="pickrow"><input type="checkbox" data-pick="${i}" ${r.pick ? 'checked' : ''}><span>${r.date.slice(5)} ${r.time}${users && r.user !== null ? ` · 使用者 ${r.user}` : ''}${r.dated ? '' : ' · 接收時間'}</span><b>${r.sys}/${r.dia}</b></label>`).join('')}${action('cl-keep', '存入勾選的讀數', 'primary wide')}</div>` : ''}</section></div>
       <section class="chunk"><h3>手動輸入${app.date === today() ? '' : `（記在 ${app.date}）`}</h3><div class="bpform">${[['sys', '收縮壓', 120], ['dia', '舒張壓', 75], ['pulse', '脈搏（選填）', 72]].map(([k, l, p]) => `<label>${l}<input inputmode="numeric" maxlength="3" data-bp="${k}" value="${esc(form[k])}" placeholder="例 ${p}"></label>`).join('')}${action('cl-add', '記錄', 'primary')}</div></section>
@@ -165,27 +167,45 @@ export function clinic(ctx) {
     draft = original = null; extra = []; working = ''; redraw();
     toast(app.mode === 'cloud' ? '已存入健檢紀錄。' : '已加入。目前不是資料庫模式，原始檔沒有保存。');
   }
+  const end = () => { trying?.abort(); trying = null; stop?.(); stop = null; };
+  async function receiveNow() {
+    if (trying || stop) return;
+    const mine = trying = new AbortController(), current = () => trying === mine;
+    let gone = false, linked = false;
+    const live = () => current() || linked, saved = readings(app.data.days);
+    status = memory.known() ? '正在找血壓計…' : '請在清單中選擇血壓計。'; redraw();
+    try {
+      const close = await connect({
+        find: ask => memory.find(ask, {signal: mine.signal, onWait: () => { status = '等血壓計出現，會自動連線。如果沒反應，請在血壓計上按住藍牙或記憶鍵。'; redraw(); }}),
+        onState: s => { if (live()) { status = s; redraw(); } },
+        onEnd: () => { gone = true; if (live()) { stop = null; redraw(); } },
+        onReading: r => {
+          if (!live()) return;
+          if (saved.some(k => same(k, r)) || inbox.some(k => same(k, r))) { status = '已連線，這筆先前已存過。'; return redraw(); }
+          inbox.push({...r, pick: true});
+          status = level(r) === 'severe' ? severeText : '已連線，持續接收中。'; redraw();
+        }});
+      memory.keep();
+      if (!current()) return close();
+      linked = true; if (!gone) stop = () => { linked = false; close(); };
+    } catch (e) {
+      if (!['AbortError', 'NotFoundError'].includes(e.name)) memory.failed();
+      if (current()) status = explainConnect(e, '血壓計', '請再量一次，或讓血壓計進入傳輸狀態');
+    }
+    if (current()) { trying = null; redraw(); }
+  }
   async function run(key, id, el) {
     switch (key) {
-      case 'cl-connect': {
-        status = '請在清單中選擇血壓計。'; redraw();
-        const known = readings(app.data.days);
-        try {
-          stop = await connect({onState: s => { status = s; redraw(); }, onReading: r => {
-            if (known.some(k => same(k, r)) || inbox.some(k => same(k, r))) { status = '已連線，這筆先前已存過。'; return redraw(); }
-            inbox.push({...r, pick: true});
-            status = level(r) === 'severe' ? severeText : '已連線，持續接收中。'; redraw();
-          }});
-        } catch (e) { status = e.name === 'NotFoundError' ? '沒有選擇裝置。' : e.name === 'NetworkError' ? '連線中斷。請再量一次或讓血壓計進入傳輸狀態後重試。' : e.message; }
-        return redraw();
-      }
-      case 'cl-stop': stop?.(); stop = null; status = '已結束接收。'; return redraw();
+      case 'cl-other': memory.forget(); // falls through: choose again right away
+      case 'cl-connect': receiveNow(); return; // not awaited, so the page stays usable while waiting
+      case 'cl-copy': return copyFlag(toast);
+      case 'cl-stop': status = stop ? '已結束接收。' : '已取消。'; end(); return redraw();
       case 'cl-keep': {
         const mine = inbox.filter(r => r.pick);
         if (!mine.length) return toast('請至少勾選一筆。');
         await commit(data => { for (const {date, time, sys, dia, pulse} of mine) { const day = data.days[date] ??= {};
           if (!(day.bp || []).some(x => x.time === time && x.sys === sys && x.dia === dia)) day.bp = [...(day.bp || []), {id: crypto.randomUUID(), time, sys, dia, pulse, src: 'ble'}]; } });
-        inbox = []; stop?.(); stop = null; status = `已存入 ${mine.length} 筆。`; return redraw();
+        inbox = []; end(); status = `已存入 ${mine.length} 筆。`; return redraw();
       }
       case 'cl-add': {
         const n = k => form[k].trim() === '' ? null : Number(form[k]), r = {sys: n('sys'), dia: n('dia'), pulse: n('pulse')};
@@ -235,5 +255,5 @@ export function clinic(ctx) {
       });
     }
   }
-  return {draw, run, leave() { shown = ''; stop?.(); stop = null; inbox = []; status = ''; }, reset() { draft = original = update = null; extra = []; inbox = []; query = ''; }};
+  return {draw, run, leave() { shown = ''; end(); inbox = []; status = ''; }, reset() { end(); draft = original = update = null; extra = []; inbox = []; query = ''; }};
 }

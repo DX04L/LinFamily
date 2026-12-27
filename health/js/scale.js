@@ -26,9 +26,9 @@ export function parseRecord(view) {
 export const same = (a, b) => a.kg === b.kg && Math.abs(ms(a.stamp) - ms(b.stamp)) <= SAME_MS;
 
 // Must start from a click. onLive gets one steady weight, onHistory gets the stored list in one go.
-export async function connect({onLive, onHistory, onState, onEnd, bluetooth = navigator.bluetooth, now = Date.now}) {
-  const device = await bluetooth.requestDevice({
-    filters: [{services: [SERVICE]}, ...['MI_SCALE', 'MI SCALE'].map(namePrefix => ({namePrefix}))], optionalServices: [SERVICE]});
+export async function connect({onLive, onHistory, onState, onEnd, find = ask => ask(), bluetooth = navigator.bluetooth, now = Date.now}) {
+  const device = await find(() => bluetooth.requestDevice({
+    filters: [{services: [SERVICE]}, ...['MI_SCALE', 'MI SCALE'].map(namePrefix => ({namePrefix}))], optionalServices: [SERVICE]}));
   onState('連線中…');
   let stored = [], quiet, dated = true, ended = false;
   const flush = () => { clearTimeout(quiet); if (stored.length && !ended) { const list = stored; stored = []; onHistory(list); } };
