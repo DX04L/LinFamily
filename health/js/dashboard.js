@@ -1,5 +1,4 @@
 import {icon} from './icons.js?v=3';
-import {drawAvatar} from './avatar.js?v=3';
 import {level,week722} from './bp.js?v=1';
 import {followUps,sorted} from './reports.js?v=1';
 import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=3';
@@ -32,18 +31,17 @@ function signal(cls,action,glyph,label,caption) {
     <button data-act="${action}" class="callout"><span class="glyph">${icon(glyph)}</span>
     <span><b>${label}</b><small>${caption}</small></span>${icon('chevron-right')}</button></div>`;
 }
-let colorMode;
+export const pageTop=title=>`<div class="pageTop"><button data-act="overview">${icon('chevron-left')}總覽</button><h1 tabindex="-1">${title}</h1></div>`;
 export function render({data,date,mode}) {
   const {profile:p,progress}=history(data,date), day=data.days[date]||{},t=totals(day);
   const isToday=date===today(),paused=activityPaused(data,date);
-  $('mode').innerHTML=(mode==='demo'?'示範模式':mode==='local'?'本機加密':mode==='cloud'?'已同步':'暫存模式')+icon('chevron-down');
+  $('mode').textContent=mode==='demo'?'示範模式':mode==='local'?'本機加密':mode==='cloud'?'已同步':'暫存模式';
+  // Synced is the normal state. Anything else stays visible beside the name.
+  $('modeNote').textContent=$('mode').textContent;$('modeNote').hidden=mode==='cloud';
   const dark=document.documentElement.classList.contains('dark');
-  $('theme').innerHTML=icon(dark?'sun':'moon');
-  $('theme').title=dark?'切換為淺色':'切換為深色';
-  $('theme').setAttribute('aria-label',$('theme').title);
+  $('theme').innerHTML=icon(dark?'sun':'moon')+(dark?'淺色模式':'深色模式');
   $('date').innerHTML=`<strong>${isToday?'今天':date===offset(today(),-1)?'昨天':'回顧'}</strong><span>${shortDate(date)}</span>${icon('calendar-days')}`;
   $('next').disabled=isToday;
-  if (colorMode!==dark){ drawAvatar($('avatar'),dark); colorMode=dark; }
   $('signals').innerHTML=signal('pink','heart','heart-pulse','心血管',`飽和脂肪${p.fat? (t.fat>p.fat?"超":"餘") : "約"} ${fmt(p.fat?Math.abs(p.fat-t.fat):t.fat)} g`)+
     signal('orange','energy','zap','能量代謝',amount(t.kcal,p.kcal)+' kcal')+
     signal('blue','plan','biceps-flexed','肌力活動',paused?'活動已暫停':t.count?`已完成 ${t.done} / ${t.count} 項`:'建立運動課表');
@@ -60,7 +58,7 @@ export function render({data,date,mode}) {
     <div class="macros">${bars(t,p)}${t.unknown?'<small>* 部分添加糖未知</small>':''}</div></div>`;
   $('portfolio').innerHTML=heading('sprout','組合飲食','port',`<span class="note">已記錄 <b>${t.tags.size} / 4</b> 項</span>`)+
     `<div class="ingredients">${Object.entries(port).map(([key,[label]])=>`<button data-act="port" class="${t.tags.has(key)?'hit':''}" aria-label="${label}，${t.tags.has(key)?'已記錄':'未記錄'}">
-    <span><img src="art/${key}.svg?v=1" alt=""><i>${icon('check')}</i></span>${label}</button>`).join('')}</div>`;
+    <span><img src="art/${key}.svg?v=2" alt=""><i>${icon('check')}</i></span>${label}</button>`).join('')}</div>`;
 
   $('activity').innerHTML=heading('dumbbell',isToday?'今日運動':'當日運動','plan',`<span class="note">${paused?'已暫停':t.count?`已完成 <b>${t.done} / ${t.count}</b> 項`:''}</span>`)+
     (paused?action('plan','休息一下，確認安全再運動。','empty'):t.count?day.plan.slice(0,2).map((item,i)=>task(item,i)).join('')+

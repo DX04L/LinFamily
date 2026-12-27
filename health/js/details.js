@@ -49,7 +49,7 @@ export function details(ctx,key,id) {
         secondary('profile','健康檔案')+primary('ledger','飲食存摺'));
     case 'port':
       return show('組合飲食',prefix+notice('依餐點辨識食物種類。勾選代表有記錄，份量與營養目標仍需另行確認。')+
-        Object.entries(port).map(([k,[title,desc]])=>`<div class="portrow"><img src="art/${k}.svg?v=1" width="52" alt=""><div><b>${title}</b><p>${desc}</p></div><small>${t.tags.has(k)?'已記錄':'未記錄'}</small></div>`).join(''),primary('meal','新增飲食紀錄'));
+        Object.entries(port).map(([k,[title,desc]])=>`<div class="portrow"><img src="art/${k}.svg?v=2" width="52" alt=""><div><b>${title}</b><p>${desc}</p></div><small>${t.tags.has(k)?'已記錄':'未記錄'}</small></div>`).join(''),primary('meal','新增飲食紀錄'));
     case 'plan': {
       const walk=current&&!pause&&!plan.some(m=>m.id==='walk')&&meals.some(m=>m.carbs>=90)&&!data.coach.paused;
       return show('運動課表',prefix+(pause?notice(caution(day.values||{})||'活動已暫停。請先確認安全，並依醫療人員建議決定何時恢復。'):
@@ -95,10 +95,9 @@ export function details(ctx,key,id) {
         (mode==='cloud'?'':mode==='local'?nav('lock','lock-keyhole','鎖定並回到示範模式')+nav('erase','trash-2','刪除加密紀錄'):
           (!stored?nav('create','shield-check',mode==='demo'?'建立個人加密紀錄':'加密保存這份暫存紀錄'):mode==='demo'?nav('unlock','lock-keyhole-open','解鎖個人紀錄'):'')+
           (mode==='demo'?nav('temp','user-round','從空白開始，僅暫存'):nav('clear','trash-2','清除暫存並回到示範模式')))+
-        nav('profile','file-heart','健康檔案與參考量')+nav('theme','moon','切換深淺模式')+nav('info','info','分身說明與資料來源')+
+        nav('info','info','分身說明與資料來源')+
         (mode==='demo'?nav('reset','rotate-ccw','重設示範資料'):'')+
-        nav('signout','log-out','登出 Google 帳號')+
-        '<p>本版供成人記錄生活習慣。登出會連同 LinFamily 一起登出。本機加密紀錄是另一份，只留在這個瀏覽器。</p>');
+        '<p>本版供成人記錄生活習慣。登出在右上角選單，會連同 LinFamily 一起登出。本機加密紀錄是另一份，只留在這個瀏覽器。</p>');
     }
     case 'create':
     case 'unlock':

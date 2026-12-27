@@ -1,6 +1,5 @@
 import {details} from './details.js?v=3';
-import {icon} from './icons.js?v=3';
-import {$} from './dashboard.js?v=3';
+import {$,pageTop} from './dashboard.js?v=3';
 
 export function pages(ctx){
   const routes=['ledger','plan','bp','checkup','weight','devices','profile','week','port','heart','energy'];
@@ -10,6 +9,10 @@ export function pages(ctx){
     const hash=location.hash.slice(1);
     const key=isPage(hash)?hash:'home';
     const tab=['port','heart','energy'].includes(key)?'ledger':['week','profile','weight','devices'].includes(key)?'home':key;
+    document.querySelectorAll('#vx-menu [data-act]').forEach(b=>{
+      if(b.dataset.act===key)b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+    });
     document.querySelectorAll('nav button').forEach(b=>{
       b.classList.toggle('selected',b.dataset.act===tab);
       if(b.dataset.act===tab)b.setAttribute('aria-current','page');
@@ -32,7 +35,7 @@ export function pages(ctx){
     if(key==='devices')return ctx.devices.draw();
     const show=(title,body,buttons='')=>{
       document.title=title+' · Vital-X';
-      page.innerHTML='<div class="pageTop"><button data-act="overview">'+icon('chevron-left')+'總覽</button><h1 tabindex="-1">'+title+'</h1></div>'+
+      page.innerHTML=pageTop(title)+
         '<div class="flow">'+body+'</div>'+(buttons?'<div class="foot">'+buttons+'</div>':'');
     };
     details({...ctx,show},key);
