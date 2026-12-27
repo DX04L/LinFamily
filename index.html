@@ -542,6 +542,7 @@
   <script src="./shared/dialog/dialog-keyboard.v1.js?v=3"></script><!-- 對話框避開鍵盤（平板） -->
   <script src="js/lf-menu.js?v=11"></script>
   <script src="js/cozy-logout.js?v=1" defer></script>
+  <script src="js/app-warm.js?v=1"></script>
   <script src="js/lf-home-swipe.js?v=6"></script>
   <script src="https://clc-dx04.pages.dev/reorder.js?v=shared-todo-4"></script>
   <script src="./shared/reminders/rollout.js?v=1"></script>
@@ -669,9 +670,16 @@
       watchDesk();
       if (slots) { slots.render(); if (isSuper()) seedIfNeeded(); }
       window.dispatchEvent(new CustomEvent('lf-role-settled'));
+      if (role && entered) window.lfAppWarm?.start(() => apps.filter(a => !(role === 'user' && isOwnSite(a))), lfLink);
     }
     if (!auth) document.documentElement.classList.remove('lf-pending');
     if (auth) auth.onAuthStateChanged(u => {
+      cozySame = '';
+      window.lfAppWarm?.cozySame(u?.email).then(same => {
+        if (!same || auth.currentUser !== u) return;
+        cozySame = same;
+        if (slots) slots.render();
+      });
       roleSettled = false;
       checkingSince = Date.now();
       window.lfRoleState = 'pending';
@@ -1165,6 +1173,7 @@
       if (app.embeddable === false || (app.embeddable !== true && NO_FRAME.test(host))) return url;
       return 'open.html?u=' + encodeURIComponent(url) + '&n=' + encodeURIComponent(app.name || '');
     }
+    let cozySame = ''; // 登入的人的比對碼，給 Cozy Reader 省下重傳登入
     function lfLink(app) {
       // Nexus moved to its own domain: saved entries keep the old address and are translated only when opened.
       const url = safeUrl(app.url).replace(/^https:\/\/second-brain-portal\.darren710404\.workers\.dev(?=\/|$)/, 'https://nexus.brain2nd.dev');
@@ -1173,7 +1182,7 @@
       // Cozy Reader opens first and then fetches the LF login from /cozy-auth/ (cozy-auth/README.md).
       // 'external' opens a tab: opening an LF page first would keep it in the installed LF's window, under an
       // address bar. Anything else (站內開啟) shows it in LF's own frame, without the 連結／↗ bar.
-      try { const cozy = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && cozy.origin === 'https://cozy-reader.darren710404.workers.dev') { const entry = cozy.origin + '/auth?from=lf'; return app.openMode === 'external' ? {href:entry,newTab:true} : {href:'open.html?' + new URLSearchParams({u:entry,n:app.name || 'Cozy Reader',layout:'app'}),newTab:false}; } } catch (_) {}
+      try { const cozy = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && cozy.origin === 'https://cozy-reader.darren710404.workers.dev') { const entry = cozy.origin + '/auth?from=lf'; return app.openMode === 'external' ? {href:entry + cozySame,newTab:true} : {href:'open.html?' + new URLSearchParams({u:entry,n:app.name || 'Cozy Reader',layout:'app'}),newTab:false}; } } catch (_) {}
       // LF owns its app shell. Do not let the DX Header iframe resolver handle Hymn here.
       try {
         const h = new URL(url, location.href);
@@ -1210,6 +1219,7 @@
     }
     function bindLfLink(link, app) {
       const destination = lfLink(app);
+      if (app.id) link.dataset.lfAppId = app.id;
       if (window.clcAppEntries?.applyLink) window.clcAppEntries.applyLink(link,destination);
       else link.href = destination.href;
     }
