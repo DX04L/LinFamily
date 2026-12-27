@@ -10,13 +10,14 @@ import {valid,complete} from './schema.js?v=1';
 import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=1';
 import {workspace} from './workspace.js?v=1';
 import {clinic} from './clinic.js?v=1';
+import {weight} from './weight.js?v=1';
 import {chartHover} from './charts.js?v=1';
 
 const app={data:complete(demo(today())),date:today(),mode:'demo'};
 const sheet=$('sheet'),vault=createVault();
 const cloud=createCloud(defaultDb);
 const ctx={app,show,vault,close,commit,toast,cloud,explain};
-ctx.workspace=workspace(ctx);ctx.clinic=clinic(ctx);
+ctx.workspace=workspace(ctx);ctx.clinic=clinic(ctx);ctx.weight=weight(ctx);
 const chat=conversation(ctx);
 let timer,lockTimer,busy=false,revision=0,dayStamp=today();
 let theme;
@@ -53,7 +54,7 @@ function show(title,body,buttons='',conversation=false){
 }
 function reset(){
   revision++;vault.lock();close();app.mode='demo';app.data=complete(demo(today()));app.date=today();
-  ctx.workspace.reset();ctx.clinic.reset();refresh();
+  ctx.workspace.reset();ctx.clinic.reset();ctx.weight.reset();refresh();
 }
 function protect(){
   if(app.mode!=='demo'||vault.unlocked()||busy)reset();
@@ -147,6 +148,7 @@ async function run(el){
   if(key.startsWith('vault-'))return unlock(key.slice(6));
   if(key.startsWith('ws-'))return ctx.workspace.run(key,id,el);
   if(key.startsWith('cl-'))return ctx.clinic.run(key,id,el);
+  if(key.startsWith('wt-'))return ctx.weight.run(key);
   switch(key){
     case 'home':router.go('home');return jump(today());
     case 'prev':return jump(offset(app.date,-1));

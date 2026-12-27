@@ -35,6 +35,7 @@ export function complete(data) {
   }
   out.events = cleanEvents(data.events);
   out.consent = short(data.consent) ? data.consent : '';
+  out.scale = {seen: /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$/.test(data.scale?.seen) ? data.scale.seen : ''};
   out.days = Object.fromEntries(Object.entries(data.days).map(([date, day]) => {
     const d = {...day};
     if (d.bp) d.bp = (Array.isArray(d.bp) ? d.bp : []).filter(r => record(r) && safe(r.id) && /^\d\d:\d\d$/.test(r.time) && plausible(r))
