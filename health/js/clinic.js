@@ -5,6 +5,7 @@ import {mini, line, notice} from './details.js?v=3';
 import {today} from './model.js?v=3';
 import {connect, level, plausible, readings, same, severeText, support, week722} from './bp.js?v=1';
 import {CATALOG, KINDS, MAIN, STATUS, cleanEvents, cleanReport, compare, followUps, partDate, putEvent, search, sorted, timeline} from './reports.js?v=1';
+import {usedDevices} from './device-page.js?v=1';
 import {lineChart} from './charts.js?v=1';
 import {coachAI, photo} from './input.js?v=3';
 
@@ -30,7 +31,7 @@ export function clinic(ctx) {
       <section class="chunk"><h3>近 7 天平均</h3><p class="figure"><b>${w.all.sys === null ? '—' : w.all.sys + '/' + w.all.dia}</b> mmHg ${w.all.count ? badge(level(w.all), LEVEL[level(w.all)]) : ''}</p>
         <div class="split">${cell('早上', w.morning)}${cell('晚上', w.evening)}<div><span>722 進度</span><b>${w.sessions} / 14</b><small>回合</small></div></div>
         <p>722：連續 7 天，早晚各量一回，每回量 2 次。居家目標低於 130/80。</p></section>
-      <section class="chunk"><h3>Medisana 藍牙血壓計</h3>${why ? `<p>${why}</p>` : `<p>量完血壓後按下連接，再選你的血壓計。第一次可能需要在血壓計上按住藍牙或記憶鍵。</p>
+      <section class="chunk"><h3>藍牙血壓計</h3>${usedDevices(app.data, 'bp')}${why ? `<p>${why}</p>` : `<p>量完血壓後按下連接，再選你的血壓計。第一次可能需要在血壓計上按住藍牙或記憶鍵。</p>
         ${stop ? action('cl-stop', '結束接收', 'secondary wide') : `<button class="primary wide" data-act="cl-connect">${icon('activity')}連接血壓計</button>`}`}
         <p class="state" role="status">${esc(status)}</p>
         ${inbox.length ? `<div class="inbox"><b>收到 ${inbox.length} 筆新讀數</b>${users ? '<p>血壓計上有不同使用者的紀錄，請只勾選自己的。</p>' : ''}${inbox.map((r, i) => `<label class="pickrow"><input type="checkbox" data-pick="${i}" ${r.pick ? 'checked' : ''}><span>${r.date.slice(5)} ${r.time}${users && r.user !== null ? ` · 使用者 ${r.user}` : ''}${r.dated ? '' : ' · 接收時間'}</span><b>${r.sys}/${r.dia}</b></label>`).join('')}${action('cl-keep', '存入勾選的讀數', 'primary wide')}</div>` : ''}</section></div>

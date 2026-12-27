@@ -11,6 +11,7 @@
 |運動 `#plan`|中西目標、AI 計畫區、頁內運動教練、今日課表|計畫區塊、目標、今日課表|
 |血壓 `#bp`|Medisana 藍牙接收、手動輸入、722 平均、趨勢|否|
 |體重 `#weight`（點總覽的體重區）|小米體重計藍牙接收、手動輸入、趨勢|否|
+|我的裝置 `#devices`（左上選單）|血壓計、體重計等的型號與規格，可新增、修改、移除|否|
 |健檢 `#checkup`|原始檔、逐年比較、關鍵字查詢、待追蹤|只抄寫報告，存入前由本人核對|
 
 **AI 如何改介面**　模型只回傳固定種類的操作（put／remove／order／goals／plan）與區塊（checklist／week／meals／note／metric／tongue）。伺服器與瀏覽器用同一份 `js/board.js` 驗證，不接受 HTML。每次修改可復原，最多五步。餐點與體重只是草稿，按確認才記錄。涉及停藥、劑量、斷食或極低熱量的回覆整份捨棄。首次使用需同意，傳出內容見 `aiContext()`，不含姓名、帳號、院所。
@@ -19,7 +20,9 @@
 
 **狀況更新**　健檢後的手術、就診、檢查結果與用藥記在 `health/main` 的 `events`，可連到某項健檢發現並調整追蹤進度。報告原文不改。日期可只填年或年月。AI 收到日期、類型、標題和關聯項目，不收備註。資料檔（.json）可附 `events`，報告已存在時只補上新的更新。
 
-**血壓計**　採藍牙標準 Blood Pressure Service（0x1810／0x2A35），已知 Medisana BU 570／575／584 使用此格式。iPhone／iPad 瀏覽器沒有網頁藍牙，需改用 Android 或電腦的 Chrome，或手動輸入。
+**血壓計**　採藍牙標準 Blood Pressure Service（0x1810／0x2A35），已知 Medisana BU 570／575／584 使用此格式，站主的 AOJ-33A 已實機接收成功。iPhone／iPad 瀏覽器沒有網頁藍牙，需改用 Android 或電腦的 Chrome，或手動輸入。
+
+**裝置**　存在 `health/main` 的 `devices`，已知型號與規格在 `js/devices.js` 的 `MODELS`。站主帳號還沒存過清單時，先顯示自己的兩台。移除裝置不影響量過的紀錄。AOJ-33A 的 [FDA 文件](https://www.accessdata.fda.gov/cdrh_docs/pdf22/K222994.pdf)寫沒有藍牙，但 [Medaval](https://www.medaval.ie/resources/EN/devices/AOJ-AOJ-33A.html) 列為有，應有不同版本。
 
 **體重計**　支援小米體重計一代 `XMTZC01HM`（只有體重，服務 0x181D，協定見 [openScale](https://github.com/oliexdev/openScale/wiki/Xiaomi-Bluetooth-Mi-Scale)）。體重計不分使用者，會交出全家的紀錄，所以只預先勾選和本人上次體重相差 3 公斤內的，按下存入才寫入，一天留最晚一筆。`health/main` 的 `scale.seen` 記住看過的時間，之前的收進「先前的紀錄」。不向體重計回報已收取，家人仍可各自接收。只用模擬裝置測過，待實機驗收。
 

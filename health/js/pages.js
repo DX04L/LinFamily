@@ -3,24 +3,25 @@ import {icon} from './icons.js?v=3';
 import {$} from './dashboard.js?v=3';
 
 export function pages(ctx){
-  const routes=['ledger','plan','bp','checkup','weight','profile','week','port','heart','energy'];
+  const routes=['ledger','plan','bp','checkup','weight','devices','profile','week','port','heart','energy'];
   const isPage=key=>routes.includes(key);
   const page=$('page');
   function draw(){
     const hash=location.hash.slice(1);
     const key=isPage(hash)?hash:'home';
-    const tab=['port','heart','energy'].includes(key)?'ledger':['week','profile','weight'].includes(key)?'home':key;
+    const tab=['port','heart','energy'].includes(key)?'ledger':['week','profile','weight','devices'].includes(key)?'home':key;
     document.querySelectorAll('nav button').forEach(b=>{
       b.classList.toggle('selected',b.dataset.act===tab);
       if(b.dataset.act===tab)b.setAttribute('aria-current','page');
       else b.removeAttribute('aria-current');
     });
     page.hidden=key==='home';
-    const wide=['ledger','plan','bp','checkup','weight'].includes(key);
+    const wide=['ledger','plan','bp','checkup','weight','devices'].includes(key);
     page.classList.toggle('wide',wide);
     if(!['ledger','plan'].includes(key))ctx.workspace.leave();
     if(!['bp','checkup'].includes(key))ctx.clinic.leave();
     if(key!=='weight')ctx.weight.leave();
+    if(key!=='devices')ctx.devices.leave();
     document.body.classList.toggle('subpage',!page.hidden);
     if(!wide)page.replaceChildren();
     document.title='Vital-X · LinFamily';
@@ -28,6 +29,7 @@ export function pages(ctx){
     if(key==='ledger'||key==='plan')return ctx.workspace.draw(key);
     if(key==='bp'||key==='checkup')return ctx.clinic.draw(key);
     if(key==='weight')return ctx.weight.draw();
+    if(key==='devices')return ctx.devices.draw();
     const show=(title,body,buttons='')=>{
       document.title=title+' · Vital-X';
       page.innerHTML='<div class="pageTop"><button data-act="overview">'+icon('chevron-left')+'總覽</button><h1 tabindex="-1">'+title+'</h1></div>'+
