@@ -22,6 +22,8 @@
 
 **血壓計**　採藍牙標準 Blood Pressure Service（0x1810／0x2A35），已知 Medisana BU 570／575／584 使用此格式，站主的 AOJ-33A 已實機接收成功。iPhone／iPad 瀏覽器沒有網頁藍牙，需改用 Android 或電腦的 Chrome，或手動輸入。
 
+**按一次就連**　`js/remember.js` 記住選過的血壓計和體重計。同一次開啟期間直接有效。跨次開啟要在 Chrome 開啟 `chrome://flags/#enable-web-bluetooth-new-permissions-backend`（預設關閉，每台裝置各開一次），它會同時提供 `getDevices()` 和 `watchAdvertisements()`。瀏覽器移除這個功能時，自動退回每次從清單選擇。裝置代號只存在該瀏覽器的 localStorage。
+
 **裝置**　存在 `health/main` 的 `devices`，已知型號與規格在 `js/devices.js` 的 `MODELS`。站主帳號還沒存過清單時，先顯示自己的兩台。移除裝置不影響量過的紀錄。AOJ-33A 的 [FDA 文件](https://www.accessdata.fda.gov/cdrh_docs/pdf22/K222994.pdf)寫沒有藍牙，但 [Medaval](https://www.medaval.ie/resources/EN/devices/AOJ-AOJ-33A.html) 列為有，應有不同版本。
 
 **體重計**　支援小米體重計一代 `XMTZC01HM`（只有體重，服務 0x181D，協定見 [openScale](https://github.com/oliexdev/openScale/wiki/Xiaomi-Bluetooth-Mi-Scale)）。體重計不分使用者，會交出全家的紀錄，所以只預先勾選和本人上次體重相差 3 公斤內的，按下存入才寫入，一天留最晚一筆。`health/main` 的 `scale.seen` 記住看過的時間，之前的收進「先前的紀錄」。不向體重計回報已收取，家人仍可各自接收。只用模擬裝置測過，待實機驗收。

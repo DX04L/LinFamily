@@ -5,11 +5,13 @@ import {fmt, history, today} from './model.js?v=3';
 import {support} from './bp.js?v=1';
 import {connect, receive, store} from './scale.js?v=1';
 import {usedDevices} from './device-page.js?v=1';
+import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=1';
 import {lineChart} from './charts.js?v=1';
 
 export function weight(ctx) {
   const {app, commit, toast} = ctx;
-  let open = false, stop = null, status = '', inbox = [], showOld = false;
+  const memory = remember('scale');
+  let open = false, stop = null, trying = null, status = '', inbox = [], showOld = false;
   const signed = n => n > 0 ? '+' + n : String(n);
   function row(r, i) {
     const notes = [r.dated ? '' : '日期可能不準', r.diff === null ? '' : r.diff === 0 ? '和上次相同' : `和上次差 ${signed(r.diff)} kg`,
@@ -33,32 +35,44 @@ export function weight(ctx) {
     $('page').innerHTML = `<div class="flow clinic"><h1 class="wstitle" tabindex="-1">體重</h1><div class="two">
       <section class="chunk"><h3>目前體重</h3><p class="figure"><b>${fmt(p.weight)}</b> kg</p><p>${p.target ? `目標 ${fmt(p.target)} kg` : '還沒有設定目標體重。'}</p>
         <div class="inline">${action('values', '手動輸入', 'secondary')}${action('profile', '健康檔案')}</div></section>
-      <section class="chunk"><h3>小米體重計</h3>${usedDevices(app.data, 'scale')}${why ? `<p>${why}</p>` : `<p>先踩一下體重計讓它亮起來，再按下連接，選擇 MI_SCALE。</p>
-        ${stop ? action('wt-stop', '結束接收', 'secondary wide') : `<button class="primary wide" data-act="wt-connect">${icon('scale')}連接體重計</button>`}`}
+      <section class="chunk"><h3>小米體重計</h3>${usedDevices(app.data, 'scale')}${why ? `<p>${why}</p>` : `<p>${memory.known() ? '按下連接，再踩一下體重計讓它亮起來。' : '先踩一下體重計讓它亮起來，再按下連接，選擇 MI_SCALE。'}</p>
+        ${stop || trying ? action('wt-stop', stop ? '結束接收' : '取消連接', 'secondary wide') : `<button class="primary wide" data-act="wt-connect">${icon('scale')}連接體重計</button>${connectHelp(memory, 'wt')}`}`}
         <p class="state" role="status">${esc(status)}</p>${received()}</section></div>
       ${recent.length > 1 ? `<section class="chunk"><h3>趨勢（最近 ${recent.length} 天有紀錄）</h3>${lineChart([{name: '體重', points: recent.map(x => ({x: Date.parse(x.d), label: x.d.slice(5).replace('-', '/'), v: x.v}))}], {unit: 'kg', title: '體重趨勢', lines: p.target ? [{v: p.target, name: '目標體重'}] : []})}</section>` : ''}
       <section class="chunk"><h3>紀錄</h3>${list.length ? list.slice(-60).reverse().map(x => `<div class="mealrow"><div><b>${x.v} kg</b><small>${x.d}</small></div></div>`).join('') : '<p>還沒有體重紀錄。</p>'}</section></div>`;
     document.title = '體重 · Vital-X';
   }
   const redraw = () => { if (open) draw(); };
-  const end = () => { stop?.(); stop = null; };
+  const end = () => { trying?.abort(); trying = null; stop?.(); stop = null; };
+  async function receiveNow() {
+    if (trying || stop) return;
+    const mine = trying = new AbortController(), current = () => trying === mine;
+    let gone = false, linked = false;
+    const live = () => current() || linked;
+    status = memory.known() ? '正在找體重計…' : '請在清單中選擇體重計。'; redraw();
+    try {
+      const close = await connect({
+        find: ask => memory.find(ask, {signal: mine.signal, onWait: () => { status = '請踩一下體重計讓它亮起來，會自動連線。'; redraw(); }}),
+        onState: s => { if (live()) { status = s; redraw(); } },
+        onLive: r => { if (!live()) return; const n = inbox.length; inbox = receive(inbox, [r], app.data); if (inbox.length > n) { status = `量到 ${r.kg} kg。`; redraw(); } },
+        onHistory: list => { if (live()) { inbox = receive(inbox, list, app.data); redraw(); } },
+        onEnd: () => { if (!live()) return; gone = true; stop = null; status = inbox.length ? '體重計已結束連線，可以存入收到的體重。' : '體重計已結束連線。請再踩一下讓它亮起來，然後重試。'; redraw(); }});
+      memory.keep();
+      if (!current()) return close();
+      linked = true; if (!gone) stop = () => { linked = false; close(); };
+    } catch (e) {
+      if (!['AbortError', 'NotFoundError'].includes(e.name)) memory.failed();
+      if (current()) status = explainConnect(e, '體重計', '請踩一下體重計讓它亮起來');
+    }
+    if (current()) { trying = null; redraw(); }
+  }
   document.addEventListener('input', e => { const i = e.target.dataset?.weigh; if (i) inbox[i].pick = e.target.checked; });
   async function run(key) {
     switch (key) {
-      case 'wt-connect': {
-        status = '請在清單中選擇體重計。'; redraw();
-        let gone = false;
-        try {
-          const close = await connect({
-            onState: s => { status = s; redraw(); },
-            onLive: r => { const n = inbox.length; inbox = receive(inbox, [r], app.data); if (inbox.length > n) { status = `量到 ${r.kg} kg。`; redraw(); } },
-            onHistory: list => { inbox = receive(inbox, list, app.data); redraw(); },
-            onEnd: () => { gone = true; stop = null; status = inbox.length ? '體重計已結束連線，可以存入收到的體重。' : '體重計已結束連線。請再踩一下讓它亮起來，然後重試。'; redraw(); }});
-          if (!open) close(); else if (!gone) stop = close;
-        } catch (e) { status = e.name === 'NotFoundError' ? '沒有選擇裝置。' : e.name === 'NetworkError' ? '連線中斷。請再踩一下體重計讓它亮起來，然後重試。' : e.message; }
-        return redraw();
-      }
-      case 'wt-stop': end(); status = '已結束接收。'; return redraw();
+      case 'wt-other': memory.forget(); // falls through: choose again right away
+      case 'wt-connect': receiveNow(); return; // not awaited, so the page stays usable while waiting
+      case 'wt-copy': return copyFlag(toast);
+      case 'wt-stop': status = stop ? '已結束接收。' : '已取消。'; end(); return redraw();
       case 'wt-old': showOld = !showOld; return redraw();
       case 'wt-keep': {
         const mine = inbox.slice();

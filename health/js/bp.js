@@ -48,12 +48,12 @@ export function support(nav = globalThis.navigator) {
     : '這個瀏覽器不支援網頁藍牙。請用 Android 或電腦的 Chrome、Edge，或在下方手動輸入。';
 }
 // Must start from a click. The monitor sends stored readings as soon as notifications are on.
-export async function connect({onReading, onState, bluetooth = navigator.bluetooth}) {
+export async function connect({onReading, onState, onEnd = () => {}, find = ask => ask(), bluetooth = navigator.bluetooth}) {
   const names = ['Medisana', 'medisana', 'BU', 'BW', 'BM'];
-  const device = await bluetooth.requestDevice({
-    filters: [{services: [SERVICE]}, ...names.map(namePrefix => ({namePrefix}))], optionalServices: [SERVICE]});
+  const device = await find(() => bluetooth.requestDevice({
+    filters: [{services: [SERVICE]}, ...names.map(namePrefix => ({namePrefix}))], optionalServices: [SERVICE]}));
   onState('連線中…');
-  const ended = () => onState('血壓計已結束連線。');
+  const ended = () => { onState('血壓計已結束連線。'); onEnd(); };
   device.addEventListener('gattserverdisconnected', ended);
   const stop = () => { device.removeEventListener('gattserverdisconnected', ended); if (device.gatt.connected) device.gatt.disconnect(); };
   try {
