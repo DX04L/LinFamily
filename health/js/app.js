@@ -5,6 +5,7 @@ import {activityPaused,pauseForReading,today,demo,blank,offset,caution} from './
 import {createVault} from './vault.js?v=3';
 import {details,mini} from './details.js?v=3';
 import {conversation} from './chat.js?v=3';
+import {plate} from './plate.js?v=1';
 import {listenHost} from './input.js?v=3';
 import {valid,complete} from './schema.js?v=1';
 import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=1';
@@ -20,7 +21,7 @@ const sheet=$('sheet'),vault=createVault();
 const cloud=createCloud(defaultDb);
 const ctx={app,show,vault,close,commit,toast,cloud,explain};
 ctx.workspace=workspace(ctx);ctx.clinic=clinic(ctx);ctx.weight=weight(ctx);ctx.devices=devicePage(ctx);
-const chat=conversation(ctx);
+const chat=ctx.chat=conversation(ctx),meal=plate(ctx);
 let timer,lockTimer,busy=false,revision=0,dayStamp=today();
 let theme;
 try{theme=localStorage.getItem('linfamily_theme');}catch{}
@@ -41,7 +42,7 @@ function toast(message) {
 }
 function close(){
   if(sheet.open)sheet.close();
-  chat.clean();document.body.append($('toast'));sheet.replaceChildren();sheet.classList.remove('chat');
+  chat.clean();meal.clean();document.body.append($('toast'));sheet.replaceChildren();sheet.classList.remove('chat');
   document.documentElement.classList.remove('open');
 }
 function show(title,body,buttons='',conversation=false){
@@ -153,6 +154,7 @@ async function run(el){
   if(key.startsWith('ws-'))return ctx.workspace.run(key,id,el);
   if(key.startsWith('cl-'))return ctx.clinic.run(key,id,el);
   if(key.startsWith('wt-'))return ctx.weight.run(key);
+  if(key.startsWith('pl-'))return meal.run(key);
   if(key.startsWith('dv-'))return ctx.devices.run(key,id,el);
   switch(key){
     case 'home':router.go('home');return jump(today());
@@ -197,7 +199,8 @@ async function run(el){
       await commit((data,day)=>day.meals=day.meals.filter(m=>m.id!==id));
       router.go('ledger');return toast('已刪除這筆紀錄。');
     case 'revise':return chat.begin('meal',id);
-    case 'values':case 'meal':case 'ask':case 'coach':
+    case 'meal':meal.open();return chat.begin('meal'); // typing waits underneath if the camera is cancelled
+    case 'values':case 'ask':case 'coach':
       if(key==='coach'&&pauseForReading(app.data.days[app.date]?.values))return toast(caution(app.data.days[app.date].values));
       return chat.begin(key);
     default:

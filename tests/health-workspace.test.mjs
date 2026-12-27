@@ -7,6 +7,7 @@ import { cleanEvents, cleanReport, compare, followUps, partDate, putEvent, searc
 import { changes, createCloud, join, recordOf, split, Conflict } from '../health/js/cloud.js';
 import { complete } from '../health/js/schema.js';
 import { aiContext } from '../health/js/workspace.js';
+import { roomForThumb } from '../health/js/plate.js';
 
 const note = (id, t = 'x') => ({ id, type: 'note', title: id, text: t });
 
@@ -157,4 +158,15 @@ test('each account reads and writes only its own record', async () => {
   assert.deepEqual([...store.keys()], ['users/a/health/m-2026-12']);
   assert.deepEqual((await open('b'))[1].days, {}); assert.deepEqual((await open('darren'))[1].days, {});
   assert.equal((await open('a'))[1].days['2026-12-01'].values.weight, 70);
+});
+
+test('meal thumbnails survive a reload only as small JPEGs, and never crowd out a month', () => {
+  const meal = { id: 'a', name: '便當', source: 'AI', time: '12:00', kcal: 1, fat: 0, carbs: 0, sugar: null, tags: [] };
+  const thumbs = ['data:image/jpeg;base64,/9j/4AAQ', 'https://x.test/a.jpg', 'data:image/svg+xml;base64,AAAA', 'data:image/jpeg;base64,' + 'A'.repeat(20000)];
+  const out = complete({ coach: {}, days: { '2026-12-27': { meals: thumbs.map(thumb => ({ ...meal, thumb })) } } });
+  assert.deepEqual(out.days['2026-12-27'].meals.map(m => m.thumb), [thumbs[0], undefined, undefined, undefined]);
+  assert.equal(out.days['2026-12-27'].meals.length, 4);
+  const full = { '2026-12-01': { meals: [{ ...meal, thumb: 'A'.repeat(700000) }] } };
+  assert.equal(roomForThumb(full, '2026-12-27'), false);
+  assert.equal(roomForThumb(full, '2027-01-01'), true);
 });
