@@ -11,13 +11,15 @@ import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cl
 import {workspace} from './workspace.js?v=1';
 import {clinic} from './clinic.js?v=1';
 import {weight} from './weight.js?v=1';
+import {devicePage} from './device-page.js?v=1';
+import {ownerDevices} from './devices.js?v=1';
 import {chartHover} from './charts.js?v=1';
 
 const app={data:complete(demo(today())),date:today(),mode:'demo'};
 const sheet=$('sheet'),vault=createVault();
 const cloud=createCloud(defaultDb);
 const ctx={app,show,vault,close,commit,toast,cloud,explain};
-ctx.workspace=workspace(ctx);ctx.clinic=clinic(ctx);ctx.weight=weight(ctx);
+ctx.workspace=workspace(ctx);ctx.clinic=clinic(ctx);ctx.weight=weight(ctx);ctx.devices=devicePage(ctx);
 const chat=conversation(ctx);
 let timer,lockTimer,busy=false,revision=0,dayStamp=today();
 let theme;
@@ -54,7 +56,7 @@ function show(title,body,buttons='',conversation=false){
 }
 function reset(){
   revision++;vault.lock();close();app.mode='demo';app.data=complete(demo(today()));app.date=today();
-  ctx.workspace.reset();ctx.clinic.reset();ctx.weight.reset();refresh();
+  ctx.workspace.reset();ctx.clinic.reset();ctx.weight.reset();ctx.devices.reset();refresh();
 }
 function protect(){
   if(app.mode!=='demo'||vault.unlocked()||busy)reset();
@@ -109,10 +111,12 @@ async function fetchCloud() {
   const {data}=await cloud.load();
   if(!valid(data))throw Error('資料庫內容格式不正確，為避免覆寫，已停止載入。');
   loadedAt=Date.now();
-  return complete(data);
+  const full=complete(data);
+  if(app.owner)full.devices??=ownerDevices();
+  return full;
 }
 export async function startCloud(who) {
-  if(who){cloud.use(recordOf(who.uid,who.owner));app.account=who.email||'';}
+  if(who){cloud.use(recordOf(who.uid,who.owner));app.account=who.email||'';app.owner=who.owner;}
   const rev=revision;
   try {
     const data=await fetchCloud();
@@ -149,6 +153,7 @@ async function run(el){
   if(key.startsWith('ws-'))return ctx.workspace.run(key,id,el);
   if(key.startsWith('cl-'))return ctx.clinic.run(key,id,el);
   if(key.startsWith('wt-'))return ctx.weight.run(key);
+  if(key.startsWith('dv-'))return ctx.devices.run(key,id,el);
   switch(key){
     case 'home':router.go('home');return jump(today());
     case 'prev':return jump(offset(app.date,-1));

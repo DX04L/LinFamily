@@ -4,6 +4,7 @@ import {$, esc, action} from './dashboard.js?v=3';
 import {fmt, history, today} from './model.js?v=3';
 import {support} from './bp.js?v=1';
 import {connect, receive, store} from './scale.js?v=1';
+import {usedDevices} from './device-page.js?v=1';
 import {lineChart} from './charts.js?v=1';
 
 export function weight(ctx) {
@@ -32,7 +33,7 @@ export function weight(ctx) {
     $('page').innerHTML = `<div class="flow clinic"><h1 class="wstitle" tabindex="-1">體重</h1><div class="two">
       <section class="chunk"><h3>目前體重</h3><p class="figure"><b>${fmt(p.weight)}</b> kg</p><p>${p.target ? `目標 ${fmt(p.target)} kg` : '還沒有設定目標體重。'}</p>
         <div class="inline">${action('values', '手動輸入', 'secondary')}${action('profile', '健康檔案')}</div></section>
-      <section class="chunk"><h3>小米體重計</h3>${why ? `<p>${why}</p>` : `<p>先踩一下體重計讓它亮起來，再按下連接，選擇 MI_SCALE。</p>
+      <section class="chunk"><h3>小米體重計</h3>${usedDevices(app.data, 'scale')}${why ? `<p>${why}</p>` : `<p>先踩一下體重計讓它亮起來，再按下連接，選擇 MI_SCALE。</p>
         ${stop ? action('wt-stop', '結束接收', 'secondary wide') : `<button class="primary wide" data-act="wt-connect">${icon('scale')}連接體重計</button>`}`}
         <p class="state" role="status">${esc(status)}</p>${received()}</section></div>
       ${recent.length > 1 ? `<section class="chunk"><h3>趨勢（最近 ${recent.length} 天有紀錄）</h3>${lineChart([{name: '體重', points: recent.map(x => ({x: Date.parse(x.d), label: x.d.slice(5).replace('-', '/'), v: x.v}))}], {unit: 'kg', title: '體重趨勢', lines: p.target ? [{v: p.target, name: '目標體重'}] : []})}</section>` : ''}
