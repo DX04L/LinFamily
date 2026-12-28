@@ -82,7 +82,7 @@ export function details(ctx,key,id) {
     case 'calendar':
       return show('選擇日期',`<label>台灣時間<input id="daySelect" type="date" max="${today()}" min="1900-01-01" value="${date}"></label>`,secondary('home','今天')+primary('pick','前往'));
     case 'info':
-      return show('關於Vital-X',card('如何看身體分身','<p>點胸口看飽和脂肪、腹部看能量與糖、腿部看運動。顏色區分類別。人形比例固定，不推估體脂、器官健康或實際體型。</p>')+
+      return show('關於Vital-X',card('如何看身體分身','<p>點胸口看飽和脂肪、腹部看能量與糖、腿部看運動。顏色區分類別。人形比例固定，不推估體脂、器官健康或實際體型。器官圖層是示意圖，不代表您的身體狀況。</p>')+
         card('如何理解數字','<p>目標進度依起始、目前和目標體重計算，最多顯示 100%。飲食採份量估算，參考量可自行設定。未設定就只顯示已記錄數量。</p>')+
         card('資料與隱私',`<p>${credit}</p><p>本版使用本機規則，需登入並同意後才將提問或餐照送交 LinFamily AI 服務。餐點照片分析完就丟棄，紀錄只留文字和一張小縮圖。語音辨識可能由瀏覽器服務商處理。</p>`)+notice(hint),primary('close','知道了'));
     case 'settings':
