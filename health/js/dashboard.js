@@ -1,5 +1,5 @@
 import {icon} from './icons.js?v=3';
-import {level,week722} from './bp.js?v=1';
+import {glance,level} from './bp.js?v=1';
 import {followUps,sorted} from './reports.js?v=1';
 import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=3';
 
@@ -48,7 +48,7 @@ export function render({data,date,mode}) {
   $('weight').innerHTML=`<span class="wval"><span>目前體重</span><b>${fmt(p.weight)} <small>kg</small></b></span>
     <span class="wprogress"><span>${p.target&&p.weight?'目標進度 '+percent(progress,1):'設定體重目標'}</span>${track(progress,1)}</span>
     <span class="wval"><span>目標體重</span><b>${fmt(p.target)} <small>kg</small></b></span>${icon('chevron-right')}`;
-  vitals(data,date,p);
+  pressure(data,date);vitals(data,date,p);
   const over=p.kcal&&p.kcal<t.kcal;
   $('budget').innerHTML=heading('utensils','飲食存摺','ledger',`<span class="note">${p.kcal?'參考量 '+fmt(p.kcal)+' kcal':'設定參考量'}</span>`)+
     `<div class="nutrition"><button class="ring ${over?'over':''}" data-act="energy">
@@ -64,15 +64,22 @@ export function render({data,date,mode}) {
     (paused?action('plan','休息一下，確認安全再運動。','empty'):t.count?day.plan.slice(0,2).map((item,i)=>task(item,i)).join('')+
       (t.count>2?action('plan','另有 '+(t.count-2)+' 項 '+icon('chevron-right')):''):action(isToday?'coach':'plan',isToday?icon('plus')+' 和教練建立課表':'這天沒有安排運動','empty'));
 }
-// Fixed summary strip: the latest key numbers plus open follow-ups from checkups.
+// Blood pressure and pulse come from the same cuff reading, so they share one card and one page.
+function pressure(data,date) {
+  const {last,pulse,week,weekPulse}=glance(data.days,date),names={ok:'在目標內',high:'偏高',severe:'非常高'};
+  const when=r=>(r.date===today()?'今天':r.date.slice(5).replace('-','/'))+' '+r.time;
+  const cell=(act,label,value,unit,state,note)=>`<button class="reading" data-act="${act}"><span>${label}${state?`<em class="badge ${state}">${names[state]}</em>`:''}</span><b>${value??'—'}<small>${value==null?'':unit}</small></b><small>${note}</small></button>`;
+  $('pulsebp').innerHTML=heading('heart-pulse','血壓與心跳','bp',`<span class="note">${last?when(last)+' 量':'量血壓或手動輸入'}</span>`)+
+    `<div class="readings">${cell('bp','血壓',last&&last.sys+'/'+last.dia,'mmHg',last&&level(last),!last?'還沒有紀錄':week.count?`7 日平均 ${week.sys}/${week.dia}`:'近 7 日沒有量')}${
+    cell('pulse','心跳',pulse?.pulse,'次/分','',!pulse?'隨血壓一起記錄':pulse!==last?when(pulse)+' 量':weekPulse?`7 日平均 ${weekPulse}`:'近 7 日沒有量')}</div>`;
+}
+// Fixed summary strip: the latest checkup numbers plus open follow-ups from checkups.
 function vitals(data,date,p) {
-  const bp=week722(data.days,date).all,last=sorted(data.checkups).at(-1),open=followUps(data.checkups).filter(f=>f.status!=='done');
+  const last=sorted(data.checkups).at(-1),open=followUps(data.checkups).filter(f=>f.status!=='done');
   const flagged=(key,value)=>{const x=last?.items.find(i=>i.key===key);return x?.flag&&x.value===value?['high',x.flag==='L'?'偏低':'偏高']:null;};
   const bmi=p.weight&&p.height?number(p.weight/(p.height/100)**2):null;
   const tile=(act,label,value,unit,state)=>`<button class="tile" data-act="${act}"><span>${label}</span><b>${value??'—'}<small>${value==null?'':unit}</small></b>${state?`<em class="badge ${state[0]}">${state[1]}</em>`:''}</button>`;
-  const l=level(bp);
-  $('vitals').innerHTML=tile('bp','血壓（7 日平均）',bp.sys===null?null:bp.sys+'/'+bp.dia,'mmHg',l?[l,{ok:'在目標內',high:'偏高',severe:'非常高'}[l]]:null)+
-    tile('checkup','LDL',p.ldl,'mg/dL',flagged('ldl',p.ldl))+tile('checkup','HbA1c',p.a1c,'%',flagged('a1c',p.a1c))+
+  $('vitals').innerHTML=tile('checkup','LDL',p.ldl,'mg/dL',flagged('ldl',p.ldl))+tile('checkup','HbA1c',p.a1c,'%',flagged('a1c',p.a1c))+
     tile('profile','BMI',bmi,'',bmi?(bmi>=24?['high',bmi>=27?'肥胖':'過重']:bmi<18.5?['high','過輕']:['ok','正常']):null)+
     (open.length?`<button class="followbar" data-act="checkup">${icon('calendar-clock')}<span><b>${open.length} 項健檢追蹤未完成</b><small>${esc(open[0].title)}</small></span>${icon('chevron-right')}</button>`:'');
 }
