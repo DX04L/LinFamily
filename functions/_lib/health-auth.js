@@ -11,7 +11,7 @@ let keys, expiresAt = 0;
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const decode = s => JSON.parse(new TextDecoder().decode(bytes(s)));
 
-async function verify(token) {
+export async function verifyFirebaseToken(token) {
   if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return null;
   const parts = token.split('.');
   let h, claims, signature;
@@ -59,7 +59,7 @@ async function listed(email, token, signedInAt) {
 }
 // Returns {uid, owner} or a refusal. The three owner accounts are one person and share one record.
 export async function member(token) {
-  const claims = await verify(token);
+  const claims = await verifyFirebaseToken(token);
   if (!claims) return fail(401, 'invalid_token');
   const email = typeof claims.email === 'string' && claims.email.toLowerCase();
   if (!email || claims.email_verified !== true) return fail(403, 'forbidden');
