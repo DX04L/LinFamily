@@ -520,7 +520,7 @@
   <script src="./shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
   <script src="./shared/desktop/desktop.v1.js?v=20261214-2"></script>
   <script src="shared/desktop/scroll-chain.v2.js?v=2.0.0" data-scroll-chain-roots="#lfApps,#lfFamilyDesk" defer></script>
-  <script src="./shared/desktop/app-entries.v1.js?v=14-new-window"></script>
+  <script src="./shared/desktop/app-entries.v1.js?v=15-direct-window"></script>
   <script src="./shared/desktop/app-cabinet.v1.js?v=3"></script>
   <script src="https://clc-dx04.pages.dev/shared/platform/platform-ui.v1.js?v=1" data-platform-site="lf"></script>
   <script>
@@ -1174,9 +1174,12 @@
       return 'open.html?u=' + encodeURIComponent(url) + '&n=' + encodeURIComponent(app.name || '');
     }
     let cozySame = ''; // 登入的人的比對碼，給 Cozy Reader 省下重傳登入
-    function lfLink(app) {
+    function lfAppUrl(value) {
       // Nexus moved to its own domain: saved entries keep the old address and are translated only when opened.
-      const url = safeUrl(app.url).replace(/^https:\/\/second-brain-portal\.darren710404\.workers\.dev(?=\/|$)/, 'https://nexus.brain2nd.dev');
+      return safeUrl(value).replace(/^https:\/\/second-brain-portal\.darren710404\.workers\.dev(?=\/|$)/, 'https://nexus.brain2nd.dev');
+    }
+    function lfLink(app) {
+      const url = lfAppUrl(app.url);
       if (url !== safeUrl(app.url)) app = { ...app, url };
       if (!url) return { href:'#', newTab:false };
       // Cozy Reader opens first and then fetches the LF login from /cozy-auth/ (cozy-auth/README.md).
@@ -1241,13 +1244,13 @@
         const url = safeUrl(row.url);
         if (!url || (role === 'user' && isOwnSite({ url }))) return [];
         const entry = url === safeUrl(app.url) ? { ...app, ...row, url } : { ...row, url };
-        return [{ ...lfLink(entry), name:row.name }];
+        return [{ ...lfLink(entry), name:row.name, standaloneHref:lfAppUrl(url) }];
       });
       if (rows.length === 1) {
         if (window.clcAppEntries?.applyLink) window.clcAppEntries.applyLink(a,rows[0]);
         else a.href = rows[0].href;
       }
-      return window.clcAppEntries?.mount(a, rows, app.name, true) || a;
+      return window.clcAppEntries?.mount(a, rows, app.name, rows.length === 1 ? rows[0].standaloneHref : lfAppUrl(app.url)) || a;
     }
     let addPos = null; // 舊格子用；新桌面由右鍵/長按的格子位置決定
     let curTab = 'apps', cabinetOnly = false;
