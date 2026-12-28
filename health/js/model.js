@@ -21,15 +21,31 @@ export const fields = {
 };
 export const refs = ['kcal','fat','sugar','carbs'];
 export const labs = ['ldl','hdl','tg','tc','fast','post','a1c'];
+// Spoken numbers such as 八十九點三. A single character stays a word, as in 一早 or 兩小時.
+const spoken=text=>text.replace(/[零一二兩三四五六七八九十百]+(?:點[零一二三四五六七八九]+)?/g,run=>{
+  if(run.length<2)return run;
+  const digit=c=>'零一二三四五六七八九'.indexOf(c==='兩'?'二':c),[whole,part='']=run.split('點');
+  let total=0,last=0,unit=0;
+  if(!/[十百]/.test(whole))total=Number([...whole].map(digit).join(''));
+  else {
+    for(const c of whole){
+      if(c==='百'||c==='十'){unit=c==='百'?100:10;total+=(last||1)*unit;last=0;}
+      else {last=digit(c);if(!last)unit=0;}
+    }
+    total+=last*(unit===100?10:1); // 一百七 means 170, 一百零七 means 107
+  }
+  return total+(part&&'.'+[...part].map(digit).join(''));
+});
+const link='(?:\\s|:|=|,|的|是|為|成|改|調|設|定|訂|記|到|在|降|減|瘦|想|要|希望|變|大概|大約|約|差不多|今天|今早|早上|晚上|剛剛|剛才|現在|目前|量|測|有|了)*';
 export function parseProfile(message) {
-  const text=message.normalize('NFKC').replace(/公斤/gi,'kg').replace(/公分/g,'cm').replace(/大卡/g,'kcal')
-    .replace(/(?:目前|現在)體重/g,'體重').replace(/目標(?!體重)/g,'目標體重').replace(/飯後\s*[2兩]\s*小時(?:血糖)?|餐後\s*2\s*小時(?:血糖)?/g,'餐後兩小時血糖')
-    .replace(/糖化血色素/gi,'HbA1c').replace(/碳水化合物/g,'碳水').replace(/克/g,'g');
+  const text=spoken(message.normalize('NFKC').replace(/飯後\s*[2兩]\s*(?:個)?小時(?:血糖)?|餐後\s*[2兩]\s*(?:個)?小時(?:血糖)?/g,'餐後血糖')).replace(/公斤/g,'kg').replace(/公分/g,'cm').replace(/大卡/g,'kcal')
+    .replace(/體重的?目標|目標體重|(?:想|要|希望)(?:要)?(?:減|瘦|降)(?:重)?到/g,'目標').replace(/目標/g,'目標體重').replace(/餐後血糖/g,'餐後兩小時血糖')
+    .replace(/糖化血色素/g,'HbA1c').replace(/碳水化合物/g,'碳水').replace(/克/g,'g');
   const patch={};
   let rest=text;
   for (const key of Object.keys(fields).sort((a,b)=>fields[b][0].length-fields[a][0].length)) {
     const [title,unit,low,high]=fields[key];
-    const pattern=new RegExp(title+'\\s*(?:是|改成|調到|:)?\\s*'+(key==='sex'?'(男|女|其他)':'(\\d+(?:\\.\\d+)?)\\s*(?:'+unit+')?'),'i');
+    const pattern=new RegExp(title+link+(key==='sex'?'(男|女|其他)性?':'(\\d+(?:\\.\\d+)?)\\s*(?:'+unit+')?'),'i');
     const match=rest.match(pattern);
     if (!match) continue;
     const value=key==='sex'?match[1]:Number(match[1]);
@@ -37,7 +53,14 @@ export function parseProfile(message) {
     patch[key]=value;
     rest=rest.replace(pattern,' ');
   }
-  if(!Object.keys(patch).length||rest.replace(/[\s、,。;，；]/g,''))return {error:'請使用欄位名稱和數字，例如「體重 86.2，目標 80」。血脂、血糖請用 mg/dL。'};
+  // A lone number is a weight only when it says kg. Otherwise ask which field it belongs to.
+  const lone=!Object.keys(patch).length&&rest.replace(/^我/,'').match(new RegExp('^'+link+'(\\d+(?:\\.\\d+)?)\\s*(kg)?[。.!]?$'));
+  if(lone&&!lone[2])return {error:`${lone[1]} 是哪一項的數字？`,choices:['體重','目標體重','身高'].map(k=>k+' '+lone[1])};
+  if(lone&&lone[1]>=fields.weight[2]&&lone[1]<=fields.weight[3])return {patch:{weight:Number(lone[1])}};
+  if(!Object.keys(patch).length)return {error:'我沒有找到可以記錄的數字。請說出項目和數字，例如「體重 86.2，目標 80」。'};
+  // Filler words are harmless because the user confirms the values. Leftover numbers, other units and unmatched fields are not.
+  const missed=Object.values(fields).some(([title])=>rest.includes(title));
+  if(missed||/[\da-z%]|台斤|斤|磅|毫|吋|英尺|不是|不要|別/i.test(rest))return {error:'有些內容我看不懂，所以先不記。請一項一項說，例如「體重 86.2，目標 80」。血脂、血糖請用 mg/dL。'};
   return {patch};
 }
 export const pauseForReading = (values={}) => [values.fast,values.post].some(x=>Number.isFinite(x)&&(x<70||x>=300));

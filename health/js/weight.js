@@ -1,7 +1,7 @@
 // Weight page: receive from a Xiaomi scale, trend and daily records.
 import {icon} from './icons.js?v=3';
 import {$, esc, action, pageTop} from './dashboard.js?v=3';
-import {fmt, history, today} from './model.js?v=3';
+import {fields, fmt, history, today} from './model.js?v=3';
 import {support} from './bp.js?v=1';
 import {connect, receive, store} from './scale.js?v=1';
 import {usedDevices} from './device-page.js?v=1';
@@ -11,7 +11,7 @@ import {lineChart} from './charts.js?v=1';
 export function weight(ctx) {
   const {app, commit, toast} = ctx;
   const memory = remember('scale');
-  let open = false, stop = null, trying = null, status = '', inbox = [], showOld = false;
+  let open = false, stop = null, trying = null, status = '', inbox = [], showOld = false, form = {};
   const signed = n => n > 0 ? '+' + n : String(n);
   function row(r, i) {
     const notes = [r.dated ? '' : '日期可能不準', r.diff === null ? '' : r.diff === 0 ? '和上次相同' : `和上次差 ${signed(r.diff)} kg`,
@@ -26,15 +26,18 @@ export function weight(ctx) {
       ${old.length ? action('wt-old', showOld ? '收起先前的紀錄' : `顯示先前的紀錄（${old.length} 筆）`) : ''}${showOld ? old.slice(0, 60).map(x => row(x.r, x.i)).join('') : ''}
       ${action('wt-keep', '存入勾選的體重', 'primary wide')}</div>`;
   }
+  // Plain fields, saved directly: a number needs no sentence and no AI.
+  const field = (key, label, value, hint, button) => `<div class="bpform"><label>${label}<input inputmode="decimal" maxlength="12" autocomplete="off" data-wt="${key}" value="${esc(form[key] ?? value)}" placeholder="${hint}"></label>${action('wt-save-' + key, button, 'primary')}</div>`;
   function draw() {
     open = true;
     const {profile: p} = history(app.data, app.date), why = support()
-      .replace('或在下方手動輸入', '或按「手動輸入」');
+      .replace('或在下方手動輸入', '或直接填寫體重');
     const list = Object.keys(app.data.days).sort().filter(d => d <= app.date && app.data.days[d].values?.weight).map(d => ({d, v: app.data.days[d].values.weight}));
     const recent = list.slice(-60);
     $('page').innerHTML = `${pageTop('體重')}<div class="flow clinic"><div class="two">
       <section class="chunk"><h3>目前體重</h3><p class="figure"><b>${fmt(p.weight)}</b> kg</p><p>${p.target ? `目標 ${fmt(p.target)} kg` : '還沒有設定目標體重。'}</p>
-        <div class="inline">${action('values', '手動輸入', 'secondary')}${action('profile', '健康檔案')}</div></section>
+        ${field('weight', `量到的體重（kg）${app.date === today() ? '' : `，記在 ${app.date}`}`, '', '例 70.5', '記錄體重')}
+        ${field('target', '目標體重（kg）', p.target ?? '', '例 65', p.target ? '更新目標' : '設定目標')}</section>
       <section class="chunk"><h3>小米體重計</h3>${usedDevices(app.data, 'scale')}${why ? `<p>${why}</p>` : `<p>${memory.known() ? '按下連接，再踩一下體重計讓它亮起來。' : '先踩一下體重計讓它亮起來，再按下連接，選擇 MI_SCALE。'}</p>
         ${stop || trying ? action('wt-stop', stop ? '結束接收' : '取消連接', 'secondary wide') : `<button class="primary wide" data-act="wt-connect">${icon('scale')}連接體重計</button>${connectHelp(memory, 'wt')}`}`}
         <p class="state" role="status">${esc(status)}</p>${received()}</section></div>
@@ -66,9 +69,19 @@ export function weight(ctx) {
     }
     if (current()) { trying = null; redraw(); }
   }
-  document.addEventListener('input', e => { const i = e.target.dataset?.weigh; if (i) inbox[i].pick = e.target.checked; });
+  document.addEventListener('input', e => { const {weigh: i, wt} = e.target.dataset || {}; if (i) inbox[i].pick = e.target.checked; if (wt) form[wt] = e.target.value; });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.dataset?.wt) e.target.closest('.bpform').querySelector('button').click(); });
+  async function save(key) {
+    const text = ($('page').querySelector(`[data-wt="${key}"]`).value).normalize('NFKC').replace(/kg|公斤|\s/gi, ''), [title, , low, high] = fields[key];
+    const value = Number(text);
+    if (!/^\d+(\.\d+)?$/.test(text) || value < low || value > high) return toast(`請在${title}填入 ${low} 到 ${high} 之間的數字，單位是公斤。`);
+    await commit((data, day) => { day.values = {...day.values, [key]: value}; });
+    delete form[key]; redraw();
+    toast(key === 'target' ? `目標體重已設為 ${value} kg。` : `已記錄 ${value} kg。`);
+  }
   async function run(key) {
     switch (key) {
+      case 'wt-save-weight': case 'wt-save-target': return save(key.slice(8));
       case 'wt-other': memory.forget(); // falls through: choose again right away
       case 'wt-connect': receiveNow(); return; // not awaited, so the page stays usable while waiting
       case 'wt-copy': return copyFlag(toast);
@@ -84,5 +97,5 @@ export function weight(ctx) {
       }
     }
   }
-  return {draw, run, leave() { open = false; end(); inbox = []; status = ''; showOld = false; }, reset() { end(); inbox = []; status = ''; showOld = false; }};
+  return {draw, run, leave() { open = false; end(); inbox = []; status = ''; showOld = false; form = {}; }, reset() { end(); inbox = []; status = ''; showOld = false; form = {}; }};
 }
