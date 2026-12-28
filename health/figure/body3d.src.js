@@ -44,25 +44,27 @@ export async function createBody(host,{data,meta}) {
   mesh(pos('pos'),get('idx',Uint32Array),get('cr',Uint8Array));
   mesh(pos('epos'),get('eidx',Uint32Array),null,true);
   const lines=[];
-  function fat(group,key,color,width,opacity,fine) {
+  function fat(group,key,color,width,opacity) {
     const g=new LineSegmentsGeometry(); g.setPositions(pos(key));
     const m=new LineMaterial({color,linewidth:width,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false});
-    const l=new LineSegments2(g,m); l.renderOrder=5; l.userData={width,opacity,fine}; group.add(l); lines.push(l);
+    const l=new LineSegments2(g,m); l.renderOrder=5; l.userData={width,opacity}; group.add(l); lines.push(l);
   }
-  fat(muscle,'edge',0x40e8dc,1.15,.34); fat(muscle,'fib',0x1cc4c0,.75,.22); fat(muscle,'fine',0x18b4b4,.55,.15,true);
-  fat(muscle,'face',0x58f4e6,.9,.4); fat(grid,'grid',0x12a0a0,.6,.09,true);
+  fat(muscle,'edge',0x40e8dc,1.15,.34); fat(muscle,'fib',0x1cc4c0,.75,.22); fat(muscle,'fine',0x18b4b4,.55,.15);
+  fat(muscle,'face',0x58f4e6,.9,.4); fat(grid,'grid',0x12a0a0,.6,.09);
   const inner=organs(CFG.anchors); scene.add(inner.root); inner.root.visible=false;
 
   const H=CFG.height, ref=Math.atan2(CFG.cam.pos[0],CFG.cam.pos[2]);
   const views={ref:[ref,H/2,1],front:[0,H/2,1],side:[-Math.PI/2,H/2,1],back:[Math.PI,H/2,1],face:[-.45,H-.14,.2]};
-  let az=ref, ty=H/2, zoom=1, spin=false, moving=false, last=0, idle=0, raf=0, dead=false, skinOpacity=.93;
+  let az=ref, ty=H/2, zoom=1, spin=false, moving=false, last=0, idle=0, raf=0, dead=false, skinOpacity=.93, slow=false, frames=0, spent=0;
   const listeners=[];
   function draw(now) {
     raf=0; if(dead)return;
     const dt=last?Math.min((now-last)/1000,.1):0; last=now;
     if(spin)az+=dt*.65;                       // about ten seconds a turn, whatever the frame rate
     const active=spin||now<idle;
-    if(active!==moving){moving=active;resize(false);for(const l of lines)if(l.userData.fine)l.visible=!moving;}
+    // Same picture while turning. Only a device averaging under 30 fps draws fewer pixels; lines and grid never hide.
+    if(!active)frames=spent=0;else{spent+=dt;if(++frames===20){if(spent>.68)slow=true;frames=spent=0;}}
+    const low=active&&slow; if(low!==moving){moving=low;resize(false);}
     const w=host.clientWidth,h=host.clientHeight; if(!w||!h)return;
     const span=H*1.16*zoom, dist=span/2/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
     camera.position.set(Math.sin(az)*dist,ty,Math.cos(az)*dist); camera.lookAt(0,ty,0); camera.updateMatrixWorld();
