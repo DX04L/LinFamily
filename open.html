@@ -45,6 +45,30 @@
 <iframe id="f" title="App" allow="fullscreen; clipboard-write; geolocation; camera; microphone"></iframe>
 <script>
   try { if (localStorage.getItem('linfamily_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (_) {}
+  // 框裡換頁時瀏覽器會先清成空白，框內自己的經文等待就會一閃一閃、像跳好幾次。
+  // 所以由這一頁蓋同一張經文卡，等框裡說好了（cozy-ready）才收；最多 8 秒。
+  function coverUntilReady(origin) {
+    const wait = window.clcVerseWait;
+    if (!wait || !wait.build) return;
+    const cover = wait.build(-1);
+    cover.id = 'lf-frame-cover';
+    Object.assign(cover.style, { opacity:'1', zIndex:'10', background:'linear-gradient(rgba(9,10,15,.6),rgba(9,10,15,.6)),var(--bg)' });
+    document.body.append(cover);
+    // 這張卡已經是等待畫面，LF 外殼的骨架不用再顯示
+    try { const shell = window.frameElement && window.frameElement.parentElement; if (shell && shell.id === 'lfShell') shell.classList.remove('lf-loading'); } catch (_) {}
+    const timer = setTimeout(done, 8000);
+    function done() {
+      clearTimeout(timer);
+      removeEventListener('message', ready);
+      cover.style.pointerEvents = 'none';
+      cover.style.opacity = '0';
+      setTimeout(() => cover.remove(), 300);
+    }
+    function ready(event) {
+      if (event.origin === origin && event.source === document.getElementById('f').contentWindow && event.data === 'cozy-ready') done();
+    }
+    addEventListener('message', ready);
+  }
   const p = new URLSearchParams(location.search);
   let u = ''; try { const x = new URL(p.get('u') || ''); if (/^https?:$/.test(x.protocol)) u = x.href; } catch (_) {}
   if (!u) location.replace('./');
@@ -73,7 +97,13 @@
     }
     document.getElementById('t').textContent = document.title = (p.get('n') || new URL(u).hostname).slice(0, 30);
     document.body.dataset.lfShareUrl = u;
-    document.getElementById('f').src = load;
+    if (target.origin === 'https://cozy-reader.darren710404.workers.dev' && /^\/(?:auth|drive-callback)$/.test(target.pathname)) coverUntilReady(target.origin);
+    // Cozy Reader：這個分頁的 LF 登入比對碼只接在框的網址上，不放進會被複製分享的網址（cozy-auth/README.md）。
+    let same = '';
+    if (target.origin === 'https://cozy-reader.darren710404.workers.dev' && target.pathname === '/auth' && target.search === '?from=lf' && !target.hash) {
+      try { same = sessionStorage.getItem('lf_cozy_same') || ''; } catch (_) {}
+    }
+    document.getElementById('f').src = load + same;
     document.getElementById('ext').href = load; // 框內打不開時，按 ↗ 直接開啟
   }
 </script>
