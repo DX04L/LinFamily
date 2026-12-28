@@ -520,7 +520,7 @@
   <script src="./shared/home/clc-slot-grid.v1.js?v=1"></script><!-- 只用 clcSlotGridNormalize（舊 pos 欄位） -->
   <script src="./shared/desktop/desktop.v1.js?v=20261214-2"></script>
   <script src="shared/desktop/scroll-chain.v2.js?v=2.0.0" data-scroll-chain-roots="#lfApps,#lfFamilyDesk" defer></script>
-  <script src="./shared/desktop/app-entries.v1.js?v=16-nexus-app-window"></script>
+  <script src="./shared/desktop/app-entries.v1.js?v=17-nexus-browser-tab"></script>
   <script src="./shared/desktop/app-cabinet.v1.js?v=3"></script>
   <script src="https://clc-dx04.pages.dev/shared/platform/platform-ui.v1.js?v=1" data-platform-site="lf"></script>
   <script>
@@ -1228,16 +1228,9 @@
       if (window.clcAppEntries?.applyLink) window.clcAppEntries.applyLink(link,destination);
       else link.href = destination.href;
     }
-    function lfNewWindowShell(href, name) {
-      if (!standalone() || location.origin !== 'https://linfamily.pages.dev') return '';
-      // Nexus supports framing under LF and uses its own sign-in within the frame.
-      try {
-        const target = new URL(href);
-        if (target.origin === 'https://nexus.brain2nd.dev' && !target.username && !target.password) {
-          return 'open.html?' + new URLSearchParams({ u:target.href, n:name, layout:'app' });
-        }
-      } catch (_) {}
-      return '';
+    function lfOpenInBrowserTab(href) {
+      try { return new URL(href).origin === 'https://nexus.brain2nd.dev'; }
+      catch (_) { return false; }
     }
     function renderTile(app, editing) {
       const a = document.createElement('a');
@@ -1264,7 +1257,7 @@
         else a.href = rows[0].href;
       }
       const href = rows.length === 1 ? rows[0].standaloneHref : lfAppUrl(app.url);
-      return window.clcAppEntries?.mount(a, rows, app.name, href, lfNewWindowShell(href, app.name)) || a;
+      return window.clcAppEntries?.mount(a, rows, app.name, href, lfOpenInBrowserTab(href)) || a;
     }
     let addPos = null; // 舊格子用；新桌面由右鍵/長按的格子位置決定
     let curTab = 'apps', cabinetOnly = false;
