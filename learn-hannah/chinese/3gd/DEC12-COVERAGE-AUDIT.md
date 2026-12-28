@@ -1,6 +1,6 @@
 # 南一三年級國語題庫查漏紀錄｜2026-12-12
 
-基準：LinFamily `47d3bfccc321dc08a6a4dd61a93da6c6b1fe0b31`；[Education Engine v1.4 §§9–10](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md#L91-L126)。本次為候選增補，未改正式站、課程索引、進度、既有題號、星心、AI、計時或共用引擎；下列模擬考調整限國語選擇題的組卷來源。
+基準：LinFamily `47d3bfccc321dc08a6a4dd61a93da6c6b1fe0b31`；[Education Engine v1.4 §§9–10](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md#L107-L142)。本次為候選增補，未改正式站、課程索引、進度、既有題號、星心、AI、計時或共用引擎；下列模擬考調整限國語選擇題的組卷來源。
 
 ## 現況
 - 三上 12 課、三下 12 課，所有課次都有外部題庫，24 課皆可建構適性題池，外部題目 ID 皆入池、無重複 ID。這不是 24 課試題皆通過考古分析。

@@ -533,7 +533,7 @@
   "incrementalAudit": {
     "date": "2026-12-09",
     "publicStatus": "research-status.json",
-    "fileLedger": "private core-AI education/archive/grade3-file-ledger.json",
+    "fileLedger": "private core-AI knowledge/education/ledgers/grade3-file-ledger.json",
     "newTextAnalyses": 6,
     "observations": 30,
     "duplicateCandidates": 10,

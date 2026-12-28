@@ -1,5 +1,5 @@
 # 南一三上國語｜獨立考古題庫
-版本 20261205f。遵循 [全科共用流程](../../../README.md) 與 [EDU-ENGINE-001 v1.4](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)。
+版本 20261205f。遵循 [全科共用流程](../../../README.md) 與 [EDU-ENGINE-001 v1.4](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md)。
 
 | 課別 | 基礎題 | 衍生題 | 舊題（補充） | 合計 |
 |---|---:|---:|---:|---:|

@@ -26,4 +26,4 @@ page colour along (`?verse=`, `?bg=`), and every page paints it with its first f
 
 Code: `apps/readest-app/src/services/cozyEntry.ts` in the Cozy Reader repository.
 
-Rule source: Core AI `dev-guidelines/06-auth.md`, 「獨立子站／跨網域 App 的登入信任」.
+Rule source: Core AI `development/guidelines/06-auth.md`, 「獨立子站／跨網域 App 的登入信任」.

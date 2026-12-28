@@ -2,7 +2,7 @@
 
 開發交接：2026-12-04（台灣時間）；本輪停止於 `20261204v12`。  
 正式入口：https://linfamily.pages.dev/learn-hannah/math/  
-共用設計正本：[Education Engine｜EDU-ENGINE-001（Core AI，私人 repo，需授權）](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)。
+共用設計正本：[Education Engine｜EDU-ENGINE-001（Core AI，私人 repo，需授權）](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md)。
 
 ## 目前實作
 
@@ -51,7 +51,7 @@ v12 實作 commit [4820833](https://github.com/DX04L/LinFamily/commit/4820833d05
 
 ## 下一次開發
 
-先閱讀 Core AI 的 [Education Engine](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md) 與開發原則。國語 3GD 是下一個適配候選，今天不改國語程式；先盤點國語教材／舊進度與題型，套用相同三關、愛心、精熟、防背答案、鼓勵及回報契約，但使用國語專屬知識點與判分。經兩科實證後再評估抽出共用程式模組。本輪只補文件，不修改正式 App 或其他站。
+先閱讀 Core AI 的 [Education Engine](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md) 與開發原則。國語 3GD 是下一個適配候選，今天不改國語程式；先盤點國語教材／舊進度與題型，套用相同三關、愛心、精熟、防背答案、鼓勵及回報契約，但使用國語專屬知識點與判分。經兩科實證後再評估抽出共用程式模組。本輪只補文件，不修改正式 App 或其他站。
 
 ## 2026-12-05｜統一 Math App
 - App 櫃保留既有 `hannah-math` ID、Math 名稱、入口 `/learn-hannah/math/`、icon.svg 路徑；換成四則運算 SVG 圖示，不修改 LF App 櫃配置或 Firestore。
@@ -71,7 +71,7 @@ v12 實作 commit [4820833](https://github.com/DX04L/LinFamily/commit/4820833d05
 
 
 ## 共用 Education Engine 規範（唯一正本）
-本 App 是同一 Education Engine（EDU-ENGINE-001）的科目適配，不是獨立引擎版本。每次開發先讀 [Core AI 最新正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md) 第9、10節；[共用入口](../../learn-hannah/README.md)。本 README 的歷史規範、研究階段及驗收敘述如有差異，以正本為準；保留本 App 版本與實作紀錄，不另訂題庫研究流程。當前採 Question-first Research，研究高頻、特殊及綜合命題；學習內容深度研究留待後續共用討論。
+本 App 是同一 Education Engine（EDU-ENGINE-001）的科目適配，不是獨立引擎版本。每次開發先讀 [Core AI 最新正本](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md) 第9、10節；[共用入口](../../learn-hannah/README.md)。本 README 的歷史規範、研究階段及驗收敘述如有差異，以正本為準；保留本 App 版本與實作紀錄，不另訂題庫研究流程。當前採 Question-first Research，研究高頻、特殊及綜合命題；學習內容深度研究留待後續共用討論。
 
 
 ## 2026-12-05｜先學習，再練習

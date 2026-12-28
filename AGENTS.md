@@ -2,7 +2,7 @@
 
 討論或修改 LinFamily Messenger 的內建相機或照片編輯時，參閱 [AI Touch-up 未來開發](DEV-GUIDE.md#ai-touch-up)，並提醒 Darren 這項構想已列入待辦，待他決定何時實作。
 
-- 新增／修改分享入口時必讀 [站內原生短網址正本](https://github.com/DX04L/core-AI/blob/main/KNOWLEDGE-GOVERNANCE.md#native-short-share-urls)、[DEV-GUIDE.md](DEV-GUIDE.md) 及 [共用網址解析器契約](shared/navigation/README.md)。
+- 新增／修改分享入口時必讀 [站內原生短網址正本](https://github.com/DX04L/core-AI/blob/main/governance/standards/CORE.STD.KNOWLEDGE-GOVERNANCE.000027.md#native-short-share-urls)、[DEV-GUIDE.md](DEV-GUIDE.md) 及 [共用網址解析器契約](shared/navigation/README.md)。
 
 - Second Brain Icon 最終核准資產：先讀 [正式圖示清單](app-icons/README.md) 及 [LF-000004](core-ai/records/LF-000004-second-brain-final-icon.md)；禁止未經使用者同意替換、搬移或刪除。
 
