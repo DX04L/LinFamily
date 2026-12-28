@@ -207,3 +207,19 @@ test('Nexus own domain: new entries use it, saved old entries open it, and both 
  const saved={id:'custom',name:'Custom',url:NEW+'/',pos:8};assert.deepEqual(plain(seed({...base,items:[...base.items,saved]})).items,[...base.items,saved]);
  for(const f of ['js/lf-music.js','open.html']){const src=fs.readFileSync(__dirname+'/../../'+f,'utf8');assert.ok(src.includes("['"+NEW+"','"+OLD+"'].includes(e.origin)"),f)}
 });
+
+test('installed LF opens Nexus in the frameless shell with its original deep link', () => {
+ const src = html.slice(html.indexOf('    function lfNewWindowShell('), html.indexOf('    function renderTile(app, editing)'));
+ const shell = (origin, installed) => vm.runInNewContext(src + ';lfNewWindowShell', {
+  URL, URLSearchParams, location: new URL(origin), standalone: () => installed
+ });
+ const lf = 'https://linfamily.pages.dev';
+ const nexus = 'https://nexus.brain2nd.dev/architecture?view=tree#apps';
+ const url = new URL(shell(lf, true)(nexus, 'Nexus'), lf);
+ assert.equal(url.pathname, '/open.html');
+ assert.equal(url.searchParams.get('layout'), 'app');
+ assert.equal(url.searchParams.get('u'), nexus);
+ assert.equal(shell(lf, false)(nexus, 'Nexus'), '');
+ assert.equal(shell('https://clc-dx04.pages.dev', true)(nexus, 'Nexus'), '');
+ assert.equal(shell(lf, true)('https://example.org/', 'External'), '');
+});
