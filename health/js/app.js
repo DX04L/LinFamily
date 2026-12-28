@@ -13,7 +13,6 @@ import {clinic} from './clinic.js?v=1';
 import {weight} from './weight.js?v=1';
 import {devicePage} from './device-page.js?v=1';
 import {ownerDevices} from './devices.js?v=1';
-import {chartHover} from './charts.js?v=1';
 
 const app={data:complete(demo(today())),date:today(),mode:'demo'};
 const sheet=$('sheet'),vault=createVault();
@@ -30,7 +29,6 @@ document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.i
 const router=pages(ctx);
 function refresh(){render(app);router.draw();}
 refresh();
-chartHover(document);
 
 function toast(message) {
   clearTimeout(timer);

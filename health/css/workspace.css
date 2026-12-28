@@ -1,6 +1,6 @@
 /* Tabs, diet/exercise workspace, blood pressure and checkup pages. */
-:root{--s1:#2a78d6;--s2:#c2571a;--warn-bg:#fff1e3;--warn:#8a4300;--bad-bg:#fde8eb;--bad:#a3223a;--ok-bg:#e2f7f1;--ok:#00695e}
-:root.dark{--s1:#3987e5;--s2:#d95926;--warn-bg:#4a2f12;--warn:#ffc98a;--bad-bg:#54212d;--bad:#ffb3bf;--ok-bg:#0d4141;--ok:#7deed6}
+:root{--s1:#0284a8;--s2:#d1327f;--glow:.28;--core:0;--warn-bg:#fff1e3;--warn:#8a4300;--bad-bg:#fde8eb;--bad:#a3223a;--ok-bg:#e2f7f1;--ok:#00695e}
+:root.dark{--s1:#12afd0;--s2:#e23b8f;--glow:.85;--core:.6;--warn-bg:#4a2f12;--warn:#ffc98a;--bad-bg:#54212d;--bad:#ffb3bf;--ok-bg:#0d4141;--ok:#7deed6}
 #gate .primary{padding:0 28px;margin:18px auto 4px;min-height:52px}
 nav.tabs{display:flex;gap:4px;margin:0 0 16px;padding:5px;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shade)}
 nav.tabs button{flex:1;min-height:46px;font-size:15px}
@@ -87,16 +87,24 @@ button.wide{width:100%}
 .clinic thead th{color:var(--sub);font-weight:600}.clinic th small{display:block;font-weight:400;color:var(--sub)}
 .clinic .group th{background:var(--bg);color:var(--sub);font-size:13px;padding:7px 12px}
 .refcell{color:var(--sub);white-space:normal!important;min-width:110px}
-.chart{margin:0}.chart svg{width:100%;height:auto;display:block;overflow:visible}
-.chart text{font-size:12px;fill:var(--sub)}.chart text.end{fill:var(--ink);font-weight:600;font-size:13px}
-.chart .grid{stroke:var(--line);stroke-width:1}.chart line.ref{stroke:var(--sub);stroke-width:1.2;stroke-dasharray:5 4}
-.chart polyline{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.chart g.s1 polyline{stroke:var(--s1)}.chart g.s2 polyline{stroke:var(--s2)}
-.chart circle{stroke:var(--white);stroke-width:2}.chart g.s1 circle{fill:var(--s1)}.chart g.s2 circle{fill:var(--s2)}
-.chart .hit{outline:none}.chart .hit rect{fill:transparent}.chart .hit line{stroke:transparent}.chart .hit.on line,.chart .hit:focus-visible line{stroke:var(--sub)}
+.chart{margin:0}vx-chart{display:block;position:relative;min-height:230px;touch-action:pan-y}.chart svg{display:block;max-width:100%;outline:none}
+.chart svg:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:8px}
+.chart .s1,.tip .s1,.key .s1{--c:var(--s1)}.chart .s2,.tip .s2,.key .s2{--c:var(--s2)}
+.chart text{font-size:12px;fill:var(--sub)}.chart text.end{fill:var(--ink);font-weight:700;font-size:15px}
+.chart .grid{stroke:var(--line);stroke-width:1;opacity:.6}.chart .dot{fill:var(--sub);opacity:.22}
+.chart .split{stroke:var(--sub);stroke-width:1;stroke-dasharray:1 5;opacity:.55}.chart .corners{fill:none;stroke:var(--teal);stroke-width:1.5;opacity:.75}
+.chart line.ref{stroke:var(--c,var(--sub));stroke-width:1;stroke-dasharray:6 5;opacity:.7}
+.chart .from{stop-color:var(--c);stop-opacity:.26}.chart .to{stop-color:var(--c);stop-opacity:0}
+.chart .ln,.chart .glow,.chart .core{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .glow{stroke-width:5;opacity:var(--glow)}.chart .core{stroke:#fff;stroke-width:.7;opacity:var(--core)}
+.chart .pt{fill:var(--white);stroke:var(--c);stroke-width:1.75}.chart .pt.last,.chart .pt.on{fill:var(--c)}.chart .pt.on{stroke:var(--ink)}
+.chart .halo{fill:var(--c);opacity:.25}.chart .cross{stroke:var(--teal);stroke-width:1;opacity:.8}.chart .cross[hidden]{display:none}
+.tip{position:absolute;top:18px;pointer-events:none;padding:8px 12px;border:1px solid var(--teal);border-radius:10px;background:color-mix(in srgb,var(--white) 92%,transparent);box-shadow:0 6px 24px #0003;color:var(--sub);font-size:13px;white-space:nowrap}
+.chart+.hint{margin:6px 0 0;font-size:13px;color:var(--sub)}
+.tip.slim{display:flex;box-sizing:border-box;width:100%;align-items:center;gap:12px;top:-32px;left:0;padding:4px 10px;background:var(--white);font-size:0}.tip.slim span{font-size:0}.tip.slim b{padding:0}
+.tip[hidden]{display:none}.tip small{display:block;font-size:12px}.tip span{display:flex;align-items:center;gap:6px}.tip b{color:var(--ink);font-size:15px;margin-left:auto;padding-left:8px}.tip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--sub);margin-bottom:6px}.key span{display:flex;align-items:center;gap:6px}
-.key i{width:16px;height:3px;border-radius:2px}.key i.s1{background:var(--s1)}.key i.s2{background:var(--s2)}.key i.ref{height:0;border-top:2px dashed var(--sub)}
-.readout{display:block;min-height:1.5em;font-size:13px;color:var(--ink)}
+.key i{width:16px;height:3px;border-radius:2px}.key i.s1,.key i.s2{background:var(--c);box-shadow:0 0 8px var(--c)}.key i.ref{width:19px;height:2px;border-radius:0;background:repeating-linear-gradient(90deg,var(--sub) 0 5px,transparent 5px 7px)}
 @media(max-width:920px){.ws{grid-template-columns:minmax(0,1fr)}.wschat{grid-column:auto;grid-row:auto;position:static;max-height:none}.talk{max-height:46dvh}.wsmain{order:2}.wsrecords{order:3}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:795px){
   /* Bottom tab bar on phones, clear of the home indicator. */
@@ -109,7 +117,6 @@ button.wide{width:100%}
   body:not(.subpage) main.wrap{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
   #page.wide .chunk{padding:14px 15px}
   #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
-  .chart text{font-size:17px}.chart text.end{font-size:18px}
 }
 .updform{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.updform>label{display:block;margin-top:10px}.updform select,.updform input,.updform textarea{width:100%;margin-bottom:0}
 .follow .after{color:var(--ink);margin:6px 0 0}.follow .link{padding:0;min-height:44px}
