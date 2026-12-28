@@ -2,7 +2,7 @@
 
 唯一教育引擎：EDU-ENGINE-001。數學、國語與未來所有學科是同一 Education Engine 的科目適配，不各自訂定引擎規範或維護獨立規範版本。
 
-**所有開發對話開工前，先讀 [Core AI Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md) 的 main 最新第9、10節。** 本入口不是規範副本，不在此另行定義開發流程。
+**所有開發對話開工前，先讀 [Core AI Education Engine 正本](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md) 的 main 最新第9、10節。** 本入口不是規範副本，不在此另行定義開發流程。
 
 - [數學適配](math/README.md)｜[命題資料與來源](math/question-bank/README.md)
 - [國語適配](chinese/3gd/README.md)｜[獨立考古題庫](chinese/3gd/question-bank/README.md)
@@ -27,7 +27,7 @@
 - 學習進度改雲端為準、跟著帳號（目前仍是各裝置 localStorage＋每日備份，沒有還原）。
 - 課本版本：每科目前只有一個版本（國語南一、數學康軒），不做選單，只標示；之後若有第二個版本再討論。
 - 數學題庫：不逐題核對原卷；依 `question-bank/pattern-bank.js` 的 `researchSamples` 題型建衍生模板，答案由程式計算並寫測試。
-- 老師／家長統計畫面、個人化模擬考出卷（規則見 core-AI `EDUCATION-ENGINE.md` §11）。
+- 老師／家長統計畫面、個人化模擬考出卷（規則見 core-AI `knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md` §11）。
 - 數學單元首頁抽成共用套版（國語已照其版型寫）。
 
 ## 2026-12-09 模擬考初版與三下試行

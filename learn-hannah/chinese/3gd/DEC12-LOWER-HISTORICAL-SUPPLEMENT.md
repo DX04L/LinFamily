@@ -1,6 +1,6 @@
 # 三下 L10–L12 歷史詞彙對照｜2026-12-12
 
-這是 #138 之後的獨立候選，不覆蓋 14:00 已驗收版本，也不合併正式站。參照 [Education Engine](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md#L91-L126)。
+這是 #138 之後的獨立候選，不覆蓋 14:00 已驗收版本，也不合併正式站。參照 [Education Engine](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md#L107-L142)。
 
 ## 可驗證範圍
 [教育部教育百科 114 下南一三年級 12 課索引](https://pedia.cloud.edu.tw/Bookmark/Textword?category=%E5%9C%8B%E8%AA%9E&degree=3&year=114_2)與 App 現有課名對應。選擇簡單候選最少的 L10、L11、L12。115 下字表與江翠的段考進度尚未有可讀的正式證據，以下全是 **114 歷史教材對照補充**，不稱 115 下指定、真題或考頻。各字的讀音與部首、筆畫經教育部公開字典核對；例句和提示為原創。任何彼此不同的舊字、原有題 ID、題幹、標答及練習進度均保留。

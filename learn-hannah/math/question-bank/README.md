@@ -27,7 +27,7 @@
 - 資料結構依 Core AI v1.3：patternId、sampleId、sourceId、知識點、典型問法、解題結構、頻率（分子/分母）、變體、特殊考法、授權、核對狀態、parentPatternId。歷史未分析來源標記未知，不捏造頻次。更新時保留既有題型ID、storage key、星心、回報與學習進度。
 - 本次只修正規範及驗收定義，不新增考題、不變動正式 App 程式；後續依新標準補強。
 
-開發規範正本：[Core AI Education Engine](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)。
+開發規範正本：[Core AI Education Engine](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md)。
 
 ## 2026-12-05｜v1.4 命題頻率追溯補強
 - [pattern-bank.js](pattern-bank.js)：12份獨立試卷的指定可讀相關部分（含先前來源及新增6份），21個命題家族，逐家族來源題號、可比範圍分母、已確認題組數、模板映射及5個代表樣本。非全台抽樣統計、非完整逐題頻率；舊版/跨學期只取同知識點，草漯與安和重複對摺題不重複計數，索引及未讀內容不計。五課分母分別3、4、7、4、8；仍不足以確認高頻穩定或飽和。

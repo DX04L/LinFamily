@@ -24,7 +24,7 @@ QT Header 分享未取得獨立網址。查 LF js/lf-menu.js、js/lf-music.js、
 原始函式模擬確認 DX 開啟 QT 取得 /lf/QT/、關閉恢復 DX 首頁、跨域 App 使用登記入口、YA 保持原行為。DX regression 新增實際 producer + Header 串接測試，CI 納入 desktop app-entries 與 index 變更。正式部署、完整 CI、手機實機尚未驗收；下一次先檢查 DX app-entries v10 與實際選單。若仍不正確，依兩次停損原則先進行實機診斷，不再堆疊補丁。
 
 ## 站內原生短網址（2026-12-06）
-- 遵守 [Core AI 正本](https://github.com/DX04L/core-AI/blob/main/KNOWLEDGE-GOVERNANCE.md#native-short-share-urls)：App 有固定短入口時以 `window.CLC_SHARE_URL`／`data-lf-share-url` 指向本站短路徑；解析器只負責取得原生分享網址，不建立短網址資料庫，不任意改寫第三方連結。
+- 遵守 [Core AI 正本](https://github.com/DX04L/core-AI/blob/main/governance/standards/CORE.STD.KNOWLEDGE-GOVERNANCE.000027.md#native-short-share-urls)：App 有固定短入口時以 `window.CLC_SHARE_URL`／`data-lf-share-url` 指向本站短路徑；解析器只負責取得原生分享網址，不建立短網址資料庫，不任意改寫第三方連結。
 - Copy link 立即複製，不等待網路或資料庫；成功不額外提示，失敗才提供替代方式。內容發布與網址分享分離，維持原本資料權限。新增路由記錄 README 並回歸測試。
 
 ## 2026-12-09｜LF 原生外殼搬遷相容

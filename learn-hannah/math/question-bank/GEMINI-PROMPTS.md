@@ -1,7 +1,7 @@
 # 數學題庫擴充｜給 Gemini 的提示詞（三上康軒 第5～9課）
 
 用法：每課貼「共用規則」＋該課「課別區塊」，一課一次對話。Gemini 回覆後整份貼回給 Claude 整理格式、抽查來源。
-依據：Core AI EDUCATION-ENGINE.md 第9、10節（Question Pattern Bank v1.3／v1.4）。目前已分析 12 份考卷、21 個家族（`pattern-bank.js`），本輪目標是擴大考卷數（每課至少 20 份獨立考卷）、補新家族與代表題。
+依據：Core AI knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md 第9、10節（Question Pattern Bank v1.3／v1.4）。目前已分析 12 份考卷、21 個家族（`pattern-bank.js`），本輪目標是擴大考卷數（每課至少 20 份獨立考卷）、補新家族與代表題。
 
 ## 共用規則（每課都貼）
 

@@ -46,7 +46,7 @@
 | 外型構造與移動（`grade3-natural-b4-form-motion`） | p1 I.5–12、II.5–12；p2–3 III.1、III.4–5。依逐題判定使用，不照錄絕對化說法。 |
 | 動物觀察的證據判讀（`grade3-natural-b4-animal-evidence-literacy`） | p3 IV。紙筆練習比較幼體、成體及需要補查的觀察，不把仿生推論當發明史。 |
 
-正式站可使用，不等於完成 [Education Engine 第 9 節](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md#L91-L107)的歷屆研究。缺正式答本或不足以計算可比較頻率的部分仍分開標示。
+正式站可使用，不等於完成 [Education Engine 第 9 節](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md#L107-L123)的歷屆研究。缺正式答本或不足以計算可比較頻率的部分仍分開標示。
 
 ## 歷史紀錄：發布前的分支驗收
 

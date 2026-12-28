@@ -7,7 +7,7 @@
 - Adaptive 必須依實際遊戲區的寬高比生成世界；直向上下延展、橫向左右延展，不縮成中央區、不拉伸同一張圖、不只增加重複物件。Pac-Man 生成真正連通迷宮、走道、迴路、大力丸、水果及適量敵人；其他遊戲依各自玩法延展原有場地結構。約 25 logical px 的迷宮格保持可讀，靜態路徑快取提高繪圖效率。
 - 桌機隱藏虛擬按鍵、使用鍵盤；手機／平板保留方向和動作鍵，Adaptive 支援滑動、拖曳、點按及選用體感（裝置支援與權限允許時）。全螢幕及暫停兩模式皆有；排行榜按需打開。
 - 開局依當前尺寸生成，局中比例大改暫停並讓玩家選擇以新尺寸重開或保留原局，不擅自清除進度。舊 super URL、排行榜命名保留相容。
-- 共用正本：[Shared Games Engine](https://github.com/DX04L/shared-engines/tree/main/games-engine)，目前 LF pin `59b59a98dfad3a0d994ccd5a4c347b336201f57f`；開發規範：[Core AI GAME-STD-001 v3](https://github.com/DX04L/core-AI/blob/main/dev-guidelines/15-games.md)。
+- 共用正本：[Shared Games Engine](https://github.com/DX04L/shared-engines/tree/main/games-engine)，目前 LF pin `59b59a98dfad3a0d994ccd5a4c347b336201f57f`；開發規範：[Core AI GAME-STD-001 v3](https://github.com/DX04L/core-AI/blob/main/development/guidelines/15-games.md)。
 - 14 款整合版 [947b559 Actions](https://github.com/DX04L/LinFamily/actions/runs/48418966405) simulation/browser/production 通過；後續迷宮可讀性修正 `16d33f8` 另有驗收 [Actions](https://github.com/DX04L/LinFamily/actions/runs/48419290101)。實機體感及正式雲端榜仍需驗證。
 
 ---

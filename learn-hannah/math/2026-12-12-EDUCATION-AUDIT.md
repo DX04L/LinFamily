@@ -1,6 +1,6 @@
 # 康軒三年級數學｜2026-12-12 查漏與交接
 
-依 [Education Engine main §9、§10、§12](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md)；本頁只紀錄現況、證據與改動。盤點起點 `47d3bfccc321dc08a6a4dd61a93da6c6b1fe0b31`。用到支柱②（真卷考法）及③（入既有模擬考題源）；不改支柱①調度、學習資料或權限。
+依 [Education Engine main §9、§10、§12](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md)；本頁只紀錄現況、證據與改動。盤點起點 `47d3bfccc321dc08a6a4dd61a93da6c6b1fe0b31`。用到支柱②（真卷考法）及③（入既有模擬考題源）；不改支柱①調度、學習資料或權限。
 
 ## 盤點範圍
 

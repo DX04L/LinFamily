@@ -1,6 +1,6 @@
 # 三上數學 六、面積｜2026-12-05
 
-康軒115學年度三上第六單元，依 Core AI [教育引擎](https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md) 的考古題優先流程。29 種動態模板；沿用五、角 v12 三關、三心、獨立進度、鼓勵、回報、答題自適應。為隔離舊課風險，暫複用舊 runtime（未抽成共享引擎），CSS、下拉更新共用。獨立 storage linfamily_learn_math_3a_u6_v1；回報 linfamily_math_area_bug_reports_v1。即時診斷為規則式，AI 用於開發設計，未串線上模型。
+康軒115學年度三上第六單元，依 Core AI [教育引擎](https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md) 的考古題優先流程。29 種動態模板；沿用五、角 v12 三關、三心、獨立進度、鼓勵、回報、答題自適應。為隔離舊課風險，暫複用舊 runtime（未抽成共享引擎），CSS、下拉更新共用。獨立 storage linfamily_learn_math_3a_u6_v1；回報 linfamily_math_area_bug_reports_v1。即時診斷為規則式，AI 用於開發設計，未串線上模型。
 
 ## 來源對照
 - 康軒115教材簡介：https://945cloud.knsh.com.tw/show/E/expo/pic/textbook_levels_mid/115%E5%BA%B7%E8%BB%92%E7%89%88%E5%9C%8B%E5%B0%8F%E6%95%99%E6%9D%90%E7%B0%A1%E4%BB%8B%E2%94%80%E4%B8%AD%E5%B9%B4%E7%B4%9A.pdf — 三活動：認識平方公分、切割拼湊算面積、估估看面積有多大。
