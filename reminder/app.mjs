@@ -1,5 +1,8 @@
+import {mountTodoInbox,readLfTodos} from './todo-inbox.mjs?v=1';
 import {visibleRows,setCommand,cancelCommand,localInput,sourceName} from './model.mjs';
 const $=id=>document.getElementById(id);
+const inboxAllowed=location.origin==='https://linfamily.pages.dev';
+const inbox=mountTodoInbox({section:$('todoInbox'),status:$('todoInboxStatus'),list:$('todoInboxList'),read:active=>readLfTodos(firebase.firestore(),firebase.firestore.FieldPath.documentId(),active)});
 let user=null,session=0,rows=[],ready=false,editing=null,draftId=null,busy=false,request=0,controller=null;
 const status=t=>$('status').textContent=t;
 const deviceKey=u=>'linfamily_reminder_device_'+u.uid;
@@ -59,7 +62,7 @@ async function mutate(command){const epoch=session,account=user;const data=await
 function setBusy(value){busy=value;$('add').disabled=value||!ready;$('save').disabled=value;$('close').disabled=value}
 $('form').onsubmit=async e=>{e.preventDefault();if(busy||!ready)return;const epoch=session;let command;try{command=setCommand(editing,$('title').value,$('at').value,draftId)}catch(e){$('error').textContent=e.message;return}setBusy(true);try{await mutate(command);if(epoch!==session)return;$('editor').close();await refresh()}catch(e){if(epoch===session)$('error').textContent=e.message}finally{if(epoch===session)setBusy(false)}};
 async function remove(row){if(busy||!ready||!confirm('取消這筆提醒？原始待辦事項不會被刪除。'))return;const epoch=session;setBusy(true);try{await mutate(cancelCommand(row));if(epoch===session)await refresh()}catch(e){if(epoch===session)status(e.message)}finally{if(epoch===session)setBusy(false)}}
-$('close').onclick=()=>$('editor').close();$('editor').addEventListener('cancel',e=>{if(busy)e.preventDefault()});$('add').onclick=()=>openEditor();$('reload').onclick=()=>{if(!busy)refresh()};for(const id of ['source','type','state'])$(id).onchange=render;
-window.addEventListener('focus',()=>{if(user&&!busy&&!$('editor').open)refresh()});
+$('close').onclick=()=>$('editor').close();$('editor').addEventListener('cancel',e=>{if(busy)e.preventDefault()});$('add').onclick=()=>openEditor();$('reload').onclick=()=>{if(!busy)refresh();void inbox.refresh()};for(const id of ['source','type','state'])$(id).onchange=render;
+window.addEventListener('focus',()=>{if(user&&!busy&&!$('editor').open)refresh();void inbox.refresh()});
 setInterval(()=>{if(user&&!busy&&!$('editor').open&&document.visibilityState==='visible')refresh()},60000);
-try{if(!firebase.apps.length)firebase.initializeApp(lfFirebaseConfig);firebase.auth().onAuthStateChanged(account=>{reset();if(!account?.emailVerified){status('請先登入 Lin Family。');return}user=account;refresh()},()=>{reset();status('無法確認 LF 登入。')})}catch(e){reset();status('無法確認 LF 登入。')}
+try{if(!firebase.apps.length)firebase.initializeApp(lfFirebaseConfig);firebase.auth().onAuthStateChanged(account=>{reset();void inbox.setAccount(inboxAllowed?account:null);if(!account?.emailVerified){status('請先登入 Lin Family。');return}user=account;refresh()},()=>{reset();void inbox.setAccount(null);status('無法確認 LF 登入。')})}catch(e){reset();void inbox.setAccount(null);status('無法確認 LF 登入。')}
