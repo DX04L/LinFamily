@@ -1,5 +1,5 @@
 /* 快樂小學堂｜共用「課程清單」版型（各科首頁都用 SchoolCourseList.render，不要各自寫） */
-.sc-hero{display:flex;align-items:center;gap:16px;text-align:left;padding:10px 0 24px}.sc-hero img{width:72px;height:72px;flex:none;border-radius:17px}.sc-hero h2{margin:0 0 4px;font-size:32px;line-height:1.1}.sc-hero p{margin:0;color:var(--sub);font-size:16px}.sc-note{margin:-8px 0 18px;padding:10px 14px;border-radius:12px;background:var(--main-soft);color:var(--text);font-size:15px;line-height:1.6}
+.sc-hero{display:flex;align-items:center;gap:16px;text-align:left;padding:6px 0 0}.sc-hero img{width:72px;height:72px;flex:none;border-radius:17px}.sc-hero h2{margin:0 0 4px;font-size:32px;line-height:1.1}.sc-hero p{margin:0;color:var(--sub);font-size:16px}.sc-note{margin:16px 0 0;color:var(--sub);font-size:14px;line-height:1.6}
 .course-heading{display:flex;align-items:baseline;justify-content:space-between;margin:4px 0 12px;gap:10px}.course-heading h2{margin:0;font-size:19px}.course-heading small{color:var(--sub);font-size:15px}.course-list{display:grid;gap:12px}
 .course-card{display:grid;grid-template-columns:66px minmax(0,1fr) 20px;align-items:center;gap:13px;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;min-height:116px;transition:border-color .15s,transform .15s}.course-card:hover{border-color:var(--main)}.course-card:active{transform:scale(.98)}.course-card:focus-visible{outline:2px solid var(--main);outline-offset:3px}
 .course-art{width:66px;height:66px;display:grid;place-items:center;background:var(--main-soft);color:var(--main);border-radius:15px}.course-art svg{width:54px;height:54px}.course-card h3{font-size:21px;margin:0 0 4px}.course-card .description{font-size:15px;color:var(--sub);margin:0 0 9px;line-height:1.4}.course-chevron{color:var(--sub);font-size:25px;text-align:right}
@@ -7,11 +7,11 @@
 @media(max-width:350px){.course-card{grid-template-columns:52px minmax(0,1fr) 14px;padding:12px;gap:9px}.course-art{width:52px;height:52px}.course-art svg{width:43px;height:43px}.course-card h3{font-size:19px}}
 
 /* 學期選單：原生 details/summary，預設收合，支援鍵盤及輔助技術。 */
-.course-term{margin:4px 0 16px}
+.course-term{margin:0}
 .course-term>.course-heading{display:flex;align-items:center;min-height:52px;margin:0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;list-style:none;color:var(--text)}
 .course-term>.course-heading::-webkit-details-marker{display:none}
 .course-term>.course-heading::marker{content:''}
-.course-term>.course-heading h2{flex:1;min-width:0}
+.course-term>.course-heading h2{flex:1;min-width:0;overflow-wrap:anywhere}.course-term>.course-heading small{white-space:nowrap;flex:none}
 .course-term>.course-heading small{text-align:right}
 .course-term>.course-heading:focus-visible{outline:2px solid var(--main);outline-offset:3px}
 .course-term-chevron{width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);flex:none;margin:0 3px 4px 4px;transition:transform .15s}
@@ -19,3 +19,22 @@
 .course-term:not([open])>.course-list{display:none}
 .course-term[open]>.course-list{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.course-term-chevron{transition:none}}
+
+/* 單一容器的三個同層選單；各科沿用現有主題與課程卡片。 */
+.sc-courses{display:grid;gap:16px;min-width:0}
+.sc-sections{display:grid;gap:12px;min-width:0}
+.sc-courses .sc-note{margin:0}
+.sc-actions,.sc-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sc-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;color:var(--main);background:transparent;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.sc-action:hover{border-color:var(--main);background:var(--main-soft)}
+.sc-action:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+.sc-action:disabled{opacity:.5;cursor:default}
+.sc-tools{box-sizing:border-box;max-width:760px;margin:0 auto 20px;padding:0 16px}
+.sc-tools [role="status"]{flex-basis:100%;margin:0;color:var(--sub);font-size:14px}
+.sc-tools [role="status"]:empty{display:none}
+main:has(>.sc-courses){padding-bottom:20px}
+.course-empty{margin:0;padding:14px;color:var(--sub);font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.course-unavailable{cursor:default}
+.course-unavailable:hover{border-color:var(--line)}
+.course-card:not(:has(.course-status)) .description{margin-bottom:0}
+@media(max-width:480px){.sc-hero{gap:12px}.sc-hero img{width:56px;height:56px;border-radius:13px}.sc-hero h2{font-size:26px}.course-term>.course-heading h2{font-size:17px}.course-term>.course-heading small{font-size:13px}.sc-action{font-size:15px}}
