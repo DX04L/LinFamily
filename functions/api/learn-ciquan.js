@@ -41,13 +41,12 @@ export async function onRequestPost({request,env}){
       if(!email||user.emailVerified!==true||user.disabled===true)return json({ok:false,error:'account_denied'},403);
     }else{
       const err=await r.json().catch(()=>({}));
-      const reasons=(err.error?.details||[]).map(d=>d?.reason);
-      // A restricted browser key is a server configuration error, not a denied user.
-      // Use the same signed Firebase ID-token verifier as LF's existing Health API,
-      // then require a live membership document; never fall back for rejected accounts/tokens.
-      if(r.status!==403||!reasons.some(v=>v==='API_KEY_HTTP_REFERRER_BLOCKED'||v==='API_KEY_SERVICE_BLOCKED')){
-        return json({ok:false,error:r.status>=500?'auth_unavailable':r.status===400||r.status===401?'invalid_token':'auth_lookup_denied'},r.status>=500?503:r.status===400||r.status===401?401:403);
-      }
+      // A server-side lookup may return a bare 403. Require independent LF signature
+      // verification and live membership below. Explicit account failures stay denied.
+      if(r.status===400||r.status===401)return json({ok:false,error:'invalid_token'},401);
+      if(r.status!==403)return json({ok:false,error:'auth_unavailable'},503);
+      if(/USER_DISABLED|USER_NOT_FOUND|EMAIL_NOT_FOUND|INVALID_ID_TOKEN|TOKEN_EXPIRED|TOKEN_REVOKED|CREDENTIAL_TOO_OLD|ACCOUNT_DISABLED|OPERATION_NOT_ALLOWED/i.test(JSON.stringify(err)))
+        return json({ok:false,error:'account_denied'},403);
       try{claims=await verifyFirebaseToken(token);}catch{return json({ok:false,error:'auth_unavailable'},503);}
       if(!claims)return json({ok:false,error:'invalid_token'},401);
       email=typeof claims.email==='string'?claims.email.toLowerCase():'';uid=claims.sub;

@@ -74,6 +74,11 @@ r = await body(await ciquan({ request: req({ lesson: 'l08', words: ['圍巾'] })
  r=await body(await ciquan({request:noHeader(await signed({aud:'other'})),env})); assert.equal(r.status,401);
  r=await body(await ciquan({request:noHeader(await signed({exp:1})),env})); assert.equal(r.status,401);
  const good=await signed();r=await body(await ciquan({request:noHeader(good.slice(0,good.lastIndexOf('.')+1)+'AA'),env}));assert.equal(r.status,401);
+ lookupError={status:403,body:{error:{status:'PERMISSION_DENIED'}}};
+ reset(gem(items));r=await body(await ciquan({request:req(ciBody,{Authorization:'Bearer '+good}),env}));assert.equal(r.status,200,'direct LF header and generic lookup 403');
+ listed='none';reset();r=await body(await ciquan({request:noHeader(good),env}));assert.equal(r.status,403);
+ listed='admin_users';r=await body(await ciquan({request:noHeader('invalid'),env}));assert.equal(r.status,401);
+ lookupError={status:403,body:{error:{message:'USER_DISABLED'}}};r=await body(await ciquan({request:noHeader(good),env}));assert.equal(r.status,403);assert.equal(calls.length,0);
  lookupError={status:400,body:{error:{message:'USER_DISABLED'}}};r=await body(await ciquan({request:noHeader(good),env}));assert.equal(r.status,401);assert.equal(calls.length,0);
  lookupError=null;who='darren710404@gmail.com';listed='any';
 
