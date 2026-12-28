@@ -26,7 +26,7 @@ The waiting screen is the shared `verse-wait.js`, which `functions/_lib/dx-mount
 Entering goes through several pages but shows one waiting screen: Cozy Reader sends the verse and the
 page colour along (`?verse=`, `?bg=`), and every page paints it with its first frame. A frame still goes
 blank between pages, so in LF's frame `open.html` lays the same screen over it until Cozy Reader posts
-`cozy-ready` (8 seconds at most).
+`cozy-ready` (15 seconds at most).
 
 Code: `apps/readest-app/src/services/cozyEntry.ts` in the Cozy Reader repository.
 

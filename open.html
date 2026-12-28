@@ -46,7 +46,7 @@
 <script>
   try { if (localStorage.getItem('linfamily_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (_) {}
   // 框裡換頁時瀏覽器會先清成空白，框內自己的經文等待就會一閃一閃、像跳好幾次。
-  // 所以由這一頁蓋同一張經文卡，等框裡說好了（cozy-ready）才收；最多 8 秒。
+  // 所以由這一頁蓋同一張經文卡，等框裡說好了（cozy-ready）才收；最多 15 秒（進站會換好幾頁，慢的網路要 8 秒以上）。
   function coverUntilReady(origin) {
     const wait = window.clcVerseWait;
     if (!wait || !wait.build) return;
@@ -56,7 +56,7 @@
     document.body.append(cover);
     // 這張卡已經是等待畫面，LF 外殼的骨架不用再顯示
     try { const shell = window.frameElement && window.frameElement.parentElement; if (shell && shell.id === 'lfShell') shell.classList.remove('lf-loading'); } catch (_) {}
-    const timer = setTimeout(done, 8000);
+    const timer = setTimeout(done, 15000);
     function done() {
       clearTimeout(timer);
       removeEventListener('message', ready);

@@ -46,7 +46,7 @@ test('one waiting screen covers the frame until Cozy Reader itself says it is re
  const origin='https://cozy-reader.darren710404.workers.dev';
  run(origin);
  assert.equal(cover.style.opacity,'1');
- assert.deepEqual(timers,[8000]);
+ assert.deepEqual(timers,[15000]);
  listener({origin:'https://evil.example',source:frame.contentWindow,data:'cozy-ready'});
  listener({origin,source:{},data:'cozy-ready'});
  assert.equal(cover.style.opacity,'1');
