@@ -1,0 +1,23 @@
+/* 3D body controls and the card switches. */
+.cardbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--gap)}
+.cardbar button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--sub);background:transparent}
+.cardbar button[aria-pressed="true"]{background:var(--soft);color:var(--primary);border-color:transparent}
+.cardbar button[aria-pressed="false"]{text-decoration:line-through;opacity:.7}
+.subpage .cardbar{display:none}
+.vx-off{display:none!important}
+.dashboard.no-twin,.dashboard.solo{grid-template-columns:1fr}
+.dashboard.solo .twin{grid-row:auto}
+
+.fig-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:pan-y;cursor:grab;z-index:0}
+.fig-canvas:active{cursor:grabbing}
+.twin.is3d .visual{min-height:560px;margin-top:-10px}
+.twin.is3d .signal{z-index:1;pointer-events:none}
+.fig-bar{position:relative;z-index:2;display:grid;gap:8px;padding:8px 14px 4px}
+.fig-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.fig-row[hidden]{display:none}
+.fig-chip{min-height:36px;min-width:44px;padding:0 11px;border-radius:999px;border:1px solid #27728a99;background:#051d30cc;color:#bfeefa;font-size:13px;font-weight:600}
+.fig-chip[aria-pressed="true"]{background:#0c5263;border-color:#4cddff;color:#fff}
+.fig-skin{display:flex;align-items:center;gap:6px;font-size:13px;color:#bfeefa}
+.fig-skin input{width:96px;accent-color:#52edff}
+.fig-organs small{font-size:12px;color:#87ddf0}
+@media(max-width:795px){.twin.is3d .visual{min-height:0;height:min(130vw,600px);max-height:none}}
