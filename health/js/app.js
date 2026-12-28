@@ -155,6 +155,7 @@ async function run(el){
   if(key.startsWith('pl-'))return meal.run(key);
   if(key.startsWith('dv-'))return ctx.devices.run(key,id,el);
   switch(key){
+    case 'pulse':router.go('bp');$('pulseTrend')?.scrollIntoView();return;
     case 'home':router.go('home');return jump(today());
     case 'prev':return jump(offset(app.date,-1));
     case 'next':return jump(offset(app.date,1));

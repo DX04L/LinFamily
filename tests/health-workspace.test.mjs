@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyOps, cleanBoard, cleanOps, toggleGoal, GOALS } from '../health/js/board.js';
-import { connect, level, parseMeasurement, sfloat, support, week722 } from '../health/js/bp.js';
+import { connect, glance, level, parseMeasurement, sfloat, support, week722 } from '../health/js/bp.js';
 import { cleanEvents, cleanReport, compare, followUps, partDate, putEvent, search, timeline } from '../health/js/reports.js';
 import { changes, createCloud, join, recordOf, split, Conflict } from '../health/js/cloud.js';
 import { complete } from '../health/js/schema.js';
@@ -169,4 +169,11 @@ test('meal thumbnails survive a reload only as small JPEGs, and never crowd out 
   const full = { '2026-12-01': { meals: [{ ...meal, thumb: 'A'.repeat(700000) }] } };
   assert.equal(roomForThumb(full, '2026-12-27'), false);
   assert.equal(roomForThumb(full, '2027-01-01'), true);
+});
+test('overview shows the latest reading and falls back to the last one that has a pulse', () => {
+  const r = (time, sys, dia, pulse) => ({ id: time, time, sys, dia, pulse, src: 'manual' });
+  const days = { '2026-12-10': { bp: [r('07:00', 150, 95, 90)] }, '2026-12-24': { bp: [r('07:00', 130, 80, 70)] }, '2026-12-25': { bp: [r('21:00', 124, 78, null), r('07:00', 128, 82, 74)] }, '2026-12-26': { bp: [r('07:00', 190, 120, 99)] } };
+  const g = glance(days, '2026-12-25');
+  assert.equal(g.last.sys, 124); assert.equal(g.pulse.pulse, 74); assert.equal(g.weekPulse, 72); assert.equal(g.week.count, 3);
+  assert.deepEqual([glance({}, '2026-12-25').last, glance({}, '2026-12-25').pulse, glance({}, '2026-12-25').weekPulse], [null, null, null]);
 });

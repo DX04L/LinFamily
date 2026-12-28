@@ -86,6 +86,12 @@ export function week722(days, date) {
   const full = new Set([morning, evening].flatMap((xs, i) => xs.filter(r => xs.filter(q => q.date === r.date).length >= 2).map(r => r.date + i)));
   return {all: part(list), morning: part(morning), evening: part(evening), sessions: full.size};
 }
+// What the overview shows for a day: the latest reading, the latest pulse (a reading may lack one) and 7-day averages.
+export function glance(days, date) {
+  const list = readings(days).filter(r => r.date <= date), from = new Date(Date.parse(date) - 6 * 86400000).toISOString().slice(0, 10);
+  const pulses = list.filter(r => r.pulse);
+  return {last: list.at(-1) || null, pulse: pulses.at(-1) || null, week: week722(days, date).all, weekPulse: mean(pulses.filter(r => r.date >= from).map(r => r.pulse))};
+}
 export function level({sys, dia}) {
   if (sys === null || sys === undefined) return '';
   if (sys >= 180 || dia >= 110) return 'severe';

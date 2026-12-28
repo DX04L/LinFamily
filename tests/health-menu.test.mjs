@@ -22,3 +22,9 @@ test('settings sheet does not repeat menu items', () => {
   const sheet = details.slice(details.indexOf("case 'options'"), details.indexOf("case 'create'"));
   for (const key of ['profile', 'theme', 'signout']) assert.ok(!sheet.includes(`nav('${key}'`), key);
 });
+test('blood pressure is an overview card with its own page, not a tab', () => {
+  const tabs = html.match(/<nav class="tabs"[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual([...tabs.matchAll(/data-act="(\w+)"/g)].map(m => m[1]), ['home', 'ledger', 'plan', 'checkup']);
+  assert.match(html, /id="pulsebp"/);
+  assert.match(read('js/pages.js'), /routes=\[[^\]]*'bp'/);
+});
