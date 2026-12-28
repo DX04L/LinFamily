@@ -14,7 +14,7 @@ const suggestions={
 const intro={
   meal:'這餐吃了什麼？拍照最快，也可以直接說或打字描述份量，先看估算再決定是否記錄。',
   ask:'今天想聊什麼？我可以幫你看飲食紀錄、挑外食，或請運動教練一起排課表。',
-  values:'想更新哪項數值？每次可以只記一項。請填自己的資料，範例數字不代表建議值。'
+  values:'想更新哪項數值？每次可以只記一項，照平常說話的方式輸入就好。請填自己的資料，範例數字不代表建議值。'
 };
 const titles={meal:'記錄飲食',ask:'AI 健康顧問',coach:'運動教練',values:'更新健康檔案'};
 const hints={meal:'例如：排骨便當，飯吃一半',ask:'問問外食或運動…',coach:'告訴教練你的想法…',values:'例如：體重 86.2，目標 80'};
@@ -86,8 +86,8 @@ export function conversation(ctx) {
     clearPending();stopVoice();$('text').value='';
     say(text,'',true);
     if (kind==='values') {
-      const {error,patch}=parseProfile(text);
-      if(error) {say(safety(text)||error);$('text').value=text;return;}
+      const {error,choices,patch}=parseProfile(text);
+      if(error) {const alert=safety(text);say(alert||error,!alert&&choices?promptOptions(choices):'');if(!choices)$('text').value=text;return;}
       decide('請確認數值與單位',{patch,text},fieldList(patch)+notice(caution(patch)||'只更新列出的項目，當日同欄位將取代舊值。'),primary('accept','確認更新'));
       return;
     }
@@ -162,7 +162,7 @@ export function conversation(ctx) {
         $('micInfo').innerHTML=`瀏覽器可能將語音送至其服務商辨識。可改用鍵盤。 ${action('listen','開始說話')}${action('stop','取消')}`;break;
       case 'listen':
         $('micInfo').innerHTML='聆聽中… '+action('stop','停止');
-        stop=listen($('text'),stopVoice,t=>{stopVoice();toast(t);});break;
+        stop=listen($('text'),()=>{stopVoice();if($('text').value.trim())$('micInfo').textContent='已轉成文字，請核對後按送出。';},t=>{stopVoice();toast(t);});break;
       case 'stop':stopVoice();break;
       case 'send':await send($('text').value.trim());break;
       case 'retry':$('text').value=pending?.text||'';clearPending();$('text').focus();break;
