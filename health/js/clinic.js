@@ -26,8 +26,8 @@ export function clinic(ctx) {
   function bpPage() {
     const list = readings(app.data.days).filter(r => r.date <= app.date), w = week722(app.data.days, app.date), why = support();
     const cell = (name, x) => `<div><span>${name}</span><b>${x.sys === null ? '—' : x.sys + '/' + x.dia}</b><small>${x.count} 次</small></div>`;
-    const recent = list.slice(-30), at = r => Date.parse(r.date + 'T' + r.time + 'Z');
-    const line2 = key => recent.map(r => ({x: at(r), label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r[key]}));
+    const recent = list.slice(-30);
+    const line2 = key => recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r[key]}));
     const users = [...new Set(inbox.map(r => r.user))].length > 1;
     return `<h1 class="wstitle" tabindex="-1">血壓</h1><div class="two">
       <section class="chunk"><h3>近 7 天平均</h3><p class="figure"><b>${w.all.sys === null ? '—' : w.all.sys + '/' + w.all.dia}</b> mmHg ${w.all.count ? badge(level(w.all), LEVEL[level(w.all)]) : ''}</p>
@@ -38,7 +38,7 @@ export function clinic(ctx) {
         <p class="state" role="status">${esc(status)}</p>
         ${inbox.length ? `<div class="inbox"><b>收到 ${inbox.length} 筆新讀數</b>${users ? '<p>血壓計上有不同使用者的紀錄，請只勾選自己的。</p>' : ''}${inbox.map((r, i) => `<label class="pickrow"><input type="checkbox" data-pick="${i}" ${r.pick ? 'checked' : ''}><span>${r.date.slice(5)} ${r.time}${users && r.user !== null ? ` · 使用者 ${r.user}` : ''}${r.dated ? '' : ' · 接收時間'}</span><b>${r.sys}/${r.dia}</b></label>`).join('')}${action('cl-keep', '存入勾選的讀數', 'primary wide')}</div>` : ''}</section></div>
       <section class="chunk"><h3>手動輸入${app.date === today() ? '' : `（記在 ${app.date}）`}</h3><div class="bpform">${[['sys', '收縮壓', 120], ['dia', '舒張壓', 75], ['pulse', '脈搏（選填）', 72]].map(([k, l, p]) => `<label>${l}<input inputmode="numeric" maxlength="3" data-bp="${k}" value="${esc(form[k])}" placeholder="例 ${p}"></label>`).join('')}${action('cl-add', '記錄', 'primary')}</div></section>
-      ${recent.length > 1 ? `<section class="chunk"><h3>趨勢（最近 ${recent.length} 次）</h3>${lineChart([{name: '收縮壓', points: line2('sys')}, {name: '舒張壓', points: line2('dia')}], {unit: 'mmHg', title: '血壓趨勢', lines: [{v: 130, name: '目標上限 130/80'}, {v: 80, name: ''}]})}</section>` : ''}
+      ${recent.length > 1 ? `<section class="chunk"><h3>趨勢（最近 ${recent.length} 次）</h3>${lineChart([{name: '收縮壓', points: line2('sys')}, {name: '舒張壓', points: line2('dia')}], {unit: 'mmHg', title: '血壓趨勢', even: true, lines: [{v: 130, name: '目標上限 130/80', s: 1}, {v: 80, name: '', s: 2}]})}<p class="hint">每次量測等距排列，直向虛線分隔不同天。點一下或滑過可看時間與數值。</p></section>` : ''}
       <section class="chunk"><h3>紀錄</h3>${list.length ? list.slice(-60).reverse().map(r => `<div class="mealrow"><div><b>${r.sys}/${r.dia}</b><small>${r.date} ${r.time}${r.pulse ? ` · 脈搏 ${r.pulse}` : ''} · ${r.src === 'ble' ? '藍牙' : '手動'}</small></div>${badge(level(r), LEVEL[level(r)])}${mini('cl-drop', 'trash-2', '刪除這筆血壓', r.date + '_' + r.id)}</div>`).join('') : '<p>還沒有血壓紀錄。</p>'}</section>`;
   }
 
