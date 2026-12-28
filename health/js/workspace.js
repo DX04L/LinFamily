@@ -16,7 +16,7 @@ const COPY = {
   move: {title: '運動規劃', name: '運動教練', ask: '例如：膝蓋不好，換成不傷膝的', hello: '勾選上面的目標就能開始。告訴我能運動的時間和器材，我會改左邊的計畫。',
     hints: ['我一週只有三天能運動', '排今天 20 分鐘的課表', '改成在家不用器材']}
 };
-export const CONSENT = '啟用後，你的訊息、餐點照片、目標、飲食和運動計畫，以及體重、血壓、飲食、健檢異常項目和狀況更新的標題，會經 LinFamily 傳給 Google Gemini 產生回覆。不會傳送姓名、帳號或院所。';
+export const CONSENT = '啟用後，你的訊息、餐點照片、目標、飲食和運動計畫，以及健康檔案（身高、體重、年齡、性別、血脂、血糖等）、血壓、飲食、健檢異常項目和狀況更新的標題，會經 LinFamily 傳給 Google Gemini 產生回覆。不會傳送姓名、帳號或院所。';
 const EMPTY = tab => ({goals: [], board: [], chat: [], undo: [], tab});
 
 export function series(data, metric, date) {

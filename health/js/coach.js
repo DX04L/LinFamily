@@ -1,6 +1,6 @@
 // Local adult habit coach. Return a draft only. Never retain raw answers or medical details.
 const tidy = text => String(text ?? '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
-const emergency = '請先停止運動。若正出現這些症狀，請立即撥打台灣 119 請求救護，別自行開車或等待線上回覆。';
+export const emergency = '請先停止運動。若正出現這些症狀，請立即撥打台灣 119 請求救護，別自行開車或等待線上回覆。';
 const medication = '飲食與運動為健康輔助，任何慢性處方箋藥物的調整或停用，請務必諮詢您的主治醫師。';
 const readings = '請先暫緩運動，讓醫護人員判讀數值與單位。若讀值極端、儀器顯示 HI／LO 或伴隨不適，請立即就醫，緊急時撥台灣 119。';
 const rest = '請先休息。若有傷痛或活動限制，請和醫師或物理治療師確認合適的活動，暫不安排訓練。';
