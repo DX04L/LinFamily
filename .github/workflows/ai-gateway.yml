@@ -1,9 +1,9 @@
 name: ai-gateway
 on:
   push:
-    paths: ['functions/**', 'tests/ai-endpoints.test.mjs', '.github/workflows/ai-gateway.yml']
+    paths: ['functions/**', 'tests/ai-endpoints.test.mjs', 'tests/pinky-assistant-login.test.mjs', '.github/workflows/ai-gateway.yml']
   pull_request:
-    paths: ['functions/**', 'tests/ai-endpoints.test.mjs', '.github/workflows/ai-gateway.yml']
+    paths: ['functions/**', 'tests/ai-endpoints.test.mjs', 'tests/pinky-assistant-login.test.mjs', '.github/workflows/ai-gateway.yml']
 jobs:
   endpoints:
     runs-on: ubuntu-24.04
@@ -15,3 +15,4 @@ jobs:
       - run: |
           for f in functions/api/*.js functions/_lib/*.js; do node --input-type=module -e "import('./$f').catch(e=>{console.error('$f',e.message);process.exit(1)})"; done
           node tests/ai-endpoints.test.mjs
+          node tests/pinky-assistant-login.test.mjs

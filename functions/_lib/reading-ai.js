@@ -2,9 +2,9 @@
 // Future adapters implement the same {system,context} -> text contract.
 import { callAI } from './ai-gateway.js';
 const MODELS=['gemini-2.5-flash','gemini-3.5-flash-lite','gemini-3.5-flash'];
-export async function generateReadingReply(env,{system,context}){
+export async function generateReadingReply(env,{system,context,maxLength=180}){
  const r=await callAI(env,{task:'reading',system,user:JSON.stringify(context),json:true,temperature:.25,maxOutputTokens:650,timeoutMs:6500,models:MODELS,
-  accept:t=>{const x=JSON.parse(t);return typeof x.message==='string'&&x.message.trim()?x.message.trim().slice(0,180):null;}});
+  accept:t=>{const x=JSON.parse(t);return typeof x.message==='string'&&x.message.trim()?x.message.trim().slice(0,maxLength):null;}});
  return r.ok?r.value:null;
 }
 
