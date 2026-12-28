@@ -77,9 +77,9 @@
     },
     {
       "path": "shared/desktop/app-entries.v1.js",
-      "version": "16-nexus-app-window",
-      "sha": "61341c23fd1cbdf7f9d3bab08826545d1a6e0b05",
-      "source_revision": "2b80a7fe862359932ef984994c7bcac1fa207419"
+      "version": "17-nexus-browser-tab",
+      "sha": "44a8b20a7ae356aa58025cc7b1583e2418a519dc",
+      "source_revision": "7c85d28cb7fe994c1e3b6c47422b9c915541541b"
     },
     {
       "path": "shared/schedule/render.cjs",

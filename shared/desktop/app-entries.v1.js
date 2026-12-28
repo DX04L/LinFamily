@@ -79,10 +79,11 @@
     menu.append(header);
     const rows = [...actions];
     const target = windowTargets.get(icon.closest('a'));
-    const href = target && (!target.isShell && window.CLCShareURL ? window.CLCShareURL.resolve(target.href) : target.href);
-    if (href) rows.unshift({ label: '在新視窗開啟', run: () => {
-      window.open(href, '_blank', 'popup,noopener,noreferrer');
-    } });
+    const href = target && (window.CLCShareURL ? window.CLCShareURL.resolve(target.href) : target.href);
+    if (href) rows.unshift({
+      label: target.openInTab ? '在新分頁開啟' : '在新視窗開啟',
+      run: () => window.open(href, '_blank', target.openInTab ? 'noopener,noreferrer' : 'popup,noopener,noreferrer')
+    });
     if (remove) rows.push({ label: '刪除', danger: true, run: () => {
       const dialog = document.createElement('dialog');
       dialog.className = 'dk-confirm';
@@ -340,15 +341,13 @@
     link.addEventListener('click',link.clcEmbedListener);
   }
 
-  function mount(link, rows, appName, standaloneHref, shellHref) {
+  function mount(link, rows, appName, standaloneHref, openInTab = false) {
     if (standaloneHref && standaloneHref !== '#') {
-      // The tile href may point to a launcher shell. Keep the App's own URL for the popup.
+      // The tile href may point to a launcher shell. Keep the App's own URL for the menu action.
       try {
         const url = new URL(standaloneHref, location.href);
         if (/^https?:$/.test(url.protocol) && !url.username && !url.password) {
-          const shell = shellHref && new URL(shellHref, location.href);
-          const isShell = Boolean(shell && shell.origin === location.origin && !shell.username && !shell.password);
-          windowTargets.set(link, { href: isShell ? shell.href : url.href, isShell });
+          windowTargets.set(link, { href: url.href, openInTab });
         }
       } catch (_) {}
     }
