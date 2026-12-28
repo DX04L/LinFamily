@@ -77,8 +77,9 @@
     },
     {
       "path": "shared/desktop/app-entries.v1.js",
-      "version": "13-folder-launch",
-      "sha": "5733f9b818c6a4ddead2423f591d335a2663113b"
+      "version": "14-new-window",
+      "sha": "4f223e0fec71ab015f60a851e9f6e84a7a688df7",
+      "source_revision": "6231755f5ae6f0669e1f4c787b0e1af17d4a458e"
     },
     {
       "path": "shared/schedule/render.cjs",
