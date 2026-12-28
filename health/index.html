@@ -6,10 +6,10 @@
   <meta name="referrer" content="no-referrer">
   <title>Vital-X · LinFamily</title>
   <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="css/main.css?v=2">
+  <link rel="stylesheet" href="css/main.css?v=3">
   <link rel="stylesheet" href="css/panels.css?v=1">
-  <link rel="stylesheet" href="css/vital.css?v=5">
-  <link rel="stylesheet" href="css/workspace.css?v=3">
+  <link rel="stylesheet" href="css/vital.css?v=6">
+  <link rel="stylesheet" href="css/workspace.css?v=4">
   <script src="../js/firebase-config.js?v=1" defer></script>
   <script src="../shared/navigation/share-url.v1.js?v=1" defer></script>
   <script src="../js/lf-menu.js?v=11" defer></script>
@@ -30,13 +30,16 @@
   </div>
   <main class="wrap">
     <header class="datebar">
-      <div class="brand" data-lf-menu-trigger><img src="icon.svg?v=2" width="30" height="30" alt=""><span>Vital-X<small id="modeNote" hidden></small></span></div>
+      <div class="brand" data-lf-menu-trigger><img src="icon.svg?v=2" width="30" height="30" alt=""><span>Vital-X</span><small id="modeNote"></small></div>
       <div class="datetitle">
         <button class="icon" data-act="prev" title="前一天" aria-label="前一天"><i data-icon="chevron-left"></i></button>
         <button id="date" data-act="calendar" title="選擇日期"></button>
         <button class="icon" id="next" data-act="next" title="後一天" aria-label="後一天"><i data-icon="chevron-right"></i></button>
       </div>
-      <button popovertarget="vx-menu" class="icon vx-trigger" title="選單" aria-label="選單"><i data-icon="menu"></i></button>
+      <div class="headtools">
+        <button class="ask" data-act="ask" title="AI 健康顧問" aria-label="AI 健康顧問"><i data-icon="sparkles"></i><span>AI 健康顧問</span></button>
+        <button popovertarget="vx-menu" class="icon vx-trigger" title="選單" aria-label="選單"><i data-icon="menu"></i></button>
+      </div>
     </header>
     <nav class="tabs" aria-label="分頁">
       <button class="selected" data-act="home" aria-current="page"><i data-icon="layout-grid"></i>總覽</button>
@@ -65,7 +68,6 @@
     <section id="vitals" class="vitals" aria-label="重點數值"></section>
     <div class="actions">
       <button class="primary" data-act="meal"><i data-icon="camera"></i>記錄飲食</button>
-      <button class="advisor" data-act="ask"><i data-icon="sparkles"></i>AI 健康顧問</button>
     </div>
     <footer>健康飲食紀錄與生活習慣養成輔助工具<span> · </span>估算僅供參考，無法提供醫療診斷</footer>
   </main>

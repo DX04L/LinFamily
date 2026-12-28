@@ -37,7 +37,7 @@ export function render({data,date,mode}) {
   const isToday=date===today(),paused=activityPaused(data,date);
   $('mode').textContent=mode==='demo'?'示範模式':mode==='local'?'本機加密':mode==='cloud'?'已同步':'暫存模式';
   // Synced is the normal state. Anything else stays visible beside the name.
-  $('modeNote').textContent=$('mode').textContent;$('modeNote').hidden=mode==='cloud';
+  $('modeNote').textContent=$('mode').textContent;
   const dark=document.documentElement.classList.contains('dark');
   $('theme').innerHTML=icon(dark?'sun':'moon')+(dark?'淺色模式':'深色模式');
   $('date').innerHTML=`<strong>${isToday?'今天':date===offset(today(),-1)?'昨天':'回顧'}</strong><span>${shortDate(date)}</span>${icon('calendar-days')}`;
