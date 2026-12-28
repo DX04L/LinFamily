@@ -675,9 +675,11 @@
     if (!auth) document.documentElement.classList.remove('lf-pending');
     if (auth) auth.onAuthStateChanged(u => {
       cozySame = '';
+      try { sessionStorage.removeItem('lf_cozy_same'); } catch (_) {}
       window.lfAppWarm?.cozySame(u?.email).then(same => {
         if (!same || auth.currentUser !== u) return;
         cozySame = same;
+        try { sessionStorage.setItem('lf_cozy_same', same); } catch (_) {} // 站內開啟時由 open.html 接上，不放進網址列
         if (slots) slots.render();
       });
       roleSettled = false;
