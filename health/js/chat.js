@@ -1,10 +1,11 @@
-import {coachTurn,safety} from './coach.js?v=3';
+import {coachTurn,emergency,safety} from './coach.js?v=3';
 import {examples,estimate} from './food.js?v=3';
-import {pauseForReading,totals,today,history,fmt,parseProfile,caution} from './model.js?v=3';
+import {activityPaused,pauseForReading,totals,today,history,fmt,parseProfile,caution} from './model.js?v=3';
 import {icon} from './icons.js?v=3';
 import {$,esc,action,tip} from './dashboard.js?v=3';
 import {mini,notice,primary,mealDetails,fieldList} from './details.js?v=3';
-import {listen,consult} from './input.js?v=3';
+import {listen,coachAI} from './input.js?v=3';
+import {CONSENT,aiContext} from './workspace.js?v=1';
 
 const suggestions={
   meal:examples,ask:['超商晚餐怎麼選？','今天還剩多少？','雞排加披薩可以嗎？','幫我排運動課表'],
@@ -13,12 +14,11 @@ const suggestions={
 };
 const intro={
   meal:'這餐吃了什麼？拍照最快，也可以直接說或打字描述份量，先看估算再決定是否記錄。',
-  ask:'今天想聊什麼？我可以幫你看飲食紀錄、挑外食，或請運動教練一起排課表。',
+  ask:'今天想聊什麼？我會看你的飲食、運動和健檢紀錄來回答，也可以幫你記餐點或排今天的運動。',
   values:'想更新哪項數值？每次可以只記一項，照平常說話的方式輸入就好。請填自己的資料，範例數字不代表建議值。'
 };
 const titles={meal:'記錄飲食',ask:'AI 健康顧問',coach:'運動教練',values:'更新健康檔案'};
 const hints={meal:'例如：排骨便當，飯吃一半',ask:'問問外食或運動…',coach:'告訴教練你的想法…',values:'例如：體重 86.2，目標 80'};
-const askAI=action('consent','詢問雲端 AI '+icon('sparkles'),'choice');
 function localAdvice(text,day,p) {
   const t=totals(day);
   if (/超商|便利商店|7-?11|全家|晚餐|午餐|早餐|下一餐|外食/.test(text))
@@ -32,8 +32,8 @@ function localAdvice(text,day,p) {
 }
 export function conversation(ctx) {
   const {app,show,commit,close,toast}=ctx;
-  let kind,pending,editing,state,abort,stop,active=false;
-  const clean=()=>{active=false;abort?.abort();stop?.();stop=null;pending=null;editing=null;state=null;};
+  let kind,pending,editing,state,abort,stop,active=false,talk=[];
+  const clean=()=>{active=false;abort?.abort();stop?.();stop=null;abort=null;pending=null;editing=null;state=null;talk=[];};
   function endScroll(){const el=$('flow'); if(el)el.scrollTop=el.scrollHeight;}
   function say(text='',extra='',mine=false){
     $('messages').insertAdjacentHTML('beforeend',`<div class="${mine?'mine':'answer'}">${text?`<p>${esc(text)}</p>`:''}${extra}</div>`);
@@ -56,7 +56,7 @@ export function conversation(ctx) {
     editing=day.meals?.find(m=>m.id===id);
     state={...app.data.coach};
     const attach=mode==='meal'&&!editing;
-    const description=mode==='values'?'血糖與血脂用 mg/dL，糖化血色素用 %。':'本機規則優先，雲端 AI 需另外確認。';
+    const description=mode==='values'?'血糖與血脂用 mg/dL，糖化血色素用 %。':mode==='coach'?'使用本機規則排課。':'AI 使用 Google Gemini，記錄前都會先給你確認。';
     show(editing?'修改飲食':titles[mode],`<p class="meta">${app.date} · ${app.mode==='demo'?'示範模式 · ':''}${description}</p><div id="messages" aria-live="polite"></div>`,
       `<div class="composer"><div id="micInfo"></div><div class="entry">
       ${attach?mini('pl-camera','camera','拍照')+mini('pl-album','image','從相簿選照片'):''}
@@ -77,17 +77,19 @@ export function conversation(ctx) {
     const partial=m.warning||'估算有誤差，請核對品項與份量。';
     decide(m.name,{meal:m,text},`<p>${esc(m.items?.join('、')||'')}</p>${mealDetails(m)}<small>${esc(m.source)} · ${esc(partial)}</small>`,primary('accept',editing?'確認修改':'確認記錄'));
   }
-  function consent(text){
-    if(!text)return toast('請先輸入內容。');
-    decide('送出前確認',{text,remote:true},notice('僅將上方這次訊息經 LinFamily 傳至 Google Gemini 處理。請勿傳送人臉、個資或病歷。服務商可能依其條款處理或保留資料。不同意仍可用本機文字功能。'),primary('remote','同意並送出'));
-  }
   async function send(text) {
     if (!text) return toast('請輸入內容。');
     clearPending();stopVoice();$('text').value='';
     say(text,'',true);
     if (kind==='values') {
       const {error,choices,patch}=parseProfile(text);
-      if(error) {const alert=safety(text);say(alert||error,!alert&&choices?promptOptions(choices):'');if(!choices)$('text').value=text;return;}
+      // Plain sentences are read locally. Anything else goes to the AI, and the user still confirms.
+      if(error) {
+        const alert=safety(text);
+        if(alert===emergency)return say(alert);
+        if(choices)return say(error,promptOptions(choices));
+        return toAI(text,alert||error);
+      }
       decide('請確認數值與單位',{patch,text},fieldList(patch)+notice(caution(patch)||'只更新列出的項目，當日同欄位將取代舊值。'),primary('accept','確認更新'));
       return;
     }
@@ -108,14 +110,15 @@ export function conversation(ctx) {
       await commit(data=>{data.coach={...data.coach,paused:true,cleared:false};});
       if(!active)return;
     }
-    if(warning) return say(warning);
+    if(warning===emergency||warning&&!app.data.consent)return say(warning);
     if (kind==='meal') {
       const m=estimate(text);
       if (m) return mealDraft(m,text);
       const advice=localAdvice(text,app.data.days[app.date]||{},history(app.data,app.date).profile);
-      if (/[？?嗎]|可以|打算|等一下|想吃/.test(text)) return say(advice||'我先不記帳。想討論怎麼搭配，可以問健康顧問。',action('ask','找健康顧問'));
-      return decide('本機無法完整估算這句話。可以改用常見品名、輸入整份營養標示，或請 AI 協助。',{text},'',askAI);
+      const asking=/[？?嗎]|可以|打算|等一下|想吃/.test(text);
+      return toAI(text,warning||(asking?advice||'我先不記帳。':'內建食物資料估不出這句話。也可以改用常見品名，或輸入整份營養標示。'));
     }
+    if(app.data.consent)return toAI(text,warning||localAdvice(text,app.data.days[app.date]||{},history(app.data,app.date).profile));
     if(/課表|運動|減量|伏地|啞鈴|散步|教練/.test(text)) {
       if(app.date!==today())return say('請先回到今天再調整課表。',action('home','回到今天'));
       if(pauseForReading(app.data.days[app.date]?.values))return say(caution(app.data.days[app.date].values));
@@ -123,8 +126,40 @@ export function conversation(ctx) {
       return;
     }
     const result=localAdvice(text,app.data.days[app.date]||{},history(app.data,app.date).profile);
-    if(result) say(result);
-    else decide('這題需要更多判斷。你可以選擇將這則問題交給雲端 AI。',{text},'',askAI);
+    return toAI(text,result||'這題需要 AI 判斷。');
+  }
+  // `offline` is the local answer: shown beside the one-time consent, or when the AI cannot be reached.
+  async function toAI(text,offline) {
+    if(!app.data.consent)return decide(offline,{text,remote:true},notice(CONSENT),primary('remote','同意並詢問 AI'));
+    const job=abort=new AbortController(),timer=setTimeout(()=>job.abort(),65000),mode=kind;
+    say('','<p class="wait" role="status">AI 正在看你的紀錄…</p>');
+    const wait=$('messages').lastElementChild,date=app.date;
+    try {
+      const {board,...context}=aiContext(app.data,date,'diet');
+      context.goals={飲食:context.goals,運動:aiContext(app.data,date,'move').goals};
+      const r=await coachAI({kind:'assist',mode,text,history:talk.slice(-8),context},job.signal);
+      if(!active||abort!==job)return;
+      wait.remove();
+      talk.push({from:'user',text},{from:'ai',text:r.message});
+      say(r.message);
+      draftFrom(r,text);
+    } catch(e) {
+      if(!active||abort!==job)return;
+      wait.remove();
+      if(offline)say(offline);
+      $('text').value=text;
+      toast(e.name==='AbortError'?'AI 等候過久，請稍後再試。':e.message);
+    } finally {clearTimeout(timer);}
+  }
+  function draftFrom({meal,values,plan},text) {
+    const move=!editing&&plan&&app.date===today()&&!activityPaused(app.data,app.date)&&!pauseForReading(values||{});
+    const draft={text,...(meal&&{meal:{...meal,tags:[],items:[],source:'AI 粗估'}}),...(!editing&&values&&{patch:values}),
+      ...(move&&{plan:plan.map(p=>({id:'ai-'+crypto.randomUUID().slice(0,8),name:p.name,detail:p.detail,done:false}))})};
+    if(!draft.meal&&!draft.patch&&!draft.plan)return;
+    decide('確認後才會記錄',draft,(draft.meal?`<b>${esc(meal.name)}</b>${mealDetails(meal)}<small>AI 粗估，請核對品項與份量。</small>`:'')+
+      (draft.patch?fieldList(values)+notice(caution(values)||'只更新列出的項目，當日同欄位將取代舊值。'):'')+
+      (draft.plan?draft.plan.map(p=>`<p>${esc(p.name)} · ${esc(p.detail)}</p>`).join('')+'<small>套用後取代未完成項目，已完成的打卡會保留。</small>':''),
+      primary('accept',editing?'確認修改':'確認記錄'));
   }
   async function accept(){
     const draft=pending;
@@ -141,7 +176,7 @@ export function conversation(ctx) {
       if(plan) {
         const done=(day.plan||[]).filter(m=>m.done);
         day.plan=[...done,...plan.filter(m=>!done.some(d=>d.id===m.id))];
-        data.coach=state;
+        if(kind==='coach')data.coach=state;
       }
       if(patch) day.values={...day.values,...patch};
     });
@@ -166,21 +201,11 @@ export function conversation(ctx) {
       case 'stop':stopVoice();break;
       case 'send':await send($('text').value.trim());break;
       case 'retry':$('text').value=pending?.text||'';clearPending();$('text').focus();break;
-      case 'consent':consent(pending.text);break;
       case 'remote': {
-        const draft=pending;if(!draft?.remote||!['meal','ask'].includes(kind))return;
-        abort=new AbortController();el.disabled=true;el.textContent='處理中…';
-        const timer=setTimeout(()=>abort.abort(),26000);
-        try {
-          const reply=await consult(kind,draft.text,abort.signal);
-          if(!active||draft!==pending)return;
-          clearPending();say(reply.message);
-          if(reply.meal)mealDraft({...reply.meal,tags:[],source:'AI 粗估',items:[]},draft.text);
-          else $('text').value=draft.text;
-        }catch(e){
-          if(active&&pending===draft) {el.textContent='重新送出';el.disabled=false;toast(e.name==='AbortError'?'等候過久，請稍後再試。':e.message);}
-        }finally{clearTimeout(timer);}
-        break;
+        const text=pending?.remote&&pending.text;if(!text)return;
+        await commit(data=>{data.consent=today();});
+        if(!active)return;
+        clearPending();await toAI(text,'');break;
       }
       case 'accept':await accept();break;
     }

@@ -86,3 +86,30 @@ test('unsafe photo advice is dropped but the estimate stays, and impossible numb
   mock(t, { ...plateReply, meal: { ...plateReply.meal, kcal: 90000 } });
   assert.equal((await send(plate))[0], 502);
 });
+
+const assist = { kind: 'assist', consent: true, mode: 'values', text: '我一百九十磅', history: [], context: { goals: {} } };
+const assistReply = { message: '換算後約 86.2 公斤。', meal: null, values: { weight: 86.18, age: 38.5, sex: 'x', ldl: 9999, name: 'x' }, plan: null };
+test('the advisor returns drafts within the profile limits', async t => {
+  const calls = mock(t, assistReply), [status, body] = await send(assist);
+  assert.equal(status, 200); assert.equal(calls.length, 1);
+  assert.deepEqual(body, { ok: true, message: assistReply.message, meal: null, values: { weight: 86.2 }, plan: null });
+  assert.match(calls[0].systemInstruction.parts[0].text, /LDL mg\/dL/);
+  assert.doesNotMatch(JSON.stringify(calls[0]), /synthetic-uid/);
+});
+test('the advisor can draft a meal and a plan, and drops everything when the advice is unsafe', async t => {
+  const meal = { name: '牛肉麵', kcal: 620, fat: 7, sugar: null, carbs: 78 }, plan = [{ name: '散步', detail: '15 分鐘', x: 1 }];
+  mock(t, { ...assistReply, values: null, meal, plan });
+  const [, body] = await send({ ...assist, mode: 'ask' });
+  assert.deepEqual([body.meal, body.plan, body.values], [meal, [{ name: '散步', detail: '15 分鐘' }], null]);
+  t.mock.restoreAll();
+  mock(t, { ...assistReply, message: '血脂藥可以先停用', meal, plan });
+  const [, stopped] = await send({ ...assist, mode: 'ask' });
+  assert.deepEqual([stopped.meal, stopped.plan, stopped.values], [null, null, null]); assert.match(stopped.message, /主治醫師/);
+});
+test('the advisor checks its input before the model runs', async t => {
+  const calls = mock(t, assistReply);
+  assert.equal((await send({ ...assist, consent: false }))[1].why, 'consent_required');
+  for (const bad of [{ mode: '__proto__' }, { mode: ['ask'] }, { text: ' ' }, { text: 'x'.repeat(501) }, { history: Array(13).fill({}) }, { image: {} }, { context: [] }]) assert.equal((await send({ ...assist, ...bad }))[0], 400);
+  assert.match((await send({ ...assist, text: '現在胸口痛' }))[1].message, /119/);
+  assert.equal(calls.length, 0);
+});

@@ -1,4 +1,4 @@
-// consult() sends one message only. coachAI() sends what its caller built from aiContext().
+// coachAI() sends only what its caller built, usually from aiContext().
 const firebaseCDN='https://www.gstatic.com/firebasejs/10.8.0/';
 function script(src) {
   return new Promise((resolve,reject)=>{
@@ -42,19 +42,6 @@ export async function userForAI() {
     });
   }
   return current;
-}
-export async function consult(kind,text,signal) {
-  const member=await userForAI();
-  const token=await member.getIdToken();
-  const res=await fetch('../api/health',{method:'POST',cache:'no-store',redirect:'error',signal,
-    headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
-    body:JSON.stringify({kind,consent:true,text})});
-  const r=await res.json().catch(()=>({}));
-  if (!res.ok||!r.ok) {
-    const errors={401:'請回到 LinFamily 重新登入。',403:'此服務僅限已授權的 LinFamily 會員。',413:'照片過大，請換一張照片。',429:'已達本次使用上限，請稍後再試。'};
-    throw new Error(errors[res.status]||'AI 服務暫時無法使用。可以改用文字估算或手動輸入標示。');
-  }
-  return r;
 }
 // Coach and report import. Sends only what the caller built, never the account's name or email.
 export async function coachAI(payload,signal) {

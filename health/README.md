@@ -20,13 +20,15 @@
 
 **拍照記錄飲食**　按「記錄飲食」直接開相機（電腦沒有這個功能，會改開選檔視窗），取消就留在文字輸入。拍完選「給建議」或「記錄」。一次 AI 呼叫（`kind:'plate'`）同時取回文字紀錄和三種建議，所以兩顆按鈕可以接著按，不必重新分析。按「記錄」就直接存入，可取消或補充更正。照片只在記憶體，存下的是文字和 112 px 縮圖（放在該餐的 `thumb`，不需要新的 Firestore 規則）。當月文件超過約 700 KB 時只存文字。同意一次後不再逐張詢問。
 
+**AI 接在哪裡**　全部走 `api/health-coach` 和共用閘道，金鑰是 Cloudflare 的 `GEMINI_API_KEY`。`chat` 是飲食助理和運動教練，`plate` 是餐照，`report` 是健檢轉錄，`assist` 是 AI 健康顧問、文字記餐和「用一句話更新」。`assist` 讀 `aiContext()` 和這次對話，回傳的餐點、數值、課表都是草稿，按確認才記錄。本機食典或 `parseProfile()` 算得出來的不送 AI。胸痛等急症由本機先攔下。未同意時照舊用本機規則，同意一次後各處共用。`api/health` 的 POST 已沒有畫面在用，只留給尚未更新的舊頁面。
+
 **狀況更新**　健檢後的手術、就診、檢查結果與用藥記在 `health/main` 的 `events`，可連到某項健檢發現並調整追蹤進度。報告原文不改。日期可只填年或年月。AI 收到日期、類型、標題和關聯項目，不收備註。資料檔（.json）可附 `events`，報告已存在時只補上新的更新。
 
 **血壓計**　採藍牙標準 Blood Pressure Service（0x1810／0x2A35），已知 Medisana BU 570／575／584 使用此格式，站主的 AOJ-33A 已實機接收成功。iPhone／iPad 瀏覽器沒有網頁藍牙，需改用 Android 或電腦的 Chrome，或手動輸入。
 
 **按一次就連**　`js/remember.js` 記住選過的血壓計和體重計。同一次開啟期間直接有效。跨次開啟要在 Chrome 開啟 `chrome://flags/#enable-web-bluetooth-new-permissions-backend`（預設關閉，每台裝置各開一次），它會同時提供 `getDevices()` 和 `watchAdvertisements()`。瀏覽器移除這個功能時，自動退回每次從清單選擇。裝置代號只存在該瀏覽器的 localStorage。
 
-**體重手動輸入**　體重頁直接有「體重」和「目標體重」兩個欄位，填數字就存，不經過 AI。健康檔案的「用一句話更新」由 `parseProfile()` 在本機解讀，聽得懂口語和中文數字。有看不懂的數字或單位時整句不記，結果一律先給本人確認。
+**體重手動輸入**　體重頁直接有「體重」和「目標體重」兩個欄位，填數字就存，不經過 AI。健康檔案的「用一句話更新」先由 `parseProfile()` 在本機解讀，聽得懂口語和中文數字。看不懂的才交給 AI，結果一律先給本人確認。
 
 **裝置**　存在 `health/main` 的 `devices`，已知型號與規格在 `js/devices.js` 的 `MODELS`。站主帳號還沒存過清單時，先顯示自己的兩台。移除裝置不影響量過的紀錄。AOJ-33A 的 [FDA 文件](https://www.accessdata.fda.gov/cdrh_docs/pdf22/K222994.pdf)寫沒有藍牙，但 [Medaval](https://www.medaval.ie/resources/EN/devices/AOJ-AOJ-33A.html) 列為有，應有不同版本。
 
