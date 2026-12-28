@@ -12,7 +12,7 @@
 ## 快樂小學堂（2026-12-07）
 - 入口 `index.html`（G1～G6 年級圖示 → 科目小 App 圖示；新增科目改頁內 `SUBJECTS` 表）。`g3/` 只是轉址。
 - 登入：`school/school-auth.js`（Google；Superuser、`school_users` 名單、LF 家人 `admin_users` 皆可進；LF 登入同網域自動帶入）。各頁載入 `school/school-shared.js` 即上鎖。
-- 後台：`admin-users.html`（學生／老師家長／管理員）。主題只有白色、黑色、紙張，在首頁齒輪選。
+- 後台：`admin-users.html`（學生／老師家長／管理員）。主題只有白色、黑色、紙張，在各線上頁面的共用齒輪選單選。
 - 作答彙總：`school_stats/{email}.patterns`（每題型 r／w 次數）；本機進度每天備份 `school_backup/{email}`。出題比例見 Core AI Education Engine 第11節。
 - Firestore 規則已寫進 `firestore.rules`，**需到 Firebase Console 發布**。
 
@@ -20,7 +20,7 @@
 - 各科首頁（三年級數學、三年級國語、之後的自然…）**一律用** `school/course-list.js`＋`school/course-list.css`，畫面是：標題＋學期＋條列課程卡片（圖示、課名、說明、星星、進度條）。**不要各科自己寫清單畫面。**
 - 用法：`SchoolCourseList.render(容器, { icon, title, subtitle, term, meta, courses:[{ href, name, desc, art, progress() }] })`；`progress()` 回傳 `{ stars:0~3, text:'0 / 150 題', pct:0~100 }`，頁面回到前景或 storage 變動時自動重畫。
 - 新增一課：數學在 `math/index.html` 的 `C` 清單加一筆（href、課名、說明、圖示、進度 key）；國語只要在 `chinese/3gd/lessons/index.json` 加一筆。新增科目：複製數學首頁，把 `title`、`courses` 換掉，並在 `index.html`（快樂小學堂首頁）的 `SUBJECTS` 加一格。
-- 各單元頁的標頭一律：左上 ‹（單元首頁→課程清單；單元內頁→單元首頁；課程清單→快樂小學堂首頁）＋標題；不放分享、注音、顏色鈕（都在首頁齒輪）。
+- 各線上頁統一使用 `school/school-shared.js` 注入固定在頂端的品牌與齒輪選單；Logo 回快樂小學堂首頁。各單元原有第二列標頭保留左上 ‹（單元首頁→課程清單；單元內頁→單元首頁；課程清單→快樂小學堂首頁）＋標題／既有操作。管理後台只有現有登入權限允許時才建立選項，未確認或非管理員時不顯示，不更動 Firestore 規則。離線複習維持原本獨立的離線存取流程。
 
 ## 後續待辦與提醒（先不做，已記錄）
 詳細待辦放在 Second Brain：`DX04L/ideas-incubator` 的 `linfamily/TODO.md`「🎒 快樂小學堂」區；下次進入這個專案時先讀那一區。

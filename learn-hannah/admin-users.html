@@ -20,6 +20,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="../shared/admin/admin.v1.js?v=6"></script>
+  <script src="school/school-shared.js?v=9-nav" data-gate="off"></script>
 </head>
 <body>
   <div id="lfAdmin"></div>
@@ -75,11 +76,14 @@
 
     if (!auth) return ui.setAccess(false, '登入服務尚未載入，請重新整理。');
     auth.onAuthStateChanged(async u => {
+      window.dispatchEvent(new CustomEvent('school-auth-change',{detail:null}));
       if (!u || !u.email) return ui.setAccess(false, '請先回快樂小學堂登入。');
       const email = u.email.toLowerCase();
       let ok = SUPERUSERS.includes(email) && u.emailVerified;
       if (!ok) { try { const d = await users().doc(email).get(); ok = d.exists && d.data().active !== false && d.data().role === 'admin'; } catch (_) {} }
+      if(!auth.currentUser || auth.currentUser.uid!==u.uid)return;
       ui.setAccess(ok, ok ? '' : '只有管理員可以管理名單。');
+      window.dispatchEvent(new CustomEvent('school-auth-change',{detail:{email:email,name:u.displayName||'',isAdmin:ok===true}}));
     });
   })();
   </script>

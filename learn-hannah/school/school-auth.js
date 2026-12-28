@@ -36,6 +36,7 @@
       return {uid:u.uid,emailVerified:true,verifiedAt:Date.now()};
     };
     auth.onAuthStateChanged(function (u) {
+      window.dispatchEvent(new CustomEvent('school-auth-change',{detail:null}));
       // School static review packs are one-UID-only; never carry them across an account switch.
       try { const scope=new URL(location.pathname.replace(/learn-hannah\/.*$/,''),location.origin);const key='clc-offline-authorized-v1:'+scope.origin+scope.pathname+':school-review';const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&(!u?.emailVerified||saved.uid!==u.uid))localStorage.removeItem(key); } catch (_) {}
       clearTimeout(timer);
@@ -60,6 +61,7 @@
         }
         var email = u.email.toLowerCase();
         check(db, email).then(function (r) {
+          if(!auth.currentUser || auth.currentUser.uid!==u.uid)return;
           if (!r) {
             root.classList.add('sa-lock');
             denied = email; auth.signOut();   // 沒開通：馬上登出，回到登入頁顯示說明；下次一樣會出現帳號清單
@@ -70,6 +72,7 @@
           root.classList.remove('sa-lock');
           r.email = email; r.name = u.displayName || '';
           window.SchoolAuth.user = r; resolveReady(r);
+          window.dispatchEvent(new CustomEvent('school-auth-change',{detail:Object.assign({},r,{isAdmin:r.isAdmin===true && (!r.isSuper || u.emailVerified===true)})}));
           backup(db, email);
         });
       });
