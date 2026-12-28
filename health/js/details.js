@@ -12,7 +12,7 @@ export const notice=text=>`<p class="notice">${esc(text)}</p>`;
 const card=(title,body)=>`<section class="chunk"><h3>${title}</h3>${body}</section>`;
 export const fieldList=patch=>Object.entries(patch).map(([k,v])=>line(fields[k][0],v+' '+fields[k][1])).join('');
 export const mealDetails=m=>`<div class="values">${refs.map(k=>`<div>${fields[k][0]}<b>${m[k]==null?'未知':fmt(m[k])+' '+fields[k][1]}</b></div>`).join('')}</div>`;
-const mealsList=meals=>meals.length?meals.slice().reverse().map(m=>`<div class="mealrow">
+const mealsList=meals=>meals.length?meals.slice().reverse().map(m=>`<div class="mealrow">${m.thumb?`<img src="${esc(m.thumb)}" width="44" height="44" alt="">`:''}
   <div><b>${esc(m.name)}</b><small>${esc(m.time)} · ${esc(m.source)}</small></div><b>${fmt(m.kcal)} kcal</b>
   ${mini('edit','pencil','查看或修改 '+m.name,m.id)}${mini('delete','trash-2','刪除 '+m.name,m.id)}</div>`).join(''):'<p>這一天還沒記錄餐點。</p>';
 const hint=`健康資料僅供自己參考。若對檢驗結果或用藥有疑問，請諮詢醫療人員。`;
@@ -34,7 +34,7 @@ export function details(ctx,key,id) {
     case 'edit':
     case 'delete':
       if (!selected) return;
-      return show(key==='edit'?'餐點明細':'刪除這筆餐點？',prefix+card(esc(selected.name),mealDetails(selected)+
+      return show(key==='edit'?'餐點明細':'刪除這筆餐點？',prefix+card(esc(selected.name),(selected.thumb?`<img class="mealthumb" src="${esc(selected.thumb)}" width="112" height="112" alt="餐點縮圖">`:'')+mealDetails(selected)+
         `<p>${esc(selected.items?.join('、')||'')}</p><small>${esc(selected.source)} · ${esc(selected.time)}</small>`)+
         notice(key==='delete'?'刪除後會重新加總本日營養與組合飲食項目。':'修改會取代這筆紀錄，可用完整餐點名稱與份量重新估算。'),
         secondary('ledger','返回存摺')+`<button class="${key==='edit'?'primary':'danger'}" data-act="${key==='edit'?'revise':'remove'}" data-id="${id}">${key==='edit'?'修改餐點':'確認刪除'}</button>`);
@@ -84,7 +84,7 @@ export function details(ctx,key,id) {
     case 'info':
       return show('關於Vital-X',card('如何看身體分身','<p>點胸口看飽和脂肪、腹部看能量與糖、腿部看運動。顏色區分類別。人形比例固定，不推估體脂、器官健康或實際體型。</p>')+
         card('如何理解數字','<p>目標進度依起始、目前和目標體重計算，最多顯示 100%。飲食採份量估算，參考量可自行設定。未設定就只顯示已記錄數量。</p>')+
-        card('資料與隱私',`<p>${credit}</p><p>本版使用本機規則，需登入且另外確認才將當次提問或餐照送交 LinFamily AI 服務。照片不存入帳本。語音辨識可能由瀏覽器服務商處理。</p>`)+notice(hint),primary('close','知道了'));
+        card('資料與隱私',`<p>${credit}</p><p>本版使用本機規則，需登入並同意後才將提問或餐照送交 LinFamily AI 服務。餐點照片分析完就丟棄，紀錄只留文字和一張小縮圖。語音辨識可能由瀏覽器服務商處理。</p>`)+notice(hint),primary('close','知道了'));
     case 'settings':
     case 'options': {
       let stored=false;

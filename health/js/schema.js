@@ -7,6 +7,7 @@ import {fields} from './model.js?v=3';
 const record = o => o && typeof o === 'object' && !Array.isArray(o);
 const short = x => typeof x === 'string' && x.length <= 600;
 const safe = x => short(x) && /^[a-zA-Z0-9-]{1,80}$/.test(x);
+const isThumb = x => typeof x === 'string' && x.length <= 20000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(x);
 const TABS = Object.keys(GOALS);
 
 export function valid(data) {
@@ -42,6 +43,7 @@ export function complete(data) {
     const d = {...day};
     if (d.bp) d.bp = (Array.isArray(d.bp) ? d.bp : []).filter(r => record(r) && safe(r.id) && /^\d\d:\d\d$/.test(r.time) && plausible(r))
       .map(({id, time, sys, dia, pulse, src}) => ({id, time, sys, dia, pulse, src: src === 'ble' ? 'ble' : 'manual'}));
+    if (d.meals?.some(m => 'thumb' in m)) d.meals = d.meals.map(({thumb, ...m}) => isThumb(thumb) ? {...m, thumb} : m);
     if (d.checks) d.checks = Object.fromEntries(Object.entries(record(d.checks) ? d.checks : {}).filter(([k, v]) => /^[a-z0-9_-]{1,90}$/.test(k) && v === true));
     return [date, d];
   }));

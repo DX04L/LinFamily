@@ -7,7 +7,7 @@ import {GOALS, METRICS, applyOps, toggleGoal} from './board.js?v=1';
 import {lineChart} from './charts.js?v=1';
 import {KINDS, followUps, sorted, timeline} from './reports.js?v=1';
 import {level, readings, week722} from './bp.js?v=1';
-import {coachAI, listen, photo} from './input.js?v=3';
+import {coachAI, listen, pickPhoto} from './input.js?v=3';
 
 export const TAB = {ledger: 'diet', plan: 'move'};
 const COPY = {
@@ -16,6 +16,7 @@ const COPY = {
   move: {title: '運動規劃', name: '運動教練', ask: '例如：膝蓋不好，換成不傷膝的', hello: '勾選上面的目標就能開始。告訴我能運動的時間和器材，我會改左邊的計畫。',
     hints: ['我一週只有三天能運動', '排今天 20 分鐘的課表', '改成在家不用器材']}
 };
+export const CONSENT = '啟用後，你的訊息、餐點照片、目標、飲食和運動計畫，以及體重、血壓、飲食、健檢異常項目和狀況更新的標題，會經 LinFamily 傳給 Google Gemini 產生回覆。不會傳送姓名、帳號或院所。';
 const EMPTY = tab => ({goals: [], board: [], chat: [], undo: [], tab});
 
 export function series(data, metric, date) {
@@ -100,7 +101,7 @@ export function workspace(ctx) {
   }
   function assistant(tab, s) {
     const u = ui[tab], c = COPY[tab];
-    if (!app.data.consent) return `<div class="aihead">${icon('sparkles')}<h2>${c.name}</h2></div><div class="consent"><p>啟用後，你的訊息、目標、這個分頁的計畫，以及體重、血壓、飲食、健檢異常項目和狀況更新的標題，會經 LinFamily 傳給 Google Gemini 產生回覆。不會傳送姓名、帳號或院所。</p>${action('ws-consent', '同意並啟用', 'primary')}</div>`;
+    if (!app.data.consent) return `<div class="aihead">${icon('sparkles')}<h2>${c.name}</h2></div><div class="consent"><p>${CONSENT}</p>${action('ws-consent', '同意並啟用', 'primary')}</div>`;
     const talk = s.chat.length ? s.chat : [{from: 'ai', text: c.hello}];
     return `<div class="aihead">${icon('sparkles')}<h2>${c.name}</h2>${s.chat.length ? action('ws-clear', '清除對話') : ''}</div>
       <div class="talk" id="talk" aria-live="polite">${talk.map(m => `<div class="${m.from === 'ai' ? 'answer' : 'mine'}"><p>${esc(m.text)}</p></div>`).join('')}${u.busy ? '<div class="answer wait"><p>正在思考並調整計畫…</p></div>' : pending(u.pending)}</div>
@@ -132,14 +133,7 @@ export function workspace(ctx) {
     }
   }
   const redraw = () => { if (shown) draw(); };
-  function pick(done, camera) {
-    const input = document.createElement('input');
-    input.type = 'file'; input.accept = 'image/*'; if (camera) input.capture = 'environment';
-    input.hidden = true; document.body.append(input);
-    input.oncancel = () => input.remove();
-    input.onchange = async () => { input.remove(); try { if (input.files[0]) await done(await photo(input.files[0])); } catch (e) { toast(ctx.explain(e)); } };
-    input.click();
-  }
+  const pick = (done, camera) => pickPhoto(camera, done, e => toast(ctx.explain(e)));
   async function send(tab, given) {
     const u = ui[tab], message = (given ?? u.draft).trim(), image = u.image, date = app.date;
     if (u.busy) return;

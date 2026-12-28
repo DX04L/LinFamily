@@ -59,3 +59,30 @@ test('report import keeps only the whitelist', async t => {
   assert.doesNotMatch(JSON.stringify(body), /SECRET|"file"/);
   assert.equal(calls[0].contents[0].parts[1].inlineData.mimeType, 'application/pdf');
 });
+
+const plate = { kind: 'plate', consent: true, text: '飯吃一半', context: {}, image: { mime: 'image/jpeg', data: '/9j/4AAQ' } };
+const plateReply = { message: '蔬菜少了點。', meal: { name: '雞腿便當', items: ['白飯 半碗', '<b>雞腿</b> 1 隻', ''], kcal: 600, fat: 5, sugar: null, carbs: 60 }, advice: { now: '先吃菜。', swap: '換烤雞腿。', next: '配豆腐湯。', extra: 'x' } };
+test('one meal photo returns the text record and three kinds of advice', async t => {
+  const calls = mock(t, plateReply), [status, body] = await send(plate);
+  assert.equal(status, 200); assert.equal(calls.length, 1);
+  assert.deepEqual(body.meal, { name: '雞腿便當', items: ['白飯 半碗', '＜b＞雞腿＜/b＞ 1 隻'], kcal: 600, fat: 5, sugar: null, carbs: 60 });
+  assert.deepEqual(body.advice, { now: '先吃菜。', swap: '換烤雞腿。', next: '配豆腐湯。' });
+  assert.equal(calls[0].contents[0].parts[1].inlineData.data, '/9j/4AAQ');
+});
+test('a meal photo needs consent, a real JPEG and a short note', async t => {
+  const calls = mock(t, plateReply);
+  assert.equal((await send({ ...plate, consent: false }))[1].why, 'consent_required');
+  for (const image of [undefined, { mime: 'application/pdf', data: 'JVBERi0xLjcK' }]) assert.equal((await send({ ...plate, image }))[1].why, 'invalid_image');
+  assert.equal((await send({ ...plate, text: 'x'.repeat(301) }))[0], 400);
+  assert.equal((await send({ ...plate, tab: 'diet' }))[0], 400);
+  assert.match((await send({ ...plate, text: '胸口痛' }))[1].message, /119/);
+  assert.equal(calls.length, 0);
+});
+test('unsafe photo advice is dropped but the estimate stays, and impossible numbers are refused', async t => {
+  mock(t, { ...plateReply, advice: { now: '今天剩下時間斷食。' } });
+  const [, body] = await send(plate);
+  assert.equal(body.advice, null); assert.equal(body.meal.kcal, 600); assert.doesNotMatch(body.message, /蔬菜/);
+  t.mock.restoreAll();
+  mock(t, { ...plateReply, meal: { ...plateReply.meal, kcal: 90000 } });
+  assert.equal((await send(plate))[0], 502);
+});

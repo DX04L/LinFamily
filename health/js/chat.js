@@ -4,7 +4,7 @@ import {pauseForReading,totals,today,history,fmt,parseProfile,caution} from './m
 import {icon} from './icons.js?v=3';
 import {$,esc,action,tip} from './dashboard.js?v=3';
 import {mini,notice,primary,mealDetails,fieldList} from './details.js?v=3';
-import {photo,crop,listen,consult} from './input.js?v=3';
+import {listen,consult} from './input.js?v=3';
 
 const suggestions={
   meal:examples,ask:['超商晚餐怎麼選？','今天還剩多少？','雞排加披薩可以嗎？','幫我排運動課表'],
@@ -12,7 +12,7 @@ const suggestions={
   coach:['只想散步','只做伏地挺身，沒有器材','有一對啞鈴']
 };
 const intro={
-  meal:'這餐吃了什麼？可以傳餐點照片、直接說，或打字描述份量。先看估算再決定是否記錄。',
+  meal:'這餐吃了什麼？拍照最快，也可以直接說或打字描述份量，先看估算再決定是否記錄。',
   ask:'今天想聊什麼？我可以幫你看飲食紀錄、挑外食，或請運動教練一起排課表。',
   values:'想更新哪項數值？每次可以只記一項。請填自己的資料，範例數字不代表建議值。'
 };
@@ -32,8 +32,8 @@ function localAdvice(text,day,p) {
 }
 export function conversation(ctx) {
   const {app,show,commit,close,toast}=ctx;
-  let kind, image='',pending,editing,state,abort,stop,active=false;
-  const clean=()=>{active=false;abort?.abort();stop?.();stop=null;pending=null;image='';editing=null;state=null;};
+  let kind,pending,editing,state,abort,stop,active=false;
+  const clean=()=>{active=false;abort?.abort();stop?.();stop=null;pending=null;editing=null;state=null;};
   function endScroll(){const el=$('flow'); if(el)el.scrollTop=el.scrollHeight;}
   function say(text='',extra='',mine=false){
     $('messages').insertAdjacentHTML('beforeend',`<div class="${mine?'mine':'answer'}">${text?`<p>${esc(text)}</p>`:''}${extra}</div>`);
@@ -55,11 +55,11 @@ export function conversation(ctx) {
     const day=app.data.days[app.date]||{};
     editing=day.meals?.find(m=>m.id===id);
     state={...app.data.coach};
-    const attach=mode==='meal';
-    const description=attach?'照片先留在這頁，送 AI 前會再確認。':mode==='values'?'血糖與血脂用 mg/dL，糖化血色素用 %。':'本機規則優先，雲端 AI 需另外確認。';
+    const attach=mode==='meal'&&!editing;
+    const description=mode==='values'?'血糖與血脂用 mg/dL，糖化血色素用 %。':'本機規則優先，雲端 AI 需另外確認。';
     show(editing?'修改飲食':titles[mode],`<p class="meta">${app.date} · ${app.mode==='demo'?'示範模式 · ':''}${description}</p><div id="messages" aria-live="polite"></div>`,
-      `<div class="composer"><div id="attachment"></div><div id="micInfo"></div><div class="entry">
-      ${attach?mini('photo','camera','拍照或選擇照片')+'<input type="file" id="file" accept="image/*" hidden>':''}
+      `<div class="composer"><div id="micInfo"></div><div class="entry">
+      ${attach?mini('pl-camera','camera','拍照')+mini('pl-album','image','從相簿選照片'):''}
       <textarea id="text" rows="2" maxlength="500" aria-label="輸入訊息" placeholder="${hints[mode]}"></textarea>
       ${mini('mic','mic','語音輸入')}${mini('send','arrow-right','送出')}</div></div>`,true);
     const adjust=state.cleared&&kind==='coach';
@@ -68,33 +68,23 @@ export function conversation(ctx) {
       mode==='values'?'<details><summary>可更新的欄位與單位</summary><p>體重、目標體重（kg）、身高、腰圍（cm）、年齡、性別、LDL、HDL、總膽固醇、三酸甘油脂、空腹血糖、餐後兩小時血糖（mg/dL）、HbA1c（%）。每日參考量可寫熱量（kcal）、飽和脂肪、添加糖、碳水（g）。</p></details>':'';
     say(kind==='coach'?coachTurn(state,'').message:intro[mode],promptOptions(items)+extra);
     if(editing) $('text').value=editing.query||editing.name;
-    if(attach) $('file').onchange=async e=>{
-      const file=e.target.files[0]; if(!file)return;
-      e.target.value='';
-      const input=$('text');
-      try{const src=await photo(file);if(input===$('text'))attachPhoto(src);}catch(e){toast(e.message);}
-    };
     $('text').oninput=()=>{if(pending)clearPending();};
     $('text').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('sheet').querySelector('[data-act="send"]').click();}};
     if(matchMedia('(pointer:fine)').matches)$('text').focus();
     $('flow').scrollTop=0;
-  }
-  function attachPhoto(src){
-    clearPending();image=src;
-    $('attachment').innerHTML=src?`<img src="${src}" alt="待確認餐點預覽">${action('crop','裁切')}${action('detach','移除照片')}`:'';
   }
   function mealDraft(m,text) {
     const partial=m.warning||'估算有誤差，請核對品項與份量。';
     decide(m.name,{meal:m,text},`<p>${esc(m.items?.join('、')||'')}</p>${mealDetails(m)}<small>${esc(m.source)} · ${esc(partial)}</small>`,primary('accept',editing?'確認修改':'確認記錄'));
   }
   function consent(text){
-    if(!text&&!image)return toast('請先輸入內容。');
-    decide('送出前確認',{text,remote:true},notice('僅將上方這次訊息'+(image?'和預覽照片':'')+'經 LinFamily 傳至 Google Gemini 處理。請勿傳送人臉、個資或病歷。服務商可能依其條款處理或保留資料。不同意仍可用本機文字功能。'),primary('remote','同意並送出'));
+    if(!text)return toast('請先輸入內容。');
+    decide('送出前確認',{text,remote:true},notice('僅將上方這次訊息經 LinFamily 傳至 Google Gemini 處理。請勿傳送人臉、個資或病歷。服務商可能依其條款處理或保留資料。不同意仍可用本機文字功能。'),primary('remote','同意並送出'));
   }
   async function send(text) {
-    if (!text&&!image) return toast('請輸入內容或選擇照片。');
+    if (!text) return toast('請輸入內容。');
     clearPending();stopVoice();$('text').value='';
-    say(text||'辨識這張餐照','',true);
+    say(text,'',true);
     if (kind==='values') {
       const {error,patch}=parseProfile(text);
       if(error) {say(safety(text)||error);$('text').value=text;return;}
@@ -120,7 +110,6 @@ export function conversation(ctx) {
     }
     if(warning) return say(warning);
     if (kind==='meal') {
-      if(image)return consent(text);
       const m=estimate(text);
       if (m) return mealDraft(m,text);
       const advice=localAdvice(text,app.data.days[app.date]||{},history(app.data,app.date).profile);
@@ -146,7 +135,7 @@ export function conversation(ctx) {
     const time=editing?.time||new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
     await commit((data,day)=>{
       if(meal){
-        const item={...meal,id,time,query:text};
+        const item={...meal,id,time,query:text,...(editing?.thumb?{thumb:editing.thumb}:{})};
         day.meals=editing?day.meals.map(m=>m.id===id?item:m):[...(day.meals||[]),item];
       }
       if(plan) {
@@ -168,9 +157,6 @@ export function conversation(ctx) {
   async function run(key,el) {
     switch(key) {
       case 'example':clearPending();$('text').value=el.textContent;$('text').focus();break;
-      case 'photo':$('file').click();break;
-      case 'crop':{const input=$('text');const src=await crop(image);if(src&&input===$('text'))attachPhoto(src);break;}
-      case 'detach':attachPhoto('');break;
       case 'mic':
         if(stop){stopVoice();break;}
         $('micInfo').innerHTML=`瀏覽器可能將語音送至其服務商辨識。可改用鍵盤。 ${action('listen','開始說話')}${action('stop','取消')}`;break;
@@ -186,8 +172,7 @@ export function conversation(ctx) {
         abort=new AbortController();el.disabled=true;el.textContent='處理中…';
         const timer=setTimeout(()=>abort.abort(),26000);
         try {
-          const payload=image?{mime:image.slice(5,image.indexOf(';')),data:image.split(',')[1]}:null;
-          const reply=await consult(kind,draft.text,payload,abort.signal);
+          const reply=await consult(kind,draft.text,abort.signal);
           if(!active||draft!==pending)return;
           clearPending();say(reply.message);
           if(reply.meal)mealDraft({...reply.meal,tags:[],source:'AI 粗估',items:[]},draft.text);

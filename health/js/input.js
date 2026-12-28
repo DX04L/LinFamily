@@ -1,4 +1,4 @@
-// Never send a saved day, profile, transcript history or original photo to the AI.
+// consult() sends one message only. coachAI() sends what its caller built from aiContext().
 const firebaseCDN='https://www.gstatic.com/firebasejs/10.8.0/';
 function script(src) {
   return new Promise((resolve,reject)=>{
@@ -43,12 +43,12 @@ export async function userForAI() {
   }
   return current;
 }
-export async function consult(kind,text,image,signal) {
+export async function consult(kind,text,signal) {
   const member=await userForAI();
   const token=await member.getIdToken();
   const res=await fetch('../api/health',{method:'POST',cache:'no-store',redirect:'error',signal,
     headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
-    body:JSON.stringify({kind,consent:true,text,...(image?{image}:{})})});
+    body:JSON.stringify({kind,consent:true,text})});
   const r=await res.json().catch(()=>({}));
   if (!res.ok||!r.ok) {
     const errors={401:'請回到 LinFamily 重新登入。',403:'此服務僅限已授權的 LinFamily 會員。',413:'照片過大，請換一張照片。',429:'已達本次使用上限，請稍後再試。'};
@@ -68,7 +68,7 @@ export async function coachAI(payload,signal) {
   }
   return r;
 }
-// Keep the whole plate visible. The standard icon cropper is offered separately.
+// Keep the whole plate visible.
 export async function photo(file) {
   if(!file?.type.startsWith('image/')||file.size>12582912)throw new Error('請選擇 12 MB 以內的餐點照片。');
   const img=new Image(),url=URL.createObjectURL(file);
@@ -84,13 +84,22 @@ export async function photo(file) {
   }catch{throw new Error('無法讀取這張照片，請試用較小的 JPEG 或 PNG 檔。');}
   finally{URL.revokeObjectURL(url);}
 }
-export async function crop(src) {
-  if(!window.clcCropImage) {
-    const base=location.hostname==='linfamily.pages.dev'?'../dx/':'https://clc-dx04.pages.dev/';
-    await script(base+'shared/upload/clc-icon-upload.v1.js?v=1');
-  }
-  const file=new File([await (await fetch(src)).blob()],'meal.jpg',{type:'image/jpeg'});
-  return window.clcCropImage(file,{title:'裁切餐點',tip:'共用裁切工具會縮為 160 px，請確認畫面清晰。'});
+// Must run inside the tap itself, or the browser refuses to open the camera.
+export function pickPhoto(camera,done,fail) {
+  const input=document.createElement('input');
+  input.type='file';input.accept='image/*';if(camera)input.setAttribute('capture','environment');
+  input.hidden=true;(document.querySelector('dialog[open]')||document.body).append(input);
+  input.oncancel=()=>input.remove();
+  input.onchange=async()=>{input.remove();try{if(input.files[0])await done(await photo(input.files[0]));}catch(e){fail(e);}};
+  input.click();
+}
+// A small square for recognising the meal later. The full photo is never stored.
+export async function thumbnail(src,size=112) {
+  const img=new Image();img.src=src;await img.decode();
+  const side=Math.min(img.naturalWidth,img.naturalHeight),c=document.createElement('canvas');
+  c.width=c.height=size;
+  c.getContext('2d').drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,size,size);
+  return c.toDataURL('image/jpeg',.6);
 }
 export function listen(input,finish,fail) {
   const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
