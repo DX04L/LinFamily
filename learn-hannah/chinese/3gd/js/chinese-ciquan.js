@@ -177,13 +177,20 @@
       if (st.ai.n >= 10) throw new Error('今天 AI 出題次數用完了，明天再試，或只用課文內建的詞。');
       const user = window.firebase && window.firebase.auth().currentUser;
       if (!user) throw new Error('AI 出題需要登入。');
-      st.ai.n++; save();
-      const token = await user.getIdToken(), prefix = /^\/lf(\/|$)/.test(location.pathname) ? '/lf' : '';
-      const r = await fetch(prefix + '/api/learn-ciquan', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ lesson: L.id, words }), signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined });
-      const j = await r.json().catch(() => ({}));
+      const prefix = /^\/lf(\/|$)/.test(location.pathname) ? '/lf' : '';
+      const send = async force => {
+        const token = await user.getIdToken(force);
+        if (window.firebase.auth().currentUser?.uid !== user.uid) throw new Error('登入帳號已變更，請重新出題。');
+        const r = await fetch(prefix + '/api/learn-ciquan', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ lesson: L.id, words, idToken: token }), signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined });
+        return { r, j: await r.json().catch(() => ({})) };
+      };
+      let { r, j } = await send(false);
+      if (r.status === 401) ({ r, j } = await send(true));
+      // Failed authentication does not spend the daily AI allowance.
+      if (r.status !== 401 && r.status !== 403 && j.error !== 'auth_unavailable') { st.ai.n++; save(); }
       if (!r.ok || !j.ok) {
         const why = { quota: 'AI 的用量額度用完了（Gemini 回 429）。', key: 'AI 金鑰有問題或沒有權限（Gemini 回 400/401/403）。', model: 'AI 模型名稱不存在（Gemini 回 404）。', timeout: 'AI 回應太久，逾時了，少放幾個詞再試。', bad_output: 'AI 回的題目格式不對或洩漏答案，被擋掉了，再按一次出題。', service: 'AI 服務暫時出錯，稍後再試。' }[j.why];
-        throw new Error(r.status === 503 ? 'AI 還沒設定好（Cloudflare 缺 GEMINI_API_KEY）。' : r.status === 403 || r.status === 401 ? '登入驗證沒過（不在使用名單，或登入過期，請重新登入）。' : r.status === 429 ? '操作太頻繁，請稍後再試。' : why || 'AI 暫時無法出題，稍後再試。');
+        throw new Error(j.error === 'auth_unavailable' || j.error === 'auth_lookup_denied' || j.error === 'member_lookup_denied' ? '登入驗證服務暫時無法確認權限（' + j.error + '），請稍後再試。' : r.status === 503 ? 'AI 還沒設定好（Cloudflare 缺 GEMINI_API_KEY）。' : r.status === 401 ? '登入憑證無效或過期，請重新登入。' : r.status === 403 ? '帳號未通過使用權限驗證（' + (j.error || 'forbidden') + '）。' : r.status === 429 ? '操作太頻繁，請稍後再試。' : why || 'AI 暫時無法出題，稍後再試。');
       }
       return j.items.map(i => ({ ...i, src: 'ai' }));
     }
