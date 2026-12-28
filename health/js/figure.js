@@ -49,7 +49,7 @@ function follow(body) {
 }
 
 async function start() {
-  const {createBody}=await import('../vendor/body3d.v1.js?v=1');
+  const {createBody}=await import('../vendor/body3d.v1.js?v=2');
   const body=await createBody(visual,{data:'art/body3d.v1.bin?v=1',meta:'art/body3d.v1.json?v=1'});
   const bar=controls(body); follow(body); twin.classList.add('is3d'); img.hidden=true;
   body.onlost=()=>{body.dispose();bar.remove();twin.classList.remove('is3d');img.hidden=false;for(const el of signals.children)el.removeAttribute('style');};
