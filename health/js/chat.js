@@ -1,11 +1,12 @@
+import {setMeasurementValues, timeNow} from './measurements.js?v=1';
 import {coachTurn,emergency,safety} from './coach.js?v=3';
 import {examples,estimate} from './food.js?v=3';
-import {activityPaused,pauseForReading,totals,today,history,fmt,parseProfile,caution} from './model.js?v=3';
+import {activityPaused,pauseForReading,totals,today,history,fmt,parseProfile,caution} from './model.js?v=4';
 import {icon} from './icons.js?v=3';
-import {$,esc,action,tip} from './dashboard.js?v=3';
-import {mini,notice,primary,mealDetails,fieldList} from './details.js?v=3';
+import {$,esc,action,tip} from './dashboard.js?v=4';
+import {mini,notice,primary,mealDetails,fieldList} from './details.js?v=4';
 import {listen,coachAI} from './input.js?v=3';
-import {CONSENT,aiContext} from './workspace.js?v=1';
+import {CONSENT,aiContext} from './workspace.js?v=2';
 
 const suggestions={
   meal:examples,ask:['超商晚餐怎麼選？','今天還剩多少？','雞排加披薩可以嗎？','幫我排運動課表'],
@@ -90,7 +91,7 @@ export function conversation(ctx) {
         if(choices)return say(error,promptOptions(choices));
         return toAI(text,alert||error);
       }
-      decide('請確認數值與單位',{patch,text},fieldList(patch)+notice(caution(patch)||'只更新列出的項目，當日同欄位將取代舊值。'),primary('accept','確認更新'));
+      decide('請確認數值與單位',{patch,text},fieldList(patch)+notice(caution(patch)||'只更新列出的項目；體重會新增量測紀錄，其他同欄位取代舊值。'),primary('accept','確認更新'));
       return;
     }
     if (kind==='coach') {
@@ -157,7 +158,7 @@ export function conversation(ctx) {
       ...(move&&{plan:plan.map(p=>({id:'ai-'+crypto.randomUUID().slice(0,8),name:p.name,detail:p.detail,done:false}))})};
     if(!draft.meal&&!draft.patch&&!draft.plan)return;
     decide('確認後才會記錄',draft,(draft.meal?`<b>${esc(meal.name)}</b>${mealDetails(meal)}<small>AI 粗估，請核對品項與份量。</small>`:'')+
-      (draft.patch?fieldList(values)+notice(caution(values)||'只更新列出的項目，當日同欄位將取代舊值。'):'')+
+      (draft.patch?fieldList(values)+notice(caution(values)||'只更新列出的項目；體重會新增量測紀錄，其他同欄位取代舊值。'):'')+
       (draft.plan?draft.plan.map(p=>`<p>${esc(p.name)} · ${esc(p.detail)}</p>`).join('')+'<small>套用後取代未完成項目，已完成的打卡會保留。</small>':''),
       primary('accept',editing?'確認修改':'確認記錄'));
   }
@@ -178,7 +179,7 @@ export function conversation(ctx) {
         day.plan=[...done,...plan.filter(m=>!done.some(d=>d.id===m.id))];
         if(kind==='coach')data.coach=state;
       }
-      if(patch) day.values={...day.values,...patch};
+      if(patch) setMeasurementValues(day, patch, data.measurements, app.date === today() ? timeNow() : null, id);
     });
     if(!active)return;
     close();

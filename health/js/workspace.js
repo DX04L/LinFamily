@@ -1,10 +1,11 @@
+import {setMeasurementValues, timeNow, weightDay} from './measurements.js?v=1';
 // Diet and exercise tabs: goals, an AI-editable board and an in-page assistant. No dialogs.
 import {icon} from './icons.js?v=3';
-import {$, esc, action} from './dashboard.js?v=3';
-import {details, fieldList, mealDetails, mini} from './details.js?v=3';
-import {activityPaused, fields, history, today, totals} from './model.js?v=3';
+import {$, esc, action} from './dashboard.js?v=4';
+import {details, fieldList, mealDetails, mini} from './details.js?v=4';
+import {activityPaused, fields, history, today, totals} from './model.js?v=4';
 import {GOALS, METRICS, applyOps, toggleGoal} from './board.js?v=1';
-import {lineChart} from './charts.js?v=1';
+import {lineChart} from './charts.js?v=2';
 import {KINDS, followUps, sorted, timeline} from './reports.js?v=1';
 import {level, readings, week722} from './bp.js?v=1';
 import {coachAI, listen, pickPhoto} from './input.js?v=3';
@@ -27,6 +28,7 @@ export function series(data, metric, date) {
     if (metric === 'sys' || metric === 'dia') {
       if (day.bp?.length) out.push([d, Math.round(day.bp.reduce((s, r) => s + r[metric], 0) / day.bp.length)]);
     } else if (['kcal', 'fat', 'sugar', 'carbs'].includes(metric)) { if (day.meals?.length) out.push([d, totals(day)[metric]]); }
+    else if (metric === 'weight') { const {value} = weightDay(day, data.measurements); if (value !== null) out.push([d, value]); }
     else if (Number.isFinite(day.values?.[metric])) out.push([d, day.values[metric]]);
   }
   return out.slice(-30).map(([d, v]) => ({x: Date.parse(d), label: d.slice(2).replaceAll('-', '/'), v}));
@@ -207,7 +209,7 @@ export function workspace(ctx) {
         const time = new Date().toLocaleTimeString('zh-TW', {timeZone: 'Asia/Taipei', hourCycle: 'h23', hour: '2-digit', minute: '2-digit'});
         try { await commit(data => { const day = data.days[p.date] ??= {};
           if (p.meal) day.meals = [...(day.meals || []), {...p.meal, id: crypto.randomUUID(), time, tags: [], items: [], source: 'AI 粗估'}];
-          if (p.values) day.values = {...day.values, ...p.values}; }); } catch (e) { u.pending = p; throw e; }
+          if (p.values) setMeasurementValues(day, p.values, data.measurements, p.date === today() ? timeNow() : null); }); } catch (e) { u.pending = p; throw e; }
         return toast('已記錄。'); }
     }
   }

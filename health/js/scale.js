@@ -1,6 +1,7 @@
 // Xiaomi Mi Smart Scale, first generation (XMTZC01HM, weight only), over Web Bluetooth.
 // Protocol facts: https://github.com/oliexdev/openScale/wiki/Xiaomi-Bluetooth-Mi-Scale
-import {fields, history} from './model.js?v=3';
+import {fields, history} from './model.js?v=4';
+import {addWeight, sameScaleWeight, weightDay, weightRows} from './measurements.js?v=1';
 export const SERVICE = 0x181D, WEIGHT = 0x2A9D, CLOCK = 0x2A2B, HISTORY = '00002a2f-0000-3512-2118-0009af100700';
 const ENABLE = [0x01, 0x96, 0x8A, 0xBD, 0x62], ASK = [0x01, 0xFF, 0xFF, 0x56, 0x58], SEND = [0x02], DONE = [0x03];
 const NEAR = 3, SAME_MS = 120000, CLOCK_MS = 600000;
@@ -88,10 +89,10 @@ export async function connect({onLive, onHistory, onState, onEnd, find = ask => 
 
 // Compare with this account's own weights. Only a suggestion: nothing is stored until the user confirms.
 export function describe(reading, data) {
-  const date = reading.stamp.slice(0, 10), days = Object.keys(data.days).sort().filter(d => data.days[d].values?.weight);
-  const last = history(data, date).profile.weight ?? data.days[days[0]]?.values.weight ?? null;
+  const date = reading.stamp.slice(0, 10), days = Object.keys(data.days).sort().filter(d => weightDay(data.days[d], data.measurements).value !== null);
+  const last = history(data, date).profile.weight ?? weightDay(data.days[days[0]], data.measurements).value;
   const diff = last === null ? null : Math.round((reading.kg - last) * 10) / 10;
-  return {...reading, date, diff, near: diff !== null && Math.abs(diff) <= NEAR, saved: data.days[date]?.values?.weight ?? null};
+  return {...reading, date, diff, near: diff !== null && Math.abs(diff) <= NEAR, saved: weightDay(data.days[date], data.measurements).value};
 }
 // Adds readings to the inbox. Stored ones already offered before go to the `old` side.
 export function receive(inbox, list, data) {
@@ -99,19 +100,19 @@ export function receive(inbox, list, data) {
   for (const r of list.slice().sort((a, b) => a.stamp < b.stamp ? -1 : 1)) {
     if (out.some(x => same(x, r))) continue;
     const row = {...describe(r, data), pick: false};
-    row.old = !r.live && (Boolean(seen) && ms(r.stamp) <= ms(seen) + SAME_MS || row.saved === r.kg);
-    if (row.near && r.dated && !row.old && (r.live || row.saved === null)) {
-      for (const x of out) if (x.date === row.date) x.pick = false;
-      row.pick = true;
-    }
+    const existing = weightRows(data.days[row.date]);
+    const duplicate = existing.some(x => sameScaleWeight(x, {kg: r.kg, time: r.stamp.slice(11)}));
+    row.old = duplicate || !r.live && (Boolean(seen) && ms(r.stamp) <= ms(seen) + SAME_MS || existing.some(x => !x.time && x.kg === r.kg));
+    // The user still confirms ownership. Every eligible fresh measurement may be selected.
+    row.pick = row.near && r.dated && !row.old;
     out.push(row);
   }
   return out.sort((a, b) => a.stamp < b.stamp ? 1 : -1);
 }
-// One weight a day: the latest ticked one wins. Everything offered counts as seen, ticked or not.
+// Keep every confirmed, non-duplicate raw measurement; the daily value is a representative.
 export function store(data, inbox) {
   const picked = inbox.filter(r => r.pick).sort((a, b) => a.stamp < b.stamp ? -1 : 1), dates = new Set();
-  for (const r of picked) { const day = data.days[r.date] ??= {}; day.values = {...day.values, weight: r.kg}; dates.add(r.date); }
+  for (const r of picked) { const day = data.days[r.date] ??= {}; if (addWeight(day, r.kg, r.stamp.slice(11), 'ble', data.measurements)) dates.add(r.date); }
   const seen = [data.scale?.seen || '', ...inbox.map(r => r.stamp)].sort().at(-1);
   data.scale = {seen};
   return dates.size;

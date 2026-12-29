@@ -1,6 +1,7 @@
+import {weightDay} from './measurements.js?v=1';
 import {icon} from './icons.js?v=3';
-import {esc,action,task,shortDate,bars,tip} from './dashboard.js?v=3';
-import {activityPaused,pauseForReading,today,offset,fmt,fields,refs,labs,port,totals,history,caution,percent} from './model.js?v=3';
+import {esc,action,task,shortDate,bars,tip} from './dashboard.js?v=4';
+import {activityPaused,pauseForReading,today,offset,fmt,fields,refs,labs,port,totals,history,caution,percent} from './model.js?v=4';
 
 export function mini(key,glyph,title,id='') {
   return `<button class="icon" data-act="${key}" data-id="${id}" aria-label="${esc(title)}" title="${esc(title)}">${icon(glyph)}</button>`;
@@ -66,13 +67,13 @@ export function details(ctx,key,id) {
         card('血脂與血糖',group(labs))+(day.values?action('removeValues','移除此日的測量與設定'):'')+`<p>${hint}</p>`,
         primary('values',icon('pencil')+'用一句話更新'));
     case 'removeValues':
-      return show('移除此日的數值？',prefix+card('將移除以下項目',fieldList(day.values))+notice('只刪除這天輸入的數值。先前各日的設定與測量紀錄會保留。'),secondary('profile','取消')+action('eraseValues','確認移除','danger'));
+      return show('移除此日的數值？',prefix+card('將移除以下項目',fieldList(day.values))+notice('只刪除這天輸入的數值（含當日所有體重紀錄）。先前各日的設定與測量紀錄會保留。'),secondary('profile','取消')+action('eraseValues','確認移除','danger'));
     case 'week': {
       const dates=Array.from({length:7},(_,i)=>offset(date,i-6));
       const rows=dates.map(d=>({d,day:data.days[d],...totals(data.days[d])}));
       const count=rows.filter(x=>x.day?.meals?.length).length,total=rows.reduce((s,r)=>s+r.kcal,0);
       const highest=Math.max(...rows.map(x=>x.kcal),1);
-      const weights=rows.map(x=>x.day?.values?.weight).filter(Boolean);
+      const weights=rows.map(x=>weightDay(x.day,data.measurements).value).filter(v=>v!==null);
       return show('每週回顧',`<p class="meta">${dates[0]} 至 ${date} · 點日期回看當天</p>`+
         card('每日已記錄熱量（kcal）',`<div class="weekchart">${rows.map(x=>`<button data-act="jump" data-id="${x.d}"><b>${x.day?.meals?.length?x.kcal:'—'}</b><span><i style="height:${percent(x.kcal,highest)}"></i></span>${x.d.slice(5).replace('-','/')}</button>`).join('')}</div>`)+
         card('近七天',line('有飲食紀錄',count+' 天')+line('紀錄日平均熱量',count?fmt(total/count)+' kcal':'—')+line('完成運動項目',rows.reduce((s,r)=>s+r.done,0)+' 項')+

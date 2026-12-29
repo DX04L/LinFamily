@@ -166,3 +166,24 @@ button.wide{width:100%}
   .tile{gap:6px}.tile>span{font-size:15px}.tile b{font-size:clamp(28px,3.4vh,42px);line-height:1.2}.tile small{font-size:15px}
   .tile .badge{font-size:13px}.followbar{padding-block:16px;font-size:16px}
 }
+
+/* Measurement controls stay aligned in either theme, with 44px touch targets. */
+.pageTop .measure-gear{margin-left:auto;color:#7cecff}
+.measure-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.measure-head h3{margin:0}
+.measure-gear{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;min-width:44px;background:transparent;color:var(--primary);border:0;border-radius:10px;padding:0}
+.measure-gear:hover,.measure-gear:focus-visible{background:var(--hover)}
+.measure-gear svg{width:20px;height:20px}
+.measure-filter,.measure-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.measure-filter{border:1px solid var(--line);border-radius:12px;padding:2px}
+.measure-filter button{background:transparent;color:var(--sub);border:0;min-height:44px;min-width:44px;padding:0 10px;border-radius:8px;font-size:13px}
+.measure-filter button[aria-pressed="true"]{color:var(--primary);background:var(--soft);font-weight:700}
+.measure-record{gap:10px}
+.measure-record>div{flex:1;min-width:0}
+.measure-dot{flex:none;display:inline-block;width:8px;height:8px;border:1px solid var(--dim);border-radius:50%;margin:0 7px}
+.measure-dot.used{border-color:var(--s1);background:var(--s1)}
+.measure-check-wrap{display:flex!important;justify-content:center;align-items:center;flex:none;width:44px;min-height:44px;margin:0}.measure-check{flex:none;accent-color:var(--primary);width:24px;height:24px;margin:0}
+.measure-settings{display:grid;gap:12px}
+.measure-settings label{display:grid;gap:6px}
+.measure-settings select,.measure-settings input{width:100%;min-height:44px}
+@media(max-width:420px){.pageTop .measure-gear{width:44px}.measure-head{gap:4px}.measure-filter button{padding:0 8px}.measure-record small{overflow-wrap:anywhere}}

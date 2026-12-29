@@ -1,7 +1,7 @@
 // Reconnect to a Bluetooth device chosen before, without the browser's chooser.
 // Within one visit this always works. Across visits it needs Chrome's flag below (off by default),
 // which also turns on getDevices() and watchAdvertisements().
-import {esc, action} from './dashboard.js?v=3';
+import {esc, action} from './dashboard.js?v=4';
 export const FLAG = 'enable-web-bluetooth-new-permissions-backend';
 const WAIT = 30000;
 export const flagUrl = (nav = globalThis.navigator) => (/Edg/.test(nav?.userAgent || '') ? 'edge' : 'chrome') + '://flags/#' + FLAG;

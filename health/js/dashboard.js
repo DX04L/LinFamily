@@ -1,7 +1,7 @@
 import {icon} from './icons.js?v=3';
 import {glance,level} from './bp.js?v=1';
 import {followUps,sorted} from './reports.js?v=1';
-import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=3';
+import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=4';
 
 export const $ = id=>document.getElementById(id);
 export const esc = value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -31,7 +31,7 @@ function signal(cls,action,glyph,label,caption) {
     <button data-act="${action}" class="callout"><span class="glyph">${icon(glyph)}</span>
     <span><b>${label}</b><small>${caption}</small></span>${icon('chevron-right')}</button></div>`;
 }
-export const pageTop=title=>`<div class="pageTop"><button data-act="overview">${icon('chevron-left')}總覽</button><h1 tabindex="-1">${title}</h1></div>`;
+export const pageTop=(title, tools='')=>`<div class="pageTop"><button data-act="overview">${icon('chevron-left')}總覽</button><h1 tabindex="-1">${title}</h1>${tools}</div>`;
 export function render({data,date,mode}) {
   const {profile:p,progress}=history(data,date), day=data.days[date]||{},t=totals(day);
   const isToday=date===today(),paused=activityPaused(data,date);
