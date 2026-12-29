@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Renee checks the Origin header; "no-referrer" would turn it into "null". -->
+<meta name="referrer" content="strict-origin">
+<title>新聞排程</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#202020;color:#eee;display:grid;place-content:center;min-height:92vh;margin:0;padding:20px;box-sizing:border-box}main{max-width:320px;text-align:center}a{color:#bbb}button{font:inherit;padding:10px 18px;border-radius:8px;border:0;background:#4a7cf0;color:#fff;cursor:pointer}
+</style>
+<script defer src="/js/firebase-config.js?v=1"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script defer src="/js/renee-enter.js?v=1"></script>
+</head>
+<body>
+<main>
+<h1>新聞排程</h1>
+<p role="status">正在打開…</p>
+<p><button id="signin" type="button" hidden>用 Google 登入</button></p>
+<p><a href="https://renee.darren710404.workers.dev/auth/">沒有反應？直接打開</a></p>
+</main></body></html>

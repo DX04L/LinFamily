@@ -13,9 +13,10 @@ assert.ok(match&&christmas&&fn.includes('SECOND_BRAIN')&&g3&&retired.includes('s
 const hymn=html.match(/const HYMN_SYSTEM = (\{[^\n]+\});/)[1];
 const familyPlan=html.match(/const FAMILY_PLAN = (\{[^\n]+\});/)[1];
 const aiEbook=html.match(/const AI_EBOOK = (\{[^\n]+\});/)[1];
+const renee=html.match(/const RENEE = (\{[^\n]+\});/)[1];
 const arcade=html.split("\n").filter(l=>/function is(?:RetroArcade|ArcadeLegacy)\(/.test(l)).join("\n");
-const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const PHOTO_MEASURE="+photoMeasure+";const HEALTH="+health+";const FAMILY_PLAN="+familyPlan+";const AI_EBOOK="+aiEbook+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
-const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder','ai-ebook-reader','photo-measure','family-plan-20261222']};
+const seed=vm.runInNewContext("const HANNAH_BANK={id:'hannah-bank'},HANNAH_MATH={id:'hannah-math'};let globalApps=[];const window={clcSlotGridNormalize:x=>x.map((a,i)=>Number.isFinite(a.pos)?a:Object.assign({},a,{pos:i}))};"+g3+"\n"+retired+"\n"+arcade+"\n;const HYMN_SYSTEM="+hymn+";const CHRISTMAS_READING="+christmas[1]+";const PHOTO_MEASURE="+photoMeasure+";const HEALTH="+health+";const FAMILY_PLAN="+familyPlan+";const AI_EBOOK="+aiEbook+";const RENEE="+renee+";const SECOND_BRAIN="+match[1]+';'+fn+';fromCloud',{URL,location:{origin:'https://linfamily.pages.dev',href:'https://linfamily.pages.dev/'}});
+const base={items:[{id:'old',name:'Old',pos:7}],seeded:['hannah','dx04','hannah-bank','hannah-math','hannah-school','christmas-reading','health','hymn-system','pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio','reminder','ai-ebook-reader','photo-measure','family-plan-20261222','renee']};
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('private cabinet seed preserves existing positions and opens Nexus directly (own sign-in)',()=>{const r=plain(seed(base));assert.deepEqual(r.items[0],base.items[0]);const a=r.items[1];assert.equal(a.id,'second-brain');assert.equal(a.open,false);assert.equal(a.openMode,'external');assert.equal(a.embeddable,false);assert.ok(r.seeded.includes(a.id));assert.equal(r.items.length,2);assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.length,2);assert.equal(plain(seed({items:base.items,seeded:r.seeded})).items.length,1)});
 test('existing entry by URL is preserved',()=>{const entry={id:'custom',name:'Custom',url:'https://second-brain-portal.darren710404.workers.dev',pos:8};const r=plain(seed({...base,items:[...base.items,entry]}));assert.deepEqual(r.items,[...base.items,entry]);});
@@ -214,4 +215,16 @@ test('Nexus opens in a browser tab while other destinations use the default wind
  assert.equal(openInBrowserTab('https://nexus.brain2nd.dev/architecture?view=tree#apps'), true);
  assert.equal(openInBrowserTab('https://nexus.brain2nd.dev.example.org/'), false);
  assert.equal(openInBrowserTab('open.html?u=https://nexus.brain2nd.dev/'), false);
+});
+
+test('Renee news admin has a one-time owner-only seed and keeps existing tiles',()=>{
+ const without={...base,seeded:base.seeded.filter(id=>id!=='renee').concat('second-brain')};
+ const r=plain(seed(without));
+ const a=r.items.find(x=>x.id==='renee');
+ assert.deepEqual(r.items[0],base.items[0]);
+ assert.equal(a.open,false);assert.equal(a.openMode,'external');assert.equal(a.icon,'app-icons/renee-news.v1.svg');
+ assert.ok(r.seeded.includes('renee'));
+ assert.equal(plain(seed({items:r.items,seeded:r.seeded})).items.filter(x=>x.id==='renee').length,1);
+ const saved={id:'mine',name:'Mine',url:'https://renee.darren710404.workers.dev/',pos:9};
+ assert.deepEqual(plain(seed({...without,items:[...base.items,saved]})).items,[...base.items,saved]);
 });

@@ -851,6 +851,7 @@
     const HEALTH = { id: 'health', name: 'Vital-X', url: 'health/', icon: 'health/icon.svg?v=2', open: false, minRole: 'superuser' };
     const HYMN_SYSTEM = { id: 'hymn-system', name: 'Hymn System', url: 'https://hymn-system.pages.dev/', icon: 'https://clc-dx04.pages.dev/shared/icons/hymns.svg', open: true, openMode: 'inside', embeddable: true };
     const SECOND_BRAIN = { id: 'second-brain', name: 'Second Brain', url: 'https://nexus.brain2nd.dev/', icon: 'app-icons/second-brain.v1.svg', open: false, openMode: 'external', embeddable: false };
+    const RENEE = { id: 'renee', name: '新聞排程', url: 'https://renee.darren710404.workers.dev/news-intelligence-engine/admin/', icon: 'app-icons/renee-news.v1.svg', open: false, openMode: 'external' };
     const AI_EBOOK = { id: 'ai-ebook-reader', name: 'Cozy Reader', url: 'https://cozy-reader.darren710404.workers.dev/library', icon: 'app-icons/ai-ebook-reader.v1.svg', open: false, openMode: 'external' };
     const DX04 = { id: 'dx04', name: 'CLC DX04', url: 'https://clc-dx04.pages.dev/', icon: 'https://clc-dx04.pages.dev/apple-touch-icon.png' };
     const PRESET_EMOJI = { photos:'📷', calendar:'📅', home:'🏠', cloud:'☁️', notes:'📝', finance:'💰', security:'📹', map:'📍', media:'🎬', link:'🔗' };
@@ -1188,6 +1189,8 @@
       // 'external' opens a tab: opening an LF page first would keep it in the installed LF's window, under an
       // address bar. Anything else (站內開啟) shows it in LF's own frame, without the 連結／↗ bar.
       try { const cozy = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && cozy.origin === 'https://cozy-reader.darren710404.workers.dev') { const entry = cozy.origin + '/auth?from=lf'; return app.openMode === 'external' ? {href:entry + cozySame,newTab:true} : {href:'open.html?' + new URLSearchParams({u:entry,n:app.name || 'Cozy Reader',layout:'app'}),newTab:false}; } } catch (_) {}
+      // Renee (news admin) opens first and then fetches the LF login from /renee-auth/ (renee-auth/README.md).
+      try { const renee = new URL(url, location.href); if (location.origin === 'https://linfamily.pages.dev' && renee.origin === 'https://renee.darren710404.workers.dev') { const entry = renee.origin + '/auth/?' + new URLSearchParams({from:'lf',return:renee.pathname === '/' ? '/news-intelligence-engine/admin/' : renee.pathname}); return app.openMode === 'external' ? {href:entry,newTab:true} : {href:'open.html?' + new URLSearchParams({u:entry,n:app.name || '新聞排程',layout:'app'}),newTab:false}; } } catch (_) {}
       // LF owns its app shell. Do not let the DX Header iframe resolver handle Hymn here.
       try {
         const h = new URL(url, location.href);
@@ -1471,6 +1474,16 @@
       if (!seeded.has('ai-ebook-reader-external-v4')) {
         seeded.add('ai-ebook-reader-external-v4');
         items = items.map(a => a.id === AI_EBOOK.id && !a.openMode ? { ...a, openMode: 'external' } : a);
+        changed = true;
+      }
+      // Renee news admin: owner-only cabinet seed (2026-12-29); never overwrite existing entries.
+      if (!seeded.has(RENEE.id)) {
+        seeded.add(RENEE.id);
+        if (!items.some(a => a.id === RENEE.id || /^https:\/\/renee\.darren710404\.workers\.dev(?:\/|$)/i.test(String(a.url || '')))) {
+          const occupied = new Set(items.map(a => a.pos));
+          let pos = 0; while (occupied.has(pos)) pos++;
+          items = items.concat({ ...RENEE, pos });
+        }
         changed = true;
       }
       // Retro arcade: retire old cabinet records using the existing deleted flag (scores/files untouched).
