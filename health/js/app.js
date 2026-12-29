@@ -1,18 +1,18 @@
 import {icon} from './icons.js?v=3';
-import {$,render,esc} from './dashboard.js?v=3';
-import {pages} from './pages.js?v=3';
-import {activityPaused,pauseForReading,today,demo,blank,offset,caution} from './model.js?v=3';
+import {$,render,esc} from './dashboard.js?v=4';
+import {pages} from './pages.js?v=4';
+import {activityPaused,pauseForReading,today,demo,blank,offset,caution} from './model.js?v=4';
 import {createVault} from './vault.js?v=3';
-import {details,mini} from './details.js?v=3';
-import {conversation} from './chat.js?v=3';
-import {plate} from './plate.js?v=1';
+import {details,mini} from './details.js?v=4';
+import {conversation} from './chat.js?v=4';
+import {plate} from './plate.js?v=2';
 import {listenHost} from './input.js?v=3';
-import {valid,complete} from './schema.js?v=1';
-import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=1';
-import {workspace} from './workspace.js?v=1';
-import {clinic} from './clinic.js?v=1';
-import {weight} from './weight.js?v=1';
-import {devicePage} from './device-page.js?v=1';
+import {valid,complete} from './schema.js?v=2';
+import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=2';
+import {workspace} from './workspace.js?v=2';
+import {clinic} from './clinic.js?v=2';
+import {weight} from './weight.js?v=2';
+import {devicePage} from './device-page.js?v=2';
 import {ownerDevices} from './devices.js?v=1';
 
 const app={data:complete(demo(today())),date:today(),mode:'demo'};
@@ -193,7 +193,7 @@ async function run(el){
       return toast(wasDone?'已取消打卡':'完成一項運動，辛苦了！');
     }
     case 'eraseValues':
-      await commit((data,day)=>delete day.values);return router.go('profile');
+      await commit((data,day)=>{ delete day.values; delete day.weights; });return router.go('profile');
     case 'remove':
       await commit((data,day)=>day.meals=day.meals.filter(m=>m.id!==id));
       router.go('ledger');return toast('已刪除這筆紀錄。');

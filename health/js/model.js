@@ -1,3 +1,4 @@
+import {weightDay} from './measurements.js?v=1';
 // All dates are Taipei calendar days. Quantities refer to the meal that was confirmed.
 export const today = () => new Date(Date.now() + 8*3600000).toISOString().slice(0,10);
 export const offset = (day, delta) => new Date(Date.parse(day)+delta*86400000).toISOString().slice(0,10);
@@ -81,7 +82,9 @@ export function history(data,date) {
   let start;
   for (const d of Object.keys(data.days).sort()) {
     if(d>date) break;
-    const values=data.days[d].values||{};
+    const values={...data.days[d].values};
+    const value=weightDay(data.days[d], data.measurements).value;
+    if(value===null) delete values.weight; else values.weight=value;
     if(values.weight && !start) start=values.weight;
     for (const k of Object.keys(values)) {profile[k]=values[k];when[k]=d;}
   }

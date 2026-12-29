@@ -1,6 +1,6 @@
 // Google sign-in, then the LF server verifies the member before any app code loads.
 import {userForAI} from './input.js?v=3';
-import {firebaseHere,signIn} from './cloud.js?v=1';
+import {firebaseHere,signIn} from './cloud.js?v=2';
 const gate=document.getElementById('gate'),note=gate.querySelector('p'),button=document.getElementById('login');
 let member=null;
 async function enter() {
@@ -19,7 +19,7 @@ async function enter() {
   }
   const seat=res.ok?await res.json():null;
   if(seat?.ok!==true||typeof seat.owner!=='boolean')throw Error();
-  const {startCloud}=await import('./app.js?v=3');
+  const {startCloud}=await import('./app.js?v=4');
   note.textContent='正在載入紀錄…';
   await startCloud({uid:member.uid,owner:seat.owner,email:member.email});
   gate.remove();

@@ -1,7 +1,7 @@
 // "My devices" page: list, add, edit and remove.
 import {icon} from './icons.js?v=3';
-import {$, esc, action, pageTop} from './dashboard.js?v=3';
-import {mini} from './details.js?v=3';
+import {$, esc, action, pageTop} from './dashboard.js?v=4';
+import {mini} from './details.js?v=4';
 import {KINDS, MAX, MODELS, cleanDevice, fromModel, known, label, ofKind} from './devices.js?v=1';
 
 // One line on the blood pressure and weight pages.

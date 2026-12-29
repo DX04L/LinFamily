@@ -6,7 +6,7 @@ const PART = 850000;
 export const recordOf = (uid, owner) => owner ? 'darren' : uid;
 export const MAX_FILE = 10e6;
 export class Conflict extends Error {}
-export const PARTS = ['coach', 'goals', 'boards', 'undo', 'chats', 'events', 'consent', 'scale', 'devices'];
+export const PARTS = ['coach', 'goals', 'boards', 'undo', 'chats', 'events', 'consent', 'scale', 'devices', 'measurements'];
 
 function script(src) {
   return new Promise((resolve, reject) => {

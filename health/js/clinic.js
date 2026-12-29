@@ -1,13 +1,15 @@
 // Blood pressure page and checkup tab.
 import {icon} from './icons.js?v=3';
-import {$, esc, action, pageTop} from './dashboard.js?v=3';
-import {mini, line, notice} from './details.js?v=3';
-import {today} from './model.js?v=3';
+import {$, esc, action, pageTop} from './dashboard.js?v=4';
+import {mini, line, notice} from './details.js?v=4';
+import {today} from './model.js?v=4';
 import {connect, level, plausible, readings, same, severeText, support, week722} from './bp.js?v=1';
 import {CATALOG, KINDS, MAIN, STATUS, cleanEvents, cleanReport, compare, followUps, partDate, putEvent, search, sorted, timeline} from './reports.js?v=1';
-import {usedDevices} from './device-page.js?v=1';
-import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=1';
-import {lineChart} from './charts.js?v=1';
+import {usedDevices} from './device-page.js?v=2';
+import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=2';
+import {lineChart} from './charts.js?v=2';
+import {addWeight, pressurePoints, readingKey, weightDay} from './measurements.js?v=1';
+import {measureGear, trendSwitch, trendDot, deleteHeader, deleteCheck, openMeasureSettings, saveMeasureSettings} from './measure-ui.js?v=1';
 import {coachAI, photo} from './input.js?v=3';
 
 const LEVEL = {ok: '在目標內', high: '偏高', severe: '非常高'}, FLAG = {H: '偏高', L: '偏低', A: '異常'};
@@ -19,6 +21,7 @@ export function clinic(ctx) {
   const {app, commit, toast} = ctx;
   const memory = remember('bp');
   let shown = '', stop = null, trying = null, status = '', inbox = [], form = {sys: '', dia: '', pulse: ''};
+  let filter = 'all', deleting = false, selected = new Set();
   let draft = null, original = null, working = '', query = '', all = false;
   let update = null, extra = []; // the open update form, and updates that came with a data file
   const page = () => $('page');
@@ -26,7 +29,8 @@ export function clinic(ctx) {
   function bpPage() {
     const list = readings(app.data.days).filter(r => r.date <= app.date), w = week722(app.data.days, app.date), why = support();
     const cell = (name, x) => `<div><span>${name}</span><b>${x.sys === null ? '—' : x.sys + '/' + x.dia}</b><small>${x.count} 次</small></div>`;
-    const recent = list.slice(-30);
+    const recent = pressurePoints(list, app.data.measurements, filter).slice(-30);
+    const marked = new Set(recent.map(readingKey));
     const line2 = key => recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r[key]}));
     const users = [...new Set(inbox.map(r => r.user))].length > 1;
     const pulses = recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r.pulse})).filter(p => p.v);
@@ -39,9 +43,11 @@ export function clinic(ctx) {
         <p class="state" role="status">${esc(status)}</p>
         ${inbox.length ? `<div class="inbox"><b>收到 ${inbox.length} 筆新讀數</b>${users ? '<p>血壓計上有不同使用者的紀錄，請只勾選自己的。</p>' : ''}${inbox.map((r, i) => `<label class="pickrow"><input type="checkbox" data-pick="${i}" ${r.pick ? 'checked' : ''}><span>${r.date.slice(5)} ${r.time}${users && r.user !== null ? ` · 使用者 ${r.user}` : ''}${r.dated ? '' : ' · 接收時間'}</span><b>${r.sys}/${r.dia}</b></label>`).join('')}${action('cl-keep', '存入勾選的讀數', 'primary wide')}</div>` : ''}</section></div>
       <section class="chunk"><h3>手動輸入${app.date === today() ? '' : `（記在 ${app.date}）`}</h3><div class="bpform">${[['sys', '收縮壓', 120], ['dia', '舒張壓', 75], ['pulse', '脈搏（選填）', 72]].map(([k, l, p]) => `<label>${l}<input inputmode="numeric" maxlength="3" data-bp="${k}" value="${esc(form[k])}" placeholder="例 ${p}"></label>`).join('')}${action('cl-add', '記錄', 'primary')}</div></section>
-      ${recent.length > 1 ? `<section class="chunk"><h3>趨勢（最近 ${recent.length} 次）</h3>${lineChart([{name: '收縮壓', points: line2('sys')}, {name: '舒張壓', points: line2('dia')}], {unit: 'mmHg', title: '血壓趨勢', even: true, lines: [{v: 130, name: '目標上限 130/80', s: 1}, {v: 80, name: '', s: 2}]})}<p class="hint">每次量測等距排列，直向虛線分隔不同天。點一下或滑過可看時間與數值。</p></section>` : ''}
-      ${pulses.length > 1 ? `<section class="chunk" id="pulseTrend"><h3>心跳趨勢（最近 ${pulses.length} 次）</h3>${lineChart([{name: '心跳', points: pulses}], {unit: '次/分', title: '心跳趨勢', even: true})}<p class="hint">量血壓時一起記錄的脈搏。</p></section>` : ''}
-      <section class="chunk"><h3>紀錄</h3>${list.length ? list.slice(-60).reverse().map(r => `<div class="mealrow"><div><b>${r.sys}/${r.dia}</b><small>${r.date} ${r.time}${r.pulse ? ` · 脈搏 ${r.pulse}` : ''} · ${r.src === 'ble' ? '藍牙' : '手動'}</small></div>${badge(level(r), LEVEL[level(r)])}${mini('cl-drop', 'trash-2', '刪除這筆血壓', r.date + '_' + r.id)}</div>`).join('') : '<p>還沒有血壓紀錄。</p>'}</section>`;
+      <section class="chunk"><div class="measure-head"><h3>趨勢（最近 ${recent.length} 次）</h3>${trendSwitch('cl', filter)}</div>
+        ${recent.length ? lineChart([{name: '收縮壓', points: line2('sys')}, {name: '舒張壓', points: line2('dia')}], {unit: 'mmHg', title: '血壓趨勢', even: true, single: true, lines: [{v: 130, name: '目標上限 130/80', s: 1}, {v: 80, name: '', s: 2}]}) : '<p>這個時段尚無紀錄。</p>'}<p class="hint">依量測設定選取早晚代表值，缺測不補值。點一下或滑過可看時間與數值。</p></section>
+      <section class="chunk" id="pulseTrend"><div class="measure-head"><h3>心跳趨勢（最近 ${pulses.length} 次）</h3>${trendSwitch('cl', filter)}</div>${pulses.length ? lineChart([{name: '心跳', points: pulses}], {unit: '次/分', title: '心跳趨勢', even: true, single: true}) : '<p>這個時段尚無心跳紀錄。</p>'}<p class="hint">跟隨血壓趨勢的量測，有心跳數值才顯示。</p></section>
+      <section class="chunk">${deleteHeader('cl', deleting, selected.size, list.length)}<p class="hint">彩色圓點＝納入目前趨勢圖；所有有效讀數均保留。</p>
+        ${list.length ? list.slice(-60).reverse().map(r => `<div class="mealrow measure-record">${deleting ? deleteCheck('cl', readingKey(r), selected.has(readingKey(r))) : trendDot(marked.has(readingKey(r)))}<div><b>${r.sys}/${r.dia}</b><small>${r.date} ${r.time}${r.pulse ? ` · 脈搏 ${r.pulse}` : ''} · ${r.src === 'ble' ? '藍牙' : '手動'}</small></div>${badge(level(r), LEVEL[level(r)])}</div>`).join('') : '<p>還沒有血壓紀錄。</p>'}</section>`;
   }
 
   function table() {
@@ -99,9 +105,10 @@ export function clinic(ctx) {
   }
   function draw(key = shown) {
     if (!['bp', 'checkup'].includes(key)) return;
+    if (shown !== key) { deleting = false; selected.clear(); }
     shown = key;
     const focus = document.activeElement?.dataset, mark = focus?.bp ? `[data-bp="${focus.bp}"]` : '';
-    page().innerHTML = `${key === 'bp' ? pageTop('血壓與心跳') : ''}<div class="flow clinic">${key === 'bp' ? bpPage() : checkupPage()}</div>`;
+    page().innerHTML = `${key === 'bp' ? pageTop('血壓與心跳', measureGear('cl')) : ''}<div class="flow clinic">${key === 'bp' ? bpPage() : checkupPage()}</div>`;
     document.title = (key === 'bp' ? '血壓與心跳' : '健檢紀錄') + ' · Vital-X';
     if (mark) page().querySelector(mark)?.focus({preventScroll: true});
   }
@@ -109,6 +116,7 @@ export function clinic(ctx) {
   document.addEventListener('input', e => {
     const d = e.target.dataset || {};
     if (d.bp) form[d.bp] = e.target.value;
+    if (d.measureDelete === 'cl') { e.target.checked ? selected.add(e.target.value) : selected.delete(e.target.value); redraw(); }
     if (d.pick) inbox[d.pick].pick = e.target.checked;
     if (d.upd && update) update[d.upd] = e.target.value;
     if (d.rep && draft) draft[d.rep] = e.target.value;
@@ -163,6 +171,8 @@ export function clinic(ctx) {
         addEvents(data, extra.filter(e => !(data.events || []).some(x => x.id === e.id)));
         const day = data.days[report.date] ??= {};
         const values = Object.fromEntries(report.items.filter(x => DASH.includes(x.key) && x.value !== null && x.unit.toLowerCase() === CATALOG[x.key][1].toLowerCase()).map(x => [x.key, x.value]));
+        if (values.weight !== undefined && weightDay(day, data.measurements).value === null) addWeight(day, values.weight, null, 'report', data.measurements);
+        delete values.weight;
         if (Object.keys(values).length) day.values = {...values, ...day.values};
       });
     } catch (e) { if (report.file) await ctx.cloud.removeFile(report.file).catch(() => {}); throw e; }
@@ -217,9 +227,19 @@ export function clinic(ctx) {
         form = {sys: '', dia: '', pulse: ''}; status = ''; redraw();
         return toast(level(r) === 'severe' ? severeText : '已記錄血壓。');
       }
-      case 'cl-drop': case 'cl-delete':
+      case 'cl-settings': return openMeasureSettings(ctx, 'bp', 'cl');
+      case 'cl-settings-save': return saveMeasureSettings(ctx, 'bp');
+      case 'cl-filter': if (['all', 'morning', 'evening'].includes(id)) { filter = id; redraw(); } return;
+      case 'cl-delete-start': deleting = true; selected.clear(); return redraw();
+      case 'cl-delete-cancel': deleting = false; selected.clear(); return redraw();
+      case 'cl-delete-confirm': {
+        if (!selected.size) return toast('請先選取要刪除的紀錄。');
+        const mine = new Set(selected);
+        await commit(data => { for (const [date, day] of Object.entries(data.days)) if (day.bp) day.bp = day.bp.filter(r => !mine.has(readingKey({...r, date}))); });
+        deleting = false; selected.clear(); toast('已刪除選取的血壓與心跳紀錄。'); return redraw();
+      }
+      case 'cl-delete':
         if (!el.dataset.sure) { el.dataset.sure = '1'; el.classList.add('sure'); return toast('再按一次刪除，刪除後無法復原。'); }
-        if (key === 'cl-drop') { const [date, ...rest] = id.split('_'); return commit(data => { data.days[date].bp = data.days[date].bp.filter(r => r.id !== rest.join('_')); }); }
         { const file = app.data.checkups[id]?.file; await commit(data => { data.checkups = {...data.checkups}; delete data.checkups[id]; });
           if (file && app.mode === 'cloud') await ctx.cloud.removeFile(file); return toast('已刪除報告和原始檔。日期當天的數值仍保留在健康檔案。'); }
       case 'cl-import': return choose('.json,application/pdf,image/*', true, importFiles);
@@ -257,5 +277,5 @@ export function clinic(ctx) {
       });
     }
   }
-  return {draw, run, leave() { shown = ''; end(); inbox = []; status = ''; }, reset() { end(); draft = original = update = null; extra = []; inbox = []; query = ''; }};
+  return {draw, run, leave() { shown = ''; end(); inbox = []; status = ''; deleting = false; selected.clear(); }, reset() { deleting = false; selected.clear(); filter = 'all'; end(); draft = original = update = null; extra = []; inbox = []; query = ''; }};
 }

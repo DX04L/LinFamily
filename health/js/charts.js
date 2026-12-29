@@ -1,6 +1,6 @@
 // Dependency-free neon line chart, drawn at its real pixel width so text and strokes stay crisp at any size.
 // Colors come from --s1/--s2, checked on both surfaces.
-import {esc} from './dashboard.js?v=3';
+import {esc} from './dashboard.js?v=4';
 const L = 38, R = 48, T = 16, B = 30;
 const n1 = v => v.toFixed(1);
 
@@ -73,8 +73,8 @@ export function drawChart({series, unit = '', lines = [], title = '', even = fal
 
 // series: [{name, points:[{x: ms, label, v}]}], all in one unit. lines: [{v, name, s}] reference values, s = the series it belongs to.
 // even: one equal step per reading instead of a time scale, for readings taken in bursts. x is then the reading's order and labels start with the day.
-export function lineChart(series, {unit = '', lines = [], title = '', even = false} = {}) {
-  if (series.flatMap(s => s.points).length < 2) return '';
+export function lineChart(series, {unit = '', lines = [], title = '', even = false, single = false} = {}) {
+  if (series.flatMap(s => s.points).length < (single ? 1 : 2)) return '';
   const key = [...(series.length > 1 ? series.map((s, i) => `<span><i class="s${i + 1}"></i>${esc(s.name)}</span>`) : []), ...lines.filter(l => l.name).map(l => `<span><i class="ref"></i>${esc(l.name)}</span>`)].join('');
   return `<figure class="chart">${key ? `<div class="key">${key}</div>` : ''}<vx-chart data-chart="${esc(JSON.stringify({series, unit, lines, title, even}))}"></vx-chart></figure>`;
 }

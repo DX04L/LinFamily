@@ -1,10 +1,10 @@
 // Meal photo flow: camera first, then one tap for advice or a text record. The photo lives in memory only.
 import {icon} from './icons.js?v=3';
-import {$, esc, action, tip} from './dashboard.js?v=3';
-import {mealDetails, notice} from './details.js?v=3';
-import {fmt, history, today} from './model.js?v=3';
+import {$, esc, action, tip} from './dashboard.js?v=4';
+import {mealDetails, notice} from './details.js?v=4';
+import {fmt, history, today} from './model.js?v=4';
 import {coachAI, pickPhoto, thumbnail} from './input.js?v=3';
-import {CONSENT, aiContext} from './workspace.js?v=1';
+import {CONSENT, aiContext} from './workspace.js?v=2';
 
 export const ADVICE = {now: ['utensils', '這餐怎麼吃'], swap: ['rotate-ccw', '可以換成什麼'], next: ['calendar-clock', '下一餐怎麼配']};
 // One Firestore document holds a whole month (1 MiB limit), so a very full month keeps the text and drops the picture.

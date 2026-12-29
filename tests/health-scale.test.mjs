@@ -77,24 +77,26 @@ test('live weight works without history, and other devices are explained', async
 test('only weights close to this account are ticked, and nobody is guessed without a record', () => {
   const list = [at(86.4, '2026-12-25T07:00:00'), at(55, '2026-12-25T07:05:00'), at(86.1, '2026-12-25T21:00:00'), at(86.3, '2026-12-26T07:00:00', { dated: false })];
   const mine = receive([], list, data({ '2026-12-20': { values: { weight: 86.5 } } }));
-  assert.deepEqual(mine.map(r => [r.kg, r.pick]), [[86.3, false], [86.1, true], [55, false], [86.4, false]]);
+  assert.deepEqual(mine.map(r => [r.kg, r.pick]), [[86.3, false], [86.1, true], [55, false], [86.4, true]]);
   assert.ok(receive([], list, data({})).every(r => !r.pick));
   assert.equal(receive(mine, list, data({})).length, 4);
 });
-test('a day that already has a weight is not replaced by history, but can be by a new measurement', () => {
+test('a new historical or live measurement keeps the legacy daily weight', () => {
   const own = data({ '2026-12-27': { values: { weight: 86.5, height: 175 } } });
-  assert.equal(receive([], [at(86.2, '2026-12-27T07:00:00')], own)[0].pick, false);
+  assert.equal(receive([], [at(86.2, '2026-12-27T07:00:00')], own)[0].pick, true);
   const inbox = receive([], [at(86.2, '2026-12-27T07:00:00', { live: true })], own);
   assert.equal(inbox[0].pick, true);
   assert.equal(store(own, inbox), 1);
   assert.deepEqual(own.days['2026-12-27'].values, { weight: 86.2, height: 175 });
+  assert.deepEqual(own.days['2026-12-27'].weights.map(r => [r.kg, r.time]), [[86.5, null], [86.2, '07:00:00']]);
 });
-test('saving keeps the last ticked weight a day and remembers what was offered', () => {
+test('saving keeps all ticked weights and remembers what was offered', () => {
   const own = data({ '2026-12-20': { values: { weight: 86.5 } } });
   const list = [at(86.4, '2026-12-25T07:00:00'), at(86.1, '2026-12-25T21:00:00'), at(55, '2026-12-26T07:00:00')];
   const inbox = receive([], list, own); inbox.forEach(r => { r.pick = r.kg > 60; });
   assert.equal(store(own, inbox), 1);
-  assert.equal(own.days['2026-12-25'].values.weight, 86.1);
+  assert.equal(own.days['2026-12-25'].values.weight, 86.4);
+  assert.deepEqual(own.days['2026-12-25'].weights.map(r => r.kg), [86.4, 86.1]);
   assert.equal(own.days['2026-12-26'], undefined);
   const again = complete(join(split(own)));
   assert.equal(again.scale.seen, '2026-12-26T07:00:00');
