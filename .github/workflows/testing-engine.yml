@@ -22,6 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test tests/navigation/site-switch-track.test.cjs
       - run: node testing-engine/runner.mjs unit L3
       - uses: actions/upload-artifact@v4
         if: always()
