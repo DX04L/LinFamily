@@ -1,6 +1,6 @@
 // Common controls for the blood pressure and weight measurement pages.
 import {icon} from './icons.js?v=3';
-import {action, esc} from './dashboard.js?v=4';
+import {action, esc} from './dashboard.js?v=5';
 import {measurementSettings} from './measurements.js?v=1';
 const option = (key, title, value) => `<option value="${key}" ${value === key ? 'selected' : ''}>${title}</option>`;
 const modes = [['first', '第一筆'], ['last', '最後一筆']];

@@ -1,18 +1,18 @@
 import {setMeasurementValues, timeNow, weightDay} from './measurements.js?v=1';
 // Diet and exercise tabs: goals, an AI-editable board and an in-page assistant. No dialogs.
 import {icon} from './icons.js?v=3';
-import {$, esc, action} from './dashboard.js?v=4';
-import {details, fieldList, mealDetails, mini} from './details.js?v=4';
+import {$, esc, action} from './dashboard.js?v=5';
+import {details, fieldList, mealDetails, mini, ledgerSections} from './details.js?v=5';
 import {activityPaused, fields, history, today, totals} from './model.js?v=4';
 import {GOALS, METRICS, applyOps, toggleGoal} from './board.js?v=1';
-import {lineChart} from './charts.js?v=2';
+import {lineChart} from './charts.js?v=3';
 import {KINDS, followUps, sorted, timeline} from './reports.js?v=1';
 import {level, readings, week722} from './bp.js?v=1';
 import {coachAI, listen, pickPhoto} from './input.js?v=3';
 
 export const TAB = {ledger: 'diet', plan: 'move'};
 const COPY = {
-  diet: {title: '飲食規劃', name: '飲食助理', ask: '例如：把早餐改成超商買得到的', hello: '勾選上面的目標就能開始。你也可以直接告訴我想怎麼吃，我會改左邊的計畫。',
+  diet: {title: '飲食規劃', name: '飲食助理', ask: '例如：把早餐改成超商買得到的', hello: '勾選上面的目標就能開始。你也可以直接告訴我想怎麼吃，我會調整健康指標與每日習慣中的計畫。',
     hints: ['依我的健檢重點安排三餐', '幫我排外食三餐', '清單太多了，留最重要的三項']},
   move: {title: '運動規劃', name: '運動教練', ask: '例如：膝蓋不好，換成不傷膝的', hello: '勾選上面的目標就能開始。告訴我能運動的時間和器材，我會改左邊的計畫。',
     hints: ['我一週只有三天能運動', '排今天 20 分鐘的課表', '改成在家不用器材']}
@@ -123,8 +123,22 @@ export function workspace(ctx) {
     shown = key; current = TAB[key];
     const tab = current, s = state(tab), page = $('page'), typing = document.activeElement?.id === 'wsText', caret = $('wsText')?.selectionStart;
     const warn = tab === 'move' && level(readings({[app.date]: app.data.days[app.date] || {}}).at(-1) || {}) === 'severe';
+    if (tab === 'diet') {
+      const planOpen = page.querySelector('#diet-plan')?.open || false;
+      const l = ledgerSections(app);
+      page.innerHTML = `<h1 class="wstitle" tabindex="-1">飲食管理</h1>${l.prefix}
+        <div class="diet-energy chunk">${l.energy}</div>
+        <div class="diet-layout">
+          <div class="diet-left"><section class="diet-records wsrecords">${l.records}</section>
+            <aside class="wschat diet-chat">${assistant(tab,s)}</aside></div>
+          <div class="diet-right"><section class="diet-nutrition">${l.nutrition}${l.tip}</section>
+            <details class="diet-plan chunk" id="diet-plan" ${planOpen?'open':''}><summary>健康指標與每日習慣</summary>
+              ${goals(tab,s.goals)}${board(tab,s)}</details></div>
+        </div>`;
+    } else {
     page.innerHTML = `<h1 class="wstitle" tabindex="-1">${COPY[tab].title}</h1>${goals(tab, s.goals)}${warn ? '<p class="alert">今天的血壓達 180/110，請先休息並就醫確認，暫停運動。</p>' : ''}
       <div class="ws"><div class="wsmain">${board(tab, s)}</div><aside class="wschat">${assistant(tab, s)}</aside><section class="wsrecords">${records(key)}</section></div>`;
+    }
     document.title = COPY[tab].title + ' · Vital-X';
     const talk = $('talk'), box = $('wsText');
     if (talk) talk.scrollTop = talk.scrollHeight;

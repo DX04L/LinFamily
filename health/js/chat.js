@@ -3,10 +3,10 @@ import {coachTurn,emergency,safety} from './coach.js?v=3';
 import {examples,estimate} from './food.js?v=3';
 import {activityPaused,pauseForReading,totals,today,history,fmt,parseProfile,caution} from './model.js?v=4';
 import {icon} from './icons.js?v=3';
-import {$,esc,action,tip} from './dashboard.js?v=4';
-import {mini,notice,primary,mealDetails,fieldList} from './details.js?v=4';
+import {$,esc,action,tip} from './dashboard.js?v=5';
+import {mini,notice,primary,mealDetails,fieldList} from './details.js?v=5';
 import {listen,coachAI} from './input.js?v=3';
-import {CONSENT,aiContext} from './workspace.js?v=2';
+import {CONSENT,aiContext} from './workspace.js?v=3';
 
 const suggestions={
   meal:examples,ask:['超商晚餐怎麼選？','今天還剩多少？','雞排加披薩可以嗎？','幫我排運動課表'],
