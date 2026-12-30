@@ -435,10 +435,9 @@
     } catch (_) {}
     return '';
   }
-  function mobileTrack() { try { return matchMedia('(pointer:coarse)').matches; } catch (_) { return false; } }
   function trackHref(href) {
     var k = homeKey(href) || trackKey(href); if (!k) return href;
-    if (!mobileTrack() || window.isSuperuser !== true || (window.lfRoleState && window.lfRoleState !== 'superuser')) return href;
+    if (window.isSuperuser !== true || (window.lfRoleState && window.lfRoleState !== 'superuser')) return href;
     var t = new URL(CP.r('/sites/'), location.href);
     t.searchParams.set('site', k); t.searchParams.set('lfhome', new URL(CP.r('/lf/'), location.href).href);
     // Keep the existing track route on reload; track.js validates the page and waits for authorization.
@@ -450,7 +449,7 @@
   }
   // 回復或 iframe 直接導航到普通主站首頁時，已確認 LF Superuser 才補進軌道；不觸碰 App／子頁。
   function ensureTrack() {
-    if (!shell || shell.hidden || swapping || !mobileTrack() || window.lfRoleState !== 'superuser') return false;
+    if (!shell || shell.hidden || swapping || window.lfRoleState !== 'superuser') return false;
     var href; try { href = frame.contentWindow.location.href; } catch (_) { return false; }
     if (!homeKey(href)) return false;
     var target = trackHref(href);
@@ -562,7 +561,7 @@
   });
   window.addEventListener('clc-entry-logout',function(){discardParkedFont();if(fontStudioHref(frameHref(frame))||familyPlanHref(frameHref(frame))||sbSession?.isActive())closeApp(true)});
   function openAppShell(href, replace) {
-    if (mobileTrack() && mainStation(href)) {
+    if (mainStation(href)) {
       if (window.lfRoleState === 'pending') { pendingOpen = { href: href, replace: replace }; return; }
       if (window.lfRoleState === 'denied' && (replace || trackKey(href))) { closeApp(); return; }
     }
@@ -648,8 +647,8 @@
       var app = new URLSearchParams(location.search).get('app');
       if (!app) return;
       if(brainPath(app)!==null||familyPlanHref(app))return openApp(app,true);
-      if (!shell || shell.hidden || (mobileTrack() && mainStation(app) && window.lfRoleState === 'pending')) return openApp(app, true);
-      if (mobileTrack() && mainStation(app) && window.lfRoleState === 'denied') return closeApp();
+      if (!shell || shell.hidden || (mainStation(app) && window.lfRoleState === 'pending')) return openApp(app, true);
+      if (mainStation(app) && window.lfRoleState === 'denied') return closeApp();
       app = trackHref(app);
       // 滑過站之後按返回：回上一站（重新載入，骨架蓋著）
       var cur = ''; try { cur = frame.contentWindow.location.href; } catch (_) {}
