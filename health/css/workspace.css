@@ -187,3 +187,58 @@ button.wide{width:100%}
 .measure-settings label{display:grid;gap:6px}
 .measure-settings select,.measure-settings input{width:100%;min-height:44px}
 @media(max-width:420px){.pageTop .measure-gear{width:44px}.measure-head{gap:4px}.measure-filter button{padding:0 8px}.measure-record small{overflow-wrap:anywhere}}
+
+/* Daily diet: two independent columns, no empty reserved assistant row. */
+.energy-summary h3{margin:0 0 10px;font-size:15px}
+.energy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.energy-cell{min-width:0;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.energy-cell span,.energy-cell>small{display:block;color:var(--sub);font-size:12px;overflow-wrap:anywhere}
+.energy-cell b{display:block;font-size:clamp(18px,2vw,27px);line-height:1.35;overflow-wrap:anywhere}
+.energy-cell b small{font-size:11px;font-weight:500;white-space:nowrap;color:var(--sub)}
+.energy-cell.intake b{color:var(--teal)}.energy-cell.expenditure b{color:var(--s2)}
+.energy-history{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.budget-macros{margin-top:12px}
+.diet-energy{margin:0 0 var(--gap)!important}
+.diet-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.diet-left,.diet-right,.diet-nutrition,.diet-records{display:grid;gap:var(--gap);min-width:0}
+.diet-records{order:0}.diet-chat{order:1}
+body.subpage:has(.diet-layout) .wrap{max-width:none}
+.diet-chat.wschat{grid-area:auto;position:static;max-height:none;min-width:0}
+.diet-chat .talk{min-height:0;max-height:360px}
+.diet-plan>summary,.nutrition-more>summary{cursor:pointer;min-height:44px;align-content:center;font-weight:600}
+.diet-plan[open]>summary{margin-bottom:12px}
+#page.wide .diet-plan .goals,#page.wide .diet-plan .block{padding:10px 0}
+#page.wide .diet-plan .block+.block{border-top:1px solid var(--line);border-radius:0}
+.diet-records .chunk>.primary{width:100%;margin-top:12px;min-height:48px}
+.meal-group{border-top:1px solid var(--line);padding:8px 0}
+.meal-group-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.meal-group-head h4{margin:0;font-size:15px}
+.meal-group-head small{color:var(--sub)}
+.diet-records .mealrow{display:grid;grid-template-columns:minmax(0,1fr) auto 44px 44px;gap:6px;align-items:center}
+.diet-records .mealrow:has(img){grid-template-columns:44px minmax(0,1fr) auto 44px 44px}
+.diet-records .mealrow>div{min-width:0;overflow-wrap:anywhere}
+.diet-records .mealrow>b{white-space:nowrap}
+.diet-records .mealrow .icon{width:44px;min-height:44px}
+.diet-nutrition .notice{margin:0}
+@media(max-width:920px){
+  .diet-layout{grid-template-columns:minmax(0,1fr)}
+  .diet-left,.diet-right{display:contents}
+  .diet-nutrition{order:0}.diet-records{order:1}.diet-chat{order:2}.diet-plan{order:3}
+  .energy-cell{padding:8px}.energy-grid{gap:6px}
+}
+@media(max-width:420px){
+  .diet-records .mealrow:has(img){grid-template-columns:36px minmax(0,1fr) 44px 44px}
+  .diet-records .mealrow{grid-template-columns:minmax(0,1fr) 44px 44px}
+  .diet-records .mealrow img{width:36px;height:36px;grid-row:1/3}
+  .diet-records .mealrow>b{grid-column:1;grid-row:2;justify-self:start}
+  .diet-records .mealrow:has(img)>b{grid-column:2}
+  .diet-records .mealrow .icon{grid-row:1/3}
+}
+
+@media(max-width:420px){.diet-records .mealrow .icon:nth-last-child(2){grid-column:2}.diet-records .mealrow .icon:last-child{grid-column:3}.diet-records .mealrow:has(img) .icon:nth-last-child(2){grid-column:3}.diet-records .mealrow:has(img) .icon:last-child{grid-column:4}}
+
+.diet-nutrition .line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 12px}
+.diet-nutrition .notice{background:var(--soft);color:var(--primary);padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.55}
+.diet-records .source,.diet-records .meta{font-size:12px;line-height:1.6;color:var(--sub);margin:0}
+.diet-records .source a{color:var(--primary)}
+.diet-records .chunk h3,.diet-nutrition .chunk h3{margin:0 0 10px}

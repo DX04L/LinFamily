@@ -1,6 +1,6 @@
 // Dependency-free neon line chart, drawn at its real pixel width so text and strokes stay crisp at any size.
 // Colors come from --s1/--s2, checked on both surfaces.
-import {esc} from './dashboard.js?v=4';
+import {esc} from './dashboard.js?v=5';
 const L = 38, R = 48, T = 16, B = 30;
 const n1 = v => v.toFixed(1);
 

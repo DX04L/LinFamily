@@ -3,6 +3,19 @@ import {glance,level} from './bp.js?v=1';
 import {followUps,sorted} from './reports.js?v=1';
 import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=4';
 
+import {dailyEnergy} from './daily-diet.js?v=2';
+
+export function energyComparison(day, label = '當日熱量', totalExpenditure = null, actionKey = '') {
+  const {intake, expenditure, balance} = dailyEnergy(day, totalExpenditure);
+  const item = (name, value, hint, cls = '') => `<div class="energy-cell ${cls}"><span>${name}</span><b>${fmt(value)}<small>${value === null ? '' : ' kcal'}</small></b><small>${hint}</small></div>`;
+  const active = day.activity?.activeKcal;
+  const expenseHint = Number.isFinite(active) && active >= 0 ? '活動 '+fmt(active)+' kcal（不含基礎代謝）' : '待裝置串接';
+  const content = item('攝取', intake, intake === null ? '尚未記錄' : '餐點估算', 'intake') +
+    item('消耗', expenditure, expenditure === null ? expenseHint : '總消耗', 'expenditure') +
+    item('收支差額', balance, balance === null ? '尚無完整資料' : '攝取－消耗');
+  return `<section class="energy-summary" aria-label="${label}"><h3>${label}</h3><div class="energy-grid">${content}</div>${actionKey ? action(actionKey, '查看熱量明細') : ''}</section>`;
+}
+
 export const $ = id=>document.getElementById(id);
 export const esc = value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const action = (key,label,cls='link')=>`<button class="${cls}" data-act="${key}">${label}</button>`;
@@ -49,13 +62,10 @@ export function render({data,date,mode}) {
     <span class="wprogress"><span>${p.target&&p.weight?'目標進度 '+percent(progress,1):'設定體重目標'}</span>${track(progress,1)}</span>
     <span class="wval"><span>目標體重</span><b>${fmt(p.target)} <small>kg</small></b></span>${icon('chevron-right')}`;
   pressure(data,date);vitals(data,date,p);
-  const over=p.kcal&&p.kcal<t.kcal;
   $('budget').innerHTML=heading('utensils','飲食存摺','ledger',`<span class="note">${p.kcal?'參考量 '+fmt(p.kcal)+' kcal':'設定參考量'}</span>`)+
-    `<div class="nutrition"><button class="ring ${over?'over':''}" data-act="energy">
-    <svg viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09aa95"/><stop offset="1" stop-color="#48d7b5"/></linearGradient></defs>
-    <circle cx="70" cy="70" r="63"/><circle class="arc" cx="70" cy="70" r="63" stroke="url(#shade)" pathLength="100" stroke-dasharray="${percent(t.kcal,p.kcal).slice(0,-1)} 100"/></svg>
-    ${icon('flame')}<strong>${fmt(t.kcal)}</strong><span>已攝取 kcal</span></button>
-    <div class="macros">${bars(t,p)}${t.unknown?'<small>* 部分添加糖未知</small>':''}</div></div>`;
+    energyComparison(data.days[today()] || {}, '今日熱量', null, isToday ? 'energy' : '') +
+    `${isToday?'':'<div class="energy-history"><b>所選日期 · '+date+'</b>'+action('energy',fmt(t.kcal)+' kcal · 查看明細')+'</div>'}
+      <div class="macros budget-macros">${day.meals?.length?bars(t,p):'<small>所選日期尚未記錄餐點</small>'}${t.unknown?'<small>* 部分添加糖未知</small>':''}</div>`;
   $('portfolio').innerHTML=heading('sprout','組合飲食','port',`<span class="note">已記錄 <b>${t.tags.size} / 4</b> 項</span>`)+
     `<div class="ingredients">${Object.entries(port).map(([key,[label]])=>`<button data-act="port" class="${t.tags.has(key)?'hit':''}" aria-label="${label}，${t.tags.has(key)?'已記錄':'未記錄'}">
     <span><img src="art/${key}.svg?v=2" alt=""><i>${icon('check')}</i></span>${label}</button>`).join('')}</div>`;

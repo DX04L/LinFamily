@@ -1,14 +1,14 @@
 // Weight page: receive from a Xiaomi scale, trend and daily records.
 import {icon} from './icons.js?v=3';
-import {$, esc, action, pageTop} from './dashboard.js?v=4';
+import {$, esc, action, pageTop} from './dashboard.js?v=5';
 import {fields, fmt, history, today} from './model.js?v=4';
 import {support} from './bp.js?v=1';
 import {connect, receive, store} from './scale.js?v=2';
-import {usedDevices} from './device-page.js?v=2';
-import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=2';
-import {lineChart} from './charts.js?v=2';
+import {usedDevices} from './device-page.js?v=3';
+import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=3';
+import {lineChart} from './charts.js?v=3';
 import {addWeight, weightDay, weightRows, removeWeights, readingKey, timeNow} from './measurements.js?v=1';
-import {measureGear, trendDot, deleteHeader, deleteCheck, openMeasureSettings, saveMeasureSettings} from './measure-ui.js?v=1';
+import {measureGear, trendDot, deleteHeader, deleteCheck, openMeasureSettings, saveMeasureSettings} from './measure-ui.js?v=2';
 
 export function weight(ctx) {
   const {app, commit, toast} = ctx;

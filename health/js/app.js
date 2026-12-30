@@ -1,19 +1,19 @@
 import {icon} from './icons.js?v=3';
-import {$,render,esc} from './dashboard.js?v=4';
-import {pages} from './pages.js?v=4';
+import {$,render,esc} from './dashboard.js?v=5';
+import {pages} from './pages.js?v=5';
 import {activityPaused,pauseForReading,today,demo,blank,offset,caution} from './model.js?v=4';
 import {createVault} from './vault.js?v=3';
-import {details,mini} from './details.js?v=4';
-import {conversation} from './chat.js?v=4';
-import {plate} from './plate.js?v=2';
+import {details,mini} from './details.js?v=5';
+import {conversation} from './chat.js?v=5';
+import {plate} from './plate.js?v=3';
 import {listenHost} from './input.js?v=3';
 import {valid,complete} from './schema.js?v=3';
 import {healthConnect,renderActivity} from './health-connect.js?v=1';
 import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=2';
-import {workspace} from './workspace.js?v=2';
-import {clinic} from './clinic.js?v=2';
-import {weight} from './weight.js?v=2';
-import {devicePage} from './device-page.js?v=2';
+import {workspace} from './workspace.js?v=3';
+import {clinic} from './clinic.js?v=3';
+import {weight} from './weight.js?v=3';
+import {devicePage} from './device-page.js?v=3';
 import {ownerDevices} from './devices.js?v=1';
 
 const app={data:complete(demo(today())),date:today(),mode:'demo'};
@@ -161,6 +161,7 @@ async function run(el){
   switch(key){
     case 'pulse':router.go('bp');$('pulseTrend')?.scrollIntoView();return;
     case 'home':router.go('home');return jump(today());
+    case 'date-today':return jump(today());
     case 'prev':return jump(offset(app.date,-1));
     case 'next':return jump(offset(app.date,1));
     case 'pick':return jump($('daySelect').value);

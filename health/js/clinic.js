@@ -1,15 +1,15 @@
 // Blood pressure page and checkup tab.
 import {icon} from './icons.js?v=3';
-import {$, esc, action, pageTop} from './dashboard.js?v=4';
-import {mini, line, notice} from './details.js?v=4';
+import {$, esc, action, pageTop} from './dashboard.js?v=5';
+import {mini, line, notice} from './details.js?v=5';
 import {today} from './model.js?v=4';
 import {connect, level, plausible, readings, same, severeText, support, week722} from './bp.js?v=1';
 import {CATALOG, KINDS, MAIN, STATUS, cleanEvents, cleanReport, compare, followUps, partDate, putEvent, search, sorted, timeline} from './reports.js?v=1';
-import {usedDevices} from './device-page.js?v=2';
-import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=2';
-import {lineChart} from './charts.js?v=2';
+import {usedDevices} from './device-page.js?v=3';
+import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=3';
+import {lineChart} from './charts.js?v=3';
 import {addWeight, pressurePoints, readingKey, weightDay} from './measurements.js?v=1';
-import {measureGear, trendSwitch, trendDot, deleteHeader, deleteCheck, openMeasureSettings, saveMeasureSettings} from './measure-ui.js?v=1';
+import {measureGear, trendSwitch, trendDot, deleteHeader, deleteCheck, openMeasureSettings, saveMeasureSettings} from './measure-ui.js?v=2';
 import {coachAI, photo} from './input.js?v=3';
 
 const LEVEL = {ok: '在目標內', high: '偏高', severe: '非常高'}, FLAG = {H: '偏高', L: '偏低', A: '異常'};

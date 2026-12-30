@@ -1,7 +1,9 @@
 import {weightDay} from './measurements.js?v=1';
 import {icon} from './icons.js?v=3';
-import {esc,action,task,shortDate,bars,tip} from './dashboard.js?v=4';
+import {esc,action,task,shortDate,bars,tip,energyComparison} from './dashboard.js?v=5';
 import {activityPaused,pauseForReading,today,offset,fmt,fields,refs,labs,port,totals,history,caution,percent} from './model.js?v=4';
+
+import {mealSlots,dailyMeals} from './daily-diet.js?v=2';
 
 export function mini(key,glyph,title,id='') {
   return `<button class="icon" data-act="${key}" data-id="${id}" aria-label="${esc(title)}" title="${esc(title)}">${icon(glyph)}</button>`;
@@ -13,11 +15,28 @@ export const notice=text=>`<p class="notice">${esc(text)}</p>`;
 const card=(title,body)=>`<section class="chunk"><h3>${title}</h3>${body}</section>`;
 export const fieldList=patch=>Object.entries(patch).map(([k,v])=>line(fields[k][0],v+' '+fields[k][1])).join('');
 export const mealDetails=m=>`<div class="values">${refs.map(k=>`<div>${fields[k][0]}<b>${m[k]==null?'未知':fmt(m[k])+' '+fields[k][1]}</b></div>`).join('')}</div>`;
-const mealsList=meals=>meals.length?meals.slice().reverse().map(m=>`<div class="mealrow">${m.thumb?`<img src="${esc(m.thumb)}" width="44" height="44" alt="">`:''}
+const mealsList=meals=>meals.length?meals.map(m=>`<div class="mealrow">${m.thumb?`<img src="${esc(m.thumb)}" width="44" height="44" alt="">`:''}
   <div><b>${esc(m.name)}</b><small>${esc(m.time)} · ${esc(m.source)}</small></div><b>${fmt(m.kcal)} kcal</b>
   ${mini('edit','pencil','查看或修改 '+m.name,m.id)}${mini('delete','trash-2','刪除 '+m.name,m.id)}</div>`).join(''):'<p>這一天還沒記錄餐點。</p>';
 const hint=`健康資料僅供自己參考。若對檢驗結果或用藥有疑問，請諮詢醫療人員。`;
 const credit=`資料來源為衛生福利部食品藥物管理署<a href="https://data.gov.tw/dataset/8543" target="_blank" rel="noreferrer">《食品營養成分資料集》</a>，依<a href="https://data.gov.tw/license" target="_blank" rel="noreferrer">政府資料開放授權條款第 1 版</a>使用及改作。部分份量與外食營養為本版假設。`;
+// Separate sections let the diet workspace reflow without duplicating the ledger logic.
+export function ledgerSections(app) {
+  const {date,data,mode}=app, day=data.days[date]||{}, t=totals(day), {profile:p}=history(data,date);
+  const groups=dailyMeals(day), groupHTML=mealSlots.filter(([id])=>id!=='other'||groups[id].length).map(([id,title])=>{
+    const meals=groups[id];
+    return `<section class="meal-group"><div class="meal-group-head"><h4>${title}</h4><small>${meals.length?fmt(totals({meals}).kcal)+' kcal':'尚未記錄'}</small></div>${meals.length?mealsList(meals):''}</section>`;
+  }).join('');
+  const prefix=`<p class="meta">${date} · ${mode==='demo'?'示範資料，重新整理後重設':mode==='local'?'本機加密紀錄':mode==='cloud'?'已同步到資料庫':'暫存紀錄，重新整理後清除'}</p>`;
+  const nutrition=card('當日營養總計',line('熱量',day.meals?.length?fmt(t.kcal)+(p.kcal?' / '+fmt(p.kcal):'')+' kcal':'尚未記錄')+
+    (day.meals?.length?`<div class="macros">${bars(t,p)}</div>`:'<p>尚未記錄餐點，營養素暫無資料。</p>')+
+    (t.unknown?'<p>* 部分添加糖未知，僅加總已知部分。</p>':'')+
+    '<details class="nutrition-more"><summary>其他營養素</summary><p>蛋白質、總脂肪、膳食纖維、鈉等目前未估算。</p></details>'+action('values','編輯參考量'));
+  const records=card('餐點紀錄',`<div class="meal-groups">${groupHTML}</div><p class="meta">依紀錄時間自動分組</p>`+
+    primary('meal',icon('plus')+'記錄飲食'))+`<p class="source">${credit}</p>`;
+  return {prefix,energy:energyComparison(day,date===today()?'今日熱量':'當日熱量'),nutrition,records,tip:notice(tip(day,p))};
+}
+
 export function details(ctx,key,id) {
   const {app,show,vault}=ctx;
   const {date,data,mode}=app,day=data.days[date]||{}, meals=day.meals||[], plan=day.plan||[];
@@ -28,10 +47,10 @@ export function details(ctx,key,id) {
     p[k]==null?'尚未設定':p[k]+' '+fields[k][1])).join('');
   const pause=activityPaused(data,date);
   switch(key) {
-    case 'ledger':
-      return show('飲食存摺',prefix+card('熱量與營養估算',line('熱量',fmt(t.kcal)+(p.kcal?' / '+fmt(p.kcal):'')+' kcal')+
-        `<div class="macros">${bars(t,p)}</div>`+(t.unknown?'<p>* 部分添加糖未知，僅加總已知部分。</p>':'')+action('values','編輯參考量'))+
-        notice(tip(day,p))+card('餐點紀錄',mealsList(meals))+`<p class="source">${credit}</p>`,primary('meal',icon('plus')+'記錄飲食'));
+    case 'ledger': {
+      const l=ledgerSections(app);
+      return show('飲食存摺',l.prefix+l.energy+l.nutrition+l.records+l.tip);
+    }
     case 'edit':
     case 'delete':
       if (!selected) return;
@@ -81,7 +100,7 @@ export function details(ctx,key,id) {
         '<p>未記錄日不計入平均，未記完整的日子可能低估攝取量。體重取本週最早與最近的測量。</p>',primary('home','回到今天'));
     }
     case 'calendar':
-      return show('選擇日期',`<label>台灣時間<input id="daySelect" type="date" max="${today()}" min="1900-01-01" value="${date}"></label>`,secondary('home','今天')+primary('pick','前往'));
+      return show('選擇日期',`<label>台灣時間<input id="daySelect" type="date" max="${today()}" min="1900-01-01" value="${date}"></label>`,secondary('date-today','今天')+primary('pick','前往'));
     case 'info':
       return show('關於Vital-X',card('如何看身體分身','<p>點胸口看飽和脂肪、腹部看能量與糖、腿部看運動。顏色區分類別。人形比例固定，不推估體脂、器官健康或實際體型。器官圖層是示意圖，不代表您的身體狀況。</p>')+
         card('如何理解數字','<p>目標進度依起始、目前和目標體重計算，最多顯示 100%。飲食採份量估算，參考量可自行設定。未設定就只顯示已記錄數量。</p>')+

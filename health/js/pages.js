@@ -1,5 +1,5 @@
-import {details} from './details.js?v=4';
-import {$,pageTop} from './dashboard.js?v=4';
+import {details} from './details.js?v=5';
+import {$,pageTop} from './dashboard.js?v=5';
 
 export function pages(ctx){
   const routes=['ledger','plan','bp','checkup','weight','devices','profile','week','port','heart','energy'];
