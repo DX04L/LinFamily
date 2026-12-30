@@ -228,3 +228,16 @@ test('Renee news admin has a one-time owner-only seed and keeps existing tiles',
  const saved={id:'mine',name:'Mine',url:'https://renee.darren710404.workers.dev/',pos:9};
  assert.deepEqual(plain(seed({...without,items:[...base.items,saved]})).items,[...base.items,saved]);
 });
+
+test('Second Brain always opens on its own, never inside LF (Henry 2026-12-29)',()=>{
+ const index=fs.readFileSync(new URL('file://'+__dirname+'/../../index.html'),'utf8');
+ const grab=name=>{const i=index.indexOf('    function '+name+'(');assert.ok(i>0,name);return index.slice(i,index.indexOf('\n    function ',i+10))};
+ const isNexus=vm.runInNewContext('const safeUrl=v=>String(v||"");'+grab('lfAppUrl')+'\n'+grab('isNexusUrl')+';isNexusUrl',{URL,location:{href:'https://linfamily.pages.dev/'}});
+ for(const u of ['https://nexus.brain2nd.dev/','https://nexus.brain2nd.dev/management','https://second-brain-portal.darren710404.workers.dev/'])assert.equal(isNexus(u),true,u);
+ for(const u of ['https://hymn-system.pages.dev/','reminder/','https://nexus.brain2nd.dev.evil.example/','not a url'])assert.equal(isNexus(u),false,u);
+ const link=grab('lfLink');
+ const early=link.indexOf("if (isNexusUrl(url)) return { href:new URL(url, location.href).href, newTab:true };");
+ assert.ok(early>0&&early<link.indexOf('shared?.resolveLink'),'saved 站內開啟 entries for Nexus still open in a new tab');
+ assert.match(index,/isNexusUrl\(app\.url\)\) \{ modeField\.querySelector\('option\[value="inside"\]'\)\?\.remove\(\)/);
+ assert.match(index,/if \(isNexusUrl\(url\)\) patch\.openMode = 'external';/);
+});

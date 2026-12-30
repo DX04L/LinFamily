@@ -1181,6 +1181,11 @@
       // Nexus moved to its own domain: saved entries keep the old address and are translated only when opened.
       return safeUrl(value).replace(/^https:\/\/second-brain-portal\.darren710404\.workers\.dev(?=\/|$)/, 'https://nexus.brain2nd.dev');
     }
+    // Second Brain (Nexus) opens only on its own, never inside LF (Henry 2026-12-29). On Android a tap then opens the installed Nexus app.
+    function isNexusUrl(value) {
+      try { return new URL(lfAppUrl(value), location.href).origin === 'https://nexus.brain2nd.dev'; }
+      catch (_) { return false; }
+    }
     function lfLink(app) {
       const url = lfAppUrl(app.url);
       if (url !== safeUrl(app.url)) app = { ...app, url };
@@ -1207,7 +1212,9 @@
       // Family Plan: keep even previously saved external entries in the native LF shell.
       // The standalone public URL stays unchanged and has no LF scripts.
       try { const fp=new URL(url,location.href); if(location.origin==='https://linfamily.pages.dev'&&fp.origin===location.origin&&/^\/temp\/family-plan(?:\/index\.html|\/)?$/.test(fp.pathname)) return {href:location.origin+'/temp/family-plan/',newTab:false}; } catch (_) {}
-      // Second Brain (Nexus) signs in on its own (no LF relay). openMode decides: 'external' = new tab, 'inside' = LF iframe (Nexus allows framing by linfamily.pages.dev only).
+      // Second Brain (Nexus) signs in on its own and always opens as its own page, whatever an older saved entry says.
+      if (isNexusUrl(url)) return { href:new URL(url, location.href).href, newTab:true };
+      // openMode decides: 'external' = new tab, 'inside' = LF iframe.
       const fallback = { href:tileHref(app), newTab:false };
       const shared = window.clcAppEntries;
       let destinationUrl = url;
@@ -1624,6 +1631,8 @@
       $('lfAppUrl').value = app ? normalizeHannahUrl(app.url || '') : '';
       modeField?.parentElement.remove();
       modeField = window.clcAppEntries?.modeField(dlg.querySelector('form'), app, $('lfAppUrl').closest('label'));
+      // Second Brain has no 站內開啟 option.
+      if (modeField && app && isNexusUrl(app.url)) { modeField.querySelector('option[value="inside"]')?.remove(); if (modeField.value !== 'external') modeField.value = 'external'; }
       $('lfAppName').value = app ? app.name : '';
       const curIcon = app ? effectiveAppIcon(app) : '';
       $('lfAppIcon').value = isDataIcon(curIcon) ? '' : curIcon;
@@ -1700,6 +1709,7 @@
       const base = withPos(), old = editingId && base.find(a => a.id === editingId);
       const patch = { name, url, icon, iconUrl: '' };
       if (modeField) patch.openMode = window.clcAppEntries.modeValue(modeField,url,old);
+      if (isNexusUrl(url)) patch.openMode = 'external';
       if (typeof auto.embeddable === 'boolean') patch.embeddable = auto.embeddable; else if (old) patch.embeddable = null;
       const next = old
         ? base.map(a => a.id === old.id ? Object.assign({}, a, patch) : a)
