@@ -19,7 +19,8 @@ jobs:
         with:
           gradle-version: '8.11.1'
       - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
       - run: gradle --no-daemon -p health/android-sync :app:assembleDebug :app:lintDebug
       - uses: actions/upload-artifact@v4
         with:
