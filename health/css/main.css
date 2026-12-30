@@ -164,3 +164,12 @@ footer{padding:18px 0 calc(20px + env(safe-area-inset-bottom));font-size:12px;te
   .ingredients span{width:45px}.box{padding-block:4px 7px}.twinhead{padding-top:4px}
   .weight{padding-block:9px}.actions{margin-top:12px}
 }
+
+/* Health Connect daily snapshot: scoped to the existing activity card and sync dialog. */
+.vx-hc{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.vx-hc-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vx-hc-heading button{min-height:44px}
+.vx-hc-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vx-hc-metrics>span{display:grid;gap:4px;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+.vx-hc-metrics strong{font-size:clamp(17px,2.1vw,23px);color:var(--primary);font-variant-numeric:tabular-nums}
+.vx-hc small{color:var(--sub);font-size:12px}

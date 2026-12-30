@@ -7,7 +7,8 @@ import {details,mini} from './details.js?v=4';
 import {conversation} from './chat.js?v=4';
 import {plate} from './plate.js?v=2';
 import {listenHost} from './input.js?v=3';
-import {valid,complete} from './schema.js?v=2';
+import {valid,complete} from './schema.js?v=3';
+import {healthConnect,renderActivity} from './health-connect.js?v=1';
 import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=2';
 import {workspace} from './workspace.js?v=2';
 import {clinic} from './clinic.js?v=2';
@@ -19,6 +20,7 @@ const app={data:complete(demo(today())),date:today(),mode:'demo'};
 const sheet=$('sheet'),vault=createVault();
 const cloud=createCloud(defaultDb);
 const ctx={app,show,vault,close,commit,toast,cloud,explain};
+ctx.healthConnect=healthConnect(ctx);
 ctx.workspace=workspace(ctx);ctx.clinic=clinic(ctx);ctx.weight=weight(ctx);ctx.devices=devicePage(ctx);
 const chat=ctx.chat=conversation(ctx),meal=plate(ctx);
 let timer,lockTimer,busy=false,revision=0,dayStamp=today();
@@ -28,7 +30,7 @@ const dark=theme?theme==='dark':matchMedia('(prefers-color-scheme: dark)').match
 document.documentElement.classList.toggle('dark',dark);
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 const router=pages(ctx);
-function refresh(){render(app);router.draw();}
+function refresh(){render(app);renderActivity(app);router.draw();}
 refresh();
 
 function toast(message) {
@@ -39,6 +41,7 @@ function toast(message) {
   timer=setTimeout(()=>box.textContent='',5200);
 }
 function close(){
+  ctx.healthConnect.reset();
   if(sheet.open)sheet.close();
   chat.clean();meal.clean();document.body.append($('toast'));sheet.replaceChildren();sheet.classList.remove('chat');
   document.documentElement.classList.remove('open');
@@ -154,6 +157,7 @@ async function run(el){
   if(key.startsWith('wt-'))return ctx.weight.run(key);
   if(key.startsWith('pl-'))return meal.run(key);
   if(key.startsWith('dv-'))return ctx.devices.run(key,id,el);
+  if(key.startsWith('hc-'))return ctx.healthConnect.run(key);
   switch(key){
     case 'pulse':router.go('bp');$('pulseTrend')?.scrollIntoView();return;
     case 'home':router.go('home');return jump(today());

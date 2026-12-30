@@ -5,6 +5,7 @@ import {cleanDevices} from './devices.js?v=1';
 import {plausible} from './bp.js?v=1';
 import {fields} from './model.js?v=4';
 import {cleanWeights, measurementSettings, syncWeight} from './measurements.js?v=1';
+import {cleanActivity} from './health-connect.js?v=1';
 const record = o => o && typeof o === 'object' && !Array.isArray(o);
 const short = x => typeof x === 'string' && x.length <= 600;
 const safe = x => short(x) && /^[a-zA-Z0-9-]{1,80}$/.test(x);
@@ -43,6 +44,7 @@ export function complete(data) {
   out.measurements = measurementSettings(data.measurements);
   out.days = Object.fromEntries(Object.entries(data.days).map(([date, day]) => {
     const d = {...day};
+    if ('activity' in d) {const activity=cleanActivity(d.activity);if(activity)d.activity=activity;else delete d.activity;}
     if (d.bp) d.bp = (Array.isArray(d.bp) ? d.bp : []).filter(r => record(r) && safe(r.id) && /^\d\d:\d\d$/.test(r.time) && plausible(r))
       .map(({id, time, sys, dia, pulse, src}) => ({id, time, sys, dia, pulse, src: src === 'ble' ? 'ble' : 'manual'}));
     if (Array.isArray(d.weights)) { d.weights = cleanWeights(d.weights); syncWeight(d, out.measurements); } else delete d.weights;
