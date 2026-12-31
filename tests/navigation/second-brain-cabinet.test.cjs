@@ -151,10 +151,16 @@ test('LF welcome tap can always restart sign-in after a stalled popup or an unve
  checking.wait(12000);checking.enter();assert.equal(checking.popups(),1,'stalled role check does not block sign-in');
 });
 
-test('Second Brain (Nexus): no forced special case - the app openMode (external or inside) decides; never the LF relay',()=>{
- const src=html.slice(html.indexOf('    function lfLink(app)'),html.indexOf('    function bindLfLink('));
- assert.ok(!src.includes('second-brain-portal.darren710404.workers.dev'),'lfLink has no Nexus-specific branch');
+test('Second Brain (Nexus) always opens outside LF, also when an entry was saved as inside; never the LF relay (Henry 2026-12-31)',()=>{
+ const src=html.slice(html.indexOf('    function lfAppUrl(value)'),html.indexOf('    function bindLfLink('));
  assert.ok(!src.includes('/api/second-brain')&&!src.includes('lfOpenSecondBrain'),'no LF relay in lfLink');
+ const inside={href:'open.html?u=framed',newTab:false};
+ const link=vm.runInNewContext(src+';lfLink',{URL,URLSearchParams,OWN_HOSTS:[],location:new URL('https://linfamily.pages.dev/'),safeUrl:u=>u,tileHref:a=>a.url,window:{clcAppEntries:{resolveLink:()=>inside}}});
+ for(const openMode of ['inside','external',undefined])for(const url of ['https://nexus.brain2nd.dev/management','https://second-brain-portal.darren710404.workers.dev/management'])
+  assert.deepEqual(plain(link({id:'x',url,openMode,embeddable:true})),{href:'https://nexus.brain2nd.dev/management',newTab:true});
+ assert.deepEqual(plain(link({id:'x',url:'https://nexus.brain2nd.dev.evil.example/',openMode:'inside'})),inside);
+ const open=fs.readFileSync(__dirname+'/../../open.html','utf8');
+ assert.ok(open.indexOf('nexus.test(u)')<open.indexOf("getElementById('f').src"),'open.html never loads Nexus into its frame');
 });
 
 test('reload reopens Second Brain at the same tab, folder and file (Henry 2026-12-18)',async()=>{

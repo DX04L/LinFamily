@@ -71,7 +71,20 @@
   }
   const p = new URLSearchParams(location.search);
   let u = ''; try { const x = new URL(p.get('u') || ''); if (/^https?:$/.test(x.protocol)) u = x.href; } catch (_) {}
+  // Nexus refuses to be framed (Henry 2026-12-31): an old saved link goes to Nexus itself; inside LF's shell it offers the link.
+  const nexus = /^https:\/\/(?:nexus\.brain2nd\.dev|second-brain-portal\.darren710404\.workers\.dev)(?=\/|$)/;
   if (!u) location.replace('./');
+  else if (nexus.test(u)) {
+    const direct = u.replace(nexus, 'https://nexus.brain2nd.dev');
+    if (window.parent === window) location.replace(direct);
+    else {
+      const link = document.getElementById('ext');
+      document.getElementById('f').hidden = true;
+      document.getElementById('t').textContent = 'Nexus 要在 LF 外開啟，請按 ↗';
+      link.href = direct;
+      document.querySelector('header').hidden = false;
+    }
+  }
   else {
     // layout=app：LF 子 App，或 App 設定選了「站內開啟」的網站 → 不放「連結／↗」黑條，左下 🏠 回首頁。
     // 詩歌系統任何入口都不放標題列（Darren 2026-12-08）。它是別的網域，要加 data-off 讓 frame-refresh.js 不要又顯示回來。
