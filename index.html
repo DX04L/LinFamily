@@ -1185,6 +1185,8 @@
       const url = lfAppUrl(app.url);
       if (url !== safeUrl(app.url)) app = { ...app, url };
       if (!url) return { href:'#', newTab:false };
+      // Nexus may not be framed (Henry 2026-12-31): always a new tab, also for entries saved as 站內開啟. It signs in on its own (no LF relay).
+      if (/^https:\/\/nexus\.brain2nd\.dev(?=\/|$)/.test(url)) return { href:url, newTab:true };
       // Cozy Reader opens first and then fetches the LF login from /cozy-auth/ (cozy-auth/README.md).
       // 'external' opens a tab: opening an LF page first would keep it in the installed LF's window, under an
       // address bar. Anything else (站內開啟) shows it in LF's own frame, without the 連結／↗ bar.
@@ -1207,7 +1209,6 @@
       // Family Plan: keep even previously saved external entries in the native LF shell.
       // The standalone public URL stays unchanged and has no LF scripts.
       try { const fp=new URL(url,location.href); if(location.origin==='https://linfamily.pages.dev'&&fp.origin===location.origin&&/^\/temp\/family-plan(?:\/index\.html|\/)?$/.test(fp.pathname)) return {href:location.origin+'/temp/family-plan/',newTab:false}; } catch (_) {}
-      // Second Brain (Nexus) signs in on its own (no LF relay). openMode decides: 'external' = new tab, 'inside' = LF iframe (Nexus allows framing by linfamily.pages.dev only).
       const fallback = { href:tileHref(app), newTab:false };
       const shared = window.clcAppEntries;
       let destinationUrl = url;
