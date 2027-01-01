@@ -10,14 +10,14 @@
   <link rel="stylesheet" href="css/panels.css?v=1">
   <link rel="stylesheet" href="css/vital.css?v=6">
   <link rel="stylesheet" href="css/workspace.css?v=7">
-  <link rel="stylesheet" href="css/figure.css?v=1">
+  <link rel="stylesheet" href="css/figure.css?v=2">
   <script src="../js/firebase-config.js?v=1" defer></script>
   <script src="../shared/navigation/share-url.v1.js?v=1" defer></script>
   <script src="../js/lf-menu.js?v=11" defer></script>
   <script defer src="js/menu.js?v=1"></script>
   <script src="js/access.js?v=6" type="module"></script>
   <script src="js/cards.js?v=1" type="module"></script>
-  <script src="js/figure.js?v=2" type="module"></script>
+  <script src="js/figure.js?v=3" type="module"></script>
 </head>
 <body data-lf-share-url="https://linfamily.pages.dev/health/">
   <section id="gate" style="text-align:center;padding:15vh 20px"><img src="icon.svg?v=2" width="54" alt=""><h2 style="justify-content:center;margin:16px">Vital-X</h2><p>正在確認 LinFamily 身分…</p><button id="login" class="primary" hidden>使用 Google 登入</button><br><a href="../" target="_top" class="link">返回 LinFamily</a></section>
@@ -53,15 +53,17 @@
     <section id="page" hidden></section>
     <div class="dashboard">
       <section id="pulsebp" class="card box"></section>
-      <section class="twin card">
+      <section class="twin card fig-pending">
         <div class="twinhead"><h2><i data-icon="scan"></i>身體分身</h2>
           <button class="icon" data-act="info" title="分身與提示說明" aria-label="分身與提示說明"><i data-icon="info"></i></button>
         </div>
         <div class="visual">
           <div class="circuits"></div><div class="radar" aria-hidden="true"></div><div class="base" aria-hidden="true"></div>
-          <img id="avatar" src="art/body.svg?v=1" width="320" height="600" alt="健康狀態節點示意人形">
+          <img id="avatar" data-src="art/body.svg?v=1" width="320" height="600" alt="健康狀態節點示意人形" hidden>
+          <div id="fig-status" class="fig-status" role="status">3D 模型載入中…</div>
           <div id="signals"></div>
         </div>
+        <div id="fig-drawer-slot" class="fig-drawer-slot"></div>
         <button class="weight" data-act="weight" id="weight"></button>
       </section>
       <section id="budget" class="card box"></section>
