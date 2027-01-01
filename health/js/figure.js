@@ -1,6 +1,45 @@
 // Wait for the first 3D frame; reveal the SVG only if the actual 3D load fails.
 const visual=document.querySelector('.twin .visual'), twin=document.querySelector('.twin'), img=document.getElementById('avatar');
 const signals=document.getElementById('signals'), status=document.getElementById('fig-status'), slot=document.getElementById('fig-drawer-slot');
+const fullButton=document.getElementById('fig-fullscreen');
+const expandIcon='M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5';
+const collapseIcon='M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5';
+let immersive=false,nativeActive=false,transition=false,activeBody=null;
+function setImmersive(on){
+  on=!!on;if(immersive===on)return;
+  immersive=on;
+  twin.classList.toggle('fig-immersive',on);
+  document.documentElement.classList.toggle('fig-immersive',on);
+  fullButton.setAttribute('aria-pressed',String(on));
+  fullButton.setAttribute('aria-label',on?'離開全螢幕':'全螢幕');
+  fullButton.title=on?'離開全螢幕':'全螢幕';
+  fullButton.querySelector('path').setAttribute('d',on?collapseIcon:expandIcon);
+  activeBody?.setImmersive?.(on);
+}
+async function toggleFullscreen(){
+  if(transition)return;transition=true;
+  try{
+    if(immersive){
+      if(document.fullscreenElement===twin&&document.exitFullscreen){
+        try{await document.exitFullscreen();}catch{}
+      }
+      setImmersive(false);
+    }else{
+      setImmersive(true);
+      // In LF's embedded or installed web app the native request may be blocked.
+      // A fixed, viewport-sized view remains usable without requesting parent access.
+      if(twin.requestFullscreen)try{await twin.requestFullscreen();}catch{}
+    }
+  }finally{transition=false;}
+}
+fullButton.addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',()=>{
+  if(document.fullscreenElement===twin){nativeActive=true;setImmersive(true);}
+  else if(nativeActive){nativeActive=false;setImmersive(false);}
+});
+document.addEventListener('keydown',e=>{
+  if(immersive&&e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();void toggleFullscreen();}
+});
 const KEY='vx_figure';
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch{return {};}};
 const state={muscle:true,grid:true,organs:false,brain:true,chest:true,digest:true,urinary:true,bones:false,skin:93,...read()};
@@ -43,6 +82,7 @@ function controls(body) {
 function follow(body) {
   const targets={pink:'heart',orange:'stomach',blue:'thigh'};
   const place=()=>{
+    if(immersive)return;
     const W=visual.clientWidth;
     for(const el of signals.children){
       const side=Object.keys(targets).find(c=>el.classList.contains(c)); if(!side)continue;
@@ -60,7 +100,7 @@ function fallback(error) {
   twin.classList.remove('fig-pending','is3d');
   twin.classList.add('fig-fallback');
   for(const el of signals.children)el.removeAttribute('style');
-  img.src=img.dataset.src;img.hidden=false;slot.hidden=true;
+  img.src=img.dataset.src;img.hidden=false;slot.hidden=true;activeBody=null;
   status.textContent='3D 暫無法載入 · 2D 備援';
   status.hidden=false;
   if(error)console.warn('3D body unavailable',error);
@@ -69,8 +109,9 @@ async function start() {
   let body, drawer, stopFollow, failed=false;
   const fail=error=>{if(failed)return;failed=true;stopFollow?.();drawer?.remove();body?.dispose();fallback(error);};
   try {
-    const {createBody}=await import('../vendor/body3d.v1.js?v=4');
-    body=await createBody(visual,{data:'art/body3d.v1.bin?v=1',meta:'art/body3d.v1.json?v=1',fit:1.07});
+    const {createBody}=await import('../vendor/body3d.v1.js?v=5');
+    body=await createBody(visual,{data:'art/body3d.v1.bin?v=1',meta:'art/body3d.v1.json?v=1',fit:1.05});
+    activeBody=body; if(immersive)body.setImmersive(true);
     body.onlost=fail;
     drawer=controls(body); drawer.hidden=true;
     stopFollow=follow(body);

@@ -6,6 +6,10 @@ import {LineSegmentsGeometry} from 'three/examples/jsm/lines/LineSegmentsGeometr
 import {LineMaterial} from 'three/examples/jsm/lines/LineMaterial.js';
 import {organs} from './organs.js';
 
+// Camera zoom is inverse: factor below 1 enlarges the figure. Keep finite bounded values.
+export function clampBodyZoom(current,factor,immersive=false) {
+  return Number.isFinite(factor)&&factor>0?THREE.MathUtils.clamp(current*factor,.2,immersive?1.8:1.15):current;
+}
 export async function createBody(host,{data,meta,fit=1.16}) {
   if(typeof DecompressionStream==='undefined')throw Error('no gzip');
   const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
@@ -64,6 +68,8 @@ export async function createBody(host,{data,meta,fit=1.16}) {
   const views={ref:[ref,H/2,1],front:[0,H/2,1],side:[-Math.PI/2,H/2,1],back:[Math.PI,H/2,1],face:[-.45,H-.14,.2]};
   let az=ref, ty=H/2, zoom=1, spin=false, moving=false, last=0, idle=0, raf=0, dead=false, skinOpacity=.93, slow=false, frames=0, spent=0;
   const listeners=[];
+  let immersive=false, previousView=null;
+  const zoomBy=factor=>{zoom=clampBodyZoom(zoom,factor,immersive);nudge();};
   function draw(now) {
     raf=0; if(dead)return;
     const dt=last?Math.min((now-last)/1000,.1):0; last=now;
@@ -90,17 +96,36 @@ export async function createBody(host,{data,meta,fit=1.16}) {
     if(redraw)queue();
   }
 
-  // Sideways drag turns, two fingers zoom. Vertical swipes still scroll the page.
+  // Sideways drag turns, two fingers zoom. In immersive mode vertical drag pans the view;
+  // outside it vertical swipes remain page scrolls.
   const touch=new Map(); let pinch=0;
   canvas.addEventListener('pointerdown',e=>{touch.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);pinch=0;});
   canvas.addEventListener('pointermove',e=>{
     const p=touch.get(e.pointerId); if(!p)return;
-    if(touch.size===1)az-=(e.clientX-p[0])*.012;
+    if(touch.size===1){
+      az-=(e.clientX-p[0])*.012;
+      if(immersive&&host.clientHeight)ty=THREE.MathUtils.clamp(ty+(e.clientY-p[1])*H*fit*zoom/host.clientHeight,-.1*H,1.1*H);
+    }
     touch.set(e.pointerId,[e.clientX,e.clientY]);
-    if(touch.size===2){const [a,b]=[...touch.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom=THREE.MathUtils.clamp(zoom*pinch/d,.2,1.15);pinch=d;}
+    if(touch.size===2){const [a,b]=[...touch.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch&&d>0)zoom=clampBodyZoom(zoom,pinch/d,immersive);pinch=d;}
     nudge();
   });
   for(const t of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(t,e=>{touch.delete(e.pointerId);pinch=0;});
+  canvas.addEventListener('wheel',e=>{
+    if(!immersive)return;
+    e.preventDefault();
+    const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?host.clientHeight:1);
+    zoomBy(Math.exp(THREE.MathUtils.clamp(delta,-250,250)*.002));
+  },{passive:false});
+  canvas.addEventListener('keydown',e=>{
+    if(!immersive)return;
+    if(e.key==='+'||e.key==='=')zoomBy(.88);
+    else if(e.key==='-'||e.key==='_')zoomBy(1.14);
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){az+=(e.key==='ArrowLeft'?1:-1)*.18;nudge();}
+    else if(e.key==='ArrowUp'||e.key==='ArrowDown'){ty=THREE.MathUtils.clamp(ty+(e.key==='ArrowUp'?-1:1)*.05*H,-.1*H,1.1*H);nudge();}
+    else return;
+    e.preventDefault();
+  });
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();api.onlost?.();});
 
   function fade() {
@@ -112,7 +137,14 @@ export async function createBody(host,{data,meta,fit=1.16}) {
   const observer=new ResizeObserver(()=>resize()); observer.observe(host);
   const api={
     canvas,
-    view(name){[az,ty,zoom]=views[name];queue();},
+    view(name){if(views[name]){[az,ty,zoom]=views[name];queue();}},
+    setImmersive(on){
+      on=!!on;if(on===immersive)return;
+      if(on){previousView=[az,ty,zoom];canvas.tabIndex=0;canvas.setAttribute('aria-label','3D 人形示意，拖曳旋轉與上下移動，雙指或滾輪縮放');}
+      else{if(previousView)[az,ty,zoom]=previousView;previousView=null;canvas.removeAttribute('tabindex');canvas.setAttribute('aria-label','3D 人形示意，左右拖曳可旋轉');}
+      immersive=on;touch.clear();pinch=0;resize();
+    },
+    zoomBy,
     spin(on){spin=on;last=0;queue();},
     layer(name,on){({skin,muscle,grid,organs:inner.root})[name].visible=on;fade();queue();},
     organ(name,on){inner.groups[name].visible=on;queue();},

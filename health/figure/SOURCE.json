@@ -1,16 +1,16 @@
 {
   "repository": "DX04L/shared-engines",
-  "revision": "b015fcf6a334b34dc7af067649e37d8fe96226c7",
+  "revision": "4ed08dba79b06655801597919a2572ca2359ecb6",
   "path": "engines/human-body",
-  "version": "1.2.0-candidate",
+  "version": "1.3.0-candidate",
   "files": {
-    "body3d.src.js": "c5ecf7272d8de9d84dffdceb581b4937de82e773",
+    "body3d.src.js": "d06bc2d0d2158141b05b7dde990c3ee6dd5c58de",
     "organs.js": "c268763009a7e886e0355a0910410b97c25fb522",
     "organ-palette.js": "569018b5083f239b9b27af6582033b550ec3ef44"
   },
   "bundle": {
     "path": "../vendor/body3d.v1.js",
-    "blob": "2274406a14674910bd3c4a54dc8b8c9ee9d2aa11",
+    "blob": "a0c2f07510f43901b57e206dcb54a36e6d9f8c3e",
     "three": "0.185.0",
     "esbuild": "0.25.12"
   }
