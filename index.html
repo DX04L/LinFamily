@@ -18,6 +18,13 @@
     } catch (_) {}
   })();
 </script>
+  <link rel="preload" as="script" href="js/vendor/firebase-app-compat.10.8.0.js">
+  <link rel="preload" as="script" href="js/vendor/firebase-auth-compat.10.8.0.js">
+  <link rel="preload" as="script" href="js/vendor/firebase-firestore-compat.10.8.0.js">
+  <link rel="stylesheet" href="js/vendor/gridstack-10.3.1/gridstack.min.css">
+  <link rel="stylesheet" href="js/vendor/gridstack-10.3.1/gridstack-extra.min.css">
+  <script defer src="js/vendor/gridstack-10.3.1/gridstack-all.js"></script>
+  <link rel="preconnect" href="https://clc-dx04.pages.dev">
   <link rel="stylesheet" href="./shared/desktop/dashboard-widgets.v1.css?v=1">
   <link rel="stylesheet" href="css/lf-todos.css?v=14">
   <link rel="stylesheet" href="./shared/desktop/dashboard-todos.v1.css?v=1">
@@ -26,7 +33,7 @@
   <link rel="stylesheet" href="./shared/desktop/desktop-tokens.v1.css?v=1">
   <link rel="stylesheet" href="./shared/desktop/desk-cards.v1.css?v=2">
   <link rel="stylesheet" href="./shared/toolbar/toolbar.v1.css?v=2">
-  <script src="https://linfamily.pages.dev/js/scrollbars.js?v=20261118-1"></script>
+  <script src="js/scrollbars.js?v=20261118-1"></script>
   <script>
     (function lfAppHeight() { // iPhone 主畫面 App 才用：高度＝整個螢幕（直式取長邊、橫式取短邊）
       if (!/iPhone/i.test(navigator.userAgent) || !(navigator.standalone === true || matchMedia('(display-mode: standalone)').matches)) return;
@@ -65,12 +72,14 @@
   </script>
 
   <script src="https://clc-dx04.pages.dev/verse-wait.js?v=20261209-entry2" defer></script>
+  <script defer src="js/desk-merge.js?v=1"></script>
+  <script defer src="js/desk-sync.js?v=1" data-site="lf"></script>
   <script src="js/firebase-config.js?v=1" defer></script>
   <script src="js/offline-desktop-policy.js?v=1" defer></script>
   <script src="shared/snapshot/snapshot.v1.js?v=1" defer></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js" defer></script>
+  <script src="js/vendor/firebase-app-compat.10.8.0.js" defer></script>
+  <script src="js/vendor/firebase-auth-compat.10.8.0.js" defer></script>
+  <script src="js/vendor/firebase-firestore-compat.10.8.0.js" defer></script>
 
   <style>
   /* LF 頂部狀態列固定墨黑（不跟深淺模式、子頁或外站變色） */
@@ -442,6 +451,8 @@
       <button type="button" id="lfAuthBtn" class="lf-btn" title="管理員登入 / 狀態" aria-haspopup="menu" aria-expanded="false"><span id="lfAuthIcon">🔐</span><span id="lfAuthDot" class="lf-dot" hidden></span></button>
       <div id="lfMenu" class="lf-menu" role="menu" hidden>
         <div id="lfMenuHead" class="lf-menu-head">管理員已登入</div>
+        <button type="button" id="desk-sync-open" role="menuitem" data-act="desk-sync">離線桌面</button>
+        <button type="button" role="menuitem" data-act="offline">📖 離線閱讀</button>
         <button type="button" role="menuitem" data-act="switch">🔄 切換 Google 帳號</button>
         <button type="button" role="menuitem" data-act="account"><svg viewBox="-4 -4 72 72" width="1.25em" height="1.25em" aria-hidden="true" style="vertical-align:-0.3em"><path d="M14 22 L18 8 L26 18Z M50 22 L46 8 L38 18Z" fill="#e58aa8"/><ellipse cx="32" cy="35" rx="23" ry="21" fill="#f8c8d8" stroke="#e58aa8" stroke-opacity=".35" stroke-width="1.5"/><circle cx="25" cy="32" r="2.6" fill="#333"/><circle cx="39" cy="32" r="2.6" fill="#333"/><ellipse cx="32" cy="39" rx="2.4" ry="1.8" fill="#555"/><circle cx="19" cy="41" r="3" fill="#f39cb0" opacity=".6"/><circle cx="45" cy="41" r="3" fill="#f39cb0" opacity=".6"/></svg> 我的帳號</button>
         <button type="button" role="menuitem" data-act="theme">🎨 背景主題</button>
@@ -613,7 +624,7 @@
     // ---------- 登入與權限 ----------
     let user = null, role = '', roleUnsub = null, slots = null;
     let offlineRoleVerifiedAt = 0;
-    const clearOfflineDesk = uid => { try { window.CLCLFOfflineDesk?.clear(localStorage,uid); } catch (_) {} };
+    const clearOfflineDesk = uid => { try { window.DeskSync?.clear(uid); window.CLCLFOfflineDesk?.clear(localStorage,uid); } catch (_) {} };
     window.addEventListener('clc-entry-logout', () => { clearSecondBrainSession(); if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; });
     // 重新整理時，登入和權限還在確認（上面蓋著霧面經文）：底下先擺「這台裝置上次看到的主畫面」，
     // 不要先擺預設桌面，霧面底下看到的排列才會跟確認完一樣（2026-12-01）。
@@ -647,6 +658,7 @@
     let authReady = false, checkingSince = Date.now();
     try { if (sessionStorage.getItem('linfamily_entered') === '1') { entered = true; } } catch (_) {}
     function applyRole(r) {
+      performance.mark('lf-role-ready');
       finishAuthWait?.();
       role = r || ''; roleSettled = true;
       if (!role) { lastHome = null; try { localStorage.removeItem(LAST_HOME_KEY); } catch (_) {} } // 登出／沒權限：不留上次的主畫面
@@ -673,7 +685,9 @@
       if (role && entered) window.lfAppWarm?.start(() => apps.filter(a => !(role === 'user' && isOwnSite(a))), lfLink);
     }
     if (!auth) document.documentElement.classList.remove('lf-pending');
+    performance.mark('lf-auth-listener');
     if (auth) auth.onAuthStateChanged(u => {
+      performance.mark('lf-auth-state');
       cozySame = '';
       try { sessionStorage.removeItem('lf_cozy_same'); } catch (_) {}
       window.lfAppWarm?.cozySame(u?.email).then(same => {
@@ -688,6 +702,7 @@
       window.isSuperuser = false;
       authReady = true;
       if (roleUnsub) { roleUnsub(); roleUnsub = null; }
+      window.DeskSync?.stop();
       const priorUid = user?.uid;
       user = u && u.email && u.emailVerified ? u : null;
       offlineRoleVerifiedAt = 0;
@@ -719,7 +734,7 @@
         }).catch(() => {});
         return applyRole('superuser');
       }
-      roleUnsub = db.collection('admin_users').doc(email).onSnapshot(snap => {
+      roleUnsub = db.collection('admin_users').doc(email).onSnapshot({includeMetadataChanges:true},snap => {
         if (user !== signedInUser) return;
         const d = snap.exists ? snap.data() : null;
         // 強制登出（全站設定 → 權限管理）：記號時間比這台裝置登入的時間新 → 立刻登出
@@ -734,7 +749,13 @@
           if (!nextRole) clearOfflineDesk(signedInUser.uid);
         }
         if (nextRole && !nameChecked && !snap.metadata.fromCache) { nameChecked = true; void fillGoogleName(); }
+        // Cache → server confirmation can change metadata alone. Preserve the live desktop.
+        if (roleSettled && role === nextRole && nextRole) {
+          persistOfflineDesk();
+          return;
+        }
         applyRole(nextRole);
+        if (nextRole) persistOfflineDesk();
       }, () => { if (user !== signedInUser) return; applyRole(''); toast('無法確認帳號權限，請檢查網路後再試。'); });
     }, err => {
       authReady = true;
@@ -807,6 +828,8 @@
       const b = e.target.closest('button[data-act]'); if (!b) return;
       const act = b.dataset.act;
       setMenu(false);
+      if (act === 'desk-sync') return window.DeskSync?.open();
+      if (act === 'offline') return location.assign('./offline/');
       if (act === 'logout') { if (confirm(isSuper() ? '確定要登出管理員身分嗎？' : '確定要登出帳號嗎？')) { ++attempt; loginBusy = false; if (user) clearOfflineDesk(user.uid); offlineRoleVerifiedAt=0; if (window.CLCPush) await window.CLCPush.forget(); await auth.signOut(); toast('已登出'); if (window.CLCVault) window.CLCVault.logoutEntry(); /* LF 入口全部登出（DX、YA、SR 的保管箱一起清，2026-12-02） */ } }
       else if (act === 'theme') {
         renderLook();
@@ -929,9 +952,20 @@
       persistOfflineDesk();
       if (slots) { slots.render(); renderNews(); if (!$('panelAll').hidden) renderAll(); }
     }
+    window.addEventListener('online', async () => {
+      const current=user;
+      if (!current || !isSuper() || !roleSettled) return;
+      try {
+        await current.getIdToken(true);
+        if (current===user && isSuper() && roleSettled) {
+          offlineRoleVerifiedAt=Date.now(); persistOfflineDesk();
+        }
+      } catch {}
+    });
     function persistOfflineDesk() {
       if (!role || !user || !entered || !offlineRoleVerifiedAt || auth?.currentUser?.uid !== user.uid) return;
       try {
+        window.DeskSync?.start(auth,db,user,ownerId(),offlineRoleVerifiedAt);
         const items = window.clcSlotGridNormalize(apps).map(a => {
           const {href,newTab}=lfLink(a);return {id:a.id,name:a.name,href,newTab,pos:a.pos};
         });
