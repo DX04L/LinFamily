@@ -14,6 +14,6 @@ npx esbuild health/figure/body3d.src.js --bundle --minify --format=esm --outfile
 
 ## 共用引擎（2027-01-01）
 
-正本：[Human Body Illustration Engine](https://github.com/DX04L/shared-engines/tree/88805897fc08e297ca54a4d12fb172b2322ca7b5/engines/human-body)。本目錄為 build-time vendoring 固定版本，見 `SOURCE.json`。器官配色統一為舊版粉紅心肺、青藍消化／其他器官、淺青骨架；新器官的青藍色是同色系延伸。調整配色或 3D 渲染時先改共用正本再更新本副本及 bundle。LF 的操作抽屜、callout 及登入仍由 App 自己管理，抽屜預設關閉、點選或上拉展開、下拉或再點收起，浮在圖上不擠壓模型。
+正本：[Human Body Illustration Engine](https://github.com/DX04L/shared-engines/tree/b015fcf6a334b34dc7af067649e37d8fe96226c7/engines/human-body)。本目錄為 build-time vendoring 固定版本，見 `SOURCE.json`。還原原版 3D 器官顏色及材質強度；只將半透明皮膚遮罩調為較亮的青藍色，不改不透明皮膚。調整配色或 3D 渲染時先改共用正本再更新本副本及 bundle。LF 的模型選單、callout 及登入仍由 App 自己管理；模型設定移至卡片右上角，點選展開、點外側或再點收起，浮在圖上不擠壓模型。LF 取景 fit=1.07（原 1.16），維持完整人體及指標定位。
 
 本機：bundle 編譯、共享引擎材質與幾何測試、載入／備援／抽屜／器官控制 DOM 測試通過。真實畫面與 WebGL 實機待驗收。重跑 DOM：`npm i --no-save linkedom@0.18.12` 後由 repo 根目錄 `node --test tests/health-figure-drawer.local.cjs`（測試使用合成 DOM 與模擬 3D API，不登入、不使用健康資料）。
