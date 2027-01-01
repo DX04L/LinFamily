@@ -1,16 +1,17 @@
 import {icon} from './icons.js?v=3';
 import {$,render,esc} from './dashboard.js?v=5';
 import {pages} from './pages.js?v=7';
-import {visitsPage} from './visits.js?v=1';
+import {visitsPage} from './visits.js?v=2';
+import {cleanMedications,saveMedications} from './medications-model.js?v=1';
 import {activityPaused,pauseForReading,today,demo,blank,offset,caution} from './model.js?v=4';
 import {createVault} from './vault.js?v=3';
 import {details,mini} from './details.js?v=5';
 import {conversation} from './chat.js?v=5';
 import {plate} from './plate.js?v=3';
 import {listenHost} from './input.js?v=3';
-import {valid,complete} from './schema.js?v=5';
+import {valid,complete} from './schema.js?v=6';
 import {healthConnect,renderActivity} from './health-connect.js?v=1';
-import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=3';
+import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=4';
 import {workspace} from './workspace.js?v=3';
 import {clinic} from './clinic.js?v=6';
 import {weight} from './weight.js?v=3';
@@ -184,6 +185,8 @@ async function run(el){
       const next=structuredClone(base);
       for(const [d,day] of Object.entries(mine.days))if(!next.days[d]){next.days[d]=day;added++;}
       for(const [k,c] of Object.entries(mine.checkups||{}))if(!next.checkups[k]){next.checkups[k]=c;added++;}
+      const medIds=new Set(cleanMedications(next.medications).map(r=>r.id));
+      next.medications=saveMedications(next.medications,cleanMedications(mine.medications).filter(r=>!medIds.has(r.id)));
       if(!Object.keys(next.coach).length)next.coach=mine.coach;
       await cloud.save(base,next);
       vault.lock();app.mode='cloud';app.data=next;close();refresh();

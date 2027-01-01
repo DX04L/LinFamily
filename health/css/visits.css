@@ -10,3 +10,29 @@
   .visit-page .visit-actions{flex:1 1 100%;justify-content:flex-start}
   .visit-page .visit-actions button{white-space:normal;max-width:100%}
 }
+
+/* Medication records: two groups on wide screens, single column on phones. */
+#visit-med-slot,.medications,.med-grid,.med-group,.med-entry,.med-fieldset{min-width:0;max-width:100%}
+#visit-med-slot{grid-column:1/-1}
+.medications{display:grid;gap:var(--gap)}
+.med-title{font-size:18px;margin:2px 0 0}
+.med-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.med-group-head,.med-row-head,.med-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.med-group-head,.med-row-head{justify-content:space-between}
+.med-group-head h3{margin:0}
+.med-row-head b{flex:1;min-width:0;overflow-wrap:anywhere}
+.med-group .med-add{margin:12px 0}
+.medications .med-actions button{min-height:44px;padding:6px 12px;max-width:100%;white-space:normal}
+.medications .med-add button{flex:1 1 auto}
+.medications .med-row{padding:12px 0;border-top:1px solid var(--line)}
+.med-row dl{display:grid;gap:6px;margin:6px 0}
+.med-row dl>div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px;font-size:14px;align-items:baseline}
+.med-row dt{color:var(--sub)}
+.med-row dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.med-drafts{display:grid;gap:12px;margin:12px 0}
+.med-fieldset{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.med-fieldset label{display:grid;gap:4px;min-width:0}
+.med-fieldset .pickrow{display:flex;align-items:center;gap:8px}
+.med-fieldset :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0}
+.med-fieldset textarea{resize:vertical}
+@media(max-width:920px){.med-grid{grid-template-columns:minmax(0,1fr)}}
