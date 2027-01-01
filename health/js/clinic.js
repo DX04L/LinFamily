@@ -4,8 +4,8 @@ import {$, esc, action, pageTop} from './dashboard.js?v=5';
 import {mini, line, notice} from './details.js?v=5';
 import {today} from './model.js?v=4';
 import {connect, level, plausible, readings, same, severeText, support, week722} from './bp.js?v=1';
-import {CATALOG, KINDS, MAIN, STATUS, cleanEvents, cleanReport, reportFiles, referenceFlag, compare, followUps, partDate, putEvent, search, sorted, timeline} from './reports.js?v=3';
-import {reportEditor} from './report-edit.js?v=1';
+import {CATALOG, KINDS, MAIN, STATUS, cleanEvents, cleanReport, reportFiles, referenceFlag, compare, followUps, partDate, putEvent, search, sorted, timeline} from './reports.js?v=4';
+import {reportEditor} from './report-edit.js?v=2';
 import {usedDevices} from './device-page.js?v=3';
 import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=3';
 import {lineChart} from './charts.js?v=3';
@@ -95,14 +95,14 @@ export function clinic(ctx) {
       <div class="bpform"><label>類型<select data-upd="kind">${options(KINDS, update.kind)}</select></label>
       <label>日期（可只填年月）<input data-upd="date" maxlength="10" placeholder="例 2026-12" value="${esc(update.date)}"></label>
       ${linked ? `<label>追蹤進度<select data-upd="status">${options(STATUS, update.status)}</select></label>` : ''}</div>
-      <label>發生了什麼<input data-upd="title" maxlength="60" placeholder="例如：完成某項手術、開始用藥" value="${esc(update.title)}"></label>
-      <label>備註（選填）<textarea data-upd="note" rows="2" maxlength="300" placeholder="醫院、病理結果、下次回診">${esc(update.note)}</textarea></label>
+      <label>發生了什麼<input data-upd="title" maxlength="80" placeholder="例如：完成某項手術、開始用藥" value="${esc(update.title)}"></label>
+      <label>處置方式（選填）<textarea data-upd="note" rows="2" maxlength="300" placeholder="填寫已採取的處置、就診結果或後續安排">${esc(update.note)}</textarea></label>
       <div class="inline">${action('cl-upd-save', '儲存更新', 'primary')}${action('cl-upd-cancel', '取消', 'secondary')}</div></div>`;
     return `<section class="chunk" id="clUpdates">${editing.header("events","狀況更新")}${editing.mode()==="events"?editing.eventRows():`<p>健檢後的手術、就診或用藥變化記在這裡。原始報告不會被改動，AI 助理會以這裡的最新狀況為準。</p>
       ${update ? formHtml() : action('cl-upd-new', '新增更新', 'secondary')}
-      ${list.map(e => `<div class="mealrow"><div><b>${esc(e.title)}</b><small>${esc([when(e), KINDS[e.kind], about(e) && '關於：' + about(e).title].filter(Boolean).join(' · '))}</small>${e.note ? `<small>${esc(e.note)}</small>` : ''}</div></div>`).join('')}`}</section>`;
+      ${list.map(e => `<div class="mealrow"><div><b>${esc(e.title)}</b><small>${esc([when(e), KINDS[e.kind], about(e) && '關於：' + about(e).title].filter(Boolean).join(' · '))}</small>${e.note ? `<small>處置方式：${esc(e.note)}</small>` : ''}</div></div>`).join('')}`}</section>`;
   }
-  const openUpdate = value => { update = {kind: 'other', date: '', title: '', note: '', ...value}; redraw(); $('clUpdates')?.scrollIntoView({block: 'center'}); page().querySelector('[data-upd="title"]')?.focus({preventScroll: true}); };
+  const openUpdate = value => { update = {kind: 'other', date: '', title: '', note: '', ...value}; redraw(); $('clUpdates')?.scrollIntoView({block: 'center'}); page().querySelector(value.finding?'[data-upd="note"]':'[data-upd="title"]')?.focus({preventScroll: true}); };
   function results() {
     const found = search(app.data.checkups, query);
     if (!found) return '';
@@ -154,7 +154,7 @@ export function clinic(ctx) {
         <div class="inline"><button id="cl-photo-submit" class="primary" data-act="cl-photo">AI 辨識照片</button><button class="secondary" data-act="cl-import">${icon('clipboard-list')}PDF／JSON</button>${action('cl-manual', '手動輸入', 'secondary')}</div></section>`}
       ${updates()}
       ${open.length ? `<section class="chunk"><h3>健康追蹤（${open.length}）</h3>${open.map(f => `<div class="follow ${f.status}"><div><b>${esc(f.title)}</b><small>${[f.date.slice(0, 4) + ' 健檢', f.dept, f.due ? f.due + ' 前' : ''].filter(Boolean).map(esc).join(' · ')}</small>${f.advice ? `<details><summary>報告建議</summary><p>${esc(f.advice)}</p></details>` : ''}<button class="link" data-act="cl-upd-new" data-id="${f.report}_${f.id}" aria-label="更新狀況：${esc(f.title)}">更新狀況</button></div>
-        ${f.level === 1 && f.status !== 'done' ? badge('flag', '優先') : ''}<select class="status report-follow-status" data-cl-follow-status="${f.report}_${f.id}" aria-label="追蹤狀態">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===f.status?"selected":""}>${v}</option>`).join("")}</select></div>`).join('')}</section>` : ''}
+        ${f.level === 1 && f.status !== 'done' ? badge('flag', '優先') : ''}<span class="report-follow-choice"><select class="status report-follow-status" data-cl-follow-status="${f.report}_${f.id}" aria-label="追蹤狀態">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===f.status?"selected":""}>${v}</option>`).join("")}</select>${icon("chevron-down")}</span></div>`).join('')}</section>` : ''}
       ${reports.length ? `<section class="chunk"><h3>查詢</h3><label>輸入項目或關鍵字<input id="clQuery" type="search" maxlength="60" placeholder="例如：膽固醇、超音波、2026 異常" value="${esc(query)}"></label><div id="clFound">${results()}</div></section>
       <section class="chunk report-compare-section">${editing.header("compare","逐年比較")}${editing.mode()==="compare"?editing.compareTable():table()}${reports.length === 1 ? '<p>再加入另一年的報告，就會顯示變化。</p>' : ''}</section>
       <section class="chunk report-list-section">${editing.header("list","報告清單")}${editing.mode()==="list"?editing.listRows(r=>originalControls(r,false)):reports.slice().reverse().map(r=>`<div class="mealrow"><div><b>${r.date}</b><small>${esc(r.clinic)} · ${r.items.length} 項</small></div>${originalControls(r)}</div>`).join("")}</section>` : ""}`;
@@ -354,7 +354,7 @@ export function clinic(ctx) {
       case 'cl-status': { const [report, finding] = id.split('_'), order = Object.keys(STATUS);
         return commit(data => { data.checkups = structuredClone(data.checkups); const f = data.checkups[report].findings.find(x => x.id === finding); f.status = order[(order.indexOf(f.status) + 1) % order.length]; }); }
       case 'cl-upd-new': { const [report, finding] = (id || '').split('_'), f = finding && about({report, finding});
-        return openUpdate(f ? {report, finding, status: f.status} : {}); }
+        return openUpdate(f ? {report, finding, status: f.status, title: f.title} : {}); }
       case 'cl-upd-edit': { const e = app.data.events.find(x => x.id === id); return openUpdate({...e, status: about(e)?.status}); }
       case 'cl-upd-cancel': update = null; return redraw();
       case 'cl-upd-save': {

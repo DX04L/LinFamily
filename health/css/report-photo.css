@@ -80,7 +80,13 @@
 .report-edit-confirm h3{margin:0 0 14px;font-size:17px}
 .report-edit-confirm .inline{display:flex;flex-wrap:wrap;gap:8px}
 .report-edit-confirm button{flex:1 1 auto;min-height:44px;padding:8px 12px}
-.report-page .report-follow-status{max-width:100%;min-width:0;font-size:14px}
+.report-page .report-follow-choice{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;min-width:136px;max-width:100%;margin-left:auto}
+.report-page .report-follow-status{appearance:none;-webkit-appearance:none;display:block;width:100%;max-width:100%;min-width:0;min-height:44px;padding:8px 36px 8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--primary);font-size:16px;font-weight:600;cursor:pointer}
+.report-page .report-follow-status:hover{border-color:var(--primary)}
+.report-page .report-follow-status:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.report-page .report-follow-status option{background:var(--white);color:var(--ink)}
+.report-page .report-follow-choice>.ico{position:absolute;right:12px;width:18px;height:18px;pointer-events:none;color:var(--primary)}
+.report-disposition{display:block;color:var(--sub);margin-top:4px}
 #page>.report-page>.report-compare-section,#page>.report-page>.report-list-section:has(.report-list-edit){grid-column:1/-1}
 @media(max-width:920px){
   .report-page .report-inline{min-height:36px;font-size:16px}
@@ -88,4 +94,22 @@
   .report-edit-actions .primary{min-height:44px}
   .report-edit-dates .report-edit-meta{min-width:0}
   .report-follow-status{flex-shrink:0}
+}
+
+/* Report screen typography: no body text, annotation, form field or action below 12pt (16 CSS px). */
+#page .report-page{font-size:12pt;line-height:1.5}
+#page .report-page :is(div,p,span,small,b,strong,em,i,label,input,button,select,option,textarea,summary,dt,dd,th,td,a,li,code){font-size:max(12pt,1em)}
+#page .report-page h3{font-size:18px}
+#page .report-page h4{font-size:12pt}
+.report-edit-confirm :is(button,p,small,label){font-size:12pt}
+#page .report-page .report-photo-picker .pi-name{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){
+  #page .report-page .report-follow-choice{margin-left:auto}
+  #page .report-page .report-compare-values>div{padding-inline:6px}
+}
+
+/* Match the same text floor for the shared controls while the report screen is active. */
+body:has(#page:not([hidden]) .report-page) :is(nav.tabs button,#date span,.brand small,.headtools .ask,footer,#vx-menu button,#vx-menu small,#vx-menu .vx-account,#visit-reminder button,#toast){font-size:12pt}
+@media(max-width:420px){
+  body:has(#page:not([hidden]) .report-page) .headtools .ask span{display:none}
 }
