@@ -1,4 +1,4 @@
-// Vital-X 3D body. Source of ../vendor/body3d.v1.js — rebuild with the command in ./README.md.
+// Shared 3D body illustration engine. Build-time consumer supplies mesh data and metadata.
 // The figure is a fixed illustration: it never changes with the user's data.
 import * as THREE from 'three';
 import {LineSegments2} from 'three/examples/jsm/lines/LineSegments2.js';
@@ -8,9 +8,13 @@ import {organs} from './organs.js';
 
 export async function createBody(host,{data,meta}) {
   if(typeof DecompressionStream==='undefined')throw Error('no gzip');
-  const CFG=await (await fetch(meta)).json(), res=await fetch(data);
-  if(!res.ok)throw Error('model '+res.status);
-  let raw=await res.arrayBuffer();
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
+  let CFG, raw;
+  try {
+    const [metaRes,res]=await Promise.all([fetch(meta,{signal:controller.signal}),fetch(data,{signal:controller.signal})]);
+    if(!metaRes.ok||!res.ok)throw Error('model '+metaRes.status+'/'+res.status);
+    [CFG,raw]=await Promise.all([metaRes.json(),res.arrayBuffer()]);
+  } finally {clearTimeout(timer);}
   // A server may already have undone the gzip layer.
   if(new Uint8Array(raw,0,2).join()==='31,139')raw=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const get=(k,T)=>new T(raw.slice(CFG.meta[k][0],CFG.meta[k][0]+CFG.meta[k][1]));
@@ -68,7 +72,7 @@ export async function createBody(host,{data,meta}) {
     const w=host.clientWidth,h=host.clientHeight; if(!w||!h)return;
     const span=H*1.16*zoom, dist=span/2/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
     camera.position.set(Math.sin(az)*dist,ty,Math.cos(az)*dist); camera.lookAt(0,ty,0); camera.updateMatrixWorld();
-    renderer.render(scene,camera);
+    try {renderer.render(scene,camera);} catch(error) {api.onlost?.(error);return;}
     listeners.forEach(f=>f());
     if(active)queue();else last=0;
   }
@@ -115,7 +119,7 @@ export async function createBody(host,{data,meta}) {
       return {x:(p.x+1)/2*host.clientWidth,y:(1-p.y)/2*host.clientHeight};
     },
     onframe(f){listeners.push(f);queue();},
-    dispose(){dead=true;observer.disconnect();renderer.dispose();canvas.remove();}
+    dispose(){if(dead)return;dead=true;if(raf)cancelAnimationFrame(raf);observer.disconnect();renderer.dispose();canvas.remove();}
   };
   resize();
   return api;

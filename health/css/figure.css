@@ -10,9 +10,21 @@
 
 .fig-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:pan-y;cursor:grab;z-index:0}
 .fig-canvas:active{cursor:grabbing}
-.twin.is3d .visual{min-height:560px;margin-top:-10px}
+.twin:is(.is3d,.fig-pending,.fig-fallback) .visual{min-height:560px;margin-top:-10px}
+#avatar[hidden],.fig-status[hidden],.fig-drawer[hidden]{display:none!important}
+.fig-pending #avatar,.fig-pending .fig-canvas,.fig-pending #signals{visibility:hidden}
+.fig-status{position:absolute;inset:0;display:grid;place-items:center;color:#87ddf0;font-size:14px;pointer-events:none;z-index:1}
+.fig-fallback .fig-status{inset:auto 0 6px;display:block;text-align:center;font-size:12px}
+.fig-drawer-slot{min-height:44px}
+.fig-drawer-slot[hidden]{display:none}
+.fig-drawer{position:relative;z-index:3;padding:0 14px 4px;display:flex;justify-content:center}
+.fig-handle{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid #27728a99;border-radius:999px;background:#051d30ed;color:#bfeefa;font-size:13px;font-weight:600;touch-action:none;cursor:pointer}
+.fig-handle span{width:9px;height:9px;border:solid #87ddf0;border-width:2px 0 0 2px;transform:translateY(2px) rotate(45deg)}
+.fig-handle[aria-expanded=true] span{transform:translateY(-2px) rotate(225deg)}
 .twin.is3d .signal{z-index:1;pointer-events:none}
-.fig-bar{position:relative;z-index:2;display:grid;gap:8px;padding:8px 14px 4px}
+.fig-bar{position:absolute;inset:auto 12px calc(100% + 4px);z-index:2;display:grid;gap:10px;padding:14px 10px;background:#051d30f5;border:1px solid #27728a99;border-radius:18px;box-shadow:0 12px 28px #0006;max-height:min(300px,48vh);overflow:auto;animation:fig-rise .18s ease-out}
+.fig-bar[hidden]{display:none}
+@keyframes fig-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .fig-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
 .fig-row[hidden]{display:none}
 .fig-chip{min-height:36px;min-width:44px;padding:0 11px;border-radius:999px;border:1px solid #27728a99;background:#051d30cc;color:#bfeefa;font-size:13px;font-weight:600}
@@ -20,4 +32,4 @@
 .fig-skin{display:flex;align-items:center;gap:6px;font-size:13px;color:#bfeefa}
 .fig-skin input{width:96px;accent-color:#52edff}
 .fig-organs small{font-size:12px;color:#87ddf0}
-@media(max-width:795px){.twin.is3d .visual{min-height:0;height:min(130vw,600px);max-height:none}}
+@media(max-width:795px){.twin:is(.is3d,.fig-pending,.fig-fallback) .visual{min-height:0;height:min(130vw,600px);max-height:none}}
