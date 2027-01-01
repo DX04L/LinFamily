@@ -76,7 +76,7 @@ export const partDate = value => typeof value === 'string' && /^\d{4}(-\d\d(-\d\
 export function cleanEvents(raw) {
   const seen = new Set();
   return rows(raw).slice(0, 200).map(e => {
-    const id = ident(e?.id), title = text(e?.title, 60), report = ident(e?.report), finding = ident(e?.finding);
+    const id = ident(e?.id), title = text(e?.title, 80), report = ident(e?.report), finding = ident(e?.finding);
     if (!id || !title || seen.has(id)) return null;
     seen.add(id);
     return {id, date: partDate(e.date), kind: Object.hasOwn(KINDS, e.kind) ? e.kind : 'other', title, note: text(e.note, 300), added: day(e.added), ...(report && finding ? {report, finding} : {})};

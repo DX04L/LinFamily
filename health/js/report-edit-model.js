@@ -1,5 +1,5 @@
 // Report corrections are isolated from immutable original-file pointers.
-import {CATALOG,cleanReport,cleanEvents,reportFiles,referenceFlag} from './reports.js?v=3';
+import {CATALOG,cleanReport,cleanEvents,reportFiles,referenceFlag} from './reports.js?v=4';
 import {addWeight,removeWeights,weightDay,weightRows} from './measurements.js?v=1';
 const DASH=['weight','height','waist','ldl','hdl','tg','tc','fast','a1c'];
 const values=report=>Object.fromEntries(report.items.filter(x=>DASH.includes(x.key)&&x.value!==null&&x.unit.toLowerCase()===CATALOG[x.key][1].toLowerCase()).map(x=>[x.key,x.value]));

@@ -2,7 +2,7 @@
 import {GOALS, cleanBoard, cleanGoals, ident, text} from './board.js?v=1';
 import {cleanVisits} from './visits-model.js?v=1';
 import {cleanMedications} from './medications-model.js?v=1';
-import {cleanEvents, cleanReport} from './reports.js?v=3';
+import {cleanEvents, cleanReport} from './reports.js?v=4';
 import {cleanDevices} from './devices.js?v=1';
 import {plausible} from './bp.js?v=1';
 import {fields} from './model.js?v=4';
