@@ -1,6 +1,6 @@
 import {icon} from './icons.js?v=3';
 import {glance,level} from './bp.js?v=1';
-import {followUps,sorted} from './reports.js?v=1';
+import {followUps,sorted} from './reports.js?v=3';
 import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=4';
 
 import {dailyEnergy} from './daily-diet.js?v=2';
@@ -91,7 +91,7 @@ function vitals(data,date,p) {
   const tile=(act,label,value,unit,state)=>`<button class="tile" data-act="${act}"><span>${label}</span><b>${value??'—'}<small>${value==null?'':unit}</small></b>${state?`<em class="badge ${state[0]}">${state[1]}</em>`:''}</button>`;
   $('vitals').innerHTML=tile('checkup','LDL',p.ldl,'mg/dL',flagged('ldl',p.ldl))+tile('checkup','HbA1c',p.a1c,'%',flagged('a1c',p.a1c))+
     tile('profile','BMI',bmi,'',bmi?(bmi>=24?['high',bmi>=27?'肥胖':'過重']:bmi<18.5?['high','過輕']:['ok','正常']):null)+
-    (open.length?`<button class="followbar" data-act="checkup">${icon('calendar-clock')}<span><b>${open.length} 項健檢追蹤未完成</b><small>${esc(open[0].title)}</small></span>${icon('chevron-right')}</button>`:'');
+    (open.length?`<button class="followbar" data-act="checkup">${icon('calendar-clock')}<span><b>${open.length} 項健康追蹤未完成</b><small>${esc(open[0].title)}</small></span>${icon('chevron-right')}</button>`:'');
 }
 export function tip(day,p) {
   const t=totals(day);

@@ -1,6 +1,6 @@
 import {icon} from './icons.js?v=3';
-import {$,render,esc} from './dashboard.js?v=5';
-import {pages} from './pages.js?v=7';
+import {$,render,esc} from './dashboard.js?v=6';
+import {pages} from './pages.js?v=8';
 import {visitsPage} from './visits.js?v=2';
 import {cleanMedications,saveMedications} from './medications-model.js?v=1';
 import {activityPaused,pauseForReading,today,demo,blank,offset,caution} from './model.js?v=4';
@@ -9,11 +9,11 @@ import {details,mini} from './details.js?v=5';
 import {conversation} from './chat.js?v=5';
 import {plate} from './plate.js?v=3';
 import {listenHost} from './input.js?v=3';
-import {valid,complete} from './schema.js?v=6';
+import {valid,complete} from './schema.js?v=7';
 import {healthConnect,renderActivity} from './health-connect.js?v=1';
 import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=4';
 import {workspace} from './workspace.js?v=3';
-import {clinic} from './clinic.js?v=6';
+import {clinic} from './clinic.js?v=7';
 import {weight} from './weight.js?v=3';
 import {devicePage} from './device-page.js?v=3';
 import {ownerDevices} from './devices.js?v=1';
@@ -152,6 +152,7 @@ async function unlock(key){
 }
 async function run(el){
   const key=el.dataset.act, id=el.dataset.id;
+  if(ctx.clinic.hasEdits()&&!key.startsWith('cl-re-')&&key!=='cl-file'&&!await ctx.clinic.confirmEdits())return;
   if(router.isPage(key))return router.go(key);
   if(key.startsWith('vault-'))return unlock(key.slice(6));
   if(key.startsWith('ws-'))return ctx.workspace.run(key,id,el);

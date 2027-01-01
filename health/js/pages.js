@@ -5,6 +5,7 @@ export function pages(ctx){
   const routes=['ledger','plan','bp','checkup','visits','weight','devices','profile','week','port','heart','energy'];
   const isPage=key=>routes.includes(key);
   const page=$('page');
+  let lastHash=location.hash,handlingHistory=false;
   function draw(){
     const hash=location.hash.slice(1);
     const key=isPage(hash)?hash:'home';
@@ -43,16 +44,26 @@ export function pages(ctx){
     details({...ctx,show},key);
   }
   function enter(){
-    ctx.close();draw();window.scrollTo(0,0);
+    lastHash=location.hash;ctx.close();draw();window.scrollTo(0,0);
     page.querySelector('h1')?.focus({preventScroll:true});
   }
-  function go(key){
+  async function go(key){
     const next=key==='home'?'':'#'+key;
+    if(ctx.clinic.hasEdits()&&next!==location.hash&&!await ctx.clinic.confirmEdits())return false;
     if(location.hash!==next)history.pushState(null,'',location.pathname+location.search+next);
-    enter();
+    enter();return true;
   }
-  window.addEventListener('popstate',enter);
-  window.addEventListener('hashchange',enter);
+  async function historyEnter(){
+    if(handlingHistory)return;
+    if(ctx.clinic.hasEdits()&&location.hash!==lastHash){
+      const target=location.hash;handlingHistory=true;
+      history.replaceState(null,'',location.pathname+location.search+lastHash);
+      try{if(await ctx.clinic.confirmEdits()){history.replaceState(null,'',location.pathname+location.search+target);enter();}}
+      finally{handlingHistory=false;}
+    }else enter();
+  }
+  window.addEventListener('popstate',historyEnter);
+  window.addEventListener('hashchange',historyEnter);
   page.addEventListener('click',e=>{if(e.target.closest('[data-act="overview"]'))go('home');});
   return {go,isPage,draw};
 }
