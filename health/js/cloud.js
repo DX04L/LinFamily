@@ -1,6 +1,6 @@
 // Google sign-in and Firestore storage. Each account has its own record.
 // The three owner accounts are one person, so they share users/darren (DEV-GUIDE, Owner aliases).
-// Documents: main, m-YYYY-MM (that month's days) and c-<report id>. Each carries a rev checked in a transaction.
+// Documents: main, m-YYYY-MM, c-<report id> and reserved c-vx-visit-index. Each uses a transaction revision.
 const CDN = 'https://www.gstatic.com/firebasejs/10.8.0/';
 const PART = 850000;
 export const recordOf = (uid, owner) => owner ? 'darren' : uid;
@@ -34,14 +34,17 @@ export async function signIn() {
 export function split(data) {
   const docs = {main: Object.fromEntries(PARTS.filter(k => data[k] !== undefined).map(k => [k, data[k]]))};
   for (const [date, day] of Object.entries(data.days)) (docs['m-' + date.slice(0, 7)] ??= {days: {}}).days[date] = day;
-  for (const [id, report] of Object.entries(data.checkups || {})) docs['c-' + id] = report;
+  for (const [id, report] of Object.entries(data.checkups || {})) if(id!=='vx-visit-index') docs['c-' + id] = report;
+  // Reserved compatible document ID under existing owner-only health rules. Older clients ignore it as a non-report, so their main writes cannot erase visits.
+  if(Array.isArray(data.visits)&&data.visits.length) docs['c-vx-visit-index']={visits:data.visits};
   return docs;
 }
 export function join(docs) {
   const data = {coach: {}, ...docs.main, days: {}, checkups: {}};
   for (const [id, body] of Object.entries(docs)) {
     if (id.startsWith('m-')) Object.assign(data.days, body.days);
-    if (id.startsWith('c-')) data.checkups[id.slice(2)] = body;
+    if (id==='c-vx-visit-index') data.visits=body?.visits;
+    else if (id.startsWith('c-')) data.checkups[id.slice(2)] = body;
   }
   return data;
 }

@@ -2,13 +2,13 @@ import {details} from './details.js?v=5';
 import {$,pageTop} from './dashboard.js?v=5';
 
 export function pages(ctx){
-  const routes=['ledger','plan','bp','checkup','weight','devices','profile','week','port','heart','energy'];
+  const routes=['ledger','plan','bp','checkup','visits','weight','devices','profile','week','port','heart','energy'];
   const isPage=key=>routes.includes(key);
   const page=$('page');
   function draw(){
     const hash=location.hash.slice(1);
     const key=isPage(hash)?hash:'home';
-    const tab=['port','heart','energy'].includes(key)?'ledger':['week','profile','weight','devices','bp'].includes(key)?'home':key;
+    const tab=['port','heart','energy'].includes(key)?'ledger':['week','profile','weight','devices','bp'].includes(key)?'home':key==='visits'?'checkup':key;
     document.querySelectorAll('#vx-menu [data-act]').forEach(b=>{
       if(b.dataset.act===key)b.setAttribute('aria-current','page');
       else b.removeAttribute('aria-current');
@@ -19,10 +19,11 @@ export function pages(ctx){
       else b.removeAttribute('aria-current');
     });
     page.hidden=key==='home';
-    const wide=['ledger','plan','bp','checkup','weight','devices'].includes(key);
+    const wide=['ledger','plan','bp','checkup','visits','weight','devices'].includes(key);
     page.classList.toggle('wide',wide);
     if(!['ledger','plan'].includes(key))ctx.workspace.leave();
     if(!['bp','checkup'].includes(key))ctx.clinic.leave();
+    if(key!=='visits')ctx.visits.leave();
     if(key!=='weight')ctx.weight.leave();
     if(key!=='devices')ctx.devices.leave();
     document.body.classList.toggle('subpage',!page.hidden);
@@ -31,6 +32,7 @@ export function pages(ctx){
     if(page.hidden)return;
     if(key==='ledger'||key==='plan')return ctx.workspace.draw(key);
     if(key==='bp'||key==='checkup')return ctx.clinic.draw(key);
+    if(key==='visits')return ctx.visits.draw();
     if(key==='weight')return ctx.weight.draw();
     if(key==='devices')return ctx.devices.draw();
     const show=(title,body,buttons='')=>{

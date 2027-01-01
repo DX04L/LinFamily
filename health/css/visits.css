@@ -1,0 +1,5 @@
+#visit-reminder:not([hidden]){margin:10px 0}#visit-reminder button{color:var(--primary);text-align:left}
+.visit-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.visit-fields label{min-width:0}.visit-fields input{width:100%;min-width:0}
+.visit-row{gap:10px;align-items:center;flex-wrap:wrap}.visit-row>div:first-child{flex:1;min-width:150px}.visit-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.visit-actions button{padding:6px 9px;min-height:40px}
+.visit-highlight{color:var(--primary);font-weight:700}.report-visit{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.report-visit label{min-width:0}.report-visit .pickrow{margin-bottom:5px}
+@media(max-width:480px){.visit-fields label:nth-child(n+3){grid-column:1/-1}.visit-actions{justify-content:flex-start}}
