@@ -1,14 +1,13 @@
-// Holographic anatomy illustration palette. The colours describe display layers, not health status.
-// Heart/lung/liver and skeletal cyan come from the original Vital-X SVG.
+// Original 3D anatomy layer palette (colour is illustrative, not health status).
 export const organPalette=Object.freeze({
-  brain:0x54e6ff,
-  lung:0xfb6888,
-  heart:0xff537b,
-  airway:0x7af4ff,
-  liver:0x2eeaff,
-  stomach:0x54e6ff,
-  bowel:0x7beeff,
-  intestine:0x2eeaff,
-  urinary:0x54e6ff,
-  bone:0xb5faff
+  brain:0xd9a6ff,
+  lung:0x6fc8ff,
+  heart:0xff5a7e,
+  airway:0x6fc8ff,
+  liver:0xc98a5a,
+  stomach:0xffb257,
+  bowel:0xe9a37a,
+  intestine:0xffc7a0,
+  urinary:0xc77dff,
+  bone:0xcfeeff
 });

@@ -9,17 +9,14 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}};
 const chip=(key,label)=>`<button type="button" class="fig-chip" data-layer="${key}" aria-pressed="${!!state[key]}">${label}</button>`;
 function controls(body) {
   const drawer=document.createElement('div'); drawer.className='fig-drawer';
-  drawer.innerHTML='<button class="fig-handle" type="button" aria-controls="fig-controls" aria-expanded="false"><span aria-hidden="true"></span>模型設定</button><div class="fig-bar" id="fig-controls" hidden></div>';
+  drawer.innerHTML='<button class="fig-handle" type="button" aria-controls="fig-controls" aria-expanded="false" aria-label="模型設定" title="模型設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#08263a"/><circle cx="15" cy="12" r="2" fill="#08263a"/><circle cx="10" cy="18" r="2" fill="#08263a"/></svg></button><div class="fig-bar" id="fig-controls" hidden></div>';
   const handle=drawer.querySelector('.fig-handle'), bar=drawer.querySelector('.fig-bar');
   const setOpen=open=>{handle.setAttribute('aria-expanded',String(open));bar.hidden=!open;};
-  let startY=null, dragged=false;
-  handle.addEventListener('pointerdown',e=>{if(e.button!==0)return;startY=e.clientY;dragged=false;handle.setPointerCapture(e.pointerId);});
-  handle.addEventListener('pointerup',e=>{if(startY===null)return;const dy=e.clientY-startY;startY=null;if(Math.abs(dy)>=25){dragged=true;setOpen(dy<0);}});
-  handle.addEventListener('pointercancel',()=>{startY=null;dragged=false;});
-  handle.addEventListener('click',e=>{if(dragged&&e.detail!==0){dragged=false;return;}dragged=false;setOpen(bar.hidden);});
+  handle.addEventListener('click',()=>setOpen(bar.hidden));
+  twin.addEventListener('pointerdown',e=>{if(!drawer.contains(e.target))setOpen(false);});
   drawer.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bar.hidden){e.preventDefault();setOpen(false);handle.focus();}});
-  bar.innerHTML=`<div class="fig-row" role="group" aria-label="視角">${[['ref','原角度'],['front','正面'],['side','側面'],['back','背面'],['face','臉部']].map(([v,l])=>`<button type="button" class="fig-chip" data-view="${v}">${l}</button>`).join('')}<button type="button" class="fig-chip" data-spin aria-pressed="false">旋轉</button></div>
-    <div class="fig-row" role="group" aria-label="圖層">${chip('muscle','肌肉線')}${chip('grid','網格')}${chip('organs','器官')}<label class="fig-skin">皮膚<input type="range" min="0" max="100" value="${state.skin}"></label></div>
+  bar.innerHTML=`<div class="fig-row fig-views" role="group" aria-label="視角">${[['ref','原角度'],['front','正面'],['side','側面'],['back','背面'],['face','臉部']].map(([v,l])=>`<button type="button" class="fig-chip" data-view="${v}">${l}</button>`).join('')}<button type="button" class="fig-chip" data-spin aria-pressed="false">旋轉</button></div>
+    <div class="fig-row fig-layers" role="group" aria-label="圖層">${chip('muscle','肌肉線')}${chip('grid','網格')}${chip('organs','器官')}<label class="fig-skin">皮膚<input type="range" min="0" max="100" value="${state.skin}"></label></div>
     <div class="fig-row fig-organs" role="group" aria-label="器官種類" ${state.organs?'':'hidden'}>${chip('brain','腦')}${chip('chest','心肺')}${chip('digest','消化')}${chip('urinary','泌尿')}${chip('bones','骨架')}<small>器官為示意圖</small></div>`;
   const spin=bar.querySelector('[data-spin]');
   const turn=on=>{spin.setAttribute('aria-pressed',on);body.spin(on);};
@@ -72,8 +69,8 @@ async function start() {
   let body, drawer, stopFollow, failed=false;
   const fail=error=>{if(failed)return;failed=true;stopFollow?.();drawer?.remove();body?.dispose();fallback(error);};
   try {
-    const {createBody}=await import('../vendor/body3d.v1.js?v=3');
-    body=await createBody(visual,{data:'art/body3d.v1.bin?v=1',meta:'art/body3d.v1.json?v=1'});
+    const {createBody}=await import('../vendor/body3d.v1.js?v=4');
+    body=await createBody(visual,{data:'art/body3d.v1.bin?v=1',meta:'art/body3d.v1.json?v=1',fit:1.07});
     body.onlost=fail;
     drawer=controls(body); drawer.hidden=true;
     stopFollow=follow(body);

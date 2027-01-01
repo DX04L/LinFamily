@@ -6,7 +6,7 @@ import {LineSegmentsGeometry} from 'three/examples/jsm/lines/LineSegmentsGeometr
 import {LineMaterial} from 'three/examples/jsm/lines/LineMaterial.js';
 import {organs} from './organs.js';
 
-export async function createBody(host,{data,meta}) {
+export async function createBody(host,{data,meta,fit=1.16}) {
   if(typeof DecompressionStream==='undefined')throw Error('no gzip');
   const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
   let CFG, raw;
@@ -29,7 +29,10 @@ export async function createBody(host,{data,meta}) {
   const VS=`attribute float cr; varying vec3 n,v; varying float c; void main(){vec4 m=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=-m.xyz; c=cr; gl_Position=projectionMatrix*m;}`;
   const fill=new THREE.ShaderMaterial({vertexShader:VS,transparent:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,uniforms:{op:{value:.93}},
     fragmentShader:`uniform float op; varying vec3 n,v; void main(){float d=abs(dot(normalize(n),normalize(v))); float l=max(dot(normalize(n),normalize(vec3(-.35,.45,.8))),0.);
-    gl_FragColor=vec4(vec3(.0018,.026,.033)+vec3(.001,.048,.055)*l*l+vec3(.001,.035,.04)*(1.-d),op);
+    vec3 solid=vec3(.0018,.026,.033)+vec3(.001,.048,.055)*l*l+vec3(.001,.035,.04)*(1.-d);
+    // Bright cyan glass only when the skin is translucent; the original opaque skin and organs are unchanged.
+    vec3 glass=vec3(.025,.20,.27)+vec3(.012,.14,.16)*l*l+vec3(.02,.10,.13)*(1.-d);
+    gl_FragColor=vec4(mix(glass,solid,smoothstep(.30,.86,op)),op);
     #include <colorspace_fragment>
     }`});
   const rim=new THREE.ShaderMaterial({vertexShader:VS,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{k:{value:1}},
@@ -70,7 +73,7 @@ export async function createBody(host,{data,meta}) {
     if(!active)frames=spent=0;else{spent+=dt;if(++frames===20){if(spent>.68)slow=true;frames=spent=0;}}
     const low=active&&slow; if(low!==moving){moving=low;resize(false);}
     const w=host.clientWidth,h=host.clientHeight; if(!w||!h)return;
-    const span=H*1.16*zoom, dist=span/2/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+    const span=H*THREE.MathUtils.clamp(fit,1.05,1.3)*zoom, dist=span/2/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
     camera.position.set(Math.sin(az)*dist,ty,Math.cos(az)*dist); camera.lookAt(0,ty,0); camera.updateMatrixWorld();
     try {renderer.render(scene,camera);} catch(error) {api.onlost?.(error);return;}
     listeners.forEach(f=>f());

@@ -12,7 +12,7 @@ function setup(){
   const pending=new Promise((res,rej)=>{resolveModel=res;rejectModel=rej;});
   const body={view:x=>actions.push(['view',x]),spin:x=>actions.push(['spin',x]),layer:(k,x)=>actions.push([k,x]),organ:(k,x)=>actions.push([k,x]),skin:x=>actions.push(['skin',x]),anchor:()=>({x:100,y:120}),onframe:f=>callbacks.push(f),dispose:()=>actions.push(['dispose'])};
   const ctx={document,console:{warn(){}},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},IntersectionObserver:class{constructor(f){seen=f}observe(){}disconnect(){}},MutationObserver:class{observe(){}disconnect(){}},importBody:async()=>({createBody:()=>pending})};
-  vm.runInNewContext(src.replace("import('../vendor/body3d.v1.js?v=3')","importBody()"),ctx);
+  vm.runInNewContext(src.replace("import('../vendor/body3d.v1.js?v=4')","importBody()"),ctx);
   return {document,window,body,callbacks,actions,seen:()=>seen([{isIntersecting:true}]),resolve:()=>resolveModel(body),reject:()=>rejectModel(Error('test failed')),saved};
 }
 test('3D loading does not display or download old SVG; drawer opens only after actual first frame',async()=>{
@@ -30,10 +30,9 @@ test('3D loading does not display or download old SVG; drawer opens only after a
   d.querySelector('[data-layer=brain]').click();assert.equal(d.querySelector('[data-layer=brain]').getAttribute('aria-pressed'),'false');
   d.querySelector('[data-view=side]').click();assert.ok(x.actions.some(a=>a[0]==='view'&&a[1]==='side'));
   handle.click();assert.equal(bar.hidden,true);
-  handle.setPointerCapture=()=>{};
-  const pointer=(name,y)=>{let e=new x.window.Event(name,{bubbles:true});Object.assign(e,{button:0,clientY:y,pointerId:1});handle.dispatchEvent(e)};
-  pointer('pointerdown',100);pointer('pointerup',60);assert.equal(bar.hidden,false);
-  pointer('pointerdown',100);pointer('pointerup',140);assert.equal(bar.hidden,true);
+  assert.ok(d.querySelector('.twinhead').contains(handle));assert.equal(d.querySelector('.twinhead [data-act=info]'),null);
+  handle.click();assert.equal(bar.hidden,false);
+  d.querySelector('.visual').dispatchEvent(new x.window.Event('pointerdown',{bubbles:true}));assert.equal(bar.hidden,true);
   assert.match(css,/\.fig-bar\{position:absolute/);
   assert.match(css,/\.fig-bar\[hidden\]\{display:none\}/);
 });
