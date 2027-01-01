@@ -11,6 +11,5 @@
 <mask id="m"><path fill="url(#fade)" d="M0 0h600v560H0z"/></mask>
 </defs>
 <g mask="url(#m)" stroke="none" fill="url(#traces)"><path d="M0 0h300v560H0z"/><path transform="translate(600 0) scale(-1 1)" d="M0 0h300v560H0z"/></g>
-<path stroke="#70faff" stroke-width="2" d="M15 89V62h28m542 27V62h-28M15 500v27h28m542-27v27h-28"/>
 <path d="M242 0v47l28 28v331l-28 28v80m116-514v47l-28 28v331l28 28v80" opacity=".25"/>
 </svg>

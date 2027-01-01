@@ -10,7 +10,19 @@
 
 .fig-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:pan-y;cursor:grab;z-index:0}
 .fig-canvas:active{cursor:grabbing}
-.twin:is(.is3d,.fig-pending,.fig-fallback) .visual{min-height:560px;margin-top:-10px}
+.twin:is(.is3d,.fig-pending,.fig-fallback) .visual{min-height:560px;margin-top:12px}
+.twin .twinhead{position:absolute;inset:8px 12px auto;display:flex;align-items:center;justify-content:space-between;padding:0;height:44px;z-index:5;pointer-events:none}
+.twin .twinhead button{pointer-events:auto}
+.twin .fig-handle{flex:none}
+.twin #avatar{height:96%;top:2%}
+html.fig-immersive{overflow:hidden}
+.twin.fig-immersive{position:fixed;inset:0;z-index:1000;width:100%;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;display:flex;box-shadow:none}
+.twin.fig-immersive .twinhead{top:calc(env(safe-area-inset-top) + 8px);left:calc(env(safe-area-inset-left) + 12px);right:calc(env(safe-area-inset-right) + 12px)}
+.twin.fig-immersive .visual{flex:1;min-height:0;height:auto;max-height:none;margin:calc(env(safe-area-inset-top) + 12px) 0 calc(env(safe-area-inset-bottom) + 12px);pointer-events:auto}
+.twin.fig-immersive .fig-canvas{touch-action:none;outline-offset:-3px}
+.twin.fig-immersive #signals,.twin.fig-immersive .weight,.twin.fig-immersive .base{display:none}
+.twin.fig-immersive .fig-bar{max-height:min(400px,65dvh)}
+
 #avatar[hidden],.fig-status[hidden],.fig-drawer[hidden]{display:none!important}
 .fig-pending #avatar,.fig-pending .fig-canvas,.fig-pending #signals{visibility:hidden}
 .fig-status{position:absolute;inset:0;display:grid;place-items:center;color:#87ddf0;font-size:14px;pointer-events:none;z-index:1}
@@ -21,7 +33,7 @@
 .fig-handle{display:grid;place-items:center;width:44px;height:40px;border:1px solid transparent;border-radius:10px;background:transparent;color:#bfeefa;cursor:pointer}
 .fig-handle[aria-expanded=true]{background:#0c5263;border-color:#27728a99;color:#fff}
 .twin.is3d .signal{z-index:1;pointer-events:none}
-.fig-bar{position:absolute;inset:calc(100% + 4px) 12px auto;z-index:4;display:grid;gap:6px;padding:9px;background:#051d30f5;border:1px solid #27728a99;border-radius:14px;box-shadow:0 12px 28px #0006;max-height:min(300px,48vh);overflow:auto;animation:fig-rise .18s ease-out;pointer-events:auto}
+.fig-bar{position:absolute;inset:calc(100% + 4px) 0 auto;z-index:4;display:grid;gap:6px;padding:9px;background:#051d30f5;border:1px solid #27728a99;border-radius:14px;box-shadow:0 12px 28px #0006;max-height:min(300px,48vh);overflow:auto;animation:fig-rise .18s ease-out;pointer-events:auto}
 .fig-bar[hidden]{display:none}
 @keyframes fig-rise{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 .fig-row{display:grid;gap:4px;align-items:center}
@@ -36,4 +48,4 @@
 .fig-skin{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:#bfeefa;min-height:32px;padding-inline:4px}
 .fig-skin input{flex:1;min-width:0;width:auto;accent-color:#52edff}
 .fig-organs small{font-size:12px;color:#87ddf0}
-@media(max-width:795px){.twin:is(.is3d,.fig-pending,.fig-fallback) .visual{min-height:0;height:min(134vw,620px);max-height:none}}
+@media(max-width:795px){.twin:not(.fig-immersive):is(.is3d,.fig-pending,.fig-fallback) .visual{min-height:0;height:min(142vw,660px);max-height:none}}
