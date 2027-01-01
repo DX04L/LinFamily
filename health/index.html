@@ -9,16 +9,17 @@
   <link rel="stylesheet" href="css/main.css?v=4">
   <link rel="stylesheet" href="css/panels.css?v=1">
   <link rel="stylesheet" href="css/vital.css?v=7">
-  <link rel="stylesheet" href="css/workspace.css?v=7">
+  <link rel="stylesheet" href="css/workspace.css?v=8">
   <link rel="stylesheet" href="css/figure.css?v=4">
   <script src="../js/firebase-config.js?v=1" defer></script>
   <script src="../shared/navigation/share-url.v1.js?v=1" defer></script>
   <script src="../js/lf-menu.js?v=11" defer></script>
   <script defer src="js/menu.js?v=1"></script>
-  <link rel="stylesheet" href="css/report-photo.css?v=1">
-  <script defer src="vendor/photo-input.v1.js?v=1"></script>
-  <link rel="stylesheet" href="css/visits.css?v=1">
-  <script src="js/access.js?v=8" type="module"></script>
+  <link rel="stylesheet" href="css/report-photo.css?v=2">
+  <script defer src="vendor/camera.v1.js?v=1"></script>
+  <script defer src="vendor/photo-input.v1.js?v=2"></script>
+  <link rel="stylesheet" href="css/visits.css?v=2">
+  <script src="js/access.js?v=9" type="module"></script>
   <script src="js/cards.js?v=1" type="module"></script>
   <script src="js/figure.js?v=5" type="module"></script>
 </head>
@@ -27,7 +28,6 @@
   <div id="private" hidden>
   <div id="vx-menu" popover aria-label="Vital-X 選單">
     <button data-act="profile"><i data-icon="user-round"></i>健康檔案與參考量</button>
-    <button data-act="visits"><i data-icon="calendar"></i>看診／回診</button>
     <button data-act="devices"><i data-icon="activity"></i>我的裝置</button>
     <button data-act="week"><i data-icon="chart-no-axes-column"></i>每週回顧</button>
     <hr>
@@ -52,7 +52,8 @@
       <button class="selected" data-act="home" aria-current="page"><i data-icon="layout-grid"></i>總覽</button>
       <button data-act="ledger"><i data-icon="utensils"></i>飲食</button>
       <button data-act="plan"><i data-icon="dumbbell"></i>運動</button>
-      <button data-act="checkup"><i data-icon="file-heart"></i>健檢</button>
+      <button data-act="checkup"><i data-icon="file-heart"></i>報告</button>
+      <button data-act="visits" aria-label="看診／回診"><i data-icon="calendar"></i>看診回診</button>
     </nav>
     <div id="visit-reminder" hidden></div>
     <section id="page" hidden></section>

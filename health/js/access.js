@@ -19,7 +19,7 @@ async function enter() {
   }
   const seat=res.ok?await res.json():null;
   if(seat?.ok!==true||typeof seat.owner!=='boolean')throw Error();
-  const {startCloud}=await import('./app.js?v=8');
+  const {startCloud}=await import('./app.js?v=9');
   note.textContent='正在載入紀錄…';
   await startCloud({uid:member.uid,owner:seat.owner,email:member.email});
   gate.remove();

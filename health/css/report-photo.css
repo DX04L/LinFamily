@@ -2,7 +2,45 @@
 .clinic .report-photo-picker dialog{color:var(--pi-fg);background:var(--white,#102635)}
 .clinic .report-photo-picker button{border:1px solid var(--pi-border);background:var(--pi-bg);color:var(--pi-fg);border-radius:12px;padding:6px 12px}
 .clinic .report-photo-picker .pi-zone[data-drag]{background:var(--pi-bg);border-color:#42deed}
-.clinic .report-photo-picker .pi-crop-grid input{width:100%;min-width:0}
 .clinic .report-photo-picker .pi-item[data-selected]{outline-color:#42deed}
 .clinic .report-photo-picker .pi-status:empty{display:none}
 .clinic .report-originals{display:flex;flex-wrap:wrap;gap:4px}
+
+/* Keep desktop comparison table; narrow reports use semantic vertical cards. */
+.report-compare-mobile{display:none}
+.report-page,.report-page>.chunk{min-width:0;max-width:100%}
+@media(max-width:920px){
+  #page .report-page{grid-template-columns:minmax(0,1fr)}
+  .report-page .report-compare-table{display:none}
+  .report-page .report-compare-mobile{display:block;min-width:0;margin-bottom:8px}
+  .report-compare-group h4{padding:6px 0;color:var(--sub);margin:12px 0 2px}
+  .report-compare-item{border-top:1px solid var(--line);padding:10px 0;min-width:0}
+  .report-compare-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;overflow-wrap:anywhere}
+  .report-compare-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+  .report-compare-values>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+  .report-compare-item dt{font-size:12px;color:var(--sub)}
+  .report-compare-item dd{margin:2px 0 0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+  .report-compare-meta{margin:0;display:grid;gap:4px}
+  .report-compare-meta>div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:4px;align-items:baseline}
+  .report-compare-meta dd{font-weight:400}
+  .report-page .chunk,.report-page .bpform label,.report-page .edititems span,.report-page .mealrow>div,.report-page .inline>*{min-width:0;overflow-wrap:anywhere}
+  .report-page .bpform input,.report-page .bpform select,.report-page textarea,.report-page .edititems input{min-width:0;max-width:100%}
+  .report-page .edititems{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+  .report-page .edititems input{width:min(110px,45%);flex:none}
+  .report-page .inline{gap:6px}
+  .report-page .inline button{max-width:100%;white-space:normal;padding-inline:12px}
+  .report-page .mealrow{flex-wrap:wrap;gap:6px}
+  .report-page .report-originals{display:flex;flex-wrap:wrap;gap:4px}
+  .report-page .report-originals button{white-space:normal;min-width:0;max-width:100%;min-height:44px}
+  .report-page .follow>div{overflow-wrap:anywhere}
+  .report-page .report-photo-picker{min-width:0;max-width:100%}
+  .report-page .report-photo-picker .pi-item{min-width:0;max-width:100%}
+}
+@media(max-width:480px){
+  .report-page .follow{flex-wrap:wrap;gap:6px}
+  .report-page .follow>div{flex-basis:100%}
+  .report-page .follow .status{margin-left:auto}
+  .report-page .mealrow>div:first-child{flex-basis:100%}
+  .report-page .report-originals{flex:1 1 0}
+  .report-page .edititems{grid-template-columns:minmax(0,1fr)}
+}

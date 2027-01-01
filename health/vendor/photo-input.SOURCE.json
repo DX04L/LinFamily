@@ -1,7 +1,13 @@
 {
   "engine": "PHOTO-INPUT-001",
+  "version": "1.1.0-candidate",
   "repository": "DX04L/shared-engines",
   "path": "components/photo-input/photo-input.v1.js",
-  "commit": "b015fcf6a334b34dc7af067649e37d8fe96226c7",
-  "blob": "49a354a03508cf8c1d9b3f800fb04e37157e5c1a"
+  "commit": "cb6b83d191940306d2afdccb272d97a6b83ce0ad",
+  "blob": "6daffa81c502a163b4738e9f356e7e1a6278035c",
+  "camera": {
+    "path": "engines/camera/camera.v1.js",
+    "commit": "cb6b83d191940306d2afdccb272d97a6b83ce0ad",
+    "blob": "62e7fd559bf88087c2485207066eccc882c65dfb"
+  }
 }

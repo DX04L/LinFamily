@@ -76,9 +76,13 @@ export function clinic(ctx) {
   function table() {
     const {columns, lines, groups} = compare(app.data.checkups), rows = all ? lines : lines.filter(x => MAIN.includes(x.key) || x.cells.some(c => c?.flag));
     const show = c => c ? `${c.value ?? esc(c.text)}${c.flag ? ' ' + badge('flag', FLAG[c.flag]) : ''}` : '—';
-    return `<div class="tablewrap"><table><thead><tr><th scope="col">項目</th>${columns.map(c => `<th scope="col">${c.date.slice(0, 4)}<small>${c.date.slice(5).replace('-', '/')}</small></th>`).join('')}${columns.length > 1 ? '<th scope="col">變化</th>' : ''}<th scope="col">參考值</th></tr></thead>
-      <tbody>${groups.map(g => { const some = rows.filter(x => x.group === g); return some.length ? `<tr class="group"><th colspan="${columns.length + 3}" scope="colgroup">${esc(g)}</th></tr>` + some.map(x => `<tr><th scope="row">${esc(x.name)}<small>${esc(x.unit)}</small></th>${x.cells.map(c => `<td>${show(c)}</td>`).join('')}${columns.length > 1 ? `<td>${x.delta === null ? '—' : x.delta === 0 ? '持平' : (x.delta > 0 ? '▲ ' : '▼ ') + Math.abs(x.delta)}</td>` : ''}<td class="refcell">${esc(x.ref)}</td></tr>`).join('') : ''; }).join('')}</tbody></table></div>
-      ${action('cl-all', all ? '只看重點項目' : `顯示全部 ${lines.length} 項`)}`;
+    const change = x => x.delta === null ? '—' : x.delta === 0 ? '持平' : (x.delta > 0 ? '▲ ' : '▼ ') + Math.abs(x.delta);
+    const dateLabel = c => esc(c.date.replaceAll('-', '/'));
+    const grouped = groups.map(g=>({g,items:rows.filter(x=>x.group===g)})).filter(g=>g.items.length);
+    const wide = `<div class="tablewrap report-compare-table"><table><thead><tr><th scope="col">項目</th>${columns.map(c => `<th scope="col">${c.date.slice(0, 4)}<small>${c.date.slice(5).replace('-', '/')}</small></th>`).join('')}${columns.length > 1 ? '<th scope="col">變化</th>' : ''}<th scope="col">參考值</th></tr></thead>
+      <tbody>${grouped.map(({g,items})=>`<tr class="group"><th colspan="${columns.length + (columns.length > 1 ? 3 : 2)}" scope="colgroup">${esc(g)}</th></tr>`+items.map(x=>`<tr><th scope="row">${esc(x.name)}<small>${esc(x.unit)}</small></th>${x.cells.map(c=>`<td>${show(c)}</td>`).join('')}${columns.length>1?`<td>${change(x)}</td>`:''}<td class="refcell">${esc(x.ref)}</td></tr>`).join('')).join('')}</tbody></table></div>`;
+    const mobile = `<div class="report-compare-mobile">${grouped.map(({g,items})=>`<section class="report-compare-group"><h4>${esc(g)}</h4>${items.map(x=>`<div class="report-compare-item"><div class="report-compare-name"><b>${esc(x.name)}</b><small>${esc(x.unit)}</small></div><dl class="report-compare-values">${columns.map((col,i)=>`<div><dt>${dateLabel(col)}</dt><dd>${show(x.cells[i])}</dd></div>`).join('')}</dl><dl class="report-compare-meta">${columns.length>1?`<div><dt>變化</dt><dd>${change(x)}</dd></div>`:''}<div><dt>參考值</dt><dd>${esc(x.ref)||'—'}</dd></div></dl></div>`).join('')}</section>`).join('')}</div>`;
+    return wide + mobile + action('cl-all', all ? '只看重點項目' : `顯示全部 ${lines.length} 項`);
   }
   const about = e => app.data.checkups?.[e.report]?.findings.find(f => f.id === e.finding);
   const when = e => e.date ? e.date.replaceAll('-', '/') : '日期未填';
@@ -141,7 +145,7 @@ export function clinic(ctx) {
   }
   function checkupPage() {
     const reports = sorted(app.data.checkups), todo = followUps(app.data.checkups), open = todo.filter(f => f.status !== 'done');
-    return `<div class="measure-head"><h1 class="wstitle" tabindex="-1">健檢紀錄</h1><button class="secondary" data-act="visits">看診／回診 ›</button></div>
+    return `<h1 class="wstitle" tabindex="-1">健檢紀錄</h1>
       ${working ? notice(working) : (draft || visitDraft.length) ? editor() : `<section class="chunk"><h3>新增健檢報告</h3><p>拍照、選擇或拖入報告照片（最多 6 張），可先裁切。按下 AI 辨識後，才會把選好的照片傳給 Google Gemini；核對後再存入。回診資訊也會帶入供確認。PDF 選取後送辨識，JSON 不經 AI。</p>
         <div id="cl-photo-slot"></div>
         <div class="inline"><button id="cl-photo-submit" class="primary" data-act="cl-photo">AI 辨識照片</button><button class="secondary" data-act="cl-import">${icon('clipboard-list')}PDF／JSON</button>${action('cl-manual', '手動輸入', 'secondary')}</div></section>`}
@@ -160,7 +164,7 @@ export function clinic(ctx) {
     else if (photoRoot) photoRoot.remove();
     shown = key;
     const focus = document.activeElement?.dataset, mark = focus?.bp ? `[data-bp="${focus.bp}"]` : '';
-    page().innerHTML = `${key === 'bp' ? pageTop('血壓與心跳', measureGear('cl')) : ''}<div class="flow clinic">${key === 'bp' ? bpPage() : checkupPage()}</div>`;
+    page().innerHTML = `${key === 'bp' ? pageTop('血壓與心跳', measureGear('cl')) : ''}<div class="flow clinic${key === 'checkup' ? ' report-page' : ''}">${key === 'bp' ? bpPage() : checkupPage()}</div>`;
     if (key === 'checkup') mountPicker();
     document.title = (key === 'bp' ? '血壓與心跳' : '健檢紀錄') + ' · Vital-X';
     if (mark) page().querySelector(mark)?.focus({preventScroll: true});
