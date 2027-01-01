@@ -1,0 +1,8 @@
+.clinic .report-photo-picker{--pi-bg:var(--soft,#102635);--pi-border:var(--line,#254353);--pi-fg:var(--ink,#e4f4fa);margin:12px 0}
+.clinic .report-photo-picker dialog{color:var(--pi-fg);background:var(--white,#102635)}
+.clinic .report-photo-picker button{border:1px solid var(--pi-border);background:var(--pi-bg);color:var(--pi-fg);border-radius:12px;padding:6px 12px}
+.clinic .report-photo-picker .pi-zone[data-drag]{background:var(--pi-bg);border-color:#42deed}
+.clinic .report-photo-picker .pi-crop-grid input{width:100%;min-width:0}
+.clinic .report-photo-picker .pi-item[data-selected]{outline-color:#42deed}
+.clinic .report-photo-picker .pi-status:empty{display:none}
+.clinic .report-originals{display:flex;flex-wrap:wrap;gap:4px}
