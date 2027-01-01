@@ -11,6 +11,8 @@ import {lineChart} from './charts.js?v=3';
 import {addWeight, pressurePoints, readingKey, weightDay} from './measurements.js?v=1';
 import {measureGear, trendSwitch, trendDot, deleteHeader, deleteCheck, openMeasureSettings, saveMeasureSettings} from './measure-ui.js?v=2';
 import {coachAI, photo} from './input.js?v=3';
+import {addVisitCandidates,cleanVisitCandidates,cleanVisits} from './visits-model.js?v=1';
+import {visitFields} from './visits.js?v=1';
 
 const LEVEL = {ok: '在目標內', high: '偏高', severe: '非常高'}, FLAG = {H: '偏高', L: '偏低', A: '異常'};
 const DASH = ['weight', 'height', 'waist', 'ldl', 'hdl', 'tg', 'tc', 'fast', 'a1c'];
@@ -23,6 +25,7 @@ export function clinic(ctx) {
   let shown = '', stop = null, trying = null, status = '', inbox = [], form = {sys: '', dia: '', pulse: ''};
   let filter = 'all', deleting = false, selected = new Set();
   let draft = null, originals = [], working = '', query = '', all = false;
+  let visitDraft = [];
   let update = null, extra = []; // the open update form, and updates that came with a data file
   const page = () => $('page');
   let photoRoot = null, picker = null, importEpoch = 0;
@@ -103,18 +106,43 @@ export function clinic(ctx) {
     return newer + (found.length ? found.map(r => `<h4>${r.date}</h4>` + r.items.map(x => line(x.name, `${x.value ?? x.text} ${x.unit}${x.flag ? '（' + FLAG[x.flag] + '）' : ''}`)).join('') +
       r.findings.map(f => `<div class="found"><b>${esc(f.title)}</b><p>${esc(f.advice)}</p></div>`).join('')).join('') : newer ? '' : '<p>沒有符合的項目，換個關鍵字試試。</p>');
   }
+  function visitReview() {
+    return visitDraft.length ? `<h4>辨識到的看診／回診</h4><p>勾選要加入回診頁面的項目。請確認日期及時間；無法確認可留空。</p>${visitDraft.map((v,i)=>`<div class="report-visit"><label class="pickrow"><input type="checkbox" data-visit-pick="${i}" ${v.keep?'checked':''}>加入回診紀錄</label>${visitFields(v,'data-review-visit="'+i+'" data-visit-field')}</div>`).join('')}` : '';
+  }
+  const selectedVisits = () => {
+    const selected=visitDraft.filter(v=>v.keep);
+    if(selected.some(v=>!v.item.trim()))throw Error('請填寫已勾選的回診項目，或取消勾選。');
+    return cleanVisitCandidates(selected);
+  };
+  function stageVisits(raw) { visitDraft=cleanVisitCandidates(raw).map(v=>({...v,keep:true})); }
+  function carryVisits(data,source,candidates) {
+    const before=cleanVisits(data.visits);
+    const next=addVisitCandidates(before,candidates,source,()=>crypto.randomUUID());
+    if(next.length>=500 && candidates.some(c=>!next.some(v=>v.date===c.date&&v.time===c.time&&v.item===c.item&&v.clinic===c.clinic)))throw Error('回診紀錄已達上限，請先整理。');
+    data.visits=next;
+  }
+  async function saveVisitsOnly() {
+    const candidates=selectedVisits();
+    if(!candidates.length)return toast('請選取至少一項回診紀錄。');
+    const source=draft?.date?'r-'+draft.date:'';
+    await commit(data=>carryVisits(data,source,candidates));
+    draft=null;originals=[];extra=[];visitDraft=[];working='';redraw();
+    toast('已加入回診紀錄；這次未另存健檢報告與照片。');
+  }
   function editor() {
+    if(!draft)return `<section class="chunk"><h3>確認看診／回診</h3>${visitReview()}<div class="inline">${action('cl-visits-save','儲存回診','primary')}${action('cl-cancel','取消','secondary')}</div></section>`;
     return `<section class="chunk"><h3>確認後再存入</h3><p>請對照原始報告核對數字。留空的項目不會存。${originals.length ? (app.mode === 'cloud' ? `確認後會保存 ${originals.length} 個未裁切的原始檔。` : '目前非資料庫模式，不會保存原始檔。') : ''}</p>
       <div class="bpform"><label>檢查日期<input type="date" data-rep="date" max="${today()}" value="${esc(draft.date)}"></label><label>院所（選填）<input data-rep="clinic" maxlength="40" value="${esc(draft.clinic || '')}"></label></div>
       <div class="edititems">${draft.items.map((x, i) => `<label><span>${esc(x.name)}<small>${esc(x.unit)}</small></span><input data-item="${i}" maxlength="60" value="${esc(x.value ?? x.text ?? '')}"></label>`).join('')}</div>
       ${draft.findings.length ? `<h4>異常與追蹤</h4>${draft.findings.map(f => `<p>${esc(f.title)}${f.due ? `（${f.due} 前）` : ''}</p>`).join('')}` : ''}
       ${extra.length ? `<h4>一起加入的狀況更新</h4>${extra.map(e => `<p>${esc(e.title)}（${esc(when(e))}）</p>`).join('')}` : ''}
-      <div class="inline">${action('cl-save', '確認存入', 'primary')}${action('cl-cancel', '取消', 'secondary')}</div></section>`;
+      ${visitReview()}
+      <div class="inline">${action('cl-save', '確認存入', 'primary')}${visitDraft.length?action('cl-visits-save','只儲存回診','secondary'):''}${action('cl-cancel', '取消', 'secondary')}</div></section>`;
   }
   function checkupPage() {
     const reports = sorted(app.data.checkups), todo = followUps(app.data.checkups), open = todo.filter(f => f.status !== 'done');
-    return `<h1 class="wstitle" tabindex="-1">健檢紀錄</h1>
-      ${working ? notice(working) : draft ? editor() : `<section class="chunk"><h3>新增健檢報告</h3><p>拍照、選擇或拖入報告照片（最多 6 張），可先裁切。按下 AI 辨識後，才會把選好的照片傳給 Google Gemini；核對後再存入。</p>
+    return `<div class="measure-head"><h1 class="wstitle" tabindex="-1">健檢紀錄</h1><button class="secondary" data-act="visits">看診／回診 ›</button></div>
+      ${working ? notice(working) : (draft || visitDraft.length) ? editor() : `<section class="chunk"><h3>新增健檢報告</h3><p>拍照、選擇或拖入報告照片（最多 6 張），可先裁切。按下 AI 辨識後，才會把選好的照片傳給 Google Gemini；核對後再存入。回診資訊也會帶入供確認。PDF 選取後送辨識，JSON 不經 AI。</p>
         <div id="cl-photo-slot"></div>
         <div class="inline"><button id="cl-photo-submit" class="primary" data-act="cl-photo">AI 辨識照片</button><button class="secondary" data-act="cl-import">${icon('clipboard-list')}PDF／JSON</button>${action('cl-manual', '手動輸入', 'secondary')}</div></section>`}
       ${updates()}
@@ -144,6 +172,8 @@ export function clinic(ctx) {
     if (d.measureDelete === 'cl') { e.target.checked ? selected.add(e.target.value) : selected.delete(e.target.value); redraw(); }
     if (d.pick) inbox[d.pick].pick = e.target.checked;
     if (d.upd && update) update[d.upd] = e.target.value;
+    if (d.visitPick !== undefined && visitDraft[d.visitPick]) visitDraft[d.visitPick].keep=e.target.checked;
+    if (d.reviewVisit !== undefined && visitDraft[d.reviewVisit] && ['date','time','item','clinic'].includes(d.visitField)) visitDraft[d.reviewVisit][d.visitField]=e.target.value;
     if (d.rep && draft) draft[d.rep] = e.target.value;
     if (d.item && draft) { const x = draft.items[d.item], v = e.target.value.trim(), n = v === '' ? NaN : Number(v); x.value = Number.isFinite(n) ? n : null; x.text = Number.isFinite(n) ? '' : v; }
     if (e.target.id === 'clQuery') { query = e.target.value; $('clFound').innerHTML = results(); }
@@ -167,14 +197,15 @@ export function clinic(ctx) {
       if (epoch !== importEpoch) return;
       if (!pdf && docs.length > 6) throw Error('每份報告最多保存 6 個原始檔。');
       const keep = (pdf ? [pdf] : docs).map(normalizeOriginal);
+      stageVisits(raw.visits);
       draft = cleanReport({...raw, file: null, files: null}); extra = cleanEvents(raw.events).map(e => ({...e, status: raw.events.find(x => x?.id === e.id).status}));
-      if (extra.length && (!draft || app.data.checkups?.[draft.id])) { // the report is already stored, so add only what is new
+      if (extra.length && (!draft || app.data.checkups?.[draft.id]) && !visitDraft.length) { // the report is already stored, so add only what is new
         const fresh = extra.filter(e => !(app.data.events || []).some(x => x.id === e.id));
         draft = null; extra = [];
         await commit(data => addEvents(data, fresh)); redraw();
         return toast(fresh.length ? `已加入 ${fresh.length} 筆狀況更新。` : '這些狀況更新先前已加入。');
       }
-      if (!draft) throw Error('資料檔裡沒有可用的健檢資料。');
+      if (!draft && !visitDraft.length) throw Error('資料檔裡沒有可用的健檢或回診資料。');
       originals = keep;
     } else {
       extra = [];
@@ -189,7 +220,8 @@ export function clinic(ctx) {
       if (epoch !== importEpoch) return;
       const result = await coachAI({kind: 'report', files: send});
       if (epoch !== importEpoch) return;
-      if (!result.report) throw Error('無法辨識報告，請調整裁切後再試。');
+      stageVisits(result.visits);
+      if (!result.report && !visitDraft.length) throw Error('無法辨識報告，請調整裁切後再試。');
       draft = result.report; originals = keep;
     }
     clearPicker(); working = '';
@@ -203,6 +235,7 @@ export function clinic(ctx) {
     if (!report) return toast('請填檢查日期和至少一個項目。');
     if (report.date > today()) return toast('檢查日期不能是未來。');
     if (app.data.checkups?.[report.id]) return toast('這一天已有報告，請先刪除舊的再存。');
+    const candidates=selectedVisits();
     const uploaded = [];
     try {
       if (originals.length && app.mode === 'cloud') {
@@ -212,6 +245,7 @@ export function clinic(ctx) {
       }
       await commit(data => {
         data.checkups = {...data.checkups, [report.id]: report};
+        if(candidates.length)carryVisits(data,report.id,candidates);
         addEvents(data, extra.filter(e => !(data.events || []).some(x => x.id === e.id)));
         const day = data.days[report.date] ??= {};
         const values = Object.fromEntries(report.items.filter(x => DASH.includes(x.key) && x.value !== null && x.unit.toLowerCase() === CATALOG[x.key][1].toLowerCase()).map(x => [x.key, x.value]));
@@ -220,7 +254,7 @@ export function clinic(ctx) {
         if (Object.keys(values).length) day.values = {...values, ...day.values};
       });
     } catch (e) { for (const f of uploaded) await ctx.cloud.removeFile(f).catch(() => {}); throw e; }
-    draft = null; originals = []; extra = []; working = ''; redraw();
+    draft = null; originals = []; extra = []; visitDraft=[]; working = ''; redraw();
     toast(app.mode === 'cloud' ? '已存入健檢紀錄。' : '已加入。目前不是資料庫模式，原始檔沒有保存。');
   }
   const end = () => { trying?.abort(); trying = null; stop?.(); stop = null; };
@@ -295,8 +329,9 @@ export function clinic(ctx) {
         finally { if (epoch === importEpoch && working) { working = ''; redraw(); } }
       }
       case 'cl-import': return choose(picker ? '.json,application/pdf' : '.json,application/pdf,image/*', true, importFiles);
-      case 'cl-manual': draft = {date: today(), clinic: '', findings: [], items: MAIN.map(k => ({key: k, name: CATALOG[k][0], unit: CATALOG[k][1], value: null, text: '', ref: '', flag: ''}))}; originals = []; clearPicker(); return redraw();
-      case 'cl-cancel': draft = null; originals = []; extra = []; clearPicker(); return redraw();
+      case 'cl-manual': draft = {date: today(), clinic: '', findings: [], items: MAIN.map(k => ({key: k, name: CATALOG[k][0], unit: CATALOG[k][1], value: null, text: '', ref: '', flag: ''}))}; originals = []; visitDraft=[]; clearPicker(); return redraw();
+      case 'cl-cancel': draft = null; originals = []; extra = []; visitDraft=[]; clearPicker(); return redraw();
+      case 'cl-visits-save': return saveVisitsOnly();
       case 'cl-save': try { return await save(); } finally { if (working) { working = ''; redraw(); } }
       case 'cl-all': all = !all; return redraw();
       case 'cl-status': { const [report, finding] = id.split('_'), order = Object.keys(STATUS);
@@ -330,5 +365,5 @@ export function clinic(ctx) {
       });
     }
   }
-  return {draw, run, leave() { clearPicker(); shown = ''; end(); inbox = []; status = ''; deleting = false; selected.clear(); }, reset() { deleting = false; selected.clear(); filter = 'all'; end(); importEpoch++; clearPicker(); draft = update = null; originals = []; working = ''; extra = []; inbox = []; query = ''; }};
+  return {draw, run, leave() { clearPicker(); shown = ''; end(); inbox = []; status = ''; deleting = false; selected.clear(); }, reset() { deleting = false; selected.clear(); filter = 'all'; end(); importEpoch++; clearPicker(); draft = update = null; originals = []; working = ''; extra = []; visitDraft=[]; inbox = []; query = ''; }};
 }

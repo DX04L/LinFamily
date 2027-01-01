@@ -1,17 +1,18 @@
 import {icon} from './icons.js?v=3';
 import {$,render,esc} from './dashboard.js?v=5';
-import {pages} from './pages.js?v=5';
+import {pages} from './pages.js?v=6';
+import {visitsPage} from './visits.js?v=1';
 import {activityPaused,pauseForReading,today,demo,blank,offset,caution} from './model.js?v=4';
 import {createVault} from './vault.js?v=3';
 import {details,mini} from './details.js?v=5';
 import {conversation} from './chat.js?v=5';
 import {plate} from './plate.js?v=3';
 import {listenHost} from './input.js?v=3';
-import {valid,complete} from './schema.js?v=4';
+import {valid,complete} from './schema.js?v=5';
 import {healthConnect,renderActivity} from './health-connect.js?v=1';
-import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=2';
+import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=3';
 import {workspace} from './workspace.js?v=3';
-import {clinic} from './clinic.js?v=4';
+import {clinic} from './clinic.js?v=5';
 import {weight} from './weight.js?v=3';
 import {devicePage} from './device-page.js?v=3';
 import {ownerDevices} from './devices.js?v=1';
@@ -21,7 +22,7 @@ const sheet=$('sheet'),vault=createVault();
 const cloud=createCloud(defaultDb);
 const ctx={app,show,vault,close,commit,toast,cloud,explain};
 ctx.healthConnect=healthConnect(ctx);
-ctx.workspace=workspace(ctx);ctx.clinic=clinic(ctx);ctx.weight=weight(ctx);ctx.devices=devicePage(ctx);
+ctx.visits=visitsPage(ctx);ctx.workspace=workspace(ctx);ctx.clinic=clinic(ctx);ctx.weight=weight(ctx);ctx.devices=devicePage(ctx);
 const chat=ctx.chat=conversation(ctx),meal=plate(ctx);
 let timer,lockTimer,busy=false,revision=0,dayStamp=today();
 let theme;
@@ -30,7 +31,7 @@ const dark=theme?theme==='dark':matchMedia('(prefers-color-scheme: dark)').match
 document.documentElement.classList.toggle('dark',dark);
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 const router=pages(ctx);
-function refresh(){render(app);renderActivity(app);router.draw();}
+function refresh(){render(app);renderActivity(app);router.draw();ctx.visits.refreshBanner();}
 refresh();
 
 function toast(message) {
@@ -58,7 +59,7 @@ function show(title,body,buttons='',conversation=false){
 }
 function reset(){
   revision++;vault.lock();close();app.mode='demo';app.data=complete(demo(today()));app.date=today();
-  ctx.workspace.reset();ctx.clinic.reset();ctx.weight.reset();ctx.devices.reset();refresh();
+  ctx.visits.reset();ctx.workspace.reset();ctx.clinic.reset();ctx.weight.reset();ctx.devices.reset();refresh();
 }
 function protect(){
   if(app.mode!=='demo'||vault.unlocked()||busy)reset();
@@ -153,6 +154,7 @@ async function run(el){
   if(router.isPage(key))return router.go(key);
   if(key.startsWith('vault-'))return unlock(key.slice(6));
   if(key.startsWith('ws-'))return ctx.workspace.run(key,id,el);
+  if(key.startsWith('visit-'))return ctx.visits.run(key,id);
   if(key.startsWith('cl-'))return ctx.clinic.run(key,id,el);
   if(key.startsWith('wt-'))return ctx.weight.run(key);
   if(key.startsWith('pl-'))return meal.run(key);
