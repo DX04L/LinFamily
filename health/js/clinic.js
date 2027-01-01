@@ -4,7 +4,8 @@ import {$, esc, action, pageTop} from './dashboard.js?v=5';
 import {mini, line, notice} from './details.js?v=5';
 import {today} from './model.js?v=4';
 import {connect, level, plausible, readings, same, severeText, support, week722} from './bp.js?v=1';
-import {CATALOG, KINDS, MAIN, STATUS, cleanEvents, cleanReport, reportFiles, compare, followUps, partDate, putEvent, search, sorted, timeline} from './reports.js?v=2';
+import {CATALOG, KINDS, MAIN, STATUS, cleanEvents, cleanReport, reportFiles, referenceFlag, compare, followUps, partDate, putEvent, search, sorted, timeline} from './reports.js?v=3';
+import {reportEditor} from './report-edit.js?v=1';
 import {usedDevices} from './device-page.js?v=3';
 import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=3';
 import {lineChart} from './charts.js?v=3';
@@ -28,6 +29,7 @@ export function clinic(ctx) {
   let visitDraft = [];
   let update = null, extra = []; // the open update form, and updates that came with a data file
   const page = () => $('page');
+  const editing=reportEditor(ctx,()=>redraw());
   let photoRoot = null, picker = null, importEpoch = 0;
   function clearPicker() { picker?.destroy(); photoRoot?.remove(); picker = photoRoot = null; }
   function mountPicker() {
@@ -75,7 +77,7 @@ export function clinic(ctx) {
 
   function table() {
     const {columns, lines, groups} = compare(app.data.checkups), rows = all ? lines : lines.filter(x => MAIN.includes(x.key) || x.cells.some(c => c?.flag));
-    const show = c => c ? `${c.value ?? esc(c.text)}${c.flag ? ' ' + badge('flag', FLAG[c.flag]) : ''}` : '—';
+    const show = c => c ? `${c.value ?? esc(c.text)}${c.flag ? ' ' + badge('flag', (referenceFlag(c.value,c.ref,c.unit)===null?'原報告：':'')+FLAG[c.flag]) : ''}` : '—';
     const change = x => x.delta === null ? '—' : x.delta === 0 ? '持平' : (x.delta > 0 ? '▲ ' : '▼ ') + Math.abs(x.delta);
     const dateLabel = c => esc(c.date.replaceAll('-', '/'));
     const grouped = groups.map(g=>({g,items:rows.filter(x=>x.group===g)})).filter(g=>g.items.length);
@@ -96,9 +98,9 @@ export function clinic(ctx) {
       <label>發生了什麼<input data-upd="title" maxlength="60" placeholder="例如：完成某項手術、開始用藥" value="${esc(update.title)}"></label>
       <label>備註（選填）<textarea data-upd="note" rows="2" maxlength="300" placeholder="醫院、病理結果、下次回診">${esc(update.note)}</textarea></label>
       <div class="inline">${action('cl-upd-save', '儲存更新', 'primary')}${action('cl-upd-cancel', '取消', 'secondary')}</div></div>`;
-    return `<section class="chunk" id="clUpdates"><h3>狀況更新</h3><p>健檢後的手術、就診或用藥變化記在這裡。原始報告不會被改動，AI 助理會以這裡的最新狀況為準。</p>
+    return `<section class="chunk" id="clUpdates">${editing.header("events","狀況更新")}${editing.mode()==="events"?editing.eventRows():`<p>健檢後的手術、就診或用藥變化記在這裡。原始報告不會被改動，AI 助理會以這裡的最新狀況為準。</p>
       ${update ? formHtml() : action('cl-upd-new', '新增更新', 'secondary')}
-      ${list.map(e => `<div class="mealrow"><div><b>${esc(e.title)}</b><small>${esc([when(e), KINDS[e.kind], about(e) && '關於：' + about(e).title].filter(Boolean).join(' · '))}</small>${e.note ? `<small>${esc(e.note)}</small>` : ''}</div>${mini('cl-upd-edit', 'pencil', '修改 ' + e.title, e.id)}${mini('cl-upd-delete', 'trash-2', '刪除 ' + e.title, e.id)}</div>`).join('')}</section>`;
+      ${list.map(e => `<div class="mealrow"><div><b>${esc(e.title)}</b><small>${esc([when(e), KINDS[e.kind], about(e) && '關於：' + about(e).title].filter(Boolean).join(' · '))}</small>${e.note ? `<small>${esc(e.note)}</small>` : ''}</div></div>`).join('')}`}</section>`;
   }
   const openUpdate = value => { update = {kind: 'other', date: '', title: '', note: '', ...value}; redraw(); $('clUpdates')?.scrollIntoView({block: 'center'}); page().querySelector('[data-upd="title"]')?.focus({preventScroll: true}); };
   function results() {
@@ -143,6 +145,7 @@ export function clinic(ctx) {
       ${visitReview()}
       <div class="inline">${action('cl-save', '確認存入', 'primary')}${visitDraft.length?action('cl-visits-save','只儲存回診','secondary'):''}${action('cl-cancel', '取消', 'secondary')}</div></section>`;
   }
+  const originalControls=(r,attach=true)=>reportFiles(r).length ? `<div class="report-originals">${reportFiles(r).map((f,i)=>`<button class="link" data-act="cl-file" data-id="${r.id}" data-part="${i}" aria-label="下載 ${esc(f.name)}">${icon('file-heart')}原始檔${reportFiles(r).length>1?' '+(i+1):''}</button>`).join('')}</div>` : attach&&app.mode==='cloud'?`<button class="link" data-act="cl-attach" data-id="${r.id}">補上原始檔</button>`:'';
   function checkupPage() {
     const reports = sorted(app.data.checkups), todo = followUps(app.data.checkups), open = todo.filter(f => f.status !== 'done');
     return `<h1 class="wstitle" tabindex="-1">健檢紀錄</h1>
@@ -150,14 +153,15 @@ export function clinic(ctx) {
         <div id="cl-photo-slot"></div>
         <div class="inline"><button id="cl-photo-submit" class="primary" data-act="cl-photo">AI 辨識照片</button><button class="secondary" data-act="cl-import">${icon('clipboard-list')}PDF／JSON</button>${action('cl-manual', '手動輸入', 'secondary')}</div></section>`}
       ${updates()}
-      ${open.length || todo.length ? `<section class="chunk"><h3>待追蹤（${open.length}）</h3>${todo.map(f => `<div class="follow ${f.status}"><div><b>${esc(f.title)}</b><small>${[f.date.slice(0, 4) + ' 健檢', f.dept, f.due ? f.due + ' 前' : ''].filter(Boolean).map(esc).join(' · ')}</small>${f.advice ? `<details><summary>報告建議</summary><p>${esc(f.advice)}</p></details>` : ''}${timeline(app.data.events).filter(e => e.report === f.report && e.finding === f.id).map(e => `<p class="after">${esc(when(e))} ${KINDS[e.kind]}：${esc(e.title)}</p>`).join('')}<button class="link" data-act="cl-upd-new" data-id="${f.report}_${f.id}" aria-label="更新狀況：${esc(f.title)}">更新狀況</button></div>
-        ${f.level === 1 && f.status !== 'done' ? badge('flag', '優先') : ''}<button class="secondary status" data-act="cl-status" data-id="${f.report}_${f.id}" title="切換狀態">${STATUS[f.status]}</button></div>`).join('')}</section>` : ''}
+      ${open.length ? `<section class="chunk"><h3>健康追蹤（${open.length}）</h3>${open.map(f => `<div class="follow ${f.status}"><div><b>${esc(f.title)}</b><small>${[f.date.slice(0, 4) + ' 健檢', f.dept, f.due ? f.due + ' 前' : ''].filter(Boolean).map(esc).join(' · ')}</small>${f.advice ? `<details><summary>報告建議</summary><p>${esc(f.advice)}</p></details>` : ''}<button class="link" data-act="cl-upd-new" data-id="${f.report}_${f.id}" aria-label="更新狀況：${esc(f.title)}">更新狀況</button></div>
+        ${f.level === 1 && f.status !== 'done' ? badge('flag', '優先') : ''}<select class="status report-follow-status" data-cl-follow-status="${f.report}_${f.id}" aria-label="追蹤狀態">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===f.status?"selected":""}>${v}</option>`).join("")}</select></div>`).join('')}</section>` : ''}
       ${reports.length ? `<section class="chunk"><h3>查詢</h3><label>輸入項目或關鍵字<input id="clQuery" type="search" maxlength="60" placeholder="例如：膽固醇、超音波、2026 異常" value="${esc(query)}"></label><div id="clFound">${results()}</div></section>
-      <section class="chunk"><h3>逐年比較</h3>${table()}${reports.length === 1 ? '<p>再加入另一年的報告，就會顯示變化。</p>' : ''}</section>
-      <section class="chunk"><h3>報告清單</h3>${reports.slice().reverse().map(r => `<div class="mealrow"><div><b>${r.date}</b><small>${esc(r.clinic)} · ${r.items.length} 項</small></div>${reportFiles(r).length ? `<div class="report-originals">${reportFiles(r).map((f,i) => `<button class="link" data-act="cl-file" data-id="${r.id}" data-part="${i}" aria-label="下載 ${esc(f.name)}">${icon('file-heart')}原始檔${reportFiles(r).length>1?' '+(i+1):''}</button>`).join('')}</div>` : app.mode === 'cloud' ? `<button class="link" data-act="cl-attach" data-id="${r.id}">補上原始檔</button>` : ''}${mini('cl-delete', 'trash-2', '刪除 ' + r.date + ' 報告', r.id)}</div>`).join('')}</section>` : ''}`;
+      <section class="chunk report-compare-section">${editing.header("compare","逐年比較")}${editing.mode()==="compare"?editing.compareTable():table()}${reports.length === 1 ? '<p>再加入另一年的報告，就會顯示變化。</p>' : ''}</section>
+      <section class="chunk report-list-section">${editing.header("list","報告清單")}${editing.mode()==="list"?editing.listRows(r=>originalControls(r,false)):reports.slice().reverse().map(r=>`<div class="mealrow"><div><b>${r.date}</b><small>${esc(r.clinic)} · ${r.items.length} 項</small></div>${originalControls(r)}</div>`).join("")}</section>` : ""}`;
   }
-  function draw(key = shown) {
+  function draw(key = shown, force=false) {
     if (!['bp', 'checkup'].includes(key)) return;
+    if(!force&&shown===key&&key==='checkup'&&editing.active()&&page().querySelector('.report-page'))return;
     if (shown === key && key === 'checkup' && picker?.isEditing() && !working && !draft) return;
     if (shown !== key) { deleting = false; selected.clear(); }
     if (key !== 'checkup') clearPicker();
@@ -169,7 +173,7 @@ export function clinic(ctx) {
     document.title = (key === 'bp' ? '血壓與心跳' : '健檢紀錄') + ' · Vital-X';
     if (mark) page().querySelector(mark)?.focus({preventScroll: true});
   }
-  const redraw = () => { if (shown) draw(); };
+  const redraw = () => { if (shown) draw(shown,true); };
   document.addEventListener('input', e => {
     const d = e.target.dataset || {};
     if (d.bp) form[d.bp] = e.target.value;
@@ -183,6 +187,13 @@ export function clinic(ctx) {
     if (e.target.id === 'clQuery') { query = e.target.value; $('clFound').innerHTML = results(); }
   });
 
+  document.addEventListener('change',async e=>{
+    const key=e.target.dataset?.clFollowStatus;if(!key)return;
+    const [report,finding]=key.split('_'),status=e.target.value;
+    if(!Object.hasOwn(STATUS,status)||!await editing.confirmLeave())return redraw();
+    try{await commit(data=>{const f=data.checkups?.[report]?.findings.find(x=>x.id===finding);if(f)f.status=status;});redraw();toast('已更新健康追蹤。');}
+    catch(error){toast(ctx.explain(error));redraw();}
+  });
   function choose(accept, multiple, done) {
     const input = document.createElement('input');
     Object.assign(input, {type: 'file', accept, multiple});
@@ -238,7 +249,8 @@ export function clinic(ctx) {
     const report = cleanReport(draft && {...draft, id: undefined, items: draft.items, file: null, files: null});
     if (!report) return toast('請填檢查日期和至少一個項目。');
     if (report.date > today()) return toast('檢查日期不能是未來。');
-    if (app.data.checkups?.[report.id]) return toast('這一天已有報告，請先刪除舊的再存。');
+    if (Object.values(app.data.checkups||{}).some(r=>r.date===report.date)) return toast('這一天已有報告，請先編輯既有報告。');
+    if(app.data.checkups?.[report.id])report.id='r-'+report.date+'-'+crypto.randomUUID().slice(0,8);
     const candidates=selectedVisits();
     const uploaded = [];
     try {
@@ -289,6 +301,7 @@ export function clinic(ctx) {
     if (current()) { trying = null; redraw(); }
   }
   async function run(key, id, el) {
+    if(key.startsWith('cl-re-'))return editing.run(key.slice(6),id);
     switch (key) {
       case 'cl-other': memory.forget(); // falls through: choose again right away
       case 'cl-connect': receiveNow(); return; // not awaited, so the page stays usable while waiting
@@ -369,5 +382,5 @@ export function clinic(ctx) {
       });
     }
   }
-  return {draw, run, leave() { clearPicker(); shown = ''; end(); inbox = []; status = ''; deleting = false; selected.clear(); }, reset() { deleting = false; selected.clear(); filter = 'all'; end(); importEpoch++; clearPicker(); draft = update = null; originals = []; working = ''; extra = []; visitDraft=[]; inbox = []; query = ''; }};
+  return {draw, run, confirmEdits:editing.confirmLeave, hasEdits:editing.active, leave() { editing.reset();clearPicker(); shown = ''; end(); inbox = []; status = ''; deleting = false; selected.clear(); }, reset() { editing.reset();deleting = false; selected.clear(); filter = 'all'; end(); importEpoch++; clearPicker(); draft = update = null; originals = []; working = ''; extra = []; visitDraft=[]; inbox = []; query = ''; }};
 }

@@ -14,15 +14,15 @@ export const CATALOG = {
   afp: ['AFP', 'ng/mL', '腫瘤標記'], cea: ['CEA', 'ng/mL', '腫瘤標記'], ca199: ['CA-199', 'U/mL', '腫瘤標記'], psa: ['PSA', 'ng/mL', '腫瘤標記']
 };
 export const MAIN = ['weight', 'waist', 'sysl', 'dial', 'fast', 'a1c', 'tc', 'ldl', 'hdl', 'tg', 'alt', 'crea', 'ua', 'vitd'];
-export const STATUS = {open: '待安排', booked: '已預約', done: '已完成'};
-// Later changes reported by the owner. The report itself is never edited.
+export const STATUS = {open: '待安排', booked: '已預約', observe: '長期觀察', done: '已完成'};
+// Later changes reported by the owner. Original file bytes are never edited.
 export const KINDS = {surgery: '手術', visit: '就診', test: '檢查結果', med: '用藥', other: '其他'};
 // Pointer to the original file kept in health_files.
 function cleanFile(f) {
   return typeof f?.key === 'string' && /^f-[a-z0-9-]{36}$/.test(f.key) && Number.isInteger(f.parts) && f.parts > 0 && f.parts <= 12 && Number.isInteger(f.size) &&
     ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp', 'image/avif', 'image/heic', 'image/heif', 'image/tiff'].includes(f.mime) ? {key: f.key, parts: f.parts, size: f.size, name: text(f.name, 80) || '原始報告', mime: f.mime} : null;
 }
-const day = value => typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value) && Number.isFinite(Date.parse(value)) ? value : '';
+const day = value => typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value ? value : '';
 const rows = value => Array.isArray(value) ? value : [];
 
 export function reportFiles(report) {
@@ -30,15 +30,35 @@ export function reportFiles(report) {
   return rows(report?.files).concat(report?.file || []).map(cleanFile).filter(f => f && !seen.has(f.key) && seen.add(f.key)).slice(0, 6);
 }
 
+// Compare numeric values only against a clearly stated, single reference interval.
+export function referenceFlag(value,ref,unit='') {
+  if(!Number.isFinite(value)||typeof ref!=='string')return null;
+  let r=ref.normalize('NFKC').trim().replace(/[–—−－]/g,'-').replace(/[～〜]/g,'~').replace(/≦/g,'≤').replace(/≧/g,'≥');
+  const suffix=typeof unit==='string'?unit.normalize('NFKC').trim():'';
+  if(suffix&&r.toLowerCase().endsWith(suffix.toLowerCase()))r=r.slice(0,-suffix.length).trim();
+  const num='([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))';
+  const between=r.match(new RegExp('^'+num+'\\s*(?:~|-|至)\\s*'+num+'$'));
+  if(between){const lo=Number(between[1]),hi=Number(between[2]);return lo>hi?null:value<lo?'L':value>hi?'H':'';}
+  const limit=r.match(new RegExp('^(<=|>=|≤|≥|<|>)\\s*'+num+'$'));
+  if(!limit)return null;
+  const n=Number(limit[2]);switch(limit[1]){
+    case '<':return value>=n?'H':'';
+    case '<=':case '≤':return value>n?'H':'';
+    case '>':return value<=n?'L':'';
+    case '>=':case '≥':return value<n?'L':'';
+  }
+  return null;
+}
 function cleanItem(raw) {
   const known = typeof raw?.key === 'string' && Object.hasOwn(CATALOG, raw.key) ? CATALOG[raw.key] : null;
-  const key = known ? raw.key : ident(raw?.key), name = known ? known[0] : text(raw?.name, 40);
+  const displayName=text(raw?.displayName,40),displayGroup=text(raw?.displayGroup,12);
+  const key = known ? raw.key : ident(raw?.key), name = known ? displayName||known[0] : text(raw?.name,40);
   // A blank or null reading is missing, not zero. Number('') and Number(null) are both 0.
   const given = raw?.value === null || raw?.value === undefined || typeof raw.value === 'string' && !raw.value.trim() ? NaN : Number(raw.value);
   const value = Number.isFinite(given) && Math.abs(given) < 1e6 ? given : null, note = text(raw?.text, 60);
   if (!key || !name || value === null && !note) return null;
-  return {key, name, group: known ? known[2] : text(raw.group, 12) || '其他', value, text: note,
-    unit: text(raw.unit, 14) || known?.[1] || '', ref: text(raw.ref, 60), flag: ['H', 'L', 'A'].includes(raw.flag) ? raw.flag : ''};
+  return {key, name, group: known ? displayGroup||known[2] : text(raw.group,12)||'其他', ...(known&&displayName&&displayName!==known[0]?{displayName}:{}), ...(known&&displayGroup&&displayGroup!==known[2]?{displayGroup}:{}), value, text: note,
+    unit: text(raw.unit, 14) || known?.[1] || '', ref: text(raw.ref, 60), flag: referenceFlag(value, raw.ref, raw.unit || known?.[1]) ?? (['H', 'L', 'A'].includes(raw.flag) ? raw.flag : '')};
 }
 export function cleanReport(raw, id) {
   const date = day(raw?.date);

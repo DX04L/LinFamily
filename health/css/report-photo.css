@@ -44,3 +44,48 @@
   .report-page .report-originals{flex:1 1 0}
   .report-page .edititems{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Direct report editing: the data is in the original table/list positions, not boxed fields. */
+.report-edit-head{margin-bottom:8px}
+.report-edit-actions{display:flex;align-items:center;gap:6px}
+.report-edit-actions .report-pencil{width:44px;min-width:44px;min-height:40px}
+.report-edit-actions .primary{min-height:40px;padding:0 14px}
+.report-page .report-inline{appearance:none;box-sizing:border-box;color:var(--ink);background:transparent;border:0;border-radius:0;box-shadow:none;padding:3px 0;margin:0;min-width:0;width:100%;max-width:100%;font:inherit;line-height:1.5;min-height:28px}
+.report-page .report-inline:focus{outline:none;border-bottom:1px solid var(--primary);box-shadow:none}
+.report-page .report-inline::placeholder{color:var(--dim)}
+.report-page select.report-inline{appearance:auto}
+.report-edit-name{min-width:0}
+.report-edit-name>small,.report-edit-sub{color:var(--sub);font-size:12px}
+.report-edit-meta{display:grid;gap:2px;min-width:0}
+.report-edit-table th,.report-edit-table td{vertical-align:top}
+.report-edit-table td .report-inline{text-align:right;min-width:76px}
+.report-edit-table th .report-inline{min-width:106px}
+.report-edit-table .report-cell-edit{min-width:80px}
+.report-cell-edit{display:grid;gap:1px;min-width:0}
+.report-edit-flag{color:var(--red);min-height:0;white-space:normal}
+.report-edit-flag:empty{display:none}
+.report-edit-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px;padding:8px 0}
+.report-detail-edit{padding:8px 0}
+.report-detail-item{border-top:1px solid var(--line);padding:9px 0;display:grid;gap:6px;min-width:0}
+.report-detail-item label{min-width:0;color:var(--sub);font-size:12px}
+.report-list-edit,.report-event-edit{padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.report-event-edit .mealrow,.report-list-edit .mealrow{align-items:center}
+.report-event-edit .report-edit-meta,.report-list-edit .report-edit-meta{flex:1}
+.report-remove{color:var(--red)}
+.report-marked{opacity:.68}
+.report-marked .report-inline{text-decoration:line-through;pointer-events:none}
+.report-marked small{color:var(--red)}
+.report-edit-confirm{box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-width:100%;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--white);color:var(--ink)}
+.report-edit-confirm::backdrop{background:#0009}
+.report-edit-confirm h3{margin:0 0 14px;font-size:17px}
+.report-edit-confirm .inline{display:flex;flex-wrap:wrap;gap:8px}
+.report-edit-confirm button{flex:1 1 auto;min-height:44px;padding:8px 12px}
+.report-page .report-follow-status{max-width:100%;min-width:0;font-size:14px}
+#page>.report-page>.report-compare-section,#page>.report-page>.report-list-section:has(.report-list-edit){grid-column:1/-1}
+@media(max-width:920px){
+  .report-page .report-inline{min-height:36px;font-size:16px}
+  .report-compare-values .report-edit-sub .report-inline{font-size:14px}
+  .report-edit-actions .primary{min-height:44px}
+  .report-edit-dates .report-edit-meta{min-width:0}
+  .report-follow-status{flex-shrink:0}
+}
