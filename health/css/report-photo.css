@@ -113,3 +113,14 @@ body:has(#page:not([hidden]) .report-page) :is(nav.tabs button,#date span,.brand
 @media(max-width:420px){
   body:has(#page:not([hidden]) .report-page) .headtools .ask span{display:none}
 }
+
+/* Compact status updates: keep date, type and remove on one row on every screen. */
+#clUpdates .report-event-edit{display:grid;gap:2px;padding:8px 0}
+#clUpdates .report-event-edit .mealrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:0;border:0}
+#clUpdates .report-event-edit .report-edit-meta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:8px;max-width:360px}
+#clUpdates .report-event-edit .mealrow .report-inline{min-height:44px}
+#clUpdates .report-event-edit select.report-inline{padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#clUpdates .report-event-edit select.report-inline:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#clUpdates .report-event-edit .report-remove{min-width:44px;min-height:44px}
+#clUpdates .report-event-edit .report-disposition{margin:0;line-height:1.4}
+#clUpdates .report-event-edit textarea.report-inline{display:block;min-height:44px;resize:vertical;field-sizing:content;overflow-wrap:anywhere}
