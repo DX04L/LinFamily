@@ -1,6 +1,6 @@
 // Validate everything read back from Firestore or the local vault. Unknown or damaged parts are dropped.
 import {GOALS, cleanBoard, cleanGoals, ident, text} from './board.js?v=1';
-import {cleanEvents, cleanReport} from './reports.js?v=1';
+import {cleanEvents, cleanReport} from './reports.js?v=2';
 import {cleanDevices} from './devices.js?v=1';
 import {plausible} from './bp.js?v=1';
 import {fields} from './model.js?v=4';

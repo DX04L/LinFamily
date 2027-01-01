@@ -20,10 +20,15 @@ export const KINDS = {surgery: '手術', visit: '就診', test: '檢查結果', 
 // Pointer to the original file kept in health_files.
 function cleanFile(f) {
   return typeof f?.key === 'string' && /^f-[a-z0-9-]{36}$/.test(f.key) && Number.isInteger(f.parts) && f.parts > 0 && f.parts <= 12 && Number.isInteger(f.size) &&
-    ['application/pdf', 'image/jpeg', 'image/png'].includes(f.mime) ? {key: f.key, parts: f.parts, size: f.size, name: text(f.name, 80) || '原始報告', mime: f.mime} : null;
+    ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp', 'image/avif', 'image/heic', 'image/heif', 'image/tiff'].includes(f.mime) ? {key: f.key, parts: f.parts, size: f.size, name: text(f.name, 80) || '原始報告', mime: f.mime} : null;
 }
 const day = value => typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value) && Number.isFinite(Date.parse(value)) ? value : '';
 const rows = value => Array.isArray(value) ? value : [];
+
+export function reportFiles(report) {
+  const seen = new Set();
+  return rows(report?.files).concat(report?.file || []).map(cleanFile).filter(f => f && !seen.has(f.key) && seen.add(f.key)).slice(0, 6);
+}
 
 function cleanItem(raw) {
   const known = typeof raw?.key === 'string' && Object.hasOwn(CATALOG, raw.key) ? CATALOG[raw.key] : null;
@@ -43,8 +48,8 @@ export function cleanReport(raw, id) {
   const findings = rows(raw.findings).slice(0, 30).map((f, i) => ({id: ident(f?.id) || 'f' + i, title: text(f?.title, 80), advice: text(f?.advice, 240),
     dept: text(f?.dept, 40), due: day(f?.due), level: [1, 2, 3].includes(f?.level) ? f.level : 3, status: Object.hasOwn(STATUS, f?.status) ? f.status : 'open'})).filter(f => f.title);
   if (!items.length && !findings.length) return null;
-  const file = cleanFile(raw.file);
-  return {id: ident(id ?? raw.id) || 'r-' + date, date, clinic: text(raw.clinic, 40), items, findings, ...(file ? {file} : {})};
+  const files = reportFiles(raw);
+  return {id: ident(id ?? raw.id) || 'r-' + date, date, clinic: text(raw.clinic, 40), items, findings, ...(files.length ? {file: files[0]} : {}), ...(files.length > 1 ? {files} : {})};
 }
 // Dates may be a year, a month or a day, because people often do not remember the exact day.
 export const partDate = value => typeof value === 'string' && /^\d{4}(-\d\d(-\d\d)?)?$/.test(value) && day((value + '-01-01').slice(0, 10)) ? value : '';

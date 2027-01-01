@@ -217,7 +217,7 @@ export async function handle(input, uid, env) {
     const files = input.files;
     if (!only(input, ['kind', 'consent', 'files']) || !Array.isArray(files) || !files.length || files.length > 6 || !files.every(f => media(f, 'report'))) return fail(400, 'invalid_file');
     call = { task: 'health-report', system: reportPrompt, parts: [{ text: '請轉錄附件的健檢報告。' }, ...files.map(image => ({ image }))],
-      temperature: 0, maxOutputTokens: 32768, timeoutMs: 80000, accept: raw => { const r = cleanReport({ ...JSON.parse(raw), file: null }); return r && { report: r }; } };
+      temperature: 0, maxOutputTokens: 32768, timeoutMs: 80000, accept: raw => { const r = cleanReport({ ...JSON.parse(raw), file: null, files: null }); return r && { report: r }; } };
   } else return fail(400, 'bad_request');
 
   if (!isAIConfigured(env)) return fail(503, 'not_configured');
