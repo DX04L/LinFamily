@@ -242,3 +242,8 @@ body.subpage:has(.diet-layout) .wrap{max-width:none}
 .diet-records .source,.diet-records .meta{font-size:12px;line-height:1.6;color:var(--sub);margin:0}
 .diet-records .source a{color:var(--primary)}
 .diet-records .chunk h3,.diet-nutrition .chunk h3{margin:0 0 10px}
+
+/* Five peer destinations in the existing responsive navigation, never scroll horizontally. */
+nav.tabs button{flex:1 1 0;min-width:0}
+@media(max-width:795px){nav.tabs{gap:2px;padding-inline:4px}nav.tabs button{white-space:normal;line-height:1.25;min-width:0;overflow-wrap:anywhere}}
+@media(max-width:340px){nav.tabs button{font-size:11px}}

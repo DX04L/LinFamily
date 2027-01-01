@@ -1,6 +1,6 @@
 import {icon} from './icons.js?v=3';
 import {$,render,esc} from './dashboard.js?v=5';
-import {pages} from './pages.js?v=6';
+import {pages} from './pages.js?v=7';
 import {visitsPage} from './visits.js?v=1';
 import {activityPaused,pauseForReading,today,demo,blank,offset,caution} from './model.js?v=4';
 import {createVault} from './vault.js?v=3';
@@ -12,7 +12,7 @@ import {valid,complete} from './schema.js?v=5';
 import {healthConnect,renderActivity} from './health-connect.js?v=1';
 import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=3';
 import {workspace} from './workspace.js?v=3';
-import {clinic} from './clinic.js?v=5';
+import {clinic} from './clinic.js?v=6';
 import {weight} from './weight.js?v=3';
 import {devicePage} from './device-page.js?v=3';
 import {ownerDevices} from './devices.js?v=1';

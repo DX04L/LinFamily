@@ -3,3 +3,10 @@
 .visit-row{gap:10px;align-items:center;flex-wrap:wrap}.visit-row>div:first-child{flex:1;min-width:150px}.visit-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.visit-actions button{padding:6px 9px;min-height:40px}
 .visit-highlight{color:var(--primary);font-weight:700}.report-visit{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.report-visit label{min-width:0}.report-visit .pickrow{margin-bottom:5px}
 @media(max-width:480px){.visit-fields label:nth-child(n+3){grid-column:1/-1}.visit-actions{justify-content:flex-start}}
+
+@media(max-width:920px){
+  #page .visit-page{grid-template-columns:minmax(0,1fr)}
+  .visit-page>.chunk,.visit-page .visit-row>div,.visit-actions{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .visit-page .visit-actions{flex:1 1 100%;justify-content:flex-start}
+  .visit-page .visit-actions button{white-space:normal;max-width:100%}
+}

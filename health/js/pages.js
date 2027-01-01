@@ -8,7 +8,7 @@ export function pages(ctx){
   function draw(){
     const hash=location.hash.slice(1);
     const key=isPage(hash)?hash:'home';
-    const tab=['port','heart','energy'].includes(key)?'ledger':['week','profile','weight','devices','bp'].includes(key)?'home':key==='visits'?'checkup':key;
+    const tab=['port','heart','energy'].includes(key)?'ledger':['week','profile','weight','devices','bp'].includes(key)?'home':key;
     document.querySelectorAll('#vx-menu [data-act]').forEach(b=>{
       if(b.dataset.act===key)b.setAttribute('aria-current','page');
       else b.removeAttribute('aria-current');
