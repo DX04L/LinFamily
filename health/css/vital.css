@@ -53,6 +53,11 @@
 #vx-menu [aria-current]{background:var(--soft);color:var(--primary)}
 #vx-menu small{margin-left:auto;font-size:12px;font-weight:500;color:var(--sub)}
 #vx-menu hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+#vx-menu .vx-account{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;padding:6px 16px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--sub);line-height:1.5;min-width:0}
+#vx-account-email{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#vx-account-role{white-space:nowrap}
+#vx-account-role::before{content:'·';margin-right:4px}
+#vx-menu [data-act="signout"]{color:var(--red)}
 #page.wide .pageTop{border-radius:var(--panel);margin-bottom:var(--gap)}
 @media(hover:hover){.vx-trigger.icon:not(:disabled):hover{background:none;color:var(--primary)}.headtools .ask:hover{background:var(--hover)}#vx-menu button:hover{background:var(--hover)}}
 /* Phones: name and tools on the first row, the date on its own row. */

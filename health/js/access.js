@@ -7,7 +7,7 @@ async function enter() {
   member=null;button.hidden=true;note.textContent='正在確認身分…';
   try {member=await userForAI();}
   catch {
-    note.textContent='用 Google 帳號登入，健康紀錄就會跟著你的帳號同步。';
+    note.textContent='使用 Google 帳號登入 Vital-X，即可同步健康紀錄。';
     await firebaseHere().catch(()=>{});
     button.hidden=false;return;
   }
@@ -22,6 +22,8 @@ async function enter() {
   const {startCloud}=await import('./app.js?v=10');
   note.textContent='正在載入紀錄…';
   await startCloud({uid:member.uid,owner:seat.owner,email:member.email});
+  document.getElementById('vx-account-email').textContent=member.email||'Google 帳號';
+  document.getElementById('vx-account-role').textContent=seat.owner?'Superuser':'會員';
   gate.remove();
   document.getElementById('private').hidden=false;
   window.dispatchEvent(new Event('resize'));
