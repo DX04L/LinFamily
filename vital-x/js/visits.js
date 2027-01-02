@@ -1,5 +1,5 @@
 import {$,esc,action} from './dashboard.js?v=5';
-import {medicationPage} from './medications.js?v=1';
+import {medicationPage} from './medications.js?v=2';
 import {cleanVisits,visitDate,visitTime,sortedVisits,dueVisits,taipeiDay,visitCalendar} from './visits-model.js?v=1';
 
 export function visitFields(v,attr='data-visit'){
