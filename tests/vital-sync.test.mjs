@@ -35,9 +35,19 @@ test('the client saves, then confirms; starts over after an edit; stays quiet wh
   await sync.run(); assert.deepEqual(seen, ['records', 'records', 'confirm']); assert.equal(app.data.days[D].bp.length, 2);
   let calls = 0; const none = nexusSync({app, token: async () => 't', save: async () => assert.fail(), fetch: async () => { calls++; return reply({ok: false, why: 'unconfigured'}); }}); await none.run(); await none.run(); assert.equal(calls, 1);
   const other = nexusSync({app: {...app, owner: false}, token: async () => 't', fetch: () => assert.fail()}); await other.run(); });
-test('the server refuses requests without a valid sign-in', async () => {
-  const ask = h => onRequestPost({request: new Request('https://x.test/api/vital-sync', {method: 'POST', headers: h, body: '{}'}), env: {NEXUS_HEALTH: {fetch: () => assert.fail()}}});
-  assert.equal((await ask({})).status, 401); assert.equal((await ask({Authorization: 'Bearer a.b.c'})).status, 401); });
+test('the server refuses requests without a valid sign-in, and passes the owner\'s own sign-in to Nexus', async t => {
+  const b64 = v => Buffer.from(JSON.stringify(v)).toString('base64url'), rsa = {name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1])};
+  const pair = await crypto.subtle.generateKey(rsa, true, ['sign', 'verify']), jwk = {...await crypto.subtle.exportKey('jwk', pair.publicKey), kid: 'k'}, now = Math.floor(Date.now() / 1000), P = 'linfamily-31cb6';
+  const sign = async email => { const a = b64({alg: 'RS256', kid: 'k'}) + '.' + b64({aud: P, iss: 'https://securetoken.google.com/' + P, sub: 'u', iat: now, auth_time: now, exp: now + 600, email, email_verified: true}); return a + '.' + Buffer.from(await crypto.subtle.sign(rsa.name, pair.privateKey, Buffer.from(a))).toString('base64url'); };
+  let nexus = () => assert.fail('Nexus must not be asked');
+  t.mock.method(globalThis, 'fetch', async (u, o) => String(u).includes('/jwk/') ? Response.json({keys: [jwk]}) : String(u).includes('firestore') ? new Response('{}', {status: 404}) : nexus(String(u), o));
+  const ask = (token, body = {format: FORMAT, records: [], extra: 1}) => onRequestPost({request: new Request('https://x.test/api/vital-sync', {method: 'POST', headers: token ? {Authorization: 'Bearer ' + token} : {}, body: JSON.stringify(body)}), env: {}});
+  assert.equal((await ask()).status, 401); assert.equal((await ask('a.b.c')).status, 401); assert.equal((await ask(await sign('someone@example.test'))).status, 403);
+  const owner = readFileSync(new URL('../functions/_lib/health-auth.js', import.meta.url), 'utf8').match(/superusers:lf\*\/\['([^']+)'/)[1], token = await sign(owner);
+  nexus = (u, o) => { assert.equal(u, 'https://nexus.brain2nd.dev/api/vital-sync'); assert.equal(o.headers.Authorization, 'Bearer ' + token); assert.deepEqual(JSON.parse(o.body), {format: FORMAT, records: [], allowLarge: false}); return Response.json({token: 'k', save: []}); };
+  const good = await ask(token); assert.equal(good.status, 200); assert.deepEqual(await good.json(), {ok: true, token: 'k', save: []});
+  nexus = () => Response.json({error: 'not_installed'}, {status: 503}); const off = await ask(token); assert.equal(off.status, 503); assert.equal((await off.json()).why, 'unconfigured');
+  nexus = () => Response.json({error: 'access_denied'}, {status: 403}); assert.equal((await ask(token)).status, 502); });
 test('the shared format is an exact copy, and everything Vital-X keeps fits it', () => {
   const at = new URL('../vital-x/vendor/', import.meta.url), file = readFileSync(new URL('health-records.v1.mjs', at)), {blob} = JSON.parse(readFileSync(new URL('health-records.SOURCE.json', at)));
   assert.equal(createHash('sha1').update('blob ' + file.length + '\0').update(file).digest('hex'), blob, 'change the format in Shared Engines, then copy it');
