@@ -1,9 +1,9 @@
 // Xiaomi scale: record parsing, the simulated Bluetooth exchange and what gets stored. Synthetic data only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CLOCK, HISTORY, SERVICE, WEIGHT, connect, parseRecord, receive, store } from '../health/js/scale.js';
-import { complete } from '../health/js/schema.js';
-import { join, split } from '../health/js/cloud.js';
+import { CLOCK, HISTORY, SERVICE, WEIGHT, connect, parseRecord, receive, store } from '../vital-x/js/scale.js';
+import { complete } from '../vital-x/js/schema.js';
+import { join, split } from '../vital-x/js/cloud.js';
 
 const NOW = Date.parse('2026-12-27T00:00:00Z'); // 08:00 in Taipei
 const rec = (kg, [y, mo, d, h, mi, s = 0], status = 0x22, raw = Math.round(kg * 200)) => [status, raw & 255, raw >> 8, y & 255, y >> 8, mo, d, h, mi, s];

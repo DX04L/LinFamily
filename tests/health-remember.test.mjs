@@ -1,8 +1,8 @@
 // Reconnecting to a remembered Bluetooth device, with and without Chrome's permission flag.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { explainConnect, flagUrl, remember } from '../health/js/remember.js';
-import { connect } from '../health/js/bp.js';
+import { explainConnect, flagUrl, remember } from '../vital-x/js/remember.js';
+import { connect } from '../vital-x/js/bp.js';
 
 const memoryStore = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) }; };
 function device(id, { hear = 5 } = {}) {

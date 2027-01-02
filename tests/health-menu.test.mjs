@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const read = f => readFileSync(new URL('../health/' + f, import.meta.url), 'utf8');
+const read = f => readFileSync(new URL('../vital-x/' + f, import.meta.url), 'utf8');
 const html = read('index.html'), details = read('js/details.js');
 const menu = html.match(/<div id="vx-menu"[\s\S]*?\n  <\/div>/)[0];
 const header = html.match(/<header class="datebar">[\s\S]*?<\/header>/)[0];

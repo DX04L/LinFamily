@@ -69,5 +69,5 @@
 - 新增或修改分享入口時，先讀 [Core AI｜Native Short Share URLs](https://github.com/DX04L/core-AI/blob/main/governance/standards/CORE.STD.KNOWLEDGE-GOVERNANCE.000027.md#native-short-share-urls)。本站短路徑優先，直接複製，不另建短網址服務或改動既有權限。開發及驗收規則見本站開發指引。
 
 
-## [Vital-X](health/README.md)
-固定入口 https://linfamily.pages.dev/health/ ，LF 會員各自登入使用，沿用 LF Home 與原生分享選單。
+## [Vital-X](vital-x/README.md)
+固定入口 https://linfamily.pages.dev/vital-x/ ，LF 會員各自登入使用，沿用 LF Home 與原生分享選單。

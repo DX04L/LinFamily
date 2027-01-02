@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanActivity,readActivity,mergeActivity} from '../health/js/health-connect.js';
-import {complete} from '../health/js/schema.js';
-import {split,join,changes} from '../health/js/cloud.js';
+import {cleanActivity,readActivity,mergeActivity} from '../vital-x/js/health-connect.js';
+import {complete} from '../vital-x/js/schema.js';
+import {split,join,changes} from '../vital-x/js/cloud.js';
 const now=Date.parse('2026-12-30T10:00:00Z');
 const payload=(days=[{date:'2026-12-30',steps:1234,activeKcal:105.2}], measuredAt=new Date(now).toISOString())=>JSON.stringify({version:1,source:'health-connect',measuredAt,days});
 test('Health Connect permits real zero and preserves missing values',()=>{

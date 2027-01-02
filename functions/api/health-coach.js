@@ -2,11 +2,11 @@
 import { callAI, isAIConfigured } from '../_lib/ai-gateway.js';
 import { allowed, fail, member, readBody, reply } from '../_lib/health-auth.js';
 import { doctor, emergency, squash, steady, urgent } from '../_lib/health-safety.js';
-import { GOALS, METRICS, cleanOps, text } from '../../health/js/board.js';
-import { cleanVisitCandidates } from '../../health/js/visits-model.js';
-import { cleanMedicationCandidates } from '../../health/js/medications-model.js';
-import { CATALOG, cleanReport } from '../../health/js/reports.js';
-import { fields } from '../../health/js/model.js';
+import { GOALS, METRICS, cleanOps, text } from '../../vital-x/js/board.js';
+import { cleanVisitCandidates } from '../../vital-x/js/visits-model.js';
+import { cleanMedicationCandidates } from '../../vital-x/js/medications-model.js';
+import { CATALOG, cleanReport } from '../../vital-x/js/reports.js';
+import { fields } from '../../vital-x/js/model.js';
 
 const MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
 const LIMIT = { chat: 2200000, report: 11500000 };

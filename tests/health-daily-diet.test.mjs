@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dailyMeals,dailyEnergy,mealSlot} from '../health/js/daily-diet.js';
-import {ledgerSections} from '../health/js/details.js';
-import {today,offset} from '../health/js/model.js';
+import {dailyMeals,dailyEnergy,mealSlot} from '../vital-x/js/daily-diet.js';
+import {ledgerSections} from '../vital-x/js/details.js';
+import {today,offset} from '../vital-x/js/model.js';
 const meal=(id,time,kcal)=>({id,time,kcal,name:'Sample '+id,source:'Test',fat:1,sugar:2,carbs:3,tags:[]});
 test('daily meal layout groups and sorts only the selected day without mutation',()=>{
   const day={meals:[meal('b','12:15',200),meal('a','08:00',100),meal('c','18:00',300),meal('d','15:00',50),meal('e','',20)]};

@@ -1,9 +1,9 @@
 // Device list: known models, cleaning and storage. Synthetic data only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MODELS, cleanDevices, fromModel, known, label, ofKind, ownerDevices } from '../health/js/devices.js';
-import { complete } from '../health/js/schema.js';
-import { changes, join, split } from '../health/js/cloud.js';
+import { MODELS, cleanDevices, fromModel, known, label, ofKind, ownerDevices } from '../vital-x/js/devices.js';
+import { complete } from '../vital-x/js/schema.js';
+import { changes, join, split } from '../vital-x/js/cloud.js';
 
 const base = devices => complete({ coach: {}, days: {}, devices });
 test('every known model survives cleaning unchanged and is recognised however it is typed', () => {

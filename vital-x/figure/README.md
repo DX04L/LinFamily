@@ -4,7 +4,7 @@
 
 ```sh
 npm i --no-save three@0.185.0 esbuild@0.25.12
-npx esbuild health/figure/body3d.src.js --bundle --minify --format=esm --outfile=health/vendor/body3d.v1.js
+npx esbuild vital-x/figure/body3d.src.js --bundle --minify --format=esm --outfile=vital-x/vendor/body3d.v1.js
 ```
 
 - 人體網格：MakeHuman `hm08` base mesh（CC0），依站主提供的示意圖調整臉型、體型與姿勢。

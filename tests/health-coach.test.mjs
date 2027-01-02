@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {coachTurn, safety} from '../health/js/coach.js';
+import {coachTurn, safety} from '../vital-x/js/coach.js';
 
 const push = Object.freeze({activity: 'push', equipment: 'none', baseline: 12, minutes: 15, cleared: true});
 const talk = (...lines) => lines.reduce((previous, answer) => coachTurn(Object.freeze(previous.state), answer), {state: {}});

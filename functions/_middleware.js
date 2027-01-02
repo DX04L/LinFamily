@@ -14,6 +14,12 @@ export async function onRequest({ request, next }) {
   if (/^\/(?:lf\/)?api\/font-studio-strokes\/?$/.test(url.pathname)) {
     return Response.json({why:'parked'},{status:503,headers:{'Cache-Control':'no-store'}});
   }
+  // Vital-X moved from /health/ to /vital-x/ (2027-01-02). Relative, so it also holds under the DX mount (/lf/health/). Not for /api/health.
+  const moved = /^\/health(?:\/(.*))?$/.exec(url.pathname);
+  if (moved && (request.method === 'GET' || request.method === 'HEAD')) {
+    const rest = moved[1];
+    return new Response(null, {status:302, headers:{Location:(rest === undefined ? '' : '../'.repeat(rest.split('/').length)) + 'vital-x/' + (rest || '') + url.search, 'Cache-Control':'no-store'}});
+  }
   const res = await next();
   // Exact public read-only routes: no personal data or API responses.
   if (request.method === 'GET' && !url.search && ['/offline/','/QT/offline/','/ebooks/kids-proverbs/','/learn-hannah/offline/'].includes(url.pathname) && res.status === 200 && /^text\/html\b/i.test(res.headers.get('content-type') || '') && !res.headers.has('set-cookie') && !/\b(?:private|no-store)\b/i.test(res.headers.get('cache-control') || '')) {

@@ -30,7 +30,7 @@ private val permissions = setOf(
     HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class)
 )
 private const val PROVIDER = "com.google.android.apps.healthdata"
-private const val WEBSITE = "https://linfamily.pages.dev/health/"
+private const val WEBSITE = "https://linfamily.pages.dev/vital-x/"
 private const val PRIVACY = "Vital-X Sync 只讀取經你允許的步數和活動消耗熱量，以台北日期彙總最近七天。不讀其他健康資料，不上傳、不使用 AI、不保留帳號或健康資料。只有你選擇儲存同步檔並在 Vital-X 確認匯入時，資料才會存入目前登入的帳號。可在 Health Connect 隨時撤銷權限；同步後可自行刪除手機上的檔案。"
 
 class MainActivity : ComponentActivity() {

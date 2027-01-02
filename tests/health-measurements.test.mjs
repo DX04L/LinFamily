@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {addWeight, measurementSettings, pressurePoints, removeWeights, sameScaleWeight, setMeasurementValues, weightDay, weightRows} from '../health/js/measurements.js';
-import {week722} from '../health/js/bp.js';
-import {history} from '../health/js/model.js';
-import {complete} from '../health/js/schema.js';
-import {split, join, changes} from '../health/js/cloud.js';
-import {lineChart, drawChart} from '../health/js/charts.js';
-import {series} from '../health/js/workspace.js';
+import {addWeight, measurementSettings, pressurePoints, removeWeights, sameScaleWeight, setMeasurementValues, weightDay, weightRows} from '../vital-x/js/measurements.js';
+import {week722} from '../vital-x/js/bp.js';
+import {history} from '../vital-x/js/model.js';
+import {complete} from '../vital-x/js/schema.js';
+import {split, join, changes} from '../vital-x/js/cloud.js';
+import {lineChart, drawChart} from '../vital-x/js/charts.js';
+import {series} from '../vital-x/js/workspace.js';
 const bp = (id,date,time,pulse = 70) => ({id, date, time, sys: 120, dia: 80, pulse});
 const rows = [bp('a','2026-12-01','07:00'),bp('b','2026-12-01','07:10'),bp('c','2026-12-01','14:00'),
   bp('d','2026-12-01','19:00'),bp('e','2026-12-01','21:00'),bp('f','2026-12-02','14:00',null),
@@ -87,8 +87,8 @@ test('one reading can render safely on phone and desktop', () => {
 });
 
 test('actual BP and weight page handlers render filters, settings, notes, single delete and weight batch delete without touching other readings', async () => {
-  const {clinic} = await import('../health/js/clinic.js');
-  const {weight} = await import('../health/js/weight.js');
+  const {clinic} = await import('../vital-x/js/clinic.js');
+  const {weight} = await import('../vital-x/js/weight.js');
   const page = {innerHTML:'', querySelector:()=>null}, inputs={}, listeners=[];
   const previous = globalThis.document, previousWindow = globalThis.window, changes = [];
   globalThis.window ??= {addEventListener(){}};

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanReport, reportFiles} from '../health/js/reports.js';
+import {cleanReport, reportFiles} from '../vital-x/js/reports.js';
 const file = (n, mime='image/jpeg') => ({key:'f-'+String(n).padStart(36,'0'),parts:1,size:124,name:n+'.jpg',mime});
 const base = {date:'2026-12-01',items:[{key:'ldl',value:120}]};
 test('legacy file remains readable and single-file reports stay backward compatible',()=>{

@@ -1,13 +1,13 @@
 # Vital-X 交接文件
 
 > 狀態時間：2026-12-28。程式基準：`DX04L/LinFamily` 的 `main`，commit `10adf17`（PR 357 合併後）。
-> 適用範圍：只有 Vital-X（`health/`），不含 LinFamily 其他 App。接手的 AI 不限供應商。
+> 適用範圍：只有 Vital-X（`vital-x/`），不含 LinFamily 其他 App。接手的 AI 不限供應商。
 > 本 repo 公開。本文不含金鑰、個人健康數值與 email。需要這些資訊時請直接問站主，也不要把它們寫進 repo、PR 或測試。
 > 每次交接前更新本檔的狀態時間、第 6 節和第 7 節，不另開新檔。
 
 ## 0. 先讀這段
 
-你要接手 Vital-X 的後續開發。Vital-X 是家用健康 App，正式站是 <https://linfamily.pages.dev/health/>，程式在 GitHub repo `DX04L/LinFamily` 的 `health/` 和 `functions/api/health-coach.js`。
+你要接手 Vital-X 的後續開發。Vital-X 是家用健康 App，正式站是 <https://linfamily.pages.dev/vital-x/>，程式在 GitHub repo `DX04L/LinFamily` 的 `vital-x/` 和 `functions/api/health-coach.js`。
 
 開始前請做三件事：
 
@@ -47,7 +47,7 @@
 
 ### 主要檔案
 
-| 檔案（`health/` 底下） | 用途 |
+| 檔案（`vital-x/` 底下） | 用途 |
 |---|---|
 | `index.html` | 外殼、頂列、分頁、總覽骨架 |
 | `js/access.js` | 登入與會員驗證，通過後才載入 App |
@@ -128,7 +128,7 @@
 
 1. `LinFamily/AGENTS.md`：關鍵字對應的既有決定。
 2. `LinFamily/DEV-GUIDE.md`：全站共用準則。
-3. `LinFamily/health/README.md`：Vital-X 規格與待辦。
+3. `LinFamily/vital-x/README.md`：Vital-X 規格與待辦。
 4. `DX04L/core-AI`（private repo，需要站主授權你讀取）：
    - `development/guidelines/INDEX.md`：開發準則索引。
    - `development/guidelines/10-ui-reference.md`：UI 與選單規範。
@@ -170,7 +170,7 @@ Firestore 規則測試是 `tests/firestore/health-rules.test.mjs`，需要 Java 
 - **Firebase 和 Cloudflare 主控台由站主操作。** 請寫清楚去哪裡、填什麼。
 - **模組網址有 `?v=` 版本號。** 同一個檔案在所有 `import` 的版本要一致，否則瀏覽器會載入兩份，狀態會分開。要升版就搜尋全部引用一起改。
 - **正式站的 HTML 和 repo 不會完全相同。** 部署後會自動插入共用的登入與返回按鈕程式。比對版本請看 JS 檔。
-- **3D 人形需要另外打包。** 改 `health/figure/*.js` 後，依 `health/figure/README.md` 用 `esbuild` 重建 `health/vendor/body3d.v1.js`。
+- **3D 人形需要另外打包。** 改 `vital-x/figure/*.js` 後，依 `vital-x/figure/README.md` 用 `esbuild` 重建 `vital-x/vendor/body3d.v1.js`。
 - **每月紀錄存在同一份文件，Firestore 上限 1 MiB。** 不要把照片或大量資料塞進去。
 - **先前的工作曾回報 LinFamily 首頁 App 櫃有 5 項舊測試失敗，** 改動前就存在，和 Vital-X 無關。本次沒有重跑確認。
 
@@ -196,7 +196,7 @@ Firestore 規則測試是 `tests/firestore/health-rules.test.mjs`，需要 Java 
 ### 已有實際使用證據
 
 - 站主用正式帳號登入，畫面顯示「已同步」，紀錄有保存。由此推論登入、Firestore 規則和基本存檔可用。
-- 血壓計 AOJ-33A 和小米體重計 `XMTZC01HM` 都已實機接收成功。`health/README.md` 寫體重計「待實機驗收」，這句已過時，下次改文件時一併更新。
+- 血壓計 AOJ-33A 和小米體重計 `XMTZC01HM` 都已實機接收成功。`vital-x/README.md` 寫體重計「待實機驗收」，這句已過時，下次改文件時一併更新。
 
 ### 還沒有實測證據
 
@@ -237,12 +237,12 @@ Firestore 規則測試是 `tests/firestore/health-rules.test.mjs`，需要 Java 
 型號可能是 Xiaomi Watch S4，待確認。先前建議先做 Mi Fitness 匯出檔的 CSV 匯入（步數、睡眠、心率、運動），覺得有用再考慮 Android App 加 Health Connect。實際欄位要看匯出檔。不建議用非官方工具登入小米帳號。
 
 **D. 家庭與兒童（站主要求先記錄，後續再做）**
-不同帳號可以連結成家庭、互看資料，並附帶兒童。開發前要先定邀請與解除方式、可看範圍、能否代填，以及兒童資料歸屬。兒童不能沿用成人的減重、熱量與血壓標準。細節在 `health/README.md` 的「待辦：家庭與兒童」。
+不同帳號可以連結成家庭、互看資料，並附帶兒童。開發前要先定邀請與解除方式、可看範圍、能否代填，以及兒童資料歸屬。兒童不能沿用成人的減重、熱量與血壓標準。細節在 `vital-x/README.md` 的「待辦：家庭與兒童」。
 
 **E. 需要補的風險項目**
 
 - App 內沒有「刪除我的全部健康資料」的功能，現有規則也不允許刪除 `main` 和每月紀錄。家人已能使用，建議補上刪除流程。
-- `health/README.md` 要求確認 Gemini 的資料保留條款，沒有找到已完成的紀錄。
+- `vital-x/README.md` 要求確認 Gemini 的資料保留條款，沒有找到已完成的紀錄。
 - 沒有綁定 Cloudflare Rate Limiting 時，限流只在單一執行個體有效，無法限制總用量。是否已綁定要由站主在 Cloudflare 查看。
 
 **F. 可以之後再做**
@@ -267,6 +267,6 @@ Firestore 規則測試是 `tests/firestore/health-rules.test.mjs`，需要 Java 
 
 站主會說「讀 `DX04L/core-AI`，接手 Vital-X」。接著請做：
 
-1. 讀本檔，再讀 `health/README.md`、`AGENTS.md` 和 `functions/api/health-coach.js` 的最新 `main`。
+1. 讀本檔，再讀 `vital-x/README.md`、`AGENTS.md` 和 `functions/api/health-coach.js` 的最新 `main`。
 2. 先不改程式，簡短回報：你理解的目標和現況、你實際能做什麼和缺什麼權限、建議的下一步和理由。
 3. 站主選定後，用分支加 PR 進行。
