@@ -14,7 +14,7 @@ const lf = 'https://linfamily.pages.dev/';
 const dx = 'https://clc-dx04.pages.dev/lf/';
 function cabinet(home = lf,owner=false) {
   const scope = {
-    owner, URL, URLSearchParams, location: new URL(home), window: {}, globalApps: [], isSuper: () => Boolean(scope.owner),
+    owner, URL, URLSearchParams, location: new URL(home), window: {addEventListener(){}}, globalApps: [], isSuper: () => Boolean(scope.owner),
   };
   const grid = fs.readFileSync(require.resolve('../../shared/home/clc-slot-grid.v1.js'),'utf8');
   vm.runInNewContext(grid, {...scope, document:{getElementById(){return true;}}});
@@ -37,7 +37,8 @@ function cabinet(home = lf,owner=false) {
   ].join('\n'), scope);
 }
 const seeded = ['hannah','dx04','hannah-bank','hannah-school','christmas-reading','hymn-system','second-brain',
-  'pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio'];
+  'pac-man','brick-breaker','donkey-kong','retro-arcade','retro-arcade-single-v2','font-studio',
+  'ai-ebook-reader','ai-ebook-reader-url-v2','ai-ebook-reader-rename-v3','ai-ebook-reader-external-v4','renee','reminder','photo-measure','family-plan-20261222'];
 const old = [{id:'other',name:'Other',url:'https://example.com/health/',pos:0},{id:'keep',name:'Keep',pos:2}];
 const plain = x => JSON.parse(JSON.stringify(x));
 test('health fills the first empty LF slot once, preserving third-party apps and positions', () => {
@@ -46,7 +47,7 @@ test('health fills the first empty LF slot once, preserving third-party apps and
   assert.equal(result.seed, true);
   assert.deepEqual(result.seeded, [...seeded,'health']);
   assert.deepEqual(result.items, [...old,{
-    id:'health', name:'Vital-X', url:'health/', icon:'health/icon.svg?v=2', open:false, minRole:'superuser', pos:1
+    id:'health', name:'Vital-X', url:'vital-x/', icon:'vital-x/icon.svg?v=2', open:false, minRole:'superuser', pos:1
   }]);
   assert.equal(fromCloud(result).seed, false);
   assert.deepEqual(plain(fromCloud({...result,items:old}).items),old);
@@ -54,7 +55,7 @@ test('health fills the first empty LF slot once, preserving third-party apps and
 test('existing health IDs, paths and deleted/hidden entries are never overwritten or duplicated', () => {
   for (const home of [lf,dx]) {
     const {fromCloud} = cabinet(home);
-    for (const url of ['health','./health/','health/index.html?mode=demo#home',lf+'health/',dx+'health/index',lf+'health?openExternalBrowser=1']) {
+    for (const url of ['vital-x/',lf+'vital-x/',dx+'vital-x/','health','./health/','health/index.html?mode=demo#home',lf+'health/',dx+'health/index',lf+'health?openExternalBrowser=1']) {
       const items = [...old,{id:'custom',name:'Personal',url,pos:9,open:false,deleted:true}];
       const result = plain(fromCloud({items,seeded}));
       assert.deepEqual(result.items, items, home + ' ' + url);
@@ -75,16 +76,18 @@ test('health follows the existing LF visibility switch, Home wrapper and native 
     assert.equal(newTab, false);
     assert.equal(wrapped.pathname, new URL('open.html', home).pathname);
     assert.equal(wrapped.searchParams.get('layout'), 'app');
-    assert.equal(wrapped.searchParams.get('u'), home + 'health/');
-    assert.equal(resolve(wrapped.href,home), lf + 'health/');
-    assert.equal(resolve(home + 'health/',home),lf+'health/');
+    assert.equal(wrapped.searchParams.get('u'), home + 'vital-x/');
+    assert.equal(resolve(wrapped.href,home), lf + 'vital-x/');
+    assert.equal(resolve(home + 'vital-x/',home),lf+'vital-x/');
   }
 });
 test('a new cabinet keeps all prior apps in their original seed order and positions', () => {
   const {fromCloud} = cabinet();
   const baseline = plain(fromCloud({seeded:['health','font-studio']}));
   const fresh = plain(fromCloud({seeded:['font-studio']}));
-  assert.deepEqual(fresh.items.filter(a => a.id !== 'health'),baseline.items);
+  // Apps seeded after Vital-X take the next free slot, so they sit one place later; order and everything else stay the same.
+  const at = fresh.items.findIndex(a => a.id === 'health');
+  assert.deepEqual(fresh.items.filter(a => a.id !== 'health'),baseline.items.map((a,i) => i < at ? a : {...a,pos:a.pos+1}));
   assert.equal(fresh.items.filter(a => a.id === 'health').length,1);
   assert.equal(fromCloud(fresh).seed,false);
 });
@@ -105,6 +108,10 @@ test('Vital-X upgrades an existing private seed once and preserves custom labels
   const upgraded=plain(fromCloud(saved));
   assert.deepEqual(upgraded.items.at(-1),previous);
   assert.equal(fromCloud(upgraded).seed,false);
+  // Saved before the folder was renamed: paths move, a custom label and icon stay.
+  Object.assign(item,{name:'Vital-X',url:'health/',icon:'health/icon.svg?v=2'});
+  assert.deepEqual(plain(fromCloud(saved)).items.at(-1),previous);
+  Object.assign(item,{url:'vital-x/',icon:'🩺'});
   item.name='My journal';
   assert.deepEqual(plain(fromCloud(saved)).items.at(-1),item);
 });

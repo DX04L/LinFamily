@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanMedications,cleanMedicationCandidates,clearTemporary,saveMedications,MED_LIMIT} from '../health/js/medications-model.js';
-import {split,join,changes} from '../health/js/cloud.js';
-import {complete} from '../health/js/schema.js';
+import {cleanMedications,cleanMedicationCandidates,clearTemporary,saveMedications,MED_LIMIT} from '../vital-x/js/medications-model.js';
+import {split,join,changes} from '../vital-x/js/cloud.js';
+import {complete} from '../vital-x/js/schema.js';
 import {handle} from '../functions/api/health-coach.js';
-import {medicationPage} from '../health/js/medications.js';
+import {medicationPage} from '../vital-x/js/medications.js';
 
 const med=(id,group='temporary',name=id,purpose='',usage='')=>({id,group,name,purpose,usage});
 const base=()=>({days:{},coach:{},checkups:{},visits:[]});

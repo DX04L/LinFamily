@@ -2,9 +2,9 @@
 const {test}=require('node:test'), assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const {parseHTML}=require('linkedom');
 const root=path.resolve(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'health/index.html'),'utf8');
-const css=fs.readFileSync(path.join(root,'health/css/figure.css'),'utf8');
-const src=fs.readFileSync(path.join(root,'health/js/figure.js'),'utf8');
+const html=fs.readFileSync(path.join(root,'vital-x/index.html'),'utf8');
+const css=fs.readFileSync(path.join(root,'vital-x/css/figure.css'),'utf8');
+const src=fs.readFileSync(path.join(root,'vital-x/js/figure.js'),'utf8');
 const tick=()=>new Promise(r=>setImmediate(r));
 function setup(){
   const {document,window}=parseHTML(html), callbacks=[], saved=new Map(), actions=[];

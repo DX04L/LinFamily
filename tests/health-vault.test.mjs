@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createVault} from '../health/js/vault.js';
+import {createVault} from '../vital-x/js/vault.js';
 
 const slot = 'linfamily_health_v1';
 const password = '十個字以上的測試用密碼';

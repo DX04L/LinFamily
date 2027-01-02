@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { estimate, examples } from '../health/js/food.js';
+import { estimate, examples } from '../vital-x/js/food.js';
 
 test('all suggestions work without a model and return new draft objects', () => {
   for (const text of examples) {

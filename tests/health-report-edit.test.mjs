@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {referenceFlag,cleanReport,followUps,putEvent,STATUS} from '../health/js/reports.js';
-import {applyReportEdits,applyEventEdits,updateResult} from '../health/js/report-edit-model.js';
-import {reportEditor} from '../health/js/report-edit.js';
+import {referenceFlag,cleanReport,followUps,putEvent,STATUS} from '../vital-x/js/reports.js';
+import {applyReportEdits,applyEventEdits,updateResult} from '../vital-x/js/report-edit-model.js';
+import {reportEditor} from '../vital-x/js/report-edit.js';
 const date='2026-12-20',now='2027-01-01',file={key:'f-12345678-1234-1234-1234-123456789012',parts:1,size:100,mime:'image/jpeg',name:'原始.jpg'};
 const report=(id='r-a',d=date)=>cleanReport({id,date:d,clinic:'A',items:[{key:'ldl',name:'LDL',value:150,unit:'mg/dL',ref:'0-130',flag:''},{key:'hdl',name:'HDL',value:60,unit:'mg/dL',ref:'>=40'}],findings:[{id:'f-a',title:'追蹤',status:'open'}],file},id);
 const clone=structuredClone;

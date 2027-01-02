@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parseProfile} from '../health/js/model.js';
+import {parseProfile} from '../vital-x/js/model.js';
 
 const patch = text => parseProfile(text).patch;
 test('everyday sentences are understood', () => {
@@ -26,7 +26,7 @@ test('anything doubtful is not recorded', () => {
     assert.ok(parseProfile(text).error, text);
 });
 test('weight page has its own fields for weight and target', () => {
-  const page = readFileSync(new URL('../health/js/weight.js', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../vital-x/js/weight.js', import.meta.url), 'utf8');
   assert.match(page, /field\('weight'/);
   assert.match(page, /field\('target'/);
   assert.doesNotMatch(page, /action\('values'/);

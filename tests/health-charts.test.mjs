@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {curve, drawChart, lineChart} from '../health/js/charts.js';
+import {curve, drawChart, lineChart} from '../vital-x/js/charts.js';
 
 // Five readings within minutes, then single readings over the next days. Made-up numbers.
 const when = ['01-01T20:00', '01-01T20:04', '01-01T20:08', '01-01T20:10', '01-01T20:11', '01-02T14:00', '01-03T07:00', '01-04T10:00', '01-04T10:05', '01-05T07:00'];

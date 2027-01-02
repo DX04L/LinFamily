@@ -1,13 +1,13 @@
 // Pure logic for the AI board, blood pressure, checkups and cloud documents. Synthetic data only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyOps, cleanBoard, cleanOps, toggleGoal, GOALS } from '../health/js/board.js';
-import { connect, glance, level, parseMeasurement, sfloat, support, week722 } from '../health/js/bp.js';
-import { cleanEvents, cleanReport, compare, followUps, partDate, putEvent, search, timeline } from '../health/js/reports.js';
-import { changes, createCloud, join, recordOf, split, Conflict } from '../health/js/cloud.js';
-import { complete } from '../health/js/schema.js';
-import { aiContext } from '../health/js/workspace.js';
-import { roomForThumb } from '../health/js/plate.js';
+import { applyOps, cleanBoard, cleanOps, toggleGoal, GOALS } from '../vital-x/js/board.js';
+import { connect, glance, level, parseMeasurement, sfloat, support, week722 } from '../vital-x/js/bp.js';
+import { cleanEvents, cleanReport, compare, followUps, partDate, putEvent, search, timeline } from '../vital-x/js/reports.js';
+import { changes, createCloud, join, recordOf, split, Conflict } from '../vital-x/js/cloud.js';
+import { complete } from '../vital-x/js/schema.js';
+import { aiContext } from '../vital-x/js/workspace.js';
+import { roomForThumb } from '../vital-x/js/plate.js';
 
 const note = (id, t = 'x') => ({ id, type: 'note', title: id, text: t });
 

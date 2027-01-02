@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanVisitCandidates,cleanVisits,addVisitCandidates,dueVisits,visitDate,visitTime,reminderTimes,visitCalendar,taipeiDay} from '../health/js/visits-model.js';
-import {split,join,changes} from '../health/js/cloud.js';
+import {cleanVisitCandidates,cleanVisits,addVisitCandidates,dueVisits,visitDate,visitTime,reminderTimes,visitCalendar,taipeiDay} from '../vital-x/js/visits-model.js';
+import {split,join,changes} from '../vital-x/js/cloud.js';
 const visit={id:'visit-1',source:'r-2026-12-31',date:'2027-01-02',time:'07:30',item:'心臟內科',clinic:'醫院',done:false};
 test('dates and times are strict, unknowns remain blank',()=>{
  assert.equal(visitDate('2027-02-29'),'');assert.equal(visitDate('2028-02-29'),'2028-02-29');assert.equal(visitTime('24:00'),'');
