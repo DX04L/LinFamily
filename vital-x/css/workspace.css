@@ -262,3 +262,18 @@ nav.tabs button{flex:1 1 0;min-width:0}
 .bp-card-note .ico,.bp-card-note svg{flex:none;width:15px;height:15px;margin-top:2px;color:var(--dim)}
 .bp-card-note span{min-width:0;overflow-wrap:anywhere}.bp-card-note small{display:block;color:var(--sub);font-size:12px}
 @media(max-width:420px){.measure-record.noting{flex-wrap:wrap}.measure-record.noting>div{flex:1 1 calc(100% - 40px)}.bp-note-input{flex:1 1 auto;margin-left:22px}}
+
+/* Important BP events: a static ring and a dashed event line; the ring pulses three times on draw, never with reduced motion. */
+.badge.important{background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--ink);border:1px solid var(--orange)}
+.measure-record.important{box-shadow:inset 3px 0 0 var(--orange)}
+.bp-important{display:inline-flex!important;align-items:center;gap:4px;flex:none;min-height:44px;min-width:44px;margin:0;padding:0 4px;font-size:13px;color:var(--sub);cursor:pointer}
+.bp-important input{width:20px;height:20px;margin:0;accent-color:var(--orange)}
+.chart .event{stroke:var(--orange);stroke-width:1.25;stroke-dasharray:3 4;opacity:.8}
+.chart .mark,.chart .mark-pulse{fill:none;stroke:var(--orange);stroke-width:2}
+.chart .mark-pulse{transform-box:fill-box;transform-origin:center;animation:vx-mark 1.4s ease-out 3;opacity:0}
+@keyframes vx-mark{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.chart .mark-pulse{animation:none;display:none}}
+.key i.mark{width:10px;height:10px;border-radius:50%;border:2px solid var(--orange);background:transparent}
+.tip .tip-flag{display:block;margin-top:4px;color:var(--orange);font-size:12px;font-style:normal;font-weight:700}
+.tip.slim .tip-flag{margin:0;font-size:12px;flex:none}
+.bp-card-note.important{border-color:var(--orange)}

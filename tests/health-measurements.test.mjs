@@ -121,6 +121,11 @@ test('actual BP and weight page handlers render filters, settings, notes, single
     assert.equal('note' in app.data.days[date].bp.find(x=>x.id==='a'),false);
     note('c','x'.repeat(200)); await new Promise(r=>setTimeout(r,0));
     assert.equal(app.data.days[date].bp.find(x=>x.id==='c').note.length,80);
+    const flag=(id,checked)=>changes.forEach(fn=>fn({target:{dataset:{bpImportant:date+'_'+id},checked}}));
+    assert.equal([...page.innerHTML.matchAll(/data-bp-important="/g)].length,5);
+    flag('d',true); await new Promise(r=>setTimeout(r,0)); assert.equal(app.data.days[date].bp.find(x=>x.id==='d').important,true);
+    flag('d',false); await new Promise(r=>setTimeout(r,0)); assert.equal('important' in app.data.days[date].bp.find(x=>x.id==='d'),false);
+    flag('e',true); await new Promise(r=>setTimeout(r,0));
     const x={classList:{add(){}}};
     await cl.run('cl-record-delete',date+'_b',x); assert.equal(app.data.days[date].bp.length,5); assert.match(toast,/再按一次/);
     await cl.run('cl-record-delete',date+'_b',x); assert.deepEqual(app.data.days[date].bp.map(x=>x.id),['a','c','d','e']);
@@ -146,4 +151,12 @@ test('BP notes survive loading, and every series at one moment shows the same no
   assert.equal(c.slots[0].note,'剛運動完'); assert.equal(c.slots[1].note,undefined);
   const pulse=drawChart({series:[{name:'心跳',points:points('pulse')}],even:true},600);
   assert.equal(pulse.slots[0].note,'剛運動完');
+  const flagged=complete({coach:{},days:{[date]:{bp:[{...day.bp[0],important:true},{...day.bp[1],important:'yes'}]}}}).days[date].bp;
+  assert.equal(flagged[0].important,true); assert.equal('important' in flagged[1],false);
+  const marked=[{x:0,label:'12/01 07:00',v:120,important:true},{x:1,label:'12/01 08:00',v:121}];
+  const chart=drawChart({series:[{name:'收縮壓',points:marked},{name:'舒張壓',points:marked.map(p=>({...p,v:p.v-40}))}],even:true},600);
+  assert.equal(chart.slots[0].important,true); assert.equal(chart.slots[1].important,undefined);
+  assert.equal([...chart.svg.matchAll(/class="mark"/g)].length,2); assert.equal([...chart.svg.matchAll(/class="event"/g)].length,1);
+  assert.match(lineChart([{name:'收縮壓',points:marked}]),/重要事件/);
+  assert.doesNotMatch(lineChart([{name:'收縮壓',points:marked.map(({important,...p})=>p)}]),/重要事件/);
 });

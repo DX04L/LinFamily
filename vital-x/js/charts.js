@@ -38,8 +38,8 @@ export function drawChart({series, unit = '', lines = [], title = '', even = fal
   const left = L + 12, right = W - R - 10, base = H - B, times = [...new Set(all.map(p => p.x))].sort((a, b) => a - b);
   const Y = v => T + (high - v) / (high - low) * (base - T), span = times.at(-1) - times[0];
   const X = x => times.length < 2 ? (left + right) / 2 : left + (right - left) * (even ? times.indexOf(x) / (times.length - 1) : (x - times[0]) / span);
-  // A point may carry a note (one per moment); every series at that moment shows the same note.
-  const slots = times.map(x => { const at = series.flatMap((s, i) => s.points.filter(p => p.x === x).map(p => ({i, name: s.name, y: Y(p.v), v: p.v, label: p.label, note: p.note}))); const note = at.find(p => p.note)?.note; return {x: X(x), label: at[0].label, at, ...(note ? {note} : {})}; });
+  // A point may carry a note and an important flag (one per moment); every series at that moment shows the same ones.
+  const slots = times.map(x => { const at = series.flatMap((s, i) => s.points.filter(p => p.x === x).map(p => ({i, name: s.name, y: Y(p.v), v: p.v, label: p.label, note: p.note, important: p.important}))); const note = at.find(p => p.note)?.note; return {x: X(x), label: at[0].label, at, ...(note ? {note} : {}), ...(at.some(p => p.important) ? {important: true} : {})}; });
   const gap = Math.min(...slots.slice(1).map((s, i) => s.x - slots[i].x), 99), r = gap >= 24 ? 4 : gap >= 13 ? 3 : 2;
 
   // Even spacing hides elapsed time, so days are separated and named below the plot.
@@ -61,11 +61,14 @@ export function drawChart({series, unit = '', lines = [], title = '', even = fal
     `<path class="corners" d="${corners}"/>` +
     lines.map(l => `<line class="ref${l.s ? ' s' + l.s : ''}" x1="${L}" x2="${x2}" y1="${n1(Y(l.v))}" y2="${n1(Y(l.v))}"/>`).join('') +
     fit(names, 46).map(l => `<text x="${n1(l.x)}" y="${H - 8}" text-anchor="middle">${esc(l.text)}</text>`).join('') +
+    // Important events: a dashed line across the plot, as event annotations usually are, plus a ring on each series below.
+    slots.filter(s => s.important).map(s => `<line class="event" x1="${n1(s.x)}" x2="${n1(s.x)}" y1="${T}" y2="${base}"/>`).join('') +
     `<line class="cross" y1="${T}" y2="${base}" hidden/>` +
     series.map((s, i) => {
       const at = s.points.map(p => [X(p.x), Y(p.v)]), d = curve(at), k = i + 1, [ex, ey] = at.at(-1);
       return `<g class="s${k}">${at.length > 1 ? `<path class="area" fill="url(#${id}-a${k})" d="${d}V${base}H${n1(at[0][0])}Z"/><path class="glow" filter="url(#${id}-glow)" d="${d}"/><path class="ln" d="${d}"/><path class="core" d="${d}"/>` : ''}` +
         `<circle class="halo" cx="${n1(ex)}" cy="${n1(ey)}" r="${r + 5}"/>` +
+        s.points.map((p, j) => p.important ? `<circle class="mark" cx="${n1(at[j][0])}" cy="${n1(at[j][1])}" r="${r + 5}"/><circle class="mark-pulse" cx="${n1(at[j][0])}" cy="${n1(at[j][1])}" r="${r + 5}"/>` : '').join('') +
         at.map(([x, y], j) => `<circle class="pt${j === at.length - 1 ? ' last' : ''}" data-x="${n1(x)}" cx="${n1(x)}" cy="${n1(y)}" r="${r}"/>`).join('') + '</g>';
     }).join('') +
     ends.map(e => `<text class="end" x="${x2 + 9}" y="${n1(e.y + 5)}">${e.v}</text>`).join('');
@@ -76,7 +79,8 @@ export function drawChart({series, unit = '', lines = [], title = '', even = fal
 // even: one equal step per reading instead of a time scale, for readings taken in bursts. x is then the reading's order and labels start with the day.
 export function lineChart(series, {unit = '', lines = [], title = '', even = false, single = false} = {}) {
   if (series.flatMap(s => s.points).length < (single ? 1 : 2)) return '';
-  const key = [...(series.length > 1 ? series.map((s, i) => `<span><i class="s${i + 1}"></i>${esc(s.name)}</span>`) : []), ...lines.filter(l => l.name).map(l => `<span><i class="ref"></i>${esc(l.name)}</span>`)].join('');
+  const key = [...(series.length > 1 ? series.map((s, i) => `<span><i class="s${i + 1}"></i>${esc(s.name)}</span>`) : []), ...lines.filter(l => l.name).map(l => `<span><i class="ref"></i>${esc(l.name)}</span>`),
+    ...(series.some(s => s.points.some(p => p.important)) ? ['<span><i class="mark"></i>重要事件</span>'] : [])].join('');
   return `<figure class="chart">${key ? `<div class="key">${key}</div>` : ''}<vx-chart data-chart="${esc(JSON.stringify({series, unit, lines, title, even}))}"></vx-chart></figure>`;
 }
 
@@ -118,7 +122,7 @@ if (globalThis.customElements && !customElements.get('vx-chart')) customElements
     cross.toggleAttribute('hidden', !s); tip.hidden = !s;
     if (!s) return;
     cross.setAttribute('x1', s.x); cross.setAttribute('x2', s.x);
-    tip.innerHTML = `<small>${esc(s.label)}</small>${s.at.map(p => `<span><i class="s${p.i + 1}"></i>${esc(p.name)}<b>${p.v}</b>${esc(this.view.unit)}</span>`).join('')}${s.note ? `<em class="tip-note">${esc(s.note)}</em>` : ''}`;
+    tip.innerHTML = `<small>${esc(s.label)}</small>${s.at.map(p => `<span><i class="s${p.i + 1}"></i>${esc(p.name)}<b>${p.v}</b>${esc(this.view.unit)}</span>`).join('')}${s.important ? '<em class="tip-flag">重要事件</em>' : ''}${s.note ? `<em class="tip-note">${esc(s.note)}</em>` : ''}`;
     // Phones: one row above the plot, so it never covers the lines.
     const slim = this.view.W < 560;
     tip.classList.toggle('slim', slim);

@@ -83,7 +83,7 @@ function pressure(data,date) {
     `<div class="readings">${cell('bp','血壓',last&&last.sys+'/'+last.dia,'mmHg',last&&level(last),!last?'還沒有紀錄':week.count?`7 日平均 ${week.sys}/${week.dia}`:'近 7 日沒有量')}${
     cell('pulse','心跳',pulse?.pulse,'次/分','',!pulse?'隨血壓一起記錄':pulse!==last?when(pulse)+' 量':weekPulse?`7 日平均 ${weekPulse}`:'近 7 日沒有量')}</div>`+
     // The note written on the reading shown above; the pulse may come from an older reading with its own note.
-    [last,pulse!==last&&pulse].filter(r=>r?.note).map((r,i,all)=>`<button class="bp-card-note" data-act="bp">${icon('pencil')}<span>${all.length>1?`<small>${when(r)}</small>`:''}${esc(r.note)}</span></button>`).join('');
+    [last,pulse!==last&&pulse].filter(r=>r?.note||r?.important).map((r,i,all)=>`<button class="bp-card-note${r.important?' important':''}" data-act="bp">${icon('pencil')}<span>${all.length>1?`<small>${when(r)}</small>`:''}${r.important?'<em class="badge important">重要</em> ':''}${esc(r.note||'')}</span></button>`).join('');
 }
 // Fixed summary strip: the latest checkup numbers plus open follow-ups from checkups.
 function vitals(data,date,p) {

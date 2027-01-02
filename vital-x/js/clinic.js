@@ -8,7 +8,7 @@ import {CATALOG, KINDS, MAIN, STATUS, cleanEvents, cleanReport, reportFiles, ref
 import {reportEditor} from './report-edit.js?v=3';
 import {usedDevices} from './device-page.js?v=3';
 import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=3';
-import {lineChart} from './charts.js?v=4';
+import {lineChart} from './charts.js?v=5';
 import {addWeight, pressurePoints, readingKey, weightDay} from './measurements.js?v=1';
 import {measureGear, trendSwitch, trendDot, openMeasureSettings, saveMeasureSettings} from './measure-ui.js?v=2';
 import {coachAI, photo} from './input.js?v=3';
@@ -57,9 +57,9 @@ export function clinic(ctx) {
   function record(r, used) {
     const key = readingKey(r), note = notes[key] ?? r.note ?? '';
     const side = noting
-      ? `<input class="bp-note-input" data-bp-note="${esc(key)}" maxlength="${NOTE_MAX}" value="${esc(note)}" placeholder="備註" aria-label="${esc(r.date + ' ' + r.time)} 的備註"><button class="bp-note-x${armed === key ? ' sure' : ''}" data-act="cl-record-delete" data-id="${esc(key)}" aria-label="刪除這筆紀錄" title="刪除這筆紀錄">${icon('x')}</button>`
-      : `${r.note ? `<span class="bp-note-text">${esc(r.note)}</span>` : ''}${badge(level(r), LEVEL[level(r)])}`;
-    return `<div class="mealrow measure-record${noting ? ' noting' : ''}">${trendDot(used)}<div><b>${r.sys}/${r.dia}</b><small>${r.date} ${r.time}${r.pulse ? ` · 脈搏 ${r.pulse}` : ''} · ${r.src === 'ble' ? '藍牙' : '手動'}</small></div>${side}</div>`;
+      ? `<input class="bp-note-input" data-bp-note="${esc(key)}" maxlength="${NOTE_MAX}" value="${esc(note)}" placeholder="備註" aria-label="${esc(r.date + ' ' + r.time)} 的備註"><label class="bp-important"><input type="checkbox" data-bp-important="${esc(key)}" ${r.important ? 'checked' : ''} aria-label="${esc(r.date + ' ' + r.time)} 標為重要事件"><span>重要</span></label><button class="bp-note-x${armed === key ? ' sure' : ''}" data-act="cl-record-delete" data-id="${esc(key)}" aria-label="刪除這筆紀錄" title="刪除這筆紀錄">${icon('x')}</button>`
+      : `${r.note ? `<span class="bp-note-text">${esc(r.note)}</span>` : ''}${r.important ? badge('important', '重要') : ''}${badge(level(r), LEVEL[level(r)])}`;
+    return `<div class="mealrow measure-record${noting ? ' noting' : ''}${r.important ? ' important' : ''}">${trendDot(used)}<div><b>${r.sys}/${r.dia}</b><small>${r.date} ${r.time}${r.pulse ? ` · 脈搏 ${r.pulse}` : ''} · ${r.src === 'ble' ? '藍牙' : '手動'}</small></div>${side}</div>`;
   }
   async function saveNote(key, value) {
     const note = cleanNote(value), [date, id] = [key.slice(0, 10), key.slice(11)];
@@ -76,14 +76,22 @@ export function clinic(ctx) {
     finally { if (saving.get(key) === note) saving.delete(key); }
   }
 
+  async function saveImportant(key, on) {
+    const [date, id] = [key.slice(0, 10), key.slice(11)];
+    try {
+      await commit(data => { const r = data.days[date]?.bp?.find(x => x.id === id); if (!r) return; if (on) r.important = true; else delete r.important; });
+      redraw();
+    } catch (error) { toast(ctx.explain ? ctx.explain(error) : String(error.message || error)); redraw(); }
+  }
+
   function bpPage() {
     const list = readings(app.data.days).filter(r => r.date <= app.date), w = week722(app.data.days, app.date), why = support();
     const cell = (name, x) => `<div><span>${name}</span><b>${x.sys === null ? '—' : x.sys + '/' + x.dia}</b><small>${x.count} 次</small></div>`;
     const recent = pressurePoints(list, app.data.measurements, filter).slice(-30);
     const marked = new Set(recent.map(readingKey));
-    const line2 = key => recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r[key], ...(r.note ? {note: r.note} : {})}));
+    const line2 = key => recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r[key], ...(r.note ? {note: r.note} : {}), ...(r.important ? {important: true} : {})}));
     const users = [...new Set(inbox.map(r => r.user))].length > 1;
-    const pulses = recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r.pulse, ...(r.note ? {note: r.note} : {})})).filter(p => p.v);
+    const pulses = recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r.pulse, ...(r.note ? {note: r.note} : {}), ...(r.important ? {important: true} : {})})).filter(p => p.v);
     return `<div class="two">
       <section class="chunk"><h3>近 7 天平均</h3><p class="figure"><b>${w.all.sys === null ? '—' : w.all.sys + '/' + w.all.dia}</b> mmHg ${w.all.count ? badge(level(w.all), LEVEL[level(w.all)]) : ''}</p>
         <div class="split">${cell('早上', w.morning)}${cell('晚上', w.evening)}<div><span>722 進度</span><b>${w.sessions} / 14</b><small>回合</small></div></div>
@@ -96,7 +104,7 @@ export function clinic(ctx) {
       <section class="chunk"><div class="measure-head"><h3>趨勢（最近 ${recent.length} 次）</h3>${trendSwitch('cl', filter)}</div>
         ${recent.length ? lineChart([{name: '收縮壓', points: line2('sys')}, {name: '舒張壓', points: line2('dia')}], {unit: 'mmHg', title: '血壓趨勢', even: true, single: true, lines: [{v: 130, name: '目標上限 130/80', s: 1}, {v: 80, name: '', s: 2}]}) : '<p>這個時段尚無紀錄。</p>'}<p class="hint">依量測設定選取早晚代表值，缺測不補值。點一下或滑過可看時間與數值。</p></section>
       <section class="chunk" id="pulseTrend"><div class="measure-head"><h3>心跳趨勢（最近 ${pulses.length} 次）</h3>${trendSwitch('cl', filter)}</div>${pulses.length ? lineChart([{name: '心跳', points: pulses}], {unit: '次/分', title: '心跳趨勢', even: true, single: true}) : '<p>這個時段尚無心跳紀錄。</p>'}<p class="hint">跟隨血壓趨勢的量測，有心跳數值才顯示。</p></section>
-      <section class="chunk">${recordHead(list.length)}<p class="hint">${noting ? '在右側欄位寫備註，離開欄位或按 Enter 就會儲存。按叉叉兩次可刪除整筆紀錄。' : '彩色圓點＝納入目前趨勢圖；所有有效讀數均保留。按筆可寫備註或刪除。'}</p>
+      <section class="chunk">${recordHead(list.length)}<p class="hint">${noting ? '在右側欄位寫備註，離開欄位或按 Enter 就會儲存。勾「重要」會在趨勢圖上圈出來。按叉叉兩次可刪除整筆紀錄。' : '彩色圓點＝納入目前趨勢圖；所有有效讀數均保留。按筆可寫備註或刪除。'}</p>
         ${list.length ? list.slice(-60).reverse().map(r => record(r, marked.has(readingKey(r)))).join('') : '<p>還沒有血壓紀錄。</p>'}</section>`;
   }
 
@@ -214,6 +222,7 @@ export function clinic(ctx) {
   });
 
   document.addEventListener('change', e => { const key = e.target.dataset?.bpNote; if (key && shown === 'bp') saveNote(key, e.target.value); });
+  document.addEventListener('change', e => { const key = e.target.dataset?.bpImportant; if (key && shown === 'bp') saveImportant(key, e.target.checked); });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.bpNote) { e.preventDefault(); e.target.blur(); } });
   document.addEventListener('change',async e=>{
     const key=e.target.dataset?.clFollowStatus;if(!key)return;

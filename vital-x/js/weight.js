@@ -6,7 +6,7 @@ import {support} from './bp.js?v=2';
 import {connect, receive, store} from './scale.js?v=2';
 import {usedDevices} from './device-page.js?v=3';
 import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=3';
-import {lineChart} from './charts.js?v=4';
+import {lineChart} from './charts.js?v=5';
 import {addWeight, weightDay, weightRows, removeWeights, readingKey, timeNow} from './measurements.js?v=1';
 import {measureGear, trendDot, deleteHeader, deleteCheck, openMeasureSettings, saveMeasureSettings} from './measure-ui.js?v=2';
 
