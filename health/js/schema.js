@@ -4,7 +4,7 @@ import {cleanVisits} from './visits-model.js?v=1';
 import {cleanMedications} from './medications-model.js?v=1';
 import {cleanEvents, cleanReport} from './reports.js?v=4';
 import {cleanDevices} from './devices.js?v=1';
-import {plausible} from './bp.js?v=1';
+import {cleanNote, plausible} from './bp.js?v=2';
 import {fields} from './model.js?v=4';
 import {cleanWeights, measurementSettings, syncWeight} from './measurements.js?v=1';
 import {cleanActivity} from './health-connect.js?v=1';
@@ -50,7 +50,7 @@ export function complete(data) {
     const d = {...day};
     if ('activity' in d) {const activity=cleanActivity(d.activity);if(activity)d.activity=activity;else delete d.activity;}
     if (d.bp) d.bp = (Array.isArray(d.bp) ? d.bp : []).filter(r => record(r) && safe(r.id) && /^\d\d:\d\d$/.test(r.time) && plausible(r))
-      .map(({id, time, sys, dia, pulse, src}) => ({id, time, sys, dia, pulse, src: src === 'ble' ? 'ble' : 'manual'}));
+      .map(({id, time, sys, dia, pulse, src, note}) => ({id, time, sys, dia, pulse, src: src === 'ble' ? 'ble' : 'manual', ...(cleanNote(note) ? {note: cleanNote(note)} : {})}));
     if (Array.isArray(d.weights)) { d.weights = cleanWeights(d.weights); syncWeight(d, out.measurements); } else delete d.weights;
     if (d.meals?.some(m => 'thumb' in m)) d.meals = d.meals.map(({thumb, ...m}) => isThumb(thumb) ? {...m, thumb} : m);
     if (d.checks) d.checks = Object.fromEntries(Object.entries(record(d.checks) ? d.checks : {}).filter(([k, v]) => /^[a-z0-9_-]{1,90}$/.test(k) && v === true));

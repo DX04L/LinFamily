@@ -86,12 +86,13 @@ test('one reading can render safely on phone and desktop', () => {
   for(const width of [300,990]) {const c=drawChart({series,even:true},width); assert.equal(c.slots.length,1); assert.doesNotMatch(c.svg,/NaN|Infinity/);}
 });
 
-test('actual BP and weight page handlers render filters, settings, and batch delete without touching other readings', async () => {
+test('actual BP and weight page handlers render filters, settings, notes, single delete and weight batch delete without touching other readings', async () => {
   const {clinic} = await import('../health/js/clinic.js');
   const {weight} = await import('../health/js/weight.js');
   const page = {innerHTML:'', querySelector:()=>null}, inputs={}, listeners=[];
-  const previous = globalThis.document;
-  globalThis.document = {getElementById:id=>id==='page'?page:inputs[id], addEventListener:(event,fn)=>{if(event==='input')listeners.push(fn)}, title:''};
+  const previous = globalThis.document, previousWindow = globalThis.window, changes = [];
+  globalThis.window ??= {addEventListener(){}};
+  globalThis.document = {getElementById:id=>id==='page'?page:inputs[id], addEventListener:(event,fn)=>{if(event==='input')listeners.push(fn);if(event==='change')changes.push(fn)}, title:''};
   try {
     const date = '2026-12-01';
     const app = {date,mode:'temp',data:complete({coach:{},days:{[date]:{bp:rows.slice(0,5),values:{target:75}}}})};
@@ -109,9 +110,22 @@ test('actual BP and weight page handlers render filters, settings, and batch del
     await cl.run('cl-settings'); assert.match(panel,/ms-morning/);
     Object.assign(inputs,{'ms-morning':{value:'12:00'},'ms-evening':{value:'17:00'},'ms-first':{value:'first'},'ms-last':{value:'first'}});
     await cl.run('cl-settings-save'); assert.equal(app.data.measurements.bp.evening,'first'); assert.equal(panel,'');
-    await cl.run('cl-delete-start'); assert.equal([...page.innerHTML.matchAll(/data-measure-delete="cl"/g)].length,5);
-    pick('cl','b'); await cl.run('cl-delete-confirm'); assert.deepEqual(app.data.days[date].bp.map(x=>x.id),['a','c','d','e']);
+    assert.match(page.innerHTML,/data-act="cl-note-start"/); assert.doesNotMatch(page.innerHTML,/trash|data-act="cl-delete-start"/);
+    await cl.run('cl-note-start');
+    assert.equal([...page.innerHTML.matchAll(/data-bp-note="/g)].length,5); assert.equal([...page.innerHTML.matchAll(/data-act="cl-record-delete"/g)].length,5);
+    const note=(id,value)=>changes.forEach(fn=>fn({target:{dataset:{bpNote:date+'_'+id},value}}));
+    note('a','  飯後 量  '); await new Promise(r=>setTimeout(r,0));
+    assert.equal(app.data.days[date].bp.find(x=>x.id==='a').note,'飯後 量');
+    assert.match(page.innerHTML,/value="飯後 量"/);
+    note('a',''); await new Promise(r=>setTimeout(r,0));
+    assert.equal('note' in app.data.days[date].bp.find(x=>x.id==='a'),false);
+    note('c','x'.repeat(200)); await new Promise(r=>setTimeout(r,0));
+    assert.equal(app.data.days[date].bp.find(x=>x.id==='c').note.length,80);
+    const x={classList:{add(){}}};
+    await cl.run('cl-record-delete',date+'_b',x); assert.equal(app.data.days[date].bp.length,5); assert.match(toast,/再按一次/);
+    await cl.run('cl-record-delete',date+'_b',x); assert.deepEqual(app.data.days[date].bp.map(x=>x.id),['a','c','d','e']);
     assert.match(toast,/已刪除/);
+    await cl.run('cl-note-done'); assert.doesNotMatch(page.innerHTML,/data-bp-note=/); assert.match(page.innerHTML,/bp-note-text">x{80}</);
     cl.leave(); wt.draw(); assert.equal(dots(),1);
     await wt.run('wt-settings'); assert.match(panel,/ms-method/);
     Object.assign(inputs,{'ms-method':{value:'average'}});
@@ -120,5 +134,16 @@ test('actual BP and weight page handlers render filters, settings, and batch del
     await wt.run('wt-delete-start'); pick('wt','w2'); await wt.run('wt-delete-confirm');
     assert.equal(weightDay(app.data.days[date],app.data.measurements).value,80);
     assert.equal(app.data.days[date].values.target,75); assert.equal(app.data.days[date].bp.length,4);
-  } finally {if(previous===undefined)delete globalThis.document; else globalThis.document=previous;}
+  } finally {if(previous===undefined)delete globalThis.document; else globalThis.document=previous; if(previousWindow===undefined)delete globalThis.window;}
+});
+
+test('BP notes survive loading, and every series at one moment shows the same note on hover', () => {
+  const date='2026-12-01', day={bp:[{id:'a',time:'07:00',sys:120,dia:80,pulse:70,src:'manual',note:'  剛運動完 '},{id:'b',time:'08:00',sys:121,dia:81,pulse:71,src:'ble',note:7},{id:'c',time:'09:00',sys:122,dia:82,pulse:72,src:'ble'}]};
+  const out=complete({coach:{},days:{[date]:day}}).days[date].bp;
+  assert.equal(out[0].note,'剛運動完'); assert.equal('note' in out[1],false); assert.equal('note' in out[2],false);
+  const points=key=>out.map((r,x)=>({x,label:'12/01 '+r.time,v:r[key],...(r.note?{note:r.note}:{})}));
+  const c=drawChart({series:[{name:'收縮壓',points:points('sys')},{name:'舒張壓',points:points('dia').map(({note,...p})=>p)}],even:true},600);
+  assert.equal(c.slots[0].note,'剛運動完'); assert.equal(c.slots[1].note,undefined);
+  const pulse=drawChart({series:[{name:'心跳',points:points('pulse')}],even:true},600);
+  assert.equal(pulse.slots[0].note,'剛運動完');
 });

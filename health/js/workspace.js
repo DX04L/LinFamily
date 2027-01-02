@@ -5,9 +5,9 @@ import {$, esc, action} from './dashboard.js?v=5';
 import {details, fieldList, mealDetails, mini, ledgerSections} from './details.js?v=5';
 import {activityPaused, fields, history, today, totals} from './model.js?v=4';
 import {GOALS, METRICS, applyOps, toggleGoal} from './board.js?v=1';
-import {lineChart} from './charts.js?v=3';
+import {lineChart} from './charts.js?v=4';
 import {KINDS, followUps, sorted, timeline} from './reports.js?v=1';
-import {level, readings, week722} from './bp.js?v=1';
+import {level, readings, week722} from './bp.js?v=2';
 import {coachAI, listen, pickPhoto} from './input.js?v=3';
 
 export const TAB = {ledger: 'diet', plan: 'move'};
