@@ -1,5 +1,6 @@
 // Sends blood pressure and weight to Nexus and saves what comes back. Runs with the owner's own sign-in while Vital-X is open.
-import {applyRecords, toRecords} from './sync-model.js?v=1';
+import {applyRecords, toRecords} from './sync-model.js?v=2';
+import {FORMAT} from '../vendor/health-records.v1.mjs?v=1';
 import {esc} from './dashboard.js?v=6';
 let line = '';
 // Shown on the blood pressure and weight pages. Empty until Nexus is connected.
@@ -11,7 +12,7 @@ export function nexusSync({app, save, token, fetch = (...a) => globalThis.fetch(
   // Only this line changes, so a page being typed in is left alone.
   const show = text => { line = text; globalThis.document?.querySelectorAll('.sync-line').forEach(p => { p.innerHTML = text; p.hidden = !text; }); };
   const call = async body => {
-    const res = await fetch('../api/vital-sync', {method: 'POST', cache: 'no-store', redirect: 'error', headers: {Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    const res = await fetch('../api/vital-sync', {method: 'POST', cache: 'no-store', redirect: 'error', headers: {Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json'}, body: JSON.stringify({format: FORMAT, ...body})});
     const v = await res.json().catch(() => null);
     if (v?.why === 'unconfigured') { off = true; return null; }
     if (!res.ok || v?.ok !== true) throw Error('sync');

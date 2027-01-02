@@ -1,4 +1,5 @@
 // Raw measurements and configurable chart representatives. No browser or storage dependency.
+import {validKg} from '../vendor/health-records.v1.mjs?v=1';
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const weightClock = /^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/;
 const weightModes = ['morning-first', 'average', 'first', 'last'];
@@ -32,7 +33,6 @@ export function pressurePoints(list, raw, filter = 'all') {
 }
 export const timeNow = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(11, 19);
 const asTime = t => weightClock.test(t) ? t : clock.test(t) ? t + ':00' : null;
-const validKg = v => Number.isFinite(v) && v >= 20 && v <= 450;
 export function cleanWeights(raw) {
   const seen = new Set();
   return (Array.isArray(raw) ? raw : []).filter(r => r && typeof r.id === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(r.id) && !seen.has(r.id) && validKg(r.kg) && (r.time === null || asTime(r.time)) && seen.add(r.id))

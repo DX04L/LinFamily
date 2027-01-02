@@ -3,6 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {toRecords, stamp, applyRecords} from '../vital-x/js/sync-model.js';
 import {nexusSync} from '../vital-x/js/nexus-sync.js';
+import {FORMAT, validRecord} from '../vital-x/vendor/health-records.v1.mjs';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {complete} from '../vital-x/js/schema.js';
 import {onRequestPost} from '../functions/api/vital-sync.js';
 const D = '2030-01-10', at = '2030-01-10T01:00:00.000Z';
@@ -27,7 +30,7 @@ test('the client saves, then confirms; starts over after an edit; stays quiet wh
   const app = {mode: 'cloud', owner: true, data: data({bp: [row]})}, seen = []; let edits = 1;
   const nexusRow = {id: 'bp:n1', kind: 'bp', fields: {date: D, time: '09:00', sys: 112, dia: 72, pulse: null, src: 'manual'}, at, deleted: false};
   const reply = o => new Response(JSON.stringify(o), {status: o.ok ? 200 : 503});
-  const sync = nexusSync({app, token: async () => 't', fetch: async (u, o) => { const b = JSON.parse(o.body); seen.push(Object.keys(b)[0]); return reply(b.confirm ? {ok: true} : {ok: true, token: 'k', save: b.records.some(r => r.id === 'bp:n1') ? [] : [nexusRow]}); },
+  const sync = nexusSync({app, token: async () => 't', fetch: async (u, o) => { const b = JSON.parse(o.body); assert.equal(b.format, FORMAT); seen.push(b.confirm ? 'confirm' : 'records'); return reply(b.confirm ? {ok: true} : {ok: true, token: 'k', save: b.records.some(r => r.id === 'bp:n1') ? [] : [nexusRow]}); },
     save: async fn => { if (edits-- > 0) return false; const next = structuredClone(app.data); if (!fn(next)) return false; app.data = next; return true; }});
   await sync.run(); assert.deepEqual(seen, ['records', 'records', 'confirm']); assert.equal(app.data.days[D].bp.length, 2);
   let calls = 0; const none = nexusSync({app, token: async () => 't', save: async () => assert.fail(), fetch: async () => { calls++; return reply({ok: false, why: 'unconfigured'}); }}); await none.run(); await none.run(); assert.equal(calls, 1);
@@ -35,3 +38,8 @@ test('the client saves, then confirms; starts over after an edit; stays quiet wh
 test('the server refuses requests without a valid sign-in', async () => {
   const ask = h => onRequestPost({request: new Request('https://x.test/api/vital-sync', {method: 'POST', headers: h, body: '{}'}), env: {NEXUS_HEALTH: {fetch: () => assert.fail()}}});
   assert.equal((await ask({})).status, 401); assert.equal((await ask({Authorization: 'Bearer a.b.c'})).status, 401); });
+test('the shared format is an exact copy, and everything Vital-X keeps fits it', () => {
+  const at = new URL('../vital-x/vendor/', import.meta.url), file = readFileSync(new URL('health-records.v1.mjs', at)), {blob} = JSON.parse(readFileSync(new URL('health-records.SOURCE.json', at)));
+  assert.equal(createHash('sha1').update('blob ' + file.length + '\0').update(file).digest('hex'), blob, 'change the format in Shared Engines, then copy it');
+  const kept = complete({coach: {}, days: {[D]: {values: {weight: 50}, bp: [row, {...row, id: 'a2', note: ' a  b ', src: 'x', extra: 1}, {...row, id: 'a3', sys: 20}]}, '2030-01-11': {weights: [{id: 'w', kg: 50, time: '08:00', src: 'zz'}, {id: 'y', kg: 5, time: null}]}}});
+  const all = toRecords(kept); assert.equal(all.length, 4); for (const r of all) assert.equal(validRecord(r), true, JSON.stringify(r)); });
