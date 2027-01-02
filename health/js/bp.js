@@ -39,6 +39,9 @@ export function parseMeasurement(view, now = Date.now()) {
   const reading = {date: stamp.slice(0, 10), time: stamp.slice(11, 16), sys: Math.round(s * scale), dia: Math.round(d * scale), pulse, user, dated};
   return plausible(reading) ? reading : null;
 }
+// A short free-text note kept with one reading. Blank means no note.
+export const NOTE_MAX = 80;
+export const cleanNote = x => typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, NOTE_MAX) : '';
 export const same = (a, b) => a.date === b.date && a.time === b.time && a.sys === b.sys && a.dia === b.dia;
 
 export function support(nav = globalThis.navigator) {

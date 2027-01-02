@@ -38,7 +38,8 @@ export function drawChart({series, unit = '', lines = [], title = '', even = fal
   const left = L + 12, right = W - R - 10, base = H - B, times = [...new Set(all.map(p => p.x))].sort((a, b) => a - b);
   const Y = v => T + (high - v) / (high - low) * (base - T), span = times.at(-1) - times[0];
   const X = x => times.length < 2 ? (left + right) / 2 : left + (right - left) * (even ? times.indexOf(x) / (times.length - 1) : (x - times[0]) / span);
-  const slots = times.map(x => { const at = series.flatMap((s, i) => s.points.filter(p => p.x === x).map(p => ({i, name: s.name, y: Y(p.v), v: p.v, label: p.label}))); return {x: X(x), label: at[0].label, at}; });
+  // A point may carry a note (one per moment); every series at that moment shows the same note.
+  const slots = times.map(x => { const at = series.flatMap((s, i) => s.points.filter(p => p.x === x).map(p => ({i, name: s.name, y: Y(p.v), v: p.v, label: p.label, note: p.note}))); const note = at.find(p => p.note)?.note; return {x: X(x), label: at[0].label, at, ...(note ? {note} : {})}; });
   const gap = Math.min(...slots.slice(1).map((s, i) => s.x - slots[i].x), 99), r = gap >= 24 ? 4 : gap >= 13 ? 3 : 2;
 
   // Even spacing hides elapsed time, so days are separated and named below the plot.
@@ -117,7 +118,7 @@ if (globalThis.customElements && !customElements.get('vx-chart')) customElements
     cross.toggleAttribute('hidden', !s); tip.hidden = !s;
     if (!s) return;
     cross.setAttribute('x1', s.x); cross.setAttribute('x2', s.x);
-    tip.innerHTML = `<small>${esc(s.label)}</small>${s.at.map(p => `<span><i class="s${p.i + 1}"></i>${esc(p.name)}<b>${p.v}</b>${esc(this.view.unit)}</span>`).join('')}`;
+    tip.innerHTML = `<small>${esc(s.label)}</small>${s.at.map(p => `<span><i class="s${p.i + 1}"></i>${esc(p.name)}<b>${p.v}</b>${esc(this.view.unit)}</span>`).join('')}${s.note ? `<em class="tip-note">${esc(s.note)}</em>` : ''}`;
     // Phones: one row above the plot, so it never covers the lines.
     const slim = this.view.W < 560;
     tip.classList.toggle('slim', slim);

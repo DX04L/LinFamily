@@ -1,5 +1,5 @@
 import {icon} from './icons.js?v=3';
-import {glance,level} from './bp.js?v=1';
+import {glance,level} from './bp.js?v=2';
 import {followUps,sorted} from './reports.js?v=3';
 import {activityPaused,today,offset,fmt,percent,fields,refs,port,totals,history,number} from './model.js?v=4';
 
@@ -81,7 +81,9 @@ function pressure(data,date) {
   const cell=(act,label,value,unit,state,note)=>`<button class="reading" data-act="${act}"><span>${label}${state?`<em class="badge ${state}">${names[state]}</em>`:''}</span><b>${value??'—'}<small>${value==null?'':unit}</small></b><small>${note}</small></button>`;
   $('pulsebp').innerHTML=heading('heart-pulse','血壓與心跳','bp',`<span class="note">${last?when(last)+' 量':'量血壓或手動輸入'}</span>`)+
     `<div class="readings">${cell('bp','血壓',last&&last.sys+'/'+last.dia,'mmHg',last&&level(last),!last?'還沒有紀錄':week.count?`7 日平均 ${week.sys}/${week.dia}`:'近 7 日沒有量')}${
-    cell('pulse','心跳',pulse?.pulse,'次/分','',!pulse?'隨血壓一起記錄':pulse!==last?when(pulse)+' 量':weekPulse?`7 日平均 ${weekPulse}`:'近 7 日沒有量')}</div>`;
+    cell('pulse','心跳',pulse?.pulse,'次/分','',!pulse?'隨血壓一起記錄':pulse!==last?when(pulse)+' 量':weekPulse?`7 日平均 ${weekPulse}`:'近 7 日沒有量')}</div>`+
+    // The note written on the reading shown above; the pulse may come from an older reading with its own note.
+    [last,pulse!==last&&pulse].filter(r=>r?.note).map((r,i,all)=>`<button class="bp-card-note" data-act="bp">${icon('pencil')}<span>${all.length>1?`<small>${when(r)}</small>`:''}${esc(r.note)}</span></button>`).join('');
 }
 // Fixed summary strip: the latest checkup numbers plus open follow-ups from checkups.
 function vitals(data,date,p) {

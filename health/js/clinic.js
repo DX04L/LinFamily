@@ -3,14 +3,14 @@ import {icon} from './icons.js?v=3';
 import {$, esc, action, pageTop} from './dashboard.js?v=5';
 import {mini, line, notice} from './details.js?v=5';
 import {today} from './model.js?v=4';
-import {connect, level, plausible, readings, same, severeText, support, week722} from './bp.js?v=1';
+import {NOTE_MAX, cleanNote, connect, level, plausible, readings, same, severeText, support, week722} from './bp.js?v=2';
 import {CATALOG, KINDS, MAIN, STATUS, cleanEvents, cleanReport, reportFiles, referenceFlag, compare, followUps, partDate, putEvent, search, sorted, timeline} from './reports.js?v=4';
 import {reportEditor} from './report-edit.js?v=3';
 import {usedDevices} from './device-page.js?v=3';
 import {connectHelp, copyFlag, explainConnect, remember} from './remember.js?v=3';
-import {lineChart} from './charts.js?v=3';
+import {lineChart} from './charts.js?v=4';
 import {addWeight, pressurePoints, readingKey, weightDay} from './measurements.js?v=1';
-import {measureGear, trendSwitch, trendDot, deleteHeader, deleteCheck, openMeasureSettings, saveMeasureSettings} from './measure-ui.js?v=2';
+import {measureGear, trendSwitch, trendDot, openMeasureSettings, saveMeasureSettings} from './measure-ui.js?v=2';
 import {coachAI, photo} from './input.js?v=3';
 import {addVisitCandidates,cleanVisitCandidates,cleanVisits} from './visits-model.js?v=1';
 import {visitFields} from './visits.js?v=1';
@@ -24,7 +24,8 @@ export function clinic(ctx) {
   const {app, commit, toast} = ctx;
   const memory = remember('bp');
   let shown = '', stop = null, trying = null, status = '', inbox = [], form = {sys: '', dia: '', pulse: ''};
-  let filter = 'all', deleting = false, selected = new Set();
+  let filter = 'all', noting = false, notes = {}, armed = ''; // notes: what is being typed, by reading key, until saved. armed: the record whose X was pressed once
+  const saving = new Map();
   let draft = null, originals = [], working = '', query = '', all = false;
   let visitDraft = [];
   let update = null, extra = []; // the open update form, and updates that came with a data file
@@ -51,14 +52,38 @@ export function clinic(ctx) {
     return f.name && f.type === mime ? f : new File([f], f.name || '照片', {type: mime});
   }
 
+  const recordHead = rows => `<div class="measure-head"><h3>紀錄</h3>${!rows ? '' : noting ? action('cl-note-done', '完成', 'secondary bp-note-done')
+    : `<button class="measure-gear" data-act="cl-note-start" aria-label="寫備註或刪除紀錄" title="寫備註或刪除紀錄">${icon('pencil')}</button>`}</div>`;
+  function record(r, used) {
+    const key = readingKey(r), note = notes[key] ?? r.note ?? '';
+    const side = noting
+      ? `<input class="bp-note-input" data-bp-note="${esc(key)}" maxlength="${NOTE_MAX}" value="${esc(note)}" placeholder="備註" aria-label="${esc(r.date + ' ' + r.time)} 的備註"><button class="bp-note-x${armed === key ? ' sure' : ''}" data-act="cl-record-delete" data-id="${esc(key)}" aria-label="刪除這筆紀錄" title="刪除這筆紀錄">${icon('x')}</button>`
+      : `${r.note ? `<span class="bp-note-text">${esc(r.note)}</span>` : ''}${badge(level(r), LEVEL[level(r)])}`;
+    return `<div class="mealrow measure-record${noting ? ' noting' : ''}">${trendDot(used)}<div><b>${r.sys}/${r.dia}</b><small>${r.date} ${r.time}${r.pulse ? ` · 脈搏 ${r.pulse}` : ''} · ${r.src === 'ble' ? '藍牙' : '手動'}</small></div>${side}</div>`;
+  }
+  async function saveNote(key, value) {
+    const note = cleanNote(value), [date, id] = [key.slice(0, 10), key.slice(11)];
+    const row = app.data.days[date]?.bp?.find(r => r.id === id);
+    if (!row) { delete notes[key]; return; }
+    if ((row.note || '') === note) { delete notes[key]; return; }
+    if (saving.get(key) === note) return;
+    saving.set(key, note);
+    try {
+      await commit(data => { const r = data.days[date]?.bp?.find(x => x.id === id); if (!r) return; if (note) r.note = note; else delete r.note; });
+      if (notes[key] === value) delete notes[key];
+      redraw();
+    } catch (error) { toast(ctx.explain ? ctx.explain(error) : String(error.message || error)); }
+    finally { if (saving.get(key) === note) saving.delete(key); }
+  }
+
   function bpPage() {
     const list = readings(app.data.days).filter(r => r.date <= app.date), w = week722(app.data.days, app.date), why = support();
     const cell = (name, x) => `<div><span>${name}</span><b>${x.sys === null ? '—' : x.sys + '/' + x.dia}</b><small>${x.count} 次</small></div>`;
     const recent = pressurePoints(list, app.data.measurements, filter).slice(-30);
     const marked = new Set(recent.map(readingKey));
-    const line2 = key => recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r[key]}));
+    const line2 = key => recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r[key], ...(r.note ? {note: r.note} : {})}));
     const users = [...new Set(inbox.map(r => r.user))].length > 1;
-    const pulses = recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r.pulse})).filter(p => p.v);
+    const pulses = recent.map((r, x) => ({x, label: r.date.slice(5).replace('-', '/') + ' ' + r.time, v: r.pulse, ...(r.note ? {note: r.note} : {})})).filter(p => p.v);
     return `<div class="two">
       <section class="chunk"><h3>近 7 天平均</h3><p class="figure"><b>${w.all.sys === null ? '—' : w.all.sys + '/' + w.all.dia}</b> mmHg ${w.all.count ? badge(level(w.all), LEVEL[level(w.all)]) : ''}</p>
         <div class="split">${cell('早上', w.morning)}${cell('晚上', w.evening)}<div><span>722 進度</span><b>${w.sessions} / 14</b><small>回合</small></div></div>
@@ -71,8 +96,8 @@ export function clinic(ctx) {
       <section class="chunk"><div class="measure-head"><h3>趨勢（最近 ${recent.length} 次）</h3>${trendSwitch('cl', filter)}</div>
         ${recent.length ? lineChart([{name: '收縮壓', points: line2('sys')}, {name: '舒張壓', points: line2('dia')}], {unit: 'mmHg', title: '血壓趨勢', even: true, single: true, lines: [{v: 130, name: '目標上限 130/80', s: 1}, {v: 80, name: '', s: 2}]}) : '<p>這個時段尚無紀錄。</p>'}<p class="hint">依量測設定選取早晚代表值，缺測不補值。點一下或滑過可看時間與數值。</p></section>
       <section class="chunk" id="pulseTrend"><div class="measure-head"><h3>心跳趨勢（最近 ${pulses.length} 次）</h3>${trendSwitch('cl', filter)}</div>${pulses.length ? lineChart([{name: '心跳', points: pulses}], {unit: '次/分', title: '心跳趨勢', even: true, single: true}) : '<p>這個時段尚無心跳紀錄。</p>'}<p class="hint">跟隨血壓趨勢的量測，有心跳數值才顯示。</p></section>
-      <section class="chunk">${deleteHeader('cl', deleting, selected.size, list.length)}<p class="hint">彩色圓點＝納入目前趨勢圖；所有有效讀數均保留。</p>
-        ${list.length ? list.slice(-60).reverse().map(r => `<div class="mealrow measure-record">${deleting ? deleteCheck('cl', readingKey(r), selected.has(readingKey(r))) : trendDot(marked.has(readingKey(r)))}<div><b>${r.sys}/${r.dia}</b><small>${r.date} ${r.time}${r.pulse ? ` · 脈搏 ${r.pulse}` : ''} · ${r.src === 'ble' ? '藍牙' : '手動'}</small></div>${badge(level(r), LEVEL[level(r)])}</div>`).join('') : '<p>還沒有血壓紀錄。</p>'}</section>`;
+      <section class="chunk">${recordHead(list.length)}<p class="hint">${noting ? '在右側欄位寫備註，離開欄位或按 Enter 就會儲存。按叉叉兩次可刪除整筆紀錄。' : '彩色圓點＝納入目前趨勢圖；所有有效讀數均保留。按筆可寫備註或刪除。'}</p>
+        ${list.length ? list.slice(-60).reverse().map(r => record(r, marked.has(readingKey(r)))).join('') : '<p>還沒有血壓紀錄。</p>'}</section>`;
   }
 
   function table() {
@@ -163,21 +188,22 @@ export function clinic(ctx) {
     if (!['bp', 'checkup'].includes(key)) return;
     if(!force&&shown===key&&key==='checkup'&&editing.active()&&page().querySelector('.report-page'))return;
     if (shown === key && key === 'checkup' && picker?.isEditing() && !working && !draft) return;
-    if (shown !== key) { deleting = false; selected.clear(); }
+    if (shown !== key) { noting = false; notes = {}; }
     if (key !== 'checkup') clearPicker();
     else if (photoRoot) photoRoot.remove();
     shown = key;
-    const focus = document.activeElement?.dataset, mark = focus?.bp ? `[data-bp="${focus.bp}"]` : '';
+    const focus = document.activeElement?.dataset, mark = focus?.bp ? `[data-bp="${focus.bp}"]` : focus?.bpNote ? `[data-bp-note="${focus.bpNote}"]` : '';
     page().innerHTML = `${key === 'bp' ? pageTop('血壓與心跳', measureGear('cl')) : ''}<div class="flow clinic${key === 'checkup' ? ' report-page' : ''}">${key === 'bp' ? bpPage() : checkupPage()}</div>`;
     if (key === 'checkup') mountPicker();
     document.title = (key === 'bp' ? '血壓與心跳' : '健檢紀錄') + ' · Vital-X';
-    if (mark) page().querySelector(mark)?.focus({preventScroll: true});
+    const again = mark && page().querySelector(mark);
+    if (again) { again.focus({preventScroll: true}); if (again.dataset.bpNote) again.setSelectionRange?.(again.value.length, again.value.length); }
   }
   const redraw = () => { if (shown) draw(shown,true); };
   document.addEventListener('input', e => {
     const d = e.target.dataset || {};
     if (d.bp) form[d.bp] = e.target.value;
-    if (d.measureDelete === 'cl') { e.target.checked ? selected.add(e.target.value) : selected.delete(e.target.value); redraw(); }
+    if (d.bpNote) notes[d.bpNote] = e.target.value;
     if (d.pick) inbox[d.pick].pick = e.target.checked;
     if (d.upd && update) update[d.upd] = e.target.value;
     if (d.visitPick !== undefined && visitDraft[d.visitPick]) visitDraft[d.visitPick].keep=e.target.checked;
@@ -187,6 +213,8 @@ export function clinic(ctx) {
     if (e.target.id === 'clQuery') { query = e.target.value; $('clFound').innerHTML = results(); }
   });
 
+  document.addEventListener('change', e => { const key = e.target.dataset?.bpNote; if (key && shown === 'bp') saveNote(key, e.target.value); });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.bpNote) { e.preventDefault(); e.target.blur(); } });
   document.addEventListener('change',async e=>{
     const key=e.target.dataset?.clFollowStatus;if(!key)return;
     const [report,finding]=key.split('_'),status=e.target.value;
@@ -325,13 +353,19 @@ export function clinic(ctx) {
       case 'cl-settings': return openMeasureSettings(ctx, 'bp', 'cl');
       case 'cl-settings-save': return saveMeasureSettings(ctx, 'bp');
       case 'cl-filter': if (['all', 'morning', 'evening'].includes(id)) { filter = id; redraw(); } return;
-      case 'cl-delete-start': deleting = true; selected.clear(); return redraw();
-      case 'cl-delete-cancel': deleting = false; selected.clear(); return redraw();
-      case 'cl-delete-confirm': {
-        if (!selected.size) return toast('請先選取要刪除的紀錄。');
-        const mine = new Set(selected);
-        await commit(data => { for (const [date, day] of Object.entries(data.days)) if (day.bp) day.bp = day.bp.filter(r => !mine.has(readingKey({...r, date}))); });
-        deleting = false; selected.clear(); toast('已刪除選取的血壓與心跳紀錄。'); return redraw();
+      case 'cl-note-start': noting = true; notes = {}; armed = ''; return redraw();
+      case 'cl-note-done': {
+        const open = Object.entries(notes); noting = false; notes = {}; armed = '';
+        for (const [key, value] of open) await saveNote(key, value);
+        return redraw();
+      }
+      case 'cl-record-delete': {
+        if (!id) return;
+        if (armed !== id) { armed = id; el?.classList.add('sure'); page().querySelectorAll?.('.bp-note-x.sure').forEach(x => x !== el && x.classList.remove('sure')); return toast('再按一次叉叉刪除整筆紀錄，刪除後無法復原。'); }
+        armed = '';
+        const date = id.slice(0, 10), rid = id.slice(11);
+        await commit(data => { const day = data.days[date]; if (day?.bp) day.bp = day.bp.filter(r => r.id !== rid); });
+        delete notes[id]; toast('已刪除這筆血壓與心跳紀錄。'); return redraw();
       }
       case 'cl-delete':
         if (!el.dataset.sure) { el.dataset.sure = '1'; el.classList.add('sure'); return toast('再按一次刪除，刪除後無法復原。'); }
@@ -382,5 +416,5 @@ export function clinic(ctx) {
       });
     }
   }
-  return {draw, run, confirmEdits:editing.confirmLeave, hasEdits:editing.active, leave() { editing.reset();clearPicker(); shown = ''; end(); inbox = []; status = ''; deleting = false; selected.clear(); }, reset() { editing.reset();deleting = false; selected.clear(); filter = 'all'; end(); importEpoch++; clearPicker(); draft = update = null; originals = []; working = ''; extra = []; visitDraft=[]; inbox = []; query = ''; }};
+  return {draw, run, confirmEdits:editing.confirmLeave, hasEdits:editing.active, leave() { editing.reset();clearPicker(); shown = ''; end(); inbox = []; status = ''; noting = false; notes = {}; armed = ''; }, reset() { editing.reset();noting = false; notes = {}; armed = ''; filter = 'all'; end(); importEpoch++; clearPicker(); draft = update = null; originals = []; working = ''; extra = []; visitDraft=[]; inbox = []; query = ''; }};
 }
