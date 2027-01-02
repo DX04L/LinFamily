@@ -8,15 +8,17 @@ import {createVault} from './vault.js?v=3';
 import {details,mini} from './details.js?v=5';
 import {conversation} from './chat.js?v=5';
 import {plate} from './plate.js?v=3';
-import {listenHost} from './input.js?v=3';
+import {listenHost,userForAI} from './input.js?v=3';
 import {valid,complete} from './schema.js?v=9';
 import {healthConnect,renderActivity} from './health-connect.js?v=1';
 import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=4';
 import {workspace} from './workspace.js?v=3';
-import {clinic} from './clinic.js?v=10';
-import {weight} from './weight.js?v=3';
-import {devicePage} from './device-page.js?v=3';
+import {clinic} from './clinic.js?v=11';
+import {weight} from './weight.js?v=4';
+import {devicePage} from './device-page.js?v=4';
 import {ownerDevices} from './devices.js?v=1';
+import {stamp} from './sync-model.js?v=1';
+import {nexusSync} from './nexus-sync.js?v=1';
 
 const app={data:complete(demo(today())),date:today(),mode:'demo'};
 const sheet=$('sheet'),vault=createVault();
@@ -24,6 +26,7 @@ const cloud=createCloud(defaultDb);
 const ctx={app,show,vault,close,commit,toast,cloud,explain};
 ctx.healthConnect=healthConnect(ctx);
 ctx.visits=visitsPage(ctx);ctx.workspace=workspace(ctx);ctx.clinic=clinic(ctx);ctx.weight=weight(ctx);ctx.devices=devicePage(ctx);
+const nexus=nexusSync({app,save:change=>commit(change,true),token:async()=>(await userForAI()).getIdToken()});
 const chat=ctx.chat=conversation(ctx),meal=plate(ctx);
 let timer,lockTimer,busy=false,revision=0,dayStamp=today();
 let theme;
@@ -59,7 +62,7 @@ function show(title,body,buttons='',conversation=false){
   $('flow').scrollTop=0;
 }
 function reset(){
-  revision++;vault.lock();close();app.mode='demo';app.data=complete(demo(today()));app.date=today();
+  revision++;nexus.stop();vault.lock();close();app.mode='demo';app.data=complete(demo(today()));app.date=today();
   ctx.visits.reset();ctx.workspace.reset();ctx.clinic.reset();ctx.weight.reset();ctx.devices.reset();refresh();
 }
 function protect(){
@@ -89,16 +92,19 @@ function jump(d) {
 }
 // One write at a time. A cloud conflict reloads the newest data and applies the same change again.
 let queue=Promise.resolve(),loadedAt=0;
-function commit(change) {
-  const date=app.date,job=queue.then(()=>apply(change,date));
+// fromNexus: the change brings records from Nexus and returns false when it no longer fits.
+function commit(change,fromNexus=false) {
+  const date=app.date,job=queue.then(()=>apply(change,date,fromNexus));
   queue=job.catch(()=>{});
   return job;
 }
-async function apply(change,date) {
+async function apply(change,date,fromNexus) {
   const rev=revision;
   for(let attempt=0;;attempt++) {
     const data=structuredClone(app.data);
-    change(data,data.days[date]??={});
+    const fits=change(data,data.days[date]??={});
+    if(fromNexus&&!fits)return false;
+    const edited=!fromNexus&&app.mode==='cloud'&&app.owner&&stamp(app.data,data,new Date().toISOString());
     try {
       if(app.mode==='local') await vault.save(data);
       if(app.mode==='cloud') await cloud.save(app.data,data);
@@ -108,7 +114,7 @@ async function apply(change,date) {
       throw app.mode==='cloud'?Error(explain(error)):error;
     }
     if(revision!==rev)throw Error('畫面已重設。');
-    app.data=data;refresh();return;
+    app.data=data;refresh();if(edited)nexus.soon();return true;
   }
 }
 async function fetchCloud() {
@@ -125,7 +131,7 @@ export async function startCloud(who) {
   try {
     const data=await fetchCloud();
     if(rev!==revision)return;
-    app.mode='cloud';app.data=data;ctx.workspace.reset();refresh();
+    app.mode='cloud';app.data=data;ctx.workspace.reset();refresh();nexus.run();
   } catch(error) {
     toast(explain(error)+(app.mode==='demo'?' 目前顯示示範資料。':''));
   }
@@ -133,7 +139,7 @@ export async function startCloud(who) {
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible'||app.mode!=='cloud'||sheet.open||busy||Date.now()-loadedAt<300000)return;
   const rev=revision;
-  queue=queue.then(async()=>{const data=await fetchCloud();if(rev===revision&&app.mode==='cloud'){app.data=data;refresh();}}).catch(()=>{});
+  queue=queue.then(async()=>{const data=await fetchCloud();if(rev===revision&&app.mode==='cloud'){app.data=data;refresh();nexus.run();}}).catch(()=>{});
 });
 async function unlock(key){
   const password=$('password').value, rev=revision;
@@ -178,6 +184,7 @@ async function run(el){
     case 'close': return close();
     case 'lock':case 'reset': reset();return;
     case 'cloud': reset();return startCloud();
+    case 'nexus-allow': return nexus.run(true);
     case 'copyCloud': {
       // Fill gaps only: anything already in the database wins.
       const mine=app.data,rev=revision,base=await fetchCloud();
@@ -190,7 +197,7 @@ async function run(el){
       next.medications=saveMedications(next.medications,cleanMedications(mine.medications).filter(r=>!medIds.has(r.id)));
       if(!Object.keys(next.coach).length)next.coach=mine.coach;
       await cloud.save(base,next);
-      vault.lock();app.mode='cloud';app.data=next;close();refresh();
+      vault.lock();app.mode='cloud';app.data=next;close();refresh();nexus.soon();
       return toast(`已把 ${added} 天的紀錄存到資料庫，原本的加密紀錄保留不動。`);
     }
     case 'signout': {const fb=await firebaseHere();await fb.auth().signOut();location.reload();return;}
