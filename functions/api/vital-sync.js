@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
   if (!confirm && !Array.isArray(body?.records)) return fail(400, 'bad_request');
   try {
     const res = await env.NEXUS_HEALTH.fetch(new Request('https://nexus-health.internal/vital-sync', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(confirm ? { confirm: body.confirm } : { records: body.records, allowLarge: body.allowLarge === true }) }));
+      body: JSON.stringify(confirm ? { format: body.format, confirm: body.confirm } : { format: body.format, records: body.records, allowLarge: body.allowLarge === true }) }));
     const v = await res.json();
     return res.ok && v && typeof v === 'object' ? reply(v) : fail(502, 'sync_failed');
   } catch { return fail(502, 'sync_failed'); }

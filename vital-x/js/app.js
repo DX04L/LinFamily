@@ -13,12 +13,12 @@ import {valid,complete} from './schema.js?v=10';
 import {healthConnect,renderActivity} from './health-connect.js?v=1';
 import {Conflict,createCloud,defaultDb,explain,firebaseHere,recordOf} from './cloud.js?v=4';
 import {workspace} from './workspace.js?v=3';
-import {clinic} from './clinic.js?v=11';
-import {weight} from './weight.js?v=4';
-import {devicePage} from './device-page.js?v=4';
+import {clinic} from './clinic.js?v=12';
+import {weight} from './weight.js?v=5';
+import {devicePage} from './device-page.js?v=5';
 import {ownerDevices} from './devices.js?v=1';
-import {stamp} from './sync-model.js?v=1';
-import {nexusSync} from './nexus-sync.js?v=1';
+import {stamp} from './sync-model.js?v=2';
+import {nexusSync} from './nexus-sync.js?v=2';
 
 const app={data:complete(demo(today())),date:today(),mode:'demo'};
 const sheet=$('sheet'),vault=createVault();

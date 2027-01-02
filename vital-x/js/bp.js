@@ -1,4 +1,6 @@
 // Blood pressure: standard Bluetooth Blood Pressure Service (0x1810) as used by Medisana BU 5xx monitors.
+import {LIMITS, cleanNote, plausible} from '../vendor/health-records.v1.mjs?v=1';
+export {cleanNote, plausible};
 export const SERVICE = 0x1810, MEASUREMENT = 0x2A35;
 
 // IEEE-11073 16-bit SFLOAT. Reserved codes (NaN, NRes, +/-INFINITY) become null.
@@ -11,10 +13,6 @@ export function sfloat(raw) {
 }
 const pad = n => String(n).padStart(2, '0');
 const taipei = ms => new Date(ms + 8 * 3600000).toISOString();
-export function plausible({sys, dia, pulse}) {
-  return Number.isInteger(sys) && Number.isInteger(dia) && sys >= 50 && sys <= 280 && dia >= 30 && dia <= 180 && sys > dia &&
-    (pulse === null || Number.isInteger(pulse) && pulse >= 25 && pulse <= 250);
-}
 // Returns {date, time, sys, dia, pulse, user} or null. The cuff clock is local time and is used as written.
 export function parseMeasurement(view, now = Date.now()) {
   if (view.byteLength < 7) return null;
@@ -40,8 +38,7 @@ export function parseMeasurement(view, now = Date.now()) {
   return plausible(reading) ? reading : null;
 }
 // A short free-text note kept with one reading. Blank means no note.
-export const NOTE_MAX = 80;
-export const cleanNote = x => typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, NOTE_MAX) : '';
+export const NOTE_MAX = LIMITS.note;
 export const same = (a, b) => a.date === b.date && a.time === b.time && a.sys === b.sys && a.dia === b.dia;
 
 export function support(nav = globalThis.navigator) {

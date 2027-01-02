@@ -1,7 +1,7 @@
 // Blood pressure and weight as single records for the two-way sync with Nexus (core-AI SYNC-STD-001). Pure.
 // day.sync[record id] = {at} for the last edit, or {at, gone: {kind, fields}} for a deleted record.
-import {plausible, cleanNote} from './bp.js?v=2';
-import {cleanWeights, syncWeight, weightRows} from './measurements.js?v=1';
+import {validRecord} from '../vendor/health-records.v1.mjs?v=1';
+import {syncWeight, weightRows} from './measurements.js?v=1';
 const copy = x => JSON.parse(JSON.stringify(x));
 const canon = o => JSON.stringify(Object.entries(o).filter(([, v]) => v !== undefined).sort(([a], [b]) => a < b ? -1 : 1));
 // Old daily weights have no id of their own, so the day is their id.
@@ -33,15 +33,9 @@ export function stamp(before, after, at) {
   for (const [id, r] of a) if (!r.deleted && (!b.has(id) || b.get(id).deleted)) { mark(after, id, r.fields.date, {at, gone: {kind: r.kind, fields: r.fields}}); changed = true; }
   return changed;
 }
-export function acceptable(r) {
-  if (!r || typeof r.id !== 'string' || !/^(bp|weight):[a-zA-Z0-9-]{1,80}$/.test(r.id) || !r.id.startsWith(r.kind + ':') || typeof r.at !== 'string') return false;
-  const f = r.fields;
-  if (!f || !/^\d{4}-\d\d-\d\d$/.test(f.date)) return false;
-  return r.kind === 'bp' ? /^\d\d:\d\d$/.test(f.time) && plausible(f) && (f.note === undefined || cleanNote(f.note) === f.note) : cleanWeights([{id: 'x', ...f}]).length === 1;
-}
 // Puts records from Nexus into the data. Returns false, changing nothing, when one of them was edited here after `sent` was read.
 export function applyRecords(data, records, sent) {
-  if (!records.every(acceptable)) throw Error('Nexus 傳回的資料格式不正確，這次沒有同步。');
+  if (!records.every(validRecord)) throw Error('Nexus 傳回的資料格式不正確，這次沒有同步。');
   const was = index(sent), now = index(toRecords(data));
   if (records.some(r => !same(was.get(r.id), now.get(r.id)))) return false;
   const touched = new Set();

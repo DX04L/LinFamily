@@ -4,7 +4,7 @@ import {$, esc, action, pageTop} from './dashboard.js?v=5';
 import {mini} from './details.js?v=5';
 import {KINDS, MAX, MODELS, cleanDevice, fromModel, known, label, ofKind} from './devices.js?v=1';
 
-import {syncLine} from './nexus-sync.js?v=1';
+import {syncLine} from './nexus-sync.js?v=2';
 // One line on the blood pressure and weight pages.
 export function usedDevices(data, kind) {
   const names = ofKind(data, kind).map(label);
