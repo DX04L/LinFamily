@@ -4,10 +4,11 @@ import {$, esc, action, pageTop} from './dashboard.js?v=5';
 import {mini} from './details.js?v=5';
 import {KINDS, MAX, MODELS, cleanDevice, fromModel, known, label, ofKind} from './devices.js?v=1';
 
+import {syncLine} from './nexus-sync.js?v=1';
 // One line on the blood pressure and weight pages.
 export function usedDevices(data, kind) {
   const names = ofKind(data, kind).map(label);
-  return `<button class="link" data-act="devices">${names.length ? '使用裝置：' + esc(names.join('、')) : '登記我的裝置'}${icon('chevron-right')}</button>`;
+  return `<button class="link" data-act="devices">${names.length ? '使用裝置：' + esc(names.join('、')) : '登記我的裝置'}${icon('chevron-right')}</button>${syncLine()}`;
 }
 export function devicePage(ctx) {
   const {app, commit, toast} = ctx;
