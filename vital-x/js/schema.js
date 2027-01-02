@@ -50,7 +50,7 @@ export function complete(data) {
     const d = {...day};
     if ('activity' in d) {const activity=cleanActivity(d.activity);if(activity)d.activity=activity;else delete d.activity;}
     if (d.bp) d.bp = (Array.isArray(d.bp) ? d.bp : []).filter(r => record(r) && safe(r.id) && /^\d\d:\d\d$/.test(r.time) && plausible(r))
-      .map(({id, time, sys, dia, pulse, src, note}) => ({id, time, sys, dia, pulse, src: src === 'ble' ? 'ble' : 'manual', ...(cleanNote(note) ? {note: cleanNote(note)} : {})}));
+      .map(({id, time, sys, dia, pulse, src, note, important}) => ({id, time, sys, dia, pulse, src: src === 'ble' ? 'ble' : 'manual', ...(cleanNote(note) ? {note: cleanNote(note)} : {}), ...(important === true ? {important} : {})}));
     if (Array.isArray(d.weights)) { d.weights = cleanWeights(d.weights); syncWeight(d, out.measurements); } else delete d.weights;
     if (d.meals?.some(m => 'thumb' in m)) d.meals = d.meals.map(({thumb, ...m}) => isThumb(thumb) ? {...m, thumb} : m);
     if (d.checks) d.checks = Object.fromEntries(Object.entries(record(d.checks) ? d.checks : {}).filter(([k, v]) => /^[a-z0-9_-]{1,90}$/.test(k) && v === true));
