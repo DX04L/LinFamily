@@ -36,3 +36,11 @@
 .med-fieldset :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0}
 .med-fieldset textarea{resize:vertical}
 @media(max-width:920px){.med-grid{grid-template-columns:minmax(0,1fr)}}
+/* In-place medication editing: pencil at the card's top right, each field editable where it sits. */
+.med-head-tools{display:flex;align-items:center;gap:4px;margin-left:auto}
+.medications .med-edit-done{min-height:40px;padding:6px 14px}
+.med-row-edit .med-row-head{flex-wrap:nowrap}
+.med-inline{box-sizing:border-box;width:100%;min-width:0;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.med-inline-name{flex:1 1 auto;font-weight:700;font-size:15px}
+.med-inline:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:transparent}
+.med-row-edit dl>div{align-items:center}

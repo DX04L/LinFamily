@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanMedications,cleanMedicationCandidates,clearTemporary,saveMedications,MED_LIMIT} from '../vital-x/js/medications-model.js';
+import {cleanMedications,cleanMedicationCandidates,clearTemporary,saveMedications,MED_LIMIT,NOTE_MAX} from '../vital-x/js/medications-model.js';
 import {split,join,changes} from '../vital-x/js/cloud.js';
 import {complete} from '../vital-x/js/schema.js';
 import {handle} from '../functions/api/health-coach.js';
@@ -88,5 +88,64 @@ test('visit medication UI renders groups, accepts manual edits, and clears only 
     assert.deepEqual(app.data.medications.map(r=>r.name),['b','新藥','later']);
     ui.reset();
     assert.equal(root.isConnected,false);
+  }finally{globalThis.document=previous;}
+});
+test('medication note is optional, trimmed, kept through save, cloud and schema, and absent when empty',()=>{
+  const old=med('a','long','A');
+  assert.deepEqual(cleanMedications([old]),[old]);
+  const noted=cleanMedications([{...old,note:'  飯後吃  '}])[0];
+  assert.equal(noted.note,'飯後吃');
+  assert.equal(cleanMedications([{...old,note:'x'.repeat(500)}])[0].note.length,NOTE_MAX);
+  assert.equal('note' in cleanMedications([{...old,note:'   '}])[0],false);
+  const list=saveMedications([old],[{...old,note:'回診再問'}]);
+  assert.equal(list[0].note,'回診再問');
+  assert.equal('note' in saveMedications(list,[{...old,note:''}])[0],false);
+  const before={...base(),medications:list};
+  assert.deepEqual(complete(join(split(before))).medications,list);
+});
+test('pencil edits long-term medications in place, saves each field and the note, and X deletes after a second press',async()=>{
+  const previous=globalThis.document;
+  const root={innerHTML:'',isConnected:false,addEventListener(type,fn){this['on'+type]=fn;},remove(){this.isConnected=false;},querySelector:()=>null};
+  globalThis.document={createElement:()=>root,getElementById:()=>null};
+  const app={data:{medications:[med('a','long','CRESTOR','降血脂','每日一次'),med('b','long','HYZAAR'),med('t','temporary','T')]}};
+  const msg=[];let commits=0;
+  try{
+    const ui=medicationPage({app,commit:async fn=>{commits++;fn(app.data);},toast:m=>msg.push(m)});
+    ui.attach({append(el){el.isConnected=true;}});
+    assert.doesNotMatch(root.innerHTML,/visit-med-delete|visit-med-edit"/);
+    assert.match(root.innerHTML,/data-act="visit-med-edit-start" data-id="long"/);
+    assert.equal(ui.isEditing(),false);
+    await ui.run('edit-start','long');
+    assert.equal(ui.isEditing(),true);
+    assert.match(root.innerHTML,/data-med-edit="a" data-med-key="note"/);
+    assert.doesNotMatch(root.innerHTML,/data-med-edit="t"/);
+    const type=(id,key,value,type='input')=>root['on'+type]({type,target:{dataset:{medEdit:id,medKey:key},value}});
+    type('a','note','飯後吃');
+    type('a','note','飯後吃','change');
+    await new Promise(r=>setTimeout(r));
+    assert.equal(app.data.medications.find(r=>r.id==='a').note,'飯後吃');
+    assert.equal(app.data.medications.find(r=>r.id==='a').usage,'每日一次');
+    type('b','name','');
+    type('b','name','','change');
+    assert.match(msg.at(-1),/藥物名稱/);
+    await ui.run('edit-done','long');
+    assert.equal(ui.isEditing(),true);
+    type('b','name','HYZAAR 50');
+    await ui.run('edit-done','long');
+    assert.equal(ui.isEditing(),false);
+    assert.equal(app.data.medications.find(r=>r.id==='b').name,'HYZAAR 50');
+    assert.match(root.innerHTML,/<dt>備註<\/dt><dd>飯後吃<\/dd>/);
+    const before=commits;
+    await ui.run('edit-start','long');
+    await ui.run('edit-done','long');
+    assert.equal(commits,before);
+    await ui.run('edit-start','long');
+    await ui.run('remove','b');
+    assert.equal(app.data.medications.length,3);
+    await ui.run('remove','b');
+    assert.deepEqual(app.data.medications.map(r=>r.id),['a','t']);
+    await ui.run('remove','a');await ui.run('remove','a');
+    assert.equal(ui.isEditing(),false);
+    ui.reset();
   }finally{globalThis.document=previous;}
 });
